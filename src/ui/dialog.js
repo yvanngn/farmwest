@@ -9,7 +9,7 @@ export function createDialog(g, audio) {
   const box = $('#dlg'), nameEl = $('#dlgName'), textEl = $('#dlgText'), choicesEl = $('#dlgChoices');
   let queue = [], cur = null, ends = [], swallowUntil = 0, shownAt = 0;
   function show() {
-    if (!queue.length) { box.classList.remove('on'); cur = null; g.talking = false; const e = ends; ends = []; e.forEach(f => f()); return; }
+    if (!queue.length) { box.classList.remove('on'); cur = null; g.talking = false; g.talkWith = null; const e = ends; ends = []; e.forEach(f => f()); return; }
     g.talking = true;
     cur = queue.shift(); shownAt = performance.now();
     nameEl.textContent = cur.name + (cur.title ? ` · ${cur.title}` : ''); nameEl.style.color = cur.color || 'var(--or-vif)';

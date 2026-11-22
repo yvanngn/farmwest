@@ -311,11 +311,17 @@ export const SUZIE = {
   traits: ['Femme d’Ed', 'Maman de Jade'], taste: {},
   chat: ["Bonjour ! Vous connaissez mon mari, Ed ? Il passe ses journées au saloon.", "Jade joue en haut. Elle a toujours mille idées."],
   // 20/11 : quête « Le premier étal » — elle tient l'étal voisin et apprend à vendre
+  // 22/11 : scène de l'étal — elle vend un pot à Hailey en commentant, puis nous voit et nous montre comment faire
+  etalPose: ["Voyons… trois pots de confiture de mûres. Je les pose bien en vue, sur l'étalage de droite.", "Et le prix… pas trop cher. Comme ça, ils partiront vite."],
+  etalVente: ["Bonjour Suzie ! Elles sont à combien, tes confitures ?", "Huit dollars le pot. Pour toi comme pour tout le monde !", "Va pour un pot. Bonne journée !"],
+  etalApres: ["Et d'un ! Je n'ai rien à encaisser maintenant : l'argent, je le toucherai cette nuit."],
   etal: [
-    "Oh, bonjour ! Tu dois être la nouvelle tête de la ferme. Moi, c'est Suzie, la femme d'Ed, du saloon.",
-    "Je viens vendre quelques bricoles ici. Regarde : je pose mes confitures sur l'étal et je choisis mon prix.",
+    "Oh, bonjour ! Tu étais là ? Tu dois être la nouvelle tête de la ferme. Moi, c'est Suzie, la femme d'Ed, du saloon.",
+    "Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu règles le prix et tu le poses.",
     "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage.",
-    "Tiens, prends ce morceau de bois et essaie : touche l'étal, choisis-le, règle le prix et mets-le en vente."
+    "Les sous, tu ne les touches pas tout de suite : la nuit, un coursier fait sa tournée et rapporte à chacun ce qu'il a vendu. Au réveil, tu as le détail.",
+    "Il y a aussi la décharge, au sud-est de la place : on y vend absolument tout, mais à moitié prix. C'est bien moins intéressant.",
+    "Tiens, prends ce morceau de bois et essaie : choisis-le à gauche, règle le prix et pose-le sur un étalage."
   ],
   etalFin: ["Et voilà, ta première vente ! Tu vois, ce n'est pas sorcier. À bientôt sur la place !"],
   questions: []

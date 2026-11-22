@@ -38,7 +38,8 @@ export function newDay(g, slept) {
   animalsNewDay(S);
   socialNewDay(S);
   regrow(g);
-  cropsNewDay(S); mailNewDay(g); standNewDay(g);   // 19/11 : l'étal vend pendant la nuit
+  cropsNewDay(S); mailNewDay(g); const paid = standNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
+  if (!slept && paid) g.bus.emit('toast', `🌙 Le coursier de nuit t'a apporté ${paid.total} $ pour tes ventes à l'étal.`);   // 19/11 : l'étal vend pendant la nuit
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);
   if (newSeason) syncForest(S);   // lot 11 : nouveau labyrinthe dans la forêt   // lot 8 : la nature reprend ses droits à chaque saison
@@ -54,7 +55,7 @@ export function pickDream(g) {
   S.lastDream = i; return DREAMS[i];
 }
 export function nightTransition(g, from) {
-  const S = g.S, n = { from: Math.max(0, Math.round(from)), to: Math.round(S.energy), max: S.maxE, dream: pickDream(g), name: S.name };
+  const S = g.S, n = { from: Math.max(0, Math.round(from)), to: Math.round(S.energy), max: S.maxE, dream: pickDream(g), name: S.name, paid: (S.stand && S.stand.paid) || null };   // 22/11 : récapitulatif des ventes de l'étal
   g.bus.emit('night', n); return n;
 }
 

@@ -31,3 +31,14 @@ test('19/11 : seule la ferme principale a une cabane ; ailleurs un tas de planch
   assert.ok(LAYOUTS['farm:0'].join('').includes('H')); for (const l of [1, 2, 3]) assert.ok(!LAYOUTS['farm:' + l].join('').includes('H') && LAYOUTS['farm:' + l].join('').includes('K'));
 });
 
+
+// 22/11 : de l'arrivée (devant la ferme) jusqu'à la carrière au nord, le chemin central est libre : ni étang, ni portail,
+// ni barrière en travers ; et la barrière du nord n'est pas dessinée sur le passage.
+import { blocked as _blocked } from '../src/systems/movement.js';
+import { isFarmFence as _ff, setFarmLot as _sl } from '../src/world/map.js';
+import { defaultState as _ds } from '../src/core/state.js';
+test('ferme principale : chemin libre de la sortie sud à la carrière', () => {
+  _sl(0); const S = _ds(); S.scene = 'farm'; S.farmLot = 0;
+  for (let y = 35.7; y > 0.3; y -= .2) assert.ok(!_blocked(S, 16.5, y), 'bloqué en y = ' + y.toFixed(1));
+  for (const x of [15, 16, 17]) assert.equal(_ff(x, 0), false, 'barrière sur le passage en x = ' + x);
+});

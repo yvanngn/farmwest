@@ -547,3 +547,30 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 /* 21/11 : cadres du haut translucides quand le héros passe dessous */
 #hud, #vitals, #topbtns { transition: opacity .25s }
 #hud.voile:not(.repos), #vitals.voile, #topbtns.voile { opacity: .3 }
+/* 22/11 : récapitulatif des ventes de l'étal, la nuit */
+#ovNight .nuit-ventes { margin: 4px auto 14px; padding: 10px 14px; max-width: 360px; text-align: left; background: rgba(255,223,138,.08); border: 1px solid rgba(255,223,138,.35); border-radius: 10px }
+#ovNight .nuit-ventes h3 { margin: 0 0 4px; font-size: 15px; color: #ffdf8a }
+#ovNight .nuit-ventes p { margin: 0 0 6px }
+#ovNight .nuit-total { color: #9ae070; font-size: 17px }
+#ovNight .nuit-ventes ul { list-style: none; margin: 0; padding: 0; max-height: 9.5em; overflow-y: auto; font-size: 13px }
+#ovNight .nuit-ventes li { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; border-top: 1px dashed rgba(255,255,255,.12) }
+#ovNight .nuit-ventes li b { color: #9ae070; font-variant-numeric: tabular-nums }
+/* 22/11 : l'étal façon Hay Day — le sac à gauche, les étalages (caisses) à droite, deux onglets */
+.etal-panel { width: min(640px, 96vw) }
+.etal-tabs { display: flex; gap: 6px; margin: 4px 0 8px } .etal-tabs button { flex: 1 } .etal-tabs button.on { background: #e8c26a; color: #3a2410 }
+.etal-grille { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; align-items: start }
+.etal-grille h3 { margin: 2px 0 6px; font-size: 14px } .etal-grille h3 small { opacity: .7; font-weight: 400 }
+.etal-sac, .etal-etals { background: rgba(0,0,0,.18); border-radius: 10px; padding: 8px }
+.etal-objets { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; max-height: 42vh; overflow-y: auto }
+.etal-it { display: flex; flex-direction: column; align-items: center; padding: 3px 2px; min-width: 0 } .etal-it.on { outline: 2px solid #ffe08a; background: rgba(255,224,138,.18) }
+.etal-it img.pix, .caisse img.pix { width: 2.2em; height: 2.2em }
+.etal-etals { background: linear-gradient(#7a4f2e, #5a3a22); border: 2px solid #3f2615 }
+.etal-caisses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px } .etal-caisses.eux { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) }
+.caisse { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; min-height: 96px; border-radius: 6px; background: #c99560; color: #3a2410; border: 2px solid #8a5a32; box-shadow: inset 0 -6px 0 #a8774a; text-align: center; font-size: 12px }
+.caisse b { font-size: 12px } .caisse small { opacity: .85 } .caisse .mini { margin-top: auto }
+.caisse.vide { background: rgba(255,255,255,.08); color: #f4ead2; border-style: dashed; border-color: #c99560; box-shadow: none; justify-content: center; width: auto }
+.caisse.vide span { font-size: 26px; line-height: 1 } .caisse.vide.prete { background: rgba(255,224,138,.22); border-color: #ffe08a }
+.etal-tot { color: #9ae070 }
+.tuto { animation: tutoPulse 1s ease-in-out infinite; outline: 3px solid #ffe08a !important }
+@keyframes tutoPulse { 50% { box-shadow: 0 0 0 6px rgba(255,224,138,.35) } }
+@media (max-width: 520px) { .etal-grille { grid-template-columns: 1fr 1.15fr; gap: 6px } .etal-caisses { grid-template-columns: 1fr } .etal-objets { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)) } }

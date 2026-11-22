@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
-import { etalTick, SUZIE_STAND } from '../src/systems/etal.js';
+import { etalTick, etalSceneTick, SUZIE_STAND } from '../src/systems/etal.js';
 import { listItem, standTick, saleDelay, priceRange, nightsFor } from '../src/systems/stand.js';
 import { questProgress, questVisible } from '../src/systems/quests.js';
 import { cuistotTalk } from '../src/systems/resto.js';
@@ -12,7 +12,15 @@ test('20/11 : Suzie, à l’étal, apprend à vendre et donne un bois', () => {
   const { g, S, clock } = makeGame({ state: { scene: 'place', x: SUZIE_STAND.x - 1, y: SUZIE_STAND.y, inv: {} } });
   const said = []; g.bus.on('say', d => said.push(d));
   assert.equal(questVisible(S, 'etal'), false);
-  assert.equal(etalTick(g), 'met'); assert.equal(S.inv.wood, 1); assert.ok(said.some(d => d.lines.some(l => /moins c'est cher/i.test(l))));
+  // 22/11 : la scène se bloque, Suzie vend un pot à Hailey en commentant, puis nous voit et explique (on lit chaque bulle)
+  assert.equal(etalTick(g), 'scene'); assert.ok(g.cutscene, 'le héros est bloqué');
+  const opened = []; g.bus.on('open', w => opened.push(w)); const steps = new Set();
+  for (let i = 0; i < 2000 && g.etalScene; i++) { steps.add(etalSceneTick(g, .05)); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } }
+  assert.deepEqual([...steps].filter(Boolean), ['pose', 'client', 'depart', 'voit'], 'pose, client, départ de Hailey, elle nous voit');
+  assert.ok(said.some(d => d.name === 'Hailey'), 'Hailey achète un pot');
+  assert.equal(S.inv.wood, 1); assert.ok(!g.cutscene); assert.deepEqual(opened, ['stand'], 'l’étal s’ouvre');
+  const all = said.flatMap(d => d.lines).join(' ');
+  assert.match(all, /moins c'est cher/i); assert.match(all, /décharge/); assert.match(all, /la nuit, un coursier/);
   assert.equal(questVisible(S, 'etal'), true); assert.equal(questProgress(S, 'etal').cur, 1);
   assert.equal(listItem(g, 'wood', 1, 0.5), true); assert.equal(questProgress(S, 'etal').cur, 2);
   clock.t += 10 * 60000; standTick(g); assert.equal(questProgress(S, 'etal').cur, 3, 'vendu');

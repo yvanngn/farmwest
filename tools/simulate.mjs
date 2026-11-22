@@ -114,7 +114,7 @@ function simulateDay() {
   const sell = (mult, night) => {   // met en vente jusqu'à STAND_CAP objets, les plus chers d'abord
     let room = STAND_CAP; const ids = Object.keys(S.stock).filter(id => S.stock[id] > 0).sort((a, b) => ITEMS[b].p - ITEMS[a].p);
     for (const id of ids) { const n = Math.min(room, S.stock[id]); if (!n) continue; S.stock[id] -= n; room -= n; const v = Math.max(1, Math.round(ITEMS[id].p * mult)) * n;
-      if (night) S.onNight.push({ id, v }); else { S.money += v; income[id] = (income[id] || 0) + v; } }
+      S.onNight.push({ id, v }); }   // 22/11 : même vendu en journée, l'argent n'arrive que la nuit (coursier de nuit)
     return STAND_CAP - room;
   };
   for (let k = 0; k < P.standDay; k++) if (stockN() && spend(P.tripPlace + P.listS)) sell(0.75);

@@ -236,3 +236,15 @@ test('essai : orbitNPC fait le tour de la fontaine et donne le bon sens de march
   orbitNPC(n, 7); assert.ok(Math.abs(n.x - 14) < 1e-9); assert.equal(n.dir, 1, 'à gauche il remonte');
   orbitNPC(n, 3.5); assert.equal(n.dir, 2); orbitNPC(n, 10.5); assert.equal(n.dir, 3); assert.ok(n.walking);
 });
+
+// 22/11 : un PNJ arrêté, ou à qui l'on parle, reste en pose neutre, même quand il se tourne.
+import { npcPose } from '../src/systems/social.js';
+test('PNJ : pose neutre à l\'arrêt et pendant la discussion', () => {
+  const n = { id: 'luna', x: 5, y: 5, walking: true, dir: 0 };
+  npcPose(n, 0); n.x += .1; assert.notEqual(npcPose(n, 100), 0, 'il marche quand il avance');
+  assert.equal(npcPose(n, 400), 0, 'arrêté (walking resté vrai) : pose neutre');
+  n.x += .1; assert.equal(npcPose(n, 450, 'luna'), 0, 'on lui parle : pose neutre');
+  n.dir = 2; assert.equal(npcPose(n, 500, 'luna'), 0, 'il se tourne vers nous : toujours la pose neutre');
+  n.x += .1; assert.notEqual(npcPose(n, 550, 'manu'), 0, 'on parle à un autre : il continue de marcher');
+  n.walking = false; n.x += .1; assert.equal(npcPose(n, 600), 0);
+});

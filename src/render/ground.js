@@ -2,7 +2,7 @@ import { houseSprite , blit } from './props.js';
 // Couche statique pré-rendue (sol texturé, rivages, clôtures, bâtiments).
 // Reconstruite uniquement au changement de saison. L'eau animée est dessinée à part.
 import { CFG } from '../config.js';
-import { ground, isFence, isPond, rng, isHedge, isFarmGap, FARM_LOT } from '../world/map.js';
+import { ground, isFence, isPond, rng, isHedge, isFarmGap, isFarmFence, FARM_LOT } from '../world/map.js';
 import { drawPlankPile } from './west.js';
 import { shade, disc } from './pixel.js';
 import { BUILDINGS } from '../data/buildings.js';
@@ -88,7 +88,8 @@ export function buildGround(season, built = {}, fixed = { house: true, grange: t
     R(px + 2, py + 3, 2, 1, '#68b84c'); R(px + 10, py + 2, 2, 1, '#68b84c'); R(px, py + T - 2, T, 2, '#24521f');
   }
   // barrière en bois au nord (derrière les bâtiments) et falaise rocheuse sur tout le bord ouest
-  for (let x = 1; x < CFG.W - 1; x++) { const px = x * T; if (isFarmGap(x, 0)) continue; R(px, 6, T, 2, '#8a5a32'); R(px, 11, T, 2, '#8a5a32'); R(px, 6, T, 1, '#b07a48'); if (x % 2 === 0) { R(px + 6, 2, 3, 13, '#6a4426'); R(px + 6, 2, 3, 1, '#b07a48'); } }
+  for (let x = 1; x < CFG.W - 1; x++) { const px = x * T; if (!isFarmFence(x, 0)) continue;   // 22/11 : la barrière s'ouvre au passage vers la carrière (avant, elle était dessinée en travers)
+    R(px, 6, T, 2, '#8a5a32'); R(px, 11, T, 2, '#8a5a32'); R(px, 6, T, 1, '#b07a48'); if (x % 2 === 0) { R(px + 6, 2, 3, 13, '#6a4426'); R(px + 6, 2, 3, 1, '#b07a48'); } }
   for (let y = 0; y < CFG.H; y++) { const py = y * T; if (isFarmGap(0, y)) continue; R(0, py, T, T, '#7a7480'); R(0, py, 3, T, '#5a5560'); R(T - 3, py, 3, T, '#a8a2ae'); R(4, py + 3 + (y % 3) * 3, 8, 4, '#8f8a96'); R(4, py + 3 + (y % 3) * 3, 8, 1, '#c4bfca'); R(2, py + T - 2, T - 2, 2, '#4a4650'); }
   for (let y = 0; y < CFG.H; y++) for (let x = 0; x < CFG.W; x++) if (isFarmGap(x, y)) { R(x * T, y * T, T, T, '#d8b878'); R(x * T + 2, y * T + 5, 3, 2, '#c49a5c'); R(x * T + 9, y * T + 10, 3, 2, '#c49a5c'); }   // 19/11 : passages vers les fermes voisines
   // bordures de pierre le long des sorties élargies
