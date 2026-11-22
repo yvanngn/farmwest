@@ -16,7 +16,7 @@ test('20/11 : Suzie, à l’étal, apprend à vendre et donne un bois', () => {
   assert.equal(etalTick(g), 'scene'); assert.ok(g.cutscene, 'le héros est bloqué');
   const opened = []; g.bus.on('open', w => opened.push(w)); const steps = new Set();
   for (let i = 0; i < 2000 && g.etalScene; i++) { steps.add(etalSceneTick(g, .05)); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } }
-  assert.deepEqual([...steps].filter(Boolean), ['pose', 'client', 'depart', 'voit'], 'pose, client, départ de Hailey, elle nous voit');
+  assert.deepEqual([...steps].filter(Boolean), ['pose', 'client', 'apres', 'voit', 'depart'], 'pose, vente à Hailey, commentaire, elle nous voit, Hailey s’en va');
   assert.ok(said.some(d => d.name === 'Hailey'), 'Hailey achète un pot');
   assert.equal(S.inv.wood, 1); assert.ok(!g.cutscene); assert.deepEqual(opened, ['stand'], 'l’étal s’ouvre');
   const all = said.flatMap(d => d.lines).join(' ');
@@ -39,4 +39,17 @@ test('20/11 : Remy offre le plan du chaudron une fois le four réparé', () => {
   assert.equal(cuistotTalk(g, CUISTOT), true); assert.ok(S.recipes.includes('chaudron'));
   assert.equal(questProgress(S, 'cuisine').cur, 1);
   assert.equal(cuistotTalk(g, CUISTOT), false, 'une seule fois');
+});
+
+// 22/11 : Hailey est à côté de Suzie dès le début de la scène, et s'en va seulement à la fin.
+test('étal : Hailey là dès le début, partie à la fin', async () => {
+  const { makeGame } = await import('./helpers.js').catch(() => ({}));
+  const { startEtalScene, etalSceneTick: tick, BUYER_AT } = await import('../src/systems/etal.js');
+  const bus = { h: {}, on(e, f) { (this.h[e] ||= []).push(f); }, emit(e, x) { (this.h[e] || []).forEach(f => f(x)); } };
+  const said = []; bus.on('say', d => said.push(d));
+  const g = { S: { scene: 'place', x: 10, y: 5, inv: {}, quests: {} }, bus, player: {} };
+  const E = startEtalScene(g); assert.deepEqual([E.buyer.x, E.buyer.y], [BUYER_AT.x, BUYER_AT.y]);
+  let seenLeaving = false;
+  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); if (g.etalScene && g.etalScene.step === 'depart') { seenLeaving = true; assert.equal(said.filter(d => !d.done).length, 0); } const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } if (g.etalScene && g.etalScene.step !== 'depart') assert.ok(g.etalScene.buyer, 'Hailey reste jusqu’à la fin'); }
+  assert.ok(seenLeaving); assert.equal(g.etalScene, null);
 });

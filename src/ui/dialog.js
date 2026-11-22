@@ -5,6 +5,7 @@ import { $ } from './dom.js';
 import { ADMIN } from '../systems/admin.js';
 import { introActive } from '../systems/intro.js';
 
+const TUTO = ['Conseil', 'Menu principal', 'Sac plein 🎒'];   // bulles de tuto (conseils) : toujours en haut
 export function createDialog(g, audio) {
   const box = $('#dlg'), nameEl = $('#dlgName'), textEl = $('#dlgText'), choicesEl = $('#dlgChoices');
   let queue = [], cur = null, ends = [], swallowUntil = 0, shownAt = 0;
@@ -17,13 +18,14 @@ export function createDialog(g, audio) {
     choicesEl.innerHTML = cur.choices ? cur.choices.map((c, i) => `<button data-c="${i}">${c}</button>`).join('') : '';
     $('#dlgNext').style.display = cur.choices || !queue.length ? 'none' : '';   // ▸ seulement s'il y a une suite (comme Witch'rok)
     box.classList.toggle('haut', introActive(g.S) || (typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches));   // 20/11 : sur téléphone, les bulles (tuto…) restent en haut, loin des commandes   // au début (gare, diligence) : la bulle s'affiche en haut, la scène reste visible
+    box.classList.toggle('tuto', !!cur.tuto || TUTO.includes(cur.name));   // 22/11 : les bulles du tuto s'affichent en haut, aussi sur grand écran
     box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
     if (cur.voice) audio.play(cur.voice);
   }
-  g.bus.on('say', ({ name, title, color, voice, lines, choices, onChoose, onEnd }) => {
+  g.bus.on('say', ({ name, title, color, voice, lines, choices, onChoose, onEnd, tuto }) => {
     const wasOpen = !!cur;
     if (onEnd) ends.push(onEnd); // appelé quand la discussion se ferme (fin, « Passer » ou Échap)
-    lines.forEach((line, k) => queue.push({ name, title, color, voice, line, ...(k === lines.length - 1 && choices ? { choices, onChoose } : {}) }));
+    lines.forEach((line, k) => queue.push({ name, title, color, voice, line, tuto, ...(k === lines.length - 1 && choices ? { choices, onChoose } : {}) }));
     if (!wasOpen) show();
   });
   const next = () => { audio.play('ui'); show(); };

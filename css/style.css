@@ -574,3 +574,4 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .tuto { animation: tutoPulse 1s ease-in-out infinite; outline: 3px solid #ffe08a !important }
 @keyframes tutoPulse { 50% { box-shadow: 0 0 0 6px rgba(255,224,138,.35) } }
 @media (max-width: 520px) { .etal-grille { grid-template-columns: 1fr 1.15fr; gap: 6px } .etal-caisses { grid-template-columns: 1fr } .etal-objets { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)) } }
+#dlg.tuto { top: calc(var(--sa-t, 0px) + 52px); bottom: auto }   /* 22/11 : bulles du tuto en haut, aussi sur grand écran */
