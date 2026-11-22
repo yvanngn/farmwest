@@ -10,6 +10,7 @@ PL = [
   dict(name='myst_v3', path='docs/sprites/myst-v3.jpg', H=44, flip=True, backfix={}),
   dict(name='jade_v3', path='docs/sprites/jade-v3.jpg', H=32, flip=False, backfix={}),   # enfant : même taille que l'ancienne Jade ; profil déjà vers la gauche
   dict(name='manu_v3', path='docs/sprites/manu-v3.jpg', H=44, flip=False, backfix={}),   # 22/11 : le maire ; profil déjà vers la gauche
+  dict(name='luna_v3', path='docs/sprites/luna-v3.jpg', H=44, flip=False, backfix={}),   # 22/11 : profil déjà vers la gauche ; quelques pixels blancs enfermés entre la queue de cheval et l'épaule retirés à la main après coup
 ]
 def defringe(c, n=3):   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
