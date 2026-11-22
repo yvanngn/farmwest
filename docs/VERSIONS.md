@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.128** — 2026-11-22 22:47 — Étal : Hailey présente dès le début ; Suzie regarde du bon côté ; conseils en haut sur grand écran
 - **0.1.127** — 2026-11-22 22:46 — Remy d'après sa planche Gemini
 - **0.1.126** — 2026-11-22 19:58 — Harry d'après sa planche Gemini
 - **0.1.125** — 2026-11-22 19:58 — Portraits des liens d'après les planches des habitants

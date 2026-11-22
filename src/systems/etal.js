@@ -28,7 +28,7 @@ export function etalTick(g) {
 // La scène : g.etalScene = { step, jam, buyer: {x, y, dir, walking} | null, suzieDir, wait }. Le héros est bloqué (g.cutscene).
 export function startEtalScene(g) {
   g.cutscene = true; g.player && (g.player.target = null, g.player.walkFrame = 0);
-  g.etalScene = { step: 'pose', jam: 0, buyer: null, suzieDir: 1, wait: false, t: 0 };
+  g.etalScene = { step: 'pose', jam: 0, buyer: { ...BUYER_AT, dir: 1, walking: false }, suzieDir: 1, wait: false, t: 0 };   // 22/11 : Hailey est déjà là, devant l'étal
   return g.etalScene;
 }
 const walk = (b, to, dt) => {
@@ -46,28 +46,29 @@ export function etalSceneTick(g, dt) {
   if (E.step === 'pose') {   // de dos, elle installe ses pots de confiture
     if (E.t < .6) return 'pose';
     E.wait = true; E.jam = 3; g.bus.emit('sfx', 'ui');
-    sayAs(g, SUZIE, SUZIE.etalPose, () => then('client', () => { E.buyer = { ...BUYER_FROM, dir: 3, walking: true }; }));
+    sayAs(g, SUZIE, SUZIE.etalPose, () => then('client'));
     return 'pose';
   }
-  if (E.step === 'client') {   // Hailey arrive jusqu'à l'étal
-    if (!walk(E.buyer, BUYER_AT, dt)) return 'client';
-    E.buyer.dir = 1; E.suzieDir = 2; E.wait = true;
+  if (E.step === 'client') {   // Hailey, à côté d'elle, demande le prix
+    E.buyer.dir = 3; E.suzieDir = 2; E.wait = true;
     const lines = SUZIE.etalVente;
     sayAs(g, HAILEY, [lines[0]], () => sayAs(g, SUZIE, [lines[1]], () => sayAs(g, HAILEY, [lines[2]], () => {
       E.jam = 2; g.bus.emit('sfx', 'coin');
-      then('depart', () => { E.suzieDir = 1; });
+      then('apres', () => { E.suzieDir = 1; });
     })));
     return 'client';
   }
-  if (E.step === 'depart') {   // Hailey repart avec son pot ; Suzie commente sa vente
-    if (!E.said) { E.said = true; E.wait = true; sayAs(g, SUZIE, SUZIE.etalApres, () => { E.wait = false; }); return 'depart'; }
-    if (!walk(E.buyer, BUYER_TO, dt)) return 'depart';
-    E.buyer = null; E.step = 'voit'; return 'depart';
+  if (E.step === 'apres') {   // Suzie commente sa vente
+    E.wait = true; sayAs(g, SUZIE, SUZIE.etalApres, () => then('voit')); return 'apres';
   }
   if (E.step === 'voit') {   // elle nous voit et nous montre comment faire
     E.suzieDir = toward(SUZIE_STAND, S); E.wait = true;
-    sayAs(g, SUZIE, SUZIE.etal, () => endEtalScene(g, true));
+    sayAs(g, SUZIE, SUZIE.etal, () => then('depart'));
     return 'voit';
+  }
+  if (E.step === 'depart') {   // à la fin, Hailey s'en va avec son pot, puis l'étal s'ouvre
+    if (E.buyer && !walk(E.buyer, BUYER_TO, dt)) return 'depart';
+    E.buyer = null; endEtalScene(g, true); return 'depart';
   }
   return E.step;
 }
