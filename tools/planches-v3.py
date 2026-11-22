@@ -15,7 +15,8 @@ PL = [
   dict(name='harry_v3', path='docs/sprites/harry-v3.jpg', H=46, flip=False, backfix={}, pflip=(1, 2, 3), speck=21),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
   dict(name='remy_v3', path='docs/sprites/remy-v3.jpg', H=44, flip=False, backfix={}, keep=228),   # 22/11 : le cuistot ; profil déjà vers la gauche ; keep : son tablier blanc n'est pas rongé
   dict(name='ed_v3', path='docs/sprites/ed-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,), keep=228, untowel=(150, 150, 150)),   # 22/11 : profil case 4 tournée vers la droite → retournée ; torchon (présent sur une case sur deux) retiré
-  dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21),   # 22/11 : le forgeron ; profil déjà vers la gauche
+  dict(name='suzie_v3', path='docs/sprites/suzie-v3.jpg', H=42, flip=False, backfix={}, pflip=(3,), keep=228, speck=16),   # 22/11 : profil case 4 tournée vers la droite → retournée ; keep : tablier crème ; speck : pixels blancs le long des bras
+  dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21, pfix={3: 1}),   # 22/11 : le forgeron ; profil case 4 : corps à l'envers → pfix
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
@@ -30,6 +31,7 @@ for d in PL:
     B = [compose(B[d['backfix'][i]], c, .5) if i in d['backfix'] else c for i, c in enumerate(B)]
     if d['flip']: P = [c[:, ::-1].copy() for c in P]
     P = [c[:, ::-1].copy() if i in d.get('pflip', ()) else c for i, c in enumerate(P)]   # 22/11 : cases de profil dessinées dans le mauvais sens
+    P = [compose(P[d['pfix'][i]], c[:, ::-1].copy(), .5) if i in d.get('pfix', {}) else c for i, c in enumerate(P)]   # 22/11 : corps tourné à droite, tête à gauche → corps retourné, tête et buste repris d'une autre case
     rows = [[defringe(c, keep=d.get('keep', 999)) for c in r] for r in (F, B, P)]
     if d.get('untowel'):   # 22/11 : Gemini n'a dessiné le torchon blanc que sur certaines cases (il clignotait) → retiré partout, repeint de la couleur de la chemise
         def untowel(c):
