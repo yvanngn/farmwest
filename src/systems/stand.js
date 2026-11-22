@@ -10,7 +10,7 @@ export const STAND_CAP = 10;                          // objets en vente au déb
 export const PRICE_STEPS = [0.5, 0.75, 1, 1.5, 2];   // × prix de base (19/11 : de la moitié au double)
 export const OFFERS_PER_DAY = 3, OFFER_MULT = 2.5;    // 💡 offres des habitants : 3 par jour, 2,5 × le prix de base
 export const BUYERS = ['Myst', 'Luna', 'Franck', 'Hailey', 'Manu', 'Igor', 'Ed', 'Suzie', 'Remy', 'Harry', 'Rouky'];
-const ST = S => (S.stand ||= { lots: [], offers: [], day: null, log: [] });
+const ST = S => (S.stand ||= { lots: [], offers: [], day: null, log: [], pending: [] });
 export const stand = S => S.stand || { lots: [], offers: [], day: null, log: [] };
 export const used = S => stand(S).lots.reduce((a, l) => a + l.n, 0);
 export const unitPrice = (id, mult) => Math.max(1, Math.round(ITEMS[id].p * mult));
@@ -43,23 +43,34 @@ export function unlist(g, i) {
   const st = ST(g.S), l = st.lots[i]; if (!l) return false;
   st.lots.splice(i, 1); add(g, l.id, l.n); g.bus.emit('inv'); return true;
 }
-function sell(g, l, i) {
+// 22/11 (demande de l'utilisateur) : l'argent des ventes n'arrive pas tout de suite. Il attend dans « pending » ; la nuit,
+// un coursier fait sa tournée et le rapporte (standNewDay). Au réveil, on voit le total et le détail (S.stand.paid).
+function sell(g, l, i, quiet = false) {
   const S = g.S, st = ST(S), who = BUYERS[(g.rnd() * BUYERS.length) | 0];
-  st.lots.splice(i, 1); S.money += l.price;
-  st.log.unshift({ id: l.id, n: l.n, v: l.price, who }); st.log.length = Math.min(st.log.length, 20);
-  g.bus.emit('sfx', 'coin'); g.bus.emit('toast', `💰 ${who} a acheté ${l.n} × ${ITEMS[l.id].n} à ton étal : +${l.price} $`);
+  st.lots.splice(i, 1);
+  const sale = { id: l.id, n: l.n, v: l.price, who };
+  (st.pending ||= []).push(sale);
+  st.log.unshift(sale); st.log.length = Math.min(st.log.length, 20);
+  if (!quiet) { g.bus.emit('sfx', 'coin'); g.bus.emit('toast', `🧺 ${who} a acheté ${l.n} × ${ITEMS[l.id].n} à ton étal (${l.price} $, versés cette nuit)`); }
 }
+export const pendingTotal = S => (stand(S).pending || []).reduce((a, x) => a + x.v, 0);
 // Appelé souvent (HUD) : les lots dont le délai est passé trouvent preneur.
 export function standTick(g) {
   const st = stand(g.S); let k = 0;
   for (let i = st.lots.length - 1; i >= 0; i--) { const l = st.lots[i]; if (g.now() - l.t0 >= l.wait) { sell(g, l, i); k++; } }
   return k;
 }
-// Au matin : ce qui attendait la nuit est vendu (au prix fort, il faut 2 nuits) ; nouvelles offres des habitants.
+// La nuit : ce qui attendait la nuit est vendu (au prix fort, il faut 2 nuits), puis le coursier apporte l'argent de toutes
+// les ventes de la journée ; nouvelles offres des habitants. Renvoie le versement { total, sales } (ou null).
 export function standNewDay(g) {
   const S = g.S, st = ST(S);
-  for (let i = st.lots.length - 1; i >= 0; i--) { const l = st.lots[i]; l.nights = (l.nights || 0) - 1; if (l.nights <= 0) sell(g, l, i); }
+  for (let i = st.lots.length - 1; i >= 0; i--) { const l = st.lots[i]; l.nights = (l.nights || 0) - 1; if (l.nights <= 0) sell(g, l, i, true); }
+  const sales = st.pending || [], total = sales.reduce((a, x) => a + x.v, 0);
+  st.pending = [];
+  st.paid = sales.length ? { day: `${S.year}-${S.season}-${S.day}`, total, sales } : null;
+  if (total) S.money += total;
   rollOffers(g);
+  return st.paid;
 }
 const POOL = () => Object.keys(ITEMS).filter(id => { const it = ITEMS[id]; return sellable(id) && it.p >= 2 && !it.seed && !it.keep; });
 export function rollOffers(g) {

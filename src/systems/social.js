@@ -43,7 +43,8 @@ export function nextLine(g, id) {
 export function talk(g, id) {
   const r = g.S.social[id], n = g.npcs[id];
   if (!r || !n) return false;
-  r.seen ||= []; r.asked ||= []; r.talks ||= 0;
+  r.seen ||= []; r.asked ||= []; r.talks ||= 0; g.talkWith = id;   // 22/11 : le PNJ à qui l'on parle se tourne vers nous, en pose neutre
+  if (g.S.scene === n.scene) n.dir = Math.abs(g.S.x - n.x) > Math.abs(g.S.y - n.y) ? (g.S.x < n.x ? 2 : 3) : (g.S.y < n.y ? 1 : 0);
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   if (id === 'harry' && harryTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // le coffre (lot 6)
   if (id === 'golgolas' && golgolasTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 13
@@ -229,4 +230,13 @@ export function craftTalk(g, id, say) {
   const first = !q.seen; q.seen = true;
   say([fill(first ? CRAFT_LINES.ask : CRAFT_LINES.wait) + ` (récompense : ${q.reward} $)`]);
   return first ? 'ask' : 'wait';
+}
+
+// 22/11 (règle de l'utilisateur) : image de marche d'un PNJ. Il ne marche que s'il s'est vraiment déplacé depuis l'image
+// précédente ; s'il est arrêté, ou si on lui parle (même quand il se tourne vers nous), il prend sa pose neutre (0).
+export function npcPose(n, now, talkingTo = null) {
+  const moved = n._lx != null && Math.hypot(n.x - n._lx, n.y - n._ly) > 1e-4;
+  n._lx = n.x; n._ly = n.y; if (moved) n._mt = now;
+  if (talkingTo === n.id || !n.walking || now - (n._mt ?? -1e9) > 150) return 0;
+  return 1 + ((now / 85 | 0) % 8);
 }

@@ -83,7 +83,7 @@ import { createBattleUI } from './ui/battle.js';
 import { tickBattle } from './systems/battle.js';
 import { createCalendarPanel } from './ui/calendarPanel.js';
 import { createPotPanel } from './ui/potPanel.js';
-import { etalTick } from './systems/etal.js';
+import { etalTick, etalSceneTick } from './systems/etal.js';
 import { createStandPanel } from './ui/standPanel.js';
 import { standTick } from './systems/stand.js';
 import { yvanGift } from './systems/equip.js';
@@ -210,13 +210,13 @@ const title = createTitle({
   onSettings() { settingsPanel.open(); }
 });
 const repairPanel = createRepairPanel(g);
-const input = createInput(cv, g, renderer, { isActive: () => started && !custom.isOpen() && !title.isOpen() && !dialog.isOpen && !introActive(g.S), onMenu: () => menu.open() });
+const input = createInput(cv, g, renderer, { isActive: () => started && !custom.isOpen() && !title.isOpen() && !dialog.isOpen && !introActive(g.S) && !g.cutscene, onMenu: () => menu.open() });
 
 // Bouton d'action : agit sur la tuile en face (ou frappe l'ennemi le plus proche avec l'épée).
 const ACT_COOLDOWN_MS = 300;   // 💡 au plus ~3 actions par seconde en restant appuyé
 let lastAct = -1e9;
 function doAction() {
-  if (!started || dialog.isOpen || introActive(g.S) || g.battle) return;
+  if (!started || dialog.isOpen || introActive(g.S) || g.battle || g.cutscene) return;
   const now = performance.now(); if (now - lastAct < ACT_COOLDOWN_MS) return; lastAct = now;   // petit délai caché : doigt / clic / espace maintenus ne s'emballent plus
   const S = g.S;
   const ft = facingTile(S);
@@ -317,7 +317,9 @@ function loop(now) {
     // 20/11 : garde-fou — l'intro attend un dialogue qui n'est pas (ou plus) affiché : on relance l'étape au lieu de rester bloqué
     if (inIntro && g.introWait && !dialog.isOpen) { g.introStuck = (g.introStuck || 0) + dt; if (g.introStuck > 1.5) { g.introStuck = 0; g.introWait = false; } } else g.introStuck = 0;   // ⏩ maintenu : tout va 6 fois plus vite
     if (g.fishing || g.parcGame) { g.player.target = null; g.player.walkFrame = 0; }   // on ne bouge pas en pêchant
-    else if (g.talking || arrivee || g.battle) { g.player.target = null; g.player.walkFrame = 0; if (g.battle) tickBattle(g, dt); }   // lot 30a : pendant un combat, seules les jauges avancent   // pendant un dialogue ou l'arrivée, on ne bouge pas
+    else if (g.etalScene) { g.player.target = null; g.player.walkFrame = 0; etalSceneTick(g, dt); }   // 22/11 : scène de l'étal (Suzie vend à Hailey), le héros est bloqué
+    else if (g.talking || arrivee || g.battle || g.cutscene) { g.player.target = null; if (!inIntro || g.introWait) g.player.walkFrame = 0;   // 22/11 : pendant l'intro, c'est elle qui fait marcher le héros (descente du train)
+      if (g.battle) tickBattle(g, dt); }   // lot 30a : pendant un combat, seules les jauges avancent   // pendant un dialogue ou l'arrivée, on ne bouge pas
     else updatePlayer(g, dt, input.keys, (tx, ty) => act(g, tx, ty));
     const wf = g.player.walkFrame; if (wf !== lastFrame && (wf === 1 || wf === 3)) audio.play('step'); lastFrame = wf;
     tickTime(g, dt * 1000);

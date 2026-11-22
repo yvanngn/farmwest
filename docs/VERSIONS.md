@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.121** — 2026-11-22 19:32 — Scène de l'étal avec Suzie, étal façon Hay Day, argent versé la nuit ; chemin de la carrière dégagé ; PNJ en pose neutre ; marche du héros à l'arrivée ; diligence mieux détourée
 - **0.1.120** — 2026-11-21 16:28 — Diligence : caisse fixe d'une image à l'autre, seuls les chevaux trottent (plus de saccades)
 - **0.1.119** — 2026-11-21 16:01 — Jade d'après sa planche Gemini, diligence refaite dans les 4 directions (chevaux au trot, roues qui tournent)
 - **0.1.118** — 2026-11-21 11:25 — Myst refait, routes prolongées aux sorties, cadres du haut translucides

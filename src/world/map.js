@@ -24,9 +24,9 @@ export const isLunaLot = () => false;
 export const isFranckHouse = () => false;
 // Grange de la maison (x10-13, y1-4), porte en 12,4 : l'entrée des tunnels.
 export const isGrange = (x, y) => inRect(x, y, 10, 1, 13, 4);
-export const isGate = (x, y) => x === 16 && y === 35; // portail vers le village
+export const isGate = (x, y) => x === 16 && y === 35; // portail vers le village (22/11 : on passe dessous, il n'est plus un obstacle au milieu de la sortie)
 export const isFence = (x, y, built) => inRect(x, y, 18, 6, 33, 13) && !isPen(x, y) && !(x === 18 && y === 9) && !buildingAt(built, x, y);
-export const isPond = (x, y) => ((x - 12) ** 2) / 25 + ((y - 24) ** 2) / 9 < 1;
+export const isPond = (x, y) => ((x - 11.5) ** 2) / 20.25 + ((y - 24) ** 2) / 9 < 1;   // 22/11 : l'étang ne mord plus sur le chemin nord-sud (colonne 16)
 const isPath1 = (x, y) => (y === 5 && x >= 2 && x <= 42) || (y === 20 && x >= 3 && x <= 15) || (x === 42 && y === 4) || (x === 16 && y >= 0 && y <= 35) || (y === 9 && x === 17)
   || (y >= 33 && x >= 15 && x <= 17) || (y === 18 && x >= 1 && x <= 46) || (x >= 45 && y >= 17 && y <= 19) || (x <= 2 && y >= 17 && y <= 19);   // 20/11 : sorties est (forêt) et ouest (ferme de l'Ouest) au milieu
 // 21/11 (lot 31) : chemins de la ferme élargis d'une case de chaque côté (on voit mieux les passages)
@@ -82,7 +82,7 @@ export function isSolid(S, x, y) {
   if (S.scene && S.scene !== 'farm') { const t = tileAt(S.scene, x, y);
     if (S.scene === 'grange' && (t === 'p' || t === 'r') && S.grange && S.grange.broken.includes(x + ',' + y)) return false; return SOLID_TILES.includes(t); }
   if (x < 0 || y < 0 || x >= CFG.W || y >= CFG.H) return true;
-  return isPond(x, y) || isHouse(x, y) || isGrange(x, y) || isCliff(x, y) || isMystHouse(x, y) || isFranckHouse(x, y) || isLunaHouse(x, y) || !!buildingAt(S.built, x, y) || isGate(x, y) || isFence(x, y, S.built) || isBin(x, y) || !!(S.objs && S.objs[key(x, y)]);
+  return isPond(x, y) || isHouse(x, y) || isGrange(x, y) || isCliff(x, y) || isMystHouse(x, y) || isFranckHouse(x, y) || isLunaHouse(x, y) || !!buildingAt(S.built, x, y) || isFence(x, y, S.built) || isBin(x, y) || !!(S.objs && S.objs[key(x, y)]);
 }
 
 // Générateur pseudo-aléatoire déterministe (même carte pour une même graine).

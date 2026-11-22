@@ -24,6 +24,11 @@ def cut(v):
     wide = np.array([longest(r) for r in m]) > a.shape[1] * .6   # ligne de sol continue dessinée sous le profil
     if wide.any(): m[np.where(wide)[0].min() - 2:] = False
     m = ndimage.binary_opening(m, iterations=1)
+    # 22/11 : détourage plus net — on ronge le liseré clair ou grisâtre laissé par le JPEG autour du dessin (3 passes)
+    lum, sat = a.mean(2), np.abs(a[..., 0] - a[..., 2])
+    for _ in range(3):
+        edge = m & ~ndimage.binary_erosion(m)
+        m &= ~(edge & ((a.min(2) > 150) | ((sat < 22) & (lum > 70))))
     lab2, n = ndimage.label(m); sizes = ndimage.sum(m, lab2, range(1, n + 1))
     m = np.isin(lab2, [i + 1 for i, s in enumerate(sizes) if s > 400])
     cols = np.where(m.any(0))[0]; runs = []; s = p = cols[0]
