@@ -181,3 +181,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
   - **Argent versé la nuit** (stand.js) : les ventes vont dans `S.stand.pending` ; `standNewDay` les paie et garde `S.stand.paid` ; l'écran de nuit affiche « Le coursier de nuit est passé » avec le total et le détail. Sans dormir : un message. simulate.mjs suit la règle.
   - 💡 « Coursier de nuit » sans nom pour l'instant (à nommer par l'utilisateur).
 - 22/11 : v0.1.122 — Manu (maire) d'après sa planche Gemini (manu-v3, PL de planches-v3, H 44, profil déjà vers la gauche). Profil un peu raide mais utilisable. Suivante : Luna.
+- 22/11 : v0.1.123 — Luna d'après sa planche Gemini (luna-v3, H 44) ; 4 pixels blancs enfermés entre la queue de cheval et l'épaule retirés après planches-v3 (à refaire si on relance l'outil). Suivante : Hailey.
