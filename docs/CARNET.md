@@ -183,3 +183,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 22/11 : v0.1.122 — Manu (maire) d'après sa planche Gemini (manu-v3, PL de planches-v3, H 44, profil déjà vers la gauche). Profil un peu raide mais utilisable. Suivante : Luna.
 - 22/11 : v0.1.123 — Luna d'après sa planche Gemini (luna-v3, H 44) ; 4 pixels blancs enfermés entre la queue de cheval et l’épaule retirés (option speck de planches-v3). Suivante : Hailey.
 - 22/11 : v0.1.124 — Hailey d'après sa planche Gemini (hailey-v3) ; Gemini avait tourné 3 cases de profil vers la droite → retournées (option pflip de planches-v3). Suivantes : Harry, Remy, Ed, Igor, Suzie.
+- 22/11 : v0.1.125 — portraits de la page des liens pris dans la planche de chaque habitant (`planchePortrait`, sprites.js : vue de face, tête et buste) ; automatique pour toute planche à venir ; sinon dessin par code.

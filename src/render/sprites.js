@@ -757,3 +757,19 @@ export function drawAnimal(c, a, now, def) {
   if (a.produced && def && def.prod) { bubble(c, px, py - 15); c.fillStyle = PROD_COL[def.prod] || '#fff'; c.fillRect(px - 3, py - 20, 6, 4); }
   if (a.heart > 0) { const hy = py - 15 - (1 - a.heart) * 8; c.fillStyle = '#ff5a7a'; c.fillRect(px - 3, hy, 2, 2); c.fillRect(px + 1, hy, 2, 2); c.fillRect(px - 3, hy + 1, 6, 2); c.fillRect(px - 2, hy + 3, 4, 1); c.fillRect(px - 1, hy + 4, 2, 1); }
 }
+
+// 22/11 (demande de l'utilisateur) : portrait des fiches d'habitants (page des liens) pris dans leur planche (vue de face,
+// image d'arrêt), recadré sur la tête et le buste. Vaut pour toute planche ajoutée plus tard. null tant que l'image charge.
+const PORTRAITS = {};
+export function planchePortrait(L) {
+  const name = L && L.planche, S = name && SHEETS[name]; if (!S) return null;
+  if (PORTRAITS[name]) return PORTRAITS[name];
+  const img = sheetImage(name); if (!img || typeof document === 'undefined') return null;
+  const sw = S.sw || S.fw, sh = S.sh || S.fh, cv = document.createElement('canvas'), x = cv.getContext('2d');
+  cv.width = sw; cv.height = sh; x.drawImage(img, 0, 0, sw, sh, 0, 0, sw, sh);
+  const d = x.getImageData(0, 0, sw, sh).data; let top = sh;
+  for (let y = 0; y < sh && top === sh; y++) for (let k = 0; k < sw; k++) if (d[(y * sw + k) * 4 + 3] > 40) { top = y; break; }
+  const h = Math.min(sh - top, Math.round(sh * .62)), out = document.createElement('canvas');   // tête + buste
+  out.width = sw; out.height = h; out.getContext('2d').drawImage(cv, 0, top, sw, h, 0, 0, sw, h);
+  return (PORTRAITS[name] = { url: out.toDataURL(), w: sw, h });
+}
