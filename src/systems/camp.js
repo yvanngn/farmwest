@@ -1,3 +1,5 @@
+import { feteDue, feteDone, introDone } from './fete.js';
+import { FETE } from '../data/npcs.js';
 // Campement du début : la tente se pose à côté de la cabane ; y dormir ne rend que 50 % de l'énergie
 // (le temps de rebâtir la maison et d'y construire un lit). On peut la replier pour la revendre plus tard.
 import { CFG } from '../config.js';
@@ -35,6 +37,7 @@ export function foldTent(g) {
 export function sleepTent(g) {
   const S = g.S;
   if (S.minute < CFG.SLEEP_FROM) { g.bus.emit('toast', 'Trop tôt pour dormir (après 18h)'); return false; }
+  if (feteDue(S)) { g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: FETE.sleep }); return false; }   // 22/11 : d'abord se présenter au Maire
   const t = S.tent, from = S.energy;
   newDay(g, true);
   S.energy = Math.round(S.maxE * TENT_ENERGY);
@@ -74,7 +77,7 @@ export const NIGHT_TIP = [
 ];
 export function nightTip(g) {
   const S = g.S, q = ((S.quests ||= {}).debut ||= {});
-  if (q.nuit || S.minute < CFG.SLEEP_FROM || q.dormi) return false;
+  if (q.nuit || S.minute < CFG.SLEEP_FROM || q.dormi || (introDone(S) && !feteDone(S))) return false;   // 22/11 : après la fête d'accueil seulement (sinon il conseille de dormir alors qu'on est attendu au ranch)
   q.nuit = true;
   g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: NIGHT_TIP });
   return true;

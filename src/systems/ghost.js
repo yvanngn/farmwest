@@ -11,7 +11,7 @@ export const ghostVisible = S => { const q = ghostQ(S); return !!q.n3 && !q.vani
 
 export function ghostTick(g) {
   const S = g.S, q = ghostQ(S), d = dayNo(S);
-  if (q.vanish || !night(S)) return null;
+  if (q.vanish || !night(S) || (S.quests && S.quests.fete && S.quests.fete.on)) return null;   // 22/11 : pas pendant la fête d'accueil
   if (!q.n1) { q.n1 = d; think(g, GHOST_LINES.n1); return 'n1'; }
   if (!q.n2) { if (d > q.n1) { q.n2 = d; think(g, GHOST_LINES.n2); return 'n2'; } return null; }
   if (!q.n3) { if (d > q.n2 && (S.scene || 'farm') === 'farm') { q.n3 = d; think(g, GHOST_LINES.n3); return 'n3'; } return null; }

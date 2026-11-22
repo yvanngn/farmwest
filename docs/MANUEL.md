@@ -122,3 +122,7 @@ Gare (ouest) · centre-ville (entouré par la rivière, ponts vers la gare, le r
 - Au **niveau 5**, une lettre arrive dans la **boîte aux lettres de la ferme** (drapeau rouge). La lire ouvre le passage barré au **sud de la gare**.
 - Dans la clairière : casser la **météorite** à la pioche (5000 coups, 1 pierre tous les 10 coups, énergie normale).
 - Puis apporter à Golgolas, pour le **centre niveau 1** : 500 bois, 500 pierres, 200 champignons (dons en plusieurs fois). Récompense : **piles de 15 objets**.
+
+## La fête d'accueil (le premier soir)
+À 18 h, le premier soir, le Maire t'attend à son **ranch, à l'est du rond-point** (sors de la ferme par le sud, traverse la place). Tant que tu n'y es pas allé, tu ne peux aller que dans sa direction, et tu ne peux pas dormir. À minuit, s'il ne t'a pas vu, il vient te chercher.
+Au ranch : une banderole à ton nom, tous les habitants, un buffet et un petit concert. **Le temps s'arrête** pendant la fête et repart dès que tu quittes le ranch. Aux tables, tu peux manger (énergie) et emporter **3 plats au plus**. Certains habitants jouent au **chifoumi** : gagne, et ils t'offrent un petit cadeau.

@@ -21,6 +21,7 @@ export const effective = (s, ch) => (s[ch].on ? s[ch].vol : 0);
 // Une musique par ambiance.
 export function pickTrack(S, screen) {
   if (screen === 'title') return 'title';
+  if (S.quests && S.quests.fete && S.quests.fete.on && (S.scene === 'ranch')) return 'fete';   // 22/11 : le concert de la fête d'accueil
   if (isWet(S.weather)) return 'rain';
   if (S.minute >= 1200 || S.minute < 360) return 'night';
   return S.season === 3 ? 'winter' : 'day';

@@ -163,6 +163,8 @@ import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js
 import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND } from '../systems/etal.js';
 import { npcPose } from '../systems/social.js';
+import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
+import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
 import { buildWild, drawMob, drawZRock, drawShroom, drawForestTree } from './wild.js';
 import { MUSHROOMS } from '../data/items.js';
@@ -641,6 +643,7 @@ let swing = null;
       } }); }
     }
     if (SC.shop && SHOP_VENDOR[SC.shop]) { const v = { igor: IGOR, harry: HARRY }[SHOP_VENDOR[SC.shop]]; if (v) list.push({ z: VENDOR_POS.y, d: () => { drawChar(ctx, Math.round(VENDOR_POS.x * T - 6), Math.round(VENDOR_POS.y * T - 19), v.look, 0, 0, now); } }); }   // 20/11 : le vendeur derrière son comptoir
+    if (scene === 'ranch' && feteOn(S)) drawFete(ctx, list, S, now);   // 22/11 : la fête d'accueil chez le Maire
     if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { drawChar(ctx, Math.round(SUZIE_STAND.x * T - 6), Math.round(SUZIE_STAND.y * T - 19), SUZIE.look, E ? E.suzieDir : 2, 0, now); } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
       if (E && E.buyer) { const b = E.buyer; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), HAILEY.look, b.dir, b.walking ? 1 + ((now / 85 | 0) % 8) : 0, now) }); } }   // 22/11 : Hailey vient acheter un pot   // 20/11 : Suzie à l'étal
     if (scene === 'place') list.push({ z: STAND_POS.y + .9, d: () => {   // 19/11 : l'étal de vente, sur la place du panneau
@@ -827,4 +830,41 @@ let swing = null;
   addEventListener('resize', resize); addEventListener('ferme-zoom', resize);
   resize();
   return { render, resize, initWeather, updateParticles: update, screenToTile, farmGround, invalidate };
+}
+
+// 22/11 : décor de la fête d'accueil — banderole « Bienvenue <nom> », guirlande de lampions, tables du buffet, estrade
+// du concert, instruments des musiciens et notes de musique qui s'envolent.
+function drawFete(ctx, list, S, now) {
+  const R = (x, y, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  // estrade (sous les musiciens)
+  list.push({ z: STAGE.y - 1, d: () => { const x = STAGE.x * T, y = (STAGE.y - .7) * T, w = STAGE.w * T; R(x, y, w, 14, '#8a5a32'); R(x, y, w, 2, '#c99560'); for (let k = 0; k < w; k += 8) R(x + k, y + 3, 1, 11, '#6a4426'); R(x, y + 14, w, 3, '#4a2e1a'); } });
+  // tables et plats
+  for (const t of TABLES) list.push({ z: t.y + .9, d: () => {
+    const x = t.x * T, y = t.y * T + 3, w = t.w * T;
+    R(x + 2, y + 10, 3, 6, '#5a3a22'); R(x + w - 5, y + 10, 3, 6, '#5a3a22');
+    R(x, y, w, 11, '#f4ead2'); R(x, y + 9, w, 3, '#c0392b'); for (let k = 0; k < w; k += 6) R(x + k, y + 9, 3, 3, '#f4ead2');   // nappe à carreaux
+    ctx.font = '9px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    t.menu.forEach((id, k) => ctx.fillText(FETE_ITEMS[id].i, x + (k + .5) * (w / t.menu.length), y + 5));
+  } });
+  // banderole entre deux poteaux, guirlande de lampions
+  list.push({ z: BANNER.y + .2, d: () => {
+    const x0 = BANNER.x * T, x1 = (BANNER.x + BANNER.w) * T, yb = BANNER.y * T;
+    R(x0 - 2, yb - 30, 3, 32, '#6a4426'); R(x1 - 1, yb - 30, 3, 32, '#6a4426');
+    const by = yb - 27; R(x0 + 2, by, x1 - x0 - 3, 12, '#f4ead2'); R(x0 + 2, by, x1 - x0 - 3, 2, '#c0392b'); R(x0 + 2, by + 10, x1 - x0 - 3, 2, '#c0392b');
+    ctx.font = 'bold 8px "Pixelify Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#7a2a1a';
+    ctx.fillText(`Bienvenue ${S.name || ''} !`, (x0 + x1) / 2, by + 6.5, x1 - x0 - 6);
+    const cols = ['#ffdf8a', '#e8704a', '#9ae070', '#7ac8f0'];
+    for (let k = 0; k < 9; k++) { const lx = x0 + (k + .5) * (x1 - x0) / 9, ly = by + 16 + Math.sin(k / 8 * Math.PI) * 4; R(lx - 2, ly, 4, 4, cols[k % 4]); R(lx - 1, ly - 1, 2, 1, '#4a2e1a'); }
+  } });
+  // instruments et notes
+  const beat = (now / 220 | 0) % 2;
+  for (const id in MUSICIANS) { const p = SPOTS[id]; if (!p) continue; const kind = MUSICIANS[id];
+    list.push({ z: p.y + .05, d: () => {
+      const x = p.x * T, y = p.y * T - 10;
+      if (kind === 'guitare') { R(x - 6, y, 9, 7, '#c07a3a'); R(x - 4, y + 2, 3, 3, '#4a2e1a'); R(x + 2, y - 6 - beat, 2, 8, '#8a5a32'); }
+      else if (kind === 'banjo') { R(x - 6, y, 8, 8, '#e8d8b0'); R(x - 6, y, 8, 1, '#8a5a32'); R(x - 6, y + 7, 8, 1, '#8a5a32'); R(x + 1, y - 7 - beat, 2, 9, '#6a4426'); }
+      else { R(x - 6, y + 4, 12, 9, '#a8774a'); R(x - 6, y + 4, 12, 2, '#6a4426'); R(x - 4 + beat * 6, y + 1, 2, 3, '#f4ead2'); }
+      const t = (now / 1400 + p.x) % 1, nx = x + 4 + Math.sin(t * 6) * 3, ny = y - 10 - t * 18;
+      ctx.globalAlpha = 1 - t; ctx.font = '8px sans-serif'; ctx.fillStyle = '#ffdf8a'; ctx.textAlign = 'center'; ctx.fillText(beat ? '♪' : '♫', nx, ny); ctx.globalAlpha = 1;
+    } }); }
 }

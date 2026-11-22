@@ -65,7 +65,8 @@ import { consume } from './systems/player.js';
 import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
 import { updatePlayer } from './systems/movement.js';
-import { act } from './systems/actions.js';
+import { act, enterScene } from './systems/actions.js';
+import { feteTick, fetePlace, manuAtRanch, timePaused } from './systems/fete.js';
 import { ADMIN, setAdmin } from './systems/admin.js';
 import { tickTime } from './systems/time.js';
 import { wander } from './systems/animals.js';
@@ -91,6 +92,7 @@ import { createChestPanel } from './ui/chestPanel.js';
 import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
 
 const g = createGame();
+g.enterScene = (to, sp) => enterScene(g, to, sp);   // 22/11 : utilisé par la fête (le Maire nous emmène au ranch)
 let hudIdle = 0;
 journalHook(g);   // 19/11 : le journal note chaque activité
 let started = false, net = { sb: null, uid: null }, mp = null, games = [], game = null, pending = null;
@@ -322,7 +324,7 @@ function loop(now) {
       if (g.battle) tickBattle(g, dt); }   // lot 30a : pendant un combat, seules les jauges avancent   // pendant un dialogue ou l'arrivée, on ne bouge pas
     else updatePlayer(g, dt, input.keys, (tx, ty) => act(g, tx, ty));
     const wf = g.player.walkFrame; if (wf !== lastFrame && (wf === 1 || wf === 3)) audio.play('step'); lastFrame = wf;
-    tickTime(g, dt * 1000);
+    if (!timePaused(g.S)) tickTime(g, dt * 1000);   // 22/11 : le temps est en pause pendant la fête d'accueil
     wander(g, dt);
     updateWild(g, dt); // les monstres ne vivent que dans les Caverne sombre
     updateDedale(g, dt);   // lot 30b : dédale profond (arbres, marmottes)
@@ -350,6 +352,7 @@ function loop(now) {
     rainBoost(g, dt);
     lerpOthers(g.others, dt);
     for (const id in g.npcs) { const n = g.npcs[id]; placeNPC(n, g.S, OUT_FROM, OUT_TO); if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
+    fetePlace(g) || manuAtRanch(g);   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
     mp && mp.tick(now);
     for (const k in g.S.objs) { const o = g.S.objs[k]; if (o.shake > 0) o.shake -= dt; }
     if (g.S.scene === 'dedale' && g.S.dedale) for (const k in g.S.dedale.trees) { const o = g.S.dedale.trees[k]; if (o.shake > 0) o.shake -= dt; }   // lot 30b
@@ -357,7 +360,7 @@ function loop(now) {
     renderer.updateParticles(dt);
     renderer.render(now);
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) etalTick(g); yvanGift(g); } hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

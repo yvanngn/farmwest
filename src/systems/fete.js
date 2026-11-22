@@ -1,0 +1,151 @@
+// 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire. Logique pure (g.rnd, pas de DOM).
+// - Quête « Se présenter au Maire » : le premier soir (dès 18 h), le héros est invité au ranch. Tant qu'il n'y est pas allé,
+//   il refuse d'aller ailleurs que vers le ranch (et de dormir) : « il faut que j'aille me présenter ».
+// - À minuit, s'il n'y est toujours pas, le Maire vient le chercher et l'emmène au ranch.
+// - En arrivant au ranch le soir : banderole « Bienvenue <nom> », tous les habitants sont là, des tables de nourriture,
+//   un petit concert (guitare, banjo, caisse). Le temps est en pause pendant la fête et reprend dès qu'on quitte le ranch.
+// - On peut manger aux tables, emporter 3 plats au plus, et jouer au chifoumi avec certains habitants (petit cadeau si on gagne).
+import { SCENES } from '../world/scenes.js';
+import { ITEMS } from '../data/items.js';
+import { add } from './inventory.js';
+import { FETE } from '../data/npcs.js';
+
+export const FETE_FROM = 1080, FETE_FORCE = 1440;      // 18 h : invitation ; minuit : le Maire vient nous chercher
+export const TAKE_MAX = 3;                             // plats à emporter, au plus
+export const ARRIVE = { x: 15.5, y: 1.8 };   // (les tables et la scène sont juste au sud de l'entrée)             // entrée nord du ranch (arrivée depuis le rond-point)
+export const BANNER = { x: 13, y: 2.4, w: 6 };         // banderole au-dessus du chemin d'entrée (l'enclos des chevaux reste au sud)
+// Tables de nourriture (coin haut-gauche, en cases ; 3 × 1) et leurs plats.
+export const TABLES = [
+  { x: 10, y: 5, w: 3, menu: ['bread', 'croissant', 'confiture_mures'] },
+  { x: 17, y: 3, w: 3, menu: ['ragout', 'confiture_baies', 'carrot'] },
+  { x: 17, y: 5, w: 3, menu: ['croissant', 'ragout', 'tisane'] }
+];
+// La scène du concert et ses musiciens (💡 Harry à la guitare, Rouky au banjo, Ed à la caisse).
+export const STAGE = { x: 18, y: 8.6, w: 4 };
+export const MUSICIANS = { harry: 'guitare', rouky: 'banjo', ed: 'caisse' };
+export const SPOTS = {   // où se tient chacun pendant la fête (en cases), entre la maison et la grange
+  chef: { x: 15.5, y: 4.2, dir: 1 }, harry: { x: 18.6, y: 8.4, dir: 0 }, rouky: { x: 19.9, y: 8.4, dir: 0 }, ed: { x: 21.2, y: 8.4, dir: 0 },
+  luna: { x: 13.6, y: 4.4, dir: 3 }, hailey: { x: 13.4, y: 6.6, dir: 2 }, jade: { x: 16.6, y: 7.0, dir: 0 }, suzie: { x: 10.6, y: 7.2, dir: 1 },
+  cuistot: { x: 9.6, y: 4.6, dir: 3 }, igor: { x: 20.8, y: 4.4, dir: 2 }, myst: { x: 24.6, y: 8.6, dir: 2 }, franck: { x: 8.2, y: 7.6, dir: 3 },
+  mineur: { x: 18.2, y: 6.8, dir: 1 }
+};   // (Golgolas, l'ermite caché, ne vient pas : on le découvre plus tard)
+export const CHIFOUMI = ['luna', 'jade', 'hailey', 'igor', 'cuistot'];   // 💡 ceux qui jouent au chifoumi
+export const GIFTS = ['croissant', 'confiture_baies', 'confiture_mures', 'tisane', 'bread', 'egg'];   // 💡 petits cadeaux
+export const HANDS = ['✊ Pierre', '✋ Feuille', '✌️ Ciseaux'];
+
+export const feteQ = S => ((S.quests ||= {}).fete ||= {});
+export const introDone = S => !S.intro || S.intro.step === 'done';
+export const feteDone = S => !!feteQ(S).done;
+export const feteOn = S => !!feteQ(S).on;
+// Invitation en cours : intro finie, fête pas encore faite, à partir de 18 h (ou dès qu'elle a commencé à être annoncée).
+export const feteDue = S => introDone(S) && !feteDone(S) && (S.minute >= FETE_FROM || !!feteQ(S).invited);
+export const timePaused = S => feteOn(S) && (S.scene === 'ranch' || S.scene === 'ranch_maison');
+
+// Distance (en nombre de passages) de chaque lieu jusqu'au ranch : sert à savoir si l'on va « vers le ranch ».
+const DIST = (() => {
+  const adj = {}, link = (a, b) => { (adj[a] ||= new Set()).add(b); };
+  for (const k in SCENES) for (const d of SCENES[k].doors || []) { let to = d.to; if (!to) continue; if (to === 'lot') to = 'farm'; if (to.startsWith('edge:')) continue; link(to, k); }
+  link('place', 'farm');   // la ferme sort au sud sur la place (voir FARM_LINKS)
+  const dist = { ranch: 0 }, q = ['ranch'];
+  while (q.length) { const a = q.shift(); for (const b of adj[a] || []) if (dist[b] == null) { dist[b] = dist[a] + 1; q.push(b); } }
+  return dist;
+})();
+export const distToRanch = sc => DIST[sc === 'lot' ? 'farm' : sc] ?? 99;
+// Le héros peut-il aller de « from » à « to » ? Pendant l'invitation, seulement en se rapprochant du ranch.
+export function feteAllows(S, from, to) {
+  if (!feteDue(S) || feteOn(S)) return true;
+  if (to === 'ranch') return true;
+  return distToRanch(to) < distToRanch(from);
+}
+const think = (g, lines) => g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines });
+export function feteRefuse(g) { think(g, [FETE.refuse[(g.rnd() * FETE.refuse.length) | 0]]); g.bus.emit('sfx', 'denied'); return 'fete'; }
+const sayManu = (g, lines, onEnd) => { const n = g.npcs && g.npcs.chef; g.bus.emit('say', { name: n ? n.name : 'Manuel', title: 'Maire', color: n ? n.color : '#e8c26a', voice: n && n.voice, lines, onEnd }); };
+
+// Appelé souvent (HUD). Renvoie ce qui s'est passé.
+export function feteTick(g) {
+  const S = g.S, q = feteQ(S);
+  if (!introDone(S) || q.done) return null;
+  if (S.scene === 'ranch' && !q.on && feteDue(S)) return startFete(g);
+  if (q.on && S.scene !== 'ranch' && S.scene !== 'ranch_maison') return endFete(g);
+  if (!q.on && feteDue(S) && !q.invited) {   // 18 h : l'invitation
+    q.invited = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête : Se présenter au Maire');
+    think(g, FETE.invite); return 'invite';
+  }
+  if (!q.on && q.invited && S.minute >= FETE_FORCE && !g.cutscene) return fetchHero(g);   // minuit (les minutes continuent après 24 h : 1440 = minuit)
+  return null;
+}
+// Minuit : le Maire vient chercher le héros et l'emmène au ranch.
+export function fetchHero(g) {
+  g.cutscene = true; g.player && (g.player.target = null);
+  sayManu(g, FETE.fetch, () => { g.cutscene = false; g.enterScene && g.enterScene('ranch', ARRIVE); g.bus.emit('fade'); startFete(g); });
+  return 'fetch';
+}
+export function startFete(g) {
+  const S = g.S, q = feteQ(S);
+  if (q.on) return 'on';
+  q.on = true; q.invited = true; q.taken ||= 0; q.won ||= []; q.ate ||= 0; q.met ||= [];
+  g.bus.emit('sfx', 'levelup');
+  sayManu(g, FETE.welcome.map(l => l.replace('{nom}', S.name || 'l’ami')));
+  return 'start';
+}
+export function endFete(g) {
+  const S = g.S, q = feteQ(S);
+  q.on = false; q.done = true;
+  g.bus.emit('toast', '🎉 Quête terminée : Se présenter au Maire. Le temps reprend son cours.');
+  return 'end';
+}
+
+// Les habitants à la fête : chacun à sa place (appelé après le placement habituel).
+export function fetePlace(g) {
+  const S = g.S; if (!feteOn(S)) return false;
+  for (const id in g.npcs) { const n = g.npcs[id], p = SPOTS[id]; if (!p) continue; n.scene = 'ranch'; n.x = p.x; n.y = p.y; n.dir = p.dir; n.walking = false; n.sleeping = false; }
+  return true;
+}
+export const tableAt = (S, tx, ty) => feteOn(S) && S.scene === 'ranch' ? TABLES.find(t => ty === t.y && tx >= t.x && tx < t.x + t.w) || null : null;
+
+// Une table : manger un plat (énergie) ou en emporter un (3 au plus).
+export function useTable(g, t) {
+  const S = g.S, q = feteQ(S), left = TAKE_MAX - (q.taken || 0);
+  const dish = () => t.menu[(g.rnd() * t.menu.length) | 0];
+  const choices = ['🍽️ Manger un morceau', left > 0 ? `🧺 Emporter un plat (${left} restant${left > 1 ? 's' : ''})` : '🧺 Emporter (tu as déjà pris 3 plats)', 'Rien.'];
+  g.bus.emit('say', { name: 'Buffet', color: '#e8c26a', lines: [`Sur la table : ${t.menu.map(id => ITEMS[id].i + ' ' + ITEMS[id].n).join(', ')}.`], choices, onChoose: i => {
+    if (i === 0) return eat(g, dish());
+    if (i === 1) return take(g, dish());
+  } });
+  return 'table';
+}
+export function eat(g, id) {
+  const S = g.S, it = ITEMS[id], e = (it.eat && it.eat.e) || 10;
+  S.energy = Math.min(S.maxE, S.energy + e); feteQ(S).ate = (feteQ(S).ate || 0) + 1;
+  g.bus.emit('sfx', 'collect'); g.bus.emit('toast', `${it.i} ${it.n} : +${e} ⚡`);
+  return e;
+}
+export function take(g, id) {
+  const q = feteQ(g.S);
+  if ((q.taken || 0) >= TAKE_MAX) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🧺 Tu as déjà emporté ${TAKE_MAX} plats : laisse-en pour les autres !`); return false; }
+  q.taken = (q.taken || 0) + 1; add(g, id, 1); g.bus.emit('inv');
+  g.bus.emit('toast', `🧺 Emporté : ${ITEMS[id].i} ${ITEMS[id].n} (${q.taken}/${TAKE_MAX})`);
+  return true;
+}
+
+// Chifoumi : le joueur choisit sa main (0 pierre, 1 feuille, 2 ciseaux) ; l'habitant tire la sienne.
+// 0 bat 2, 1 bat 0, 2 bat 1. Gagner rapporte un petit cadeau, une fois par habitant ; on peut rejouer après une égalité ou une défaite.
+export const beats = (a, b) => (a === 0 && b === 2) || (a === 1 && b === 0) || (a === 2 && b === 1);
+export const canChifoumi = (S, id) => feteOn(S) && CHIFOUMI.includes(id) && !(feteQ(S).won || []).includes(id);
+export function chifoumi(g, id, mine, say) {
+  const S = g.S, q = feteQ(S), theirs = (g.rnd() * 3) | 0;
+  const head = `Toi : ${HANDS[mine]} · ${g.npcs[id] ? g.npcs[id].name : ''} : ${HANDS[theirs]}.`;
+  if (mine === theirs) { say([head, FETE.chifoumi.egal]); return 'egal'; }
+  if (!beats(mine, theirs)) { say([head, FETE.chifoumi.perdu]); return 'perdu'; }
+  const gift = GIFTS[(g.rnd() * GIFTS.length) | 0];
+  (q.won ||= []).push(id); add(g, gift, 1); g.bus.emit('inv'); g.bus.emit('sfx', 'collect');
+  say([head, FETE.chifoumi.gagne.replace('{cadeau}', ITEMS[gift].i + ' ' + ITEMS[gift].n)]);
+  return 'gagne';
+}
+// Au début du jeu (tant que la fête n'a pas eu lieu), le Maire reste à son ranch au lieu d'aller en ville.
+export function manuAtRanch(g) {
+  const S = g.S, n = g.npcs && g.npcs.chef; if (!n || feteDone(S) || feteOn(S)) return false;
+  if (n.scene === 'none' || n.scene === n.home) return false;
+  n.scene = 'ranch'; n.x = 12.5; n.y = 7.4; n.walking = false; n.dir = 0;
+  return true;
+}

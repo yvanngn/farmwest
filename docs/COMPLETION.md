@@ -49,6 +49,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 ## Niveaux et zones
 - [ ] Niveau 3 (forêt) · [ ] niveau 5 (caverne) · [ ] niveau 10 (⏳ diligence)
 - [ ] Visiter chaque zone : gare · centre-ville · rond-point · zone résidentielle · ranch · fête foraine · cabane du pêcheur · port · forêt (coffre du labyrinthe) · montagne · caverne · clairière de Golgolas · carrière · carrière profonde
+- [ ] Aller à la fête d'accueil du Maire, le premier soir · gagner un chifoumi contre chacun des 5 joueurs
 
 ## Amitié (10 cœurs)
 - [ ] Myst · Luna · Franck · Hailey · Manu · Igor · Ed · Suzie · Jade · Remy · Harry · Rouky
