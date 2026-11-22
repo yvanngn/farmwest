@@ -10,7 +10,8 @@ PL = [
   dict(name='myst_v3', path='docs/sprites/myst-v3.jpg', H=44, flip=True, backfix={}),
   dict(name='jade_v3', path='docs/sprites/jade-v3.jpg', H=32, flip=False, backfix={}),   # enfant : même taille que l'ancienne Jade ; profil déjà vers la gauche
   dict(name='manu_v3', path='docs/sprites/manu-v3.jpg', H=44, flip=False, backfix={}),   # 22/11 : le maire ; profil déjà vers la gauche
-  dict(name='luna_v3', path='docs/sprites/luna-v3.jpg', H=44, flip=False, backfix={}),   # 22/11 : profil déjà vers la gauche ; quelques pixels blancs enfermés entre la queue de cheval et l'épaule retirés à la main après coup
+  dict(name='luna_v3', path='docs/sprites/luna-v3.jpg', H=44, flip=False, backfix={}, speck=21),   # 22/11 : profil déjà vers la gauche  ; speck : pixels blancs entre la queue de cheval et l'épaule
+  dict(name='hailey_v3', path='docs/sprites/hailey-v3.jpg', H=44, flip=False, backfix={}, pflip=(1, 2, 3)),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
 ]
 def defringe(c, n=3):   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
@@ -24,11 +25,14 @@ for d in PL:
     F, B, P = grid(os.path.join(ROOT, d['path']))[:3]
     B = [compose(B[d['backfix'][i]], c, .5) if i in d['backfix'] else c for i, c in enumerate(B)]
     if d['flip']: P = [c[:, ::-1].copy() for c in P]
+    P = [c[:, ::-1].copy() if i in d.get('pflip', ()) else c for i, c in enumerate(P)]   # 22/11 : cases de profil dessinées dans le mauvais sens
     rows = [[defringe(c) for c in r] for r in (F, B, P)]
     W = int(np.ceil(2 * max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r))) + 2; Hh = max(c.shape[0] for r in rows for c in r)
     sh = np.zeros((Hh * 3, W * 4, 4), 'uint8')
     for ri, r in enumerate(rows):
         for ci, c in enumerate(r): sh[ri * Hh:(ri + 1) * Hh, ci * W:(ci + 1) * W] = pad(c, W, Hh)
+    if d.get('speck'):   # 22/11 : pixels blancs enfermés (entre cheveux et épaule) sous la ligne des yeux → transparents
+        yy = np.arange(sh.shape[0]) % Hh; sh[(sh[..., :3].min(2) > 235) & (sh[..., 3] > 0) & (yy[:, None] >= d['speck']), 3] = 0
     Image.fromarray(sh).save(os.path.join(ROOT, f"assets/sprites/{d['name']}.png"))
     lines.append(f"  {d['name']}: {{ fw: {round(W * d['H'] / Hh)}, fh: {d['H']}, sw: {W}, sh: {Hh}, n: 4, url: '{to_url(sh)}' }}"); print(d['name'], W, Hh)
 p = os.path.join(ROOT, 'src/render/sheets.js'); js = open(p).read()

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.124** — 2026-11-22 19:55 — Hailey d'après sa planche Gemini ; Luna sans pixels blancs
 - **0.1.123** — 2026-11-22 19:50 — Luna d'après sa planche Gemini
 - **0.1.122** — 2026-11-22 19:42 — Manu (le maire) d'après sa planche Gemini
 - **0.1.121** — 2026-11-22 19:32 — Scène de l'étal avec Suzie, étal façon Hay Day, argent versé la nuit ; chemin de la carrière dégagé ; PNJ en pose neutre ; marche du héros à l'arrivée ; diligence mieux détourée
