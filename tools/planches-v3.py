@@ -13,13 +13,14 @@ PL = [
   dict(name='luna_v3', path='docs/sprites/luna-v3.jpg', H=44, flip=False, backfix={}, speck=21),   # 22/11 : profil déjà vers la gauche  ; speck : pixels blancs entre la queue de cheval et l'épaule
   dict(name='hailey_v3', path='docs/sprites/hailey-v3.jpg', H=44, flip=False, backfix={}, pflip=(1, 2, 3)),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
   dict(name='harry_v3', path='docs/sprites/harry-v3.jpg', H=46, flip=False, backfix={}, pflip=(1, 2, 3), speck=21),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
+  dict(name='remy_v3', path='docs/sprites/remy-v3.jpg', H=44, flip=False, backfix={}, keep=228),   # 22/11 : le cuistot ; profil déjà vers la gauche ; keep : son tablier blanc n'est pas rongé
 ]
-def defringe(c, n=3):   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
+def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
     c = c.copy()
     for _ in range(n):
         a = c[..., 3] > 0; rgb = c[..., :3].astype(int); edge = a & ndimage.binary_dilation(~a)
-        grey = (rgb.max(2) - rgb.min(2) < 30) & (rgb.mean(2) > 120); c[edge & grey, 3] = 0
+        grey = (rgb.max(2) - rgb.min(2) < 30) & (rgb.mean(2) > 120) & (rgb.min(2) < keep); c[edge & grey, 3] = 0
     return c
 lines = []
 for d in PL:
@@ -27,7 +28,7 @@ for d in PL:
     B = [compose(B[d['backfix'][i]], c, .5) if i in d['backfix'] else c for i, c in enumerate(B)]
     if d['flip']: P = [c[:, ::-1].copy() for c in P]
     P = [c[:, ::-1].copy() if i in d.get('pflip', ()) else c for i, c in enumerate(P)]   # 22/11 : cases de profil dessinées dans le mauvais sens
-    rows = [[defringe(c) for c in r] for r in (F, B, P)]
+    rows = [[defringe(c, keep=d.get('keep', 999)) for c in r] for r in (F, B, P)]
     W = int(np.ceil(2 * max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r))) + 2; Hh = max(c.shape[0] for r in rows for c in r)
     sh = np.zeros((Hh * 3, W * 4, 4), 'uint8')
     for ri, r in enumerate(rows):

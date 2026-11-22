@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.127** — 2026-11-22 22:46 — Remy d'après sa planche Gemini
 - **0.1.126** — 2026-11-22 19:58 — Harry d'après sa planche Gemini
 - **0.1.125** — 2026-11-22 19:58 — Portraits des liens d'après les planches des habitants
 - **0.1.124** — 2026-11-22 19:55 — Hailey d'après sa planche Gemini ; Luna sans pixels blancs
