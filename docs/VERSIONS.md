@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.132** — 2026-11-22 23:42 — Fête d'accueil chez le Maire le premier soir ; audit du début
 - **0.1.131** — 2026-11-22 23:20 — Suzie d'après sa planche Gemini ; Igor corrigé
 - **0.1.130** — 2026-11-22 23:14 — Igor d'après sa planche Gemini
 - **0.1.129** — 2026-11-22 23:09 — Ed d'après sa planche Gemini

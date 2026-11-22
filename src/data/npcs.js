@@ -57,7 +57,7 @@ export const LUNA = {
   already: "Tu m'as déjà fait un cadeau aujourd'hui !",
   night: "Il est tard… on se voit demain ?"
 };
-// Manuel, dit Manu, le Maire (décrit par l'utilisateur ; « chef du village » avant Farmwest). Son ranch est au sud du rond-point.
+// Manuel, dit Manu, le Maire (décrit par l'utilisateur ; « chef du village » avant Farmwest). Son ranch est à l'est du rond-point.
 // : il raconte qu'il a été élu à l'unanimité et qu'il aime
 // ses villageois. En secret, il fait payer cher les impôts et en profite pour passer du bon temps et partir
 // en vacances ; les gens croient qu'il travaille dur pour eux. Une enquête sur lui viendra plus tard.
@@ -508,3 +508,39 @@ export const MINEUR = {
   chat: ["Les allées sont larges : on s'y perd quand même.", "Il y a des coins où les filons sont plus nombreux. Cherche les grandes salles."], questions: []
 };
 NPCS.cuistot = CUISTOT; NPCS.harry = HARRY; NPCS.rouky = ROUKY; NPCS.golgolas = GOLGOLAS; NPCS.mineur = MINEUR;
+
+// 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire, le premier soir.
+export const FETE = {
+  invite: ["18 h… Le Maire m'a fait dire qu'il m'attendait ce soir à son ranch, à l'est du rond-point.", "Je ferais bien d'aller me présenter. Ce serait mal vu de ne pas y aller."],
+  refuse: ["Non, il faut d'abord que j'aille me présenter au Maire, à son ranch.", "Le Maire m'attend au ranch. Je verrai ça plus tard.", "Pas maintenant : je dois aller me présenter au Maire, à l'est du rond-point."],
+  sleep: ["Dormir maintenant ? Le Maire m'attend au ranch… Je dois d'abord aller me présenter."],
+  fetch: ["Ah, te voilà enfin ! Il est minuit passé, tout le monde t'attend !", "Allez, suis-moi au ranch. On ne fait pas attendre une fête donnée en ton honneur !"],
+  welcome: [
+    "Bienvenue, bienvenue, {nom} ! Moi, c'est Manuel, le Maire. Tout le monde m'appelle Manu.",
+    "J'ai invité tout Farmwest pour t'accueillir : il y a à manger sur les tables, de la musique… Fais comme chez toi !",
+    "Va donc saluer les habitants, ils sont tous là. Et ne te gêne pas pour emporter un petit quelque chose du buffet, trois plats au plus.",
+    "Ce soir, on ne regarde pas l'heure : la fête dure tant que tu restes au ranch."
+  ],
+  chifoumi: {
+    ask: "Une partie de chifoumi ? Si tu gagnes, je t'offre un petit quelque chose.",
+    egal: "Égalité ! On recommence ?",
+    perdu: "Perdu ! Tu peux retenter ta chance quand tu veux.",
+    gagne: "Bien joué ! Tiens, c'est pour toi : {cadeau}."
+  },
+  // ce que chacun dit à la fête (on fait connaissance)
+  lines: {
+    chef: "Profite, profite ! Ce soir, tout est offert par la mairie.",
+    luna: "Salut ! Moi, c'est Luna. Je retape une petite maison pas loin, et un jour j'aurai ma ferme à moi aussi. On sera presque voisines !",
+    hailey: "Bonsoir ! Je suis Hailey, l'infirmière, tout juste diplômée. Si tu tombes de fatigue au milieu de la nuit, c'est chez moi qu'on t'amènera… alors couche-toi tôt !",
+    jade: "Tu es la personne nouvelle ? Moi, c'est Jade ! Mon papa, c'est Ed, et ma maman, c'est Suzie. Tu sais jouer au chifoumi ?",
+    suzie: "Contente de te revoir ! Goûte ma confiture de mûres, sur la table : c'est la même que celle de l'étal.",
+    cuistot: "Remy Gusto, cuistot du restaurant. Le ragoût, c'est moi. Dis-moi s'il te plaît, je veux un avis honnête.",
+    igor: "Igor, le forgeron. Si un jour tes outils te lâchent, passe à la forge.",
+    harry: "Harry Fordson, charpentier ! Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.",
+    rouky: "Rouky. Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.",
+    ed: "Ed, du saloon. Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.",
+    myst: "Tu t'en sors ? Je ne suis pas trop fêtes, mais je ne voulais pas manquer ton arrivée.",
+    franck: "… Bonsoir. Franck. Je ne sors pas beaucoup. Le Maire a insisté.",
+    mineur: "Simplet, le mineur ! Enchanté ! La carrière, au nord de ta ferme, j'y passe mes journées. Il y a un mystère là-dedans, j'en suis sûr."
+  }
+};

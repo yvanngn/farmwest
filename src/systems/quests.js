@@ -25,6 +25,15 @@ export const QUESTS = {
       { id: 'grange', t: 'Rafistoler la grange (100 bois et 60 pierres) et y trouver la pelle, pour bêcher et planter', done: S => !!S.tools?.shovel }
     ]
   },
+  // 22/11 : le premier soir, la fête d'accueil chez le Maire
+  fete: {
+    n: 'Se présenter au Maire', i: '🎉', main: true, unlock: S => !!S.quests?.fete?.invited,
+    steps: [
+      { id: 'aller', t: 'Ce soir, aller au ranch du Maire, à l’est du rond-point (au sud de la ferme, par la place)', done: S => !!S.quests?.fete?.on || !!S.quests?.fete?.done },
+      { id: 'saluer', t: 'Faire connaissance avec les habitants (au moins 5)', done: S => (S.quests?.fete?.met || []).length >= 5 || !!S.quests?.fete?.done },
+      { id: 'partir', t: 'Quitter le ranch quand tu veux : le temps reprendra', done: S => !!S.quests?.fete?.done }
+    ]
+  },
   // 18/11 : le courrier des graines (le lendemain de la pelle) lance le premier champ
   champ: {
     n: 'Le premier champ', i: '🌾', main: true, unlock: S => !!S.mail?.seedsRead,

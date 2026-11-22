@@ -3,7 +3,8 @@ import { minerTalk } from './bigrock.js';
 import { roukyTalk } from './rouky.js';
 import { golgolasTalk } from './golgolas.js';
 import { craftRequest, craftReady, deliverCraft, craftLabel } from './craftquests.js';
-import { CRAFT_LINES } from '../data/npcs.js';
+import { CRAFT_LINES, FETE } from '../data/npcs.js';
+import { feteOn, feteQ, canChifoumi, chifoumi, HANDS } from './fete.js';
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. Une discussion et un cadeau par jour.
 export const POINTS_PER_HEART = 250;
@@ -51,6 +52,7 @@ export function talk(g, id) {
   if (id === 'mineur' && minerTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 29
   if (id === 'rouky' && roukyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 12 : la canne de Rouky
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)
+  if (feteOn(g.S) && n.scene === 'ranch' && FETE.lines[id]) return feteTalk(g, id, n, r, say);   // 22/11 : à la fête d'accueil, on fait connaissance
   if (r.talked) { g.bus.emit('toast', `💬 Tu as déjà parlé à ${n.name} aujourd’hui. Reviens demain !`); return 'already'; }   // 19/11 : une discussion par jour (hors quête spéciale)
   // une question de temps en temps (1 discussion sur 3), une seule fois chacune
   const q = !r.talked && r.talks % 3 === 2 && (n.questions || []).find(x => !r.asked.includes(x.id) && x.h <= hearts(r));
@@ -239,4 +241,15 @@ export function npcPose(n, now, talkingTo = null) {
   n._lx = n.x; n._ly = n.y; if (moved) n._mt = now;
   if (talkingTo === n.id || !n.walking || now - (n._mt ?? -1e9) > 150) return 0;
   return 1 + ((now / 85 | 0) % 8);
+}
+
+// 22/11 : à la fête, chaque habitant se présente (amitié comme une discussion du jour) ; certains proposent un chifoumi.
+export function feteTalk(g, id, n, r, say) {
+  const q = feteQ(g.S); (q.met ||= []);
+  if (!q.met.includes(id)) { q.met.push(id); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } }
+  const play = canChifoumi(g.S, id);
+  const lines = [FETE.lines[id]];
+  if (!play) { say(lines); return 'fete'; }
+  say(lines, { choices: ['✊ Un chifoumi ?', 'Rien.'], onChoose: i => { if (i === 0) say([FETE.chifoumi.ask], { choices: [...HANDS], onChoose: k => chifoumi(g, id, k, say) }); } });
+  return 'fete';
 }

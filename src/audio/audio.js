@@ -17,6 +17,9 @@ const TRACKS = {
     mel: [24, null, null, 19, 21, null, 19, null, 16, null, null, null, 14, null, 16, null, 19, null, null, 16, 14, null, 12, null, 14, null, null, null, null, null, null, null] },
   night: { bpm: 66, steps: 32, roots: [-3, 5, 0, 7], inst: 'bell', minor: true,
     mel: [21, null, 16, null, 19, null, null, null, 17, null, 12, null, 16, null, null, null, 16, null, 12, null, 14, null, null, 16, 19, null, null, null, null, null, null, null] },
+  // 22/11 : la fête d'accueil — air de bluegrass enlevé (banjo pincé au galop, guitare, caisse)
+  fete: { bpm: 138, steps: 32, roots: [0, 5, 7, 0], inst: 'twang', gallop: true,
+    mel: [12, 14, 16, null, 19, null, 16, 14, 12, null, 16, null, 19, 21, 19, null, 17, null, 21, null, 19, 17, 16, 14, 12, 14, 16, 19, 12, null, null, null] },
   rain: { bpm: 74, steps: 32, roots: [2, 7, 0, -3], inst: 'epiano', minor: true,
     mel: [null, null, 17, null, 16, null, 14, null, 12, null, null, null, null, null, null, null, null, null, 19, null, 17, null, 16, null, 14, null, null, null, null, null, null, null] }
 };
@@ -138,7 +141,7 @@ export function createAudio(g, storage) {
     if (m != null) inst[tr.inst](t, hz(m + F.key), v, out);
     const arp = F.arp.map(x => x === 'third' ? third : x), a = arp[(i >> 1) % arp.length];
     if (tr.gallop) { if (i % 4 === 2) inst.bass(t, hz(root - 17), 0.7, out); if (i % 2 === 1) inst.pluck(t, hz(root + a), 0.25 * v, out); }   // rythme au galop (« boum-tchic »)
-    else if ((name === 'day' || name === 'title') && i % 2 === 1 && i % 8 !== 7) inst.pluck(t, hz(root + 12 + a), 0.35 * v, out);
+    else if ((name === 'day' || name === 'title' || name === 'fete') && i % 2 === 1 && i % 8 !== 7) inst.pluck(t, hz(root + 12 + a), 0.35 * v, out);
     else if (i % 4 === 2 && ph >= 2) inst.pluck(t, hz(root + 12 + a), 0.18 * v, out);   // les musiques calmes gagnent un arpège doux à partir de la 3e phrase
   }
   function tick() {
