@@ -237,7 +237,7 @@ export const HAILEY = {
 // apprendre à faire des armes. Il traîne dans le quartier (sa quête du bijou a été retirée le 17/11).
 export const IGOR = {
   id: 'igor', name: 'Igor', de: 'de lui', color: '#e0884a', voice: 'voiceChef',
-  look: { planche: 'igor_v2', folk: 'igor', body: 'h', bottom: 'pant', skin: '#d9a07a', bald: true, hat: 'bandeau', beard: '#4a4048', shirt: '#8a8a8a', tank: true, muscle: true, apron: '#7a4a2a', gloves: '#3a2a20', pants: '#5a4a3a', shoes: '#3a2a20', tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
+  look: { planche: 'igor_v3', folk: 'igor', body: 'h', bottom: 'pant', skin: '#d9a07a', bald: true, hat: 'bandeau', beard: '#4a4048', shirt: '#8a8a8a', tank: true, muscle: true, apron: '#7a4a2a', gloves: '#3a2a20', pants: '#5a4a3a', shoes: '#3a2a20', tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: null, dayScene: 'quartier', day: { x: 18.5, y: 13.5 },   // il traîne dans la ruelle du quartier 💡
   traits: ['Forgeron', 'Ancien sportif de haut niveau', 'Cheville abîmée', 'Fait de bons outils', 'Rêve de forger des armes'],
   taste: { adore: [], aime: ['copper_ore', 'iron_ore'], naime: ['berry'], deteste: [] },   // 💡 un forgeron aime le minerai
