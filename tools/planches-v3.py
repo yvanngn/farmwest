@@ -14,6 +14,7 @@ PL = [
   dict(name='hailey_v3', path='docs/sprites/hailey-v3.jpg', H=44, flip=False, backfix={}, pflip=(1, 2, 3)),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
   dict(name='harry_v3', path='docs/sprites/harry-v3.jpg', H=46, flip=False, backfix={}, pflip=(1, 2, 3), speck=21),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
   dict(name='remy_v3', path='docs/sprites/remy-v3.jpg', H=44, flip=False, backfix={}, keep=228),   # 22/11 : le cuistot ; profil déjà vers la gauche ; keep : son tablier blanc n'est pas rongé
+  dict(name='ed_v3', path='docs/sprites/ed-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,), keep=228, untowel=(150, 150, 150)),   # 22/11 : profil case 4 tournée vers la droite → retournée ; torchon (présent sur une case sur deux) retiré
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
@@ -29,6 +30,14 @@ for d in PL:
     if d['flip']: P = [c[:, ::-1].copy() for c in P]
     P = [c[:, ::-1].copy() if i in d.get('pflip', ()) else c for i, c in enumerate(P)]   # 22/11 : cases de profil dessinées dans le mauvais sens
     rows = [[defringe(c, keep=d.get('keep', 999)) for c in r] for r in (F, B, P)]
+    if d.get('untowel'):   # 22/11 : Gemini n'a dessiné le torchon blanc que sur certaines cases (il clignotait) → retiré partout, repeint de la couleur de la chemise
+        def untowel(c):
+            c = c.copy(); rgb = c[..., :3].astype(int); a = c[..., 3] > 0; h = c.shape[0]
+            wt = a & (rgb.min(2) > 185); wt[:int(h * .3)] = False; wt[int(h * .7):] = False
+            shirt = a & (np.abs(rgb - np.array(d['untowel'])).sum(2) < 60)
+            if shirt.any(): c[wt, :3] = np.median(c[shirt][:, :3], 0).astype('uint8')
+            return c
+        rows = [[untowel(c) for c in r] for r in rows]
     W = int(np.ceil(2 * max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r))) + 2; Hh = max(c.shape[0] for r in rows for c in r)
     sh = np.zeros((Hh * 3, W * 4, 4), 'uint8')
     for ri, r in enumerate(rows):
