@@ -3,7 +3,8 @@ import { minerTalk } from './bigrock.js';
 import { roukyTalk } from './rouky.js';
 import { golgolasTalk } from './golgolas.js';
 import { craftRequest, craftReady, deliverCraft, craftLabel } from './craftquests.js';
-import { CRAFT_LINES, FETE } from '../data/npcs.js';
+import { CRAFT_LINES, FETE, FRANCK_JEU } from '../data/npcs.js';
+import { franckSaloonTalk } from './saloon.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. Une discussion et un cadeau par jour.
@@ -52,7 +53,8 @@ export function talk(g, id) {
   if (id === 'mineur' && minerTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 29
   if (id === 'rouky' && roukyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 12 : la canne de Rouky
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)
-  if (feteOn(g.S) && n.scene === 'ranch' && FETE.lines[id]) return feteTalk(g, id, n, r, say);   // 22/11 : à la fête d'accueil, on fait connaissance
+  if (feteOn(g.S) && n.scene === 'ranch' && FETE.lines[id]) return feteTalk(g, id, n, r, say);
+  if (id === 'franck' && n.scene === 'bar') { const first = !r.talked; if (first) { r.points += 20; r.talked = true; r.talks++; } return franckSaloonTalk(g, n, say, first ? null : FRANCK_JEU.salut); }   // 23/11 : à la table de jeu du saloon   // 22/11 : à la fête d'accueil, on fait connaissance
   if (r.talked) { g.bus.emit('toast', `💬 Tu as déjà parlé à ${n.name} aujourd’hui. Reviens demain !`); return 'already'; }   // 19/11 : une discussion par jour (hors quête spéciale)
   // une question de temps en temps (1 discussion sur 3), une seule fois chacune
   const q = !r.talked && r.talks % 3 === 2 && (n.questions || []).find(x => !r.asked.includes(x.id) && x.h <= hearts(r));
@@ -183,8 +185,7 @@ export function placeMyst(n, S) {
   n.sleeping = false;
   const step = S.intro && S.intro.step;
   if (step && step !== 'done') {   // Farmwest : sur le quai de la gare, puis assis dans la diligence (on ne le voit pas)
-    n.walking = false; if (step === 'train' || step === 'descente' || step === 'myst') {   // (il reste sur le quai pendant que le héros descend du train)
-      n.scene = 'gare'; n.x = 4.5; n.y = 5.8; n.dir = 0; } else n.scene = 'none';
+    n.walking = false; n.scene = 'none';   // 23/11 : c'est le Maire qui attend sur le quai (Myst n'aime pas trop sortir)
     return;
   }
   if (st === 'sleep' || st === 'wait' || st === 'talk') {   // il attend le joueur sur le quai
@@ -207,7 +208,7 @@ export function placeMyst(n, S) {
 // Accueil de Myst : il parle une fois, montre le plan, puis repart.
 export function mystTick(g) {
   const S = g.S, n = g.npcs.myst;
-  if (!n || !S.intro || S.intro.myst !== 'talk' || g.mystSaid || (S.scene || 'farm') !== 'farm') return false;
+  if (!n || !n.arrival || !S.intro || S.intro.myst !== 'talk' || g.mystSaid || (S.scene || 'farm') !== 'farm') return false;
   g.mystSaid = true;
   const r = S.social.myst; if (r) r.metAt = S.day;
   g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.arrival, onEnd: () => { S.intro.myst = 'leaving'; g.bus.emit('showMap'); } });

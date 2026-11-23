@@ -105,6 +105,9 @@ export function buildInterior(name, S = {}) {
     G: ([x, y, w, h]) => { R(x + 2, y + 2, w - 4, h - 4, '#6e4a2e'); R(x + 4, y + 4, w - 8, h - 8, '#7d5636'); for (const [a, b] of [[6, 6], [w - 14, 9], [12, h - 10]]) { R(x + a, y + b, 6, 2, '#8f6642'); R(x + a + 1, y + b, 3, 1, '#a07650'); } },
     Y: ([x, y, w, h]) => { R(x + 1, y + 3, w - 2, h - 4, '#c9a330'); R(x + 1, y + 3, w - 2, 3, '#f5dd7a'); for (let k = x + 2; k < x + w - 2; k += 3) R(k, y + 6, 1, h - 8, '#a8862a'); R(x + 1, y + h - 2, w - 2, 1, '#7a5f1e'); },
     m: bedC, n: bedC,
+    // 23/11 : clinique — chaises de la salle d'attente (u) et bureau de Hailey (q : plateau, dossiers, lampe)
+    u: ([x, y, w, h]) => { for (let k = 0; k < w; k += T) { R(x + k + 2, y + 3, T - 4, 7, '#5aa8a0'); R(x + k + 2, y + 3, T - 4, 2, '#7cc8c0'); R(x + k + 2, y + 10, T - 4, 2, '#3a6a64'); R(x + k + 3, y + 12, 2, h - 13, '#6a7472'); R(x + k + T - 5, y + 12, 2, h - 13, '#6a7472'); } },
+    q: ([x, y, w, h]) => { R(x, y + 3, w, h - 5, '#8a5a32'); R(x, y + 3, w, 3, '#b07a48'); R(x + 3, y + 1, 7, 5, '#f4efe4'); R(x + 4, y + 2, 5, 1, '#9aa8a4'); R(x + w - 9, y, 2, 6, '#3a4a48'); R(x + w - 11, y - 1, 6, 3, '#e8c26a'); R(x + 2, y + h - 2, 3, 2, '#5a3a22'); R(x + w - 5, y + h - 2, 3, 2, '#5a3a22'); },
     O: ([x, y, w, h]) => {   // four du restaurant : en panne (froid, fissuré, fumée grise) ou réparé (feu qui brille)
       const ok = !!(S.resto && S.resto.oven);
       R(x + 1, y + 1, w - 2, h - 1, '#5a4a44'); R(x + 1, y + 1, w - 2, 2, '#7a6a64'); R(x + 3, y + 5, w - 6, 8, ok ? '#e8702a' : '#1e1a1a');
@@ -152,13 +155,23 @@ function drawSaloon(R, g) {
   for (const [x, c] of [[bx + 10, '#e8c26a'], [bx + 40, '#c84a4a'], [bx + 70, '#e8e0c8']]) { R(x, by - 1, 3, 4, c); R(x, by - 1, 3, 1, '#fff6e0'); }   // verres
   for (let k = 0; k < 6; k++) { const x = bx + 6 + k * t; R(x, by + t + 3, 5, 4, '#8a3a2a'); R(x + 2, by + t + 7, 1, 4, '#3a2a20'); }   // tabourets
   // tables rondes et chaises
-  for (const [tx, ty] of [[2, 6], [7, 6], [2, 8], [7, 8]]) {
+  for (const [tx, ty] of [[2, 6], [7, 6], [2, 8]]) {   // 23/11 : la 4e table devient la table de jeu
     const cx = tx * t + t, cy = ty * t + 8;
     for (const [ox, oy] of [[-14, 0], [14, 0]]) { R(cx + ox - 3, cy + oy - 2, 6, 6, '#6b4226'); R(cx + ox - 3, cy + oy - 6, 6, 4, '#835330'); }
     g.fillStyle = 'rgba(30,15,5,.25)'; g.beginPath(); g.ellipse(cx, cy + 6, 11, 3, 0, 0, 7); g.fill();
     g.fillStyle = '#8a5a32'; g.beginPath(); g.ellipse(cx, cy, 11, 6, 0, 0, 7); g.fill(); g.fillStyle = '#b07a48'; g.beginPath(); g.ellipse(cx, cy - 1, 10, 4.5, 0, 0, 7); g.fill();
     R(cx - 1, cy + 5, 2, 4, '#4a2c18'); R(cx - 4, cy - 3, 3, 3, '#e8c26a'); R(cx + 2, cy - 2, 4, 2, '#f4ead2'); R(cx + 3, cy - 3, 2, 1, '#c84a4a');   // verre, cartes
   }
+  // 23/11 : table de jeu (tapis vert, cartes, jetons) et porte de la cuisine (fermée, écriteau)
+  { const x = 7 * t, y = 8 * t, w = 2 * t;
+    sh(x + 2, y + t - 1, w, 3);
+    R(x, y + 2, w, t - 2, '#5a3a22'); R(x + 2, y + 3, w - 4, t - 6, '#2f6a3a'); R(x + 3, y + 4, w - 6, t - 8, '#3a8048');
+    for (const [cx, cy, c] of [[x + 6, y + 6, '#f4ead2'], [x + 10, y + 7, '#f4ead2'], [x + 20, y + 6, '#f4ead2']]) { R(cx, cy, 4, 6, c); R(cx + 1, cy + 1, 2, 1, '#c84a4a'); }
+    for (const [cx, cy, c] of [[x + 15, y + 9, '#c84a4a'], [x + 17, y + 8, '#3a6ab0'], [x + 25, y + 9, '#e8c26a']]) { R(cx, cy, 3, 2, c); R(cx, cy, 3, 1, '#fff6e0'); }
+    for (const [ox, oy] of [[x - 4, y + 6], [x + w + 1, y + 6]]) { R(ox, oy, 4, 6, '#6b4226'); R(ox, oy - 4, 4, 4, '#835330'); } }
+  { const x = 13 * t, y = t;
+    R(x + 1, y - 4, t - 2, t + 3, '#5a3a22'); R(x + 3, y - 2, t - 6, t, '#835330'); R(x + 3, y + 4, t - 6, 1, '#5a3a22'); R(x + t - 6, y + 4, 2, 2, '#e8c26a');
+    R(x + 2, y - 8, t - 4, 5, '#e8dcc0'); R(x + 4, y - 7, t - 8, 1, '#3a2a20'); R(x + 4, y - 5, t - 10, 1, '#3a2a20'); }
   // toilettes : cabane en planches, porte à lune, écriteau
   const wx = 12 * t, wy = 7 * t;
   sh(wx + 2, wy + 3 * t - 2, 2 * t, 3);

@@ -66,7 +66,9 @@ import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
 import { updatePlayer } from './systems/movement.js';
 import { act, enterScene } from './systems/actions.js';
+import { genre } from './core/genre.js';
 import { feteTick, fetePlace, manuAtRanch, timePaused } from './systems/fete.js';
+import { franckAtSaloon } from './systems/saloon.js';
 import { ADMIN, setAdmin } from './systems/admin.js';
 import { tickTime } from './systems/time.js';
 import { wander } from './systems/animals.js';
@@ -123,7 +125,7 @@ let playerMarket = null;
 
 // Branchements bus → UI
 function wireBus() {
-  g.bus.on('toast', toast);
+  g.bus.on('toast', t => toast(genre(t, g.S)));   // 23/11 : accord au genre du héros
   g.bus.on('pop', p => g.fx.push({ ...p, life: 1 }));
   g.bus.on('newDay', () => { renderer.initWeather(); audio.play('day'); doSave(false); });
   g.bus.on('scene', () => { g.enemies.length = 0; });
@@ -352,7 +354,7 @@ function loop(now) {
     rainBoost(g, dt);
     lerpOthers(g.others, dt);
     for (const id in g.npcs) { const n = g.npcs[id]; placeNPC(n, g.S, OUT_FROM, OUT_TO); if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
-    fetePlace(g) || manuAtRanch(g);   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
+    fetePlace(g) || manuAtRanch(g); franckAtSaloon(g);   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
     mp && mp.tick(now);
     for (const k in g.S.objs) { const o = g.S.objs[k]; if (o.shake > 0) o.shake -= dt; }
     if (g.S.scene === 'dedale' && g.S.dedale) for (const k in g.S.dedale.trees) { const o = g.S.dedale.trees[k]; if (o.shake > 0) o.shake -= dt; }   // lot 30b

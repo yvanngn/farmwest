@@ -1,8 +1,8 @@
 // Farmwest, lot 3 : nouveau début de partie. Logique pure (pas de DOM).
 // train (la locomotive entre en gare, pensées du héros) → myst (accueil sur le quai) → diligence (traversée du
-// centre-ville, Myst raconte la légende puis présente les bâtiments ; la diligence s'arrête le temps de chaque explication)
+// centre-ville, le Maire raconte la légende puis présente les bâtiments ; la diligence s'arrête le temps de chaque explication)
 // → choix (au rond-point, on choisit une des 4 fermes) → done (dépôt devant la ferme).
-import { INTRO_LINES, INTRO_MYST, MYST } from '../data/npcs.js';
+import { INTRO_LINES, INTRO_MYST, CHEF } from '../data/npcs.js';   // 23/11 : le Maire accueille (plus Myst)
 import { FARM_LOTS } from '../data/buildings.js';
 
 export const TRAIN_MS = 3200;            // la locomotive entre en gare et s'arrête
@@ -21,7 +21,7 @@ export const RIDE = {
 export const FARM_DROP = { x: 16.5, y: 33.6 };   // devant l'entrée sud de la ferme
 
 export const introActive = S => !!(S.intro && S.intro.step && S.intro.step !== 'done');
-const myst = (g, lines, onEnd, extra = {}) => { g.introWait = true; g.bus.emit('say', { name: MYST.name, color: MYST.color, voice: MYST.voice, lines, ...extra, onEnd: () => { g.introWait = false; onEnd && onEnd(); } }); };
+const myst = (g, lines, onEnd, extra = {}) => { g.introWait = true; g.bus.emit('say', { name: CHEF.name, title: CHEF.title, color: CHEF.color, voice: CHEF.voice, lines, ...extra, onEnd: () => { g.introWait = false; onEnd && onEnd(); } }); };
 
 function startRide(g, scene) {
   const S = g.S, R = RIDE[scene];
@@ -45,7 +45,7 @@ export function introTick(g, dt) {
     g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { g.introWait = false; I.step = 'descente'; } });
     return 'thoughts';
   }
-  if (I.step === 'descente') {   // il descend du wagon et marche jusqu'au quai, où Myst l'attend
+  if (I.step === 'descente') {   // il descend du wagon et marche jusqu'au quai, où le Maire l'attend (23/11)
     g.introHidden = false; Object.assign(S, S.scene === 'gare' && S.x >= TRAIN_DOOR.x - .01 ? {} : TRAIN_DOOR); S.scene = 'gare';
     const dx = GARE_QUAI.x - S.x, dy = GARE_QUAI.y - S.y, d = Math.hypot(dx, dy), st = STEP_SPEED * dt;
     const P = g.player || (g.player = {}); P.walkT = (P.walkT || 0) + dt;

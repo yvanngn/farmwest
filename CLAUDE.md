@@ -34,3 +34,7 @@
 - Semver horodaté dans `src/version.js`, affiché sur l'écran titre et dans ⚙ Réglages ; historique dans `docs/VERSIONS.md`.
 - **À chaque publication** : `node tools/version.mjs "courte note"` (patch +1, date et heure de Paris), puis `node tools/build-index.mjs`, publier, committer.
 - **Mineure / majeure : jamais de moi-même**, seulement quand l'utilisateur le demande (`node tools/version.mjs minor` / `major`).
+
+## Dialogues : tutoiement et genre (règle de l'utilisateur, 23/11)
+- **Tout le monde se tutoie** (habitants entre eux et avec le héros), dans tous les textes présents et à venir.
+- **Accord au genre du héros** (`src/core/genre.js`, appliqué aux bulles et aux messages à l'écran) : écrire « fatigué(e) », « prêt(e) », « heureux(se) », « un(e) débutant(e) » (marque du féminin entre parenthèses, collée au mot), ou « {masculin|féminin} » pour deux formes différentes (« {notre nouvel habitant|notre nouvelle habitante} »). Ne jamais écrire un accord qui ne vaut que pour un homme.

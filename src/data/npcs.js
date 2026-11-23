@@ -78,8 +78,8 @@ export const CHEF = {
     { h: 2, t: "Ce bronzage ? C'est… à force de travailler dehors, sur la place." }
   ],
   topics: [
-    { t: 'Parlez-moi du village.', lines: ['Un village magnifique, avec des gens formidables. Il a juste besoin de quelques réparations.', 'Grâce aux demandes du panneau, on avance un peu chaque jour !'] },
-    { t: 'Comment êtes-vous devenu maire ?', lines: ["Élu à l'unanimité ! Les gens m'ont fait confiance tout de suite.", "Et depuis, je me donne corps et âme pour eux. Corps et âme !"] },
+    { t: 'Parle-moi du village.', lines: ['Un village magnifique, avec des gens formidables. Il a juste besoin de quelques réparations.', 'Grâce aux demandes du panneau, on avance un peu chaque jour !'] },
+    { t: 'Comment es-tu devenu maire ?', lines: ["Élu à l'unanimité ! Les gens m'ont fait confiance tout de suite.", "Et depuis, je me donne corps et âme pour eux. Corps et âme !"] },
     { t: 'Et les impôts, ça sert à quoi ?', h: 1, lines: ['À tout ! Les routes, les lampadaires, la fontaine…', '… Et quelques frais de représentation. Rien de bien important.'] }
   ],
   chat: ['Le village renaît un peu plus chaque jour.', "Tu as fouillé la grange ? On dit qu'elle s'enfonce loin sous la colline."],
@@ -149,29 +149,19 @@ export const MYST = {
   // Accueil : il attend sur le quai de la gare, vient parler au joueur après ses premières pensées,
   // explique le plan, la tente (sac) et la liste des tâches, parle d'un outil pour couper les arbres, puis repart.
   waitAt: { x: 3.6, y: 19.6 },
-  arrival: [
-    "Bonjour. Tu dois être la personne de l'annonce. Moi, c'est Myst.",
-    "Personne n'habite ici depuis longtemps. Au village, ils disent que l'endroit est hanté. Moi, je n'y crois pas trop.",
-    "Tiens, voici le plan. Tu le retrouveras avec le bouton 🗺️, en haut à droite. Le quartier résidentiel est au sud : c'est là que j'habite, tout au fond.",
-    "Ta cabane ne tiendra pas la nuit. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.",
-    "Si tu te demandes quoi faire, ta liste des tâches 📜, en haut à droite, te le dira.",
-    "Et pense à prendre le bon outil dans ta roue 🛠️ avant de t'attaquer à quelque chose. Pour la cabane, c'est le marteau.",
-    "Pour réparer la cabane, il te faudra du bois et des pierres. On peut couper les arbres… J'ai cru voir un outil pour ça, dans les environs.",
-    "Et pour les pierres, il y a une vieille pioche abandonnée, quelque part du côté de la grange.",
-    "Ça leur fera du bien, qu'on bouscule un peu les choses. … Bon. À plus tard."
-  ],
+  // 23/11 : l'ancien accueil de Myst devant la cabane est retiré (c'est le Maire qui accueille, à la gare)
   story: [
-    { h: 0, t: '… Bonsoir. Je sors souvent, le soir. C\'est calme.' },
-    { h: 0, t: "Je parle peu. Mais j'écoute. On apprend beaucoup en écoutant." },
-    { h: 1, t: 'Au quartier, on me salue de loin. Je suis le voisin bizarre du fond, je crois.' },
-    { h: 2, t: "Au village, on ne m'a jamais vraiment accepté. Trop silencieux, sans doute." },
-    { h: 3, t: "Depuis que tu es là, les gens parlent de la ferme. Ça bouge un peu. Ça me plaît." }
+    { h: 0, t: '… Bonsoir. J\'aime bien sortir en soirée. C\'est calme.' },
+    { h: 0, t: "Je parle peu mais j'aime écouter les gens." },
+    { h: 1, t: 'Dans le quartier, on me considère un peu comme le voisin bizarre.' },
+    { h: 2, t: "J'ai toujours eu du mal à m'intégrer dans les groupes." },
+    { h: 3, t: "Ta présence fait un peu bouger les choses. J'aime bien." }
   ],
   topics: [
-    { t: 'Et le village ?', lines: ['Ils parlent beaucoup. Ils écoutent peu.'] },
-    { t: 'Pourquoi tu vis à l\'écart ?', h: 1, lines: ['Au fond du quartier, personne ne vient frapper par hasard. Ça me va.'] }
+    { t: 'Et comment sont les gens du village ?', lines: ['Ils parlent beaucoup mais sont plutôt sympathiques pour la plupart.'] },
+    { t: 'Pourquoi tu vis à l\'écart ?', h: 1, lines: ['Au moins, on ne me dérange pas souvent. Ça me va.'] }
   ],
-  chat: ['… Bonsoir.', "La nuit, tout le monde se tait. J'entends mieux."],
+  chat: ['… Bonsoir.', "J'aime le silence de la nuit? I'm a creature of the night."],
   questions: []
 };
 // Hailey (décrite par l'utilisateur) : infirmière de la clinique, fraîchement diplômée, motivée ; elle découvre
@@ -184,7 +174,7 @@ export const HAILEY = {
   // Routine quotidienne (16/11, 💡 à adapter par l'utilisateur) : elle varie un peu chaque jour (voir docs/CARNET.md).
   // Lieux nommés, puis la journée : [heure de début, lieu]. Les variantes sont choisies selon le jour.
   places: {
-    maison: { scene: 'hailey', x: 3.5, y: 3.7 }, clinique: { scene: 'clinique', x: 6.5, y: 3.7 },
+    maison: { scene: 'hailey', x: 3.5, y: 3.7 }, clinique: { scene: 'clinique', x: 10, y: 4.6 },   /* 23/11 : derrière son bureau */
     perron: { scene: 'quartier', x: 25.5, y: 15.8 }, place: { scene: 'town', x: 13.5, y: 6.2 },
     foret: { scene: 'foret', x: 19.5, y: 12.5 }
   },
@@ -197,37 +187,37 @@ export const HAILEY = {
   traits: ['Infirmière', 'Fraîchement diplômée', 'Motivée', 'Travaille beaucoup', 'Fatiguée'],
   taste: { adore: [], aime: ['berry_cooked', 'lavande'], naime: ['slime'], deteste: [] },   // 💡 un petit quelque chose qui réconforte
   story: [
-    { h: 0, t: 'Bonjour ! Je suis Hailey, l\'infirmière. Toute nouvelle, diplômée cette année !' },
-    { h: 0, t: "Si vous avez le moindre bobo, je suis là. C'est pour ça que j'ai choisi ce métier." },
-    { h: 1, t: "Aujourd'hui, j'ai eu trois personnes pour un rhume. Et une pour une écharde. Ce n'est rien, hein… mais ça remplit la journée." },
-    { h: 1, t: "Les urgences de la grande ville sont pleines. Alors on m'envoie ceux qu'elles ne peuvent pas prendre." },
-    { h: 2, t: "J'ai fait le compte : douze heures hier. Et le salaire… disons que je ne suis pas là pour l'argent. Heureusement." },
-    { h: 2, t: "Je croyais que j'aurais le temps de vraiment soigner les gens. Je cours, surtout." },
-    { h: 3, t: "Je m'endors en rentrant, sans manger. Et je rêve de la salle d'attente." },
-    { h: 3, t: "Si quelqu'un a vraiment besoin de moi et que je suis trop fatiguée pour bien faire… ça me fait peur." },
-    { h: 4, t: "Je crois que je suis au bord du burn-out. Je n'avais jamais dit ce mot à voix haute." },
+    { h: 0, t: 'Bonjour ! Je suis Hailey. Je suis une infirmière fraîchement diplômée !' },
+    { h: 0, t: "Si tu as le moindre bobo, je suis là. C'est pour ça que j'ai choisi ce métier." },
+    { h: 1, t: "Aujourd'hui, j'ai eu deux personnes pour un rhume, une pour une écharde et une autre fausse alerte. Ca remplit les journées." },
+    { h: 1, t: "Les urgences de la grande ville sont saturées. Alors on m'envoie ceux qu'elles ne peuvent pas prendre." },
+    { h: 2, t: "J'ai des journées de 12H. Le salaire ne suit pas vraiment… disons que je ne suis pas là pour l'argent. Heureusement." },
+    { h: 2, t: "Je croyais qu'un jour, j'aurais le temps de vraiment soigner les gens." },
+    { h: 3, t: "Je m'endors en rentrant. Parfois en oubliant de manger." },
+    { h: 3, t: "J'ai peur de ne plus avoir assez de forces un jour alors qu'on a besoin de moi dans le village." },
+    { h: 4, t: "Je crois que je ne suis pas loin du burn-out. Je vais lever un peu le pied." },
     { h: 4, t: "Merci de passer me voir sans être malade. Ça me fait du bien, vraiment." }
   ],
   topics: [
-    { t: 'Ça va, le travail ?', lines: ["Ça va ! Enfin… il y a beaucoup de monde. Mais ça va !"] },
-    { t: 'Tu prends des pauses ?', h: 2, lines: ['Des pauses ? Hm. Je mange debout entre deux patients, ça compte ?'] }
+    { t: 'Ça va, le travail ?', lines: ["Ça va ! Beaucoup de monde. Mais ça va !"] },
+    { t: 'Tu prends des pauses ?', h: 2, lines: ['Des pauses ? Hm. La nuit parfois, je dors, ça compte ?'] }
   ],
-  chat: ['Bonjour ! Pas de bobo, j\'espère ?', 'Pensez à dormir la nuit, hein. Je dis ça à tout le monde… sauf à moi.'],
+  chat: ['Bonjour ! Pas de bobo, j\'espère ?', 'Pense à dormir la nuit, hein. C\'est important de travailler reposé.'],
   clinic: [
-    "Ah, vous vous réveillez ! On vous a trouvé(e) effondré(e), complètement épuisé(e).",
-    "Je vous ai gardé(e) un moment ici. Il faut dormir la nuit, d'accord ? Votre corps n'est pas une machine.",
-    "Pour les soins, il y a des frais, je suis désolée… ce n'est pas moi qui fixe les tarifs."
+    "Ah, tu te réveilles, le veilleur de nuit t'a ramené chez moi.",
+    "Je t'ai gardé(e) un moment ici. Il faut se reposer.",
+    "Pour les soins, il y a des frais malheureusement."
   ],
   // 16/11 : appelée en dehors de ses heures, elle soigne quand même, mais le tarif est doublé ()
   clinicRepos: [
-    "Ah, vous vous réveillez… Vous savez qu'aujourd'hui, c'était mon jour de repos ?",
-    "On m'a appelée en urgence. Je ne pouvais pas vous laisser comme ça.",
-    "Mais en dehors de mes heures, le tarif est doublé. Je suis désolée."
+    "Ah, tu te réveilles enfin. C'était mon jour de repos mais je me suis quand même occupée de toi.",
+    "On m'a appelée en urgence, fais attention à toi.",
+    "Je suis obligé d'appliquer le tarif max. Désolée."
   ],
   clinicNuit: [
-    "Vous vous réveillez enfin. On m'a tirée du lit en pleine nuit pour vous, vous savez ?",
-    "Il faut dormir, la nuit. Vous, et moi aussi d'ailleurs…",
-    "Les soins de nuit, c'est le tarif double. Ce n'est pas moi qui l'ai décidé."
+    "Heureusement que je suis de garde !",
+    "Je m'étais endormie. Evite de sortir le soir et de t'exposer aux dangers…",
+    "Les soins de nuit, c'est le tarif double. Comme quand je suis en congé."
   ],
   questions: []
 };
@@ -242,15 +232,15 @@ export const IGOR = {
   traits: ['Forgeron', 'Ancien sportif de haut niveau', 'Cheville abîmée', 'Fait de bons outils', 'Rêve de forger des armes'],
   taste: { adore: [], aime: ['copper_ore', 'iron_ore'], naime: ['berry'], deteste: [] },   // 💡 un forgeron aime le minerai
   story: [
-    { h: 0, t: "Salut. Moi, c'est Igor, le forgeron. Enfin… depuis quelques années." },
-    { h: 1, t: "Avant, j'étais sportif. De haut niveau. Je m'entraînais pour les Jeux olympiques." },
-    { h: 2, t: "Et puis je me suis tordu la cheville. Mal. Fini, les Jeux. Du jour au lendemain." },
-    { h: 3, t: "Alors je me suis mis à la forge. Et tu sais quoi ? Je suis plutôt doué." },
-    { h: 4, t: "Je fais de bons outils. Mais ce que j'aimerais vraiment apprendre, c'est forger des armes." }
+    { h: 0, t: "Salut. Moi, c'est Igor. Je suis le forgeron du village." },
+    { h: 1, t: "Avant, j'étais sportif de haut niveau." },
+    { h: 2, t: "Je m'entraînais pour les Jeux olympiques. Mais je me suis tordu la cheville." },
+    { h: 3, t: "Depuis mon accident, je me suis mis à la forge. Et j'aime ça." },
+    { h: 4, t: "Les outils que je fabrique sont de bonnes qualités. Attends de voir l'équipement que je pourrai te faire." }
   ],
-  topics: [{ t: 'Tu fais quoi, à la forge ?', lines: ['Des outils, surtout. Solides. Qui durent.'] },
-    { t: 'Tu vends quoi ?', lines: ['Des patrons, et de quoi bien travailler. Regarde.'], open: 'igorShop' }],
-  chat: ['La cheville tient le coup, aujourd’hui.', "Un bon outil, ça se respecte."],
+  topics: [{ t: 'Tu fabriques quoi à la forge ?', lines: ['Des outils principalement mais je me spécilise en armes.'] },
+    { t: 'Je peux t\'acheter quoi ?', lines: ['Des patrons pour que les gens puissrnt fabriquer des choses eux memes. Mais aussi des articles uniques parfois.'], open: 'igorShop' }],
+  chat: ['La cheville tient le coup, aujourd’hui. Peut etre que je vais me remettre à courir !', "La forge, c'est un art."],
   questions: []
 };
 
@@ -260,21 +250,21 @@ export const CRAFT_LINES = {
   wait: "Toujours partant pour {objet} ? Rien ne presse, la semaine n'est pas finie.",
   give: "Oh, tu l'as ! Merci, ça me rend bien service.",
   done: "Merci encore pour ce que tu m'as apporté. Repasse la semaine prochaine, j'aurai sûrement autre chose à te demander.",
-  none: "Pour l'instant, je n'ai besoin de rien. Mais si tu apprends à fabriquer des choses, je saurai m'en souvenir !"
+  none: "Pour l'instant, je n'ai besoin de rien !"
 };
 // Lot 8 : rêves et prémonitions du héros pendant la nuit (💡 écrits par Claude, à valider). Restent vagues :
 // ils évoquent seulement ce que l'utilisateur a décrit (ferme hantée, caverne, grand arbre, forêt, cabane à rebâtir).
 export const DREAMS = [
-  "Je rêve que la cabane est entièrement reconstruite… et qu'une lumière brille à chaque fenêtre.",
-  "Une vieille femme pleure au bout du champ. Quand je m'approche, il n'y a plus que le vent.",
-  "Je marche dans la forêt. Les arbres se referment derrière moi… mais quelque chose brille tout au fond.",
+  "Je rêve que la cabane est entièrement reconstruite… et que tout le monde m'applaudisse.",
+  "Une vieille femme pleure au bout du champ. Quand je m'approche, elle disparait.",
+  "Je marche dans la forêt. Les arbres se referment derrière moi… ca me fait peur.",
   "J'entends un grondement sous la terre, très loin, du côté de la caverne. Comme si elle m'attendait.",
-  "Le grand arbre de la ferme me parle. Je ne comprends pas les mots, mais sa voix est douce.",
-  "Je vois mes champs couverts d'épis dorés jusqu'à l'horizon. Je me réveille presque en souriant.",
-  "Un train siffle dans la nuit. Je suis sur le quai, mais cette fois, je ne monte pas.",
-  "Je rêve d'une lanterne qui s'allume toute seule dans la grange… Prémonition, ou simple fatigue ?",
+  "Le grand arbre de la ferme me parle. Je ne comprends pas, mais sa voix me réconforte.",
+  "Je vois mes champs couverts d'épis dorés jusqu'à l'horizon. Je me sens riche.",
+  "Un train siffle dans la nuit. C'est celui qui m'a emmené.",
+  "Ma grange veut être plus grande",
   "Des pas dans la poussière autour de la cabane. Au matin, je saurai peut-être à qui ils sont.",
-  "Rien. Une nuit noire et paisible, sans aucun rêve. Ça fait du bien, parfois."
+  "Rien. Une nuit noire et paisible, sans aucun rêve."
 ];
 // Arrivée en train (pensées du héros,) : après un licenciement, il cherche un sens à sa vie.
 export const INTRO_LINES = [
@@ -288,19 +278,19 @@ export const ED = {
   id: 'ed', name: 'Ed', de: 'de lui', color: '#e0a84a', voice: 'voiceChef',
   look: { planche: 'ed_v3', folk: 'ed', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#5a3a22', hat: 'cap', beard: '#6a3a1e', shirt: '#9a9aa0', suspenders: '#6a4426', towel: true, pants: '#6a4a2a', shoes: '#5a3a22', stout: true, tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'ed', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'bar', at: { x: 10.5, y: 2.9 }, from: 660, to: 1410 },   // 💡 au bar de 11 h à 23 h 30
-  traits: ['Barman du saloon', 'Ancien chauffeur routier', 'Aime le contact des gens', 'Rêve d’ouvrir un magasin en ville', 'Mari de Suzie, papa de Jade'],
+  traits: ['Barman du saloon', 'Ancien chauffeur routier', 'Aime le contact des gens', 'Rêve d’ouvrir un magasin en ville', 'Mari de Suzie, papa de Jade', 'Le chat de la famille s’appelle Bynou'],
   taste: { adore: [], aime: ['berry_cooked', 'confiture_baies'], naime: ['slime'], deteste: [] },   // 💡 en attendant les boissons
   story: [
-    { h: 0, t: "Bienvenue au saloon ! Moi c'est Ed. Installe-toi, c'est la maison.", away: "Salut ! Moi c'est Ed, je tiens le saloon du centre-ville. Passe me voir un de ces soirs !" },   // 19/11 : hors du saloon
-    { h: 1, t: "Avant, je conduisais des camions. Des milliers de kilomètres, tout seul dans la cabine." },
-    { h: 2, t: "Ce qui me manquait, c'était les gens. Alors j'ai posé le camion et j'ai ouvert ce saloon." }
+    { h: 0, t: "Bienvenue au saloon ! Moi c'est Ed.", away: "Salut ! Moi c'est Ed, je tiens le saloon du centre-ville. Passe me voir un de ces soirs !" },   // 19/11 : hors du saloon
+    { h: 1, t: "Avant, j'étais sur la route toute la sainte journée. Maintenant je ne bouge plus." },
+    { h: 2, t: "J'en avais un peu marre d'être seul alors j'ai troqué le camion pour ce saloon." }
   ],
   topics: [
-    { t: 'Tu as besoin d’aide ?', lines: ["Toujours ! Il me faut de quoi servir : de l'alcool, des jus, des boissons…", "Si un jour tu sais en fabriquer, je t'achète tout. Promis."] },
-    { t: 'Ta famille ?', lines: ["Suzie, ma femme, et notre petite Jade. On habite la grande maison au bout du quartier."] }
+    { t: 'Tu as besoin d’aide ?', lines: ["Ne t'inquiète pas, ma femme Suzie m'aide parfois.", "Si jamais je me blesse un jour, oui avec plaisir."] },
+    { t: 'Tu vis seul ?', lines: ["Non, il y a Suzie, ma femme, et notre petite Jade. On habite la grande maison au bout du quartier."] }
   ],
-  chat: ["Qu'est-ce que je te sers ? …Ah, c'est vrai, la carte est encore vide.", "Un jour, j'aurai mon magasin en ville. Tu verras.", "Un bon saloon, c'est un endroit où on se sent attendu."],
-  chatAway: ["Ah, une journée sans comptoir, ça fait du bien.", "Un jour, j'aurai mon magasin en ville. Tu verras.", "Jade a encore dessiné sur les murs… Suzie n'est pas ravie."],   // 19/11 : quand il n'est pas au saloon
+  chat: ["Qu'est-ce que je te sers ?", "Un jour, j'aurai le plus grand saloon de la région.", "J'aimerai que mon saloon soit un lieu de rassemblement paisible."],
+  chatAway: ["Une journée de repos sans comptoir, ça fait du bien.", "Tu penses qu'il y a des clients qui attendent devant mon saloon ?", "Jade a encore dessiné sur les murs… Que vais-je faire d'elle ?"],   // 19/11 : quand il n'est pas au saloon
   questions: []
 };
 // Suzie (femme d'Ed) et Jade (leur enfant) : histoire à écrire plus tard (voir le carnet). Elles restent à la maison pour l'instant.
@@ -309,21 +299,21 @@ export const SUZIE = {
   look: { planche: 'suzie_v3', folk: 'suzie', body: 'f', bottom: 'robe', skin: '#f1c7a5', hair: 4, braid: true, hairC: '#8a4a2a', shirt: '#8aa0d8', pants: '#8aa0d8', apron: '#f4eee0', apronFlowers: true, shoes: '#6a3a1e' },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'ed', stay: true, inside: { x: 2.5, y: 3.6 },
   traits: ['Femme d’Ed', 'Maman de Jade'], taste: {},
-  chat: ["Bonjour ! Vous connaissez mon mari, Ed ? Il passe ses journées au saloon.", "Jade joue en haut. Elle a toujours mille idées."],
+  chat: ["Bonjour toi ! N'hésite pas à passer au saloon.", "Jade joue en haut. Je pense qu'elle prépare des bêtises."],
   // 20/11 : quête « Le premier étal » — elle tient l'étal voisin et apprend à vendre
   // 22/11 : scène de l'étal — elle vend un pot à Hailey en commentant, puis nous voit et nous montre comment faire
-  etalPose: ["Voyons… trois pots de confiture de mûres. Je les pose bien en vue, sur l'étalage de droite.", "Et le prix… pas trop cher. Comme ça, ils partiront vite."],
-  etalVente: ["Bonjour Suzie ! Elles sont à combien, tes confitures ?", "Huit dollars le pot. Pour toi comme pour tout le monde !", "Va pour un pot. Bonne journée !"],
-  etalApres: ["Et d'un ! Je n'ai rien à encaisser maintenant : l'argent, je le toucherai cette nuit."],
+  etalPose: ["Voyons… trois pots de confiture de mûres. Je les pose sur l'étalage de droite.", "Et le prix… pas trop cher. Comme ça, ils partiront vite."],
+  etalVente: ["Bonjour Suzie ! Elles sont à combien, tes confitures ?", "Huit dollars le pot.", "Va pour un pot. Merci !"],
+  etalApres: ["Et d'un !"],
   etal: [
-    "Oh, bonjour ! Tu étais là ? Tu dois être la nouvelle tête de la ferme. Moi, c'est Suzie, la femme d'Ed, du saloon.",
-    "Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu règles le prix et tu le poses.",
-    "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage.",
-    "Les sous, tu ne les touches pas tout de suite : la nuit, un coursier fait sa tournée et rapporte à chacun ce qu'il a vendu. Au réveil, tu as le détail.",
-    "Il y a aussi la décharge, au sud-est de la place : on y vend absolument tout, mais à moitié prix. C'est bien moins intéressant.",
-    "Tiens, prends ce morceau de bois et essaie : choisis-le à gauche, règle le prix et pose-le sur un étalage."
+    "Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Suzie.",
+    "Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.",
+    "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.",
+    "Les sous, tu ne les touches pas tout de suite : la nuit, un coursier fait sa tournée et rapporte à chacun ce qu'il a vendu.",
+    "Il y a aussi la décharge si jamais tu as besoin de vider tes sacs, au sud-est de la place. C'est bien moins intéressant mais ça peut dépanner.",
+    "Tiens, prends ce morceau de bois et essaie."
   ],
-  etalFin: ["Et voilà, ta première vente ! Tu vois, ce n'est pas sorcier. À bientôt sur la place !"],
+  etalFin: ["Et voilà, ta première vente ! Tu vois, ce n'est pas sorcier. Bonnes ventes !"],
   questions: []
 };
 export const JADE = {
@@ -331,7 +321,7 @@ export const JADE = {
   look: { planche: 'jade_v3', folk: 'jade', body: 'f', bottom: 'pant', skin: '#f3c9a6', eye: '#4a2a1c', hair: 5, hairC: '#2a2234', ribbons: '#e0405a', shirt: '#f8f6f0', puffy: true, overalls: '#3a6ab0', pants: '#3a6ab0', shorts: true, socks: true, pocket: 'heart', shoes: '#d0402e', kid: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'ed_etage', stay: true, inside: { x: 3.5, y: 4.6 },
   traits: ['Fille d’Ed et Suzie'], taste: {},
-  chat: ["T'es qui, toi ? Moi c'est Jade !", "Papa, il dit qu'un jour il aura un magasin. Avec plein de bonbons dedans."],
+  chat: ["T'es qui, toi ? Moi c'est Jade !", "Papa, il dit qu'un jour son saloon sera le plus grand.", "C'est moi qui ait coupé les moustaches du chat mais chut."],
   questions: []
 };
 
@@ -342,7 +332,7 @@ export const OUT_FROM = 480, OUT_TO = 1140;
 // Quête « Ghostbuster » (décrite par l'utilisateur) : la ferme serait hantée. Pensées du héros, à valider.
 export const GHOST = { x: 22, y: 14, from: 1320, near: 2.2 };   // 💡 où et dès quelle heure (22h) l'esprit apparaît, la 3e nuit
 export const GHOST_LINES = {
-  n1: ['… Hou-hou… Hou-hou…', "Un hululement, dans la nuit. Sûrement une chouette… sûrement."],
+  n1: ['… Hou-hou… Hou-hou…', "Un hululement, dans la nuit. Sûrement une chouette… j'espère."],
   n2: ['… Hoooooou…', "Ça, ce n'était pas une chouette."],
   n3: ['… Hoooooou…', "Encore ce bruit. Cette fois, je vais voir ce qui se passe sur la ferme."],
   pleure: "On dirait… une vieille femme. Transparente. Elle pleure.",
@@ -350,10 +340,11 @@ export const GHOST_LINES = {
 };
 
 // Farmwest, lot 3 : nouveau début (répliques de Myst). Gare → diligence à travers le centre-ville → rond-point → choix de la ferme.
-// Chaque arrêt de la diligence (x, en cases, dans le centre-ville) dure le temps que Myst parle.
+// Chaque arrêt de la diligence (x, en cases, dans le centre-ville) dure le temps que le guide parle.
+// 23/11 (demande de l'utilisateur) : c'est le Maire qui accueille le héros (Myst n'aime pas trop sortir). Le nom INTRO_MYST est gardé.
 export const INTRO_MYST = {
   gare: [
-    "Bienvenue à Farmwest. Tu dois être la personne de l'annonce. Moi, c'est Myst.",
+    "Bienvenue à Farmwest ! Tu dois être la personne de l'annonce. Moi, c'est Manuel, le Maire. Tout le monde m'appelle Manu.",
     "La diligence nous attend. Monte, je t'accompagne jusqu'aux fermes."
   ],
   legende: [
@@ -373,14 +364,14 @@ export const INTRO_MYST = {
     "Et là, c'est l'étal de la place : mets-y tes récoltes, ton bois, tes minerais… Les habitants passent acheter. C'est comme ça que tu gagneras de l'argent."
   ],
   rond: [
-    "Ta ferme est juste au-dessus. Les trois autres, à l'ouest, n'ont plus que des tas de planches."
+    "Ta ferme est juste au-dessus. Il y en a 3 autres mais elles sont aussi abandonnées."
   ],
   fin: [
     "Le cocher va te déposer devant chez toi.",
-    "Ta cabane ne tiendra pas la nuit. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.",
-    "Ta liste des tâches 📜, en haut à droite, te dira quoi faire. Et le plan est dans 🗺️.",
-    "Ah, et le Maire donne une petite fête pour toi ce soir, à son ranch. Tout le monde sera là.",
-    "Moi, j'habite au fond de la zone résidentielle, au sud de la fontaine. … Et si tu entends des bruits la nuit, ce n'est sûrement rien. À plus tard."
+    "Tu devrais utiliser ta tente pour les premiers jours. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.",
+    "Ta liste des tâches 📜, te dira quoi faire. Et le plan est dans 🗺️.",
+    "Ah, et je donne une petite fête pour toi ce soir, à mon ranch. Tout le monde sera là.",
+    "Si tu entends des bruits la nuit, ce n'est sûrement rien. Je te laisse. À plus tard."
   ]
 };
 
@@ -395,30 +386,30 @@ export const CUISTOT = {
   traits: ['Cuisinier du restaurant', 'Fils abandonné d’un cuisinier renommé', 'On ne voyait en lui que « le fils de »', 'Vit de sa passion, loin de tout', 'Déteste son père'],
   taste: { adore: [], aime: ['confiture_baies', 'confiture_mures'], naime: ['slime'], deteste: [] },   // 💡
   story: [
-    { h: 0, t: "Remy Gusto, cuisinier. Ici, on vient pour manger, pas pour poser des questions. … Enfin, sauf toi, apparemment." },
-    { h: 1, t: "Mon père est un cuisinier très connu. Il m'a abandonné quand j'étais petit." },
-    { h: 2, t: "J'ai essayé de percer. Mais pour tout le monde, je n'étais que « le fils de ». Alors j'ai travaillé, encore et encore." },
+    { h: 0, t: "Je m'présente, je m'appelle Remy. J'aimerai bien réussir ma vie. Etre aimé !" },
+    { h: 1, t: "Mon père est un cuisinier très connu, Linguini Gusto, tu as sûrement entendu parler de lui." },
+    { h: 2, t: "Comme mon pèren j'ai essayé de percer. Mais pour tout le monde, je n'étais que « le fils de ». Alors j'ai travaillé, encore et encore." },
     { h: 3, t: "J'ai perdu beaucoup de concours à cause de mon nom. Alors je suis venu à Farmwest, loin de tout, pour cuisiner en paix." },
-    { h: 4, t: "Je le déteste pour ça. Le jour où il ne sera plus là… je retenterai ma chance. Sous mon nom." }
+    { h: 4, t: "Je me demande si je ne devrais pas tout simplement changer de nom..." }
   ],
-  topics: [{ t: 'Pourquoi Farmwest ?', h: 1, lines: ["Loin de tout. Ici, personne ne me compare à personne. Je fais juste à manger."] }],
+  topics: [{ t: 'Pourquoi être venu ici, à Farmwest ?', h: 1, lines: ["Je fais juste à manger pour rendre les gens heureux, je veux refaire ma réputation de zéro."] }],
   ask: [
-    "Ah, un client ! Désolé, la cuisine est fermée… Mon four a rendu l'âme ce matin.",
+    "Désolé, la cuisine est fermée… Mon four a rendu l'âme ce matin.",
     "Si tu sais manier un marteau, tu pourrais le réparer ? Il faudrait 30 pierres et 15 bois.",
-    "En échange, je te donne mon vieux couteau. Il coupe encore très bien."
+    "En échange, je te donne un beau cadeau."
   ],
-  reminder: "Le four, c'est par ici, au fond de la cuisine. 30 pierres et 15 bois, et un bon coup de marteau !",
+  reminder: "Le four, c'est au fond de la cuisine. 30 pierres et 15 bois, et un bon coup de marteau !",
   thanks: [
-    "Il chauffe ! Il chauffe vraiment ! Merci !",
-    "Comme promis, voici mon couteau. Pour les fleurs et les champignons, rien de mieux : une coupe nette, ça repousse mieux."
+    "Il chauffe !!! Merci beaucoup!",
+    "Comme promis, je t'offre mon couteau. Pour les fleurs et les champignons, rien de mieux : une coupe nette, ça repousse mieux."
   ],
-  chat: ["Le four ronronne comme au premier jour.", "Un jour, je ferai une carte avec les légumes de ta ferme."],
+  chat: ["Le four chauffe comme au premier jour.", "Un jour, je ferai une carte avec les légumes de ta ferme."],
   // 20/11 : quête « La cuisine du chef » — il offre le plan du chaudron et explique la cuisine
   chaudron: [
-    "Dis donc, tu manges quoi, là-haut, à ta ferme ? Des baies crues ? Il te faut un chaudron !",
-    "Tiens, voici le plan. Fabrique-le (📜 Recettes : 10 pierres et 5 bois), puis pose-le sur ta ferme.",
+    "Tiens, je me disais qu'il te faudrait un chaudron !",
+    "Voici le plan pour en fabriquer un. (📜 Recettes : 10 pierres et 5 bois), puis pose-le sur ta ferme.",
     "Ensuite, c'est simple : tu mets des ingrédients dedans, tu fais cuire, et tu vois ce que ça donne.",
-    "Avec des baies ou des mûres, par exemple… tu verras bien ! Chaque plat découvert s'ajoute à tes recettes."
+    "Essaye avec des baies ou des mûres, par exemple… tu verras bien ! Chaque plat découvert s'ajoute à tes recettes."
   ],
   questions: []
 };
@@ -432,18 +423,18 @@ export const HARRY = {
   traits: ['Charpentier de père en fils', 'Très doué', 'Malade, sans symptôme visible', 'Aimerait se marier un jour', 'Beaucoup de dettes envers Manu, le Maire'],
   taste: { adore: [], aime: ['wood'], naime: ['slime'], deteste: [] },   // 💡
   story: [
-    { h: 0, t: "Harry Fordson, charpentier. Chez nous, le bois, c'est de père en fils." },
-    { h: 1, t: "Mon père disait que j'avais ça dans les mains. Moi, j'aime juste le bruit du rabot." },
-    { h: 2, t: "Je travaille beaucoup. Trop, sûrement. J'ai des dettes envers Manu, le Maire… et elles ne se paient pas toutes seules." },
+    { h: 0, t: "Harry Fordson, charpentier de père en fils." },
+    { h: 1, t: "J'ai toujours eu le travail du bois dans le sang." },
+    { h: 2, t: "Je travaille beaucoup pour payer mes dettes envers le Maire…" },
     { h: 3, t: "Un jour, j'aimerais me marier. Encore faudrait-il que je lève le nez de mon établi." },
-    { h: 4, t: "Je suis malade. Personne ne sait ce que c'est, et ça ne se voit pas. Alors je n'en parle pas." }
+    { h: 4, t: "J'ai une maladie rare. Les médecins n'arrivent pas à mettre un nom dessus." }
   ],
-  topics: [{ t: 'Tu construis quoi ?', lines: ['Des bâtiments pour les fermes, et des meubles quand j’ai le temps. Regarde.'], open: 'carpenter' }],
+  topics: [{ t: 'Tu construis quoi ?', lines: ['Des bâtiments pour les fermes, et des meubles quand j’ai le temps. N\'hésite pas à venir jeter un coup d\'oeil de temps en temps.'], open: 'carpenter' }],
   chest: [
-    "Ta cabane tient debout ? Joli travail, pour un débutant.",
-    "Tiens, je te montre comment faire un coffre. Tu y rangeras tes affaires : un vrai fermier ne garde pas tout sur son dos."
+    "Tu as réussi à construire ta cabane ? Joli travail, pour un(e) débutant(e).",
+    "Tiens, je te montre comment faire un coffre. Tu pourras y tes affaires."
   ],
-  chat: ["Le bois, ça se respecte : il a mis des années à pousser.", "Encore une commande pour Manu… Elles ne finissent jamais."],
+  chat: ["Le travail du bois, ça se respecte !", "Encore une commande pour Manu… Elles ne finissent jamais."],
   questions: []
 };
 // Lot 12 (décrit par l'utilisateur le 18/11) : Rouky, vieux monsieur qui vit de la pêche avec son chien Rox, à la cabane du pêcheur
@@ -456,21 +447,21 @@ export const ROUKY = {
   traits: ['Vieux pêcheur, vit de la pêche', 'Son chien s’appelle Rox', 'Semble être né ici', 'A travaillé dans les chemins de fer', 'Peu de gens viennent le voir'],
   taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },   // 💡 à décrire
   story: [
-    { h: 0, t: "Rouky. Et lui, c'est Rox. On pêche, on dort, on regarde la mer. Ça nous suffit." },
-    { h: 2, t: "Les rails qui passent à la gare… J'en ai posé quelques-uns, dans le temps." },
-    { h: 4, t: "Je suis né pas loin d'ici, je crois. Après un certain âge, on arrête de compter ces choses-là." }
+    { h: 0, t: "On pêche, on dort, on regarde la mer. La belle vie." },
+    { h: 2, t: "J'aime le calme de la mer. J'ai détesté voir se développer le port à coté. Ils me dérangent !" },
+    { h: 4, t: "Je suis né ici, et j'y ai passé toute ma vie" }
   ],
   intro: [
     "Hm ? … Ah. De la visite. Ça faisait longtemps.",
-    "Moi, c'est Rouky. Le vieux toutou, là, c'est Rox. Il a perdu son os favori et il boude depuis trois jours.",
+    "Moi, c'est Rouky. Le vieux toutou, là, c'est Rox. Donne lui un os et il sera le plus heureux des chiens.",
     "Si tu lui en trouves un, je te donnerai ma vieille canne à pêche. Elle n'est pas toute jeune, mais elle attrape encore du poisson."
   ],
   need: ["Toujours pas d'os pour Rox ? Paraît qu'on en trouve en creusant les petits tas de terre, un peu partout."],
   rod: [
-    "Regarde-le, il remue la queue comme un jeunot !",
-    "Une promesse est une promesse : voilà ma canne. Elle est lente et les gros poissons lui échappent… mais c'est un début."
+    "Regarde-le, il est tout content, il remue la queue !",
+    "Une promesse est une promesse : voilà ma canne. Elle m'a beaucoup servi."
   ],
-  chat: ["La mer est calme, aujourd'hui. Les poissons aussi.", "Rox ronfle plus fort que moi. Ne le lui dis pas."],
+  chat: ["La mer est calme, aujourd'hui.", "Rox ronfle plus fort que moi. Ne le lui dis pas."],
   questions: []
 };
 // Lot 13 (décrit par l'utilisateur le 18/11) : Golgolas, vieil elfe ermite, dans son centre caché au sud de la gare, écrasé par une
@@ -480,12 +471,12 @@ export const GOLGOLAS = {
   look: { folk: 'golgolas', body: 'h' }, home: 'golgolas', stay: true, inside: { x: 21.5, y: 9.6 },
   traits: ['Vieil elfe ermite', 'Vit dans un centre caché au sud de la gare', 'Une météorite a écrasé son centre'],
   taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },
-  story: [{ h: 0, t: "Golgolas. Les années ont passé sur ce centre comme l'eau sur une pierre… mais la pierre, cette fois, est tombée du ciel." }],
-  meteor: ["Te voilà ! Regarde ce rocher venu des étoiles : il bouche l'entrée de mon centre.", "Prends ta pioche. Il faudra des milliers de coups… mais chaque éclat fera un bon caillou."],
+  story: [{ h: 0, t: "On m'appelle Golgolas. Ce centre a une sacrée histoire et mérite d'être remise en état." }],
+  meteor: ["Te voilà ! Regarde ce rocher venu des étoiles : il bouche l'entrée de mon centre.", "Prends ta pioche. C'est du travail mais ça vaudra le coup."],
   need: ["Pour remettre le centre debout, il me faut beaucoup de matériaux : 500 bois, 500 pierres et 200 champignons."],
   merci: ["Merci, c'est précieux."],
-  thanks: ["Le centre tient de nouveau debout ! Tu as un vrai don.", "En remerciement, mes vieux sortilèges de rangement sont à toi : tes piles tiendront plus d'objets."],
-  chat: ["Le vent du sud porte l'odeur des pins. C'est bon signe."], questions: []
+  thanks: ["Le centre tient de nouveau debout ! C'est un miracle.", "En remerciement, mes vieux sortilèges de rangement sont à toi : tes piles tiendront plus d'objets."],
+  chat: ["Le vent du sud porte l'odeur des pins."], questions: []
 };
 // Lot 29 (décrit par l'utilisateur le 20–21/11) : Simplet, mineur qui étudie la carrière ; pas très malin mais très gentil.
 // Ses amis l'ont toujours appelé Simplet ; son vrai nom est Timide (on l'apprend plus tard). Toujours plein de suie, la pioche
@@ -497,29 +488,29 @@ export const MINEUR = {
   traits: ['Mineur, étudie la carrière', 'Pas très malin, mais très gentil', 'Toujours plein de suie, la pioche sur l’épaule', 'Costaud et chauve', 'Cherche à percer un mystère'],
   taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },   // ⏳ à décrire
   intro: [
-    "Ah, un visiteur ! Bienvenue dans la carrière. Moi, c'est Simplet. Je suis mineur, et j'étudie ces galeries.",
-    "J'adore ce métier : chaque coup de pioche raconte quelque chose de la roche.",
-    "Et puis il y a ce mystère… J'ai trouvé une lettre, à l'entrée. Je n'arrive pas à la comprendre. Je cherche encore."
+    "Ah, un visiteur ! Bienvenue dans la carrière. Moi, c'est Simplet. Je suis mineur, et j'étudie ces galeries, c'est un vrai labyrinthe. On appelle ce lieu le dédale de pierre.",
+    "J'adore ce métier : chaque coup de pioche raconte une histoire.",
+    "Et puis il y a ce mystère… J'ai trouvé une lettre, à l'entrée. Je n'arrive pas à la comprendre mais c'est à moi ! Je ne te laisse pas la lire"
   ],
   story: [
     { h: 0, t: "Le dédale ne change pas, mais les cailloux repoussent chaque jour. La roche est vivante, ici." },
     { h: 1, t: "Mes amis m'ont toujours appelé Simplet. Je ne suis pas le plus malin… mais je sais où taper." },
     { h: 5, t: "Je peux te dire un secret ? Simplet, c'est un surnom. Mon vrai nom, c'est Timide." }   // ❓ à quel cœur ?
   ],
-  chat: ["Les allées sont larges : on s'y perd quand même.", "Il y a des coins où les filons sont plus nombreux. Cherche les grandes salles."], questions: []
+  chat: ["Les allées sont larges : on s'y perd quand même.", "Il y a des coins où les filons sont plus nombreux."], questions: []
 };
 NPCS.cuistot = CUISTOT; NPCS.harry = HARRY; NPCS.rouky = ROUKY; NPCS.golgolas = GOLGOLAS; NPCS.mineur = MINEUR;
 
 // 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire, le premier soir.
 export const FETE = {
-  invite: ["18 h… Le Maire m'a fait dire qu'il m'attendait ce soir à son ranch, à l'est du rond-point.", "Je ferais bien d'aller me présenter. Ce serait mal vu de ne pas y aller."],
-  refuse: ["Non, il faut d'abord que j'aille me présenter au Maire, à son ranch.", "Le Maire m'attend au ranch. Je verrai ça plus tard.", "Pas maintenant : je dois aller me présenter au Maire, à l'est du rond-point."],
-  sleep: ["Dormir maintenant ? Le Maire m'attend au ranch… Je dois d'abord aller me présenter."],
+  invite: ["18 h… Le Maire m'a fait dire qu'il m'attendait ce soir à son ranch. La carte devrait me montrer où c'est.", "Je ferais bien d'aller me présenter. Ce serait mal vu de ne pas y aller."],
+  refuse: ["Non, il faut d'abord que j'aille au ranch.", "Le Maire m'attend au ranch. Je verrai ça plus tard.", "Pas maintenant : je dois aller au ranch."],
+  sleep: ["Dormir maintenant ? Je dois d'abord aller me présenter au ranch absolument."],
   fetch: ["Ah, te voilà enfin ! Il est minuit passé, tout le monde t'attend !", "Allez, suis-moi au ranch. On ne fait pas attendre une fête donnée en ton honneur !"],
   welcome: [
-    "Bienvenue, bienvenue, {nom} ! Moi, c'est Manuel, le Maire. Tout le monde m'appelle Manu.",
+    "Te voilà, {nom} ! Bienvenue, bienvenue chez moi !",
     "J'ai invité tout Farmwest pour t'accueillir : il y a à manger sur les tables, de la musique… Fais comme chez toi !",
-    "Va donc saluer les habitants, ils sont tous là. Et ne te gêne pas pour emporter un petit quelque chose du buffet, trois plats au plus.",
+    "Va donc saluer les habitants, ils sont tous là. Et ne te gêne pas pour emporter un petit quelque chose du buffet.",
     "Ce soir, on ne regarde pas l'heure : la fête dure tant que tu restes au ranch."
   ],
   chifoumi: {
@@ -530,7 +521,7 @@ export const FETE = {
   },
   // 23/11 : avant la fête, chacun en parle
   avant: {
-    chef: "Ah, notre nouvel habitant ! Ce soir, à mon ranch, une petite fête t'attend. Ne sois pas en retard !",
+    chef: "Ah, {notre nouvel habitant|notre nouvelle habitante} ! Ce soir, à mon ranch, une petite fête t'attend à partir de 18 heures. Ne sois pas en retard !",
     luna: "Tu viens ce soir, chez le Maire ? Il paraît qu'il y aura de la musique. Ça va nous changer !",
     hailey: "Ce soir, tout le monde va au ranch du Maire, pour toi. Moi, j'essaierai de m'échapper de la clinique.",
     jade: "Ce soir, c'est la fête ! Le Maire a dit qu'il y aurait des gâteaux. Tu viens, hein ?",
@@ -538,22 +529,34 @@ export const FETE = {
     igor: "Une fête ce soir, chez Manu. Moi, j'y vais pour le buffet.",
     ed: "Ce soir, je ferme le saloon un peu plus tôt : on est tous invités au ranch du Maire, pour toi.",
     myst: "N'oublie pas : ce soir, au ranch du Maire. Il aime qu'on vienne quand il invite.",
-    franck: "… Le Maire veut que tout le monde vienne à sa fête, ce soir. Même moi."
+    franck: "… Le Maire veut que tout le monde vienne à sa fête, ce soir."
   },
   // ce que chacun dit à la fête (on fait connaissance)
   lines: {
     chef: "Profite, profite ! Ce soir, tout est offert par la mairie.",
-    luna: "Salut ! Moi, c'est Luna. Je retape une petite maison pas loin, et un jour j'aurai ma ferme à moi aussi. On sera presque voisines !",
-    hailey: "Bonsoir ! Je suis Hailey, l'infirmière, tout juste diplômée. Si tu tombes de fatigue au milieu de la nuit, c'est chez moi qu'on t'amènera… alors couche-toi tôt !",
+    luna: "Salut ! Je retape une petite maison pas loin, et un jour j'aurai ma ferme à moi aussi. J'espère qu'on se croisera souvent !",
+    hailey: "Bonsoir ! Si tu tombes de fatigue au milieu de la nuit, c'est chez moi qu'on t'amènera… alors couche-toi tôt !",
     jade: "Tu es la personne nouvelle ? Moi, c'est Jade ! Mon papa, c'est Ed, et ma maman, c'est Suzie. Tu sais jouer au chifoumi ?",
     suzie: "Contente de te revoir ! Goûte ma confiture de mûres, sur la table : c'est la même que celle de l'étal.",
-    cuistot: "Remy Gusto, cuistot du restaurant. Le ragoût, c'est moi. Passe me voir demain au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.",
-    igor: "Igor, le forgeron. Si un jour tes outils te lâchent, passe à la forge.",
-    harry: "Harry Fordson, charpentier ! Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.",
-    rouky: "Rouky. Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.",
-    ed: "Ed, du saloon. Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.",
+    cuistot: "Le ragoût, c'est moi. Passe me voir à l'occasion au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.",
+    igor: "Si un jour tes outils te lâchent, passe à la forge.",
+    harry: "Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.",
+    rouky: "Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.",
+    ed: "Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.",
     myst: "Tu t'en sors ? Je ne suis pas trop fêtes, mais je ne voulais pas manquer ton arrivée.",
-    franck: "… Bonsoir. Franck. Je ne sors pas beaucoup. Le Maire a insisté.",
-    mineur: "Simplet, le mineur ! Enchanté ! La carrière, au nord de ta ferme, j'y passe mes journées. Il y a un mystère là-dedans, j'en suis sûr."
+    franck: "… Bonsoir. J'espère que tu es content(e) d'être ici.",
+    mineur: "La carrière, au nord de ta ferme, j'y passe mes journées. Il y a un mystère là-dedans, j'en suis sûr."
   }
+};
+
+// 23/11 (demande de l'utilisateur) : Franck, un peu accro au jeu, à la table du saloon le soir (black jack, 5 manches).
+export const FRANCK_JEU = {
+  salut: "… Ah. C'est toi. Tu t'assois ? Une petite partie, ça ne se refuse pas.",
+  pauvre: "Il faut 5 $ pour jouer. Reviens quand tu les auras.",
+  mancheGagnee: "… Celle-là est pour moi.",
+  manchePerdue: "Hm. Bien joué.",
+  egalite: "Égalité. On rejoue la suivante.",
+  gagne: "Tu as gagné… Tiens, 10 $. Encore une ? … Non, je plaisante. Enfin, si tu veux.",
+  perdu: "J'ai gagné. … Désolé. C'est plus fort que moi, ce jeu.",
+  nul: "Match nul. Je te rends tes 5 $."
 };

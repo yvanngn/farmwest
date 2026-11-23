@@ -6,7 +6,7 @@ import { add, has } from './inventory.js';
 export function useEnergy(g, n) {
   if (g.S.energy < n) {
     if (g.S.energy <= 0) { toClinic(g); return false; }
-    g.bus.emit('toast', 'Trop fatigué… allez dormir 🛏️'); g.bus.emit('sfx', 'denied'); return false;
+    g.bus.emit('toast', 'Trop fatigué(e)… va dormir 🛏️'); g.bus.emit('sfx', 'denied'); return false;
   }
   g.S.energy -= n;
   if (g.S.energy <= 0) toClinic(g);   // vidé : on s'effondre

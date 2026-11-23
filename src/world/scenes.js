@@ -64,16 +64,16 @@ export const LAYOUTS = {
     '####D####'
   ],
   // Bar d'Ed : comptoir (K), tonneaux (Z), tables (T), plante (P)
-  bar: [   // 19/11 : vrai saloon — scène (X), comptoir (K) avec Ed derrière, tables (T), toilettes (u)
+  bar: [   // 19/11 : vrai saloon — scène (X), comptoir (K) avec Ed derrière, tables (T), toilettes (u) ; 23/11 : table de jeu (J), porte de la cuisine (Q)
     '################',
-    '#WWWWWWWWWWWWWW#',
+    '#WWWWWWWWWWWWQW#',
     '#XXXXX.........#',
     '#XXXXX..KKKKKK.#',
     '#XXXXX.........#',
     '#..............#',
     '#.TT...TT......#',
     '#...........uu.#',
-    '#.TT...TT...uu.#',
+    '#.TT...JJ...uu.#',
     '#...........uu.#',
     '#######D########'
   ],
@@ -149,14 +149,18 @@ export const LAYOUTS = {
     '####D####'
   ],
   // X cartons de déménagement
+  // 23/11 (demande de l'utilisateur) : la clinique en deux pièces — à gauche la salle d'attente (chaises u, plante,
+  // petite table), à droite le bureau de Hailey (bureau q, lits m n, armoire à pharmacie c) ; passage au milieu.
   clinique: [
-    '#########',
-    '#WWWWWWW#',
-    '#m.n..cc#',
-    '#m.n....#',
-    '#.......#',
-    '#.......#',
-    '####D####'
+    '#############',
+    '#WWWWW#WWWWW#',
+    '#uuuu.#m.n.c#',
+    '#P....#m.n..#',
+    '#.....#.....#',
+    '#..T..#..qq.#',
+    '#...........#',
+    '#.....#.....#',
+    '######D######'
   ],
   hailey: [
     '#########',
@@ -671,7 +675,7 @@ export const SCENES = {
   wild: { W: 50, H: 24, dark: true, cave: true, rooms: { w: 10, h: 8 }, doors: [{ x: 0, y: 4, to: 'foret', spawn: { x: 28.2, y: 9.6 } }] },
   grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 12.5, y: 5.6 } }] },
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
-  clinique: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
+  clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
   carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'lot', lot: 0, dir: 'S' })), ...[-1, 0, 1].map(d => ({ x: 0, y: QUARRY_DOOR_W + d, to: 'lot', lot: 3, dir: 'W' }))] },
@@ -690,7 +694,7 @@ export const SCENES = {
   myst: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 5.5, y: 27.8 } }] },
   luna: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 8.5, y: 6.8 } }] },
   // Quartier résidentiel, au sud de la ferme : les maisons des habitants.
-  quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 4.5, y: 5.4 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
+  quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 6.5, y: 7.4 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
   pigsty: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 20.5, y: 8.9 } }] },
   barn: { W: 12, H: 8, doors: [{ x: 5, y: 7, to: 'farm', spawn: { x: 28.5, y: 8.9 } }] }
 };

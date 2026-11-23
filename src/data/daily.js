@@ -7,6 +7,5 @@ export const DAILY_POOL = [
   { item: 'wood', qty: 15, reward: 80 },
   { item: 'stone', qty: 10, reward: 80 },
   { item: 'berry', qty: 6, reward: 50 },
-  { item: 'wheat', qty: 6, reward: 90 },
-  { item: 'campfire', qty: 1, reward: 60 }
+  { item: 'wheat', qty: 6, reward: 90 }   // 23/11 : plus de feu de camp demandé (on ne peut plus en fabriquer)
 ];

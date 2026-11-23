@@ -4,7 +4,7 @@ import { HAILEY } from '../data/npcs.js';
 import { routinePlace, routineDay } from './social.js';
 
 export const CLINIC_FEE = 0.1, CLINIC_ENERGY = 0.5;   // 💡 énergie rendue après les soins
-export const CLINIC_BED = { x: 2.5, y: 4.6 };
+export const CLINIC_BED = { x: 8.5, y: 4.4 };   // 23/11 : dans le bureau de Hailey, à côté des lits
 
 // Hailey travaille-t-elle en ce moment ? Sinon (jour de repos, nuit), elle vient quand même mais le tarif est doublé.
 export function haileyOff(S) {

@@ -4,6 +4,7 @@
 import { $ } from './dom.js';
 import { ADMIN } from '../systems/admin.js';
 import { introActive } from '../systems/intro.js';
+import { genre } from '../core/genre.js';
 
 const TUTO = ['Conseil', 'Menu principal', 'Sac plein 🎒'];   // bulles de tuto (conseils) : toujours en haut
 export function createDialog(g, audio) {
@@ -14,7 +15,7 @@ export function createDialog(g, audio) {
     g.talking = true;
     cur = queue.shift(); shownAt = performance.now();
     nameEl.textContent = cur.name + (cur.title ? ` · ${cur.title}` : ''); nameEl.style.color = cur.color || 'var(--or-vif)';
-    textEl.textContent = cur.line;
+    textEl.textContent = genre(cur.line, g.S);   // 23/11 : accord au genre du héros (src/core/genre.js)
     choicesEl.innerHTML = cur.choices ? cur.choices.map((c, i) => `<button data-c="${i}">${c}</button>`).join('') : '';
     $('#dlgNext').style.display = cur.choices || !queue.length ? 'none' : '';   // ▸ seulement s'il y a une suite (comme Witch'rok)
     box.classList.toggle('haut', introActive(g.S) || (typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches));   // 20/11 : sur téléphone, les bulles (tuto…) restent en haut, loin des commandes   // au début (gare, diligence) : la bulle s'affiche en haut, la scène reste visible

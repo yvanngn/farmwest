@@ -61,7 +61,7 @@ export function nightTransition(g, from) {
 }
 
 export function sleep(g) {
-  if (g.S.minute < CFG.SLEEP_FROM) { g.bus.emit('toast', 'Trop tôt pour dormir (après 18h)'); return false; }
+  if (g.S.minute < CFG.SLEEP_FROM) { g.bus.emit('toast', 'Trop tôt pour dormir (attends 18h)'); return false; }
   if (feteDue(g.S)) { g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines: FETE.sleep }); return false; }   // 22/11 : d'abord se présenter au Maire
   const from = g.S.energy;
   newDay(g, true);

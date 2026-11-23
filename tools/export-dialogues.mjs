@@ -3,7 +3,8 @@
 // Usage : node tools/export-dialogues.mjs            → écrit le fichier et affiche le nombre de 🆕
 //         node tools/export-dialogues.mjs --valider  → marque toutes les répliques actuelles comme validées
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES, FETE } from '../src/data/npcs.js';
+import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES, FETE, FRANCK_JEU } from '../src/data/npcs.js';
+import { BYNOU_LINES } from '../src/systems/bynou.js';
 import { NIGHT_TIP } from '../src/systems/camp.js';
 import { EXAMINE } from '../src/data/examine.js';
 // 20/11 : aussi les textes de quêtes et de tuto (courrier, conseils, messages à l'écran)
@@ -50,9 +51,11 @@ for (const n of Object.values(NPCS)) {
   for (const [k, t] of Object.entries(FETE.chifoumi)) all.push({ npc: 'Habitants (chifoumi à la fête)', where: k, t });
   for (const [id, t] of Object.entries(FETE.avant)) all.push({ npc: nm(id), where: 'avant la fête', t });
   for (const [id, t] of Object.entries(FETE.lines)) all.push({ npc: nm(id), where: 'à la fête', t }); }
+for (const [k, t] of Object.entries(FRANCK_JEU)) all.push({ npc: 'Franck (black jack au saloon)', where: k, t });   // 23/11
+for (const t of BYNOU_LINES) all.push({ npc: 'Bynou, le chat de la famille d’Ed', where: 'caresse', t });
 for (const t of NIGHT_TIP) all.push({ npc: 'Conseil (à 18h)', where: 'nuit', t });
 for (const t of Object.values(GHOST_LINES).flat()) all.push({ npc: 'Le héros (quête Ghostbuster)', where: 'nuit', t });
-for (const [k, v] of Object.entries(INTRO_MYST)) for (const t of v) all.push({ npc: 'Myst (nouveau début : ' + k + ')', where: 'intro', t: typeof t === 'string' ? t : t.t });
+for (const [k, v] of Object.entries(INTRO_MYST)) for (const t of v) all.push({ npc: 'Manu, le Maire (accueil à la gare et en diligence : ' + k + ')', where: 'intro', t: typeof t === 'string' ? t : t.t });
 for (const t of Object.values(CRAFT_LINES)) all.push({ npc: 'Tous les habitants (demandes de fabrication, lot 9)', where: 'demande', t });
 for (const t of DREAMS) all.push({ npc: 'Le héros (rêves de la nuit, lot 8)', where: 'nuit', t });
 for (const t of INTRO_LINES) all.push({ npc: 'Le héros (arrivée en train)', where: 'intro', t });
@@ -67,7 +70,7 @@ for (const t of SELL_TIP) all.push({ npc: 'Tuto (conseils à l’écran)', where
   for (const [d, f] of files) {
     const src = readFileSync(new URL(`../src/${d ? d + '/' : ''}${f}`, import.meta.url), 'utf8');
     for (const m of src.matchAll(/tip\(g, '([^']+)', '((?:[^'\\]|\\.)*)'\)/g)) { const t = m[2].replace(/\\'/g, "'"); if (!seen.has(t)) { seen.add(t); tips.push({ npc: 'Tuto (conseils à l’écran)', where: `${f} : ${m[1]}`, t }); } }
-    for (const m of src.matchAll(/emit\('toast', '((?:[^'\\]|\\.)*)'\)/g)) { const t = m[1].replace(/\\'/g, "'"); if (t.length > 20 && !seen.has(t)) { seen.add(t); msgs.push({ npc: 'Messages à l’écran', where: f, t }); } }
+    for (const m of src.matchAll(/emit\('toast', '((?:[^'\\]|\\.)*)'\)/g)) { const t = m[1].replace(/\\'/g, "'"); if (t.length > 20 && !seen.has(t) && !(f === 'cooking.js' && /feu|grill/i.test(t)) && !(f === 'cooking.js' && /Fabriqué/.test(t))) { seen.add(t); msgs.push({ npc: 'Messages à l’écran', where: f, t }); } }
   }
   const ti = all.findIndex(l => l.npc === 'Tuto (conseils à l’écran)'); all.splice(ti < 0 ? all.length : ti + 1 + all.filter(l => l.npc === 'Tuto (conseils à l’écran)').length - 1, 0, ...tips); all.push(...msgs);
 }

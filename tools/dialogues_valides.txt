@@ -157,3 +157,391 @@ Des arbres serrés. Impossible de passer par là.
 Un rocher énorme. Ma pioche ne lui ferait rien.
 De la roche dure.
 Des planches couvertes de toiles d'araignée.
+Bonjour. Moi c'est Myst, tu dois être la personne de l'annonce. Bievenue.
+Cette zone est abandonnée depuis longtemps. Certains disent avoir entendu des bruits étranges la nuit mais je n'y crois pas trop.
+Je te donne un plan pour te repérer. Tu le retrouveras avec le bouton 🗺️, en haut à droite.
+Pour cette nuit, je te conseille d'utiliser ta tente. Ouvre ton sac 🎒, choisis la et appuie sur « Déployer ».
+Si tu te demandes quoi faire, ta liste des tâches 📜, en bas à droite, te le dira.
+Et pense à prendre le bon outil 🛠️ avant de t'attaquer à quelque chose. Pour la cabane, c'est le marteau.
+Commence déjà à réparer ta cabane, il te faudra du bois et des pierres. On peut couper les arbres… J'ai cru voir un outil pour ça, dans les environs.
+Et pour les pierres, il y a une vieille pioche abandonnée, quelque part du côté de la grange.
+… Bonsoir. J'aime bien sortir en soirée. C'est calme.
+Je parle peu mais j'aime écouter les gens.
+Dans le quartier, on me considère un peu comme le voisin bizarre.
+J'ai toujours eu du mal à m'intégrer dans les groupes.
+Ta présence fait un peu bouger les choses. J'aime bien.
+Et comment sont les gens du village ?
+Ils parlent beaucoup mais sont plutôt sympathiques pour la plupart.
+Pourquoi tu vis à l'écart ?
+Au moins, on ne me dérange pas souvent. Ça me va.
+… Bonsoir.
+J'aime le silence de la nuit? I'm a creature of the night.
+Ah, tu te réveilles, le veilleur de nuit t'a ramené chez moi.
+Je t'ai gardé(e) un moment ici. Il faut se reposer.
+Pour les soins, il y a des frais malheureusement.
+Ah, tu te réveilles enfin. C'était mon jour de repos mais je me suis quand même occupée de toi.
+On m'a appelée en urgence, fais attention à toi.
+Je suis obligé d'appliquer le tarif max. Désolée.
+Heureusement que je suis de garde !
+Je m'étais endormie. Evite de sortir le soir et de t'exposer aux dangers…
+Les soins de nuit, c'est le tarif double. Comme quand je suis en congé.
+Bonjour ! Je suis Hailey. Je suis une infirmière fraîchement diplômée !
+Si tu as le moindre bobo, je suis là. C'est pour ça que j'ai choisi ce métier.
+Aujourd'hui, j'ai eu deux personnes pour un rhume, une pour une écharde et une autre fausse alerte. Ca remplit les journées.
+Les urgences de la grande ville sont saturées. Alors on m'envoie ceux qu'elles ne peuvent pas prendre.
+J'ai des journées de 12H. Le salaire ne suit pas vraiment… disons que je ne suis pas là pour l'argent. Heureusement.
+Je croyais qu'un jour, j'aurais le temps de vraiment soigner les gens.
+Je m'endors en rentrant. Parfois en oubliant de manger.
+J'ai peur de ne plus avoir assez de forces un jour alors qu'on a besoin de moi dans le village.
+Je crois que je ne suis pas loin du burn-out. Je vais lever un peu le pied.
+Ça va ! Beaucoup de monde. Mais ça va !
+Des pauses ? Hm. La nuit parfois, je dors, ça compte ?
+Pense à dormir la nuit, hein. C'est important de travailler reposé.
+Salut. Moi, c'est Igor. Je suis le forgeron du village.
+Avant, j'étais sportif de haut niveau.
+Je m'entraînais pour les Jeux olympiques. Mais je me suis tordu la cheville.
+Depuis mon accident, je me suis mis à la forge. Et j'aime ça.
+Les outils que je fabrique sont de bonnes qualités. Attends de voir l'équipement que je pourrai te faire.
+Tu fabriques quoi à la forge ?
+Des outils principalement mais je me spécilise en armes.
+Je peux t'acheter quoi ?
+Des patrons pour que les gens puissrnt fabriquer des choses eux memes. Mais aussi des articles uniques parfois.
+La cheville tient le coup, aujourd’hui. Peut etre que je vais me remettre à courir !
+La forge, c'est un art.
+Bienvenue au saloon ! Moi c'est Ed.
+Avant, j'étais sur la route toute la sainte journée. Maintenant je ne bouge plus.
+J'en avais un peu marre d'être seul alors j'ai troqué le camion pour ce saloon.
+Tu as besoin d’aide ?
+Ne t'inquiète pas, ma femme Suzie m'aide parfois.
+Si jamais je me blesse un jour, oui avec plaisir.
+Tu vis seul ?
+Non, il y a Suzie, ma femme, et notre petite Jade. On habite la grande maison au bout du quartier.
+Qu'est-ce que je te sers ?
+Un jour, j'aurai le plus grand saloon de la région.
+J'aimerai que mon saloon soit un lieu de rassemblement paisible.
+Une journée de repos sans comptoir, ça fait du bien.
+Tu penses qu'il y a des clients qui attendent devant mon saloon ?
+Jade a encore dessiné sur les murs… Que vais-je faire d'elle ?
+Bonjour toi ! N'hésite pas à passer au saloon.
+Jade joue en haut. Je pense qu'elle prépare des bêtises.
+Voyons… trois pots de confiture de mûres. Je les pose sur l'étalage de droite.
+Et le prix… pas trop cher. Comme ça, ils partiront vite.
+Bonjour Suzie ! Elles sont à combien, tes confitures ?
+Huit dollars le pot.
+Va pour un pot. Merci !
+Et d'un !
+Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Suzie.
+Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.
+Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.
+Les sous, tu ne les touches pas tout de suite : la nuit, un coursier fait sa tournée et rapporte à chacun ce qu'il a vendu.
+Il y a aussi la décharge si jamais tu as besoin de vider tes sacs, au sud-est de la place. C'est bien moins intéressant mais ça peut dépanner.
+Tiens, prends ce morceau de bois et essaie.
+Et voilà, ta première vente ! Tu vois, ce n'est pas sorcier. Bonnes ventes !
+T'es qui, toi ? Moi c'est Jade !
+Papa, il dit qu'un jour son saloon sera le plus grand.
+C'est moi qui ait coupé les moustaches du chat mais chut.
+Désolé, la cuisine est fermée… Mon four a rendu l'âme ce matin.
+Si tu sais manier un marteau, tu pourrais le réparer ? Il faudrait 30 pierres et 15 bois.
+En échange, je te donne un beau cadeau.
+Le four, c'est au fond de la cuisine. 30 pierres et 15 bois, et un bon coup de marteau !
+Il chauffe !!! Merci beaucoup!
+Comme promis, je t'offre mon couteau. Pour les fleurs et les champignons, rien de mieux : une coupe nette, ça repousse mieux.
+Je m'présente, je m'appelle Remy. J'aimerai bien réussir ma vie. Etre aimé !
+Mon père est un cuisinier très connu, Linguini Gusto, tu as sûrement entendu parler de lui.
+Comme mon pèren j'ai essayé de percer. Mais pour tout le monde, je n'étais que « le fils de ». Alors j'ai travaillé, encore et encore.
+J'ai perdu beaucoup de concours à cause de mon nom. Alors je suis venu à Farmwest, loin de tout, pour cuisiner en paix.
+Je me demande si je ne devrais pas tout simplement changer de nom...
+Pourquoi être venu ici, à Farmwest ?
+Je fais juste à manger pour rendre les gens heureux, je veux refaire ma réputation de zéro.
+Le four chauffe comme au premier jour.
+Un jour, je ferai une carte avec les légumes de ta ferme.
+Tiens, je me disais qu'il te faudrait un chaudron !
+Voici le plan pour en fabriquer un. (📜 Recettes : 10 pierres et 5 bois), puis pose-le sur ta ferme.
+Ensuite, c'est simple : tu mets des ingrédients dedans, tu fais cuire, et tu vois ce que ça donne.
+Essaye avec des baies ou des mûres, par exemple… tu verras bien ! Chaque plat découvert s'ajoute à tes recettes.
+Tu as réussi à construire ta cabane ? Joli travail, pour un débutant.
+Tiens, je te montre comment faire un coffre. Tu pourras y tes affaires.
+Harry Fordson, charpentier de père en fils.
+J'ai toujours eu le travail du bois dans le sang.
+Je travaille beaucoup pour payer mes dettes envers le Maire…
+Un jour, j'aimerais me marier. Encore faudrait-il que je lève le nez de mon établi.
+J'ai une maladie rare. Les médecins n'arrivent pas à mettre un nom dessus.
+Tu construis quoi ?
+Des bâtiments pour les fermes, et des meubles quand j’ai le temps. N'hésite pas à venir jeter un coup d'oeil de temps en temps.
+Le travail du bois, ça se respecte !
+Encore une commande pour Manu… Elles ne finissent jamais.
+On pêche, on dort, on regarde la mer. La belle vie.
+J'aime le calme de la mer. J'ai détesté voir se développer le port à coté. Ils me dérangent !
+Je suis né ici, et j'y ai passé toute ma vie
+La mer est calme, aujourd'hui.
+Rox ronfle plus fort que moi. Ne le lui dis pas.
+Hm ? … Ah. De la visite. Ça faisait longtemps.
+Moi, c'est Rouky. Le vieux toutou, là, c'est Rox. Donne lui un os et il sera le plus heureux des chiens.
+Si tu lui en trouves un, je te donnerai ma vieille canne à pêche. Elle n'est pas toute jeune, mais elle attrape encore du poisson.
+Toujours pas d'os pour Rox ? Paraît qu'on en trouve en creusant les petits tas de terre, un peu partout.
+Regarde-le, il est tout content, il remue la queue !
+Une promesse est une promesse : voilà ma canne. Elle m'a beaucoup servi.
+Le centre tient de nouveau debout ! C'est un miracle.
+En remerciement, mes vieux sortilèges de rangement sont à toi : tes piles tiendront plus d'objets.
+On m'appelle Golgolas. Ce centre a une sacrée histoire et mérite d'être remise en état.
+Le vent du sud porte l'odeur des pins.
+Te voilà ! Regarde ce rocher venu des étoiles : il bouche l'entrée de mon centre.
+Prends ta pioche. C'est du travail mais ça vaudra le coup.
+Pour remettre le centre debout, il me faut beaucoup de matériaux : 500 bois, 500 pierres et 200 champignons.
+Merci, c'est précieux.
+Le dédale ne change pas, mais les cailloux repoussent chaque jour. La roche est vivante, ici.
+Mes amis m'ont toujours appelé Simplet. Je ne suis pas le plus malin… mais je sais où taper.
+Je peux te dire un secret ? Simplet, c'est un surnom. Mon vrai nom, c'est Timide.
+Les allées sont larges : on s'y perd quand même.
+Il y a des coins où les filons sont plus nombreux.
+Ah, un visiteur ! Bienvenue dans la carrière. Moi, c'est Simplet. Je suis mineur, et j'étudie ces galeries, c'est un vrai labyrinthe. On appelle ce lieu le dédale de pierre.
+J'adore ce métier : chaque coup de pioche raconte une histoire.
+Et puis il y a ce mystère… J'ai trouvé une lettre, à l'entrée. Je n'arrive pas à la comprendre mais c'est à moi ! Je ne te laisse pas la lire
+18 h… Le Maire m'a fait dire qu'il m'attendait ce soir à son ranch. La carte devrait me montrer où c'est.
+Je ferais bien d'aller me présenter. Ce serait mal vu de ne pas y aller.
+Non, il faut d'abord que j'aille au ranch.
+Le Maire m'attend au ranch. Je verrai ça plus tard.
+Pas maintenant : je dois aller au ranch.
+Dormir maintenant ? Je dois d'abord aller me présenter au ranch absolument.
+Ah, te voilà enfin ! Il est minuit passé, tout le monde t'attend !
+Allez, suis-moi au ranch. On ne fait pas attendre une fête donnée en ton honneur !
+Bienvenue, bienvenue, {nom} ! Moi, c'est Manuel, le Maire. Tout le monde m'appelle Manu.
+J'ai invité tout Farmwest pour t'accueillir : il y a à manger sur les tables, de la musique… Fais comme chez toi !
+Va donc saluer les habitants, ils sont tous là. Et ne te gêne pas pour emporter un petit quelque chose du buffet.
+Ce soir, on ne regarde pas l'heure : la fête dure tant que tu restes au ranch.
+Une partie de chifoumi ? Si tu gagnes, je t'offre un petit quelque chose.
+Égalité ! On recommence ?
+Perdu ! Tu peux retenter ta chance quand tu veux.
+Bien joué ! Tiens, c'est pour toi : {cadeau}.
+Ah, notre nouvel habitant ! Ce soir, à mon ranch, une petite fête t'attend à partir de 18 heures. Ne sois pas en retard !
+Tu viens ce soir, chez le Maire ? Il paraît qu'il y aura de la musique. Ça va nous changer !
+Ce soir, tout le monde va au ranch du Maire, pour toi. Moi, j'essaierai de m'échapper de la clinique.
+Ce soir, c'est la fête ! Le Maire a dit qu'il y aurait des gâteaux. Tu viens, hein ?
+J'ai préparé des confitures pour la fête de ce soir. Le Maire fait les choses en grand pour toi !
+Une fête ce soir, chez Manu. Moi, j'y vais pour le buffet.
+Ce soir, je ferme le saloon un peu plus tôt : on est tous invités au ranch du Maire, pour toi.
+N'oublie pas : ce soir, au ranch du Maire. Il aime qu'on vienne quand il invite.
+… Le Maire veut que tout le monde vienne à sa fête, ce soir.
+Profite, profite ! Ce soir, tout est offert par la mairie.
+Salut ! Je retape une petite maison pas loin, et un jour j'aurai ma ferme à moi aussi. J'espère qu'on se croisera souvent !
+Bonsoir ! Si tu tombes de fatigue au milieu de la nuit, c'est chez moi qu'on t'amènera… alors couche-toi tôt !
+Tu es la personne nouvelle ? Moi, c'est Jade ! Mon papa, c'est Ed, et ma maman, c'est Suzie. Tu sais jouer au chifoumi ?
+Contente de te revoir ! Goûte ma confiture de mûres, sur la table : c'est la même que celle de l'étal.
+Le ragoût, c'est moi. Passe me voir à l'occasion au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.
+Si un jour tes outils te lâchent, passe à la forge.
+Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.
+Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.
+Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.
+Tu t'en sors ? Je ne suis pas trop fêtes, mais je ne voulais pas manquer ton arrivée.
+… Bonsoir. J'espère que tu es content d'être ici.
+La carrière, au nord de ta ferme, j'y passe mes journées. Il y a un mystère là-dedans, j'en suis sûr.
+🌙 Il est 18h : la nuit tombe.
+Dors sous ta tente pour récupérer ton énergie (touche la tente → Dormir).
+Si tu ne dors pas, tu ne récupères rien le lendemain. Et si tu n'es pas couché(e) à 1h, ou si ton énergie tombe à 0, tu t'effondres : réveil à la clinique, avec des frais !
+… Hou-hou… Hou-hou…
+Un hululement, dans la nuit. Sûrement une chouette… j'espère.
+… Hoooooou…
+Ça, ce n'était pas une chouette.
+Encore ce bruit. Cette fois, je vais voir ce qui se passe sur la ferme.
+On dirait… une vieille femme. Transparente. Elle pleure.
+Elle a disparu dès que je me suis approché(e)…
+Il me faudrait un moyen de lui parler. Mais lequel ?
+Bienvenue à Farmwest. Tu dois être la personne de l'annonce. Moi, c'est Myst.
+La diligence nous attend. Monte, je t'accompagne jusqu'aux fermes.
+Tu sais pourquoi les fermes du Nord sont vides ? On raconte qu'un fantôme rôde là-haut, la nuit.
+Depuis, personne n'a osé s'y installer. Moi, je n'y crois pas trop.
+Voilà le centre-ville. Tu y trouveras de tout : le magasin général, la forge, le charpentier… et le saloon d'Ed, pour boire un coup après une longue journée.
+Farmwest est née avec le chemin de fer. Les premiers colons ont planté du blé à perte de vue, et la ville a poussé autour de la gare.
+Puis la mine de la carrière a fermé, les jeunes sont partis… Aujourd'hui, on compte sur les nouveaux venus comme toi pour faire revivre la vallée.
+Ici, c'est la place du panneau. Le grand panneau donne la météo des prochains jours et les événements à venir.
+Et là, c'est l'étal de la place : mets-y tes récoltes, ton bois, tes minerais… Les habitants passent acheter. C'est comme ça que tu gagneras de l'argent.
+Ta ferme est juste au-dessus. Il y en a 3 autres mais elles sont aussi abandonnées.
+Le cocher va te déposer devant chez toi.
+Tu devrais utiliser ta tente pour les premiers jours. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.
+Ta liste des tâches 📜, te dira quoi faire. Et le plan est dans 🗺️.
+Ah, et on donne une petite fête pour toi ce soir, à son ranch. Tout le monde sera là.
+Si tu entends des bruits la nuit, ce n'est sûrement rien. Je te laisse. À plus tard.
+Dis, tu saurais me préparer {objet} ? Je te le revaudrai.
+Toujours partant pour {objet} ? Rien ne presse, la semaine n'est pas finie.
+Oh, tu l'as ! Merci, ça me rend bien service.
+Merci encore pour ce que tu m'as apporté. Repasse la semaine prochaine, j'aurai sûrement autre chose à te demander.
+Pour l'instant, je n'ai besoin de rien !
+Je rêve que la cabane est entièrement reconstruite… et que tout le monde m'applaudisse.
+Une vieille femme pleure au bout du champ. Quand je m'approche, elle disparait.
+Je marche dans la forêt. Les arbres se referment derrière moi… ca me fait peur.
+J'entends un grondement sous la terre, très loin, du côté de la caverne. Comme si elle m'attendait.
+Le grand arbre de la ferme me parle. Je ne comprends pas, mais sa voix me réconforte.
+Je vois mes champs couverts d'épis dorés jusqu'à l'horizon. Je me sens riche.
+Un train siffle dans la nuit. C'est celui qui m'a emmené.
+Ma grange veut être plus grande
+Des pas dans la poussière autour de la cabane. Au matin, je saurai peut-être à qui ils sont.
+Rien. Une nuit noire et paisible, sans aucun rêve.
+Ghostbuster
+Un hululement dans la nuit…
+Un « hoooou » la nuit suivante
+La 3e nuit, aller voir sur la ferme
+S'approcher de l'esprit de la vieille femme
+Trouver un moyen de lui parler (objet à venir)
+Premiers pas
+Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane
+Dès 18h il fait nuit : dormir sous la tente (attention à être couché à 1h du matin)
+Trouver la pioche
+Trouver la hache
+Retaper la cabane
+Aider Rémy le cuistot à réparer son four
+Rafistoler la grange
+Se présenter au Maire
+Ce soir, aller au ranch du Maire
+Faire connaissance avec les habitants
+Quitter le ranch quand tu veux : le temps reprendra
+Le premier champ
+Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)
+Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme
+Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
+Le lendemain, récolter tout le champ d’un coup à la faucille
+Le premier étal
+Rencontrer Suzie à l'étal de la place du panneau
+Mettre un objet en vente à l'étal
+Attendre que quelqu’un l’achète
+La cuisine du chef
+Passer voir Remy au restaurant : il veut t’apprendre à cuisiner
+Fabriquer le chaudron
+Le poser sur la ferme
+Y faire cuire des baies ou des mûres
+Le centre de Golgolas
+Lire la lettre de Golgolas (boîte aux lettres de la ferme)
+Casser la météorite devant son centre, au sud de la gare
+Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
+Le rocher du centre
+Lire la lettre envoyée par Simplet, le mineur
+Casser l'énorme rocher au centre de la carrière
+La canne de Rouky
+Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
+Trouver un os pour Rox aide toi de la pelle 🪏
+Donner l'os à Rox : il te donnera sa canne à pêche
+Agrandir la cabane
+L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
+Un vrai lit
+Acheter le plan du lit chez Harry Fordson, le charpentier
+Fabriquer le lit
+L'installer dans la cabane
+Un coffre pour ranger
+Acheter le plan du coffre chez Harry Fordson, le charpentier
+Fabriquer un coffre
+Aider Franck à sortir
+Frapper chez Franck, le voisin de Luna, et lui dire bonjour
+Gagner sa confiance (2 cœurs) : il sortira un peu le soir
+Qu'il ouvre ses volets (3 cœurs)
+Qu'il se confie un peu (4 cœurs)
+Lui fabriquer l'objet qui l'animera, à l'établi de la maison (objet à venir)
+« Bonjour, et bienvenue sur ta ferme ! On m'a dit que tu avais retrouvé la vieille pelle de la grange.
+Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
+Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
+📖 Tuto — ton premier champ :
+1. Prends la pelle 🪏 et touche l'herbe de ta ferme : chaque toucher bêche un carré (1 ⚡). Glisse pour en faire plusieurs.
+2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
+3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
+4. Tu peux vendre la paille 🟫 à l'étal ou à la décharge ; garde un peu de blé pour cuisiner.
+« Bien le bonjour, jeune bâtisseur. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.
+Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
+Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
+💰 Tu peux vendre ce que tu ramasses à ton étal, sur la place du panneau, juste au sud de ta ferme.
+Choisis l’objet, la quantité et le prix : moins cher, les habitants l’achètent en quelques minutes ; au prix fort, il faut attendre la nuit.
+Garde quand même du bois et des pierres : il en faut pour réparer la cabane !
+🟫 Carré bêché ! Ouvre le sac 🎒, choisis les graines de blé, puis glisse le doigt sur tes carrés pour tout planter d’un coup.
+🌱 Planté ! Le blé pousse en 1 jour. Demain, prends la faucille et touche un épi : tout le champ se récolte d’un coup.
+🌾 Récolte faite ! La paille se vend à l’étal ou à la décharge ; le blé sert à cuisiner et à faire du foin.
+🔨 Prends le marteau dans la roue des outils 🛠️ pour réparer.
+🚧 Ce passage est fermé pour l’instant.
+🎡 La fête foraine est encore en montage : elle ouvrira plus tard.
+La grille de la caverne est fermée à clé.
+🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…
+🚧 Le chemin de la plage est barré pour l’instant.
+🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.
+⬇️ Un escalier s’enfonce vers l’étage 2… bloqué par des éboulis pour l’instant.
+Un vieil établi tout branlant… Le charpentier du village pourrait le réparer.
+Il n’y a pas encore de lit ici… En attendant, la tente fera l’affaire.
+🕳️ Un trou noir et profond… Il faudra une échelle, ou revenir plus tard.
+⛏️ Un rocher immense… Il faudrait une pioche en main, et beaucoup de patience.
+💥 L’énorme rocher s’effondre ! Un trou s’ouvre dans le sol…
+📬 Du courrier t’attend dans la boîte aux lettres de la ferme !
+📜 Nouvelle quête : Le rocher du centre
+🌳 Un énorme arbre est tombé en travers du chemin de la forêt. Il faudrait le couper…
+🌲 Le gros arbre est tombé : le chemin de la forêt est ouvert !
+⛺ Pose ta tente sur l’herbe, juste à côté de la cabane.
+⛺ Tente montée ! Tu pourras y dormir à partir de 18h.
+⛺ Tente repliée dans ton sac.
+Trop tôt pour dormir (attends 18h)
+Nuit sous la tente… bien reposé(e) ! ⛺
+⛺ Va juste à côté de ta cabane pour déployer la tente.
+📦 Pose le coffre sur une case libre, tout près de toi.
+📦 Coffre posé ! Touche-le pour y ranger tes affaires.
+Vide d’abord le coffre.
+🥶 Brr… il fait glacial ! Sans manteau d’hiver, ta vie baisse doucement.
+🔥 Feu allumé ! Tiens des baies en main près du feu pour les griller.
+🔥 Un bon feu. Prends un aliment en main (des baies…) pour le cuire.
+Ça grille… reste près du feu ⏳
+Plus de baies… elles repoussent en 2 jours 🌿
+Rien de choisi à vendre
+👢 Pour Yvan : les bottes de vent ! Tu marches 3 fois plus vite (menu → 🎽 Équipement pour les retirer).
+🪵 Suzie t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.
+Impossible de bêcher ici : il faut de l’herbe libre sur la ferme.
+Il faut d'abord bêcher la terre avec la pelle 🪏
+📜 Nouvelle quête : Se présenter au Maire
+🎉 Quête terminée : Se présenter au Maire. Le temps reprend son cours.
+🎣 Vise l’eau pour lancer ta ligne.
+Raté ! Le poisson s’est décroché. Touche vite quand le « ! » apparaît.
+Sac plein : tu relâches le poisson.
+Un gros champignon ! 🍄
+Il faut la hache 🪓 pour arracher la souche.
+📦 Le coffre est vide. Il sera peut-être de nouveau rempli à la prochaine saison…
+📭 La boîte aux lettres est vide.
+📜 Nouvelle quête principale : Le centre de Golgolas
+⛏️ Il faut une pioche en main pour attaquer la météorite.
+💥 La météorite vole en éclats ! Va parler à Golgolas.
+Cette ferme est déjà prise.
+Sac plein 🎒 : posé au sol
+📜 Nouvelle quête principale : Le premier champ
+Demande retirée du panneau
+🟫 Un petit tas de terre… Il faudrait une pelle pour creuser.
+🪏 Prends la pelle pour creuser ce petit tas.
+🦴 Un os ! Un chien serait ravi…
+Trop fatigué… allez dormir 🛏️
+🍲 Chaudron posé ! Touche-le pour y mettre des ingrédients.
+🍲 Hmm… ces ingrédients ne donnent rien. Essaie un autre mélange !
+🍲 Ça mijote encore un peu…
+Sac plein ! Le plat attend dans le chaudron.
+Il te manque du bois ou des pierres : va en chercher !
+📜 Nouvelles quêtes secondaires : agrandir la cabane, fabriquer un lit et un coffre.
+🏠 Ta cabane est plus grande : il y a de la place pour s’installer !
+🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !
+Ce vieil arbre est bien trop grand pour être abattu. Il veille sur la ferme depuis toujours.
+🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé).
+📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes
+🔥 Le four chauffe. Le cuistot est ravi.
+Le four est fissuré… Il faudrait le marteau 🔨 pour le réparer.
+🔥 Le four est réparé ! Va le dire au cuistot.
+📦 Nouvelle recette : le coffre (80 bois + 20 pierres) — 📜 Recettes
+🎣 Tu as reçu une canne à pêche sommaire ! Vise l’eau pour lancer.
+📜 Nouvelle quête principale : La canne de Rouky
+🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !
+🗡️ Tu as trouvé une épée !
+📍 Touche une case libre juste à côté de toi pour le poser.
+La vieille grange. On dirait qu'elle appelle à l'aide…
+Une solide clôture en bois.
+Une petite maison rose, avec des fleurs aux fenêtres.
+La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+Une grande maison à étages. Un petit vélo rose attend devant la porte.
+La décharge. Tout ce qu’on y jette est recyclé… mais ne rapporte que la moitié du prix de l’étal.
+Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre… et personne derrière.
+Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+La grange du ranch. Ça sent le foin et le cheval.
+Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+La mer. Des voiliers attendent la marée.
+Le four du restaurant.
+Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+Un grand arbre de la forêt. Avec la hache, je pourrais le couper…

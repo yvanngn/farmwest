@@ -126,3 +126,9 @@ Gare (ouest) · centre-ville (entouré par la rivière, ponts vers la gare, le r
 ## La fête d'accueil (le premier soir)
 À 18 h, le premier soir, le Maire t'attend à son **ranch, à l'est du rond-point** (sors de la ferme par le sud, traverse la place). Tant que tu n'y es pas allé, tu ne peux aller que dans sa direction, et tu ne peux pas dormir. À minuit, s'il ne t'a pas vu, il vient te chercher.
 Au ranch : une banderole à ton nom, tous les habitants, un buffet et un petit concert. **Le temps s'arrête** pendant la fête et repart dès que tu quittes le ranch. Aux tables, tu peux manger (énergie) et emporter **3 plats au plus**. Certains habitants jouent au **chifoumi** : gagne, et ils t'offrent un petit cadeau.
+
+## Le saloon d'Ed
+Au saloon : le bar (Ed), la scène, des tables, et la **table de jeu**. Le soir (20 h – 23 h 30, sauf le dimanche), **Franck** y joue souvent : propose-lui une partie de **black jack** (5 $ la partie, en 5 manches ; gagne plus de manches que lui et tu remportes 10 $). La cuisine d'Ed, au fond, est fermée pour l'instant.
+
+## La clinique
+Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec les lits).

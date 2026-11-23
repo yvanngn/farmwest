@@ -3,8 +3,8 @@
 export const EXAMINE = {
   farm: {
     house: "Un jour cette cabane sera plus belle.",
-    grange: "La vieille grange. On dirait qu'elle s'enfonce sous la colline…",
-    fence: 'Une clôture en bois qui semble solide.',
+    grange: "La vieille grange. On dirait qu'elle appelle à l'aide…",
+    fence: 'Une solide clôture en bois.',
     water: "L'eau est claire. Je crois voir des têtards.",
     luna: 'Une belle maison. Il y a encore des cartons derrière la fenêtre.',
     franck: 'Les volets sont fermés.',
@@ -52,7 +52,7 @@ export const EXAMINE = {
     O: 'Le four du restaurant.',
     cliff: 'Une falaise de terre rouge. Le centre-ville est perché sur son plateau.',
     river: 'La rivière fait le tour du centre-ville. L’eau est fraîche et claire.',
-    treeForest: "Un grand arbre de la forêt. Avec la hache, je pourrais le couper… sauf ceux du bord.",
+    treeForest: "Un grand arbre de la forêt. Avec la hache, je pourrais le couper…",
     treeWild: "Des arbres serrés. Impossible de passer par là.",
     rockWild: 'Un rocher énorme. Ma pioche ne lui ferait rien.',
     rockGrange: 'De la roche dure.',
