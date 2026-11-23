@@ -40,7 +40,12 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   };
   $('#rotL').onclick = () => { dir = ROT_L[dir]; };
   $('#rotR').onclick = () => { dir = ROT_R[dir]; };
-  $('#bStart').onclick = () => onStart(($('#iName').value.trim() || 'Cloud Jimny').slice(0, 14), inGame);
+  // 24/11 (demande de l'utilisateur) : sur téléphone, le clavier restait affiché après le nom et cachait le jeu.
+  // On le ferme dès qu'on valide, qu'on touche ailleurs ou qu'on lance la partie, et on remet la page en place.
+  const iName = $('#iName'), hideKb = () => { if (document.activeElement === iName) iName.blur(); setTimeout(() => window.scrollTo(0, 0), 50); };
+  iName.addEventListener('change', hideKb);
+  document.addEventListener('pointerdown', e => { if (e.target !== iName && document.activeElement === iName) hideKb(); }, true);
+  $('#bStart').onclick = () => hideKb() || onStart(($('#iName').value.trim() || 'Cloud Jimny').slice(0, 14), inGame);
   $('#bContinue').onclick = () => onContinue();
   $('#bBack').onclick = () => onBack && onBack();
 
