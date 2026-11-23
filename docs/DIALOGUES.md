@@ -208,7 +208,7 @@
 
 179. *(conversation)* T'es qui, toi ? Moi c'est Jade !
 180. *(conversation)* Papa, il dit qu'un jour son saloon sera le plus grand.
-181. *(conversation)* C'est moi qui ait coupé les moustaches du chat mais chut.
+181. *(conversation)* C'est moi qui ai coupé les moustaches du chat mais chut.
 
 ## Remy Gusto
 
