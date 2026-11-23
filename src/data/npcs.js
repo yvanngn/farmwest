@@ -321,7 +321,7 @@ export const JADE = {
   look: { planche: 'jade_v3', folk: 'jade', body: 'f', bottom: 'pant', skin: '#f3c9a6', eye: '#4a2a1c', hair: 5, hairC: '#2a2234', ribbons: '#e0405a', shirt: '#f8f6f0', puffy: true, overalls: '#3a6ab0', pants: '#3a6ab0', shorts: true, socks: true, pocket: 'heart', shoes: '#d0402e', kid: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'ed_etage', stay: true, inside: { x: 3.5, y: 4.6 },
   traits: ['Fille d’Ed et Suzie'], taste: {},
-  chat: ["T'es qui, toi ? Moi c'est Jade !", "Papa, il dit qu'un jour son saloon sera le plus grand.", "C'est moi qui ait coupé les moustaches du chat mais chut."],
+  chat: ["T'es qui, toi ? Moi c'est Jade !", "Papa, il dit qu'un jour son saloon sera le plus grand.", "C'est moi qui ai coupé les moustaches du chat mais chut."],
   questions: []
 };
 
