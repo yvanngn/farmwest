@@ -142,8 +142,12 @@ export function createMenu(g, opts) {
       const dn = (S.year - 1) * 120 + S.season * 30 + S.day;
       const one = id => {
         const { q, done, cur } = questProgress(S, id);
-        return card(`<div class="t" style="font-size:1.1em">${q.i} <b>${q.n}</b></div><ol class="etapes">` + q.steps.map((st, i) =>
-          `<li class="${done[i] ? 'fait' : i === cur ? 'encours' : 'avenir'}">${done[i] ? '✔ ' : i === cur ? '▸ ' : ''}${i <= cur || done[i] ? esc(st.t) : '???'}${st.locked && !done[i] && i === cur ? ' <small>(bientôt)</small>' : ''}</li>`).join('') + '</ol>');
+        // 23/11 : seulement les 3 prochaines étapes (les faites sont résumées, les suivantes cachées)
+        const todo = q.steps.map((st, i) => i).filter(i => !done[i]), shown = todo.slice(0, 3), ndone = done.filter(Boolean).length, more = todo.length - shown.length;
+        return card(`<div class="t" style="font-size:1.1em">${q.i} <b>${q.n}</b></div><ol class="etapes">`
+          + (ndone ? `<li class="fait">✔ ${ndone} étape${ndone > 1 ? 's' : ''} faite${ndone > 1 ? 's' : ''}</li>` : '')
+          + shown.map(i => { const st = q.steps[i]; return `<li class="${i === cur ? 'encours' : 'avenir'}">${i === cur ? '▸ ' : ''}${esc(st.t)}${st.locked && i === cur ? ' <small>(bientôt)</small>' : ''}</li>`; }).join('')
+          + (more > 0 ? `<li class="avenir"><small>… et ${more} étape${more > 1 ? 's' : ''} de plus</small></li>` : '') + '</ol>');
       };
       const ids = Object.keys(QUESTS).filter(id => questVisible(S, id) && (dn >= (QUESTS[id].from || 0) || Object.keys(S.quests?.[id] || {}).length))
         .sort((a, b) => (QUESTS[b].order || 0) - (QUESTS[a].order || 0));   // « Premiers pas » en tête

@@ -4,7 +4,7 @@ import { isRepaired } from './repair.js';
 
 export const QUESTS = {
   ghost: {
-    n: 'Ghostbuster', i: '👻', main: true,
+    n: 'Ghostbuster', i: '👻', main: true, unlock: S => !!S.quests?.ghost?.n1,   // 23/11 : visible au 1er hululement seulement
     steps: [
       { id: 'n1', t: 'Un hululement dans la nuit…', done: S => !!S.quests?.ghost?.n1 },
       { id: 'n2', t: 'Un « hoooou » la nuit suivante', done: S => !!S.quests?.ghost?.n2 },
@@ -53,12 +53,12 @@ export const QUESTS = {
       { id: 'vendu', t: 'Attendre que quelqu’un l’achète', done: S => !!(S.stand && S.stand.log.length) }
     ]
   },
-  // 20/11 : Remy (une fois le four réparé) offre le plan du chaudron et apprend à cuisiner
+  // 20/11 : Remy offre le plan du chaudron et apprend à cuisiner (23/11 : dès le lendemain de la fête, avant le four)
   cuisine: {
-    n: 'La cuisine du chef', i: '🍲', main: true, unlock: S => !!S.resto?.knife,
+    n: 'La cuisine du chef', i: '🍲', main: true, unlock: S => !!S.resto?.knife || !!S.quests?.fete?.done,   // 23/11 : dès le lendemain de la fête
     steps: [
-      { id: 'plan', t: 'Retourner voir Remy au restaurant', done: S => (S.recipes || []).includes('chaudron') },
-      { id: 'fabriquer', t: 'Fabriquer le chaudron (📜 Recettes : 20 pierres + 10 bois)', done: S => (S.inv?.chaudron || 0) > 0 || (S.pots || []).length > 0 },
+      { id: 'plan', t: 'Passer voir Remy au restaurant (centre-ville) : il veut t’apprendre à cuisiner', done: S => (S.recipes || []).includes('chaudron') },
+      { id: 'fabriquer', t: 'Fabriquer le chaudron (📜 Recettes : 10 pierres + 5 bois)', done: S => (S.inv?.chaudron || 0) > 0 || (S.pots || []).length > 0 },
       { id: 'poser', t: 'Le poser sur la ferme (chaudron en main, toucher l’herbe)', done: S => (S.pots || []).length > 0 },
       { id: 'cuire', t: 'Y faire cuire des baies ou des mûres', done: S => (S.recipes || []).some(r => r === 'confiture_baies' || r === 'confiture_mures') }
     ]

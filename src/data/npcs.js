@@ -370,7 +370,7 @@ export const INTRO_MYST = {
   ],
   place: [   // 20/11 : la place du panneau, juste au sud de ta ferme
     "Ici, c'est la place du panneau. Le grand panneau donne la météo des prochains jours et les événements à venir.",
-    "Et là, c'est ton étal : mets-y tes récoltes, ton bois, tes minerais… Les habitants passent acheter. C'est comme ça que tu gagneras de l'argent."
+    "Et là, c'est l'étal de la place : mets-y tes récoltes, ton bois, tes minerais… Les habitants passent acheter. C'est comme ça que tu gagneras de l'argent."
   ],
   rond: [
     "Ta ferme est juste au-dessus. Les trois autres, à l'ouest, n'ont plus que des tas de planches."
@@ -379,6 +379,7 @@ export const INTRO_MYST = {
     "Le cocher va te déposer devant chez toi.",
     "Ta cabane ne tiendra pas la nuit. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.",
     "Ta liste des tâches 📜, en haut à droite, te dira quoi faire. Et le plan est dans 🗺️.",
+    "Ah, et le Maire donne une petite fête pour toi ce soir, à son ranch. Tout le monde sera là.",
     "Moi, j'habite au fond de la zone résidentielle, au sud de la fontaine. … Et si tu entends des bruits la nuit, ce n'est sûrement rien. À plus tard."
   ]
 };
@@ -415,7 +416,7 @@ export const CUISTOT = {
   // 20/11 : quête « La cuisine du chef » — il offre le plan du chaudron et explique la cuisine
   chaudron: [
     "Dis donc, tu manges quoi, là-haut, à ta ferme ? Des baies crues ? Il te faut un chaudron !",
-    "Tiens, voici le plan. Fabrique-le (📜 Recettes : 20 pierres et 10 bois), puis pose-le sur ta ferme.",
+    "Tiens, voici le plan. Fabrique-le (📜 Recettes : 10 pierres et 5 bois), puis pose-le sur ta ferme.",
     "Ensuite, c'est simple : tu mets des ingrédients dedans, tu fais cuire, et tu vois ce que ça donne.",
     "Avec des baies ou des mûres, par exemple… tu verras bien ! Chaque plat découvert s'ajoute à tes recettes."
   ],
@@ -527,6 +528,18 @@ export const FETE = {
     perdu: "Perdu ! Tu peux retenter ta chance quand tu veux.",
     gagne: "Bien joué ! Tiens, c'est pour toi : {cadeau}."
   },
+  // 23/11 : avant la fête, chacun en parle
+  avant: {
+    chef: "Ah, notre nouvel habitant ! Ce soir, à mon ranch, une petite fête t'attend. Ne sois pas en retard !",
+    luna: "Tu viens ce soir, chez le Maire ? Il paraît qu'il y aura de la musique. Ça va nous changer !",
+    hailey: "Ce soir, tout le monde va au ranch du Maire, pour toi. Moi, j'essaierai de m'échapper de la clinique.",
+    jade: "Ce soir, c'est la fête ! Le Maire a dit qu'il y aurait des gâteaux. Tu viens, hein ?",
+    suzie: "J'ai préparé des confitures pour la fête de ce soir. Le Maire fait les choses en grand pour toi !",
+    igor: "Une fête ce soir, chez Manu. Moi, j'y vais pour le buffet.",
+    ed: "Ce soir, je ferme le saloon un peu plus tôt : on est tous invités au ranch du Maire, pour toi.",
+    myst: "N'oublie pas : ce soir, au ranch du Maire. Il aime qu'on vienne quand il invite.",
+    franck: "… Le Maire veut que tout le monde vienne à sa fête, ce soir. Même moi."
+  },
   // ce que chacun dit à la fête (on fait connaissance)
   lines: {
     chef: "Profite, profite ! Ce soir, tout est offert par la mairie.",
@@ -534,7 +547,7 @@ export const FETE = {
     hailey: "Bonsoir ! Je suis Hailey, l'infirmière, tout juste diplômée. Si tu tombes de fatigue au milieu de la nuit, c'est chez moi qu'on t'amènera… alors couche-toi tôt !",
     jade: "Tu es la personne nouvelle ? Moi, c'est Jade ! Mon papa, c'est Ed, et ma maman, c'est Suzie. Tu sais jouer au chifoumi ?",
     suzie: "Contente de te revoir ! Goûte ma confiture de mûres, sur la table : c'est la même que celle de l'étal.",
-    cuistot: "Remy Gusto, cuistot du restaurant. Le ragoût, c'est moi. Dis-moi s'il te plaît, je veux un avis honnête.",
+    cuistot: "Remy Gusto, cuistot du restaurant. Le ragoût, c'est moi. Passe me voir demain au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.",
     igor: "Igor, le forgeron. Si un jour tes outils te lâchent, passe à la forge.",
     harry: "Harry Fordson, charpentier ! Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.",
     rouky: "Rouky. Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.",

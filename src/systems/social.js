@@ -4,7 +4,7 @@ import { roukyTalk } from './rouky.js';
 import { golgolasTalk } from './golgolas.js';
 import { craftRequest, craftReady, deliverCraft, craftLabel } from './craftquests.js';
 import { CRAFT_LINES, FETE } from '../data/npcs.js';
-import { feteOn, feteQ, canChifoumi, chifoumi, HANDS } from './fete.js';
+import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. Une discussion et un cadeau par jour.
 export const POINTS_PER_HEART = 250;
@@ -56,7 +56,8 @@ export function talk(g, id) {
   if (r.talked) { g.bus.emit('toast', `💬 Tu as déjà parlé à ${n.name} aujourd’hui. Reviens demain !`); return 'already'; }   // 19/11 : une discussion par jour (hors quête spéciale)
   // une question de temps en temps (1 discussion sur 3), une seule fois chacune
   const q = !r.talked && r.talks % 3 === 2 && (n.questions || []).find(x => !r.asked.includes(x.id) && x.h <= hearts(r));
-  const line = q ? q.q : nextLine(g, id);
+  const before = !q && introDone(g.S) && !feteDone(g.S) && FETE.avant && FETE.avant[id];   // 23/11 : avant la fête, chacun en parle
+  const line = q ? q.q : before || nextLine(g, id);
   if (!r.talked) { r.points += 20; r.talked = true; r.talks++; }
   if (q) { say([q.q], { choices: q.a.map(a => a.t), onChoose: i => answer(g, id, q.id, i) }); return q.q; }
   // Comme dans Witch'rok : la réplique reste en tête, puis on choisit un sujet ou « Rien. »

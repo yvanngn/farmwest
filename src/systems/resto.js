@@ -16,11 +16,15 @@ function giveKnife(g, n) {
 // Parler au cuistot : demande, rappel, ou remerciements + couteau. Renvoie true si la quête a parlé.
 export function cuistotTalk(g, n) {
   const S = g.S, q = restoQ(S), say = (lines, extra) => g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines, ...extra });
-  if (q.knife) {   // 20/11 : quête « La cuisine du chef » : il offre le plan du chaudron
-    if ((S.recipes || []).includes('chaudron') || !n.chaudron) return false;
+  if (q.knife || (S.quests && S.quests.fete && S.quests.fete.done)) {   // 20/11 : quête « La cuisine du chef » : il offre le plan du chaudron (23/11 : dès le lendemain de la fête, pour cuisiner dès le jour 2)
+    if ((S.recipes || []).includes('chaudron') || !n.chaudron) { if (!q.knife) return cuistotOven(g, n, q, say); return false; }
     S.recipes = [...(S.recipes || []), 'chaudron']; (S.quests ||= {}).cuisine = { plan: true };
-    say(n.chaudron, { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle recette : le chaudron (20 🪨 + 10 🪵) — 📜 Recettes'); } }); return true;
+    say(n.chaudron, { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes'); } }); return true;
   }
+  return cuistotOven(g, n, q, say);
+}
+// La quête du four (couteau)
+function cuistotOven(g, n, q, say) {
   if (q.oven) { say(n.thanks, { onEnd: () => giveKnife(g, n) }); return true; }
   if (!q.asked) { q.asked = true; say(n.ask); return true; }
   say([n.reminder]); return true;
