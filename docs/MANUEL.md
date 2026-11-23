@@ -85,7 +85,7 @@ Menu → 🎽 Équipement : tête, corps, pieds, accessoire. Le manteau d'hiver 
 - **Animaux** : poule, lapin, cochon, mouton, chien et chat (marchand d'animaux du centre-ville).
 
 ## 8. Fabriquer et cuisiner
-- Plus de feu de camp (20/11) : on cuisine au chaudron.
+- Plus de feu de camp (20/11) : on cuisine au chaudron. **Dès le jour 2**, Remy (au restaurant) te donne le plan du chaudron (10 pierres + 5 bois) : une confiture (4 baies ou 3 mûres) rend 45 ⚡, presque la moitié d'une journée.
 - **Chaudron** (20 pierres + 10 bois) : Remy, le cuistot, en offre le plan une fois son four réparé. On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on fait cuire (quelques secondes) et on découvre le plat — façon Breath of the Wild. Baies ou mûres → confiture. Chaque plat découvert s'ajoute au menu → 📜 Recettes.
 - **Établi** de la cabane : objets.
 - Les recettes se débloquent **selon le niveau**.

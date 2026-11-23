@@ -48,14 +48,15 @@ const P = {
   stockDays: 2,            // n'agrandit plus le champ si le stock invendu dépasse ce nombre de jours de ventes
   cook: 2,                 // 20/11 : fournées de pain par jour au chaudron (2 farines → 2 pains ; la farine s'achète à la boulangerie), mangées quand l'énergie manque
   cookS: 40,               // secondes par fournée (chaudron + manger)
+  jam: 2, jamS: 60,        // 23/11 : confitures par jour dès le jour 2 (cueillette + chaudron, +45 ⚡ chacune), secondes par confiture
   surplus: true,           // 20/11 : le soir, le stock au-delà de « stockDays » part chez le marchand (75 %) si on passe en ville, sinon à la décharge (50 %)
   grind: true,             // une fois les objectifs atteints : couper / casser pour l'XP (le surplus va à l'étal)
 };
 // Profils de joueur (20/11) : on ne change que ce qui distingue leur façon de jouer.
 const PROFILS = {
-  tranquille: { bedtime: 20 * 60, cook: 1, walkTree: 4, walkRock: 3, tripQuarry: 55, tripPlace: 40, tripTown: 160, standDay: 0, grind: false },
+  tranquille: { bedtime: 20 * 60, cook: 1, jam: 1, walkTree: 4, walkRock: 3, tripQuarry: 55, tripPlace: 40, tripTown: 160, standDay: 0, grind: false },
   moyen: {},
-  acharne: { bedtime: 23 * 60 + 30, walkTree: 2, walkRock: 1.5, tripQuarry: 30, tripPlace: 22, tripTown: 90, standDay: 2, standFast: 2 },
+  acharne: { bedtime: 23 * 60 + 30, jam: 5, walkTree: 2, walkRock: 1.5, tripQuarry: 30, tripPlace: 22, tripTown: 90, standDay: 2, standFast: 2 },
 };
 if (!PROFILS[PROFIL]) { console.error('Profil inconnu : ' + PROFIL + ' (tranquille, moyen, acharne)'); process.exit(1); }
 Object.assign(P, PROFILS[PROFIL]);
@@ -95,7 +96,7 @@ const GOALS = [
 const goal = () => GOALS.find(x => !S.done[x.id]);
 
 function simulateDay() {
-  let cooked = 0, t = S.day === 1 ? DAY_S - P.introS : DAY_S, e = 100, ended = 'temps', why = {}, didQuarry = false, toTown = false;
+  let jams = 0, cooked = 0, t = S.day === 1 ? DAY_S - P.introS : DAY_S, e = 100, ended = 'temps', why = {}, didQuarry = false, toTown = false;
   S.today = S.day === 1 ? P.introS : 0;
   const spend = (s, en = 0) => { if (s > t || en > e + 1e-9) return false; t -= s; e -= en; S.today += s; return true; };
   // --- le matin : ventes de la nuit, récolte, courrier, semis ---
@@ -158,6 +159,10 @@ function simulateDay() {
     S.regrow.push({ pool, day: S.day + STUMP_DAYS + TREE_GROW_DAYS });
     return true;
   }
+  function jam() {   // 23/11 : dès le jour 2, Remy donne le chaudron (10 pierres + 5 bois) : cueillette + confiture, +45 ⚡
+    if (S.day < 2 || jams >= P.jam || e > 55 || !spend(P.jamS)) return false;
+    jams++; e = Math.min(100, e + ITEMS.confiture_baies.eat.e); ms('confiture', 'Première confiture (chaudron dès le jour 2)'); return true;
+  }
   function eat() {   // 20/11 : cuisiner et manger du pain (énergie + vie, XP d'artisan)
     const pat = POT_RECIPES.pain, B = ITEMS.bread.eat, cost = pat.in.flour * ITEMS.flour.buy;
     if (!S.done.four || cooked >= P.cook || S.money < cost + 100 || e > 100 - pat.q * B.e || !spend(P.cookS)) return false;
@@ -168,7 +173,7 @@ function simulateDay() {
   function grind() {   // temps libre : alterner carrière et arbres ; le surplus part à l'étal
     for (let k = 0; k < 500; k++) {
       const w0 = S.wood, s0 = S.stone;
-      const ok = (k % 2 === 0 ? mine(true) || chop() : chop() || mine(true)) || (eat() && true);
+      const ok = (k % 2 === 0 ? mine(true) || chop() : chop() || mine(true)) || (jam() && true) || (eat() && true);
       if (!ok) return;
       stockAdd('wood', S.wood - w0); stockAdd('stone', S.stone - s0); S.wood = w0; S.stone = s0;
     }

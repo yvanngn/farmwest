@@ -3,7 +3,7 @@
 // Usage : node tools/export-dialogues.mjs            → écrit le fichier et affiche le nombre de 🆕
 //         node tools/export-dialogues.mjs --valider  → marque toutes les répliques actuelles comme validées
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES } from '../src/data/npcs.js';
+import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES, FETE } from '../src/data/npcs.js';
 import { NIGHT_TIP } from '../src/systems/camp.js';
 import { EXAMINE } from '../src/data/examine.js';
 // 20/11 : aussi les textes de quêtes et de tuto (courrier, conseils, messages à l'écran)
@@ -43,6 +43,13 @@ for (const n of Object.values(NPCS)) {
     for (const t of lines) if (t.length > 12 && / /.test(t)) add(QUETE[k] || k, t);
   }
 }
+// 23/11 : la fête d'accueil chez le Maire (invitation, refus, accueil, chifoumi, ce que dit chacun avant et pendant la fête)
+{ const nm = id => (Object.values(NPCS).find(n => n.id === id) || { name: id }).name;
+  for (const k of ['invite', 'refuse', 'sleep']) for (const t of FETE[k]) all.push({ npc: 'Le héros (fête d’accueil)', where: k, t });
+  for (const k of ['fetch', 'welcome']) for (const t of FETE[k]) all.push({ npc: 'Manu (fête d’accueil)', where: k, t });
+  for (const [k, t] of Object.entries(FETE.chifoumi)) all.push({ npc: 'Habitants (chifoumi à la fête)', where: k, t });
+  for (const [id, t] of Object.entries(FETE.avant)) all.push({ npc: nm(id), where: 'avant la fête', t });
+  for (const [id, t] of Object.entries(FETE.lines)) all.push({ npc: nm(id), where: 'à la fête', t }); }
 for (const t of NIGHT_TIP) all.push({ npc: 'Conseil (à 18h)', where: 'nuit', t });
 for (const t of Object.values(GHOST_LINES).flat()) all.push({ npc: 'Le héros (quête Ghostbuster)', where: 'nuit', t });
 for (const [k, v] of Object.entries(INTRO_MYST)) for (const t of v) all.push({ npc: 'Myst (nouveau début : ' + k + ')', where: 'intro', t: typeof t === 'string' ? t : t.t });

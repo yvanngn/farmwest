@@ -61,7 +61,7 @@ export function harvest(g, x, y) {
   g.bus.emit('swing', S.sel === 'sickle' ? 'sickle' : 'hand');
   ((S.quests ||= {}).champ ||= {}).recolte = true;
   if (keys.length > 1) g.bus.emit('toast', `🌾 ${keys.length} carrés récoltés d'un coup !`);
-  tip(g, 'harvest', '🌾 Récolte faite ! La paille se vend 1 $ au bac de vente ; le blé sert à cuisiner et à faire du foin.');
+  tip(g, 'harvest', '🌾 Récolte faite ! La paille se vend 1 $ à l’étal ou à la décharge ; le blé sert à cuisiner et à faire du foin.');
   return true;
 }
 // 18/11 : le blé pousse en un jour : au matin suivant, ce qui a été planté la veille est mûr.
