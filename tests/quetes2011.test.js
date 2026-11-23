@@ -53,3 +53,15 @@ test('étal : Hailey là dès le début, partie à la fin', async () => {
   for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); if (g.etalScene && g.etalScene.step === 'depart') { seenLeaving = true; assert.equal(said.filter(d => !d.done).length, 0); } const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } if (g.etalScene && g.etalScene.step !== 'depart') assert.ok(g.etalScene.buyer, 'Hailey reste jusqu’à la fin'); }
   assert.ok(seenLeaving); assert.equal(g.etalScene, null);
 });
+
+test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzie de dos face à l’étal', async () => {
+  const { SUZIE_IDLE_DIR } = await import('../src/systems/etal.js');
+  const { g } = makeGame({ state: { scene: 'place', x: 12.5, y: 1, inv: {} } });   // on vient de descendre de la ferme, loin de l'étal
+  assert.equal(etalTick(g), 'scene');
+  assert.equal(g.etalScene.suzieDir, 1, 'de dos au début'); assert.equal(SUZIE_IDLE_DIR, 1);
+});
+
+test('24/11 : un personnage arrêté prend la case debout (jambes réunies) de sa planche', async () => {
+  const { STAND_COL } = await import('../src/render/sprites.js');
+  assert.equal(STAND_COL, 1);
+});

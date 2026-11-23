@@ -10,7 +10,7 @@ import { add } from './inventory.js';
 export const SUZIE_STAND = { x: STAND_POS.x + 2.6, y: STAND_POS.y + 1.3 };
 export const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT = { x: STAND_POS.x + 1, y: STAND_POS.y + 2.2 }, BUYER_TO = { x: STAND_POS.x + 12, y: STAND_POS.y + 2.6 };
 export const BUYER_SPEED = 2.4;   // cases par seconde
-export const MEET_DIST = 4.5;
+export const SUZIE_IDLE_DIR = 1;   // 24/11 : hors scène, Suzie est de dos, tournée vers son étal (debout, sans marcher)
 export const suzieAtStand = S => !(S.stand && S.stand.log && S.stand.log.length) || !(S.quests && S.quests.etal && S.quests.etal.fin);
 const sayAs = (g, who, lines, onEnd) => g.bus.emit('say', { name: who.name, color: who.color, voice: who.voice, lines, onEnd });
 
@@ -20,7 +20,7 @@ const toward = (from, to) => Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ?
 export function etalTick(g) {
   const S = g.S, q = ((S.quests ||= {}).etal ||= {});
   if (S.scene !== 'place' || g.etalScene) return null;
-  if (!q.met && Math.hypot(S.x - SUZIE_STAND.x, S.y - SUZIE_STAND.y) < MEET_DIST) { startEtalScene(g); return 'scene'; }
+  if (!q.met) { startEtalScene(g); return 'scene'; }   // 24/11 (demande de l'utilisateur) : la scène part dès qu'on arrive sur la place
   if (q.met && !q.fin && S.stand && S.stand.log && S.stand.log.length) { q.fin = true; sayAs(g, SUZIE, SUZIE.etalFin); return 'fin'; }
   return null;
 }
@@ -28,7 +28,7 @@ export function etalTick(g) {
 // La scène : g.etalScene = { step, jam, buyer: {x, y, dir, walking} | null, suzieDir, wait }. Le héros est bloqué (g.cutscene).
 export function startEtalScene(g) {
   g.cutscene = true; g.player && (g.player.target = null, g.player.walkFrame = 0);
-  g.etalScene = { step: 'pose', jam: 0, buyer: { ...BUYER_AT, dir: 1, walking: false }, suzieDir: 1, wait: false, t: 0 };   // 22/11 : Hailey est déjà là, devant l'étal
+  g.etalScene = { step: 'pose', jam: 0, buyer: { ...BUYER_AT, dir: 1, walking: false }, suzieDir: 1, wait: false, t: 0 };   // Suzie de dos, face à l'étal   // 22/11 : Hailey est déjà là, devant l'étal
   return g.etalScene;
 }
 const walk = (b, to, dt) => {
