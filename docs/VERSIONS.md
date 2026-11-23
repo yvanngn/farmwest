@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.134** — 2026-11-23 23:53 — Dialogues corrigés, accueil par le Maire, clinique en deux pièces, black jack avec Franck au saloon, Bynou
 - **0.1.133** — 2026-11-23 13:33 — Cuisine dès le jour 2 ; on parle de la fête ; quêtes plus lisibles ; corrections de l'audit
 - **0.1.132** — 2026-11-22 23:42 — Fête d'accueil chez le Maire le premier soir ; audit du début
 - **0.1.131** — 2026-11-22 23:20 — Suzie d'après sa planche Gemini ; Igor corrigé

@@ -17,20 +17,20 @@ export const QUESTS = {
     n: 'Premiers pas', i: '🌱', main: true, order: 9,   // Farmwest (lots 4-5) : cabane, coffre, pioche, hache, couteau (four du cuistot), grange + pelle
     steps: [
       { id: 'tente', t: 'Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane', done: S => !!S.tent || isRepaired(S, 'house') },
-      { id: 'nuit', t: 'Dès 18h il fait nuit : dormir sous la tente (pas couché à 1h → clinique et frais)', done: S => !!S.quests?.debut?.dormi || isRepaired(S, 'house') },
-      { id: 'pioche', t: 'Trouver la pioche, posée contre la grange', done: S => !!S.tools?.pick },
-      { id: 'hache', t: 'Trouver la hache, au pied du grand arbre de la ferme', done: S => !!S.tools?.axe },
-      { id: 'cabane', t: 'Retaper la cabane : 40 bois et 15 pierres (marteau 🔨 ; les pierres sont à la carrière, au nord de la ferme)', done: S => isRepaired(S, 'house') },
-      { id: 'four', t: 'Aider le cuistot du restaurant (centre-ville) : réparer son four au marteau (30 pierres + 15 bois) — il te donnera son couteau', done: S => !!S.resto?.knife || !!S.tools?.knife },
-      { id: 'grange', t: 'Rafistoler la grange (100 bois et 60 pierres) et y trouver la pelle, pour bêcher et planter', done: S => !!S.tools?.shovel }
+      { id: 'nuit', t: 'Dès 18h il fait nuit : dormir sous la tente (attention à être couché à 1h du matin)', done: S => !!S.quests?.debut?.dormi || isRepaired(S, 'house') },
+      { id: 'pioche', t: 'Trouver la pioche', done: S => !!S.tools?.pick },
+      { id: 'hache', t: 'Trouver la hache', done: S => !!S.tools?.axe },
+      { id: 'cabane', t: 'Retaper la cabane', done: S => isRepaired(S, 'house') },
+      { id: 'four', t: 'Aider Rémy le cuistot à réparer son four', done: S => !!S.resto?.knife || !!S.tools?.knife },
+      { id: 'grange', t: 'Rafistoler la grange', done: S => !!S.tools?.shovel }
     ]
   },
   // 22/11 : le premier soir, la fête d'accueil chez le Maire
   fete: {
     n: 'Se présenter au Maire', i: '🎉', main: true, unlock: S => !!S.quests?.fete?.invited,
     steps: [
-      { id: 'aller', t: 'Ce soir, aller au ranch du Maire, à l’est du rond-point (au sud de la ferme, par la place)', done: S => !!S.quests?.fete?.on || !!S.quests?.fete?.done },
-      { id: 'saluer', t: 'Faire connaissance avec les habitants (au moins 5)', done: S => (S.quests?.fete?.met || []).length >= 5 || !!S.quests?.fete?.done },
+      { id: 'aller', t: 'Ce soir, aller au ranch du Maire', done: S => !!S.quests?.fete?.on || !!S.quests?.fete?.done },
+      { id: 'saluer', t: 'Faire connaissance avec les habitants', done: S => (S.quests?.fete?.met || []).length >= 5 || !!S.quests?.fete?.done },
       { id: 'partir', t: 'Quitter le ranch quand tu veux : le temps reprendra', done: S => !!S.quests?.fete?.done }
     ]
   },
@@ -49,7 +49,7 @@ export const QUESTS = {
     n: 'Le premier étal', i: '🧺', main: true, unlock: S => !!S.quests?.etal?.met,
     steps: [
       { id: 'suzie', t: "Rencontrer Suzie à l'étal de la place du panneau", done: S => !!S.quests?.etal?.met },
-      { id: 'vendre', t: "Mettre un objet en vente à l'étal (moins c'est cher, plus ça part vite)", done: S => !!(S.stand && (S.stand.lots.length || S.stand.log.length)) },
+      { id: 'vendre', t: "Mettre un objet en vente à l'étal", done: S => !!(S.stand && (S.stand.lots.length || S.stand.log.length)) },
       { id: 'vendu', t: 'Attendre que quelqu’un l’achète', done: S => !!(S.stand && S.stand.log.length) }
     ]
   },
@@ -57,9 +57,9 @@ export const QUESTS = {
   cuisine: {
     n: 'La cuisine du chef', i: '🍲', main: true, unlock: S => !!S.resto?.knife || !!S.quests?.fete?.done,   // 23/11 : dès le lendemain de la fête
     steps: [
-      { id: 'plan', t: 'Passer voir Remy au restaurant (centre-ville) : il veut t’apprendre à cuisiner', done: S => (S.recipes || []).includes('chaudron') },
-      { id: 'fabriquer', t: 'Fabriquer le chaudron (📜 Recettes : 10 pierres + 5 bois)', done: S => (S.inv?.chaudron || 0) > 0 || (S.pots || []).length > 0 },
-      { id: 'poser', t: 'Le poser sur la ferme (chaudron en main, toucher l’herbe)', done: S => (S.pots || []).length > 0 },
+      { id: 'plan', t: 'Passer voir Remy au restaurant : il veut t’apprendre à cuisiner', done: S => (S.recipes || []).includes('chaudron') },
+      { id: 'fabriquer', t: 'Fabriquer le chaudron', done: S => (S.inv?.chaudron || 0) > 0 || (S.pots || []).length > 0 },
+      { id: 'poser', t: 'Le poser sur la ferme', done: S => (S.pots || []).length > 0 },
       { id: 'cuire', t: 'Y faire cuire des baies ou des mûres', done: S => (S.recipes || []).some(r => r === 'confiture_baies' || r === 'confiture_mures') }
     ]
   },
@@ -68,7 +68,7 @@ export const QUESTS = {
     n: 'Le centre de Golgolas', i: '🧙', main: true, unlock: S => !!S.golgo?.read,
     steps: [
       { id: 'lettre', t: 'Lire la lettre de Golgolas (boîte aux lettres de la ferme)', done: S => !!S.golgo?.read },
-      { id: 'meteorite', t: 'Casser la météorite devant son centre, au sud de la gare (environ 5000 coups de pioche)', done: S => (S.golgo?.hits || 0) >= 5000 },
+      { id: 'meteorite', t: 'Casser la météorite devant son centre, au sud de la gare', done: S => (S.golgo?.hits || 0) >= 5000 },
       { id: 'materiaux', t: 'Apporter à Golgolas 500 bois, 500 pierres et 200 champignons', done: S => (S.golgo?.lvl || 0) >= 1 }
     ]
   },
@@ -76,39 +76,39 @@ export const QUESTS = {
   grosrocher: {
     n: 'Le rocher du centre', i: '🪨', unlock: S => !!S.bigRock?.read,
     steps: [
-      { id: 'lettre', t: 'Lire la lettre envoyée par Simplet, le mineur (boîte aux lettres de la ferme)', done: S => !!S.bigRock?.read },
-      { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière (10 000 coups de pioche)", done: S => (S.bigRock?.hits || 0) >= 10000 }
+      { id: 'lettre', t: 'Lire la lettre envoyée par Simplet, le mineur', done: S => !!S.bigRock?.read },
+      { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière", done: S => (S.bigRock?.hits || 0) >= 10000 }
     ]
   },
   // Lot 12 : se débloque en allant voir Rouky à la cabane du pêcheur
   rouky: {
     n: 'La canne de Rouky', i: '🎣', main: true, unlock: S => !!S.quests?.rouky?.met,
     steps: [
-      { id: 'voir', t: 'Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur (au sud du centre-ville)', done: S => !!S.quests?.rouky?.met },
-      { id: 'os', t: 'Trouver un os pour Rox : creuser les petits tas de terre à la pelle 🪏', done: S => (S.inv?.bone || 0) > 0 || !!S.tools?.rod },
-      { id: 'donner', t: "Donner l'os à Rox (ou à Rouky) : il te donnera sa canne à pêche", done: S => !!S.tools?.rod }
+      { id: 'voir', t: 'Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur', done: S => !!S.quests?.rouky?.met },
+      { id: 'os', t: 'Trouver un os pour Rox aide toi de la pelle 🪏', done: S => (S.inv?.bone || 0) > 0 || !!S.tools?.rod },
+      { id: 'donner', t: "Donner l'os à Rox : il te donnera sa canne à pêche", done: S => !!S.tools?.rod }
     ]
   },
   // 18/11 : premières quêtes secondaires, visibles une fois la cabane retapée
   cabane2: {
     n: 'Agrandir la cabane', i: '🏠',
     steps: [
-      { id: 'agrandir', t: "L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres (marteau 🔨 devant la cabane)", done: S => isRepaired(S, 'house2') }
+      { id: 'agrandir', t: "L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres", done: S => isRepaired(S, 'house2') }
     ]
   },
   lit: {
     n: 'Un vrai lit', i: '🛏️',
     steps: [
-      { id: 'plan', t: 'Acheter le plan du lit chez Harry Fordson, le charpentier (centre-ville)', done: S => (S.recipes || []).includes('lit') || S.bed === true },
-      { id: 'fabriquer', t: 'Fabriquer le lit (📜 Recettes : 50 bois + 10 pierres)', done: S => (S.inv?.bed || 0) > 0 || S.bed === true },
-      { id: 'installer', t: "L'installer dans la cabane (toucher l'emplacement du lit)", done: S => S.bed === true }
+      { id: 'plan', t: 'Acheter le plan du lit chez Harry Fordson, le charpentier', done: S => (S.recipes || []).includes('lit') || S.bed === true },
+      { id: 'fabriquer', t: 'Fabriquer le lit', done: S => (S.inv?.bed || 0) > 0 || S.bed === true },
+      { id: 'installer', t: "L'installer dans la cabane", done: S => S.bed === true }
     ]
   },
   coffre: {
     n: 'Un coffre pour ranger', i: '📦',
     steps: [
-      { id: 'plan', t: 'Acheter le plan du coffre chez Harry Fordson, le charpentier (centre-ville)', done: S => (S.recipes || []).includes('chest') },
-      { id: 'fabriquer', t: 'Fabriquer un coffre (📜 Recettes : 80 bois + 20 pierres)', done: S => (S.chests || []).length > 0 || (S.inv?.chest || 0) > 0 }
+      { id: 'plan', t: 'Acheter le plan du coffre chez Harry Fordson, le charpentier', done: S => (S.recipes || []).includes('chest') },
+      { id: 'fabriquer', t: 'Fabriquer un coffre', done: S => (S.chests || []).length > 0 || (S.inv?.chest || 0) > 0 }
     ]
   },
   franck: {

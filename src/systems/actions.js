@@ -33,6 +33,7 @@ import { zoneOpen, ZONE_LEVEL } from './level.js';
 import { ADMIN } from './admin.js';
 import { digMound, moundAt, ensureMounds } from './mounds.js';
 import { roxAt, petRox } from './rouky.js';
+import { bynouAt, petBynou } from './bynou.js';
 import { openMailbox } from './mail.js';
 import { forestOpen, chopForestBlocker } from './blockers.js';
 import { farmDoor } from './farms.js';
@@ -112,6 +113,7 @@ function act0(g, tx, ty) {
     talk(g, npc.id); return 'talk';
   }
   if (roxAt(g, tx, ty)) return petRox(g);   // lot 12 : Rox
+  if (bynouAt(g.S, tx, ty)) return petBynou(g);   // 23/11 : Bynou, le chat de la famille d'Ed
   if (sc === 'farm' && tx === MAILBOX.x && ty === MAILBOX.y) return openMailbox(g);   // lot 13 + 18/11 (courrier des graines) : boîte aux lettres de la ferme
   if (isBigRock(sc, tx, ty)) return hitBigRock(g, (to, sp) => enterScene(g, to, sp));   // lot 29 : l'énorme rocher
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return hitMeteor(g);   // lot 13 : la météorite
@@ -137,10 +139,10 @@ function act0(g, tx, ty) {
   { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Ce passage est fermé pour l’instant.'); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)
     if (fd.lot == null) d = { ...d, to: fd.to, spawn: fd.spawn };
     else { const who = Object.values(g.others || {}).find(o => o.farmLot === fd.lot); enterScene(g, fd.to, fd.spawn); if (fd.to !== 'farm') g.bus.emit('toast', `🏡 ${fd.name} — ${who ? 'la ferme de ' + who.name : 'personne n’y habite pour l’instant'}`); return 'door'; } } }
-  if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🎡 La fête foraine est encore en montage : elle ouvre le dernier jour du premier mois.'); return 'locked'; }   // 20/11
+  if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🎡 La fête foraine est encore en montage : elle ouvrira plus tard.'); return 'locked'; }   // 20/11
   if (d && d.to === 'foret' && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
   if (d && d.to !== 'foret' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
-  if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'La grille de la caverne est fermée à clé. Le Maire saura peut-être…'); return 'locked'; }
+  if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'La grille de la caverne est fermée à clé.'); return 'locked'; }
   if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…'); return 'locked'; }   // lot 13
   if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Le chemin de la plage est barré pour l’instant.'); return 'locked'; }
   if (d && HOME_OWNER[d.to] && !canEnterHome(S, HOME_OWNER[d.to])) return knock(g, HOME_OWNER[d.to]);
@@ -154,9 +156,11 @@ function act0(g, tx, ty) {
   if (sc === 'foret') { const r = chopStump(g, tx, ty); if (r) return 'hit'; }   // 19/11 : souche de la forêt
   if (sc === 'foret') { const r = pickShroom(g, tx, ty); return r === 'progress' ? 'progress' : r ? 'pick' : r === false ? 'noknife' : 'none'; }
   if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }
-  if (tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', '🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer… pour l’instant.'); return 'locked'; }
+  if (tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', '🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.'); return 'locked'; }
   if (sc === 'wild' && tileAt(sc, tx, ty) === 'S') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⬇️ Un escalier s’enfonce vers l’étage 2… bloqué par des éboulis pour l’instant.'); return 'stairs'; }
   if (sc === 'wild') return S.wild && S.wild.rocks[key(tx, ty)] ? (hitZRock(g, tx, ty) ? 'hit' : 'none') : 'none';
+  if (sc === 'bar' && tileAt(sc, tx, ty) === 'Q') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🍳 La cuisine d’Ed. « Pas pour l’instant, c’est mon domaine ! » On y entrera plus tard.'); return 'locked'; }   // 23/11
+  if (sc === 'bar' && tileAt(sc, tx, ty) === 'J') { const f = g.npcs.franck; if (f && f.scene === 'bar') { talk(g, 'franck'); return 'talk'; } g.bus.emit('toast', '🃏 La table de jeu. Franck y joue souvent, le soir.'); return 'look'; }   // 23/11
   if (sc === 'place') { const t = tileAt(sc, tx, ty), ui = t === '$' ? 'stand' : t === '!' ? 'calendar' : null; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } }   // 19/11 : la place du panneau
   if (sc === 'town') { const t = tileAt(sc, tx, ty), shop = SHOP_OF[t];
     if (shop) { enterScene(g, 'shop_' + shop, SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 20/11 : on entre dans le magasin

@@ -163,6 +163,7 @@ import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js
 import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND } from '../systems/etal.js';
 import { npcPose } from '../systems/social.js';
+import { bynouPos } from '../systems/bynou.js';
 import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
@@ -688,6 +689,7 @@ let swing = null;
       R2(5, 6, 14, 5, '#f4ead2'); R2(7, 8, 2, 1, '#3e8a3a'); R2(11, 7, 2, 3, '#3e8a3a'); R2(15, 8, 2, 1, '#3e8a3a');   // pancarte ♻
     } });
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
+    { const p = bynouPos(S); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     { const M = S.mounds && S.mounds[scene]; if (M) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
     for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => { drawChar(ctx, Math.round(o.x * T - 6), Math.round(o.y * T - 19), o.look, o.dir, o.f, now + 777); label(o.name, o.x * T, o.y * T - 25); } }); }
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {   // pendant la diligence (et l'arrivée en train), le héros est dedans

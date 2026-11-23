@@ -23,6 +23,6 @@ export const wearing = (S, id) => Object.values(S.equip || {}).includes(id);
 export function yvanGift(g) {
   const S = g.S; if (!S.name || S.name.trim().toLowerCase() !== 'yvan' || (S.flags && S.flags.yvanBoots)) return false;
   (S.flags ||= {}).yvanBoots = true; add(g, 'bottes_vent', 1); equip(g, 'bottes_vent');
-  g.bus.emit('toast', '👢 Pour Yvan : les bottes de vent ! Tu marches 4 fois plus vite (menu → 🎽 Équipement pour les retirer).');
+  g.bus.emit('toast', '👢 Pour Yvan : les bottes de vent ! Tu marches 3 fois plus vite (menu → 🎽 Équipement pour les retirer).');
   return true;
 }

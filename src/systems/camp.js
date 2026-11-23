@@ -36,7 +36,7 @@ export function foldTent(g) {
 // Dormir sous la tente : nouvelle journée, mais seulement 50 % d'énergie.
 export function sleepTent(g) {
   const S = g.S;
-  if (S.minute < CFG.SLEEP_FROM) { g.bus.emit('toast', 'Trop tôt pour dormir (après 18h)'); return false; }
+  if (S.minute < CFG.SLEEP_FROM) { g.bus.emit('toast', 'Trop tôt pour dormir (attends 18h)'); return false; }
   if (feteDue(S)) { g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: FETE.sleep }); return false; }   // 22/11 : d'abord se présenter au Maire
   const t = S.tent, from = S.energy;
   newDay(g, true);
@@ -65,7 +65,7 @@ export function deployTent(g) {
     const d = Math.hypot(x + .5 - S.x, y + .5 - S.y);
     if (canPitch(S, x, y) && d > 1 && (!best || d < best.d)) best = { x, y, d };
   }
-  if (!best || best.d > 5) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⛺ Va juste à côté de ta cabane (au nord du chemin) pour déployer la tente.'); return false; }
+  if (!best || best.d > 5) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⛺ Va juste à côté de ta cabane pour déployer la tente.'); return false; }
   return pitchTent(g, best.x, best.y);
 }
 
@@ -73,7 +73,7 @@ export function deployTent(g) {
 export const NIGHT_TIP = [
   '🌙 Il est 18h : la nuit tombe.',
   'Dors sous ta tente pour récupérer ton énergie (touche la tente → Dormir).',
-  "Si tu ne dors pas, tu ne récupères rien le lendemain. Et si tu n'es pas couché(e) à 1h, ou si ton énergie tombe à 0, tu t'effondres : réveil à la clinique, avec 10 % de frais !"
+  "Si tu ne dors pas, tu ne récupères rien le lendemain. Et si tu n'es pas couché(e) à 1h, ou si ton énergie tombe à 0, tu t'effondres : réveil à la clinique, avec des frais !"
 ];
 export function nightTip(g) {
   const S = g.S, q = ((S.quests ||= {}).debut ||= {});

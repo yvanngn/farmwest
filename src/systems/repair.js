@@ -37,7 +37,7 @@ export function contribute(g, id) {
   g.bus.emit('sfx', 'pick'); g.bus.emit('pop', { t: moved.trim(), x: (R.x0 + R.x1) / 2, y: R.y1 });
   if (isRepaired(S, id)) {
     g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', id === 'house' && isPlankPile(S) ? '✅ Les planches sont devenues une cabane !' : `✅ ${R.n} est réparée !`); g.bus.emit('repaired', id);
-    if (id === 'house') g.bus.emit('toast', '📜 Nouvelles quêtes secondaires : agrandir la cabane, fabriquer un lit et un coffre (plans chez Harry Fordson, le charpentier).');
+    if (id === 'house') g.bus.emit('toast', '📜 Nouvelles quêtes secondaires : agrandir la cabane, fabriquer un lit et un coffre.');
     if (id === 'house2') g.bus.emit('toast', '🏠 Ta cabane est plus grande : il y a de la place pour s’installer !');
   }
   return true;

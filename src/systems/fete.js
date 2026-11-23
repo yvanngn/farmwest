@@ -145,6 +145,11 @@ export function chifoumi(g, id, mine, say) {
 // Au début du jeu (tant que la fête n'a pas eu lieu), le Maire reste à son ranch au lieu d'aller en ville.
 export function manuAtRanch(g) {
   const S = g.S, n = g.npcs && g.npcs.chef; if (!n || feteDone(S) || feteOn(S)) return false;
+  if (!introDone(S)) {   // 23/11 : pendant l'intro, le Maire attend le héros sur le quai de la gare, puis monte dans la diligence
+    const st = S.intro.step; n.walking = false; n.dir = 0;
+    if (st === 'train' || st === 'descente' || st === 'myst') { n.scene = 'gare'; n.x = 4.5; n.y = 5.8; } else n.scene = 'none';
+    return true;
+  }
   if (n.scene === 'none' || n.scene === n.home) return false;
   n.scene = 'ranch'; n.x = 12.5; n.y = 7.4; n.walking = false; n.dir = 0;
   return true;
