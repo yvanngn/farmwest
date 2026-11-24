@@ -843,6 +843,29 @@ export function widenRoads(sc) {
   LAYOUTS[sc] = L.map(r => r.join(''));
 }
 for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && !WIDE_SKIP.has(sc)) widenRoads(sc);
+// 24/11 (demande de l'utilisateur) : les sorties du centre-ville prennent 4 cases de large, comme les routes qu'elles
+// rejoignent (gare à l'ouest, route du rond-point à l'est, route de la plage au sud). Chaque case de sortie mène à la case
+// en face dans la zone voisine.
+export function widenTownExits() {
+  const sc = 'town', L = LAYOUTS[sc].map(r => r.split('')), D = SCENES[sc].doors, W = L[0].length, H = L.length;
+  const exit = (x, y, edge, inner, near, map) => {   // near : une porte existante de cette sortie (pour sa destination)
+    const n = D.find(d => d.x === near.x && d.y === near.y); if (!n) return;
+    L[y][x] = 'D'; L[inner.y][inner.x] = '=';
+    const d = D.find(o => o.x === x && o.y === y) || (D.push({ ...n, x, y }), D[D.length - 1]);
+    d.spawn = map(n.spawn);
+  };
+  for (let y = 9; y <= 12; y++) {
+    exit(0, y, 'w', { x: 1, y }, { x: 0, y: 10 }, sp => ({ x: sp.x, y: y - 2 + .5 }));            // gare : rangées 7 à 10
+    exit(W - 1, y, 'e', { x: W - 2, y }, { x: W - 1, y: 10 }, sp => ({ x: sp.x, y: y - 6 + .5 })); // route du rond-point : 3 à 6
+  }
+  for (let x = 19; x <= 22; x++) exit(x, H - 1, 's', { x, y: H - 2 }, { x: 20, y: H - 1 }, sp => ({ x: x - 16 + .5, y: sp.y }));   // route de la plage : 3 à 6
+  LAYOUTS[sc] = L.map(r => r.join(''));
+  // et dans l'autre sens : on arrive sur la case en face
+  for (const d of SCENES.gare.doors) if (d.to === 'town') d.spawn = { x: 1.6, y: d.y + 2 + .5 };
+  for (const d of SCENES.route_ville.doors) if (d.to === 'town') d.spawn = { x: W - 1.8, y: d.y + 6 + .5 };
+  for (const d of SCENES.route_plage.doors) if (d.to === 'town') d.spawn = { x: d.x + 16 + .5, y: H - 2.2 };
+}
+widenTownExits();
 // 21/11 : aucun arbre à moins de 3 cases d'une sortie, dans toutes les zones extérieures (son feuillage cacherait la route).
 for (const [sc, S] of Object.entries(SCENES)) { const L = LAYOUTS[sc]; if (!S.outdoor || !Array.isArray(L) || sc === 'foret' || sc === 'wild') continue;
   for (const d of S.doors || []) for (let y = Math.max(1, d.y - 3); y <= Math.min(S.H - 2, d.y + 3); y++) for (let x = Math.max(1, d.x - 3); x <= Math.min(S.W - 2, d.x + 3); x++)
