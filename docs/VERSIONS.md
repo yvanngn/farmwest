@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.140** — 2026-11-24 13:38 — Journal dans le menu, barre d'XP sous la vie
 - **0.1.139** — 2026-11-24 12:33 — Sorties du centre-ville à 4 cases, on ne traverse plus habitants et animaux
 - **0.1.138** — 2026-11-24 09:45 — XP du début : niveau 2 le 1er soir, niveau 3 dès le 4e jour, fête seulement si on y va
 - **0.1.137** — 2026-11-24 09:08 — Pose debout, porte de la clinique, bouton d'action dans les bulles, PNJ immobiles

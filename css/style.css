@@ -575,3 +575,6 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 @keyframes tutoPulse { 50% { box-shadow: 0 0 0 6px rgba(255,224,138,.35) } }
 @media (max-width: 520px) { .etal-grille { grid-template-columns: 1fr 1.15fr; gap: 6px } .etal-caisses { grid-template-columns: 1fr } .etal-objets { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)) } }
 #dlg.tuto { top: calc(var(--sa-t, 0px) + 52px); bottom: auto }   /* 22/11 : bulles du tuto en haut, aussi sur grand écran */
+/* 24/11 : barre d'XP sous la vie, en haut à droite, avec le niveau dans une pastille */
+#vitals #vXpRow .bar.xp i { background: linear-gradient(90deg, #8ac8ff, #c8a8ff) }
+#vitals .v-lvl { min-width: 16px; height: 16px; border-radius: 8px; background: #6a4fb0; color: #fff; font-size: 10px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; line-height: 1 }
