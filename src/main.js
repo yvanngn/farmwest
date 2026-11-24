@@ -69,6 +69,7 @@ import { act, enterScene } from './systems/actions.js';
 import { genre } from './core/genre.js';
 import { feteTick, fetePlace, manuAtRanch, timePaused } from './systems/fete.js';
 import { franckAtSaloon } from './systems/saloon.js';
+import { jadeChase } from './systems/bynou.js';
 import { ADMIN, setAdmin } from './systems/admin.js';
 import { tickTime } from './systems/time.js';
 import { wander } from './systems/animals.js';
@@ -360,7 +361,7 @@ function loop(now) {
     rainBoost(g, dt);
     lerpOthers(g.others, dt);
     for (const id in g.npcs) { const n = g.npcs[id]; placeNPC(n, g.S, OUT_FROM, OUT_TO); if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
-    fetePlace(g) || manuAtRanch(g); franckAtSaloon(g);   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
+    { const atFete = fetePlace(g); atFete || manuAtRanch(g); franckAtSaloon(g); atFete || jadeChase(g); }   // 24/11 : Jade court après Bynou   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
     mp && mp.tick(now);
     for (const k in g.S.objs) { const o = g.S.objs[k]; if (o.shake > 0) o.shake -= dt; }
     if (g.S.scene === 'dedale' && g.S.dedale) for (const k in g.S.dedale.trees) { const o = g.S.dedale.trees[k]; if (o.shake > 0) o.shake -= dt; }   // lot 30b

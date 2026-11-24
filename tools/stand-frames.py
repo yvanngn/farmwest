@@ -6,7 +6,7 @@
 #  - de profil : la case dont les pieds s'écartent le moins (jambes réunies), le pied le plus bas d'abord.
 # Le masque des cheveux du héros reçoit exactement la même opération.
 # À relancer après tout outil qui réécrit une planche : python3 -I tools/stand-frames.py  (ne refait pas une planche déjà traitée).
-import os, re, io, base64
+import os, re, io, base64, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'src/render/sheets.js')
@@ -37,24 +37,40 @@ def plan(img, sw, sh, row):
         return (band[2] - band[0], -b[3])
     return ('col', min(range(4), key=lambda i: spread(cells[i])))
 
+# 24/11 : profils où la case « jambes réunies » lève encore un genou (Igor, Myst) : on part de cette case et on efface,
+# sous les genoux, tout ce qui dépasse de la jambe posée au sol (le pied levé disparaît, il ne reste qu'une jambe droite).
+PROFILE_TRIM = {'igor_v3': 1, 'myst_v3': 3}
+def trim_profile(c, sw, sh):
+    b = c.getbbox(); h = b[3] - b[1]; bot = c.crop((0, b[3] - 3, sw, b[3])).getbbox(); a0, a1 = bot[0], bot[2]
+    o = c.copy(); px = o.load(); top = b[1] + int(h * .74)
+    for y in range(top, sh):
+        for x in range(sw):
+            if x < a0 - 1 or x >= a1 + 1: px[x, y] = (0, 0, 0, 0)
+    return o
+
 def apply(img, sw, sh, plans):
     out = Image.new('RGBA', (sw * 5, img.height), (0, 0, 0, 0)); out.paste(img, (0, 0))
     for row, p in enumerate(plans):
         if p[0] == 'mir': cell = mirror_legs(img.crop((0, row * sh, sw, (row + 1) * sh)), *p[1:])
+        elif p[0] == 'trim': cell = trim_profile(img.crop((p[1] * sw, row * sh, (p[1] + 1) * sw, (row + 1) * sh)), sw, sh)
         else: cell = img.crop((p[1] * sw, row * sh, (p[1] + 1) * sw, (row + 1) * sh))
         out.paste(cell, (4 * sw, row * sh))
     return out
 
 js = open(P).read(); lines = js.split('\n'); done = []
 for k, line in enumerate(lines):
-    m = re.match(r"  (\w+): \{ fw: \d+, fh: \d+, sw: (\d+), sh: (\d+), n: 4, url: 'data:image/png;base64,([^']+)'", line)
-    if not m or 'stand:' in line: continue
-    name, sw, sh = m.group(1), int(m.group(2)), int(m.group(3)); img = dec(m.group(4))
+    m = re.match(r"  (\w+): \{ fw: \d+, fh: \d+, sw: (\d+), sh: (\d+), n: 4,( stand: 4,)? url: 'data:image/png;base64,([^']+)'", line)
+    if not m: continue
+    name, sw, sh = m.group(1), int(m.group(2)), int(m.group(3)); img = dec(m.group(5))
+    redo = m.group(4) and name in PROFILE_TRIM and '--refaire' in sys.argv   # planche déjà traitée : on refait sa colonne debout
+    if m.group(4) and not redo: continue
+    if redo: img = img.crop((0, 0, 4 * sw, img.height))
     if img.width != 4 * sw: continue
     plans = [plan(img, sw, sh, r) for r in range(3)]
-    line = line.replace(m.group(4), enc(apply(img, sw, sh, plans)), 1)
+    if name in PROFILE_TRIM: plans[2] = ('trim', PROFILE_TRIM[name])
+    line = line.replace(m.group(5), enc(apply(img, sw, sh, plans)), 1)
     mm = re.search(r"mask: 'data:image/png;base64,([^']+)'", line)
-    if mm: line = line.replace(mm.group(1), enc(apply(dec(mm.group(1)), sw, sh, plans)), 1)
-    lines[k] = line.replace(', n: 4,', ', n: 4, stand: 4,', 1); done.append(name)
+    if mm: mk = dec(mm.group(1)); line = line.replace(mm.group(1), enc(apply(mk.crop((0, 0, 4 * sw, mk.height)) if redo else mk, sw, sh, plans)), 1)
+    lines[k] = line if redo else line.replace(', n: 4,', ', n: 4, stand: 4,', 1); done.append(name)
 open(P, 'w').write('\n'.join(lines))
 print('debout ajouté :', ', '.join(done) or 'rien (déjà fait)')

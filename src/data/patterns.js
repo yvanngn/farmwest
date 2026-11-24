@@ -16,6 +16,8 @@ export const PATTERNS = {
 export const POT_RECIPES = {
   confiture_baies: { out: 'confiture_baies', q: 1, in: { berry: 4 }, job: 'cuisinier', base: true, lvl: 1 },   // connue avec le chaudron (+45 ⚡)
   confiture_mures: { out: 'confiture_mures', q: 1, in: { mure: 3 }, job: 'cuisinier', base: true, lvl: 1 },   // 💡 3 mûres
+  confiture_baies_sucree: { out: 'confiture_baies_sucree', q: 1, in: { berry: 4, sucre: 1 }, job: 'cuisinier', base: true, lvl: 1 },   // 24/11 : + 1 sucre
+  confiture_mures_sucree: { out: 'confiture_mures_sucree', q: 1, in: { mure: 3, sucre: 1 }, job: 'cuisinier', base: true, lvl: 1 },
   pain: { out: 'bread', q: 2, in: { flour: 2 }, job: 'cuisinier', lvl: 2 },   // lot 8 : 💡 niveaux
   ragout: { out: 'ragout', q: 1, in: { beef: 1, carrot: 1 }, job: 'cuisinier', lvl: 4 },
   soupe_poisson: { out: 'soupe_poisson', q: 1, in: { fish: 1, berry: 2 }, job: 'cuisinier', lvl: 3 }

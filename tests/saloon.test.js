@@ -48,9 +48,30 @@ test('Franck : à la table de jeu le soir, on peut lui proposer une partie', () 
 // 23/11 : Bynou, le chat de la famille d'Ed, devant la maison le jour.
 import { bynouPos, bynouAt } from '../src/systems/bynou.js';
 test('Bynou : devant la maison d’Ed le jour, on peut le caresser', () => {
-  const { g, S } = makeGame({ state: { minute: 600, scene: 'quartier', intro: { step: 'done' } } });
+  const { g, S } = makeGame({ state: { minute: 540, scene: 'quartier', intro: { step: 'done' } } });
   const p = bynouPos(S); assert.equal(p.scene, 'quartier');
   assert.ok(bynouAt(S, Math.floor(p.x), Math.floor(p.y)));
   assert.equal(act(g, Math.floor(p.x), Math.floor(p.y)), 'bynou');
   S.minute = 1300; assert.equal(bynouPos(S), null, 'rentré le soir');
+});
+
+// 24/11 (demande de l'utilisateur) : Jade court après Bynou ; si on attrape le chat pour elle, elle donne du sucre ;
+// le sucre avec des baies ou des mûres fait une confiture sucrée qui rend un peu plus d'énergie.
+test('24/11 : Jade poursuit Bynou, on l’attrape pour elle → sucre (une fois par jour), confitures sucrées', async () => {
+  const B = await import('../src/systems/bynou.js'), { POT_RECIPES } = await import('../src/data/patterns.js'), { ITEMS } = await import('../src/data/items.js');
+  const { g, S } = makeGame({ state: { scene: 'quartier', minute: 630, inv: {} }, now: () => 1234 });
+  g.npcs = { jade: { id: 'jade', scene: 'ed_etage', x: 3.5, y: 4.6 } };
+  assert.ok(B.chasing(S), 'à 10 h 30, la course a lieu');
+  assert.ok(B.jadeChase(g)); const j = g.npcs.jade, c = B.bynouPos(S, 1234);
+  assert.equal(j.scene, 'quartier'); assert.ok(j.walking, 'Jade court');
+  assert.ok(Math.hypot(j.x - c.x, j.y - c.y) > 1 && Math.hypot(j.x - c.x, j.y - c.y) < 6, 'Jade juste derrière le chat');
+  assert.ok(B.bynouAt(S, Math.floor(c.x), Math.floor(c.y), 1234));
+  assert.equal(B.petBynou(g), 'caught'); assert.equal(S.inv.sucre, B.SUGAR_GIFT);
+  assert.ok(!B.chasing(S), 'attrapé : plus de course aujourd’hui'); assert.equal(B.petBynou(g), 'bynou', 'ensuite, on le caresse');
+  S.minute = 1000; assert.ok(!B.chasing(S), 'pas de 2e sucre le même jour'); S.day = 2; assert.ok(B.chasing(S), 'le lendemain, ça recommence');
+  S.minute = 800; assert.ok(!B.chasing(S), 'pas de course à 13 h 20'); assert.equal(B.jadeChase(g), false);
+  for (const [k, base] of [['confiture_baies_sucree', 'confiture_baies'], ['confiture_mures_sucree', 'confiture_mures']]) {
+    assert.equal(POT_RECIPES[k].in.sucre, 1); assert.ok(POT_RECIPES[k].base);
+    assert.ok(ITEMS[k].eat.e > ITEMS[base].eat.e, 'rend un peu plus');
+  }
 });

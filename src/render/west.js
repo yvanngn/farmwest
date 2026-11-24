@@ -146,8 +146,8 @@ export function buildWest(name, season) {
   }
   // 7. décor : chevaux dans l'enclos, abreuvoir, voiliers au port
   if (name === 'ranch') {
-    R(18 * T, 17 * T + 4, 3 * T, 8, '#6a4426'); R(18 * T + 2, 17 * T + 5, 3 * T - 4, 4, '#4a92d0');   // abreuvoir
-    for (const [hx, hy, col] of [[9, 13, '#7a4a2a'], [14, 15, '#3a2a20'], [20, 12, '#c8a070']]) drawHorse(R, hx * T, hy * T, col);
+    R(20 * T, 22 * T + 4, 3 * T, 8, '#6a4426'); R(20 * T + 2, 22 * T + 5, 3 * T - 4, 4, '#4a92d0');   // abreuvoir (24/11 : enclos agrandi)
+    for (const [hx, hy, col] of [[10, 18, '#7a4a2a'], [17, 21, '#3a2a20'], [26, 17, '#c8a070'], [29, 22, '#7a4a2a']]) drawHorse(R, hx * T, hy * T, col);
   }
   if (name === 'port') for (const [bx, by] of [[3, 15], [12, 16], [22, 14], [31, 16]]) drawBoat(R, bx * T, by * T);
   // lot 11f : décor dense

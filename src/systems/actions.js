@@ -113,7 +113,7 @@ function act0(g, tx, ty) {
     talk(g, npc.id); return 'talk';
   }
   if (roxAt(g, tx, ty)) return petRox(g);   // lot 12 : Rox
-  if (bynouAt(g.S, tx, ty)) return petBynou(g);   // 23/11 : Bynou, le chat de la famille d'Ed
+  if (bynouAt(g.S, tx, ty, g.now())) return petBynou(g);   // 23/11 : Bynou, le chat de la famille d'Ed
   if (sc === 'farm' && tx === MAILBOX.x && ty === MAILBOX.y) return openMailbox(g);   // lot 13 + 18/11 (courrier des graines) : boîte aux lettres de la ferme
   if (isBigRock(sc, tx, ty)) return hitBigRock(g, (to, sp) => enterScene(g, to, sp));   // lot 29 : l'énorme rocher
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return hitMeteor(g);   // lot 13 : la météorite

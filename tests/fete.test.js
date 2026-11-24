@@ -79,3 +79,18 @@ test('fête : on en parle avant ; Remy donne le chaudron le lendemain ; Ghostbus
   cuistotTalk(g, g.npcs.cuistot); assert.ok(S.recipes.includes('chaudron'), 'le plan du chaudron, sans le four');
   cuistotTalk(g, g.npcs.cuistot); assert.ok(S.resto.asked, 'ensuite, il parle de son four');
 });
+
+// 24/11 (demande de l'utilisateur) : ranch agrandi, grande scène, habitants bien répartis.
+test('24/11 : à la fête, les habitants sont répartis (jamais collés) et les musiciens sont sur la grande scène', async () => {
+  const F = await import('../src/systems/fete.js'), { SCENES, LAYOUTS } = await import('../src/world/scenes.js');
+  assert.ok(SCENES.ranch.W >= 44 && SCENES.ranch.H >= 28, 'ranch agrandi');
+  const P = Object.entries(F.SPOTS);
+  for (const [a, p] of P) {
+    assert.ok(!'HBfTD'.includes(LAYOUTS.ranch[Math.floor(p.y)][Math.floor(p.x)]), `${a} pas dans un mur`);
+    for (const [b, q] of P) if (a < b) assert.ok(Math.hypot(p.x - q.x, p.y - q.y) >= 1.8, `${a} et ${b} trop près`);
+    for (const t of F.TABLES) assert.ok(!(p.y >= t.y && p.y < t.y + 1 && p.x >= t.x && p.x < t.x + t.w), `${a} pas sur une table`);
+  }
+  assert.ok(F.STAGE.w >= 8, 'grande scène');
+  for (const id in F.MUSICIANS) { const p = F.SPOTS[id]; assert.ok(p.x >= F.STAGE.x && p.x <= F.STAGE.x + F.STAGE.w && Math.abs(p.y - F.STAGE.y) < 1, `${id} sur la scène`); }
+  assert.ok(F.BANNER.w >= 10, 'grande banderole');
+});

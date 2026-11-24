@@ -132,3 +132,7 @@ Au saloon : le bar (Ed), la scène, des tables, et la **table de jeu**. Le soir 
 
 ## La clinique
 Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec les lits).
+
+## Jade et Bynou (24/11)
+- Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat (bouton d'action) : elle te donne 2 sucres, une fois par jour.
+- Au chaudron : 4 baies (ou 3 mûres) + 1 sucre = une confiture sucrée, +60 ⚡.

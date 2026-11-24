@@ -689,7 +689,7 @@ let swing = null;
       R2(5, 6, 14, 5, '#f4ead2'); R2(7, 8, 2, 1, '#3e8a3a'); R2(11, 7, 2, 3, '#3e8a3a'); R2(15, 8, 2, 1, '#3e8a3a');   // pancarte ♻
     } });
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
-    { const p = bynouPos(S); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
+    { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     { const M = S.mounds && S.mounds[scene]; if (M) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
     for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => { drawChar(ctx, Math.round(o.x * T - 6), Math.round(o.y * T - 19), o.look, o.dir, o.f, now + 777); label(o.name, o.x * T, o.y * T - 25); } }); }
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {   // pendant la diligence (et l'arrivée en train), le héros est dedans
@@ -839,7 +839,13 @@ let swing = null;
 function drawFete(ctx, list, S, now) {
   const R = (x, y, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
   // estrade (sous les musiciens)
-  list.push({ z: STAGE.y - 1, d: () => { const x = STAGE.x * T, y = (STAGE.y - .7) * T, w = STAGE.w * T; R(x, y, w, 14, '#8a5a32'); R(x, y, w, 2, '#c99560'); for (let k = 0; k < w; k += 8) R(x + k, y + 3, 1, 11, '#6a4426'); R(x, y + 14, w, 3, '#4a2e1a'); } });
+  // 24/11 : grande scène (8 × 2 cases), planches, marche de devant, toile de fond rouge et lampions
+  list.push({ z: STAGE.y - 2, d: () => { const x = STAGE.x * T, w = STAGE.w * T, h = (STAGE.h || 1) * T, y = (STAGE.y + .3) * T - h;
+    R(x + 6, y - 30, w - 12, 30, '#8a2a24'); for (let k = 10; k < w - 12; k += 10) R(x + 6 + k, y - 30, 2, 30, '#6a1e1a'); R(x + 6, y - 32, w - 12, 4, '#c99560');   // rideau
+    R(x + 2, y - 34, 4, 34, '#6a4426'); R(x + w - 6, y - 34, 4, 34, '#6a4426');   // poteaux
+    R(x, y, w, h, '#8a5a32'); R(x, y, w, 2, '#c99560'); for (let k = 0; k < w; k += 8) R(x + k, y + 3, 1, h - 3, '#6a4426');
+    R(x, y + h, w, 4, '#4a2e1a'); R(x + w / 2 - 12, y + h, 24, 5, '#6a4426');
+    const cols = ['#ffdf8a', '#e8704a', '#9ae070', '#7ac8f0']; for (let k = 0; k < 10; k++) R(x + 8 + k * (w - 16) / 9 - 2, y - 30 + Math.sin(k / 9 * Math.PI) * 5, 4, 4, cols[k % 4]); } });
   // tables et plats
   for (const t of TABLES) list.push({ z: t.y + .9, d: () => {
     const x = t.x * T, y = t.y * T + 3, w = t.w * T;
@@ -852,11 +858,11 @@ function drawFete(ctx, list, S, now) {
   list.push({ z: BANNER.y + .2, d: () => {
     const x0 = BANNER.x * T, x1 = (BANNER.x + BANNER.w) * T, yb = BANNER.y * T;
     R(x0 - 2, yb - 30, 3, 32, '#6a4426'); R(x1 - 1, yb - 30, 3, 32, '#6a4426');
-    const by = yb - 27; R(x0 + 2, by, x1 - x0 - 3, 12, '#f4ead2'); R(x0 + 2, by, x1 - x0 - 3, 2, '#c0392b'); R(x0 + 2, by + 10, x1 - x0 - 3, 2, '#c0392b');
-    ctx.font = 'bold 8px "Pixelify Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#7a2a1a';
-    ctx.fillText(`Bienvenue ${S.name || ''} !`, (x0 + x1) / 2, by + 6.5, x1 - x0 - 6);
+    const by = yb - 27; R(x0 + 2, by, x1 - x0 - 3, 16, '#f4ead2'); R(x0 + 2, by, x1 - x0 - 3, 2, '#c0392b'); R(x0 + 2, by + 14, x1 - x0 - 3, 2, '#c0392b');   // 24/11 : plus grande
+    ctx.font = 'bold 11px "Pixelify Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#7a2a1a';
+    ctx.fillText(`Bienvenue ${S.name || ''} !`, (x0 + x1) / 2, by + 8.5, x1 - x0 - 6);
     const cols = ['#ffdf8a', '#e8704a', '#9ae070', '#7ac8f0'];
-    for (let k = 0; k < 9; k++) { const lx = x0 + (k + .5) * (x1 - x0) / 9, ly = by + 16 + Math.sin(k / 8 * Math.PI) * 4; R(lx - 2, ly, 4, 4, cols[k % 4]); R(lx - 1, ly - 1, 2, 1, '#4a2e1a'); }
+    for (let k = 0; k < 9; k++) { const lx = x0 + (k + .5) * (x1 - x0) / 9, ly = by + 20 + Math.sin(k / 8 * Math.PI) * 4; R(lx - 2, ly, 4, 4, cols[k % 4]); R(lx - 1, ly - 1, 2, 1, '#4a2e1a'); }
   } });
   // instruments et notes
   const beat = (now / 220 | 0) % 2;
@@ -866,7 +872,10 @@ function drawFete(ctx, list, S, now) {
       if (kind === 'guitare') { R(x - 6, y, 9, 7, '#c07a3a'); R(x - 4, y + 2, 3, 3, '#4a2e1a'); R(x + 2, y - 6 - beat, 2, 8, '#8a5a32'); }
       else if (kind === 'banjo') { R(x - 6, y, 8, 8, '#e8d8b0'); R(x - 6, y, 8, 1, '#8a5a32'); R(x - 6, y + 7, 8, 1, '#8a5a32'); R(x + 1, y - 7 - beat, 2, 9, '#6a4426'); }
       else { R(x - 6, y + 4, 12, 9, '#a8774a'); R(x - 6, y + 4, 12, 2, '#6a4426'); R(x - 4 + beat * 6, y + 1, 2, 3, '#f4ead2'); }
-      const t = (now / 1400 + p.x) % 1, nx = x + 4 + Math.sin(t * 6) * 3, ny = y - 10 - t * 18;
-      ctx.globalAlpha = 1 - t; ctx.font = '8px sans-serif'; ctx.fillStyle = '#ffdf8a'; ctx.textAlign = 'center'; ctx.fillText(beat ? '♪' : '♫', nx, ny); ctx.globalAlpha = 1;
+      // 24/11 : des notes s'envolent au-dessus de la tête de chaque musicien (deux à la fois, bien visibles)
+      ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const o of [0, .5]) { const t = (now / 1500 + p.x * .37 + o) % 1, nx = x + Math.sin(t * 6 + o * 3) * 5, ny = y - 34 - t * 20;
+        ctx.globalAlpha = Math.min(1, (1 - t) * 1.6); ctx.fillStyle = '#4a2e1a'; ctx.fillText(o ? '♫' : '♪', nx + 1, ny + 1); ctx.fillStyle = ['#ffdf8a', '#9ae070', '#7ac8f0'][(p.x | 0) % 3]; ctx.fillText(o ? '♫' : '♪', nx, ny); }
+      ctx.globalAlpha = 1;
     } }); }
 }

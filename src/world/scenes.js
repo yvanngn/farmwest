@@ -564,18 +564,20 @@ LAYOUTS.rondpoint = (() => {
   return m.map(r => r.join(''));
 })();
 // Ranch du Maire (32 × 22) : maison et grange en haut, grand enclos à chevaux, sortie à l'est vers le port
+// 24/11 (demande de l'utilisateur) : ranch agrandi (32 × 22 → 44 × 28) pour la fête : une grande pelouse de sable au nord
+// (scène, buffet, habitants bien répartis, de la place pour d'autres habitants plus tard), l'enclos des chevaux au sud.
 LAYOUTS.ranch = (() => {
-  const W = 32, H = 22, m = grid(W, H, 's');
-  for (let y = 0; y <= 9; y++) { m[y][15] = '.'; m[y][16] = '.'; }
-  for (let x = 15; x < W; x++) { m[8][x] = '.'; m[9][x] = '.'; } for (let y = 8; y <= 16; y++) { m[y][29] = '.'; m[y][30] = '.'; } m[15][31] = '.'; m[16][31] = '.';
+  const W = 44, H = 28, m = grid(W, H, 's');
+  for (let y = 0; y <= 13; y++) { m[y][15] = '.'; m[y][16] = '.'; }   // allée d'entrée (nord)
+  for (let x = 15; x < W; x++) { m[12][x] = '.'; m[13][x] = '.'; } for (let y = 12; y <= 22; y++) { m[y][41] = '.'; m[y][42] = '.'; } m[21][43] = '.'; m[22][43] = '.';
   for (let y = 2; y <= 5; y++) for (let x = 4; x <= 9; x++) m[y][x] = 'H';
-  for (let y = 2; y <= 6; y++) for (let x = 21; x <= 26; x++) m[y][x] = 'B';
-  for (let x = 5; x <= 25; x++) { m[10][x] = 'f'; m[19][x] = 'f'; } for (let y = 10; y <= 19; y++) { m[y][5] = 'f'; m[y][25] = 'f'; }
-  m[10][15] = '.'; m[10][16] = '.';   // portail de l'enclos
-  for (let y = 11; y <= 18; y++) for (let x = 6; x <= 24; x++) if (m[y][x] === 's') m[y][x] = 'g';
-  for (const [x, y] of [[2, 8], [12, 4], [28, 3], [2, 15], [28, 19], [11, 7]]) m[y][x] = 'T';
-  for (let y = 20; y < H; y++) { m[y][15] = '.'; m[y][16] = '.'; }   // chemin vers la fête foraine (sud)
-  border(m, [[15, 0], [16, 0], [W - 1, 15], [W - 1, 16], [15, H - 1], [16, H - 1]]);
+  for (let y = 2; y <= 6; y++) for (let x = 36; x <= 41; x++) m[y][x] = 'B';
+  for (let x = 5; x <= 33; x++) { m[15][x] = 'f'; m[25][x] = 'f'; } for (let y = 15; y <= 25; y++) { m[y][5] = 'f'; m[y][33] = 'f'; }
+  m[15][15] = '.'; m[15][16] = '.';   // portail de l'enclos
+  for (let y = 16; y <= 24; y++) for (let x = 6; x <= 32; x++) if (m[y][x] === 's') m[y][x] = 'g';
+  for (const [x, y] of [[2, 8], [2, 13], [2, 20], [38, 9], [38, 18], [36, 24], [11, 26], [24, 26]]) m[y][x] = 'T';
+  for (let y = 26; y < H; y++) { m[y][15] = '.'; m[y][16] = '.'; }   // chemin vers le sud
+  border(m, [[15, 0], [16, 0], [W - 1, 21], [W - 1, 22], [15, H - 1], [16, H - 1]]);
   return m.map(r => r.join(''));
 })();
 // 19/11 : les fermes voisines (30 × 22), une par emplacement : maison, grange, champ clôturé ; sorties selon la place
@@ -648,16 +650,16 @@ export const SCENES = {
     { x: 0, y: 8, to: 'town', spawn: { x: 32.2, y: 10.6 } }, { x: 0, y: 9, to: 'town', spawn: { x: 32.2, y: 10.6 } },
     { x: 25, y: 8, to: 'ranch', spawn: { x: 15.5, y: 1.8 } }, { x: 25, y: 9, to: 'ranch', spawn: { x: 15.5, y: 1.8 } },   // 19/11 : à l'est, le ranch
     { x: 12, y: 17, to: 'quartier', spawn: { x: 22.5, y: 1.8 } }, { x: 13, y: 17, to: 'quartier', spawn: { x: 22.5, y: 1.8 } }] },   // 19/11 : au sud, la zone résidentielle
-  ranch: { W: 32, H: 22, outdoor: true, doors: [
+  ranch: { W: 44, H: 28, outdoor: true, doors: [   // 24/11 : agrandi
     { x: 15, y: 0, to: 'rondpoint', spawn: { x: 23.4, y: 8.5 } }, { x: 16, y: 0, to: 'rondpoint', spawn: { x: 23.4, y: 8.5 } },
-    { x: 31, y: 15, to: 'port', spawn: { x: 1.6, y: 7 } }, { x: 31, y: 16, to: 'port', spawn: { x: 1.6, y: 7 } },
-    { x: 15, y: 21, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 21, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // au sud : la fête foraine
+    { x: 43, y: 21, to: 'port', spawn: { x: 1.6, y: 7 } }, { x: 43, y: 22, to: 'port', spawn: { x: 1.6, y: 7 } },
+    { x: 15, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // au sud : la fête foraine
     { x: 6, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }, { x: 7, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }] },
   remy: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 20.5, y: 25.8 } }] },
   resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: 15.5, y: 29.8 } }] },
   rouky: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'plage', spawn: { x: 12.5, y: 5.6 } }] },   // lot 12
   ranch_maison: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'ranch', spawn: { x: 7, y: 6.8 } }] },
-  port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 29.4, y: 16 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 29.4, y: 16 } },
+  port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 41.4, y: 21.9 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 41.4, y: 21.9 } },
     { x: 0, y: 10, to: 'plage', spawn: { x: 37.4, y: 10 } }, { x: 0, y: 11, to: 'plage', spawn: { x: 37.4, y: 10 } },   // lot 2e : le long de la plage
     { x: 23, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }, { x: 24, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }] },   // lot 2e : route de l'est
   montagne: { W: 36, H: 24, outdoor: true, cold: true, doors: [{ x: 0, y: 8, to: 'quartier', spawn: { x: 38.2, y: 8.6 } }, { x: 0, y: 9, to: 'quartier', spawn: { x: 38.2, y: 8.6 } },
@@ -670,7 +672,7 @@ export const SCENES = {
   maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 5.5, y: 5.9 } }] },   // la cabane agrandie (même porte sur la ferme)
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 8.9 } }] },
   // Forêt : à l'est du centre-ville ; au-delà (est), la zone de la Caverne sombre (fermée pour l'instant).
-  parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 19.8 } }] },
+  parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
   foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'lot', lot: 0, dir: 'W' }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.6, y: 4.5 } }] },
   wild: { W: 50, H: 24, dark: true, cave: true, rooms: { w: 10, h: 8 }, doors: [{ x: 0, y: 4, to: 'foret', spawn: { x: 28.2, y: 9.6 } }] },
   grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 12.5, y: 5.6 } }] },
@@ -729,8 +731,8 @@ closeDoors('parc', d => d.to === 'ranch');
 openDoors('quartier', [[20, 30]], 'ranch', { x: 15.9, y: 1.8 }, line(20, 25, 20, 29));
 openDoors('ranch', [[15, 0], [16, 0]], 'quartier', { x: 20.5, y: 28.8 });
 // ranch (est) ↔ fête foraine (ouest) — fermée jusqu'au dernier jour du premier mois (actions.js)
-openDoors('ranch', [[31, 15], [31, 16]], 'parc', { x: 1.6, y: 9.5 });
-openDoors('parc', [[0, 9], [0, 10]], 'ranch', { x: 29.4, y: 15.5 });
+openDoors('ranch', [[43, 21], [43, 22]], 'parc', { x: 1.6, y: 9.5 });
+openDoors('parc', [[0, 9], [0, 10]], 'ranch', { x: 41.4, y: 21.9 });
 // place du panneau (est) → longue route → montagne (ouest)
 LAYOUTS.route = (() => {
   const W = 64, H = 11, m = grid(W, H, 's');
