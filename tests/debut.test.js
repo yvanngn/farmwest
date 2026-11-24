@@ -242,7 +242,7 @@ test('Farmwest lot 2 : rond-point, ranch du Maire et port reliés', () => {
   S.scene = 'rondpoint'; assert.ok(!SCENES.rondpoint.doors.some(d => d.to === 'ranch'), '20/11 : plus de ranch à l’est du rond-point');
   assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'quartier');
   assert.equal(act(g, 20, 30), 'door'); assert.equal(S.scene, 'ranch', '20/11 : le ranch au sud de la zone résidentielle');
-  assert.ok(isSolid(S, 5, 12), 'la clôture de l’enclos');
+  assert.ok(isSolid(S, 5, 18), 'la clôture de l’enclos');
   assert.ok(!SCENES.ranch.doors.some(d => d.to === 'port'), 'le port n’est plus relié au ranch');
   S.scene = 'port'; assert.ok(!isSolid(S, 18, 14), 'on marche sur le ponton'); assert.ok(isSolid(S, 15, 14), 'pas dans l’eau');
   S.scene = 'ranch'; assert.equal(act(g, 15, 0), 'door'); assert.equal(S.scene, 'quartier'); S.scene = 'rondpoint';
