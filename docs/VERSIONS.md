@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.142** — 2026-11-24 18:56 — Application installable sur Android (plein écran, paysage)
 - **0.1.141** — 2026-11-24 14:01 — Ranch agrandi pour la fête, Igor et Myst debout, Jade et Bynou, confitures sucrées
 - **0.1.140** — 2026-11-24 13:38 — Journal dans le menu, barre d'XP sous la vie
 - **0.1.139** — 2026-11-24 12:33 — Sorties du centre-ville à 4 cases, on ne traverse plus habitants et animaux

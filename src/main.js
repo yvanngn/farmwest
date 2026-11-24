@@ -14,7 +14,9 @@ import { createRenderer } from './render/renderer.js';
 import { preloadSheets } from './render/sprites.js';
 import { preloadDecors } from './render/decors.js';
 import { autoLandscape } from './ui/screen.js';
+import { setupInstall } from './ui/install.js';
 autoLandscape();   // 20/11 : paysage automatique sur téléphone
+setupInstall();   // 24/11 : bouton « Installer Farmwest » (Android) et voile « paysage » en portrait
 import { createHud } from './ui/hud.js';
 import { createMenu } from './ui/menu.js';
 import { createCustomizer } from './ui/customize.js';

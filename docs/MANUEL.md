@@ -136,3 +136,7 @@ Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec
 ## Jade et Bynou (24/11)
 - Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat (bouton d'action) : elle te donne 2 sucres, une fois par jour.
 - Au chaudron : 4 baies (ou 3 mûres) + 1 sucre = une confiture sucrée, +60 ⚡.
+
+## Installer Farmwest sur Android (24/11)
+- Ouvre https://yvanngn.github.io/farmwest/ dans Chrome, puis touche « 📲 Installer Farmwest » sur l'écran titre (ou menu ⋮ → « Installer l'application »).
+- L'icône Farmwest apparaît sur l'écran d'accueil : le jeu s'ouvre en plein écran et en paysage, et se lance même sans réseau.

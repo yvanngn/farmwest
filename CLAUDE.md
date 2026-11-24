@@ -38,3 +38,6 @@
 ## Dialogues : tutoiement et genre (règle de l'utilisateur, 23/11)
 - **Tout le monde se tutoie** (habitants entre eux et avec le héros), dans tous les textes présents et à venir.
 - **Accord au genre du héros** (`src/core/genre.js`, appliqué aux bulles et aux messages à l'écran) : écrire « fatigué(e) », « prêt(e) », « heureux(se) », « un(e) débutant(e) » (marque du féminin entre parenthèses, collée au mot), ou « {masculin|féminin} » pour deux formes différentes (« {notre nouvel habitant|notre nouvelle habitante} »). Ne jamais écrire un accord qui ne vaut que pour un homme.
+
+## Application Android (24/11)
+- Farmwest s'installe depuis GitHub Pages (`manifest.webmanifest`, `icons/`, `sw.js`). `sw.js` est **généré** par `node tools/build-index.mjs` (le nom du cache suit la version : toujours relancer après `tools/version.mjs`). Paysage par défaut ; iPhone non visé.

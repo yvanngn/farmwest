@@ -130,3 +130,15 @@ test('24/11 : journal dans le menu, barre d’XP sous la vie', async () => {
   const iHp = hud.indexOf('id="vHp"'), iXp = hud.indexOf('id="vXpRow"'), iEn = hud.indexOf('id="vEn"');
   assert.ok(iHp > 0 && iHp < iXp && iXp < iEn, 'vie, puis XP, puis énergie');
 });
+
+// 24/11 (demande de l'utilisateur) : Farmwest s'installe comme une application sur Android (GitHub Pages) : plein écran, paysage.
+test('24/11 : application installable — fiche, icônes, service worker à la version du jeu, paysage', async () => {
+  const fs = await import('node:fs'), rd = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const m = JSON.parse(rd('manifest.webmanifest'));
+  assert.equal(m.display, 'fullscreen'); assert.equal(m.orientation, 'landscape'); assert.equal(m.start_url, './index.html');
+  for (const i of m.icons) assert.ok(fs.existsSync(new URL('../' + i.src, import.meta.url)), 'icône ' + i.src);
+  const idx = rd('index.html'); assert.match(idx, /<link rel="manifest" href="manifest\.webmanifest">/); assert.match(idx, /serviceWorker\.register\('sw\.js'\)/);
+  const { VERSION } = await import('../src/version.js');
+  assert.ok(rd('sw.js').includes(`farmwest-${VERSION.major}.${VERSION.minor}.${VERSION.patch}`), 'le cache suit la version (relancer node tools/build-index.mjs)');
+  const { getOrient } = await import('../src/ui/screen.js'); assert.ok(typeof getOrient === 'function');
+});
