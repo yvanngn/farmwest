@@ -38,6 +38,11 @@ export const ITEMS = {
   soupe_poisson: { n: 'Soupe de poisson', p: 90, i: '🥣', eat: { e: 45 } },
   confiture_mures: { n: 'Confiture de mûres', p: 30, i: '🍯', eat: { e: 45 } },   // 16/11 : confitures (avant : soupes)
   confiture_baies: { n: 'Confiture de baies', p: 25, i: '🍯', eat: { e: 45 } },
+  // 24/11 (demande de l'utilisateur) : le sucre, donné par Jade quand on attrape Bynou ; avec des baies ou des mûres,
+  // une confiture sucrée qui rend un peu plus d'énergie (💡 +60 au lieu de +45).
+  sucre: { n: 'Sucre', p: 6, i: '🍬' },
+  confiture_baies_sucree: { n: 'Confiture de baies sucrée', p: 40, i: '🍯', eat: { e: 60 } },
+  confiture_mures_sucree: { n: 'Confiture de mûres sucrée', p: 45, i: '🍯', eat: { e: 60 } },
   chest: { n: 'Coffre', p: 0, i: '📦', keep: true },             // appris auprès d'Igor ; à poser plus tard
   bed: { n: 'Lit', p: 0, i: '🛏️', keep: true },                 // 18/11 : plan acheté chez Harry, s'installe dans la cabane
   bone: { n: 'Os', p: 2, i: '🦴' },                              // lot 12 : trouvé en creusant les petits tas ; Rox en raffole

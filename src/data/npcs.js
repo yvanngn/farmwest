@@ -325,6 +325,10 @@ export const JADE = {
   questions: []
 };
 
+// 24/11 (demande de l'utilisateur) : Jade court après Bynou dans le quartier ; si on attrape le chat pour elle, elle donne du sucre.
+export const JADE_BYNOU = {
+  merci: ["Tu l'as attrapé ! T'es trop fort(e) !", "Tiens, c'est du sucre. Je l'ai pris dans la cuisine de maman, mais chut. Avec des baies, ça fait de la confiture toute sucrée !"]
+};
 export const NPCS = { luna: LUNA, chef: CHEF, franck: FRANCK, myst: MYST, hailey: HAILEY, igor: IGOR, ed: ED, suzie: SUZIE, jade: JADE };
 // Luna est dehors de 8 h à 19 h, chez elle le reste du temps.
 export const OUT_FROM = 480, OUT_TO = 1140;

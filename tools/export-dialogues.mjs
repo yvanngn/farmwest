@@ -3,7 +3,7 @@
 // Usage : node tools/export-dialogues.mjs            → écrit le fichier et affiche le nombre de 🆕
 //         node tools/export-dialogues.mjs --valider  → marque toutes les répliques actuelles comme validées
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES, FETE, FRANCK_JEU } from '../src/data/npcs.js';
+import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES, FETE, FRANCK_JEU, JADE_BYNOU } from '../src/data/npcs.js';
 import { BYNOU_LINES } from '../src/systems/bynou.js';
 import { NIGHT_TIP } from '../src/systems/camp.js';
 import { EXAMINE } from '../src/data/examine.js';
@@ -53,6 +53,7 @@ for (const n of Object.values(NPCS)) {
   for (const [id, t] of Object.entries(FETE.lines)) all.push({ npc: nm(id), where: 'à la fête', t }); }
 for (const [k, t] of Object.entries(FRANCK_JEU)) all.push({ npc: 'Franck (black jack au saloon)', where: k, t });   // 23/11
 for (const t of BYNOU_LINES) all.push({ npc: 'Bynou, le chat de la famille d’Ed', where: 'caresse', t });
+for (const [k, v] of Object.entries(JADE_BYNOU)) for (const t of [].concat(v)) all.push({ npc: 'Jade (course après Bynou)', where: k, t });   // 24/11
 for (const t of NIGHT_TIP) all.push({ npc: 'Conseil (à 18h)', where: 'nuit', t });
 for (const t of Object.values(GHOST_LINES).flat()) all.push({ npc: 'Le héros (quête Ghostbuster)', where: 'nuit', t });
 for (const [k, v] of Object.entries(INTRO_MYST)) for (const t of v) all.push({ npc: 'Manu, le Maire (accueil à la gare et en diligence : ' + k + ')', where: 'intro', t: typeof t === 'string' ? t : t.t });

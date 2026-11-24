@@ -15,7 +15,7 @@ export function bodiesNear(g) {
   if (scene === 'farm') for (const a of S.animals || []) animal(a.x, a.y);
   if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { person(SUZIE_STAND.x, SUZIE_STAND.y); if (g.etalScene && g.etalScene.buyer) person(g.etalScene.buyer.x, g.etalScene.buyer.y); }
   const rox = g.npcs && g.npcs.rouky && roxPos(g.npcs.rouky); if (rox && rox.scene === scene) animal(rox.x, rox.y);
-  const cat = bynouPos(S); if (cat && cat.scene === scene) animal(cat.x, cat.y);
+  const cat = bynouPos(S, g.now ? g.now() : 0); if (cat && cat.scene === scene && !cat.chase) animal(cat.x, cat.y);   // (pendant la course, on peut l'attraper : pas de corps)
   for (const id in g.others || {}) { const o = g.others[id]; if ((o.scene || 'farm') === scene && o.x != null) person(o.x, o.y); }   // les autres joueurs
   return out;
 }

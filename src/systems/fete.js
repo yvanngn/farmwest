@@ -13,21 +13,23 @@ import { FETE } from '../data/npcs.js';
 export const FETE_FROM = 1080, FETE_FORCE = 1440;      // 18 h : invitation ; minuit : le Maire vient nous chercher
 export const TAKE_MAX = 3;                             // plats à emporter, au plus
 export const ARRIVE = { x: 15.5, y: 1.8 };   // (les tables et la scène sont juste au sud de l'entrée)             // entrée nord du ranch (arrivée depuis le rond-point)
-export const BANNER = { x: 13, y: 2.4, w: 6 };         // banderole au-dessus du chemin d'entrée (l'enclos des chevaux reste au sud)
+// 24/11 (demande de l'utilisateur) : ranch agrandi ; grande banderole au-dessus de l'allée d'entrée, grande scène au nord-est,
+// buffet en ligne au sud de la scène, habitants répartis sur toute la pelouse (de la place pour d'autres habitants plus tard).
+export const BANNER = { x: 11, y: 3.2, w: 10 };        // banderole « Bienvenue <nom> » au-dessus de l'allée d'entrée
 // Tables de nourriture (coin haut-gauche, en cases ; 3 × 1) et leurs plats.
 export const TABLES = [
-  { x: 10, y: 5, w: 3, menu: ['bread', 'croissant', 'confiture_mures'] },
-  { x: 17, y: 3, w: 3, menu: ['ragout', 'confiture_baies', 'carrot'] },
-  { x: 17, y: 5, w: 3, menu: ['croissant', 'ragout', 'tisane'] }
+  { x: 18, y: 9, w: 3, menu: ['bread', 'croissant', 'confiture_mures'] },
+  { x: 22, y: 9, w: 3, menu: ['ragout', 'confiture_baies', 'carrot'] },
+  { x: 26, y: 9, w: 3, menu: ['croissant', 'ragout', 'tisane'] }
 ];
-// La scène du concert et ses musiciens (💡 Harry à la guitare, Rouky au banjo, Ed à la caisse).
-export const STAGE = { x: 18, y: 8.6, w: 4 };
+// La scène du concert et ses musiciens (💡 Harry à la guitare, Rouky au banjo, Ed à la caisse) : 8 cases de large, 2 de profondeur.
+export const STAGE = { x: 24, y: 6.4, w: 8, h: 2 };
 export const MUSICIANS = { harry: 'guitare', rouky: 'banjo', ed: 'caisse' };
-export const SPOTS = {   // où se tient chacun pendant la fête (en cases), entre la maison et la grange
-  chef: { x: 15.5, y: 4.2, dir: 1 }, harry: { x: 18.6, y: 8.4, dir: 0 }, rouky: { x: 19.9, y: 8.4, dir: 0 }, ed: { x: 21.2, y: 8.4, dir: 0 },
-  luna: { x: 13.6, y: 4.4, dir: 3 }, hailey: { x: 13.4, y: 6.6, dir: 2 }, jade: { x: 16.6, y: 7.0, dir: 0 }, suzie: { x: 10.6, y: 7.2, dir: 1 },
-  cuistot: { x: 9.6, y: 4.6, dir: 3 }, igor: { x: 20.8, y: 4.4, dir: 2 }, myst: { x: 24.6, y: 8.6, dir: 2 }, franck: { x: 8.2, y: 7.6, dir: 3 },
-  mineur: { x: 18.2, y: 6.8, dir: 1 }
+export const SPOTS = {   // où se tient chacun pendant la fête (en cases), sur toute la pelouse
+  chef: { x: 17.8, y: 3.9, dir: 2 }, harry: { x: 25.8, y: 6.0, dir: 0 }, rouky: { x: 28.0, y: 6.0, dir: 0 }, ed: { x: 30.2, y: 6.0, dir: 0 },
+  luna: { x: 12.4, y: 5.4, dir: 3 }, franck: { x: 10.6, y: 7.8, dir: 1 }, hailey: { x: 20.6, y: 11.0, dir: 1 }, suzie: { x: 23.6, y: 11.0, dir: 1 },
+  jade: { x: 13.8, y: 10.2, dir: 0 }, cuistot: { x: 27.4, y: 11.0, dir: 1 }, igor: { x: 33.2, y: 8.8, dir: 2 }, myst: { x: 35.4, y: 12.0, dir: 2 },
+  mineur: { x: 30.4, y: 11.2, dir: 1 }
 };   // (Golgolas, l'ermite caché, ne vient pas : on le découvre plus tard)
 export const CHIFOUMI = ['luna', 'jade', 'hailey', 'igor', 'cuistot'];   // 💡 ceux qui jouent au chifoumi
 export const GIFTS = ['croissant', 'confiture_baies', 'confiture_mures', 'tisane', 'bread', 'egg'];   // 💡 petits cadeaux
