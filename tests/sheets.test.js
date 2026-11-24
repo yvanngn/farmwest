@@ -14,3 +14,19 @@ test('21/11 : Simplet et Myst affichés d’après sa planche (3 rangées de 4 i
   assert.equal(N.MINEUR.look.planche, 'simplet_v2'); assert.equal(N.MYST.look.planche, 'myst_v3');
   const S = SHEETS.simplet_v2; assert.equal(S.n, 4); assert.ok(S.fh >= 40);
 });
+
+// 24/11 (règle de l'utilisateur) : arrêté, un personnage (habitant ou héros) se tient debout, jambes droites,
+// dans toutes les orientations : chaque planche de marche a une 5e colonne « debout » (tools/stand-frames.py).
+test('24/11 : chaque planche de marche a sa colonne « debout », utilisée à l’arrêt', async () => {
+  const { standCol } = await import('../src/render/sprites.js');
+  const pngW = u => Buffer.from(u.split(',')[1], 'base64').readUInt32BE(16);
+  for (const [k, S] of Object.entries(SHEETS)) {
+    if (S.n !== 4) continue;
+    assert.equal(S.stand, 4, `${k} : pas de colonne debout (lancer python3 -I tools/stand-frames.py)`);
+    assert.equal(pngW(S.url), 5 * S.sw, `${k} : l’image doit faire 5 cases de large`);
+    if (S.mask) assert.equal(pngW(S.mask), 5 * S.sw, `${k} : le masque des cheveux aussi`);
+    assert.equal(standCol(S), 4);
+  }
+  const src = (await import('node:fs')).readFileSync(new URL('../src/render/sprites.js', import.meta.url), 'utf8');
+  assert.equal((src.match(/HERO_SHEET_MS\) % 4 : standCol\(S\)/g) || []).length, 2, 'héros et habitants prennent la case debout quand ils ne marchent pas');
+});

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.137** — 2026-11-24 09:08 — Pose debout, porte de la clinique, bouton d'action dans les bulles, PNJ immobiles
 - **0.1.136** — 2026-11-24 00:05 — Suzie de dos, scène de l'étal à l'arrivée, pose debout, clavier fermé
 - **0.1.135** — 2026-11-24 00:01 — Faute de Jade corrigée
 - **0.1.134** — 2026-11-23 23:53 — Dialogues corrigés, accueil par le Maire, clinique en deux pièces, black jack avec Franck au saloon, Bynou

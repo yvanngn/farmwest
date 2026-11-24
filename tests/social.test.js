@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
+import * as __fsMod from 'node:fs'; globalThis.__fs = __fsMod;
 import { registerNPC, talk, gift, hearts, socialNewDay } from '../src/systems/social.js';
 import { add } from '../src/systems/inventory.js';
 
@@ -247,4 +248,25 @@ test('PNJ : pose neutre à l\'arrêt et pendant la discussion', () => {
   n.dir = 2; assert.equal(npcPose(n, 500, 'luna'), 0, 'il se tourne vers nous : toujours la pose neutre');
   n.x += .1; assert.notEqual(npcPose(n, 550, 'manu'), 0, 'on parle à un autre : il continue de marcher');
   n.walking = false; n.x += .1; assert.equal(npcPose(n, 600), 0);
+});
+
+// 24/11 (demande de l'utilisateur) : un habitant immobile ne tourne plus la tête quand le héros lui tourne autour ;
+// il ne regarde le héros que pendant la discussion.
+test('24/11 : un habitant immobile ne suit pas le héros du regard, seulement quand on lui parle', async () => {
+  const { restDir, shownDir, talk } = await import('../src/systems/social.js');
+  const { g, S } = makeGame(); registerNPC(g, LUNA);
+  const id = 'luna', n = g.npcs[id]; placeNPC(n, S, OUT_FROM, OUT_TO);
+  const dirs = new Set();
+  for (const [dx, dy] of [[1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5]]) { S.scene = n.scene; S.x = n.x + dx; S.y = n.y + dy; placeNPC(n, S, OUT_FROM, OUT_TO); dirs.add(n.dir); }
+  assert.deepEqual([...dirs], [restDir(n)], 'même orientation quel que soit le côté du héros');
+  S.x = n.x - 1.5; S.y = n.y; talk(g, id);
+  assert.equal(shownDir(g, id, n), 2, 'pendant la discussion, il regarde le héros (à sa gauche)');
+  g.talkWith = null; assert.equal(shownDir(g, id, n), n.dir, 'après, il reprend sa pose');
+});
+
+test('24/11 : le bouton d’action fait avancer une bulle, une fois par appui', () => {
+  const fs = globalThis.__fs;
+  const main = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8'), ctl = fs.readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
+  assert.match(main, /if \(dialog\.isOpen\) \{ actHeldDlg = true; if \(first\) dialog\.advance\(\); return; \}/);
+  assert.match(ctl, /onAct\(true\);.*setInterval\(\(\) => onAct\(false\)/);
 });

@@ -201,3 +201,8 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
   - **Saloon** : table de jeu (J) et porte de la cuisine fermée (Q) ajoutées au bar, à la scène et aux tables. **Franck** à la table de jeu 💡 de 20 h à 23 h 30 sauf le dimanche ; **black jack** (saloon.js : 5 $, 5 manches, 10 $ si on gagne plus de manches, mise rendue si égalité 💡).
   - **Bynou**, le chat de la famille d'Ed : devant la maison à étages 💡 de 7 h à 21 h, on peut le caresser (bynou.js).
   - Vérifié : bulles de tuto en haut sur grand écran (v0.1.128), Hailey à côté de Suzie dès le début et partie par la droite.
+- 24/11 : v0.1.137 —
+  - **Pose debout** : les planches n'avaient que des pas (la 2e case lève un genou). `tools/stand-frames.py` ajoute à chaque planche une 5e colonne « debout » : de face et de dos, jambes rendues symétriques ; de profil, la case aux pieds les plus serrés. Héros et habitants l'utilisent à l'arrêt (test sheets.test.js).
+  - **Clinique** : la case devant la porte était un mur (on restait coincé) ; la route « prolongée au-delà du bord » se dessinait aussi sous les portes des intérieurs (porte « à l'infini ») → seulement dehors. Même souci trouvé à la porcherie (enclos devant la porte). Test acces.test.js : de chaque arrivée, on rejoint toujours une porte.
+  - Le bouton d'action fait avancer les bulles (un appui = une bulle). Les habitants immobiles ne suivent plus le héros du regard (seulement pendant la discussion).
+  - ❓ **XP trop rapide au début** : la fête rapporte 130 XP (3 étapes × 10 + quête principale 100) → niveau 3 (79 XP) dès la fête. Avec tente, pioche, hache, Suzie : ≈ 180 XP le 1er jour (niveau 4 = 156). Valeurs non changées, en attente de l'utilisateur.

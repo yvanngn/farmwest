@@ -46,7 +46,7 @@ export function talk(g, id) {
   const r = g.S.social[id], n = g.npcs[id];
   if (!r || !n) return false;
   r.seen ||= []; r.asked ||= []; r.talks ||= 0; g.talkWith = id;   // 22/11 : le PNJ à qui l'on parle se tourne vers nous, en pose neutre
-  if (g.S.scene === n.scene) n.dir = Math.abs(g.S.x - n.x) > Math.abs(g.S.y - n.y) ? (g.S.x < n.x ? 2 : 3) : (g.S.y < n.y ? 1 : 0);
+  n.talkDir = g.S.scene === n.scene ? (Math.abs(g.S.x - n.x) > Math.abs(g.S.y - n.y) ? (g.S.x < n.x ? 2 : 3) : (g.S.y < n.y ? 1 : 0)) : null;
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   if (id === 'harry' && harryTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // le coffre (lot 6)
   if (id === 'golgolas' && golgolasTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 13
@@ -165,9 +165,9 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
     if (goes && r && !r.wentOut) { r.wentOut = true; n.justOut = true; }
   }
   else { n.scene = out ? (n.outScene || 'farm') : n.home; Object.assign(n, out ? n.day : n.inside); }
-  // se tourne vers le joueur s'il est tout près
-  if (S.scene === n.scene && Math.hypot(S.x - n.x, S.y - n.y) < 2.5) n.dir = Math.abs(S.x - n.x) > Math.abs(S.y - n.y) ? (S.x < n.x ? 2 : 3) : (S.y < n.y ? 1 : 0);
-  else n.dir = 0;
+  // 24/11 (demande de l'utilisateur) : un habitant immobile ne suit plus le héros du regard ; il ne se tourne vers lui
+  // que quand on lui parle (talkDir, voir talk()).
+  n.dir = restDir(n);
 }
 // Marche en ligne droite vers un point ; renvoie true une fois arrivé.
 function walkTo(n, t, st = 0.06) {
@@ -176,7 +176,11 @@ function walkTo(n, t, st = 0.06) {
   if (d <= st) { n.x = t.x; n.y = t.y; n.walking = false; return true; }
   n.walking = true; n.x += dx / d * st; n.y += dy / d * st; return false;
 }
-const faceP = (n, S) => { if (S.scene === n.scene && Math.hypot(S.x - n.x, S.y - n.y) < 3) n.dir = Math.abs(S.x - n.x) > Math.abs(S.y - n.y) ? (S.x < n.x ? 2 : 3) : (S.y < n.y ? 1 : 0); else n.dir = 0; };
+const faceP = n => { n.dir = restDir(n); };   // 24/11 : plus de regard qui suit le héros
+// Orientation au repos : celle du lieu (dir) si elle est donnée, sinon de face.
+export const restDir = n => n.restDir ?? 0;
+// Pendant une discussion, l'habitant regarde le héros (renderer : talkDir quand g.talkWith est lui).
+export const shownDir = (g, id, n) => g.talkWith === id && n.talkDir != null ? n.talkDir : n.dir;
 // Myst : il attend le joueur sur le quai ; après les premières pensées du héros, il vient lui parler (plan,
 // tente, liste des tâches, outil pour couper les arbres), puis redescend chez lui. Ensuite, il ne sort que le soir.
 export const MYST_WAKE = 3.5;

@@ -60,8 +60,3 @@ test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzi
   assert.equal(etalTick(g), 'scene');
   assert.equal(g.etalScene.suzieDir, 1, 'de dos au début'); assert.equal(SUZIE_IDLE_DIR, 1);
 });
-
-test('24/11 : un personnage arrêté prend la case debout (jambes réunies) de sa planche', async () => {
-  const { STAND_COL } = await import('../src/render/sprites.js');
-  assert.equal(STAND_COL, 1);
-});
