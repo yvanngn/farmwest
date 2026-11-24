@@ -10,6 +10,10 @@
 <link rel="stylesheet" href="css/style.css">
 <style>:root{padding:0!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="icons/icon-192.png">
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head>
 <body>
 <canvas id="game"></canvas>

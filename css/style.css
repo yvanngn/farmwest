@@ -578,3 +578,9 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 /* 24/11 : barre d'XP sous la vie, en haut à droite, avec le niveau dans une pastille */
 #vitals #vXpRow .bar.xp i { background: linear-gradient(90deg, #8ac8ff, #c8a8ff) }
 #vitals .v-lvl { min-width: 16px; height: 16px; border-radius: 8px; background: #6a4fb0; color: #fff; font-size: 10px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; line-height: 1 }
+/* 24/11 : application installable — bouton d'installation (écran titre) et voile « paysage » sur téléphone tenu droit */
+.install-btn { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5; padding: 8px 16px; border-radius: 10px; border: 2px solid #3f2615; background: #e8b860; color: #3b2414; font: bold 15px "Pixelify Sans", sans-serif; box-shadow: 0 3px 0 #3f2615 }
+#tourne { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(30,18,10,.92); color: #f4ead2; text-align: center; flex-direction: column; align-items: center; justify-content: center; font: 16px "Pixelify Sans", sans-serif; pointer-events: none }
+#tourne.on { display: flex }
+#tourne div { font-size: 54px; margin-bottom: 12px; animation: tourne 1.6s ease-in-out infinite }
+@keyframes tourne { 0%, 30% { transform: rotate(0) } 60%, 100% { transform: rotate(90deg) } }
