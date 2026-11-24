@@ -75,7 +75,7 @@ Menu → 🎽 Équipement : tête, corps, pieds, accessoire. Le manteau d'hiver 
 
 ## 7. La ferme
 - **Tente** (dans le sac au départ) : à déployer à côté de la cabane, pour dormir les premières nuits.
-- **Journal** : sur la table de la cabane. Il garde les 200 dernières activités et s'ouvre par onglets : activités, quêtes en cours, liens, histoire. Il se rouvre sur le dernier onglet choisi.
+- **Journal** : dans le menu ☰ (onglet 📓 Journal) ou sur la table de la cabane. Il garde les 200 dernières activités et s'ouvre par onglets : activités, quêtes en cours, liens, histoire. Il se rouvre sur le dernier onglet choisi.
 - **Cabane** : à retaper (40 bois + 15 pierres), puis à **agrandir** (80 bois + 30 pierres, marteau en main devant la cabane) : l'intérieur devient bien plus grand.
 - **Lit** : plan chez Harry (80 $), à fabriquer (50 bois + 10 pierres) puis à installer dans la cabane ; avant, on dort sous la tente.
 - **Grange** : à rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.

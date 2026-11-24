@@ -39,7 +39,7 @@ import { NEED, SKILL_NAMES, SKILL_MAX } from '../data/tools.js';
 import { VEINS } from '../data/nature.js';
 
 const JTABS = { journal: '📝 Activités', quests: '⭐ Quêtes en cours', social: '💞 Liens', histoire: '📖 Histoire' };   // 19/11 : onglets du journal
-const TABS = { sac: 'Sac', equip: '🎽 Équipement', poissons: '🐟 Poissons', metiers: '🧑‍🔧 Métiers', forge: 'Forge', social: 'Liens', recettes: '📜 Recettes', reglages: '⚙ Réglages' };   // 20/11 : les réglages (et la sauvegarde) passent dans le menu   // 19/11 : recettes et quêtes ont leur bouton près de l'action
+const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', poissons: '🐟 Poissons', metiers: '🧑‍🔧 Métiers', forge: 'Forge', social: 'Liens', recettes: '📜 Recettes', reglages: '⚙ Réglages' };   // 20/11 : les réglages (et la sauvegarde) passent dans le menu   // 19/11 : recettes et quêtes ont leur bouton près de l'action
 const TITLES = { recettes: '🛠️ Recettes', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
@@ -226,12 +226,15 @@ export function createMenu(g, opts) {
     $('#tabBody').innerHTML = prof + code + views[tab](g.S);
     if (tab === 'market') renderPlayers();
   }
-  $('#tabs').onclick = e => { const t = e.target.dataset.t; if (t === 'reglages') { $('#ovBag').classList.remove('on'); audio.play('ui'); g.bus.emit('open', 'settings'); return; } if (t) { tab = t; if (jmode) setJournalTab(g.S, t); audio.play('ui'); render(); } };   // 19/11 : l'onglet du journal est gardé dans la sauvegarde
+  $('#tabs').onclick = e => { const t = e.target.dataset.t; if (t === 'journal' && !jmode) { audio.play('ui'); openJournal(); return; }   // 24/11 : le journal aussi depuis le menu ☰ (pas seulement sur la table de la cabane)
+    if (t === 'reglages') { $('#ovBag').classList.remove('on'); audio.play('ui'); g.bus.emit('open', 'settings'); return; } if (t) { tab = t; if (jmode) setJournalTab(g.S, t); audio.play('ui'); render(); } };   // 19/11 : l'onglet du journal est gardé dans la sauvegarde
   $('#tabBody').addEventListener('click', e => {
     for (const k in handlers) { const v = e.target.dataset[k]; if (v != null) { handlers[k](v); render(); return; } }
   });
   $('#bClose').onclick = () => $('#ovBag').classList.remove('on');
   // seul = ouvert depuis un lieu (halle du marché) : pas d'onglets
-  return { openJournal() { jmode = true; tab = journal(g.S).tab || 'journal'; $('#tabs').hidden = false; $('#menuTitle').textContent = '📓 Journal'; $('#ovBag').classList.add('on'); render(); },
+  function openJournal() { jmode = true; tab = journal(g.S).tab || 'journal'; $('#tabs').hidden = false; $('#menuTitle').textContent = '📓 Journal'; $('#ovBag').classList.add('on'); render(); }
+  return {
+    openJournal,
     open(t, seul) { jmode = false; if (t) tab = t; else if (tab in TITLES) tab = 'sac'; $('#tabs').hidden = !!seul; $('#menuTitle').textContent = seul ? (TITLES[t] || '🏪') : '☰ Menu'; $('#ovBag').classList.add('on'); render(); } };
 }

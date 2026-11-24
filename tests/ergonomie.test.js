@@ -120,3 +120,13 @@ test('héros (18/11 soir) : sexe et plus de choix, anciens looks convertis', asy
   const f = heroSpec({ ...L, body: 'f', beard: 'big', bottom: 'skirt', extra: 'vest', hat: 'bowler' });
   assert.equal(f.f, true); assert.equal(f.beard, undefined, 'pas de barbe pour une héroïne'); assert.equal(f.dress, true); assert.ok(f.garments.includes('vest')); assert.equal(f.hat, 'bowler');
 });
+
+// 24/11 (demande de l'utilisateur) : le journal s'ouvre aussi depuis le menu ☰ ; la barre d'XP est en haut à droite, sous la vie.
+test('24/11 : journal dans le menu, barre d’XP sous la vie', async () => {
+  const fs = await import('node:fs'), rd = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const menu = rd('src/ui/menu.js'), hud = rd('src/ui/hud.js');
+  assert.match(menu, /const TABS = \{ sac: 'Sac', journal: '📓 Journal'/);
+  assert.match(menu, /if \(t === 'journal' && !jmode\) \{ audio\.play\('ui'\); openJournal\(\); return; \}/);
+  const iHp = hud.indexOf('id="vHp"'), iXp = hud.indexOf('id="vXpRow"'), iEn = hud.indexOf('id="vEn"');
+  assert.ok(iHp > 0 && iHp < iXp && iXp < iEn, 'vie, puis XP, puis énergie');
+});
