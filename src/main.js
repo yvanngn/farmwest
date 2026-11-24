@@ -94,6 +94,7 @@ import { createChestPanel } from './ui/chestPanel.js';
 import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
 
 const g = createGame();
+if (typeof location !== "undefined" && location.search.includes("debug")) window.__g = g;   // 24/11 : pour les essais automatiques (play.html?debug)
 g.enterScene = (to, sp) => enterScene(g, to, sp);   // 22/11 : utilisé par la fête (le Maire nous emmène au ranch)
 let hudIdle = 0;
 journalHook(g);   // 19/11 : le journal note chaque activité
@@ -219,8 +220,13 @@ const input = createInput(cv, g, renderer, { isActive: () => started && !custom.
 // Bouton d'action : agit sur la tuile en face (ou frappe l'ennemi le plus proche avec l'épée).
 const ACT_COOLDOWN_MS = 300;   // 💡 au plus ~3 actions par seconde en restant appuyé
 let lastAct = -1e9;
-function doAction() {
-  if (!started || dialog.isOpen || introActive(g.S) || g.battle || g.cutscene) return;
+let actHeldDlg = false;
+function doAction(first = true) {
+  // 24/11 (demande de l'utilisateur) : pendant une bulle (habitant, conseil, scène), le bouton d'action fait avancer le texte
+  // (un appui = une bulle ; le bouton maintenu ne fait pas défiler la suite).
+  if (first) actHeldDlg = false; else if (actHeldDlg) return;   // bouton encore maintenu après une bulle : rien de plus
+  if (dialog.isOpen) { actHeldDlg = true; if (first) dialog.advance(); return; }
+  if (!started || introActive(g.S) || g.battle || g.cutscene) return;
   const now = performance.now(); if (now - lastAct < ACT_COOLDOWN_MS) return; lastAct = now;   // petit délai caché : doigt / clic / espace maintenus ne s'emballent plus
   const S = g.S;
   const ft = facingTile(S);

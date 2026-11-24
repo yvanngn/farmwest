@@ -54,6 +54,8 @@ export function createDialog(g, audio) {
   }, true);
   return {
     get isOpen() { return !!cur; },
+    // 24/11 : le bouton d'action fait avancer la bulle (comme un toucher) ; une question attend toujours sa réponse
+    advance() { if (!cur || cur.choices || performance.now() - shownAt < 250) return false; swallowUntil = performance.now() + 450; ADMIN.on ? close() : next(); return true; },
     // accélérer (intro) : une réplique sans choix passe toute seule après un court instant
     fastTick() { if (cur && !cur.choices && performance.now() - shownAt > 220) show(); },
     // passer l'intro : on vide la bulle sans déclencher les suites prévues

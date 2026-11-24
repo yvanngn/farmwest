@@ -201,9 +201,9 @@ function drawCell(c, key, img, S, col, row, d, x, y) {
 // 19/11 : le héros et l'héroïne viennent des planches fournies par l'utilisateur (tools/hero-sheets.py), avec ou sans sac à dos.
 // Les cheveux se recolorent (masque des cheveux, teinte choisie modulée par la lumière d'origine). Une pose toutes les 150 ms.
 export const HERO_SHEET_MS = 150;
-// 24/11 (règle de l’utilisateur) : un personnage arrêté prend sa pose debout, jambes réunies (2e case de la planche),
-// pas la 1re case qui est un grand pas de marche.
-export const STAND_COL = 1;
+// 24/11 (règle de l’utilisateur) : un personnage arrêté se tient debout, jambes droites, quelle que soit son orientation.
+// Les planches n'ont que des pas : tools/stand-frames.py ajoute une 5e colonne « debout » (champ stand de la planche).
+export const standCol = S => S.stand ?? 0;
 export const HERO_HAIR = ['', '#2a2026', '#4a2c1a', '#d8a850', '#b8482a', '#e8e0d0', '#6a6a72', '#3a5a9a'];   // '' = naturel
 export const heroSheetName = L => 'hero_' + (L.body === 'f' ? 'f' : 'h') + '_n';   // 21/11 (décision de l'utilisateur) : plus de sac à dos sur les héros, une seule planche par personnage
 const HERO_RECOLOR = new Map();
@@ -233,13 +233,13 @@ export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   const name = heroSheetName(L), S = SHEETS[name]; if (!S) return false;
   const img = heroSheetImage(name, L.hairC && HERO_HAIR.includes(L.hairC) ? L.hairC : ''); if (!img) return false;
-  const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : STAND_COL, row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
+  const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S), row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
   drawCell(c, name + (L.hairC || ''), img, S, col, row, d, x, y);
   return true;
 }
 function drawNpcPlanche(c, ox, oy, L, d, f, t = 0) {
   const S = SHEETS[L.planche], img = S && sheetImage(L.planche); if (!img) return false;
-  const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : STAND_COL, row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
+  const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S), row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
   drawCell(c, L.planche, img, S, col, row, d, x, y);
   return true;
 }

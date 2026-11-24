@@ -86,3 +86,27 @@ test('21/11 : ferme — aucun arbre ni caillou à moins de 3 cases d’une sorti
   const o = genObjects(12345); for (const k in o) { const [x, y] = k.split(',').map(Number); if (o[k].t !== 'bigtree') assert.ok(!nearFarmExit(x, y), `objet en ${k}`); }
   assert.ok(nearFarmExit(46, 18) && !nearFarmExit(20, 25));
 });
+
+// 24/11 (bug signalé : coincé dans la clinique, la case devant la porte était un mur) : depuis chaque point d'arrivée,
+// on peut marcher jusqu'à une case collée à une porte de sortie de la zone.
+test('24/11 : de chaque arrivée, on peut toujours rejoindre une porte (on ne reste jamais coincé)', () => {
+  setFarmLot(0); const S = { farmLot: 0 }, bad = [];
+  for (const sc of Object.keys(SCENES)) {
+    if (sc === 'farm:0') continue;
+    for (const d of SCENES[sc].doors) {
+      const r = resolve(S, sc, d); if (!r || !r.spawn || !SCENES[r.to] || r.to === 'farm') continue;
+      const to = r.to, { W, H } = sizeOf(to), doors = SCENES[to].doors;
+      const start = [Math.floor(r.spawn.x), Math.floor(r.spawn.y)], seen = new Set([start + '']), q = [start]; let ok = false;
+      while (q.length && !ok) {
+        const [x, y] = q.shift();
+        if (doors.some(o => Math.abs(o.x - x) + Math.abs(o.y - y) === 1)) { ok = true; break; }
+        for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+          if (a < 0 || b < 0 || a >= W || b >= H || seen.has(a + ',' + b) || !walkable(to, a + .5, b + .5)) continue;
+          seen.add(a + ',' + b); q.push([a, b]);
+        }
+      }
+      if (!ok) bad.push(`${sc} → ${to} (arrivée ${r.spawn.x}, ${r.spawn.y})`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});

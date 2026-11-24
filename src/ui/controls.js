@@ -42,7 +42,7 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
   // Bouton d'action : un appui = une action ; maintenu = l'action se répète (couper, miner…).
   const bAct = $('#bAct'); let rep = null;
   const stop = () => { clearInterval(rep); rep = null; bAct.classList.remove('presse'); };
-  bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse'); onAct(); clearInterval(rep); rep = setInterval(onAct, 340); });
+  bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse'); onAct(true); clearInterval(rep); rep = setInterval(() => onAct(false), 340); });
   bAct.addEventListener('pointerup', stop); bAct.addEventListener('pointercancel', stop); bAct.addEventListener('lostpointercapture', stop);
   $('#bItems').onclick = onItems;   // les outils sont dans la barre du bas (hotbar.js)
 

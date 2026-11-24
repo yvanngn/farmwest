@@ -159,7 +159,7 @@ export const LAYOUTS = {
     '#.....#.....#',
     '#..T..#..qq.#',
     '#...........#',
-    '#.....#.....#',
+    '#...........#',   // 24/11 : la case devant la porte était un mur (on restait coincé dans la clinique)
     '######D######'
   ],
   hailey: [
@@ -186,8 +186,8 @@ export const LAYOUTS = {
     '#WWWWWWWW#',
     '#HHHH..YY#',
     '#........#',
-    '#.GGG....#',
-    '#.GGG....#',
+    '#GGG.....#',
+    '#GGG.....#',   // 24/11 : l’enclos ne bouche plus la case devant la porte
     '####D#####'
   ],
   barn: [

@@ -162,7 +162,7 @@ import { TOWN_B as TOWN_B2 } from '../world/scenes.js';
 import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
 import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
-import { npcPose } from '../systems/social.js';
+import { npcPose, shownDir } from '../systems/social.js';
 import { bynouPos } from '../systems/bynou.js';
 import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
@@ -266,7 +266,7 @@ export function createRenderer(cv, g) {
   const gpuCopy = src => { const k = document.createElement('canvas'); k.width = src.width; k.height = src.height; k.getContext('2d').drawImage(src, 0, 0); return k; };
   // 21/11 : au-delà du bord, chaque case de sortie (porte sur le bord) est prolongée en répétant sa case jusqu'au bout de l'écran.
   function roadOut(scene, SC, camX, camY, vw, vh, MW, MH) {
-    if (camX >= 0 && camY >= 0 && camX + vw <= MW && camY + vh <= MH) return;
+    if (!SC.outdoor || (camX >= 0 && camY >= 0 && camX + vw <= MW && camY + vh <= MH)) return;   // 24/11 : pas dans les intérieurs (la porte de la clinique semblait descendre à l’infini)
     const B = cache.__blit || cache;
     for (const d of SC.doors || []) {
       const L = d.x === 0, R = d.x === SC.W - 1, U = d.y === 0, D = d.y === SC.H - 1; if (!(L || R || U || D)) continue;
@@ -615,7 +615,7 @@ let swing = null;
         } });
       }));
     }
-    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; list.push({ z: n.y, d: () => { drawChar(ctx, Math.round(n.x * T - 6), Math.round(n.y * T - 19), n.look, n.dir || 0, npcPose(n, now, g.talking ? g.talkWith : null), now);   // lot 8 : plus de nom au-dessus des PNJ
+    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; list.push({ z: n.y, d: () => { drawChar(ctx, Math.round(n.x * T - 6), Math.round(n.y * T - 19), n.look, shownDir(g, id, n) || 0, npcPose(n, now, g.talking ? g.talkWith : null), now);   // lot 8 : plus de nom au-dessus des PNJ
       if (n.sleeping) { const t = now / 600; ctx.fillStyle = '#e8f0ff'; ctx.font = 'bold 7px Nunito, sans-serif'; ctx.fillText('z', n.x * T + 6 + (t % 1) * 3, n.y * T - 30 - (t % 1) * 6); ctx.font = 'bold 9px Nunito, sans-serif'; ctx.fillText('Z', n.x * T + 10 + ((t + .5) % 1) * 3, n.y * T - 34 - ((t + .5) % 1) * 7); } } }); }
     if (scene === 'golgolas') {   // lot 13 : le centre de Golgolas (en ruine puis réparé) et la météorite qui rétrécit
       const C = GOLGO_CENTER, st = S.golgo || {}, fixed = (st.lvl || 0) >= 1, F = houseSprite({ w: C.w * T, h: C.h * T - 24, wall: fixed ? '#b8a8c8' : '#7a7280', trim: fixed ? '#5a4a7a' : '#4a4450', roof: fixed ? '#4a6a8a' : '#3a3640', roofH: 30, windows: [[14, 14], [C.w * T - 26, 14]], lit: fixed, porch: true, door: { x: C.w * T / 2 - 9, w: 18, h: 26 }, gableWin: true });
