@@ -1,7 +1,10 @@
 // Quêtes principales. Les étapes se déduisent de l'état de la partie (rien de plus à sauvegarder).
 import { hearts } from './social.js';
 import { isRepaired } from './repair.js';
+import { XP } from './level.js';
 
+// 24/11 : est-on vraiment allé à la fête ? (les parties d'avant le 24/11 : on y a parlé à quelqu'un)
+const feteWent = S => { const q = S.quests?.fete; return !!q && (!!q.attended || (!!q.done && (q.met || []).length > 0)); };
 export const QUESTS = {
   ghost: {
     n: 'Ghostbuster', i: '👻', main: true, unlock: S => !!S.quests?.ghost?.n1,   // 23/11 : visible au 1er hululement seulement
@@ -27,11 +30,11 @@ export const QUESTS = {
   },
   // 22/11 : le premier soir, la fête d'accueil chez le Maire
   fete: {
-    n: 'Se présenter au Maire', i: '🎉', main: true, unlock: S => !!S.quests?.fete?.invited,
+    n: 'Se présenter au Maire', i: '🎉', main: true, xp: XP.fete, unlock: S => !!S.quests?.fete?.invited,   // 24/11 : 40 XP, et seulement si on est allé à la fête
     steps: [
-      { id: 'aller', t: 'Ce soir, aller au ranch du Maire', done: S => !!S.quests?.fete?.on || !!S.quests?.fete?.done },
-      { id: 'saluer', t: 'Faire connaissance avec les habitants', done: S => (S.quests?.fete?.met || []).length >= 5 || !!S.quests?.fete?.done },
-      { id: 'partir', t: 'Quitter le ranch quand tu veux : le temps reprendra', done: S => !!S.quests?.fete?.done }
+      { id: 'aller', t: 'Ce soir, aller au ranch du Maire', done: S => feteWent(S) },
+      { id: 'saluer', t: 'Faire connaissance avec les habitants', done: S => (S.quests?.fete?.met || []).length >= 5 || (!!S.quests?.fete?.done && feteWent(S)) },
+      { id: 'partir', t: 'Quitter le ranch quand tu veux : le temps reprendra', done: S => !!S.quests?.fete?.done && feteWent(S) }
     ]
   },
   // 18/11 : le courrier des graines (le lendemain de la pelle) lance le premier champ

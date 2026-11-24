@@ -99,6 +99,9 @@ function simulateDay() {
   let jams = 0, cooked = 0, t = S.day === 1 ? DAY_S - P.introS : DAY_S, e = 100, ended = 'temps', why = {}, didQuarry = false, toTown = false;
   S.today = S.day === 1 ? P.introS : 0;
   const spend = (s, en = 0) => { if (s > t || en > e + 1e-9) return false; t -= s; e -= en; S.today += s; return true; };
+  // 24/11 : XP des premières quêtes (Premiers pas : tente, pioche, hache ; étal de Suzie ; fête d'accueil ; cuisine du chef)
+  if (S.day === 1) { gain(4 * XP.step); gain(XP.step); gain(3 * XP.step + XP.fete); }   // tente, pioche, hache, Suzie · 1re vente posée · fête (3 étapes + quête)
+  if (S.day === 2) { gain(XP.step); gain(XP.step + XP.questMain); gain(XP.step); }       // nuit dormie · 1re vente faite (étal fini) · plan du chaudron
   // --- le matin : ventes de la nuit, récolte, courrier, semis ---
   for (const l of S.onNight) { S.money += l.v; income[l.id] = (income[l.id] || 0) + l.v; } S.onNight = [];
   if (S.planted) { spend(P.harvestS); stockAdd('wheat', S.planted * W.yield); stockAdd('straw', S.planted * W.extra.straw); S.planted = 0; ms('recolte', 'Première récolte de blé'); }
@@ -161,7 +164,8 @@ function simulateDay() {
   }
   function jam() {   // 23/11 : dès le jour 2, Remy donne le chaudron (10 pierres + 5 bois) : cueillette + confiture, +45 ⚡
     if (S.day < 2 || jams >= P.jam || e > 55 || !spend(P.jamS)) return false;
-    jams++; e = Math.min(100, e + ITEMS.confiture_baies.eat.e); ms('confiture', 'Première confiture (chaudron dès le jour 2)'); return true;
+    if (!S.done.confiture) gain(XP.craft + 3 * XP.step + XP.questMain);   // 24/11 : chaudron fabriqué, posé, 1re confiture → « La cuisine du chef » finie
+    jams++; gain(XP.craft); e = Math.min(100, e + ITEMS.confiture_baies.eat.e); ms('confiture', 'Première confiture (chaudron dès le jour 2)'); return true;
   }
   function eat() {   // 20/11 : cuisiner et manger du pain (énergie + vie, XP d'artisan)
     const pat = POT_RECIPES.pain, B = ITEMS.bread.eat, cost = pat.in.flour * ITEMS.flour.buy;

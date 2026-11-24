@@ -83,6 +83,7 @@ export function fetchHero(g) {
 export function startFete(g) {
   const S = g.S, q = feteQ(S);
   if (q.on) return 'on';
+  if (S.scene === 'ranch' || S.scene === 'ranch_maison') q.attended = true;   // 24/11 : l'XP de la fête seulement si on y est vraiment allé
   q.on = true; q.invited = true; q.taken ||= 0; q.won ||= []; q.ate ||= 0; q.met ||= [];
   g.bus.emit('sfx', 'levelup');
   sayManu(g, FETE.welcome.map(l => l.replace('{nom}', S.name || 'l’ami')));
@@ -91,6 +92,7 @@ export function startFete(g) {
 export function endFete(g) {
   const S = g.S, q = feteQ(S);
   q.on = false; q.done = true;
+  if (!q.attended) return 'missed';   // pas au ranch : rien à fêter (ni message, ni XP)
   g.bus.emit('toast', '🎉 Quête terminée : Se présenter au Maire. Le temps reprend son cours.');
   return 'end';
 }
