@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.153** — 2026-11-25 17:05 — Jojo d'après sa planche Gemini
 - **0.1.152** — 2026-11-25 17:02 — Rouky d'après sa planche Gemini
 - **0.1.151** — 2026-11-25 16:54 — Franck d'après sa planche Gemini
 - **0.1.150** — 2026-11-25 15:09 — Fontaine refaite, accord au genre partout (choix, quêtes, rêves), 5 parties de black jack par jour, 1 sucre, cabinet à 1 200 bois + 600 pierres, dialogues relus
