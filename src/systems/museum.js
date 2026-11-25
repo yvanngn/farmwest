@@ -28,17 +28,17 @@ export function giveRelics(g) {
   g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏛️ Merci ! ${ids.map(id => RELICS[id].n).join(', ')} retrouve sa vitrine.`); g.bus.emit('museum'); g.bus.emit('inv');
   return 'give';
 }
-// Vitrines : x 2-3, 6-7, 9-10, 13-14 → collections 0 à 3.
-export const CASE_X = [[2, 3], [5, 6], [9, 10], [12, 13]];
+// Vitrines (2 cases de large chacune) → collections 0 à 4.
+export const CASE_X = [[2, 3], [6, 7], [10, 11], [14, 15], [18, 19]];
 export function showCase(g, tx) {
   const k = CASE_X.findIndex(([a, b]) => tx >= a && tx <= b); if (k < 0) return null;
   const C = COLLECTIONS[k], M = museum(g.S), n = C.items.filter(([id]) => M.given.includes(id)).length;
-  g.bus.emit('say', { name: `${C.i} ${C.n}`, color: '#c9b28a', lines: [`${n} / ${C.items.length} pièces.`, C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').join(' · ')] });
+  g.bus.emit('say', { name: `${C.i} ${C.n}`, color: '#c9b28a', lines: [`${n} / ${C.items.length} pièces.`, C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').slice(0, 4).join(' · '), C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').slice(4).join(' · ')] });
   return 'case';
 }
 export function museumAct(g, tx, ty) {
   if (g.S.scene !== 'musee_int') return null;
   if (ty === 2) return showCase(g, tx);
-  if (ty === 5 && tx >= 6 && tx <= 9) return giveRelics(g);
+  if (ty === 5 && tx >= 9 && tx <= 12) return giveRelics(g);
   return null;
 }

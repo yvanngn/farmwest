@@ -3,6 +3,8 @@
 // quand on le retire. Bottes de vent : marche 4 fois plus vite (offertes à Yvan, objet à gagner plus tard). Logique pure.
 import { ITEMS } from '../data/items.js';
 import { add, has } from './inventory.js';
+import { levelOf } from './level.js';
+export const SPEED_LEVEL = 11, SPEED_BONUS = 1.15;   // 💡 +15 % de vitesse au niveau 11
 export const SLOTS = { tete: '🎩 Tête', corps: '🧥 Corps', jambes: '👖 Jambes', pieds: '👢 Pieds', accessoire: '💍 Accessoire' };   // 25/11 : jambes (pantalon de la forge)
 const E = S => (S.equip ||= { tete: null, corps: null, jambes: null, pieds: null, accessoire: null });
 export const equipped = (S, slot) => (S.equip || {})[slot] || null;
@@ -17,7 +19,7 @@ export function unequip(g, slot) {
   E(S)[slot] = null; add(g, id, 1); g.bus.emit('sfx', 'ui'); g.bus.emit('inv'); return true;
 }
 // Vitesse de marche : produit des bonus des objets portés.
-export const speedMult = S => Object.values(S.equip || {}).reduce((m, id) => m * ((id && ITEMS[id] && ITEMS[id].speed) || 1), 1) * (S.boost && S.boost.left > 0 ? 1 + S.boost.speed : 1);   // 25/11 : + le coca
+export const speedMult = S => Object.values(S.equip || {}).reduce((m, id) => m * ((id && ITEMS[id] && ITEMS[id].speed) || 1), 1) * (S.boost && S.boost.left > 0 ? 1 + S.boost.speed : 1) * (levelOf(S.pxp || 0) >= SPEED_LEVEL ? SPEED_BONUS : 1);   // 25/11 : + le coca ; + niveau 11
 export const wearing = (S, id) => Object.values(S.equip || {}).includes(id);
 // Cadeau pour Yvan : les bottes de vent, une seule fois, équipées d'office.
 export function yvanGift(g) {

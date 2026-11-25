@@ -12,7 +12,7 @@ test('musée : objets volés uniques, 1 %, pas avant le niveau 8, rapportés au 
   const lo = mk(0, [0]); assert.equal(rollRelic(lo), null);
   const g = mk(1e6, [0.5]); assert.equal(rollRelic(g), null);   // 50 % ≥ 1 %
   const h = mk(1e6, [0.001]); const n = Object.keys(RELICS).length, seen = new Set();
-  for (let k = 0; k < n + 3; k++) { const id = rollRelic(h); if (id) { assert.ok(!seen.has(id)); seen.add(id); assert.equal(museumAct(h, 7, 5), 'give'); } }
+  for (let k = 0; k < n + 3; k++) { const id = rollRelic(h); if (id) { assert.ok(!seen.has(id)); seen.add(id); assert.equal(museumAct(h, 10, 5), 'give'); } }
   assert.equal(seen.size, n); assert.equal(museum(h.S).given.length, n);
   assert.equal(museumAct(h, 2, 2), 'case');
 });
