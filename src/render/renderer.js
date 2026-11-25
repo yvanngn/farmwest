@@ -713,6 +713,12 @@ let swing = null;
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     { const M = MOUND_ZONES.includes(scene) && S.mounds && S.mounds[scene]; if (M && M.day === dayNumQ(S)) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
+    { const nowMs = Date.now(), bub = (b, x, y) => { if (!b || nowMs > b.until) return; list.push({ z: 1e6, d: () => {   // 25/11 : bulle d'émoji ou de chat au-dessus de la tête
+        const emo = b.t.length <= 4; ctx.font = emo ? '12px sans-serif' : 'bold 6px Georgia'; const w = Math.min(120, Math.ceil(ctx.measureText(b.t).width)) + 8, h = emo ? 16 : 11, bx = Math.round(x - w / 2), by = Math.round(y - h);
+        ctx.fillStyle = 'rgba(255,250,236,.95)'; ctx.fillRect(bx, by, w, h); ctx.fillStyle = '#3a2a1a'; ctx.fillRect(bx, by + h, w, 1); ctx.fillRect(Math.round(x) - 1, by + h, 3, 2);
+        ctx.fillStyle = '#2a1a0a'; ctx.fillText(b.t, bx + 4, by + (emo ? 13 : 8), 112); } }); };
+      for (const id in g.others) { const o = g.others[id]; if ((o.scene || 'farm') === scene) bub(o.bubble, o.x * T, o.y * T - 30); }
+      bub(g.selfBubble, S.x * T, S.y * T - 30); }
     for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => { drawChar(ctx, Math.round(o.x * T - 6), Math.round(o.y * T - 19), o.look, o.dir, o.f, now + 777); label(o.name, o.x * T, o.y * T - 25); } }); }
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {   // pendant la diligence (et l'arrivée en train), le héros est dedans
       const pickArt = swing && (swing.tool === 'pick' || swing.tool === 'axe') && heroToolSheet(S.look, swing.tool);   // 19/11 : coup de pioche dessiné (planche fournie)

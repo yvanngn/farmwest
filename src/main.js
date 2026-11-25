@@ -83,7 +83,8 @@ import { spawnEnemies, updateEnemies } from './systems/combat.js';
 import { registerNPC, talk, gift } from './systems/social.js';
 import { add } from './systems/inventory.js';
 import { initServer, upsertProfile, rememberName } from './net/server.js';
-import { watchUpdates } from './ui/update.js';   // v0.2.0 : « nouvelle version disponible »   // 25/11 : serveur de jeu (VPS) à la place de Supabase
+import { watchUpdates } from './ui/update.js';
+import { createEmotes } from './ui/emotes.js';   // 25/11 : émojis et chat en multijoueur   // v0.2.0 : « nouvelle version disponible »   // 25/11 : serveur de jeu (VPS) à la place de Supabase
 import { createSaveManager, localAdapter, serverAdapter, localKey } from './net/save.js';
 import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
@@ -411,6 +412,7 @@ function loop(now) {
   custom.status(net.status);
   setInterval(() => doSave(false), CFG.AUTOSAVE_MS);
   watchUpdates({ save: () => doSave(false) });
+  const emotes = createEmotes({ g, send: (ev, p) => mp && mp.send(ev, p) }); setInterval(() => started && emotes.update(), 400);
   document.addEventListener('visibilitychange', () => { if (document.hidden) doSave(false); });
   const local = store ? readIndex(store) : [];
   // ancienne sauvegarde unique (avant les parties) : elle devient une partie solo de cet appareil

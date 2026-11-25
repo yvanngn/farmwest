@@ -598,3 +598,13 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .qtabs > input:checked + label { background: var(--or-vif, #e8c26a); color: #2a1a0a }
 .qtabs > .qp { display: none; flex-basis: 100%; margin-top: 8px }
 #qt-main:checked ~ .qp-main, #qt-side:checked ~ .qp-side, #qt-over:checked ~ .qp-over { display: block }
+
+/* 25/11 : émojis et chat (multijoueur) */
+#bEmote { right: calc(var(--act) * 1.85); bottom: calc(var(--act) * .5) }
+#ovEmote { background: rgba(10,8,20,.35); display: none; align-items: center; justify-content: center }
+#ovEmote.on { display: flex }
+.emo-roue { position: relative; width: 220px; height: 220px }
+.emo-roue button { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; font-size: 26px;
+  transform: rotate(var(--a)) translateY(-84px) rotate(calc(-1 * var(--a))); background: rgba(40,30,60,.9); border: 2px solid var(--or, #e8c26a) }
+.emo-chat { position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; width: min(90vw, 420px) }
+.emo-chat input { flex: 1; font-size: 16px; padding: 8px 10px; border-radius: 10px }

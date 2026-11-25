@@ -3,6 +3,7 @@ import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js
 // Multijoueur : salon de la partie sur le serveur de jeu (positions diffusées + présence : nom, apparence).
 // Rien n'est écrit en base à haute fréquence.
 import { CFG } from '../config.js';
+import { setBubble, cleanChat } from '../ui/emotes.js';
 
 export const STALE_MS = 15000;
 
@@ -52,7 +53,8 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'battle') noteBattle(g, p.id, p.st);   // lot 30c : combats des autres joueurs
         else if (ev === 'battleJoin') { if (p.host === uid) onJoin(g, p); }
         else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
-        else if (ev === 'rock') mergeRockHits(g.S, p.h);   // lot 29 : coups partagés sur l'énorme rocher
+        else if (ev === 'rock') mergeRockHits(g.S, p.h);
+        else if ((ev === 'emote' || ev === 'chat') && g.others[p.id]) setBubble(g.others[p.id], ev === 'chat' ? cleanChat(p.t) : String(p.e || '').slice(0, 4));   // 25/11 : émojis et chat   // lot 29 : coups partagés sur l'énorme rocher
       });
       api.on('presence', ({ state }) => { lastSent = '';   // quelqu'un arrive : on renvoie sa position (sinon il ne nous voit qu'au premier pas)
         applyPresence(g.others, state, uid, Date.now()); for (const k in state) for (const m of state[k]) if (m && m.rock) mergeRockHits(g.S, m.rock); });
