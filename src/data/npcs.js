@@ -333,7 +333,17 @@ export const JADE = {
 export const JADE_BYNOU = {
   merci: ["Tu l'as attrapé ! T'es trop fort(e) !", "Tiens, c'est du sucre. J'en ai plein !"]
 };
-export const NPCS = { luna: LUNA, chef: CHEF, franck: FRANCK, myst: MYST, hailey: HAILEY, igor: IGOR, ed: ED, suzie: SUZIE, jade: JADE };
+// 25/11 (demande de l'utilisateur) : Sara tient l'animalerie (marchand d'animaux) du centre-ville. Passionnée d'animaux,
+// végétarienne ; quatre chats chez elle, dans la zone résidentielle. (Idée pour plus tard : Myst finira par tomber sous son charme.)
+export const SARA = {
+  id: 'sara', name: 'Sara', title: 'animalerie', de: "d'elle", color: '#e0a060', voice: 'voiceLuna',
+  look: { folk: 'sara', body: 'f', bottom: 'pant', skin: '#e8b890', hair: 2, hairC: '#c0602a', shirt: '#6aa86a', pants: '#5a6a8a', apron: '#e8d8a8', shoes: '#5a3a22' },
+  home: 'sara', outScene: 'shop_animals', day: { x: 4.5, y: 2.8 }, inside: { x: 5.5, y: 4.6 },
+  traits: ['Passionnée d’animaux', 'Végétarienne', 'Quatre chats'], taste: { adore: ['carrot'], aime: ['berry', 'tisane'], naime: ['fish'], deteste: ['viande_marmotte'] },   // 💡
+  chat: ["Bienvenue à l'animalerie ! Toutes mes bêtes sont choyées, tu sais.", "Moi ? Je ne mange pas de viande. Je ne pourrais pas, en les regardant dans les yeux.", "J'ai quatre chats à la maison : Moka, Biscotte, Pirate et Duchesse. Ils règnent sur tout.", "Une poule bien soignée pond tous les jours. Pense à leur donner du foin !"],
+  questions: []
+};
+export const NPCS = { sara: SARA, luna: LUNA, chef: CHEF, franck: FRANCK, myst: MYST, hailey: HAILEY, igor: IGOR, ed: ED, suzie: SUZIE, jade: JADE };
 // Luna est dehors de 8 h à 19 h, chez elle le reste du temps.
 export const OUT_FROM = 480, OUT_TO = 1140;
 
@@ -425,7 +435,7 @@ export const CUISTOT = {
 // dont on ne sait rien, sans symptôme visible. Il aimerait se marier un jour, mais il travaille beaucoup et a beaucoup de dettes
 // envers Manu, le Maire. C'est lui qui apprend à faire le coffre (quête principale). Répliques.
 export const HARRY = {
-  id: 'harry', name: 'Harry Fordson', title: 'charpentier', de: 'de lui', color: '#c99560', voice: 'voiceChef',
+  id: 'harry', name: 'Harry Fordson', title: 'charpentier et menuisier', de: 'de lui', color: '#c99560', voice: 'voiceChef',
   look: { planche: 'harry_v3', folk: 'harry', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#a86a32', hat: 'plat', shirt: '#c0392b', plaid: true, toolbelt: true, pants: '#3a5a8a', shoes: '#5a3a22', tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: null, dayScene: 'town', day: { x: 9.5, y: 21.6 },   // devant son atelier (25/11 : ville agrandie)
   traits: ['Charpentier de père en fils', 'Très doué', 'Malade, sans symptôme visible', 'Aimerait se marier un jour', 'Beaucoup de dettes envers Manu, le Maire'],

@@ -2,7 +2,12 @@
 // Tactile : glisser à gauche pour bouger ; boutons ⚽/🔫 (attaque ou frappe du ballon) et 💥 (grosse attaque, jauge pleine).
 // Clavier : flèches / ZQSD, Espace = attaque, E = grosse attaque, Échap = quitter.
 import { newMatch, step, attack, shoot, MAPS, MAP_IDS, FW, FH, R, BALL_R, visibleTo, inBush, payArcade, arcadeEnd, GOALS_TO_WIN } from '../systems/brawl.js';
+import { drawChar } from '../render/sprites.js';
 const T = 16;
+// 25/11 : petits sprites des habitants pour reconnaître les joueurs (bleus : toi, Luna, Franck ; rouges : Jojo, Igor, Hailey)
+import { LUNA, FRANCK, JOJO, IGOR, HAILEY } from '../data/npcs.js';
+const CREW = [[null, LUNA, FRANCK], [JOJO, IGOR, HAILEY]];
+const dirOf = b => Math.abs(b.ax || 0) > Math.abs(b.ay || 0) ? ((b.ax || 0) < 0 ? 2 : 3) : ((b.ay || 0) < 0 ? 1 : 0);
 export function createArcade(g) {
   if (typeof document === 'undefined') return { open() {} };
   const ov = document.createElement('div'); ov.id = 'ovArcade'; ov.className = 'overlay';
@@ -45,11 +50,11 @@ export function createArcade(g) {
       if (b.ko > 0 || !visibleTo(G, b, 0)) continue;
       c.globalAlpha = inBush(G, b) ? .55 : 1;
       c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(b.x * T, b.y * T + 5, 6, 3, 0, 0, 7); c.fill();
-      c.fillStyle = b.team ? '#d0402a' : '#2a6ad0'; c.beginPath(); c.arc(b.x * T, b.y * T, R * T, 0, 7); c.fill();
-      c.strokeStyle = b.human ? '#ffd24a' : '#fff'; c.lineWidth = b.human ? 2.5 : 1; c.stroke(); c.lineWidth = 1;
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x * T + (b.ax || 0) * 3, b.y * T + (b.ay || 0) * 3, 1.6, 0, 7); c.fill();
-      c.fillStyle = '#000'; c.fillRect(b.x * T - 8, b.y * T - 12, 16, 3); c.fillStyle = b.team ? '#ff6a5a' : '#5fd05f'; c.fillRect(b.x * T - 8, b.y * T - 12, 16 * b.hp / 100, 3);
-      if (b.sup >= 1) { c.fillStyle = '#ffd24a'; c.fillRect(b.x * T - 8, b.y * T - 9, 16, 1.5); }
+      c.strokeStyle = b.human ? '#ffd24a' : b.team ? '#ff5a4a' : '#4a9aff'; c.lineWidth = 2; c.beginPath(); c.ellipse(b.x * T, b.y * T + 4, 7, 3.5, 0, 0, 7); c.stroke(); c.lineWidth = 1;
+      { const id = CREW[b.team][b.id % 3], L = id ? id.look : g.S.look;
+        c.save(); c.translate(b.x * T, b.y * T + 5); c.scale(.55, .55); drawChar(c, -6, -20, L, dirOf(b), 0, performance.now()); c.restore(); }
+      c.fillStyle = '#000'; c.fillRect(b.x * T - 8, b.y * T - 16, 16, 3); c.fillStyle = b.team ? '#ff6a5a' : '#5fd05f'; c.fillRect(b.x * T - 8, b.y * T - 16, 16 * b.hp / 100, 3);
+      if (b.sup >= 1) { c.fillStyle = '#ffd24a'; c.fillRect(b.x * T - 8, b.y * T - 13, 16, 1.5); }
       c.globalAlpha = 1;
     }
     for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (G.grid[y][x] === 'h') { const px = x * T, py = y * T; c.fillStyle = 'rgba(40,110,40,.82)'; c.fillRect(px, py, T, T); c.fillStyle = '#3e8a34'; for (let k = 0; k < 4; k++) c.fillRect(px + 1 + k * 4, py + 2 + (k % 2) * 3, 2, 9); }

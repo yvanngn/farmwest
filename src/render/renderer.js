@@ -168,6 +168,7 @@ import { TOWN_B as TOWN_B2 } from '../world/scenes.js';
 import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
 import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
+import { harryOnSite, coopSite } from '../systems/coopjob.js';
 import { npcPose, shownDir } from '../systems/social.js';
 import { bynouPos } from '../systems/bynou.js';
 import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
@@ -659,6 +660,9 @@ let swing = null;
     }
     if (SC.shop && SHOP_VENDOR[SC.shop]) { const v = { igor: IGOR, harry: HARRY }[SHOP_VENDOR[SC.shop]]; if (v) list.push({ z: VENDOR_POS.y, d: () => { drawChar(ctx, Math.round(VENDOR_POS.x * T - 6), Math.round(VENDOR_POS.y * T - 19), v.look, 0, 0, now); } }); }   // 20/11 : le vendeur derrière son comptoir
     if (scene === 'ranch' && feteOn(S)) drawFete(ctx, list, S, now);   // 22/11 : la fête d'accueil chez le Maire
+    if (scene === 'farm' && harryOnSite(S)) { const c = coopSite(), J = S.coopJob, hx = (c.x0 + 1.5) * T, hy = (c.y1 + 1.1) * T;   // 25/11 : chantier du poulailler, Harry au marteau
+      list.push({ z: c.y1 + .2, d: () => { const p = Math.min(1, (J.wood / 300 + J.stone / 200) / 2); ctx.fillStyle = '#7a5030'; for (let k = 0; k < 6; k++) ctx.fillRect(c.x0 * T + 4 + k * 7, (c.y0 + 1) * T + 10 - (k % 2) * 3, 5, 14); ctx.fillStyle = '#b07a48'; ctx.fillRect(c.x0 * T + 2, (c.y0 + 1) * T + 2, Math.round((c.x1 - c.x0 + 1) * T * p) - 4, 6); ctx.fillStyle = '#9a9a9a'; ctx.fillRect(c.x1 * T + 4, (c.y0 + 1) * T + 14, 10, 8); } });
+      list.push({ z: c.y1 + 1.1, d: () => { drawChar(ctx, Math.round(hx - 6), Math.round(hy - 19), HARRY.look, 1, 0, now); const up = ((now / 260) | 0) % 2; ctx.fillStyle = '#6b4226'; ctx.fillRect(Math.round(hx + 6), Math.round(hy - 18 + (up ? -4 : 2)), 2, 8); ctx.fillStyle = '#8a8a8a'; ctx.fillRect(Math.round(hx + 4), Math.round(hy - 19 + (up ? -4 : 2)), 6, 3); } }); }
     if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { drawChar(ctx, Math.round(SUZIE_STAND.x * T - 6), Math.round(SUZIE_STAND.y * T - 19), SUZIE.look, E ? E.suzieDir : SUZIE_IDLE_DIR, 0, now); } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
       if (!E && g.haileyStay) { const b = g.haileyStay; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), HAILEY.look, b.dir, 0, now) }); }   // 25/11 : Hailey reste devant l'étal
       if (E && E.buyer) { const b = E.buyer; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), HAILEY.look, b.dir, b.walking ? 1 + ((now / 85 | 0) % 8) : 0, now) }); } }   // 22/11 : Hailey vient acheter un pot   // 20/11 : Suzie à l'étal

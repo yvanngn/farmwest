@@ -115,6 +115,15 @@ export const QUESTS = {
       { id: 'donner', t: "Donner l'os à Rox : il te donnera sa canne à pêche", done: S => !!S.tools?.rod }
     ]
   },
+  // 25/11 : le poulailler avec Harry (après la cabane)
+  poulailler: {
+    n: 'Le poulailler', i: '🐔', unlock: S => !!S.coopJob,
+    steps: [
+      { id: 'bois', t: 'Apporter 300 bûches de bois au chantier du poulailler (Harry y est)', done: S => (S.coopJob?.wood || 0) >= 300 },
+      { id: 'pierre', t: 'Apporter 200 pierres au chantier', done: S => (S.coopJob?.stone || 0) >= 200 },
+      { id: 'poule', t: 'Acheter une poule à Sara, à l’animalerie du centre-ville', done: S => (S.animals || []).some(a => a.type === 'chicken') }
+    ]
+  },
   // 18/11 : premières quêtes secondaires, visibles une fois la cabane retapée
   cabane2: {
     n: 'Agrandir la cabane', i: '🏠',

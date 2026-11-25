@@ -15,6 +15,7 @@ const THEME = {
   grange: { floor: '#6e5236', seam: '#5a4028', wall: '#7a5a3a', wallD: '#5b3f26', trim: '#4a3220', beam: '#2e2622' },
   franck: { floor: '#8a6a4e', seam: '#6e5238', wall: '#9aa4b0', wallD: '#86909c', trim: '#5a5f6a', beam: '#2e2a30' },
   musee_int: { floor: '#b8a888', seam: '#a09070', wall: '#e8e0cc', wallD: '#d4cab0', trim: '#6a5a4a', beam: '#3e3a44' },
+  sara: { floor: '#c8a070', seam: '#a8804e', wall: '#e8d8b8', wallD: '#d4c09a', trim: '#6a8a5a', beam: '#4a3a2a' },
   luna: { floor: '#c49a6a', seam: '#a07850', wall: '#d8c2e8', wallD: '#bca4d0', trim: '#7a5a8a', beam: '#4a2c3a' },
   pigsty: { floor: '#c9a66a', seam: '#a8854a', wall: '#9a6a3c', wallD: '#7a4e2a', trim: '#c99560', beam: '#4a2c18' },
   clinique: { floor: '#dfe6e4', seam: '#c4cecb', wall: '#eef4f2', wallD: '#d6e2de', trim: '#5aa8a0', beam: '#3a4a48' },
@@ -130,6 +131,9 @@ export function buildInterior(name, S = {}) {
     const bb = bbox(pts);
     if (!'XRD'.includes(ch)) { g.fillStyle = 'rgba(30,15,5,.22)'; g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3); }   // 7f : ombre des meubles au sol
     draw[ch](bb);
+  }
+  if (name === 'sara') for (const [cx, cy, col, dk] of [[2.2, 3.4, '#f0a040', '#c07020'], [6.6, 4.2, '#3a3a3a', '#1a1a1a'], [3.6, 5.3, '#f4f0e8', '#b8b0a0'], [7.4, 2.1, '#8a8a90', '#5a5a60']]) {   // 25/11 : les 4 chats de Sara
+    const x = cx * T, y = cy * T; R(x, y + 4, 10, 6, col); R(x + 7, y + 1, 6, 6, col); R(x + 7, y, 2, 2, dk); R(x + 11, y, 2, 2, dk); R(x - 3, y + 3, 4, 2, col); R(x + 8, y + 3, 1, 1, '#2a5a2a'); R(x + 11, y + 3, 1, 1, '#2a5a2a'); R(x, y + 9, 10, 1, 'rgba(0,0,0,.2)');
   }
   return c;
 }

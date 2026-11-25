@@ -1,3 +1,4 @@
+import { coopDeposit } from './coopjob.js';
 import { raoulTalk } from './raoul.js';
 import { museumAct } from './museum.js';
 import { feedAnimal, zooOpen, ZOO_LEVEL } from './zoo.js';
@@ -11,8 +12,8 @@ import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openFo
 import { isBin, key, isPlot } from '../world/map.js';
 import { seaOpen } from './admin.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES } from '../world/scenes.js';
-import { IGOR, HARRY } from '../data/npcs.js';
-const NPCS_ALL = { igor: IGOR, harry: HARRY };
+import { SARA, IGOR, HARRY } from '../data/npcs.js';
+const NPCS_ALL = { igor: IGOR, harry: HARRY, sara: SARA };
 import { sleep } from './time.js';
 import { sellAll } from './economy.js';
 import { hitObject } from './resources.js';
@@ -133,7 +134,7 @@ export function autoTool(g, tx, ty) {
 export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'hand'];
 export function act(g, tx, ty) {
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
-  { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty); if (m) return m; }   // niveau 8 : le musée ; niveau 12 : le zoo
+  { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty) || coopDeposit(g, tx, ty); if (m) return m; }   // 25/11 : chantier du poulailler   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
   if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)
     const t = autoTool(g, tx, ty);
