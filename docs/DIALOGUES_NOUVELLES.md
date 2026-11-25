@@ -111,6 +111,6 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 521. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
 522. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
 523. *(mail.js)* 🦁 Le zoo est ouvert, au sud du musée !
-524. *(mail.js)* 👢 Tu marches 15 % plus vite !
+524. *(mail.js)* 👢 Tu marches 5 % plus vite !
 525. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
 555. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !

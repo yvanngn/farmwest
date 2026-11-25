@@ -24,7 +24,6 @@ export const EXAMINE = {
     rails: 'La voie ferrée. Elle file vers le sud.'
   },
   tiles: {
-    villa: 'Très belle villa.',
     sheriff: 'Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.',
     K: 'Le plan de travail. Il ne manque plus qu\'un bon repas.',
     T: 'Une table en bois, avec une tasse oubliée dessus.',

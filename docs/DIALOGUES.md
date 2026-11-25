@@ -728,7 +728,7 @@
 521. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor 🆕
 522. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne 🆕
 523. *(mail.js)* 🦁 Le zoo est ouvert, au sud du musée ! 🆕
-524. *(mail.js)* 👢 Tu marches 15 % plus vite ! 🆕
+524. *(mail.js)* 👢 Tu marches 5 % plus vite ! 🆕
 525. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna 🆕
 526. *(market.js)* Demande retirée du panneau
 527. *(mounds.js)* 🟫 Un petit tas de terre… Il faudrait une pelle pour creuser.
@@ -785,35 +785,34 @@
 575. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
 576. *(station)* La petite gare. Le train ne repassera pas avant un moment.
 577. *(rails)* La voie ferrée. Elle file vers le sud.
-578. *(villa)* Très belle villa.
-579. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-580. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-581. *(T)* Une table en bois, avec une tasse oubliée dessus.
-582. *(P)* Une plante verte. Elle a l'air de bien se porter.
-583. *(C)* Un coffre. Vide, pour l'instant.
-584. *(N)* Un nid douillet, plein de paille.
-585. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-586. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-587. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-588. *(B)* Un lit fait au carré.
-589. *(F)* La fontaine du village. L'eau chante doucement.
-590. *(L)* Un lampadaire en fer forgé.
-591. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-592. *(b)* Un simple banc.
-593. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-594. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-595. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-596. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-597. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-598. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-599. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-600. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-601. *(sea)* La mer. Des voiliers attendent la marée.
-602. *(O)* Le four du restaurant.
-603. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-604. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-605. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-606. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-607. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-608. *(rockGrange)* De la roche dure.
-609. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+578. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+579. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+580. *(T)* Une table en bois, avec une tasse oubliée dessus.
+581. *(P)* Une plante verte. Elle a l'air de bien se porter.
+582. *(C)* Un coffre. Vide, pour l'instant.
+583. *(N)* Un nid douillet, plein de paille.
+584. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+585. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+586. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+587. *(B)* Un lit fait au carré.
+588. *(F)* La fontaine du village. L'eau chante doucement.
+589. *(L)* Un lampadaire en fer forgé.
+590. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+591. *(b)* Un simple banc.
+592. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+593. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+594. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+595. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+596. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+597. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+598. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+599. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+600. *(sea)* La mer. Des voiliers attendent la marée.
+601. *(O)* Le four du restaurant.
+602. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+603. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+604. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+605. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+606. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+607. *(rockGrange)* De la roche dure.
+608. *(wallGrange)* Des planches couvertes de toiles d'araignée.
