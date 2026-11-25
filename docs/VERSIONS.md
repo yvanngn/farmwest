@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.13** — 2026-11-25 21:38 — Étincelles d'impact sur les coups d'outil
 - **0.2.12** — 2026-11-25 21:31 — Pioche et hache du héros (coup vertical) ; carte de la région v3 (musée, zoo, fête)
 - **0.2.11** — 2026-11-25 21:17 — Hache de l'héroïne (coup vertical) ; niveau max bloqué à 10 ; bonus de vitesse +5 %
 - **0.2.10** — 2026-11-25 21:09 — Nouvelle pioche de l'héroïne (coup vertical) ; objets du musée invendables
