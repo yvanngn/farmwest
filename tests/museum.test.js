@@ -16,3 +16,10 @@ test('musée : objets volés uniques, 1 %, pas avant le niveau 8, rapportés au 
   assert.equal(seen.size, n); assert.equal(museum(h.S).given.length, n);
   assert.equal(museumAct(h, 2, 2), 'case');
 });
+import { sellable, sellPlace, sellItems } from '../src/systems/economy.js';
+test('25/11 : les objets du musée ne se vendent pas (marchands, étal, vente directe)', () => {
+  for (const id of Object.keys(RELICS)) { assert.equal(sellable(id), false, id); assert.equal(sellPlace('shop:market').accepts(id), false); }
+  assert.ok(sellable('wood'));
+  const g = { S: { inv: { rx_crane: 1 }, money: 0 }, bus: { emit() {} } };
+  sellItems(g, { rx_crane: 1 }); assert.equal(g.S.inv.rx_crane, 1); assert.equal(g.S.money, 0);
+});
