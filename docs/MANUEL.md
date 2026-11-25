@@ -169,3 +169,5 @@ Près d’un autre joueur, la roue 😊 a un bouton ⚔️ : il propose un duel.
 ⚠️ Serveur : redéployer server/ (nouvel évènement « duel »).
 
 Récompense du musée : la première collection complète agrandit les piles d’objets de 5 (comme le centre de Golgolas). Le menu des quêtes affiche « 🏛️ Musée : x / 40 ». Un duel s’annule si l’adversaire se déconnecte ou change de zone.
+
+Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques (×1,2). Duel : 100 PV pour chacun, mêmes dégâts pour tous (12), ni objet ni potion ; c’est le joueur touché qui calcule les dégâts et vérifie le rythme des coups et la recharge des techniques (anti-triche).

@@ -65,3 +65,7 @@ test('lot 30c : victoire partagée — chacun reçoit son XP et son butin', () =
   assert.equal(Bp.S.pxp, xpB + MOBS.slime_b.xp); assert.equal(Bp.S.inv.slime, 1);
   assert.equal(close2(Bp.g), 'win'); assert.equal(Bp.g.battle, null);
 });
+import { TECH_CD, techReady } from '../src/systems/battle.js';
+test('25/11 : techniques avec recharge (3 tours)', () => {
+  const B = { hero: { cd: { fort: TECH_CD } } }; assert.equal(techReady(B, 'fort'), false); assert.equal(techReady(B, 'balayage'), true);
+});
