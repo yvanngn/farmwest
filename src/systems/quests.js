@@ -86,6 +86,17 @@ export const QUESTS = {
       { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière", done: S => (S.bigRock?.hits || 0) >= 10000 }
     ]
   },
+  // 25/11 (niveau 7) : la forge d'Igor
+  forge: {
+    n: 'La forge d’Igor', i: '⚒️', main: true, unlock: S => !!S.mail?.forgeRead,
+    steps: [
+      { id: 'lettre', t: 'Lire la lettre d’Igor (boîte aux lettres de la ferme)', done: S => !!S.mail?.forgeRead },
+      { id: 'igor', t: 'Aller voir Igor à son comptoir, dans la forge du centre-ville', done: S => !!S.forge?.asked },
+      { id: 'four', t: 'Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois)', done: S => !!S.forge?.four },
+      { id: 'patron', t: 'Acheter le patron du pantalon de forgeron au comptoir de la forge', done: S => (S.recipes || []).includes('pantalon_force') },
+      { id: 'forger', t: 'Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)', done: S => !!(S.forge?.made || []).length }
+    ]
+  },
   // 25/11 (niveau 5) : Franck a vu des monstres ; Jojo le shérif donne l'épée et la clé de la caverne
   monstres: {
     n: 'Des monstres à la caverne', i: '🗡️', main: true, unlock: S => !!S.mail?.monstresRead,

@@ -1,4 +1,5 @@
 import { signBoard } from './pixfont.js';
+import { FOUR_POS } from '../systems/forge.js';
 import { drawDecor, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY } from './decors.js';
 import { folkSprite, CAST } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
@@ -690,6 +691,13 @@ let swing = null;
       const R2 = (x, y, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x, y, w, h); }, px = 16 * T + 8, py = 6 * T;
       R2(px - 1, py - 2, 3, 17, '#5b3a22'); R2(px - 3, py + 14, 7, 2, 'rgba(30,15,5,.3)');
       signBoard(R2, px, py - 6, 'PLACE DE LA CAVALERIE');
+    } });
+    if (scene === 'shop_forge') list.push({ z: FOUR_POS.y + .9, d: () => {   // 25/11 : le gros four d'Igor (en ruine, puis bâti et allumé)
+      const x = FOUR_POS.x * T, y = FOUR_POS.y * T, R = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); };
+      if (!(S.forge && S.forge.four)) { for (const [a, b, k] of [[1, 10, '#8a4a32'], [6, 11, '#a85a3a'], [10, 9, '#7a3e2a'], [3, 6, '#9a5236'], [8, 5, '#b8683e']]) { R(a, b, 5, 3, k); R(a, b, 5, 1, '#c8805a'); } return; }
+      R(-2, -14, 20, 28, '#3a1e14'); R(-1, -13, 18, 26, '#7a3e2a'); for (let r = 0; r < 6; r++) R(r % 2 ? 0 : -1, -12 + r * 4, 18, 1, '#5a2a1a');   // briques
+      R(2, -2, 12, 10, '#1a0c08'); const fl = 0.6 + 0.4 * Math.sin(now / 160); ctx.fillStyle = `rgba(255,${140 + 60 * fl | 0},40,${0.85})`; ctx.fillRect(x + 4, y + 2, 8, 5); R(6, 3, 4, 2, '#ffe08a');   // gueule et braises
+      R(4, -20, 8, 7, '#4a2a1e'); R(5, -21, 6, 2, '#2a1810');   // cheminée
     } });
     if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 112)) });   // lot 32 : le saloon ; 25/11 : refait (Gemini), le nom « BALOON » est dans l'image
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)

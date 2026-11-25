@@ -161,8 +161,14 @@ export function createMenu(g, opts) {
       };
       const ids = Object.keys(QUESTS).filter(id => questVisible(S, id) && (dn >= (QUESTS[id].from || 0) || Object.keys(S.quests?.[id] || {}).length))
         .sort((a, b) => (QUESTS[b].order || 0) - (QUESTS[a].order || 0));   // « Premiers pas » en tête
-      const col = (t, list) => `<div><h3>${t}</h3>${list.map(one).join('') || '<p class="info">Aucune pour l’instant.</p>'}</div>`;
-      return `<div class="quetes-cols">${col('⭐ Quêtes principales', ids.filter(id => QUESTS[id].main))}${col('📋 Quêtes secondaires', ids.filter(id => !QUESTS[id].main))}</div>`;
+      // 25/11 (demande de l'utilisateur) : trois onglets — principales, secondaires (mis en avant s'il y en a en cours), terminées
+      const fini = id => questProgress(S, id).cur >= QUESTS[id].steps.length;
+      const main = ids.filter(id => QUESTS[id].main && !fini(id)), side = ids.filter(id => !QUESTS[id].main && !fini(id)), over = ids.filter(fini);
+      const doneCard = id => card(`<div class="t">${QUESTS[id].i} <b>${QUESTS[id].n}</b> <small>✔ terminée</small></div>`);
+      const pane = (k, list, f) => `<div class="qp qp-${k}">${list.map(f).join('') || '<p class="info">Aucune pour l’instant.</p>'}</div>`;
+      const tab = (k, t, n, hot, on) => `<input type="radio" name="qtab" id="qt-${k}"${on ? ' checked' : ''}><label for="qt-${k}" class="${hot ? 'hot' : ''}">${t}${n ? ` <b>${n}</b>` : ''}</label>`;
+      return `<div class="qtabs">${tab('main', '⭐ Principales', main.length, false, true)}${tab('side', '📋 Secondaires', side.length, side.length > 0, false)}${tab('over', '✔ Terminées', over.length, false, false)}`
+        + `${pane('main', main, one)}${pane('side', side, one)}${pane('over', over, doneCard)}</div>`;
     },
     equip(S) {   // 19/11 : équipement
       const slots = Object.entries(SLOTS).map(([k, n]) => { const id = equipped(S, k), it = id && ALL_ITEMS[id];

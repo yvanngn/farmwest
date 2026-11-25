@@ -13,7 +13,7 @@ Le héros arrive en train à Farmwest pour reprendre une cabane abandonnée que 
 Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). **Ta partie est liée à ton nom** (sur zedtk.com) : sur un nouveau téléphone, « Nouvelle partie » → « Partie solo » avec le même nom, et ta ferme revient. Deux joueurs ne doivent donc pas prendre le même nom. Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
 
 ## 1 ter. Équipement
-Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
+Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
 
 ## 2. Commandes
 - **Se déplacer** : joystick flottant (écran tactile) ou flèches / ZQSD / WASD. On ne traverse ni les habitants ni les animaux.
@@ -106,7 +106,8 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
   - **4** : la lettre de Rouky, qui t'invite à la cabane du pêcheur (avant, il ne parle pas de sa canne) ;
   - **5** : la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
   - **6** : une caisse de plus à l'étal (12 objets en vente au lieu de 10) ;
-  - ⏳ 7 la forge d'Igor · 8 le musée · 9 l'alchimie · 10 la diligence (voir le plan des niveaux).
+  - **7** : la lettre d'Igor → quête « La forge d'Igor » : bâtir le **gros four** au fond de sa forge (60 pierres, 30 bois, au marteau), acheter le patron du **pantalon de forgeron** à son comptoir (150 $), le forger (50 pierres, 10 **tissus** : butin rare des monstres). Le pantalon se porte (emplacement 👖 Jambes) et donne **+3 dégâts** ;
+  - ⏳ 8 le musée · 9 l'alchimie (Luna) · 10 la diligence (voir le plan des niveaux).
 
 ## 12. Habitants et amitié
 - On gagne de l'amitié en **parlant** (une discussion par jour, sauf quête) et en **offrant** (une fois par jour). 10 cœurs ; chaque palier dévoile un peu de leur vie. Les goûts se découvrent en offrant (📜 → Liens).
@@ -114,7 +115,8 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
 
 ## 13. Quêtes
-- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne).
+- Le menu ⭐ Quêtes a trois onglets : **Principales**, **Secondaires** (mis en avant quand il y en a en cours) et **Terminées**.
+- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne) · « La forge d’Igor » (niveau 7).
 - **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet vétérinaire de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 1 200 bois + 600 pierres, puis l'annoncer à Myst).
 - **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
 

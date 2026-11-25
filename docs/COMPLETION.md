@@ -12,6 +12,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Ghostbuster** : 3 nuits · approcher l'esprit · ⏳ lui parler (objet à venir)
 - [ ] **Le centre de Golgolas** : lire la lettre · casser la météorite · centre niveau 1 (piles de 15)
 - [ ] **Des monstres à la caverne** (niveau 5) : lettre du shérif · épée et clé de Jojo · entrer dans la caverne
+- [ ] **La forge d’Igor** (niveau 7) : lettre · voir Igor · bâtir le gros four · patron du pantalon · forger le pantalon de forgeron
 
 ## Quêtes secondaires
 - [ ] **Agrandir la cabane** (80 bois + 30 pierres)

@@ -11,8 +11,9 @@ import { NIGHT_TIP } from '../src/systems/camp.js';
 import { EXAMINE } from '../src/data/examine.js';
 // 20/11 : aussi les textes de quêtes et de tuto (courrier, conseils, messages à l'écran)
 import { QUESTS } from '../src/systems/quests.js';
-import { SEED_MAIL, TUTO, TISANE_MAIL, ROUKY_MAIL, MONSTRES_MAIL } from '../src/systems/mail.js';
+import { SEED_MAIL, TUTO, TISANE_MAIL, ROUKY_MAIL, MONSTRES_MAIL, FORGE_MAIL } from '../src/systems/mail.js';
 import { JOJO_KEY } from '../src/systems/wild.js';
+import { IGOR_FORGE, IGOR_FOUR } from '../src/systems/forge.js';
 import { LETTER } from '../src/systems/golgolas.js';
 import { SELL_TIP } from '../src/systems/inventory.js';
 import { readdirSync } from 'node:fs';
@@ -69,7 +70,8 @@ for (const t of INTRO_LINES) all.push({ npc: 'Le héros (arrivée en train)', wh
 for (const [id, q] of Object.entries(QUESTS)) { all.push({ npc: 'Quêtes (journal)', where: `${q.main ? 'principale' : 'secondaire'} « ${q.n} » : titre`, t: q.n }); for (const st of q.steps) all.push({ npc: 'Quêtes (journal)', where: `« ${q.n} » : étape`, t: st.t }); }
 for (const t of [...SEED_MAIL, ...TUTO]) all.push({ npc: 'Courrier (graines de blé et tuto du champ)', where: 'courrier', t });
 // 25/11 : courriers des niveaux 2, 4, 5 et l'épée de Jojo
-for (const [who, L] of [['Courrier du niveau 2 (tisane)', TISANE_MAIL], ['Courrier du niveau 4 (Rouky)', ROUKY_MAIL], ['Courrier du niveau 5 (le shérif)', MONSTRES_MAIL]]) for (const t of L) all.push({ npc: who, where: 'courrier', t });
+for (const [who, L] of [['Courrier du niveau 2 (tisane)', TISANE_MAIL], ['Courrier du niveau 4 (Rouky)', ROUKY_MAIL], ['Courrier du niveau 5 (le shérif)', MONSTRES_MAIL], ['Courrier du niveau 7 (Igor)', FORGE_MAIL]]) for (const t of L) all.push({ npc: who, where: 'courrier', t });
+for (const t of [...IGOR_FORGE, ...IGOR_FOUR]) all.push({ npc: 'Igor (la forge)', where: 'quête « La forge d’Igor »', t });
 for (const t of JOJO_KEY) all.push({ npc: 'Jojo (épée et clé de la caverne)', where: 'quête « Des monstres à la caverne »', t });
 for (const t of LETTER) all.push({ npc: 'Courrier (lettre de Golgolas)', where: 'courrier', t });
 for (const t of SELL_TIP) all.push({ npc: 'Tuto (conseils à l’écran)', where: 'vente', t });

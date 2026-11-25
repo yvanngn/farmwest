@@ -777,6 +777,7 @@ export const SHOP_NAMES = { market: 'La halle du marché', forge: 'La forge d’
 for (const [ch, ui] of Object.entries(SHOP_OF)) {
   const B = TOWN_B[ch], sc = 'shop_' + ui;
   LAYOUTS[sc] = ['##########', '#WWWWWWWW#', '#C......C#', '#.KKKKKK.#', '#........#', '#P......P#', '####DD####'];
+  if (ui === 'forge') LAYOUTS[sc][4] = '#......O.#';   // 25/11 : le gros four d'Igor (niveau 7), au fond à droite
   SCENES[sc] = { W: 10, H: 7, shop: ui, doors: [4, 5].map(x => ({ x, y: 6, to: 'town', spawn: { x: B.x + B.w / 2, y: B.y + B.h + .8 } })) };
 }
 export const SHOP_SPAWN = { x: 5, y: 5.2 };
