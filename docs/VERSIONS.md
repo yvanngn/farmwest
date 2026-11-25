@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.9** — 2026-11-25 20:30 — Niveau 12 : le zoo ; duel entre joueurs
 - **0.2.8** — 2026-11-25 20:21 — Musée : 5 collections de 8 (Égypte) ; niveau 11 : +15 % de vitesse ; niveau max 12
 - **0.2.7** — 2026-11-25 20:18 — Niveau 8 : le musée (objets volés uniques dans les petits tas)
 - **0.2.6** — 2026-11-25 20:10 — Niveau 9 : alchimie avec Luna, potion de vie cumulable

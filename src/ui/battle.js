@@ -20,7 +20,7 @@ export function createBattleUI(g, audio) {
   function menu() {
     const B = g.battle, M = $('#btMenu');
     if (!B) return;
-    if (B.over) { M.innerHTML = `<button class="primaire" data-k="close">${B.over === 'win' ? '🏆 Continuer' : B.over === 'fled' ? '💨 Continuer' : '🏥 Continuer'}</button>`; return; }
+    if (B.over) { M.innerHTML = `<button class="primaire" data-k="close">${B.over === 'win' ? '🏆 Continuer' : B.over === 'fled' || B.duel ? '💨 Continuer' : '🏥 Continuer'}</button>`; return; }
     if (!B.turn) { M.innerHTML = `<p class="info">${B.joining ? '🤝 On te fait une place dans le combat…' : '⏳ Ta jauge se remplit…'}</p>`; return; }
     const alive = B.foes.filter(f => f.hp > 0);
     if (pend) { M.innerHTML = '<p class="info">Quel ennemi ?</p>' + alive.map((f, i) => `<button data-k="target" data-v="${i}">${f.n} (${f.hp})</button>`).join('') + '<button data-k="back">◀</button>'; return; }
@@ -52,6 +52,7 @@ export function createBattleUI(g, audio) {
       if (f.hp <= 0) return;
       const x = 6.6 + (i % 2) * 1.6, y = 3.3 + i * 0.95, hit = f.hurt > 0;
       if (f.hurt > 0) f.hurt -= .05; if (f.anim > 0) f.anim -= .05;
+      if (f.type === 'duel') { drawChar(ctx, (x - (f.anim > 0 ? .4 : 0)) * 16, y * 16 + 4, f.look || g.S.look, 2, ((now / 200) | 0) % 4, now); return; }   // 25/11 : duel
       drawMob(ctx, { type: f.type, x: x - (f.anim > 0 ? .4 : 0), y, hit }, now);
     });
     ctx.setTransform(1, 0, 0, 1, 0, 0);

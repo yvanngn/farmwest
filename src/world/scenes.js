@@ -790,6 +790,19 @@ SCENES.musee_int = { W: 22, H: 8, doors: [10, 11].map(x => ({ x, y: 7, to: 'muse
 retarget('ranch', 'parc', 'musee', { x: 1.6, y: 11.9 });
 retarget('parc', 'ranch', 'musee', { x: 28.2, y: 11.9 });
 openDoors('montagne', [[28, 23], [29, 23]], 'musee', { x: 22.9, y: 1.8 }, line(28, 19, 29, 22));
+// 25/11 — niveau 12 : le zoo, au sud du musée (fermé avant le niveau 12).
+import { ENCLOS } from '../data/zoo.js';
+LAYOUTS.zoo = (() => {
+  const W = 34, H = 24, m = grid(W, H, 'g');
+  for (let y = 0; y < H - 1; y++) { m[y][16] = '.'; m[y][17] = '.'; } for (let x = 1; x < W - 1; x++) { m[11][x] = '.'; m[12][x] = '.'; }
+  for (const E of ENCLOS) for (let y = E.y; y < E.y + E.h; y++) for (let x = E.x; x < E.x + E.w; x++) m[y][x] = (y === E.y || y === E.y + E.h - 1 || x === E.x || x === E.x + E.w - 1) ? 'f' : 's';
+  for (const [x, y] of [[12, 15], [13, 18], [10, 21], [24, 22], [6, 22], [30, 22]]) m[y][x] = 'T';
+  border(m, [[16, 0], [17, 0]]);
+  return m.map(r => r.join(''));
+})();
+SCENES.zoo = { W: 34, H: 24, outdoor: true, doors: [] };
+openDoors('zoo', [[16, 0], [17, 0]], 'musee', { x: 15.9, y: 21.8 });
+openDoors('musee', [[15, 23], [16, 23]], 'zoo', { x: 16.9, y: 1.8 }, line(15, 13, 16, 22));
 LAYOUTS.route_ville = roadLayout(40, 10, true);
 SCENES.route_ville = { W: 40, H: 10, outdoor: true, doors: [{ x: 0, y: 4, to: 'town', spawn: { x: 32.2, y: 10.6 } }, { x: 0, y: 5, to: 'town', spawn: { x: 32.2, y: 10.6 } },
   { x: 39, y: 4, to: 'rondpoint', spawn: { x: 1.6, y: 8.9 } }, { x: 39, y: 5, to: 'rondpoint', spawn: { x: 1.6, y: 8.9 } }] };

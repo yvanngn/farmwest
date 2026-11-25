@@ -14,6 +14,7 @@ import { add } from './inventory.js';
 import { hasTool, toolTier } from './skills.js';
 import { gainPxp } from './level.js';
 import { toClinic } from './clinic.js';
+import { duelAct, closeDuel } from './duel.js';
 
 export const ATB_RATE = 0.4;           // jauge pleine en 2,5 s à la vitesse 1 💡
 export const HERO_SPD = 1;
@@ -46,6 +47,7 @@ export function tickBattle(g, dt) {
   const B = g.battle; if (!B || B.remote || B.over) return;
   for (const a of Object.values(B.allies || {})) if (!a.down && !a.turn) { a.atb = Math.min(1, a.atb + dt * ATB_RATE * HERO_SPD); if (a.atb >= 1) a.turn = true; }   // 30c : les alliés ne mettent pas le combat en pause
   if (B.turn) return;
+  if (B.duel) { B.hero.atb = Math.min(1, B.hero.atb + dt * ATB_RATE * HERO_SPD); if (B.hero.atb >= 1) { B.turn = true; g.bus.emit('battle', 'turn'); } return; }   // 25/11 : duel (l'adversaire joue chez lui)
   B.hero.atb = Math.min(1, B.hero.atb + dt * ATB_RATE * HERO_SPD);
   for (const f of alive(B)) {
     f.atb += dt * ATB_RATE * (MOBS[f.type].spd || 1);
@@ -73,6 +75,12 @@ function foeHit(g, f) {
 export function heroAct(g, a) {
   const B = g.battle, S = g.S; if (!B || B.over || !B.turn) return false;
   if (B.remote) return remoteAct(g, a);   // 30c : je suis l'allié d'un autre joueur
+  if (B.duel) {   // 25/11 : duel entre joueurs
+    if (a.act === 'tech') { const T = TECHS[a.tech]; if (!T) return false; if (S.energy < T.e) { say(B, `Pas assez d'énergie pour ${T.n} (${T.e} ⚡).`); return false; } S.energy -= T.e; a = { ...a, mult: T.mult, icon: T.i }; }
+    if (a.act === 'item') { const it = ITEMS[a.item]; if (!it || !it.eat || !(S.inv[a.item] > 0)) return false; add(g, a.item, -1); S.energy = Math.min(S.maxE, S.energy + (it.eat.e || 0)); S.hp = Math.min(S.maxHp, S.hp + (it.eat.h || 0)); say(B, `${it.n} : +${it.eat.h || 0} ❤️`); }
+    B.hero.defend = a.act === 'defend'; if (B.hero.defend) say(B, '🛡️ Tu te mets en garde.');
+    duelAct(g, a); B.hero.atb = 0; B.turn = false; return true;
+  }
   const targets = alive(B), tgt = targets[a.target | 0] || targets[0];
   B.hero.defend = false;
   if (a.act === 'attack') hitFoe(g, tgt, heroAtk(S), '⚔️');
@@ -125,6 +133,7 @@ function end(g, how) { const B = g.battle; B.over = how; for (const f of B.foes)
 // Fermer l'écran une fois le combat fini. Fuite : les monstres reculent, on a un court répit. Défaite : la clinique.
 export function closeBattle(g) {
   const B = g.battle; if (!B || !B.over) return false;
+  if (B.duel) return closeDuel(g);   // 25/11 : pas de clinique après un duel
   g.battle = null;
   if (B.over === 'fled') { if (g.player) g.player.iframe = 2.5; for (const f of B.foes) if (f.ref) { const d = Math.hypot(f.ref.x - g.S.x, f.ref.y - g.S.y) || 1; f.ref.x += (f.ref.x - g.S.x) / d * 2; f.ref.y += (f.ref.y - g.S.y) / d * 2; } }
   if (B.over === 'lose') { toClinic(g, 'combat'); g.S.hp = Math.round(g.S.maxHp / 2); }
@@ -135,7 +144,7 @@ export function closeBattle(g) {
 // ---------------------------------------------------------------- Lot 30c : combats en équipe (logique pure)
 // L'hôte diffuse cet état ; les autres joueurs s'en servent pour afficher le combat ou proposer de le rejoindre.
 export function battleState(g) {
-  const B = g.battle, S = g.S; if (!B || B.remote) return null;
+  const B = g.battle, S = g.S; if (!B || B.remote || B.duel) return null;
   return { bid: B.id, sc: B.scene, x: +S.x.toFixed(1), y: +S.y.toFixed(1), log: B.log.slice(-4), over: B.over, types: B.reward ? B.reward.types : null,
     foes: B.foes.map(f => ({ type: f.type, n: f.n, hp: f.hp, max: f.max, atb: +f.atb.toFixed(2) })),
     host: { name: S.name, hp: S.hp, maxHp: S.maxHp, atb: +B.hero.atb.toFixed(2) },

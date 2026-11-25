@@ -1,4 +1,5 @@
 import { museumAct } from './museum.js';
+import { feedAnimal, zooOpen, ZOO_LEVEL } from './zoo.js';
 import { repairOven } from './resto.js';
 import { buildVeto } from './veto.js';
 import { useFour, igorForgeTalk } from './forge.js';
@@ -131,7 +132,7 @@ export function autoTool(g, tx, ty) {
 export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'hand'];
 export function act(g, tx, ty) {
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
-  { const m = museumAct(g, tx, ty); if (m) return m; }   // niveau 8 : le musée
+  { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty); if (m) return m; }   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
   if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)
     const t = autoTool(g, tx, ty);
@@ -181,6 +182,7 @@ function act0(g, tx, ty) {
   { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Ce passage est fermé pour l’instant.'); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)
     if (fd.lot == null) d = { ...d, to: fd.to, spawn: fd.spawn };
     else { const who = Object.values(g.others || {}).find(o => o.farmLot === fd.lot); enterScene(g, fd.to, fd.spawn); if (fd.to !== 'farm') g.bus.emit('toast', `🏡 ${fd.name} — ${who ? 'la ferme de ' + who.name : 'personne n’y habite pour l’instant'}`); return 'door'; } } }
+  if (d && d.to === 'zoo' && !zooOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🦁 Le zoo est encore en travaux… (niveau ${ZOO_LEVEL})`); return 'locked'; }   // 25/11 : niveau 12
   if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🎡 La fête foraine est encore en montage : elle ouvrira plus tard.'); return 'locked'; }   // 20/11
   if (d && d.to === 'foret' && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
   if (d && d.to !== 'foret' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau

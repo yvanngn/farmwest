@@ -4,6 +4,7 @@ import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js
 // Rien n'est écrit en base à haute fréquence.
 import { CFG } from '../config.js';
 import { setBubble, cleanChat } from '../ui/emotes.js';
+import { onDuel } from '../systems/duel.js';
 
 export const STALE_MS = 15000;
 
@@ -53,6 +54,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'battle') noteBattle(g, p.id, p.st);   // lot 30c : combats des autres joueurs
         else if (ev === 'battleJoin') { if (p.host === uid) onJoin(g, p); }
         else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
+        else if (ev === 'duel') onDuel(g, p);   // 25/11 : duel entre joueurs
         else if (ev === 'rock') mergeRockHits(g.S, p.h);
         else if ((ev === 'emote' || ev === 'chat') && g.others[p.id]) setBubble(g.others[p.id], ev === 'chat' ? cleanChat(p.t) : String(p.e || '').slice(0, 4));   // 25/11 : émojis et chat   // lot 29 : coups partagés sur l'énorme rocher
       });
