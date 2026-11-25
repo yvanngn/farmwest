@@ -2,7 +2,7 @@
 // niveau 10, on touche le panneau et on choisit sa destination : on y arrive aussitôt. Logique pure.
 import { levelOf } from './level.js';
 
-export const COACH_LEVEL = 10;
+export const COACH_LEVEL = 10, COACH_PRICE = 20;   // 25/11 (l'utilisateur) : 20 $ le trajet
 export const STOPS = {   // panneau de l'arrêt (case) ; on descend juste en dessous
   rondpoint: { n: 'Place de la cavalerie', x: 17, y: 11 },
   gare: { n: 'La gare', x: 10, y: 9 },
@@ -20,12 +20,14 @@ export function useStop(g, enter) {
   const S = g.S, here = S.scene;
   if (!coachOpen(S)) { g.bus.emit('toast', `🐴 Arrêt de diligence. « Service ouvert aux voyageurs confirmés (niveau ${COACH_LEVEL}). »`); return 'closed'; }
   const dest = Object.keys(STOPS).filter(k => k !== here);
-  g.bus.emit('say', { name: 'Le cocher', color: '#c8a060', lines: ['Où est-ce qu’on va ?'], choices: [...dest.map(k => '🐴 ' + STOPS[k].n), 'Nulle part.'], onChoose: i => dest[i] && travel(g, dest[i], enter) });
+  g.bus.emit('say', { name: 'Le cocher', color: '#c8a060', lines: ['Où est-ce qu’on va ?'], choices: [...dest.map(k => `🐴 ${STOPS[k].n} (${COACH_PRICE} $)`), 'Nulle part.'], onChoose: i => dest[i] && travel(g, dest[i], enter) });
   return 'menu';
 }
 export function travel(g, to, enter) {
   const s = STOPS[to]; if (!s || !coachOpen(g.S)) return false;
+  if ((g.S.money || 0) < COACH_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🐴 Le trajet coûte ${COACH_PRICE} $.`); return false; }
+  g.S.money -= COACH_PRICE;
   enter(g, to, { x: s.x + .5, y: s.y + 1.6 });
-  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', `🐴 La diligence te dépose : ${s.n}.`);
+  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', `🐴 La diligence te dépose : ${s.n} (−${COACH_PRICE} $).`);
   return true;
 }

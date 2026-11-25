@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.5** — 2026-11-25 20:08 — Centre-ville deux fois plus grand (bâtiments espacés) ; diligence à 20 $
 - **0.2.4** — 2026-11-25 19:59 — Multijoueur : émojis et chat ; niveau 10 : la diligence (arrêts dans 8 zones)
 - **0.2.3** — 2026-11-25 19:50 — Quêtes en onglets (principales, secondaires, terminées) ; niveau 7 : la forge d'Igor (gros four, pantalon de forgeron +3 dégâts, tissu sur les monstres)
 - **0.2.2** — 2026-11-25 19:43 — Énergie et vitesse de casse selon le niveau ; caisse d'étal +2 ; Suzie à son étal, Hailey reste ; fleurs plus grosses et espacées ; Entrée ne lance plus la partie ; plus de sac à dos ; quête de la cuisine retirée
