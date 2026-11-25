@@ -512,7 +512,7 @@ export const MINEUR = {
 // Apparence, horaires, goûts et répliques : 💡 propositions de Claude.
 export const JOJO = {
   id: 'jojo', name: 'Jojo', title: 'shérif', de: 'de lui', color: '#d8b04a', voice: 'voiceChef',
-  look: { folk: 'jojo', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#d8d4cc', hat: 'cowboy', shirt: '#c8b48a', vest: '#6a4426', pants: '#4a4a5a', shoes: '#4a3020' },
+  look: { planche: 'jojo_v3', folk: 'jojo', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#d8d4cc', hat: 'cowboy', shirt: '#c8b48a', vest: '#6a4426', pants: '#4a4a5a', shoes: '#4a3020' },
   home: null, dayScene: 'town', day: { x: 5.5, y: 29.4 },   // devant le bureau du shérif 💡
   traits: ['Shérif de Farmwest', 'Vieux mais juste et sage', 'Très bon tireur', 'Très malin', 'Veuf, il aimait sa femme'],
   taste: { adore: [], aime: ['tisane', 'bread'], naime: ['slime'], deteste: [] },   // 💡
