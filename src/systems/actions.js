@@ -32,6 +32,7 @@ import { cast, hook, zoneAt } from './fishing.js';
 import { parcAt, ride, startGame, buyStall } from './parc.js';
 import { chestAt, placeChest } from './chests.js';
 import { withView } from './farmview.js';
+import { bookshelf, goldChestAt } from './cachette.js';
 import { fireAt, startCook, pickBush, placeFire } from './cooking.js';
 import { potAt, usePot, placePot } from './pots.js';
 import { pickFlower, hitNature, natureAt, digTreasure } from './nature.js';
@@ -170,7 +171,9 @@ function act0(g, tx, ty) {
   if (pickFieldTool(g, tx, ty)) return 'pick';
   if (tentAt(S, tx, ty)) return useTent(g) && 'tent';
   { const c = chestAt(S, tx, ty); if (c) { g.bus.emit('openChest', c); return 'chest'; } }
-  if (S.sel === 'chest' && sc === 'farm') return placeChest(g, tx, ty) ? 'chestPlaced' : 'missing';
+  if ((S.sel === 'chest' || S.sel === 'chest_gold') && sc === 'farm') return placeChest(g, tx, ty, S.sel) ? 'chestPlaced' : 'missing';
+  if (sc === 'ranch_maison' && tileAt(sc, tx, ty) === 'K') return bookshelf(g, enterScene);   // 25/11 : la bibliothèque de Manu (cachette)
+  { const gc = goldChestAt(S, tx, ty); if (gc) { g.bus.emit('openChest', gc); return 'chest'; } }
   { const p = potAt(S, tx, ty); if (p) return usePot(g, p); }
   if (S.sel === 'chaudron' && sc === 'farm') return placePot(g, tx, ty) ? 'pot' : 'missing';
   { const t = tableAt(S, tx, ty); if (t) return useTable(g, t); }   // 22/11 : buffet de la fête d'accueil

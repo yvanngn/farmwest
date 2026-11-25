@@ -13,7 +13,7 @@ export function createCheatPanel(g, audio, toast) {
   ov.innerHTML = '<div class="panel box"><div class="row" style="justify-content:space-between;margin:0"><h2>🧭 Menu de test</h2><button id="chtClose" aria-label="Fermer">✕</button></div><div id="chtBody"></div></div>';
   document.body.append(fab, ov);
   const body = ov.querySelector('#chtBody'), close = () => ov.classList.remove('on');
-  const zones = () => Object.keys(SCENES).filter(id => !id.startsWith('shop_')).sort((a, b) => (NAMES[a] || a).localeCompare(NAMES[b] || b, 'fr'));
+  const zones = () => Object.keys(SCENES).filter(id => !id.startsWith('shop_') && !id.includes('@') && !/^farm:/.test(id)).sort((a, b) => (NAMES[a] || a).localeCompare(NAMES[b] || b, 'fr'));
   function render() {
     body.innerHTML = `<h3>Actions</h3><div class="row" style="flex-wrap:wrap;gap:6px">${BTN.map(([k, t]) => `<button data-c="${k}">${t}</button>`).join('')}</div>
       <h3>Se téléporter</h3><div class="row" style="flex-wrap:wrap;gap:6px;max-height:45vh;overflow:auto">${zones().map(id => `<button data-tp="${id}">${NAMES[id] || id}</button>`).join('')}</div>

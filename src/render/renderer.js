@@ -585,6 +585,7 @@ let swing = null;
         ctx.fillStyle = '#ffdf3a'; ctx.strokeStyle = '#6a3a12'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#6a3a12'; ctx.fillRect(-1, -5, 2, 6); ctx.fillRect(-1, 3, 2, 2); ctx.restore(); }
     } });
+    if (scene === 'manu_cache' && S.cachette && S.cachette.chest && !S.cachette.taken) { const ch = S.cachette.chest; list.push({ z: ch.y + .8, d: () => drawChest(ctx, ch.x, ch.y, ch) }); }   // 25/11 : le coffre en or de Manu
     if (scene === 'farm' && S.tent) list.push({ z: S.tent.y + .9, d: () => { // tente du début
       const x = S.tent.x * T, y = S.tent.y * T;
       ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(x - 3, y + 13, 22, 3);

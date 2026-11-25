@@ -5,7 +5,7 @@ import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js
 import { CFG } from '../config.js';
 import { setBubble, cleanChat } from '../ui/emotes.js';
 import { onDuel } from '../systems/duel.js';
-import { receiveFarm, receiveFarmEdit, snapshotDue, versionWarnings } from '../systems/farmview.js';
+import { receiveFarm, receiveFarmEdit, snapshotDue, versionWarnings, sceneTag, sceneHome } from '../systems/farmview.js';
 import { VERSION } from '../version.js';
 export const VERSION_TAG = `${VERSION.major}.${VERSION.minor}.${VERSION.patch}`;
 
@@ -14,8 +14,9 @@ export const STALE_MS = 15000;
 // --- Fonctions pures (testables sans réseau) ---
 // Chaque joueur a sa propre ferme : on envoie « farm:<emplacement> ». On ne voit un autre joueur sur
 // « sa » ferme que s'il est sur la même (même emplacement) ; ailleurs (quartier, ville, forêt…) on se croise.
-export const sceneOut = (scene, lot) => (scene || 'farm') === 'farm' ? 'farm:' + (lot || 0) : scene;
-export const sceneIn = (s, myLot) => s === 'farm:' + (myLot || 0) ? 'farm' : (s || 'farm');
+// 25/11 : les bâtiments de la ferme aussi (« house@2 ») : on ne voit plus dans SA cabane un joueur qui est dans la sienne.
+export const sceneOut = (scene, lot) => sceneTag(scene, lot);
+export const sceneIn = (s, myLot) => sceneHome(s || 'farm', myLot || 0);
 export function applyPos(others, p, now, myLot = 0) {
   const o = others[p.id] || (others[p.id] = { x: p.x, y: p.y, look: null, name: '…' });
   o.tx = p.x; o.ty = p.y; o.dir = p.d; o.f = p.f; o.ts = now; o.scene = sceneIn(p.s, myLot);

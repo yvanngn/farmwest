@@ -9,7 +9,14 @@
 import { setFarmLot } from '../world/map.js';
 export const FARM_KEYS = ['objs', 'plots', 'animals', 'built', 'repair', 'tent', 'fires', 'chests', 'pots', 'tilled', 'coopJob', 'flags', 'tools', 'bed', 'workbench', 'rainbow', 'grange'];
 export const SNAP_MS = 2000;
-export const lotOfScene = sc => /^farm:\d$/.test(sc || '') ? +sc.slice(5) : null;
+// 25/11 : chez un voisin, sa ferme est « farm:N » et ses bâtiments « house@N », « grange@N »… (on y entre librement).
+export const OWNER_INSIDE = new Set(['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']);
+export const lotOfScene = sc => { const m = /^farm:(\d)$/.exec(sc || '') || /^[a-z_]+@(\d)$/.exec(sc || ''); return m ? +m[1] : null; };
+export const baseScene = sc => /^farm:\d$/.test(sc || '') ? 'farm' : String(sc || 'farm').replace(/@\d$/, '');
+// Scène vue d'un autre joueur → chez moi : 'farm:L' / 'house@L' deviennent 'farm' / 'house' si L est ma ferme.
+export const sceneHome = (sc, myLot) => { const l = lotOfScene(sc); return l != null && l === (myLot ?? -1) ? baseScene(sc) : sc; };
+// Ma scène → pour les autres : ma ferme et mes bâtiments portent mon numéro de ferme.
+export const sceneTag = (sc, lot) => { sc = sc || 'farm'; if (sc === 'farm') return 'farm:' + (lot || 0); return OWNER_INSIDE.has(sc) ? sc + '@' + (lot || 0) : sc; };
 
 // L'état de MA ferme, à envoyer aux visiteurs (copie JSON : rien de partagé avec S).
 export function farmSnapshot(S) {
@@ -35,7 +42,7 @@ export function farmView(g) {
     delete V.lot;
   }
   for (const k of MINE) V[k] = S[k];
-  V.scene = 'farm'; V.farmLot = lot;
+  V.scene = baseScene(S.scene); V.farmLot = lot;
   return V;
 }
 
@@ -47,7 +54,7 @@ export function receiveFarm(g, p) {
 
 // Côté propriétaire : faut-il envoyer l'état de ma ferme ? (quelqu'un est dessus, et il a changé ou un visiteur arrive)
 export function snapshotDue(g, now, st) {
-  const visitors = Object.keys(g.others || {}).filter(id => (g.others[id].scene || '') === 'farm').sort().join();
+  const visitors = Object.keys(g.others || {}).filter(id => { const sc = g.others[id].scene || ''; return sc === 'farm' || OWNER_INSIDE.has(sc); }).sort().join();   // sur ma ferme ou dans mes bâtiments
   if (!visitors) { st.who = ''; return null; }
   if (now - (st.t || 0) < SNAP_MS && visitors === st.who) return null;
   const data = farmSnapshot(g.S), json = JSON.stringify(data);
@@ -67,7 +74,7 @@ export function versionWarnings(others, mine, seen) {
 // ceux qui sont sur la mienne n'y sont pas.
 export function othersInView(others, lot, myLot) {
   const out = {};
-  for (const id in others) { const o = others[id], sc = o.scene || 'farm'; out[id] = { ...o, scene: sc === 'farm:' + lot ? 'farm' : sc === 'farm' ? 'farm:' + (myLot || 0) : sc }; }
+  for (const id in others) { const o = others[id], sc = o.scene || 'farm'; out[id] = { ...o, scene: lotOfScene(sc) === lot ? baseScene(sc) : sc === 'farm' || OWNER_INSIDE.has(sc) ? sceneTag(sc, myLot) : sc }; }
   return out;
 }
 
@@ -75,7 +82,6 @@ export function othersInView(others, lot, myLot) {
 const MAPS = ['objs', 'plots', 'tilled', 'repair', 'built', 'flags'];            // envoyés case par case
 const WHOLE = ['animals', 'tent', 'fires', 'chests', 'pots', 'coopJob', 'bed', 'workbench', 'rainbow', 'grange'];   // envoyés en entier
 const SKIP = new Set([...FARM_KEYS, 'drops', 'nature', 'mounds', 'scene', 'farmLot', 'x', 'y', 'dir', '_snap']);
-export const OWNER_INSIDE = new Set(['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']);   // chez le voisin : on n'entre pas
 const J = v => JSON.stringify(v ?? null);
 // Ce qui a changé sur la ferme entre l'état reçu (base) et la vue (après mon action).
 export function diffFarm(base, V) {
@@ -111,13 +117,13 @@ export function withView(g, fn) {
   const V = farmView(g); if (!V) return fn();
   const real = g.S, myLot = real.farmLot; let r;
   g.S = V; g.inView = true; setFarmLot(V.farmLot);
+  const from = V.scene;
   try { r = fn(); } finally { g.S = real; g.inView = false; setFarmLot(myLot); }
   for (const k in V) if (!SKIP.has(k) && V[k] !== real[k]) real[k] = V[k];
-  if (V.scene !== 'farm') {
-    const sc = V.scene === 'farm:' + (myLot || 0) ? 'farm' : V.scene;
-    if (OWNER_INSIDE.has(sc)) g.bus.emit('toast', '🏠 C’est chez ton voisin : tu ne peux pas y entrer.');
-    else { real.scene = sc; real.x = V.x; real.y = V.y; }
-    V.scene = 'farm'; V.x = real.x; V.y = real.y;
+  if (V.scene !== from) {   // une porte : dans ses bâtiments, on reste chez lui ; ailleurs, on part
+    const N = V.farmLot, sc = V.scene === 'farm' ? 'farm:' + N : OWNER_INSIDE.has(V.scene) ? V.scene + '@' + N : V.scene === 'farm:' + (myLot || 0) ? 'farm' : V.scene;
+    real.scene = sc; real.x = V.x; real.y = V.y;
+    V.scene = baseScene(sc); V.x = real.x; V.y = real.y;
   }
   sendEdits(g, V);
   return r;

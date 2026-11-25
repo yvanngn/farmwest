@@ -24,6 +24,7 @@ const THEME = {
   rouky: { floor: '#9a7a58', seam: '#7a5a3a', wall: '#a8bcc8', wallD: '#8ca2b0', trim: '#5a7aa8', beam: '#3a2a20' },   // lot 12 : cabane du pêcheur
   remy: { floor: '#a87a50', seam: '#8a5e38', wall: '#dce8f0', wallD: '#c4d4e0', trim: '#a8432f', beam: '#3a2a20' },
   resto: { floor: '#b8946a', seam: '#9a7650', wall: '#f0dcc0', wallD: '#e0c8a8', trim: '#a8432f', beam: '#3a2a20' },
+  manu_cache: { floor: '#5a3a22', seam: '#4a2e1a', wall: '#6a4a3a', wallD: '#4e3428', trim: '#e8c26a', beam: '#2a1a10' },   // 25/11
   ranch_maison: { floor: '#8a5a32', seam: '#6a4426', wall: '#c49060', wallD: '#a8774a', trim: '#a8432f', beam: '#3a2a20' },
   bar: { floor: '#6a4428', seam: '#4e3018', wall: '#7a3a4a', wallD: '#5a2a3a', trim: '#e8c26a', beam: '#2a1a14' },
   ed: { floor: '#b07a48', seam: '#8a5a32', wall: '#e8d8b8', wallD: '#d4c09c', trim: '#6a4a7a', beam: '#3a2a20' },
