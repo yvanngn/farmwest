@@ -131,10 +131,11 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - **Est** : la forêt (à l'est de la ferme principale, labyrinthe qui change à chaque saison), la longue route vers la montagne (depuis la place), la caverne sombre.
 - **Centre-ville** (à l'ouest du rond-point, entouré par la rivière) : gare à l'ouest ; route vers le rond-point ; route vers la cabane du pêcheur au sud ; la zone portuaire ne s'atteint que par la cabane du pêcheur.
 - **Place du panneau** : calendrier (météo du jour et des 3 suivants, événements) et l'étal.
-- **Diligence** (niveau 10) : arrêts place de la cavalerie, gare, zone résidentielle, forêt, montagne, port, cabane du pêcheur, carrière.
+- **Diligence** (niveau 10) : arrêts place de la cavalerie, gare, zone résidentielle, forêt, montagne, port, cabane du pêcheur, carrière. **20 $ le trajet.**
 
 ## 15. Le centre-ville
 Magasin général (graines, manteau), halle du marché, forge d'Igor, charpentier (Harry), marchand d'animaux, boulangerie, boucherie, poissonnerie, magasin d'amélioration, restaurant de Remy, bureau du shérif (Jojo), **saloon Baloon** d'Ed et le **terrain réservé au cabinet vétérinaire** (au sud-est, à côté du restaurant).
+Le centre-ville fait **51 × 45 cases** (deux fois plus grand qu'avant) : les bâtiments sont espacés, avec des arbres, des bancs et des bacs à fleurs entre eux.
 - **Saloon Baloon** : Ed sert limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡) et coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 min). Le soir (20 h – 23 h 30, sauf le dimanche), **black jack** avec Franck : 5 $ la partie en 5 manches, 10 $ si tu gagnes plus de manches ; **5 parties par jour** au plus. La cuisine du fond est fermée ⏳.
 - **Clinique** : salle d'attente et bureau de Hailey.
 
