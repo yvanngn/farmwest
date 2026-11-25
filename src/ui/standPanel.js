@@ -36,7 +36,7 @@ export function createStandPanel(g, audio) {
       <div class="st-total">Total : <b>${pu * n} $</b></div>
       <div class="row" style="justify-content:flex-end;margin:0"><button data-cancel>Annuler</button><button data-list class="primaire${hint ? ' tuto' : ''}" ${free > 0 ? '' : 'disabled'}>Mettre en vente</button></div></div>`; }
     const pend = st.pending || [], tot = pendingTotal(S);
-    const sold = pend.length ? `<h3>Vendu aujourd’hui · <b class="etal-tot">${tot} $</b></h3><p class="info">Le coursier de nuit t’apportera cet argent pendant la nuit.</p><ul class="sell-log">${pend.slice(-8).reverse().map(x => `<li>${x.who} : ${x.n} × ${ITEMS[x.id]?.n || x.id} → ${x.v} $</li>`).join('')}</ul>` : '';
+    const sold = pend.length ? `<h3>Vendu aujourd’hui · <b class="etal-tot">${tot} $</b></h3><p class="info">Franck, le coursier de nuit, t’apportera cet argent pendant la nuit.</p><ul class="sell-log">${pend.slice(-8).reverse().map(x => `<li>${x.who} : ${x.n} × ${ITEMS[x.id]?.n || x.id} → ${x.v} $</li>`).join('')}</ul>` : '';
     return `<p class="info">${hint ? '👉 Choisis ton bois à gauche, puis touche la caisse vide pour le poser.' : 'Moins c’est cher, plus ça part vite ; plus c’est cher, plus il faut être patient. L’argent arrive la nuit.'}</p>
       <div class="etal-grille"><div class="etal-sac"><h3>Ton sac</h3><div class="etal-objets">${pick || '<p class="info">Rien à vendre dans ton sac.</p>'}</div></div>
       <div class="etal-etals"><h3>Tes étalages <small>${used(S)} / ${STAND_CAP}</small></h3><div class="etal-caisses">${crates.join('')}</div></div></div>

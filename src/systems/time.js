@@ -40,7 +40,7 @@ export function newDay(g, slept) {
   socialNewDay(S);
   regrow(g);
   cropsNewDay(S); mailNewDay(g); const paid = standNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
-  if (!slept && paid) g.bus.emit('toast', `🌙 Le coursier de nuit t'a apporté ${paid.total} $ pour tes ventes à l'étal.`);   // 19/11 : l'étal vend pendant la nuit
+  if (!slept && paid) g.bus.emit('toast', `🌙 Franck, le coursier de nuit, t'a apporté ${paid.total} $ pour tes ventes à l'étal.`);   // 19/11 : l'étal vend pendant la nuit
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);
   if (newSeason) syncForest(S);   // lot 11 : nouveau labyrinthe dans la forêt   // lot 8 : la nature reprend ses droits à chaque saison

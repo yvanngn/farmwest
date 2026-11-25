@@ -1,4 +1,5 @@
 import { signBoard } from './pixfont.js';
+import { SALOON_NAME } from '../systems/saloon.js';
 import { drawDecor, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY } from './decors.js';
 import { folkSprite, CAST } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
@@ -679,7 +680,7 @@ let swing = null;
       R2(px - 1, py - 2, 3, 17, '#5b3a22'); R2(px - 3, py + 14, 7, 2, 'rgba(30,15,5,.3)');
       signBoard(R2, px, py - 6, 'PLACE DE LA CAVALERIE');
     } });
-    if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 112) });   // lot 32 : le saloon
+    if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 112), signBoard((x, y, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x, y, w, h); }, (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T - 40, SALOON_NAME)) });   // lot 32 : le saloon ; 25/11 : son nom, « Baloon », sur une planche sous l'enseigne
     if (scene === 'place') list.push({ z: DUMP_POS.y + .9, d: () => {   // 20/11 : la décharge (benne et tas de ferraille)
       const x = DUMP_POS.x * T, y = DUMP_POS.y * T, R2 = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); };
       R2(0, 13, 32, 3, 'rgba(30,15,5,.3)');

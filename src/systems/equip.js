@@ -17,7 +17,7 @@ export function unequip(g, slot) {
   E(S)[slot] = null; add(g, id, 1); g.bus.emit('sfx', 'ui'); g.bus.emit('inv'); return true;
 }
 // Vitesse de marche : produit des bonus des objets portés.
-export const speedMult = S => Object.values(S.equip || {}).reduce((m, id) => m * ((id && ITEMS[id] && ITEMS[id].speed) || 1), 1);
+export const speedMult = S => Object.values(S.equip || {}).reduce((m, id) => m * ((id && ITEMS[id] && ITEMS[id].speed) || 1), 1) * (S.boost && S.boost.left > 0 ? 1 + S.boost.speed : 1);   // 25/11 : + le coca
 export const wearing = (S, id) => Object.values(S.equip || {}).includes(id);
 // Cadeau pour Yvan : les bottes de vent, une seule fois, équipées d'office.
 export function yvanGift(g) {

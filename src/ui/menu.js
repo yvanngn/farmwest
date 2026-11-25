@@ -40,7 +40,7 @@ import { VEINS } from '../data/nature.js';
 
 const JTABS = { journal: '📝 Activités', quests: '⭐ Quêtes en cours', social: '💞 Liens', histoire: '📖 Histoire' };   // 19/11 : onglets du journal
 const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', poissons: '🐟 Poissons', metiers: '🧑‍🔧 Métiers', forge: 'Forge', social: 'Liens', recettes: '📜 Recettes', reglages: '⚙ Réglages' };   // 20/11 : les réglages (et la sauvegarde) passent dans le menu   // 19/11 : recettes et quêtes ont leur bouton près de l'action
-const TITLES = { recettes: '🛠️ Recettes', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { saloonShop: '🍹 Saloon Baloon', recettes: '🛠️ Recettes', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -56,6 +56,7 @@ export function createMenu(g, opts) {
       return card(`<div class="t">📜 <b>${p.n}</b></div><div>${o.i} ${o.n} : ${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}`).join(' ')}</div><div>${p.price} $ · ${JOBS[p.job].i} ${JOBS[p.job].n}${p.pot ? ' · chaudron 🍲' : ''}</div>${own ? '<small>✅ Déjà appris</small>' : p.soon ? '<button disabled>⏳ Bientôt</button>' : `<button data-pattern="${id}" ${S.money >= p.price ? '' : 'disabled'}>Acheter le patron</button>`}`); }).join('') + '</div>'; };
   const sellBtn = shop => `<p class="row" style="margin:4px 0"><button data-sellto="${shop}">💰 Vendre ici (${SELL_RATE.shop * 100} % du prix)</button></p>`;   // 20/11
   const views = {
+    saloonShop: S => `<p class="info">Les boissons d’Ed : elles rendent de l’énergie. Le coca donne en plus un coup de vitesse (+50 %) pendant 5 minutes.</p>${shopGrid(S, 'saloon')}`,   // 25/11
     igorShop: S => `<p class="info">Patrons et outils du forgeron.</p>${sellBtn('forge')}${patternGrid(S, 'forge')}${shopGrid(S, 'forge')}`,
     bakery: S => `<p class="info">Farine et patrons : le pain se prépare au chaudron.</p>${sellBtn('bakery')}${patternGrid(S, 'bakery')}${shopGrid(S, 'bakery')}`,
     butcher: S => `<p class="info">De la bonne viande pour vos futurs plats.</p>${sellBtn('butcher')}${patternGrid(S, 'butcher')}${shopGrid(S, 'butcher')}`,

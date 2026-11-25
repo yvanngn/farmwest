@@ -3,6 +3,7 @@
 // 5 $ la partie, en 5 manches ; si on gagne plus de manches que lui, on remporte 10 $ (la mise doublée). Logique pure (g.rnd).
 import { FRANCK_JEU } from '../data/npcs.js';
 
+export const SALOON_NAME = 'BALOON';   // 25/11 (l'utilisateur) : le saloon d'Ed s'appelle « Baloon » (le saloon Baloon)
 export const BJ_BET = 5, BJ_WIN = 10, BJ_ROUNDS = 5;
 export const GAME_SEAT = { x: 8, y: 9.4, dir: 1 };          // Franck, assis au sud de la table de jeu (tuiles J)
 export const FRANCK_FROM = 1200, FRANCK_TO = 1410;          // 💡 20 h → 23 h 30, presque tous les soirs

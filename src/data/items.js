@@ -41,6 +41,11 @@ export const ITEMS = {
   // 24/11 (demande de l'utilisateur) : le sucre, donné par Jade quand on attrape Bynou ; avec des baies ou des mûres,
   // une confiture sucrée qui rend un peu plus d'énergie (💡 +60 au lieu de +45).
   sucre: { n: 'Sucre', p: 6, i: '🍬' },
+  // 25/11 (demande de l'utilisateur) : boissons d'Ed au saloon Baloon. Le coca est un peu plus cher mais donne un petit coup
+  // de vitesse (+50 %) pendant 5 minutes réelles de jeu. 💡 prix et énergie.
+  limonade: { n: 'Limonade', p: 5, i: '🍋', buy: 10, eat: { e: 15 } },
+  jus: { n: 'Jus de fruits', p: 7, i: '🧃', buy: 15, eat: { e: 22 } },
+  coca: { n: 'Coca', p: 10, i: '🥤', buy: 20, eat: { e: 15 }, boost: { speed: 0.5, ms: 5 * 60 * 1000 } },
   confiture_baies_sucree: { n: 'Confiture de baies sucrée', p: 40, i: '🍯', eat: { e: 60 } },
   confiture_mures_sucree: { n: 'Confiture de mûres sucrée', p: 45, i: '🍯', eat: { e: 60 } },
   chest: { n: 'Coffre', p: 0, i: '📦', keep: true },             // appris auprès d'Igor ; à poser plus tard

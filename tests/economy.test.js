@@ -194,3 +194,20 @@ test('décharge à 50 % et marchands à 75 % selon leur commerce', () => {
   assert.equal(tileAt('place', DUMP_POS.x, DUMP_POS.y), '&'); assert.equal(UI_TILES['&'], 'dump');
   assert.ok(isSolid('place', DUMP_POS.x, DUMP_POS.y) !== undefined);
 });
+
+// 25/11 (demande de l'utilisateur) : Ed vend limonade, jus et coca au saloon Baloon ; le coca, un peu plus cher, donne +50 %
+// de vitesse pendant 5 minutes réelles de jeu.
+test('25/11 : boissons du saloon, coup de vitesse du coca pendant 5 minutes', async () => {
+  const { SHOPS } = await import('../src/data/shops.js'), { ITEMS } = await import('../src/data/items.js');
+  const { consume, boostTick } = await import('../src/systems/player.js'), { speedMult } = await import('../src/systems/equip.js');
+  const { ED } = await import('../src/data/npcs.js');
+  assert.deepEqual(SHOPS.saloon.sells, ['limonade', 'jus', 'coca']);
+  assert.ok(ED.topics.some(t => t.open === 'saloonShop'), 'on achète en parlant à Ed');
+  for (const k of SHOPS.saloon.sells) assert.ok(ITEMS[k].eat.e > 0, k + ' rend de l’énergie');
+  assert.ok(ITEMS.coca.buy > ITEMS.limonade.buy && ITEMS.coca.buy > ITEMS.jus.buy, 'le coca est un peu plus cher');
+  let t = 0; const { g, S } = makeGame({ state: { inv: { coca: 1 }, energy: 10 }, now: () => t });
+  const v0 = speedMult(S); assert.ok(consume(g, 'coca')); assert.ok(S.energy > 10);
+  assert.equal(speedMult(S), v0 * 1.5, '+50 % de vitesse');
+  boostTick(g, 4 * 60 * 1000); assert.equal(speedMult(S), v0 * 1.5, 'encore actif après 4 minutes');
+  boostTick(g, 61 * 1000); assert.equal(speedMult(S), v0, 'fini après 5 minutes');
+});
