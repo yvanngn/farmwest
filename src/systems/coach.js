@@ -1,0 +1,31 @@
+// 25/11 (niveau 10, demande de l'utilisateur) : la diligence. Un arrêt (panneau) dans chaque grande zone ; à partir du
+// niveau 10, on touche le panneau et on choisit sa destination : on y arrive aussitôt. Logique pure.
+import { levelOf } from './level.js';
+
+export const COACH_LEVEL = 10;
+export const STOPS = {   // panneau de l'arrêt (case) ; on descend juste en dessous
+  rondpoint: { n: 'Place de la cavalerie', x: 17, y: 11 },
+  gare: { n: 'La gare', x: 10, y: 9 },
+  quartier: { n: 'Zone résidentielle', x: 20, y: 10 },
+  foret: { n: 'La forêt', x: 2, y: 12 },   // (dans l'allée d'entrée : le labyrinthe change à chaque saison)
+  montagne: { n: 'La montagne', x: 5, y: 9 },
+  port: { n: 'Le port', x: 5, y: 9 },
+  plage: { n: 'Cabane du pêcheur', x: 20, y: 5 },
+  carriere: { n: 'La carrière', x: 18, y: 14 }
+};
+export const stopAt = (scene, x, y) => { const s = STOPS[scene]; return s && s.x === x && s.y === y ? scene : null; };
+export const coachOpen = S => levelOf(S.pxp || 0) >= COACH_LEVEL;
+// Toucher le panneau : avant le niveau 10, il explique ; ensuite, menu des destinations.
+export function useStop(g, enter) {
+  const S = g.S, here = S.scene;
+  if (!coachOpen(S)) { g.bus.emit('toast', `🐴 Arrêt de diligence. « Service ouvert aux voyageurs confirmés (niveau ${COACH_LEVEL}). »`); return 'closed'; }
+  const dest = Object.keys(STOPS).filter(k => k !== here);
+  g.bus.emit('say', { name: 'Le cocher', color: '#c8a060', lines: ['Où est-ce qu’on va ?'], choices: [...dest.map(k => '🐴 ' + STOPS[k].n), 'Nulle part.'], onChoose: i => dest[i] && travel(g, dest[i], enter) });
+  return 'menu';
+}
+export function travel(g, to, enter) {
+  const s = STOPS[to]; if (!s || !coachOpen(g.S)) return false;
+  enter(g, to, { x: s.x + .5, y: s.y + 1.6 });
+  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', `🐴 La diligence te dépose : ${s.n}.`);
+  return true;
+}

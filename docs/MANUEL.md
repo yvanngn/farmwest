@@ -9,6 +9,9 @@ Le héros arrive en train à Farmwest pour reprendre une cabane abandonnée que 
 - **En solo**, on s'installe sur la **ferme principale**.
 - **À plusieurs**, chaque nouveau joueur est **affecté au hasard** à l'une des 4 fermes encore libres (une ferme par joueur).
 
+## 1 quater. À plusieurs
+Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des boutons d'action : il ouvre une roue d'émojis (👋 😀 😂 😮 😢 😡 ❤️ 👍) ; le dernier, **💬**, permet d'écrire un message (80 caractères). L'émoji ou le message s'affiche 5 secondes dans une bulle au-dessus de ta tête, chez tout le monde.
+
 ## 1 bis. Le personnage
 Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). **Ta partie est liée à ton nom** (sur zedtk.com) : sur un nouveau téléphone, « Nouvelle partie » → « Partie solo » avec le même nom, et ta ferme revient. Deux joueurs ne doivent donc pas prendre le même nom. Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
 
@@ -107,7 +110,8 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
   - **5** : la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
   - **6** : une caisse de plus à l'étal (12 objets en vente au lieu de 10) ;
   - **7** : la lettre d'Igor → quête « La forge d'Igor » : bâtir le **gros four** au fond de sa forge (60 pierres, 30 bois, au marteau), acheter le patron du **pantalon de forgeron** à son comptoir (150 $), le forger (50 pierres, 10 **tissus** : butin rare des monstres). Le pantalon se porte (emplacement 👖 Jambes) et donne **+3 dégâts** ;
-  - ⏳ 8 le musée · 9 l'alchimie (Luna) · 10 la diligence (voir le plan des niveaux).
+  - **10** : la **diligence** : un arrêt (panneau 🐴) place de la cavalerie, à la gare, dans la zone résidentielle, à l'entrée de la forêt, à la montagne, au port, à la cabane du pêcheur et à la carrière ; on touche le panneau et on choisit sa destination ;
+  - ⏳ 8 le musée · 9 l'alchimie (Luna) (voir le plan des niveaux).
 
 ## 12. Habitants et amitié
 - On gagne de l'amitié en **parlant** (une discussion par jour, sauf quête) et en **offrant** (une fois par jour). 10 cœurs ; chaque palier dévoile un peu de leur vie. Les goûts se découvrent en offrant (📜 → Liens).
@@ -127,7 +131,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - **Est** : la forêt (à l'est de la ferme principale, labyrinthe qui change à chaque saison), la longue route vers la montagne (depuis la place), la caverne sombre.
 - **Centre-ville** (à l'ouest du rond-point, entouré par la rivière) : gare à l'ouest ; route vers le rond-point ; route vers la cabane du pêcheur au sud ; la zone portuaire ne s'atteint que par la cabane du pêcheur.
 - **Place du panneau** : calendrier (météo du jour et des 3 suivants, événements) et l'étal.
-- **Diligence** : à l'arrêt place de la cavalerie ; ⏳ débloquée au niveau 10, un arrêt à chaque carrefour.
+- **Diligence** (niveau 10) : arrêts place de la cavalerie, gare, zone résidentielle, forêt, montagne, port, cabane du pêcheur, carrière.
 
 ## 15. Le centre-ville
 Magasin général (graines, manteau), halle du marché, forge d'Igor, charpentier (Harry), marchand d'animaux, boulangerie, boucherie, poissonnerie, magasin d'amélioration, restaurant de Remy, bureau du shérif (Jojo), **saloon Baloon** d'Ed et le **terrain réservé au cabinet vétérinaire** (au sud-est, à côté du restaurant).
