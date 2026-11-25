@@ -9,7 +9,7 @@ import { dayIndex } from './time.js';
 import { levelOf } from './level.js';
 
 export const STAND_CAP = 10;                          // objets en vente au début
-export const STAND_BONUS_LEVEL = 6, STAND_BONUS = 10;  // 25/11 (l'utilisateur) : au niveau 6, une caisse de plus (+10 objets)
+export const STAND_BONUS_LEVEL = 6, STAND_BONUS = 2;   // 25/11 (l'utilisateur) : au niveau 6, une caisse de plus (+2 objets)
 export const standCap = S => STAND_CAP + (levelOf((S && S.pxp) || 0) >= STAND_BONUS_LEVEL ? STAND_BONUS : 0);
 export const OFFERS_PER_DAY = 3, OFFER_MULT = 2.5;    // 💡 offres des habitants : 3 par jour, 2,5 × le prix de base
 export const BUYERS = ['Myst', 'Luna', 'Franck', 'Hailey', 'Manu', 'Igor', 'Ed', 'Suzie', 'Remy', 'Harry', 'Rouky', 'Jojo'];

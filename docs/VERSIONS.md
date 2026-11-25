@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.2** — 2026-11-25 19:43 — Énergie et vitesse de casse selon le niveau ; caisse d'étal +2 ; Suzie à son étal, Hailey reste ; fleurs plus grosses et espacées ; Entrée ne lance plus la partie ; plus de sac à dos ; quête de la cuisine retirée
 - **0.2.1** — 2026-11-25 19:32 — Niveaux 2 à 6 : tisane, premier champ, lettre de Rouky, épée et caverne par Jojo, caisse d'étal
 - **0.2.0** — 2026-11-25 18:50 — Version 0.2.0 : jeu hébergé sur zedtk.com avec son serveur de jeu (WebSocket + PostgreSQL), partie liée au nom du joueur, mise à jour proposée pendant le jeu, nouveaux dessins (saloon, fontaine, Franck, Rouky, Jojo, Golgolas), cabinet vétérinaire de Myst, accord au genre, nouvelle courbe d'XP
 - **0.1.156** — 2026-11-25 18:40 — Partie liée au nom du joueur (même nom sur un autre appareil = même partie) ; quêtes −20 % d'XP, plus d'XP par niveau

@@ -60,7 +60,8 @@ export const QUESTS = {
   },
   // 20/11 : Remy offre le plan du chaudron et apprend à cuisiner (23/11 : dès le lendemain de la fête, avant le four)
   cuisine: {
-    n: 'La cuisine du chef', i: '🍲', main: true, unlock: S => !!S.resto?.knife || !!S.quests?.fete?.done,   // 23/11 : dès le lendemain de la fête
+    n: 'La cuisine du chef', i: '🍲', main: true, unlock: () => false,   // 25/11 (l'utilisateur) : quête peu claire au début → retirée de la liste (Remy donne toujours le plan du chaudron)
+    unlockOld: S => !!S.resto?.knife || !!S.quests?.fete?.done,   // 23/11 : dès le lendemain de la fête
     steps: [
       { id: 'plan', t: 'Passer voir Remy au restaurant : il veut t’apprendre à cuisiner', done: S => (S.recipes || []).includes('chaudron') },
       { id: 'fabriquer', t: 'Fabriquer le chaudron', done: S => (S.inv?.chaudron || 0) > 0 || (S.pots || []).length > 0 },

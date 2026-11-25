@@ -102,7 +102,11 @@ function drawStump(c, x, y, o) {
   R(4, 5, 8, 3, '#d9a870'); R(5, 6, 6, 1, '#b07a48'); R(7, 6, 2, 1, '#8a5a32'); R(4, 7, 1, 6, '#8a5a32'); R(10, 8, 1, 5, '#4a2c18');
   if ((o.d || 0) >= 2) { R(11, 2, 1, 4, '#4f9a3a'); R(12, 2, 2, 1, '#7ac04a'); if (o.d >= 3) { R(9, 1, 2, 1, '#7ac04a'); R(10, 1, 1, 4, '#4f9a3a'); } }
 }
-function drawFlower(c, x, y, col, now) {   // 19/11 : fleurs plus grosses (5 pétales de 2 × 2, cœur, deux feuilles)
+function drawFlower(c, x, y, col, now) {   // 19/11 : fleurs plus grosses (5 pétales de 2 × 2, cœur, deux feuilles) ; 25/11 : × 1,5
+  c.save(); c.translate(x * T + 8, y * T + 15); c.scale(1.5, 1.5); c.translate(-(x * T + 8), -(y * T + 14));
+  drawFlower0(c, x, y, col, now); c.restore();
+}
+function drawFlower0(c, x, y, col, now) {
   const px = x * T + 8, py = y * T + 14, s = Math.round(Math.sin(now / 700 + x * 3 + y) * .8), D = shade(col, .78);
   c.fillStyle = 'rgba(20,30,10,.25)'; c.fillRect(px - 3, py, 7, 2);
   c.fillStyle = '#3f7a28'; c.fillRect(px, py - 7, 1, 7); c.fillStyle = '#64ad3c'; c.fillRect(px - 3, py - 3, 3, 2); c.fillRect(px + 1, py - 4, 3, 2); c.fillStyle = '#3f7a28'; c.fillRect(px - 3, py - 2, 3, 1);
@@ -653,6 +657,7 @@ let swing = null;
     if (SC.shop && SHOP_VENDOR[SC.shop]) { const v = { igor: IGOR, harry: HARRY }[SHOP_VENDOR[SC.shop]]; if (v) list.push({ z: VENDOR_POS.y, d: () => { drawChar(ctx, Math.round(VENDOR_POS.x * T - 6), Math.round(VENDOR_POS.y * T - 19), v.look, 0, 0, now); } }); }   // 20/11 : le vendeur derrière son comptoir
     if (scene === 'ranch' && feteOn(S)) drawFete(ctx, list, S, now);   // 22/11 : la fête d'accueil chez le Maire
     if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { drawChar(ctx, Math.round(SUZIE_STAND.x * T - 6), Math.round(SUZIE_STAND.y * T - 19), SUZIE.look, E ? E.suzieDir : SUZIE_IDLE_DIR, 0, now); } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
+      if (!E && g.haileyStay) { const b = g.haileyStay; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), HAILEY.look, b.dir, 0, now) }); }   // 25/11 : Hailey reste devant l'étal
       if (E && E.buyer) { const b = E.buyer; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), HAILEY.look, b.dir, b.walking ? 1 + ((now / 85 | 0) % 8) : 0, now) }); } }   // 22/11 : Hailey vient acheter un pot   // 20/11 : Suzie à l'étal
     if (scene === 'place') list.push({ z: STAND_POS.y + .9, d: () => {   // 19/11 : l'étal de vente, sur la place du panneau
       const x = STAND_POS.x * T, y = STAND_POS.y * T, R2 = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); }, lots = (S.stand && S.stand.lots) || [];

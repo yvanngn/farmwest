@@ -42,8 +42,8 @@ test('22/11 : la nuit, le coursier apporte l’argent de l’étal, récapitulat
   newDay(g, true); assert.equal(nightTransition(g, 10).paid, null, 'rien vendu : pas de récapitulatif');
 });
 
-test('25/11 : au niveau 6, une caisse de plus à l’étal (+10 objets)', async () => {
+test('25/11 : au niveau 6, une caisse de plus à l’étal (+2 objets)', async () => {
   const { standCap, STAND_BONUS_LEVEL } = await import('../src/systems/stand.js'), { LEVELS } = await import('../src/systems/level.js');
   assert.equal(standCap({ pxp: LEVELS[STAND_BONUS_LEVEL] - 1 }), STAND_CAP);
-  assert.equal(standCap({ pxp: LEVELS[STAND_BONUS_LEVEL] }), STAND_CAP + 10);
+  assert.equal(standCap({ pxp: LEVELS[STAND_BONUS_LEVEL] }), STAND_CAP + 2);
 });

@@ -138,7 +138,7 @@ function wireBus() {
   g.bus.on('toast', t => toast(genre(t, g.S)));   // 23/11 : accord au genre du héros
   g.bus.on('pop', p => g.fx.push({ ...p, life: 1 }));
   g.bus.on('newDay', () => { renderer.initWeather(); audio.play('day'); doSave(false); });
-  g.bus.on('scene', () => { g.enemies.length = 0; });
+  g.bus.on('scene', () => { g.enemies.length = 0; g.haileyStay = null; });   // (Hailey, restée devant l'étal, repart quand on quitte la place)
   g.bus.on('night', n => night.show(n));   // lot 8 : transition de la nuit
   g.bus.on('openChest', c => chestPanel.open(c));
   g.bus.on('showMap', () => { mapView.open(); toast('🗺️ Le plan est toujours là : bouton 🗺️ en haut à droite (ou touche M).'); });
@@ -434,5 +434,5 @@ function loop(now) {
     const i = bs.indexOf(document.activeElement), j = i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length;
     bs[j].focus(); bs[j].scrollIntoView({ block: 'nearest' });
   });
-  document.getElementById('iName')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('bStart')?.click(); } });
+  document.getElementById('iName')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });   // 25/11 (l'utilisateur) : Entrée ferme le clavier ; on lance avec le bouton, après avoir personnalisé
 }

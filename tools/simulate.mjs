@@ -6,7 +6,7 @@
 // --json=fichier.json (toutes les données de la partie, lues par le skill « compte-rendu-equilibrage »).
 import { writeFileSync, readFileSync } from 'node:fs';
 import { CFG } from '../src/config.js';
-import { LEVELS, XP, MAX_LEVEL } from '../src/systems/level.js';
+import { LEVELS, XP, MAX_LEVEL , energyFactor, hitFactor } from '../src/systems/level.js';
 import { energyCost, MINING_GAIN, WOOD_GAIN, NEED, SKILL_MAX } from '../src/data/tools.js';
 import { level as skillOf } from '../src/systems/skills.js';
 import { REPAIRS, REPAIR_STEP } from '../src/data/repairs.js';
@@ -98,7 +98,8 @@ const goal = () => GOALS.find(x => !S.done[x.id]);
 function simulateDay() {
   let jams = 0, cooked = 0, t = S.day === 1 ? DAY_S - P.introS : DAY_S, e = 100, ended = 'temps', why = {}, didQuarry = false, toTown = false;
   S.today = S.day === 1 ? P.introS : 0;
-  const spend = (s, en = 0) => { if (s > t || en > e + 1e-9) return false; t -= s; e -= en; S.today += s; return true; };
+  const fe = energyFactor({ pxp: S.xp }), fh = hitFactor({ pxp: S.xp });   // 25/11 : effort moins coûteux et coups plus rapides selon le niveau
+  const spend = (s, en = 0) => { en *= fe; if (s > t || en > e + 1e-9) return false; t -= s; e -= en; S.today += s; return true; };
   // 24/11 : XP des premières quêtes (Premiers pas : tente, pioche, hache ; étal de Suzie ; fête d'accueil ; cuisine du chef)
   if (S.day === 1) { gain(4 * XP.step); gain(XP.step); gain(3 * XP.step + XP.fete); }   // tente, pioche, hache, Suzie · 1re vente posée · fête (3 étapes + quête)
   if (S.day === 2) { gain(XP.step); gain(XP.step + XP.questMain); gain(XP.step); }       // nuit dormie · 1re vente faite (étal fini) · plan du chaudron
@@ -131,7 +132,7 @@ function simulateDay() {
     const needW = Math.max(0, G.wood - S.wood), needS = Math.max(0, G.stone - S.stone);
     if (!needW && !needS) {
       const hits = G.repair ? Math.ceil(Math.max(G.wood, G.stone) / REPAIR_STEP) : 1;
-      if (!spend(hits * HIT_S + (G.town ? P.tripTown / 2 : 0), G.repair ? hits * REPAIR_ENERGY : 0)) break;
+      if (!spend(hits * HIT_S * fh + (G.town ? P.tripTown / 2 : 0), G.repair ? hits * REPAIR_ENERGY : 0)) break;
       S.wood -= G.wood; S.stone -= G.stone; S.money -= G.money || 0; spent.plans += G.money || 0; if (G.town) toTown = true;
       gain(G.xp || 0); if (G.then) G.then(); ms(G.id, G.n); continue;
     }
@@ -139,14 +140,14 @@ function simulateDay() {
     if (!(wantStone ? mine() : chop())) break;
   }
   // --- la forêt : l'arbre tombé, dès que le niveau de bûcheron suffit ---
-  if (!S.forest && can(NEED.forestTree) && spend(Math.ceil(FOREST_TREE_HP) * HIT_S + 20, FOREST_TREE_HP * E1)) { S.forest = true; S.forestTrees = ARBRES_FORET; S.wood += 12; gainSk('wood', FOREST_TREE_HP * WOOD_GAIN.blocker); ms('foret', 'Forêt ouverte (arbre tombé abattu)'); }
+  if (!S.forest && can(NEED.forestTree) && spend(Math.ceil(FOREST_TREE_HP) * HIT_S * fh + 20, FOREST_TREE_HP * E1)) { S.forest = true; S.forestTrees = ARBRES_FORET; S.wood += 12; gainSk('wood', FOREST_TREE_HP * WOOD_GAIN.blocker); ms('foret', 'Forêt ouverte (arbre tombé abattu)'); }
   function mine(free) {   // un caillou, un filon ou un gros caillou de la carrière
     if (!didQuarry) { if (!spend(P.tripQuarry)) return false; didQuarry = true; }
     const vi = S.veins.findIndex(v => can(['mining', NEED.vein[v]]));
     let kind = vi >= 0 && (free || S.rocks <= 0) ? 'vein' : S.rocks > 0 ? 'rock' : can(NEED.boulder) && S.boulders > 0 ? 'boulder' : vi >= 0 ? 'vein' : null;
     if (!kind) { why.cailloux = 1; return free ? false : chop(); }
     const hp = kind === 'vein' ? VEIN_HP : kind === 'boulder' ? BORDER_HP : ROCK_HPS.rock;
-    if (!spend(hp * HIT_S + P.walkRock, hp * E1)) { ended = e < hp * E1 ? 'énergie' : 'temps'; return false; }
+    if (!spend(hp * HIT_S * fh + P.walkRock, hp * E1)) { ended = e < hp * E1 ? 'énergie' : 'temps'; return false; }
     gainSk('mining', hp * MINING_GAIN.hit);
     if (kind === 'vein') { const v = S.veins.splice(vi, 1)[0]; stockAdd(VEINS[v].ore, (VEIN_ORE[0] + VEIN_ORE[1]) / 2); S.stone += 1; gainSk('mining', 15); gain(XP.small); ms('ore_' + v, `Premier ${VEINS[v].n.toLowerCase()} cassé`); }
     else if (kind === 'boulder') { S.boulders--; S.stone += (BORDER_STONES[0] + BORDER_STONES[1]) / 2; gainSk('mining', MINING_GAIN.boulder); gain(2 * XP.small); }
@@ -157,7 +158,7 @@ function simulateDay() {
     const pool = S.trees > 0 ? 'trees' : S.forest && S.forestTrees > 0 ? 'forestTrees' : null;
     if (!pool) { why.arbres = 1; return false; }
     const hits = TREE_HP + STUMP_HP;
-    if (!spend(hits * HIT_S + P.walkTree, hits * E1)) { ended = e < hits * E1 ? 'énergie' : 'temps'; return false; }
+    if (!spend(hits * HIT_S * fh + P.walkTree, hits * E1)) { ended = e < hits * E1 ? 'énergie' : 'temps'; return false; }
     S[pool]--; S.wood += woodPerTree + woodPerStump; gain(XP.small); gainSk('wood', hits * WOOD_GAIN.hit + WOOD_GAIN.tree + WOOD_GAIN.stump);
     S.regrow.push({ pool, day: S.day + STUMP_DAYS + TREE_GROW_DAYS });
     return true;

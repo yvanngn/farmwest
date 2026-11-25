@@ -11,7 +11,8 @@ export const SUZIE_STAND = { x: STAND_POS.x + 2.6, y: STAND_POS.y + 1.3 };
 export const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT = { x: STAND_POS.x + 1, y: STAND_POS.y + 2.2 }, BUYER_TO = { x: STAND_POS.x + 12, y: STAND_POS.y + 2.6 };
 export const BUYER_SPEED = 2.4;   // cases par seconde
 export const SUZIE_IDLE_DIR = 1;   // 24/11 : hors scène, Suzie est de dos, tournée vers son étal (debout, sans marcher)
-export const suzieAtStand = S => !(S.stand && S.stand.log && S.stand.log.length) || !(S.quests && S.quests.etal && S.quests.etal.fin);
+export const SUZIE_DAY = [420, 1140];   // 7 h – 19 h
+export const suzieAtStand = S => (S.minute ?? 600) >= SUZIE_DAY[0] && (S.minute ?? 600) < SUZIE_DAY[1];   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
 const sayAs = (g, who, lines, onEnd) => g.bus.emit('say', { name: who.name, color: who.color, voice: who.voice, lines, onEnd });
 
 // Tourne Suzie vers le héros (0 bas, 1 haut, 2 gauche, 3 droite).
@@ -66,8 +67,8 @@ export function etalSceneTick(g, dt) {
     sayAs(g, SUZIE, SUZIE.etal, () => then('depart'));
     return 'voit';
   }
-  if (E.step === 'depart') {   // à la fin, Hailey s'en va avec son pot, puis l'étal s'ouvre
-    if (E.buyer && !walk(E.buyer, BUYER_TO, dt)) return 'depart';
+  if (E.step === 'depart') {   // 25/11 (l'utilisateur) : Hailey reste là avec son pot (plus de longue sortie), l'étal s'ouvre
+    if (E.buyer) g.haileyStay = { x: E.buyer.x, y: E.buyer.y, dir: 0 };
     E.buyer = null; endEtalScene(g, true); return 'depart';
   }
   return E.step;

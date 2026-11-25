@@ -140,6 +140,7 @@ const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 2
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
+  if (n.id === 'suzie' && S.minute >= 420 && S.minute < 1140) { n.scene = 'none'; return; }   // 25/11 : le jour, Suzie est à son étal (dessinée sur la place)
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable
     const w = n.worker, day = S.minute >= w.from && S.minute < w.to, off = !n.napping && (routineDay(S) - 1) % 7 >= 5;

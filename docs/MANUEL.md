@@ -27,7 +27,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 ## 3. Une journée
 - Une journée dure **environ 15 minutes** (6 h → 1 h du matin). La nuit tombe à 18 h.
 - Un mois (une saison) dure **30 jours** ; la semaine va du **lundi au dimanche**. Le week-end, les habitants se promènent en ville ou à la plage.
-- **Énergie** : chaque coup d'outil en coûte. On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi un peu de vie.
+- **Énergie** : chaque coup d'outil en coûte. Plus ton niveau monte, moins chaque effort coûte (−3 % par niveau, jusqu'à −30 %) et plus tu casses vite (−2 % de temps entre deux coups par niveau, jusqu'à −20 %). On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi un peu de vie.
 - **Pas couché à 1 h** : réveil à la clinique, et Hailey se fait payer.
 - **La nuit** : rêve ou prémonition, énergie qui remonte, sauvegarde automatique ; **Franck, le coursier de nuit**, apporte l'argent des ventes de l'étal.
 
@@ -84,12 +84,12 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - **Animaux** (marchand d'animaux) : poule (œufs), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
 
 ## 8. Vendre
-- **L'étal** (place du panneau, façon Hay Day) : tout finit par se vendre ; **le prix ne décide que du délai** (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante. 10 objets en vente à la fois au début.
+- **L'étal** (place du panneau, façon Hay Day ; Suzie y tient son stand de 7 h à 19 h) : tout finit par se vendre ; **le prix ne décide que du délai** (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante. 10 objets en vente à la fois au début.
 - L'argent arrive **la nuit**, avec Franck. Les habitants y vendent aussi quelques objets, assez cher.
 - Les **marchands** du centre-ville rachètent tout de suite ce qui correspond à leur commerce, à **20 %** du prix. Il n'y a plus de décharge.
 
 ## 9. Fabriquer et cuisiner
-- **Chaudron** : dès le jour 2, Remy (restaurant) donne le plan (10 pierres + 5 bois). On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on découvre le plat (façon Breath of the Wild). 4 baies ou 3 mûres → confiture (+45 ⚡) ; avec 1 sucre → confiture sucrée (+60 ⚡). Chaque plat découvert va dans 📜 Recettes.
+- **Chaudron** : dès le jour 2, en allant voir Remy au restaurant, il donne le plan (10 pierres + 5 bois) (plus de quête dédiée depuis le 25/11). On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on découvre le plat (façon Breath of the Wild). 4 baies ou 3 mûres → confiture (+45 ⚡) ; avec 1 sucre → confiture sucrée (+60 ⚡). Chaque plat découvert va dans 📜 Recettes.
 - **Établi** de la cabane : objets. Les recettes se débloquent selon le niveau ; au niveau 3, un courrier annonce le patron de la tisane (magasin général).
 - **Métiers** (10 niveaux) : Forgeron, Alchimiste, Couturier, Joaillier, Cuisinier, Charpentier.
 
@@ -105,7 +105,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
   - **3** : les graines de blé et la quête « Le premier champ » (elle dit d'abord où trouver la pelle et la faucille : dans la grange) ;
   - **4** : la lettre de Rouky, qui t'invite à la cabane du pêcheur (avant, il ne parle pas de sa canne) ;
   - **5** : la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
-  - **6** : une caisse de plus à l'étal (20 objets en vente au lieu de 10) ;
+  - **6** : une caisse de plus à l'étal (12 objets en vente au lieu de 10) ;
   - ⏳ 7 la forge d'Igor · 8 le musée · 9 l'alchimie · 10 la diligence (voir le plan des niveaux).
 
 ## 12. Habitants et amitié
@@ -114,7 +114,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
 
 ## 13. Quêtes
-- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « La cuisine du chef » · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne).
+- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne).
 - **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet vétérinaire de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 1 200 bois + 600 pierres, puis l'annoncer à Myst).
 - **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
 

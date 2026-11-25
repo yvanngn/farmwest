@@ -34,14 +34,14 @@ test('25/11 : prix libre de × 0,25 à × 3,5 ; moins cher → plus vite ; × 3,
 
 test('20/11 : Remy offre le plan du chaudron une fois le four réparé', () => {
   const { g, S } = makeGame({ state: { resto: { asked: true, oven: true, knife: true }, recipes: [] } });
-  assert.equal(questVisible(S, 'cuisine'), true); assert.equal(questProgress(S, 'cuisine').cur, 0);
+  assert.equal(questVisible(S, 'cuisine'), false, '25/11 : retirée de la liste'); assert.equal(questProgress(S, 'cuisine').cur, 0);
   assert.equal(cuistotTalk(g, CUISTOT), true); assert.ok(S.recipes.includes('chaudron'));
   assert.equal(questProgress(S, 'cuisine').cur, 1);
   assert.equal(cuistotTalk(g, CUISTOT), false, 'une seule fois');
 });
 
 // 22/11 : Hailey est à côté de Suzie dès le début de la scène, et s'en va seulement à la fin.
-test('étal : Hailey là dès le début, partie à la fin', async () => {
+test('étal : Hailey là dès le début ; 25/11 : elle reste devant l’étal à la fin', async () => {
   const { makeGame } = await import('./helpers.js').catch(() => ({}));
   const { startEtalScene, etalSceneTick: tick, BUYER_AT } = await import('../src/systems/etal.js');
   const bus = { h: {}, on(e, f) { (this.h[e] ||= []).push(f); }, emit(e, x) { (this.h[e] || []).forEach(f => f(x)); } };
@@ -49,8 +49,8 @@ test('étal : Hailey là dès le début, partie à la fin', async () => {
   const g = { S: { scene: 'place', x: 10, y: 5, inv: {}, quests: {} }, bus, player: {} };
   const E = startEtalScene(g); assert.deepEqual([E.buyer.x, E.buyer.y], [BUYER_AT.x, BUYER_AT.y]);
   let seenLeaving = false;
-  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); if (g.etalScene && g.etalScene.step === 'depart') { seenLeaving = true; assert.equal(said.filter(d => !d.done).length, 0); } const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } if (g.etalScene && g.etalScene.step !== 'depart') assert.ok(g.etalScene.buyer, 'Hailey reste jusqu’à la fin'); }
-  assert.ok(seenLeaving); assert.equal(g.etalScene, null);
+  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); if (g.etalScene && g.etalScene.step === 'voit') seenLeaving = true; const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } if (g.etalScene && g.etalScene.step !== 'depart') assert.ok(g.etalScene.buyer, 'Hailey reste jusqu’à la fin'); }
+  assert.ok(seenLeaving); assert.equal(g.etalScene, null); assert.ok(g.haileyStay, 'Hailey reste là');
 });
 
 test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzie de dos face à l’étal', async () => {

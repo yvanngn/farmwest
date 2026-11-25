@@ -1,3 +1,4 @@
+import { hitFactor } from '../systems/level.js';
 import { CFG } from '../config.js';
 // Paliers d'outils et niveaux de minage.
 export const TIER_NAMES = ['', 'Base', 'Cuivre', 'Fer', 'Or', 'Iridium'];
@@ -15,7 +16,7 @@ export const MIN_PICK = { rock: 1, rock_big: 1, boulder: 2 };
 export const energyCost = tier => (tier >= 3 ? 0.4 : 0.65);   // 19/11 : un peu plus fatigant (0,5 → 0,65 ; 0,3 → 0,4 dès le fer)
 // Un coup de hache ou de pioche à la fois : on attend la fin du geste (CFG.HIT_MS) avant le suivant.
 export function hitReady(g) {
-  const ms = CFG.HIT_MS, t = g.now();
+  const ms = CFG.HIT_MS * hitFactor(g.S || {}), t = g.now();   // 25/11 : un peu plus rapide quand le niveau monte
   if (ms && g.lastHit != null && t - g.lastHit < ms) return false;
   g.lastHit = t; return true;
 }
