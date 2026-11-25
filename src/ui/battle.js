@@ -39,22 +39,48 @@ export function createBattleUI(g, audio) {
     if (k === 'tech') return act({ act: 'tech', tech: v });
     if (k === 'item') return act({ act: 'item', item: v });
   });
+  // 26/11 (demande de l'utilisateur) : animations de coups. Le héros s'élance, un éclair de coup sur la cible, les dégâts
+  // s'envolent ; quand l'ennemi frappe, le héros recule en rouge et l'écran tremble.
+  let fx = [];
+  const FX_MS = 650, foeXY = i => [(6.6 + (i % 2) * 1.6) * 16 + 8, (3.3 + i * 0.95) * 16 + 10];
+  g.bus.on('battleFx', e => { fx.push({ ...e, t0: performance.now() }); if (fx.length > 8) fx.shift(); });
+  function drawFx(now) {
+    fx = fx.filter(e => now - e.t0 < FX_MS);
+    for (const e of fx) {
+      const k = (now - e.t0) / FX_MS, [fx0, fy0] = e.kind === 'heroHit' ? foeXY(Math.max(0, e.foe)) : [32, 40];
+      if (k < .45) {   // éclair de coup : étoile blanche puis jaune
+        const r = 3 + k * 22, a = 1 - k / .45; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = e.kind === 'heroHit' ? (e.crit ? '#ffd640' : '#fff') : (e.parry ? '#8ac8ff' : '#ff5a4a'); ctx.lineWidth = 2;
+        ctx.beginPath(); for (let j = 0; j < 6; j++) { const an = j * Math.PI / 3 + .3; ctx.moveTo(fx0 + Math.cos(an) * r * .35, fy0 + Math.sin(an) * r * .35); ctx.lineTo(fx0 + Math.cos(an) * r, fy0 + Math.sin(an) * r); } ctx.stroke();
+        if (e.kind === 'heroHit') { ctx.beginPath(); ctx.arc(fx0 - 4, fy0 - 2, 9 + k * 8, -1.2, .6); ctx.stroke(); }   // trait de la lame
+        ctx.restore();
+      }
+      if (e.dmg) {   // le chiffre des dégâts s'envole
+        ctx.save(); ctx.globalAlpha = Math.min(1, 2.2 - 2 * k); ctx.font = `bold ${e.crit ? 11 : 9}px sans-serif`; ctx.textAlign = 'center';
+        const tx = fx0 + 6, ty = fy0 - 10 - k * 14, txt = (e.parry ? '🛡️' : '') + '−' + e.dmg;
+        ctx.lineWidth = 3; ctx.strokeStyle = '#2a1a10'; ctx.strokeText(txt, tx, ty); ctx.fillStyle = e.kind === 'heroHit' ? (e.crit ? '#ffd640' : '#fff') : '#ff6a5a'; ctx.fillText(txt, tx, ty); ctx.restore();
+      }
+    }
+  }
+  const fxOf = (kind, now) => fx.filter(e => e.kind === kind).map(e => (now - e.t0) / FX_MS).find(k => k < 1);
   function draw(now) {
     const B = g.battle; if (!B) return;
     const c = BG[B.scene] || ['#5a7a3a', '#7aa04a', '#6a9040'];
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = c[0]; ctx.fillRect(0, 0, 320, 60); ctx.fillStyle = c[1]; ctx.fillRect(0, 60, 320, 90);
     for (let k = 0; k < 40; k++) { ctx.fillStyle = c[2]; ctx.fillRect((k * 53) % 320, 66 + (k * 29) % 80, 3, 2); }
-    ctx.setTransform(2, 0, 0, 2, 0, 0);   // personnages ×2
-    const hb = B.over === 'lose' ? 4 : 0;
-    drawChar(ctx, 26, 36 + hb, g.S.look, 3, B.turn ? 0 : ((now / 200) | 0) % 4, now);
+    const hk = fxOf('heroHit', now), fk = fxOf('foeHit', now), shake = fk != null && fk < .3 ? Math.sin(now / 18) * 2.5 * (1 - fk / .3) : 0;
+    ctx.setTransform(2, 0, 0, 2, shake * 2, 0);   // personnages ×2 (l'écran tremble quand on est touché)
+    const hb = B.over === 'lose' ? 4 : 0, lunge = hk != null ? Math.sin(Math.min(1, hk / .5) * Math.PI) * 22 : 0, recoil = fk != null ? -Math.sin(Math.min(1, fk / .4) * Math.PI) * 5 : 0;
+    drawChar(ctx, 26 + lunge + recoil, 36 + hb, g.S.look, 3, B.turn ? 0 : ((now / 200) | 0) % 4, now);
+    if (fk != null && fk < .35) { ctx.save(); ctx.globalAlpha = .35 * (1 - fk / .35); ctx.fillStyle = '#ff3a28'; ctx.beginPath(); ctx.ellipse(32, 44, 10, 14, 0, 0, 7); ctx.fill(); ctx.restore(); }   // halo rouge sur le héros
     const alive = B.foes; alive.forEach((f, i) => {
       if (f.hp <= 0) return;
-      const x = 6.6 + (i % 2) * 1.6, y = 3.3 + i * 0.95, hit = f.hurt > 0;
+      const hitShake = f.hurt > .6 ? Math.sin(now / 25) * .12 : 0, x = 6.6 + (i % 2) * 1.6 + hitShake, y = 3.3 + i * 0.95, hit = f.hurt > 0;
       if (f.hurt > 0) f.hurt -= .05; if (f.anim > 0) f.anim -= .05;
-      if (f.type === 'duel') { drawChar(ctx, (x - (f.anim > 0 ? .4 : 0)) * 16, y * 16 + 4, f.look || g.S.look, 2, ((now / 200) | 0) % 4, now); return; }   // 25/11 : duel
-      drawMob(ctx, { type: f.type, x: x - (f.anim > 0 ? .4 : 0), y, hit }, now);
+      if (f.type === 'duel') { drawChar(ctx, (x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0)) * 16, y * 16 + 4, f.look || g.S.look, 2, ((now / 200) | 0) % 4, now); return; }   // 25/11 : duel
+      drawMob(ctx, { type: f.type, x: x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0), y, hit }, now);
     });
+    drawFx(now);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     // HUD
     const S = g.S; $('#btName').textContent = S.name;

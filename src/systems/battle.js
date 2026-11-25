@@ -66,11 +66,11 @@ function foeHit(g, f) {
   const al = Object.entries(B.allies || {}).filter(([, a]) => !a.down), n = al.length + 1, pick = n > 1 ? (g.rnd() * n | 0) : 0;
   if (pick > 0) {   // 30c : un allié est visé
     const [, a] = al[pick - 1], dmg = Math.max(1, Math.round((M.atk || 8) * roll(g) * (a.defend ? 0.5 : 1)));
-    a.hp = Math.max(0, a.hp - dmg); f.anim = 1; say(B, `${f.n} frappe ${a.name} : −${dmg} ❤️`); if (a.hp <= 0) { a.down = true; say(B, `💫 ${a.name} s’effondre…`); }
+    a.hp = Math.max(0, a.hp - dmg); f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: B.foes.indexOf(f), ally: true, dmg }); say(B, `${f.n} frappe ${a.name} : −${dmg} ❤️`); if (a.hp <= 0) { a.down = true; say(B, `💫 ${a.name} s’effondre…`); }
     g.bus.emit('battle', 'hit'); return;
   }
   const dmg = Math.max(1, Math.round((M.atk || 8) * roll(g) * (B.hero.defend ? 0.5 : 1)));
-  S.hp = Math.max(0, S.hp - dmg); f.anim = 1;
+  S.hp = Math.max(0, S.hp - dmg); f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: B.foes.indexOf(f), dmg, parry: !!B.hero.defend });   // 26/11 : animation
   say(B, `${f.n} frappe : −${dmg} ❤️${B.hero.defend ? ' (paré)' : ''}`);
   g.bus.emit('sfx', 'hurt'); g.bus.emit('battle', 'hit');
   if (S.hp <= 0) lose(g);
@@ -111,7 +111,7 @@ export function heroAct(g, a) {
 
 function hitFoe(g, f, base, icon) {
   const B = g.battle, crit = g.rnd() < CRIT_P, dmg = Math.max(1, Math.round(base * roll(g) * (crit ? CRIT_MULT : 1)));
-  f.hp = Math.max(0, f.hp - dmg); f.hurt = 1;
+  f.hp = Math.max(0, f.hp - dmg); f.hurt = 1; g.bus.emit('battleFx', { kind: 'heroHit', foe: B.foes.indexOf(f), dmg, crit, icon });   // 26/11 : animation
   say(B, `${icon} ${f.n} : −${dmg}${crit ? ' 💥 Critique !' : ''}${f.hp <= 0 ? ' — vaincu !' : ''}`);
   g.bus.emit('sfx', 'hit');
 }

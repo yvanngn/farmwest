@@ -22,6 +22,7 @@ export function regionPos(S) {
   const p = REGION_POS[S.scene];
   if (p) return { x: p[0] + .5, y: p[1] + .5 };
   const l = FARM_LOTS[/^farm:\d$/.test(S.scene || '') ? +S.scene.slice(5) : S.farmLot || 0] || FARM_LOTS[0], R = FARM_RECT(l);   // la ferme et ses intérieurs (maison, grange…)
+  if (S.x != null && /^farm(:\d)?$/.test(S.scene || 'farm')) return { x: R.x + R.w * Math.min(1, Math.max(0, S.x / 48)), y: R.y + R.h * Math.min(1, Math.max(0, S.y / 36)) };   // 26/11 : sur la ferme, le point suit la position réelle
   return { x: R.x + R.w / 2, y: R.y + R.h / 2 };
 }
 export const LABELS = [

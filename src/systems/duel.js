@@ -34,7 +34,7 @@ export function duelAct(g, a) {
   const B = g.battle, S = g.S, f = B.foes[0], peer = B.duel.peer;
   if (a.act === 'attack' || a.act === 'tech') {
     const T = a.act === 'tech' && TECHS[a.tech];
-    send(g, { act: 'hit', to: peer, tech: T ? a.tech : null }); log(B, `${T ? T.i : '⚔️'} Tu frappes ${f.n} !`); f.hurt = 1;
+    send(g, { act: 'hit', to: peer, tech: T ? a.tech : null }); log(B, `${T ? T.i : '⚔️'} Tu frappes ${f.n} !`); f.hurt = 1; g.bus.emit('battleFx', { kind: 'heroHit', foe: 0, icon: T ? T.i : '⚔️' });
   } else if (a.act === 'defend') send(g, { act: 'hp', to: peer, hp: S.hp });
   else if (a.act === 'flee') { send(g, { act: 'flee', to: peer }); log(B, '🏳️ Tu abandonnes le duel.'); B.over = 'fled'; g.bus.emit('battle', 'fled'); }
   else send(g, { act: 'hp', to: peer, hp: S.hp });
@@ -61,7 +61,7 @@ export function onDuel(g, p) {
     if (p.tech && (!T || D.cd[p.tech] > 0)) return false;   // technique inconnue ou pas rechargée : ignorée
     if (T) D.cd[p.tech] = TECH_CD; D.lastHit = now;
     const crit = g.rnd() < CRIT_P, dmg = Math.max(1, Math.round(DUEL_ATK * (T ? T.mult : 1) * (0.85 + g.rnd() * 0.3) * (crit ? CRIT_MULT : 1) * (B.hero.defend ? 0.5 : 1)));
-    S.hp = Math.max(0, S.hp - dmg); f.anim = 1; log(B, `${f.n} frappe : −${dmg} ❤️${crit ? ' 💥 Critique !' : ''}${B.hero.defend ? ' (paré)' : ''}`);
+    S.hp = Math.max(0, S.hp - dmg); f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: 0, dmg, crit, parry: !!B.hero.defend }); log(B, `${f.n} frappe : −${dmg} ❤️${crit ? ' 💥 Critique !' : ''}${B.hero.defend ? ' (paré)' : ''}`);
     g.bus.emit('sfx', 'hurt'); g.bus.emit('battle', 'hit');
     send(g, { act: 'hp', to: p.from, hp: S.hp });
     if (S.hp <= 0) { log(B, '💫 Tu as perdu le duel !'); B.over = 'lose'; send(g, { act: 'ko', to: p.from }); g.bus.emit('battle', 'lose'); }

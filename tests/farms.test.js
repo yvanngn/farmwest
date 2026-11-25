@@ -12,12 +12,12 @@ test('19/11 : nouvelle disposition des fermes (principale au nord de la place, 3
   assert.equal(isSolid(S, 0, 18), false, 'passage dans la falaise à l’ouest (au milieu)');
   assert.equal(act(g, 0, 18), 'door'); assert.equal(S.scene, 'farm:2');
   assert.equal(act(g, 15, 0), 'door'); assert.equal(S.scene, 'farm:3');
-  assert.equal(act(g, 29, 9), 'door'); assert.equal(S.scene, 'carriere', 'à l’est de la ferme du Nord-Ouest : la carrière');
+  assert.equal(act(g, 47, 18), 'door'); assert.equal(S.scene, 'carriere', 'à l’est de la ferme du Nord-Ouest : la carrière (26/11 : ferme voisine en 48 × 36)');
   assert.equal(act(g, QUARRY_DOOR_S, QUARRY_H - 1), 'door'); assert.equal(S.scene, 'farm', 'au sud de la carrière : ma ferme');
-  S.scene = 'farm:2'; assert.equal(act(g, 15, 21), 'door'); assert.equal(S.scene, 'farm:1');
-  assert.equal(act(g, 29, 9), 'door'); assert.equal(S.scene, 'place');
+  S.scene = 'farm:2'; assert.equal(act(g, 16, 35), 'door'); assert.equal(S.scene, 'farm:1');
+  assert.equal(act(g, 47, 18), 'door'); assert.equal(S.scene, 'place');
   assert.equal(act(g, 0, 8), 'door'); assert.equal(S.scene, 'farm:1');
-  S.scene = 'farm:1'; act(g, 0, 9); assert.equal(S.scene, 'farm:1', 'pas de sortie à l’ouest');
+  S.scene = 'farm:1'; act(g, 0, 18); assert.equal(S.scene, 'farm:1', 'pas de sortie à l’ouest');
   setFarmLot(1); S.farmLot = 1; S.scene = 'farm'; assert.equal(isSolid(S, 0, 18), true, 'ferme du Sud-Ouest : falaise à l’ouest');
   setFarmLot(0);
 });
@@ -50,4 +50,15 @@ test('25/11 : en multijoueur, ferme tirée au hasard parmi les libres ; en solo,
   const { g } = makeGame({ rnd: seq(0.9) }); g.S.game = { mode: 'multi' }; g.others = { a: { farmLot: 0, name: 'A' } };
   const lot = homeLot(g); assert.notEqual(lot, 0, 'jamais une ferme prise'); assert.equal(lot, 3, 'tirage : la dernière des fermes libres (1, 2, 3) avec 0,9');
   g.rnd = seq(0); assert.equal(homeLot(g), 1);
+});
+
+// 26/11 (bug du multijoueur) : la ferme d'un voisin a la même taille et la même forme que chez son propriétaire : les deux
+// joueurs sont aux mêmes coordonnées et se voient.
+test('26/11 : ferme d’un voisin = même forme que chez lui (48 × 36, mêmes sorties, même arrivée)', async () => {
+  const { SCENES, LAYOUTS } = await import('../src/world/scenes.js'), { arrival } = await import('../src/systems/farms.js');
+  const { CFG } = await import('../src/config.js');
+  for (const l of [0, 1, 2, 3]) { assert.equal(SCENES['farm:' + l].W, CFG.W); assert.equal(SCENES['farm:' + l].H, CFG.H); assert.equal(LAYOUTS['farm:' + l].length, CFG.H); }
+  const own = { farmLot: 2 }, visitor = { farmLot: 0 };
+  for (const d of ['N', 'S', 'E', 'W']) assert.deepEqual(arrival(own, 2, d), arrival(visitor, 2, d), 'même point d’arrivée ' + d);
+  assert.equal(LAYOUTS['farm:2'][24][11], 'w', 'l’étang au même endroit');
 });
