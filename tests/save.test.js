@@ -76,13 +76,13 @@ test('code de partie : tapé n’importe comment, il est reconnu', () => {
   assert.equal(normCode(''), '');
 });
 
-test('rejoindre : appelle la fonction préfixée et explique les erreurs', async () => {
+test('25/11 : rejoindre une partie passe par le serveur de jeu (code normalisé), erreurs transmises', async () => {
   const calls = [];
-  const sb = { rpc: async (fn, args) => { calls.push([fn, args]); return args.p_code === 'FERME-FULL' ? { error: { message: 'Partie complète' } } : { data: [{ game_id: 'g1', code: args.p_code, mode: 'multi', farm_lot: 2, players: 3 }] }; } };
-  const gm = await joinOnlineGame(sb, '7k2q', 'Yvan');
-  assert.deepEqual(calls[0], ['ferme_join_game', { p_code: 'FERME-7K2Q', p_name: 'Yvan' }]);
+  const api = { req: async (fn, args) => { calls.push([fn, args]); if (args.code === 'FERME-FULL') throw new Error('Cette partie est complète (4 joueurs).'); return { id: 'g1', code: args.code, mode: 'multi', lot: 2 }; } };
+  const gm = await joinOnlineGame(api, '7k2q', 'Yvan');
+  assert.deepEqual(calls[0], ['join_game', { code: 'FERME-7K2Q', name: 'Yvan' }]);
   assert.equal(gm.lot, 2); assert.equal(gm.id, 'g1');
-  await assert.rejects(joinOnlineGame(sb, 'full', 'Y'), /complète/);
+  await assert.rejects(joinOnlineGame(api, 'full', 'Y'), /complète/);
 });
 
 test('effacer une partie solo : retirée de la liste, l’autre reste', async () => {
@@ -91,8 +91,8 @@ test('effacer une partie solo : retirée de la liste, l’autre reste', async ()
   upsertIndex(mem, { id: 'a', mode: 'solo' }, 1); upsertIndex(mem, { id: 'b', mode: 'solo' }, 2);
   assert.deepEqual(removeFromIndex(mem, 'a').map(x => x.id), ['b']);
   assert.deepEqual(readIndex(mem).map(x => x.id), ['b']);
-  const calls = []; await deleteOnlineGame({ rpc: async (fn, a) => { calls.push([fn, a]); return { data: null }; } }, 'g9');
-  assert.deepEqual(calls[0], ['ferme_delete_game', { p_game: 'g9' }]);
+  const calls = []; await deleteOnlineGame({ req: async (fn, a) => { calls.push([fn, a]); return true; } }, 'g9');
+  assert.deepEqual(calls[0], ['delete_game', { game: 'g9' }]);
 });
 
 test('version : semver horodaté lisible', async () => {
@@ -122,4 +122,13 @@ test('une partie effacée ne revient pas au rechargement, même si la base en li
   const online = [{ id: 'g1', mode: 'multi', code: 'FERME-AAAA' }, { id: 'g2', mode: 'solo' }];
   assert.deepEqual(visibleGames(mergeGames([], online), readTomb(mem)).map(x => x.id), ['g2']);
   unburyGame(mem, 'g1'); assert.equal(visibleGames(online, readTomb(mem)).length, 2, 'rejointe à nouveau : elle revient');
+});
+
+test('25/11 : adresse du serveur de jeu, à côté du jeu ; jeton d’appareil gardé', async () => {
+  const { serverUrl, deviceToken, TOKEN_KEY } = await import('../src/net/server.js');
+  assert.equal(serverUrl({ protocol: 'https:', href: 'https://zedtk.com/farmwest/' }), 'wss://zedtk.com/farmwest/ws');
+  assert.equal(serverUrl({ protocol: 'http:', href: 'http://179.237.81.198/farmwest/index.html?x=1' }), 'ws://179.237.81.198/farmwest/ws');
+  assert.equal(serverUrl({ protocol: 'file:', href: 'file:///x/play.html' }), null, 'fichier local : hors ligne');
+  const mem = memoryStorage(), t = deviceToken(mem);
+  assert.ok(t.length >= 40); assert.equal(deviceToken(mem), t); assert.equal(mem.getItem(TOKEN_KEY), t);
 });

@@ -1,6 +1,5 @@
 // Parties : solo ou multijoueur (créée avec un code, rejointe avec ce code). Une sauvegarde par joueur et par partie.
 // Index local des parties de cet appareil (pour « Continuer », même hors ligne).
-import { CFG } from '../config.js';
 
 export const IDX = 'ferme_parties';
 export function readIndex(storage) { try { return JSON.parse(storage.getItem(IDX)) || []; } catch { return []; } }
@@ -24,15 +23,10 @@ export function normCode(s) {
 export const gameLabel = x => x.mode === 'multi' ? `👥 Partie à plusieurs · ${x.code || '?'}${x.players ? ` (${x.players} joueur${x.players > 1 ? 's' : ''})` : ''}` : '🧑‍🌾 Partie solo' + (x.name ? ' · ' + x.name : '');
 export const localGame = (now = Date.now()) => ({ id: 'solo-' + now.toString(36), code: null, mode: 'solo', lot: 0, offline: true });
 
-const row = r => ({ id: r.game_id, code: r.code, mode: r.mode, lot: r.farm_lot, players: r.players, at: r.saved_at ? Date.parse(r.saved_at) : 0 });
-async function call(sb, fn, args) {
-  const { data, error } = await sb.rpc(CFG.TABLE + fn, args);
-  if (error) throw new Error(/introuvable/i.test(error.message) ? 'Partie introuvable : vérifie le code.' : /complète/i.test(error.message) ? 'Cette partie est complète (4 joueurs).' : error.message);
-  return data;
-}
-export async function createOnlineGame(sb, mode, name) { return row((await call(sb, 'create_game', { p_mode: mode, p_name: name }))[0]); }
-export async function joinOnlineGame(sb, code, name) { return row((await call(sb, 'join_game', { p_code: normCode(code), p_name: name }))[0]); }
-export async function myOnlineGames(sb) { try { return (await call(sb, 'my_games', {})).map(row); } catch { return []; } }
+// 25/11 : parties gérées par le serveur de jeu (src/net/server.js) ; il renvoie déjà { id, code, mode, lot, players, at }.
+export async function createOnlineGame(api, mode, name) { return api.req('create_game', { mode, name }); }
+export async function joinOnlineGame(api, code, name) { return api.req('join_game', { code: normCode(code), name }); }
+export async function myOnlineGames(api) { try { return await api.req('my_games'); } catch { return []; } }
 
 // Lot 8 : texte de la validation, pour toute suppression de partie (solo ou à plusieurs).
 export const deleteQuestion = gm => gm && gm.mode === 'multi'
@@ -51,4 +45,4 @@ export function readTomb(storage) { try { return new Set(JSON.parse(storage.getI
 export function buryGame(storage, id) { const t = readTomb(storage); t.add(id); try { storage.setItem(TOMB, JSON.stringify([...t].slice(-200))); } catch { /* rien */ } return t; }
 export function unburyGame(storage, id) { const t = readTomb(storage); if (t.delete(id)) try { storage.setItem(TOMB, JSON.stringify([...t])); } catch { /* rien */ } return t; }
 export const visibleGames = (list, tomb) => list.filter(x => !tomb.has(x.id));
-export async function deleteOnlineGame(sb, id) { await call(sb, 'delete_game', { p_game: id }); return true; }
+export async function deleteOnlineGame(api, id) { await api.req('delete_game', { game: id }); return true; }

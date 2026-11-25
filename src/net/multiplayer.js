@@ -1,6 +1,6 @@
 import { bigRock, mergeRockHits } from '../systems/bigrock.js';
 import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js';
-// Multijoueur via Supabase Realtime : Broadcast (positions) + Presence (nom, apparence).
+// Multijoueur : salon de la partie sur le serveur de jeu (positions diffusées + présence : nom, apparence).
 // Rien n'est écrit en base à haute fréquence.
 import { CFG } from '../config.js';
 
@@ -38,37 +38,39 @@ export function lerpOthers(others, dt) {
 
 export const posMessage = (S, frame) => [S.x.toFixed(2), S.y.toFixed(2), S.dir, frame, sceneOut(S.scene, S.farmLot)].join();
 
-// --- Connexion ---
-export function createMultiplayer({ sb, uid, g, world = CFG.WORLD }) {
-  let ch = null, last = 0, lastSent = '', lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
+// --- Connexion (25/11 : salon de la partie sur le serveur de jeu ; avant : Supabase Realtime) ---
+export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
+  let on = false, last = 0, lastSent = '', lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
+  const meta = () => ({ name: g.S.name, look: g.S.look, farmLot: g.S.farmLot || 0, rock: bigRock(g.S).hits });   // chaque joueur annonce son emplacement de ferme
   return {
     join() {
-      if (!sb) return;
-      ch = sb.channel('ferme:' + world, { config: { presence: { key: uid }, broadcast: { self: false } } });
-      ch.on('broadcast', { event: 'pos' }, ({ payload }) => applyPos(g.others, payload, Date.now(), g.S.farmLot || 0));
-      ch.on('broadcast', { event: 'battle' }, ({ payload }) => payload && noteBattle(g, payload.id, payload.st));   // lot 30c : combats des autres joueurs
-      ch.on('broadcast', { event: 'battleJoin' }, ({ payload }) => payload && payload.host === uid && onJoin(g, payload));
-      ch.on('broadcast', { event: 'battleAct' }, ({ payload }) => payload && payload.host === uid && onAllyAct(g, payload));
-      ch.on('broadcast', { event: 'rock' }, ({ payload }) => mergeRockHits(g.S, payload && payload.h));   // lot 29 : coups partagés sur l'énorme rocher
-      ch.on('presence', { event: 'sync' }, () => { const st = ch.presenceState(); applyPresence(g.others, st, uid, Date.now()); for (const k in st) for (const p of st[k]) if (p && p.rock) mergeRockHits(g.S, p.rock); });
-      ch.subscribe(s => { if (s === 'SUBSCRIBED') this.track(); });
+      if (!api || on) return;
+      on = true;
+      api.on('bc', ({ ev, p }) => {
+        if (!p) return;
+        if (ev === 'pos') applyPos(g.others, p, Date.now(), g.S.farmLot || 0);
+        else if (ev === 'battle') noteBattle(g, p.id, p.st);   // lot 30c : combats des autres joueurs
+        else if (ev === 'battleJoin') { if (p.host === uid) onJoin(g, p); }
+        else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
+        else if (ev === 'rock') mergeRockHits(g.S, p.h);   // lot 29 : coups partagés sur l'énorme rocher
+      });
+      api.on('presence', ({ state }) => { lastSent = '';   // quelqu'un arrive : on renvoie sa position (sinon il ne nous voit qu'au premier pas)
+        applyPresence(g.others, state, uid, Date.now()); for (const k in state) for (const m of state[k]) if (m && m.rock) mergeRockHits(g.S, m.rock); });
+      api.joinRoom(world, meta());
     },
-    track() { if (ch) ch.track({ name: g.S.name, look: g.S.look, farmLot: g.S.farmLot || 0, rock: bigRock(g.S).hits }); }, // chaque joueur annonce son emplacement de ferme
+    track() { if (on) api.meta(meta()); },
     tick(now) {
-      if (!ch || now - last < CFG.NET_MS) return;
+      if (!on || now - last < CFG.NET_MS) return;
       last = now;
       const S = g.S, msg = posMessage(S, g.player.walkFrame);
-      if (msg !== lastSent) {
-        lastSent = msg;
-        ch.send({ type: 'broadcast', event: 'pos', payload: { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot) } });
-      }
-      const h = bigRock(S).hits; if (h !== lastRock && now - lastRockT > 2000) { lastRock = h; lastRockT = now; ch.send({ type: 'broadcast', event: 'rock', payload: { id: uid, h } }); }   // ≤ 1 envoi / 2 s, seulement si ça change
+      if (msg !== lastSent) { lastSent = msg; api.bc('pos', { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot) }); }
+      const h = bigRock(S).hits; if (h !== lastRock && now - lastRockT > 2000) { lastRock = h; lastRockT = now; api.bc('rock', { id: uid, h }); }   // ≤ 1 envoi / 2 s, seulement si ça change
       const st = battleState(g);   // lot 30c : l'hôte d'un combat le diffuse (4 fois par seconde au plus), et encore 2 s après la fin
       if (st) btTail = { st, until: now + 2000 }; else if (btTail && now > btTail.until) btTail = null;
-      if (btTail && now - lastBt > 250) { lastBt = now; ch.send({ type: 'broadcast', event: 'battle', payload: { id: uid, st: st || btTail.st } }); }
+      if (btTail && now - lastBt > 250) { lastBt = now; api.bc('battle', { id: uid, st: st || btTail.st }); }
       pruneStale(g.others, Date.now());
     },
-    send(event, payload) { if (ch) ch.send({ type: 'broadcast', event, payload }); },   // lot 30c
-    get online() { return !!ch; }
+    send(event, payload) { if (on) api.bc(event, payload); },   // lot 30c
+    get online() { return on && api.connected; }
   };
 }

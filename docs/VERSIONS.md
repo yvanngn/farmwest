@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.155** — 2026-11-25 18:32 — Serveur de jeu sur le VPS (WebSocket + PostgreSQL) à la place de Supabase
 - **0.1.154** — 2026-11-25 17:09 — Golgolas d'après sa planche Gemini ; déploiement : messages d'erreur clairs
 - **0.1.153** — 2026-11-25 17:05 — Jojo d'après sa planche Gemini
 - **0.1.152** — 2026-11-25 17:02 — Rouky d'après sa planche Gemini

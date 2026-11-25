@@ -13,18 +13,12 @@ export function localAdapter(storage, k = CFG.LSKEY) {
   };
 }
 
-// Sauvegarde en ligne : une ligne par joueur et par partie.
-export function supabaseAdapter(sb, uid, gameId) {
+// Sauvegarde en ligne (serveur de jeu, 25/11) : une ligne par joueur et par partie.
+export function serverAdapter(api, gameId) {
   return {
     name: 'cloud',
-    async read() {
-      const { data, error } = await sb.from(CFG.TABLE + 'saves').select('data').eq('player_id', uid).eq('game_id', gameId).maybeSingle();
-      return error ? null : (data && data.data) || null;
-    },
-    async write(S) {
-      const { error } = await sb.from(CFG.TABLE + 'saves').upsert({ game_id: gameId, player_id: uid, data: S, version: CFG.VERSION, saved_at: new Date().toISOString() });
-      return !error;
-    }
+    async read() { return api.req('save_read', { game: gameId }).catch(() => null); },
+    async write(S) { return api.req('save_write', { game: gameId, data: S, version: CFG.VERSION }).then(() => true, () => false); }
   };
 }
 
