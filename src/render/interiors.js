@@ -1,3 +1,5 @@
+import { COLLECTIONS } from '../data/relics.js';
+import { CASE_X } from '../systems/museum.js';
 // Intérieurs pré-rendus (maison, poulailler, porcherie, bergerie) à partir des plans de world/scenes.js.
 import { CFG } from '../config.js';
 import { LAYOUTS, SCENES } from '../world/scenes.js';
@@ -12,6 +14,7 @@ const THEME = {
   coop: { floor: '#d9c27a', seam: '#b49a52', wall: '#b8452f', wallD: '#93321f', trim: '#f0e6d0', beam: '#5a3a2a' },
   grange: { floor: '#6e5236', seam: '#5a4028', wall: '#7a5a3a', wallD: '#5b3f26', trim: '#4a3220', beam: '#2e2622' },
   franck: { floor: '#8a6a4e', seam: '#6e5238', wall: '#9aa4b0', wallD: '#86909c', trim: '#5a5f6a', beam: '#2e2a30' },
+  musee_int: { floor: '#b8a888', seam: '#a09070', wall: '#e8e0cc', wallD: '#d4cab0', trim: '#6a5a4a', beam: '#3e3a44' },
   luna: { floor: '#c49a6a', seam: '#a07850', wall: '#d8c2e8', wallD: '#bca4d0', trim: '#7a5a8a', beam: '#4a2c3a' },
   pigsty: { floor: '#c9a66a', seam: '#a8854a', wall: '#9a6a3c', wallD: '#7a4e2a', trim: '#c99560', beam: '#4a2c18' },
   clinique: { floor: '#dfe6e4', seam: '#c4cecb', wall: '#eef4f2', wallD: '#d6e2de', trim: '#5aa8a0', beam: '#3a4a48' },
@@ -78,7 +81,8 @@ export function buildInterior(name, S = {}) {
     }
     if (t === 'D') { R(px, py, T, T, '#3b2414'); R(px + 2, py + 2, 12, 12, '#5a3a22'); R(px + 3, py + 8, 10, 1, '#d6b46a'); R(px + 4, py + 10, 8, 4, '#8a3a2a'); }
   }
-  if (name === 'bar') { drawSaloon(R, g); return c; }   // 19/11 : saloon dessiné à part
+  if (name === 'bar') { drawSaloon(R, g); return c; }
+  if (name === 'musee_int') { drawMuseum(R, g, S); return c; }   // 25/11 : niveau 8   // 19/11 : saloon dessiné à part
   // meubles (dessinés après le sol, par blocs)
   const seen = new Set();
   const block = ch => { const pts = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === ch) pts.push([x, y]); return pts; };
@@ -128,6 +132,19 @@ export function buildInterior(name, S = {}) {
     draw[ch](bb);
   }
   return c;
+}
+
+// 25/11 : le musée — quatre vitrines (une par collection) et le comptoir où l'on rapporte les objets volés.
+function drawMuseum(R, g, S) {
+  const t = T, given = (S.museum && S.museum.given) || [];
+  COLLECTIONS.forEach((C, k) => {
+    const x = CASE_X[k][0] * t, y = 2 * t, w = 2 * t;
+    R(x + 1, y + 10, w - 2, 6, '#6a4a32'); R(x + 1, y + 10, w - 2, 2, '#8a6a4a'); R(x + 2, y - 4, w - 4, 15, 'rgba(190,225,240,.45)'); R(x + 2, y - 4, w - 4, 1, '#ffffff');
+    C.items.forEach(([id], i) => { const ok = given.includes(id), cx = x + 6 + (i % 2) * 14, cy = y + (i < 2 ? 1 : 7);
+      R(cx - 3, cy, 7, 4, ok ? ['#f4efe4', '#e8c26a', '#c9c0b0', '#6bb33f'][k] : 'rgba(60,50,40,.35)'); });
+  });
+  R(6 * t, 5 * t + 3, 4 * t, 11, '#6b4226'); R(6 * t, 5 * t + 3, 4 * t, 3, '#c9b28a');   // comptoir
+  R(1 * t + 4, 1 * t + 1, 10, 9, '#8a6a2a'); R(1 * t + 5, 1 * t + 2, 8, 7, '#7aa6c8');   // petit tableau
 }
 
 // 19/11 : intérieur du saloon : scène à rideaux rouges et rampe de lumières, long comptoir et étagère à bouteilles,

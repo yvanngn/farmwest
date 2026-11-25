@@ -103,6 +103,8 @@ export const FLOWERS = [
   [{ id: 'bruyere', n: 'Bruyère', p: 5, c: '#d070b0' }, { id: 'souci', n: 'Souci', p: 9, c: '#f0a020' }, { id: 'colchique', n: 'Colchique', p: 24, c: '#c890e8' }],
   [{ id: 'perce_neige', n: 'Perce-neige', p: 8, c: '#ffffff' }, { id: 'hellebore', n: 'Hellébore', p: 14, c: '#e8b8c8' }, { id: 'edelweiss', n: 'Edelweiss', p: 35, c: '#e8e8d8' }]
 ];
+import { RELICS } from './relics.js';
+for (const [id, r] of Object.entries(RELICS)) ITEMS[id] = { n: r.n, p: 0, i: r.i, relic: true };   // 25/11 : objets volés du musée (niveau 8)
 for (const season of FLOWERS) for (const f of season) ITEMS[f.id] = { n: f.n, p: f.p, i: '🌸', flower: true };
 
 // Minerais des filons (💡 prix) : du cuivre (courant) à l'or (rare).

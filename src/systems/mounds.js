@@ -8,6 +8,7 @@ import { add } from './inventory.js';
 import { useEnergy } from './player.js';
 import { hasTool } from './skills.js';
 import { gainPxp, XP } from './level.js';
+import { rollRelic } from './museum.js';
 
 export const MOUND_ZONES = ['farm', 'foret', 'carriere', 'dedale'];   // 25/11 (l'utilisateur) : la ferme, la forêt, la carrière et la caverne profonde (dédale) ; plus ailleurs
 export const MOUNDS_PER_ZONE = 20;
@@ -61,6 +62,7 @@ export function digMound(g, x, y) {
   if (!useEnergy(g, 1)) return 'tired';
   delete S.mounds[sc].at[key(x, y)];
   g.bus.emit('swing', 'shovel'); g.bus.emit('sfx', 'plant');
+  const relic = rollRelic(g); if (relic) { g.bus.emit('pop', { t: '🏛️', x, y }); return relic; }   // niveau 8 : musée
   const id = pickLoot(g.rnd());
   if (id === 'rien') { g.bus.emit('pop', { t: '…', x, y }); g.bus.emit('toast', 'Rien dans ce tas.'); return 'rien'; }
   const [a, b] = MOUND_QTY[id], n = a + (g.rnd() * (b - a + 1) | 0);

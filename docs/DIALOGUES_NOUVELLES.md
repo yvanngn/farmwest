@@ -102,10 +102,13 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 ## Messages à l’écran
 
 468. *(actions.js)* La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…
-492. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires.
-509. *(forge.js)* 🧱 Un tas de vieilles briques au fond de la forge.
-510. *(forge.js)* 🔥 Le gros four est bâti ! Tu peux forger.
-511. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.
-519. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
-520. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
-550. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !
+477. *(alchemy.js)* 📜 Nouvelle recette : Potion de vie 🧪 — à préparer au chaudron 🍲
+478. *(alchemy.js)* 🧪 L’effet d’une potion est passé.
+494. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires.
+511. *(forge.js)* 🧱 Un tas de vieilles briques au fond de la forge.
+512. *(forge.js)* 🔥 Le gros four est bâti ! Tu peux forger.
+513. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.
+521. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
+522. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
+523. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
+553. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !

@@ -1,3 +1,4 @@
+import { museumAct } from './museum.js';
 import { repairOven } from './resto.js';
 import { buildVeto } from './veto.js';
 import { useFour, igorForgeTalk } from './forge.js';
@@ -130,6 +131,7 @@ export function autoTool(g, tx, ty) {
 export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'hand'];
 export function act(g, tx, ty) {
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
+  { const m = museumAct(g, tx, ty); if (m) return m; }   // niveau 8 : le musée
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
   if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)
     const t = autoTool(g, tx, ty);

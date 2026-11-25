@@ -10,9 +10,9 @@ export const LUNA_MAIL = [
   "Passe me voir au quartier : je t'apprendrai à préparer des potions dans ton chaudron. — Luna »"
 ];
 export const LUNA_TEACH = [
-  "🆕 Te voilà ! Assieds-toi, je vais te montrer.",
-  "🆕 La potion de vie : trois pâquerettes et deux bûches de bois dans ton chaudron. Le bois donne la force, les fleurs la douceur.",
-  "🆕 Bois-la et tu tiendras mieux les coups pendant un quart d'heure. Et si tu en bois plusieurs… les effets s'additionnent !"
+  "Te voilà ! Assieds-toi, je vais te montrer.",
+  "La potion de vie : trois pâquerettes et deux bûches de bois dans ton chaudron. Le bois donne la force, les fleurs la douceur.",
+  "Bois-la et tu tiendras mieux les coups pendant un quart d'heure. Et si tu en bois plusieurs… les effets s'additionnent !"
 ];
 export function lunaTalk(g, n) {
   const S = g.S;
