@@ -180,19 +180,16 @@ test('bac de vente : on choisit quoi vendre et combien ; les ventes sont notées
 
 // 20/11 : la décharge (tout, 50 %) et la revente aux marchands (ce qu'ils vendent, 75 %)
 import { sellItems, sellPlace } from '../src/systems/economy.js';
-import { tileAt, DUMP_POS, UI_TILES } from '../src/world/scenes.js';
-test('décharge à 50 % et marchands à 75 % selon leur commerce', () => {
+import { tileAt, DUMP_POS, UI_TILES, LAYOUTS } from '../src/world/scenes.js';
+// 25/11 (l'utilisateur) : plus de décharge ; les marchands rachètent à 20 % (sinon, autant toujours leur vendre).
+test('25/11 : marchands à 20 % selon leur commerce, plus de décharge', () => {
   const { g } = makeGame({ state: { money: 0, inv: { bread: 4, stone: 4 } } });
-  sellItems(g, { bread: 2, stone: 2 }, 'dump');
-  assert.equal(g.S.money, Math.round(ITEMS.bread.p * .5) * 2 + Math.max(1, Math.round(ITEMS.stone.p * .5)) * 2);
-  const m0 = g.S.money;
   sellItems(g, { bread: 2, stone: 2 }, 'shop:bakery');   // la boulangerie ne prend pas la pierre
-  assert.equal(g.S.money - m0, Math.round(ITEMS.bread.p * .75) * 2);
-  assert.equal(g.S.inv.stone, 2);
+  assert.equal(g.S.money, Math.max(1, Math.round(ITEMS.bread.p * .2)) * 2);
+  assert.equal(g.S.inv.stone, 4);
   assert.ok(sellPlace('shop:forge').accepts('stone') && !sellPlace('shop:forge').accepts('bread'));
-  assert.ok(sellPlace('shop:fishmonger').accepts('fish') && sellPlace('shop:stall').accepts('carrot'));
-  assert.equal(tileAt('place', DUMP_POS.x, DUMP_POS.y), '&'); assert.equal(UI_TILES['&'], 'dump');
-  assert.ok(isSolid('place', DUMP_POS.x, DUMP_POS.y) !== undefined);
+  assert.ok(!Object.values(UI_TILES).includes('dump'), 'plus de décharge');
+  assert.ok(!LAYOUTS.place.join('').includes('&'));
 });
 
 // 25/11 (demande de l'utilisateur) : Ed vend limonade, jus et coca au saloon Baloon ; le coca, un peu plus cher, donne +50 %

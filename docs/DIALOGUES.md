@@ -199,7 +199,7 @@
 172. *(quête « Le premier étal »)* Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.
 173. *(quête « Le premier étal »)* Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.
 174. *(quête « Le premier étal »)* Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun ce qu'il a vendu. 🆕
-175. *(quête « Le premier étal »)* Il y a aussi la décharge si jamais tu as besoin de vider tes sacs, au sud-est de la place. C'est bien moins intéressant mais ça peut dépanner.
+175. *(quête « Le premier étal »)* Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain. 🆕
 176. *(quête « Le premier étal »)* Tiens, prends ce morceau de bois et essaie.
 177. *(quête « Le premier étal » : première vente)* Et voilà, ta première vente ! Tu vois, ce n'est pas sorcier. Bonnes ventes !
 
@@ -584,7 +584,7 @@
 407. *(courrier)* 1. Prends la pelle 🪏 et touche l'herbe de ta ferme : chaque toucher bêche un carré (1 ⚡). Glisse pour en faire plusieurs.
 408. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
 409. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
-410. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal ou à la décharge ; garde un peu de blé pour cuisiner.
+410. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal ; garde un peu de blé pour cuisiner. 🆕
 
 ## Courrier (lettre de Golgolas)
 
@@ -599,7 +599,7 @@
 416. *(vente)* Garde quand même du bois et des pierres : il en faut pour réparer la cabane !
 417. *(farming.js : till)* 🟫 Carré bêché ! Ouvre le sac 🎒, choisis les graines de blé, puis glisse le doigt sur tes carrés pour tout planter d’un coup.
 418. *(farming.js : plant)* 🌱 Planté ! Le blé pousse en 1 jour. Demain, prends la faucille et touche un épi : tout le champ se récolte d’un coup.
-419. *(farming.js : harvest)* 🌾 Récolte faite ! La paille se vend à l’étal ou à la décharge ; le blé sert à cuisiner et à faire du foin.
+419. *(farming.js : harvest)* 🌾 Récolte faite ! La paille se vend à l’étal ; le blé sert à cuisiner et à faire du foin. 🆕
 
 ## Messages à l’écran
 
@@ -704,36 +704,35 @@
 515. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
 516. *(station)* La petite gare. Le train ne repassera pas avant un moment.
 517. *(rails)* La voie ferrée. Elle file vers le sud.
-518. *(dump)* La décharge. Tout ce qu’on y jette est recyclé… mais ne rapporte que la moitié du prix de l’étal.
-519. *(villa)* Très belle villa.
-520. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village. 🆕
-521. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-522. *(T)* Une table en bois, avec une tasse oubliée dessus.
-523. *(P)* Une plante verte. Elle a l'air de bien se porter.
-524. *(C)* Un coffre. Vide, pour l'instant.
-525. *(N)* Un nid douillet, plein de paille.
-526. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-527. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-528. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-529. *(B)* Un lit fait au carré.
-530. *(F)* La fontaine du village. L'eau chante doucement.
-531. *(L)* Un lampadaire en fer forgé.
-532. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-533. *(b)* Un simple banc.
-534. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-535. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-536. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-537. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-538. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-539. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-540. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-541. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-542. *(sea)* La mer. Des voiliers attendent la marée.
-543. *(O)* Le four du restaurant.
-544. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-545. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-546. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-547. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-548. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-549. *(rockGrange)* De la roche dure.
-550. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+518. *(villa)* Très belle villa.
+519. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village. 🆕
+520. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+521. *(T)* Une table en bois, avec une tasse oubliée dessus.
+522. *(P)* Une plante verte. Elle a l'air de bien se porter.
+523. *(C)* Un coffre. Vide, pour l'instant.
+524. *(N)* Un nid douillet, plein de paille.
+525. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+526. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+527. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+528. *(B)* Un lit fait au carré.
+529. *(F)* La fontaine du village. L'eau chante doucement.
+530. *(L)* Un lampadaire en fer forgé.
+531. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+532. *(b)* Un simple banc.
+533. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+534. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+535. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+536. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+537. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+538. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+539. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+540. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+541. *(sea)* La mer. Des voiliers attendent la marée.
+542. *(O)* Le four du restaurant.
+543. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+544. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+545. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+546. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+547. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+548. *(rockGrange)* De la roche dure.
+549. *(wallGrange)* Des planches couvertes de toiles d'araignée.

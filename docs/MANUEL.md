@@ -149,3 +149,8 @@ Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec
 ## Outils (25/11)
 - Plus besoin de choisir l'outil : le bouton ✋ prend tout seul le bon (hache, pioche, marteau, pelle, faucille, canne, épée) selon ce que tu vises. Son icône montre l'outil qu'il va prendre.
 - Tiens une graine, un plat ou un objet à poser pour l'utiliser. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main.
+
+## L'étal (25/11)
+- Tout finit par se vendre. Choisis le prix : pas cher, c'est vendu vite et la caisse se libère ; cher, la caisse reste prise plus longtemps mais ça rapporte plus.
+- Repères (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante.
+- L'argent arrive la nuit, avec Franck, le coursier. Les marchands du centre-ville rachètent aussi, tout de suite, mais seulement 20 % du prix. Il n'y a plus de décharge.

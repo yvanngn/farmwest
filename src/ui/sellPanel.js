@@ -17,7 +17,7 @@ export function createSellPanel(g, audio) {
   function render() {
     const S = g.S, P = sellPlace(where), ids = invOrder(S).filter(P.accepts);
     const total = ids.reduce((a, id) => a + (pick[id] || 0) * unitPrice(id, P.rate), 0);
-    ov.querySelector('h2').textContent = where === 'dump' ? '♻️ La décharge' : P.name ? '💰 Vendre à ' + P.name : '📦 Bac de vente';
+    ov.querySelector('h2').textContent = P.name ? '💰 Vendre à ' + P.name : '📦 Bac de vente';
     const rows = ids.map(id => { const n = pick[id] || 0, it = ITEMS[id];
       return `<div class="sell-row${n ? ' on' : ''}"><span class="sell-ic">${iconHTML(id)}</span><div class="sell-n"><b>${it.n}</b><small>×${S.inv[id]} · ${unitPrice(id, P.rate)} $/u</small></div>
         <div class="sell-q"><button data-m="${id}" aria-label="moins">−</button><b>${n}</b><button data-p="${id}" aria-label="plus">+</button><button data-a="${id}" class="mini">Tout</button></div></div>`; }).join('');
@@ -25,8 +25,8 @@ export function createSellPanel(g, audio) {
     body.innerHTML = `<div class="sell-tabs"><button data-t="0" class="${showLog ? '' : 'on'}">Vendre</button><button data-t="1" class="${showLog ? 'on' : ''}">📜 Ventes passées</button></div>`
       + (showLog ? (log ? `<ul class="sell-log">${log}</ul>` : '<p class="info">Rien vendu pour l’instant.</p>')
         : (ids.length ? `<div class="sell-list">${rows}</div><div class="sell-foot"><span>Total : <b>${total} $</b></span><button data-clear>Rien</button><button data-sell class="primaire" ${total ? '' : 'disabled'}>Vendre la sélection</button></div>`
-          : `<p class="info">${where && where !== 'dump' ? 'Ce marchand ne rachète rien de ce que tu portes.' : 'Rien à vendre dans ton sac. (Les outils, la tente et le sac à dos ne se vendent pas ici.)'}</p>`));
-    if (!showLog && where) body.insertAdjacentHTML('afterbegin', `<p class="info">${where === 'dump' ? `La décharge reprend tout, à ${SELL_RATE.dump * 100} % du prix (l’étal paie mieux).` : `Rachète ce qui correspond à son commerce, à ${SELL_RATE.shop * 100} % du prix.`}</p>`);
+          : `<p class="info">${where ? 'Ce marchand ne rachète rien de ce que tu portes.' : 'Rien à vendre dans ton sac. (Les outils, la tente et le sac à dos ne se vendent pas ici.)'}</p>`));
+    if (!showLog && where) body.insertAdjacentHTML('afterbegin', `<p class="info">Rachète ce qui correspond à son commerce, à ${SELL_RATE.shop * 100} % du prix, payé tout de suite. (L’étal de la place paie bien mieux.)</p>`);
   }
   body.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;

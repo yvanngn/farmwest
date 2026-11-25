@@ -4,19 +4,25 @@ import { makeGame } from './helpers.js';
 import { listItem, standTick, standNewDay, used, STAND_CAP, saleDelay, ensureOffers, buyOffer, stand } from '../src/systems/stand.js';
 import { ITEMS } from '../src/data/items.js';
 
-test('étal : 10 objets au plus, vendu en quelques minutes au prix bas, la nuit au prix fort', () => {
-  const { g, S, clock } = makeGame({ state: { money: 0, inv: { wood: 30, wheat: 5 } } });
-  assert.ok(listItem(g, 'wheat', 4, 0.5)); assert.equal(S.inv.wheat, 1);
-  assert.ok(listItem(g, 'wood', 3, 1)); assert.ok(listItem(g, 'wood', 3, 2)); assert.equal(used(S), STAND_CAP, 'limité à 10');
-  assert.ok(!listItem(g, 'wood', 1, 1), 'étal plein');
-  assert.equal(standTick(g), 0); clock.t += 3 * 60000 + 1; assert.equal(standTick(g), 1, '× 0,5 : 2 à 3 min');
-  const w = 4 * Math.max(1, Math.round(ITEMS.wheat.p * .5));
-  assert.equal(S.money, 0, '22/11 : l’argent n’arrive pas tout de suite');
-  clock.t += 3600000; assert.equal(standTick(g), 0, 'prix normal : pas avant la nuit');
-  const paid = standNewDay(g); assert.equal(used(S), 3, 'après 1 nuit : le × 1 est vendu, le × 2 attend');
-  assert.equal(paid.sales.length, 2, 'le coursier apporte les 2 ventes (le blé de la journée, le bois de la nuit)'); assert.equal(paid.total, w + 3 * ITEMS.wood.p); assert.equal(S.money, paid.total);
-  standNewDay(g); assert.equal(used(S), 0, 'le × 2 part au bout de 2 jours');
-  assert.ok(saleDelay(.5, 1) < saleDelay(.75, 0)); assert.equal(saleDelay(1, 0), Infinity);
+// 25/11 (règles de l'utilisateur) : tout se vend ; délai selon le prix, en temps de jeu ; l'argent arrive la nuit.
+test('25/11 : étal façon Hay Day — délais aux repères donnés, 10 objets au plus, tout finit par se vendre', () => {
+  const near = (a, b) => Math.abs(a - b) < 1e-6;
+  for (const [m, d] of [[0.25, 10 / 60], [0.75, 10], [1, 30], [1.5, 60], [2, 240], [3, 480]]) assert.ok(near(saleDelay(m), d), `× ${m} → ${d} min`);
+  assert.equal(saleDelay(3.5), Infinity, '× 3,5 : la nuit suivante');
+  const { g, S } = makeGame({ state: { money: 0, minute: 600, inv: { wood: 30, wheat: 5 } } });
+  assert.ok(listItem(g, 'wheat', 4, 0.25)); assert.ok(listItem(g, 'wood', 3, 1)); assert.ok(listItem(g, 'wood', 3, 3.5));
+  assert.equal(used(S), STAND_CAP, 'limité à 10'); assert.ok(!listItem(g, 'wood', 1, 1), 'étal plein');
+  assert.equal(standTick(g), 0); S.minute += 1; assert.equal(standTick(g), 1, '× 0,25 : 10 s de jeu');
+  assert.equal(S.money, 0, 'l’argent n’arrive pas tout de suite');
+  S.minute += 29; assert.equal(standTick(g), 1, '× 1 : 30 min de jeu');
+  S.minute += 600; assert.equal(standTick(g), 0, '× 3,5 : pas avant la nuit');
+  S.day++; S.minute = 360; const paid = standNewDay(g); assert.equal(used(S), 0, 'la nuit : tout est vendu');
+  assert.equal(paid.sales.length, 3); assert.equal(S.money, paid.total);
+});
+test('25/11 : un lot mis en vente tard le soir à × 2 (4 h) part pendant la nuit', () => {
+  const { g, S } = makeGame({ state: { money: 0, minute: 1380, inv: { wood: 3 } } });
+  listItem(g, 'wood', 3, 2); S.day++; S.minute = 360; const paid = standNewDay(g);
+  assert.equal(paid.sales.length, 1); assert.equal(used(S), 0);
 });
 test('étal : offres des habitants, plus chères', () => {
   const { g, S } = makeGame({ state: { money: 10000 } });
@@ -29,7 +35,7 @@ test('22/11 : la nuit, le coursier apporte l’argent de l’étal, récapitulat
   const { g, S, clock } = makeGame({ state: { money: 0, inv: { wood: 5 } } });
   const { newDay, nightTransition } = await import('../src/systems/time.js');
   const toasts = []; g.bus.on('toast', t => toasts.push(t));
-  listItem(g, 'wood', 2, .5); clock.t += 6 * 60000; standTick(g); assert.equal(S.money, 0);
+  listItem(g, 'wood', 2, .5); S.minute += 5; standTick(g); assert.equal(S.money, 0);
   assert.match(toasts.join(' '), /versés cette nuit/);
   newDay(g, true); const n = nightTransition(g, 10);
   assert.equal(S.money, n.paid.total); assert.equal(n.paid.sales[0].id, 'wood'); assert.ok(n.paid.sales[0].who);

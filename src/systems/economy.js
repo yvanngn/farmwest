@@ -33,9 +33,8 @@ export { STACKS };
 
 // Bac de vente : on choisit quoi vendre et combien. Les ventes sont notées (les 30 dernières) pour savoir ce qu'on a vendu.
 export const sellable = id => !!ITEMS[id] && !ITEMS[id].keep;
-// 20/11 : où l'on vend. dump = décharge (tout, 50 %) ; shop:<id> = un marchand (ce qu'il rachète, 75 %) ; sans lieu = prix plein.
+// où l'on vend : shop:<id> = un marchand (ce qu'il rachète, 20 % depuis le 25/11) ; sans lieu = prix plein. (Plus de décharge.)
 export function sellPlace(where) {
-  if (where === 'dump') return { rate: SELL_RATE.dump, accepts: sellable, name: 'la décharge' };
   if (where && where.startsWith('shop:')) { const s = where.slice(5), f = SHOP_BUYS[s]; return { rate: SELL_RATE.shop, accepts: id => sellable(id) && !!f && f(id, ITEMS[id]), name: SHOP_NAMES[s] || s }; }
   return { rate: 1, accepts: sellable, name: '' };
 }
