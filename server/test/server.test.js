@@ -58,3 +58,15 @@ test('serveur de jeu : parties, choix de la ferme, salon, sauvegarde, marché', 
     await A.req('delete_game', { game: g.id }); assert.equal((await A.req('my_games')).length, 1);
   } finally { A.close(); B.close(); await srv.close(); await db.close(); }
 });
+test('25/11 : remise à zéro des parties, une seule fois par repère', { skip: !URL_DB && 'DATABASE_URL absent' }, async () => {
+  const { RESET_EPOCH } = await import('../db.js');
+  const db = createDb(URL_DB); await db.migrate();
+  try {
+    const uid = await db.hello('Remise'), gm = await db.createGame(uid, { mode: 'solo', name: 'Remise' });
+    await db.migrate(); assert.equal((await db.myGames(uid)).length, 1, 'repère déjà appliqué : rien n’est effacé');
+    await db.pool.query("update ferme_meta set v = 'ancien' where k = 'reset'"); await db.migrate();
+    assert.equal((await db.myGames(uid)).length, 0, 'nouveau repère : toutes les parties effacées');
+    assert.equal(await db.hello('Remise'), uid, 'le joueur (son nom) reste');
+    assert.equal((await db.pool.query("select v from ferme_meta where k = 'reset'")).rows[0].v, RESET_EPOCH); void gm;
+  } finally { await db.close(); }
+});

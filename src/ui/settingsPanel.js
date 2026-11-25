@@ -3,7 +3,7 @@ import { $ } from './dom.js';
 import { setVolume, toggle } from '../audio/settings.js';
 import { ORIENTS, getOrient, setOrient, goFullscreen, exitFullscreen } from './screen.js';
 import { toast } from './dom.js';
-import { ADMIN, setAdmin, checkCode } from '../systems/admin.js';
+import { ADMIN, setAdmin, checkCode, isTester } from '../systems/admin.js';
 export const adminSaved = () => { try { return localStorage.getItem('ferme_admin') === '1'; } catch { return false; } };
 
 const CH = [
@@ -53,9 +53,9 @@ export function createSettingsPanel(audio, g) {
         <div class="row"><span>🔋 Économie d'énergie</span><button data-eco="1" class="${getEco() ? 'on' : ''}">Oui</button><button data-eco="0" class="${getEco() ? '' : 'on'}">Non</button></div>
         <div class="row"><span>🔍 Zoom</span>${Object.entries(ZOOMS).map(([k, v]) => `<button data-zoom="${k}" class="${getZoom() === +k ? 'on' : ''}">${v}</button>`).join('')}</div>
         <small>Le verrouillage de l'orientation marche en plein écran sur Android. Sur iPhone : Partager → « Sur l'écran d'accueil ».</small></div>
-      <div class="ecran"><b>🛠️ Mode test</b>
+      ${isTester(g.S) ? `<div class="ecran"><b>🛠️ Mode test</b>
         <div class="row">${ADMIN.on ? '<span>Activé : tous les outils et passages, vitesse ×3, un appui passe une discussion.</span><button data-admin="0">Désactiver</button>'
-          : '<input id="admCode" type="password" placeholder="Code" autocomplete="off" style="width:7em"><button data-admin="1">Activer</button>'}</div></div>`;
+          : '<input id="admCode" type="password" placeholder="Code" autocomplete="off" style="width:7em"><button data-admin="1">Activer</button>'}</div><small>Réservé à Yvan. Le menu 🧭 (à gauche de l’écran) permet de se téléporter partout.</small></div>` : ''}`;
   }
   body.addEventListener('input', e => {
     const k = e.target.dataset.vol; if (!k) return;
@@ -78,7 +78,7 @@ export function createSettingsPanel(audio, g) {
     if (d.fs === '0') { exitFullscreen(); setTimeout(render, 200); return; }
     if (d.admin) {
       const on = d.admin === '1';
-      if (on && !checkCode($('#admCode').value)) { toast('Code incorrect.'); return; }
+      if (on && (!isTester(g.S) || !checkCode($('#admCode').value))) { toast('Code incorrect.'); return; }
       setAdmin(g, on); try { localStorage.setItem('ferme_admin', on ? '1' : '0'); } catch {}
       document.body.classList.toggle('admin', on); toast(on ? '🛠️ Mode test activé' : 'Mode test désactivé'); render(); return;
     }

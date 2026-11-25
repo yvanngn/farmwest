@@ -10,6 +10,10 @@ export const normCode = s => { const t = String(s || '').toUpperCase().replace(/
 const clean = (s, n = 14) => String(s || '').trim().slice(0, n) || 'Fermier';
 export const nameKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 14);
 export class GameError extends Error {}
+// 25/11 (demande de l'utilisateur) : tous les joueurs recommencent leur partie (solo et multi). Au démarrage, si ce
+// repère n'a pas encore été appliqué, les parties, fermes, sauvegardes et annonces du marché sont effacées (les noms des
+// joueurs restent). Changer ce repère = une nouvelle remise à zéro au prochain déploiement.
+export const RESET_EPOCH = '2026-11-25-a';
 
 export function createDb(url) {
   const pool = new pg.Pool({ connectionString: url, max: 10 });
@@ -21,7 +25,14 @@ export function createDb(url) {
 
   return {
     pool, member,
-    async migrate() { await q(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8')); },
+    async migrate() {
+      await q(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
+      const r = await one("select v from ferme_meta where k = 'reset'");
+      if (!r || r.v !== RESET_EPOCH) await tx(async t => {
+        await t('truncate ferme_market_listings, ferme_saves, ferme_players, ferme_games');
+        await t("insert into ferme_meta (k, v) values ('reset', $1) on conflict (k) do update set v = excluded.v", [RESET_EPOCH]);
+      });
+    },
     // 25/11 (choix de l'utilisateur) : le joueur est reconnu par son NOM (sans mot de passe pour l'instant) :
     // « Yvan » sur un autre téléphone retrouve les parties d'Yvan. Majuscules, accents et espaces en trop ne comptent pas.
     async hello(name) {

@@ -50,3 +50,5 @@ create index if not exists ferme_market_open_idx on ferme_market_listings(status
 -- 25/11 (demande de l'utilisateur) : on choisit sa ferme au début ; tant qu'elle n'est pas choisie, farm_lot est vide.
 -- La contrainte unique (game_id, farm_lot) garantit qu'une ferme prise ne peut plus l'être par un autre joueur.
 alter table ferme_players alter column farm_lot drop not null;
+-- 25/11 : petites valeurs du serveur (ex. remise à zéro des parties déjà faite).
+create table if not exists ferme_meta (k text primary key, v text not null);
