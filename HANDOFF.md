@@ -24,5 +24,5 @@ Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis l
 - Multijoueur : chaque nouveau joueur est affecté **au hasard** à une ferme libre (`homeLot`, src/systems/intro.js) ; en solo, la ferme principale.
 - Nom par défaut : **Cloud Jimny** (homme), **Cloudy Jimny** (femme).
 - La fête foraine est **à l'est du ranch** (seule entrée, à l'ouest). L'image de la carte de la région la montre encore au sud : à redessiner.
-- **Myst** : renfermé, timide, peu sûr de lui, semble avoir été abandonné petit ; cherche du travail mais effraie les patrons ; aime les animaux. **Quête « Le cabinet de Myst »** (src/systems/veto.js) : à 5 cœurs, bâtir le cabinet vétérinaire sur le terrain réservé du centre-ville (`TOWN_B.P`, 120 bois + 60 pierres 💡).
+- **Myst** : renfermé, timide, peu sûr de lui, semble avoir été abandonné petit ; cherche du travail mais effraie les patrons ; aime les animaux. **Quête « Le cabinet de Myst »** (src/systems/veto.js) : à 5 cœurs, bâtir le cabinet vétérinaire sur le terrain réservé du centre-ville (`TOWN_B.P`, 1 200 bois + 600 pierres).
 - Courbe d'XP : niveau 10 vers le 100e jour (6 300 XP).

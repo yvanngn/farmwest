@@ -33,7 +33,7 @@ export function letterTick(g) {
 }
 // Lire la lettre (toucher la boîte aux lettres) : le chemin au sud de la gare s'ouvre.
 export const LETTER = [
-  "« Bien le bonjour, jeune bâtisseur. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.",
+  "« Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.",
   "Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.",
   "Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »"
 ];

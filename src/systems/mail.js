@@ -16,7 +16,7 @@ export const TUTO = [
   "1. Prends la pelle 🪏 et touche l'herbe de ta ferme : chaque toucher bêche un carré (1 ⚡). Glisse pour en faire plusieurs.",
   "2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.",
   "3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.",
-  "4. Tu peux vendre la paille 🟫 à l'étal ; garde un peu de blé pour cuisiner."
+  "4. Tu peux vendre la paille 🟫 à l'étal."
 ];
 // 25/11 (demande de l'utilisateur) : au niveau 3, un courrier annonce que le patron de la tisane est en vente au magasin
 // général (avant, la recette semblait « apprise » de nulle part au niveau 2).

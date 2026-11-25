@@ -1,6 +1,6 @@
 # Liste de complétion de Farmwest
 
-Tout ce qu'un joueur peut accomplir, à cocher. À jour au **25/11/2026 (v0.1.149)**. ⏳ = décidé, pas encore dans le jeu.
+Tout ce qu'un joueur peut accomplir, à cocher. À jour au **25/11/2026 (v0.1.150)**. ⏳ = décidé, pas encore dans le jeu.
 Le détail de chaque point est dans `docs/MANUEL.md`.
 
 ## Quêtes principales
@@ -18,7 +18,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Un vrai lit** : plan chez Harry · fabriquer · installer
 - [ ] **Un coffre pour ranger** : plan chez Harry · fabriquer
 - [ ] **Le rocher du centre** : lire la lettre de Simplet · casser l'énorme rocher (10 000 coups)
-- [ ] **Le cabinet de Myst** : 5 cœurs avec Myst · l'écouter · bâtir le cabinet vétérinaire (120 bois + 60 pierres) · le lui annoncer
+- [ ] **Le cabinet vétérinaire de Myst** : 5 cœurs avec Myst · l'écouter · bâtir le cabinet (1 200 bois + 600 pierres) · le lui annoncer
 - [ ] Quêtes du jour du panneau (une par jour)
 - [ ] Demandes de fabrication (une par habitant et par semaine)
 

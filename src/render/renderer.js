@@ -219,15 +219,16 @@ let TRAIN_EL; const trainImage = () => { if (TRAIN_EL === undefined && typeof Im
 // 21/11 : l'eau de la fontaine au cheval cabré : deux jets en arc depuis la bouche du cheval, gouttes qui retombent,
 // filets des têtes de cheval sur le bord et rides dans le bassin (fractions de l'image fournie).
 function fountainWater(c, cx, by, fw, now) {
-  const fh = fw * 648 / 771, x0 = cx - fw / 2, y0 = by - fh, P = (fx, fy) => [x0 + fx * fw, y0 + fy * fh];
-  const arcs = [[[.47, .13], [.30, .02], [.22, .62]], [[.53, .13], [.70, .02], [.80, .62]]];
+  const fh = decorH('fontaine', fw) || fw * 79 / 88,   // 25/11 : proportions de l'image (fontaine refaite)
+    x0 = cx - fw / 2, y0 = by - fh, P = (fx, fy) => [x0 + fx * fw, y0 + fy * fh];
+  const arcs = [[[.38, .32], [.32, .27], [.28, .55]], [[.61, .32], [.67, .27], [.73, .53]]];   // 25/11 : jets du haut du piédestal vers le bassin (nouvelle fontaine)
   c.save();
   for (const [a, m, b] of arcs) for (let k = 0; k < 14; k++) {
     const t = ((now / 900) + k / 14) % 1, u = 1 - t, [ax, ay] = P(...a), [mx, my] = P(...m), [bx, bz] = P(...b);
     const x = u * u * ax + 2 * u * t * mx + t * t * bx, y = u * u * ay + 2 * u * t * my + t * t * bz;
     c.fillStyle = `rgba(${200 + (k % 3) * 20},240,255,${.55 + .35 * Math.sin(t * 3.1)})`; c.fillRect(x - .6, y - .6, 1.3, 1.3);
   }
-  for (const [fx, fy] of [[.12, .66], [.88, .66], [.42, .55], [.58, .55]]) for (let k = 0; k < 4; k++) {   // petits filets qui tombent dans le bassin
+  for (const [fx, fy] of [[.12, .78], [.87, .77], [.28, .54], [.73, .52]]) for (let k = 0; k < 4; k++) {   // petits filets qui tombent dans le bassin
     const t = ((now / 500) + k / 4) % 1, [x, y] = P(fx, fy); c.fillStyle = `rgba(210,240,255,${.7 - t * .5})`; c.fillRect(x - .5, y + t * fh * .08, 1, 1.2);
   }
   for (let k = 0; k < 3; k++) {   // rides

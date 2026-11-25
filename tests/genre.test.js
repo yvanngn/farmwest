@@ -12,3 +12,11 @@ test('genre : marques entre parenthèses et {masculin|féminin}', () => {
   assert.equal(genre('Rien à accorder (touche la tente)', F), 'Rien à accorder (touche la tente)');
   assert.equal(genre('Un travailleur(euse) ?', F), 'Un travailleuse ?');
 });
+
+test('25/11 : Harry accorde « débutant » au genre du héros', async () => {
+  const { genre } = await import('../src/core/genre.js');
+  const t = 'Joli travail, pour un(e) débutant(e).';
+  assert.equal(genre(t, { look: { body: 'h' } }), 'Joli travail, pour un débutant.');
+  assert.equal(genre(t, { look: { body: 'f' } }), 'Joli travail, pour une débutante.');
+  assert.equal(genre('{un bon trésorier|une bonne trésorière}', { look: { body: 'f' } }), 'une bonne trésorière');
+});

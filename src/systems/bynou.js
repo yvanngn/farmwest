@@ -9,7 +9,7 @@ export const BYNOU_HOME = { scene: 'quartier', x: 36.4, y: 17.2 };
 export const CHASE_HOURS = [[600, 720], [900, 1020]];          // 💡 de 10 h à 12 h et de 15 h à 17 h
 export const CHASE_LOOP = { x: 32.5, y: 18.6, rx: 4.5, ry: 2.2, lapMs: 7000 };   // le tour de la cour, devant la maison d'Ed
 export const JADE_LAG = 1.1;                                   // Jade court un peu derrière (en radians sur le tour)
-export const SUGAR_GIFT = 2;                                   // 💡 2 sucres
+export const SUGAR_GIFT = 1;                                   // 25/11 (l'utilisateur) : 1 sucre
 const dayIndex = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 
 export const chasing = S => !(S.bynou && S.bynou.caught === dayIndex(S)) && CHASE_HOURS.some(([a, b]) => S.minute >= a && S.minute < b);
@@ -43,7 +43,7 @@ export function petBynou(g) {
     S.bynou = { ...(S.bynou || {}), caught: dayIndex(S), times: ((S.bynou && S.bynou.times) || 0) + 1 };
     g.bus.emit('sfx', 'meow'); add(g, 'sucre', SUGAR_GIFT);
     g.bus.emit('say', { name: JADE.name, color: JADE.color, voice: JADE.voice, lines: JADE_BYNOU.merci });
-    g.bus.emit('toast', '🍬 Jade t’a donné 2 sucres.');
+    g.bus.emit('toast', '🍬 Jade t’a donné 1 sucre.');
     return 'caught';
   }
   g.bus.emit('sfx', 'meow');

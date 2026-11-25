@@ -21,7 +21,7 @@ export const QUESTS = {
     n: 'Premiers pas', i: '🌱', main: true, order: 9,   // Farmwest (lots 4-5) : cabane, coffre, pioche, hache, couteau (four du cuistot), grange + pelle
     steps: [
       { id: 'tente', t: 'Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane', done: S => !!S.tent || isRepaired(S, 'house') },
-      { id: 'nuit', t: 'Dès 18h il fait nuit : dormir sous la tente (attention à être couché à 1h du matin)', done: S => !!S.quests?.debut?.dormi || isRepaired(S, 'house') },
+      { id: 'nuit', t: 'Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)', done: S => !!S.quests?.debut?.dormi || isRepaired(S, 'house') },
       { id: 'pioche', t: 'Trouver la pioche', done: S => !!S.tools?.pick },
       { id: 'hache', t: 'Trouver la hache', done: S => !!S.tools?.axe },
       { id: 'cabane', t: 'Retaper la cabane', done: S => isRepaired(S, 'house') },
@@ -117,7 +117,7 @@ export const QUESTS = {
   },
   // 25/11 (demande de l'utilisateur) : à 5 cœurs, Myst parle de son rêve ; on bâtit le cabinet sur le terrain réservé
   veto: {
-    n: 'Le cabinet de Myst', i: '🐾', unlock: S => vetoUnlocked(S),
+    n: 'Le cabinet vétérinaire de Myst', i: '🐾', unlock: S => vetoUnlocked(S),
     steps: [
       { id: 'coeurs', t: `Devenir ami avec Myst (${VETO_HEARTS} cœurs)`, done: S => vetoUnlocked(S) },
       { id: 'parler', t: 'Écouter Myst : il rêve de soigner les animaux', done: S => !!S.veto?.asked },

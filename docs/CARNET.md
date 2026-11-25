@@ -67,7 +67,7 @@ Légende : ✅ fait · ⏳ à faire · ❓ question pour l'utilisateur · 💡 i
 
 ## 3. Questions en suspens (❓ à trancher par l'utilisateur)
 - ✅ **25/11** : multijoueur → ferme tirée au hasard ; noms Cloud Jimny / Cloudy Jimny ; fête foraine à l'est du ranch ; Myst (timide, abandonné petit, aime les animaux) ouvrira le vétérinaire : terrain réservé au centre-ville, quête à 5 cœurs ; niveau 10 vers le jour 100.
-- ❓ **Cabinet vétérinaire** : coût (💡 120 bois + 60 pierres) ; que fait Myst une fois installé (soins, remèdes, intérieur) ?
+- ❓ **Cabinet vétérinaire** (coût fixé le 25/11 : 1 200 bois + 600 pierres) : que fait Myst une fois installé (soins, remèdes, intérieur) ?
 - ❓ **Épée** : seulement avec la caverne (fermée) — la donner plus tôt (dédale profond) ?
 - ✅ **Canne à pêche** (18/11) : Rouky, contre un os pour Rox (lot 12).
 - ✅ **Quête du coffre** (18/11) : quête secondaire ; le plan du coffre s'achète chez Harry, comme le plan du lit. Autres premières quêtes secondaires : agrandir la cabane (double des composants), fabriquer son lit (v0.1.50).
