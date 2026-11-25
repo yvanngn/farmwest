@@ -7,7 +7,7 @@ import { bigRock, readRockLetter } from './bigrock.js';
 
 export const SEED_GIFT = 20;   // 💡 graines de blé jointes au courrier
 export const SEED_MAIL = [
-  "« Bonjour, et bienvenue sur ta ferme ! On m'a dit que tu avais retrouvé la vieille pelle de la grange.",
+  "« Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver.",
   "Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.",
   "Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »"
 ];
@@ -18,30 +18,39 @@ export const TUTO = [
   "3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.",
   "4. Tu peux vendre la paille 🟫 à l'étal."
 ];
-// 25/11 (demande de l'utilisateur) : au niveau 3, un courrier annonce que le patron de la tisane est en vente au magasin
-// général (avant, la recette semblait « apprise » de nulle part au niveau 2).
-export const TISANE_LEVEL = 3;
+// 25/11 (demande de l'utilisateur) : ce que débloque chaque niveau arrive par COURRIER (docs/… NIVEAUX) :
+// niveau 2 → patron de la tisane · 3 → graines et quête « Le premier champ » · 4 → invitation de Rouky (pêche)
+// · 5 → lettre de Jojo (monstres vus par Franck : épée et clé de la caverne).
+export const TISANE_LEVEL = 2;
+export const SEED_LEVEL = 3, ROUKY_LEVEL = 4, MONSTRES_LEVEL = 5;
+export const ROUKY_MAIL = [
+  "« Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.",
+  "On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »"
+];
+export const MONSTRES_MAIL = [
+  "« Bonjour. Ici Jojo, shérif de Farmwest.",
+  "Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne.",
+  "Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo »"
+];
 export const TISANE_MAIL = [
   "« Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie.",
   "Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général »"
 ];
 const M = S => (S.mail ||= {});
 export const seedMail = S => S.mail || {};
-export const hasUnread = S => !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
+export const hasUnread = S => !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
 
 // Au lever du jour : si l'on avait la pelle la veille, le courrier arrive.
 // Le courrier de la tisane arrive dès qu'on atteint le niveau 3 (main.js, sur l'événement levelUp).
-export function tisaneMail(g, lvl) {
-  const m = M(g.S); if (lvl < TISANE_LEVEL || m.tisane) return false;
-  m.tisane = true; g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !'); return true;
+// Courriers des niveaux (appelé au passage de niveau, au chargement d'une partie et chaque matin).
+export function levelMails(g, lvl) {
+  const m = M(g.S); let n = 0;
+  for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
+  if (n) g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !');
+  return n;
 }
-export function mailNewDay(g) {
-  const S = g.S, m = M(S);
-  if (m.seeds || !(S.tools && S.tools.shovel)) return false;
-  m.seeds = true;
-  g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !');
-  return true;
-}
+export const tisaneMail = levelMails;   // (ancien nom)
+export function mailNewDay(g, lvl = 0) { return levelMails(g, lvl); }
 // Toucher la boîte : d'abord le courrier des graines s'il n'est pas lu, sinon la lettre de Golgolas.
 export function openMailbox(g) {
   const S = g.S, m = M(S);
@@ -53,6 +62,8 @@ export function openMailbox(g) {
     return 'seeds';
   }
   if (m.tisane && !m.tisaneRead) { m.tisaneRead = true; g.bus.emit('say', { name: 'Courrier', color: '#e6c34a', lines: TISANE_MAIL }); g.bus.emit('sfx', 'ui'); return 'tisane'; }
+  if (m.rouky && !m.roukyRead) { m.roukyRead = true; g.bus.emit('say', { name: 'Lettre de Rouky', color: '#7aa6c8', lines: ROUKY_MAIL }); g.bus.emit('sfx', 'ui'); return 'rouky'; }
+  if (m.monstres && !m.monstresRead) { m.monstresRead = true; g.bus.emit('say', { name: 'Lettre du shérif', color: '#d8b04a', lines: MONSTRES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête principale : Des monstres à la caverne'); return 'monstres'; }
   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
   if (B.letter && !B.read && !(G.letter && !G.read)) return readRockLetter(g);
   if (!G.letter && B.letter) return readRockLetter(g);

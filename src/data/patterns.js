@@ -6,7 +6,7 @@ export const PATTERNS = {
   p_lit: { n: 'Plan du lit', recipe: 'lit', price: 80, shop: 'carpenter', job: 'charpentier' },
   p_chaudron: { n: 'Patron du chaudron', recipe: 'chaudron', price: 50, shop: 'forge', job: 'forgeron', soon: true },   // 20/11 : c'est Remy qui le donne (quête « La cuisine du chef »)
   p_bague: { n: 'Patron : bague de cuivre', recipe: 'bague_cuivre', price: 120, shop: 'forge', job: 'joaillier', soon: true },
-  p_tisane: { n: 'Patron : tisane fleurie', recipe: 'tisane', price: 60, shop: 'stall', job: 'alchimiste', lvl: 3 },   // 25/11 : en vente au niveau 3 (courrier)
+  p_tisane: { n: 'Patron : tisane fleurie', recipe: 'tisane', price: 60, shop: 'stall', job: 'alchimiste', lvl: 2 },   // 25/11 : en vente au niveau 2 (courrier)
   p_bonnet: { n: 'Patron : bonnet de laine', recipe: 'bonnet', price: 80, shop: 'stall', job: 'couturier', soon: true },
   p_pain: { n: 'Patron : pain maison', recipe: 'pain', price: 40, shop: 'bakery', job: 'cuisinier', pot: true, soon: true },
   p_ragout: { n: 'Patron : ragoût', recipe: 'ragout', price: 90, shop: 'butcher', job: 'cuisinier', pot: true, soon: true },

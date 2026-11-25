@@ -40,6 +40,7 @@ export function petRox(g) {
 // Parler à Rouky : la première fois, il se présente et la quête commence ; ensuite, il rappelle l'os ou le prend.
 export function roukyTalk(g, n) {
   const S = g.S, say = lines => g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines });
+  if (!roukyMet(S) && !(S.mail && S.mail.roukyRead)) return false;   // 25/11 : avant sa lettre (niveau 4), simple discussion
   if (!roukyMet(S)) { Q(S).met = true; say(n.intro); g.bus.emit('toast', '📜 Nouvelle quête principale : La canne de Rouky'); return true; }
   if (hasRod(S)) return false;   // discussion normale
   if (S.inv.bone > 0) return giveBone(g);

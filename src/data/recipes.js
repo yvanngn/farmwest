@@ -6,7 +6,7 @@ export const HAND_RECIPES = {
   lit: { out: 'bed', q: 1, in: { wood: 50, stone: 10 }, cat: 'deco', job: 'charpentier', lvl: 1 },   // 18/11 : plan acheté chez Harry (💡 50 bois + 10 pierres)
   chaudron: { out: 'chaudron', q: 1, in: { stone: 10, wood: 5 }, cat: 'feu', job: 'forgeron', lvl: 1 },   // 💡 patron acheté à la forge
   bague_cuivre: { out: 'bague_cuivre', q: 1, in: { copper_ore: 3, stone: 2 }, cat: 'bijoux', job: 'joaillier', lvl: 4 },
-  tisane: { out: 'tisane', q: 1, in: { berry: 2, paquerette: 2 }, cat: 'potions', job: 'alchimiste', lvl: 3 },   // 25/11 : patron au magasin général dès le niveau 3
+  tisane: { out: 'tisane', q: 1, in: { berry: 2, paquerette: 2 }, cat: 'potions', job: 'alchimiste', lvl: 2 },   // 25/11 : patron au magasin général dès le niveau 3
   bonnet: { out: 'bonnet', q: 1, in: { wool: 2 }, cat: 'couture', job: 'couturier', lvl: 3 }
 };
 export const START_RECIPES = [];   // 20/11 : plus de feu de camp (la cuisine se fait au chaudron)

@@ -41,7 +41,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 | Pelle | dans la grange une fois rafistolée | bêcher ; creuser les petits tas |
 | Faucille | grange | récolter, couper l'herbe |
 | Canne à pêche sommaire | Rouky, contre un os pour son chien Rox | pêcher |
-| Épée | ⏳ le Maire, avec la clé de la caverne (pas encore ouverte) ; d'ici là on se bat à mains nues | se battre |
+| Épée | Jojo le shérif, au niveau 5, avec la clé de la caverne | se battre |
 
 - **Pas de paliers d'outils** : ce sont les **compétences** (niveaux 1 à 10, menu → ⚒️) qui comptent. **Minage** (cailloux, filons) et **Bûcheron** (arbres, souches). Elles débloquent l'arbre tombé de la forêt (bûcheron 3) et les filons : cuivre 3, zinc 4, fer 5, cobalt 6, nickel 7, argent 8, or 10.
 - On n'a **jamais deux fois le même outil**, même à plusieurs.
@@ -78,7 +78,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres) : l'intérieur devient plus grand ⏳ (l'extérieur ne change pas encore).
 - **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
 - **Grange** : rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.
-- **Champ** : le lendemain de la pelle, un **courrier** apporte **20 graines de blé**. On bêche des carrés à la pelle, on choisit les graines et on glisse pour semer.
+- **Champ** : au **niveau 3**, un **courrier** apporte **20 graines de blé**. On bêche des carrés à la pelle, on choisit les graines et on glisse pour semer.
   - **Blé** : pousse en 1 jour ; 2 blés et 3 pailles par carré ; la faucille récolte tout le champ d'un coup.
   - **Maïs, carotte, foin** : graines au magasin général ; ils poussent en quelques minutes.
 - **Animaux** (marchand d'animaux) : poule (œufs), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
@@ -94,13 +94,19 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - **Métiers** (10 niveaux) : Forgeron, Alchimiste, Couturier, Joaillier, Cuisinier, Charpentier.
 
 ## 10. Pêche
-- À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Aller le voir lance « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
+- À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Au niveau 4, Rouky t'écrit ; aller le voir lance alors « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
 - 12 poissons (📜 → Poissons) : étang de la ferme, mer, lac gelé de la montagne.
 
 ## 11. Niveaux et expérience
 - **XP** (25/11) : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 25 par quête du jour ; 32 par quête secondaire ; 80 par quête principale (+8 par étape) ; la fête d'accueil 32.
 - **Niveaux 1 à 10** : 30, 160, 420, 700, 1 100, 1 600, 2 350, 3 300, 4 600, **6 300 XP**. Repères pour un joueur moyen : niveau 2 le 2e jour, 3 vers le 7e, 5 vers le 16e, **10 vers le 100e jour**.
-- Au niveau 5 : la lettre de Golgolas et celle de Simplet. La caverne ⏳ s'ouvrira par une quête. Ce que débloquent les autres niveaux reste à décider ⏳.
+- **Ce que débloquent les niveaux** (25/11 ; chaque déblocage arrive par courrier, dans la boîte aux lettres de la ferme) :
+  - **2** : le patron de la tisane, au magasin général ;
+  - **3** : les graines de blé et la quête « Le premier champ » (elle dit d'abord où trouver la pelle et la faucille : dans la grange) ;
+  - **4** : la lettre de Rouky, qui t'invite à la cabane du pêcheur (avant, il ne parle pas de sa canne) ;
+  - **5** : la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
+  - **6** : une caisse de plus à l'étal (20 objets en vente au lieu de 10) ;
+  - ⏳ 7 la forge d'Igor · 8 le musée · 9 l'alchimie · 10 la diligence (voir le plan des niveaux).
 
 ## 12. Habitants et amitié
 - On gagne de l'amitié en **parlant** (une discussion par jour, sauf quête) et en **offrant** (une fois par jour). 10 cœurs ; chaque palier dévoile un peu de leur vie. Les goûts se découvrent en offrant (📜 → Liens).
@@ -108,7 +114,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
 
 ## 13. Quêtes
-- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « La cuisine du chef » · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas ».
+- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « La cuisine du chef » · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne).
 - **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet vétérinaire de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 1 200 bois + 600 pierres, puis l'annoncer à Myst).
 - **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
 

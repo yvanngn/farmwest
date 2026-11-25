@@ -3,6 +3,7 @@ import { forecastNewDay } from './calendar.js';
 import { standNewDay } from './stand.js';
 import { cropsNewDay } from './farming.js';
 import { mailNewDay } from './mail.js';
+import { levelOf } from './level.js';
 // Temps qui passe, jours, saisons, sommeil.
 import { CFG } from '../config.js';
 import { SPAWN } from '../world/map.js';
@@ -40,7 +41,7 @@ export function newDay(g, slept) {
   animalsNewDay(S);
   socialNewDay(S);
   regrow(g);
-  cropsNewDay(S); mailNewDay(g); const paid = standNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
+  cropsNewDay(S); mailNewDay(g, levelOf(S.pxp || 0)); const paid = standNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
   if (!slept && paid) g.bus.emit('toast', `🌙 Franck, le coursier de nuit, t'a apporté ${paid.total} $ pour tes ventes à l'étal.`);   // 19/11 : l'étal vend pendant la nuit
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);

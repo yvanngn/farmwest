@@ -6,15 +6,16 @@ import { till, plant, harvest, isRipe, cropsNewDay, canTill } from '../src/syste
 import { ITEMS } from '../src/data/items.js';
 import { QUESTS } from '../src/systems/quests.js';
 
-test('courrier des graines : le lendemain de la pelle, puis quête et graines', () => {
-  const { g, S } = makeGame({ state: { tools: { pick: 1 }, inv: {} } });
-  assert.equal(mailNewDay(g), false, 'pas de pelle, pas de courrier');
-  S.tools.shovel = 1;
-  assert.equal(mailNewDay(g), true); assert.ok(hasUnread(S));
+test('25/11 : courrier des graines au niveau 3 (quête « Le premier champ »), puis graines ; la quête dit où trouver les outils', () => {
+  const { g, S } = makeGame({ state: { tools: { pick: 1 }, inv: {}, mail: { tisane: true, tisaneRead: true } } });
+  assert.equal(mailNewDay(g, 2), 0, 'pas avant le niveau 3');
+  assert.equal(mailNewDay(g, 3), 1); assert.ok(hasUnread(S));
   assert.equal(QUESTS.champ.unlock(S), false);
   assert.equal(openMailbox(g), 'seeds');
   assert.equal(S.inv.wheat_seed, SEED_GIFT); assert.ok(!hasUnread(S)); assert.ok(QUESTS.champ.unlock(S));
-  assert.equal(mailNewDay(g), false, 'une seule fois');
+  assert.equal(mailNewDay(g, 3), 0, 'une seule fois');
+  assert.equal(QUESTS.champ.steps[1].id, 'outils'); assert.equal(QUESTS.champ.steps[1].done(S), false, 'sans pelle ni faucille : la quête explique où les trouver');
+  S.tools.shovel = 1; S.tools.sickle = 1; assert.equal(QUESTS.champ.steps[1].done(S), true);
 });
 
 test('bêcher sur l’herbe de la ferme, semer en glissant, mûr le lendemain, tout récolter à la faucille', () => {
