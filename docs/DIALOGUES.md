@@ -727,92 +727,93 @@
 520. *(mail.js)* 📜 Nouvelle quête principale : Le premier champ
 521. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor 🆕
 522. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne 🆕
-523. *(mail.js)* 👢 Tu marches 15 % plus vite ! 🆕
-524. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna 🆕
-525. *(market.js)* Demande retirée du panneau
-526. *(mounds.js)* 🟫 Un petit tas de terre… Il faudrait une pelle pour creuser.
-527. *(mounds.js)* 🪏 Prends la pelle pour creuser ce petit tas.
-528. *(mounds.js)* 🦴 Un os ! Un chien serait ravi…
-529. *(player.js)* Trop fatigué(e)… va dormir 🛏️
-530. *(player.js)* 🥤 Coup de fouet ! Tu vas plus vite pendant 5 minutes.
-531. *(player.js)* 🥤 L’effet du coca est passé.
-532. *(pots.js)* 🍲 Chaudron posé ! Touche-le pour y mettre des ingrédients.
-533. *(pots.js)* 🍲 Hmm… ces ingrédients ne donnent rien. Essaie un autre mélange !
-534. *(pots.js)* 🍲 Ça mijote encore un peu…
-535. *(pots.js)* Sac plein ! Le plat attend dans le chaudron.
-536. *(repair.js)* Il te manque du bois ou des pierres : va en chercher !
-537. *(repair.js)* 📜 Nouvelles quêtes secondaires : agrandir la cabane, fabriquer un lit et un coffre.
-538. *(repair.js)* 🏠 Ta cabane est plus grande : il y a de la place pour s’installer !
-539. *(repair.js)* 🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !
-540. *(resources.js)* Ce vieil arbre est bien trop grand pour être abattu. Il veille sur la ferme depuis toujours.
-541. *(resto.js)* 🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé).
-542. *(resto.js)* 📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes
-543. *(resto.js)* 🔥 Le four chauffe. Le cuistot est ravi.
-544. *(resto.js)* Le four est fissuré… Il faudrait le marteau 🔨 pour le réparer.
-545. *(resto.js)* 🔥 Le four est réparé ! Va le dire au cuistot.
-546. *(resto.js)* 📦 Nouvelle recette : le coffre (80 bois + 20 pierres) — 📜 Recettes
-547. *(rouky.js)* 🎣 Tu as reçu une canne à pêche sommaire ! Vise l’eau pour lancer.
-548. *(rouky.js)* 📜 Nouvelle quête principale : La canne de Rouky
-549. *(time.js)* 🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !
-550. *(veto.js)* 🐾 Nouvelle quête : le cabinet vétérinaire de Myst
-551. *(veto.js)* 🪧 Terrain réservé — « Bientôt ici : un cabinet vétérinaire ».
-552. *(veto.js)* 🐾 Le cabinet vétérinaire est construit ! Va l’annoncer à Myst.
-553. *(wild.js)* 🗡️ Tu as trouvé une épée !
-554. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne ! 🆕
-555. *(zonetrees.js)* 🥥 Une noix de coco est tombée du palmier !
-556. *(inventoryGrid.js)* 📍 Touche une case libre juste à côté de toi pour le poser.
+523. *(mail.js)* 🦁 Le zoo est ouvert, au sud du musée ! 🆕
+524. *(mail.js)* 👢 Tu marches 15 % plus vite ! 🆕
+525. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna 🆕
+526. *(market.js)* Demande retirée du panneau
+527. *(mounds.js)* 🟫 Un petit tas de terre… Il faudrait une pelle pour creuser.
+528. *(mounds.js)* 🪏 Prends la pelle pour creuser ce petit tas.
+529. *(mounds.js)* 🦴 Un os ! Un chien serait ravi…
+530. *(player.js)* Trop fatigué(e)… va dormir 🛏️
+531. *(player.js)* 🥤 Coup de fouet ! Tu vas plus vite pendant 5 minutes.
+532. *(player.js)* 🥤 L’effet du coca est passé.
+533. *(pots.js)* 🍲 Chaudron posé ! Touche-le pour y mettre des ingrédients.
+534. *(pots.js)* 🍲 Hmm… ces ingrédients ne donnent rien. Essaie un autre mélange !
+535. *(pots.js)* 🍲 Ça mijote encore un peu…
+536. *(pots.js)* Sac plein ! Le plat attend dans le chaudron.
+537. *(repair.js)* Il te manque du bois ou des pierres : va en chercher !
+538. *(repair.js)* 📜 Nouvelles quêtes secondaires : agrandir la cabane, fabriquer un lit et un coffre.
+539. *(repair.js)* 🏠 Ta cabane est plus grande : il y a de la place pour s’installer !
+540. *(repair.js)* 🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !
+541. *(resources.js)* Ce vieil arbre est bien trop grand pour être abattu. Il veille sur la ferme depuis toujours.
+542. *(resto.js)* 🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé).
+543. *(resto.js)* 📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes
+544. *(resto.js)* 🔥 Le four chauffe. Le cuistot est ravi.
+545. *(resto.js)* Le four est fissuré… Il faudrait le marteau 🔨 pour le réparer.
+546. *(resto.js)* 🔥 Le four est réparé ! Va le dire au cuistot.
+547. *(resto.js)* 📦 Nouvelle recette : le coffre (80 bois + 20 pierres) — 📜 Recettes
+548. *(rouky.js)* 🎣 Tu as reçu une canne à pêche sommaire ! Vise l’eau pour lancer.
+549. *(rouky.js)* 📜 Nouvelle quête principale : La canne de Rouky
+550. *(time.js)* 🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !
+551. *(veto.js)* 🐾 Nouvelle quête : le cabinet vétérinaire de Myst
+552. *(veto.js)* 🪧 Terrain réservé — « Bientôt ici : un cabinet vétérinaire ».
+553. *(veto.js)* 🐾 Le cabinet vétérinaire est construit ! Va l’annoncer à Myst.
+554. *(wild.js)* 🗡️ Tu as trouvé une épée !
+555. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne ! 🆕
+556. *(zonetrees.js)* 🥥 Une noix de coco est tombée du palmier !
+557. *(inventoryGrid.js)* 📍 Touche une case libre juste à côté de toi pour le poser.
 
 ## Décor (le héros commente)
 
-557. *(house)* Un jour cette cabane sera plus belle.
-558. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
-559. *(fence)* Une solide clôture en bois.
-560. *(water)* L'eau est claire. Je crois voir des têtards.
-561. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
-562. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
-563. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
-564. *(gate)* J'entends des bruits visqueux.
-565. *(coop)* Le poulailler. On entend glousser là-dedans.
-566. *(pigsty)* La porcherie. Ça sent… la porcherie.
-567. *(barn)* La bergerie. Une bêle bergerie !
-568. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
-569. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
-570. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
-571. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
-572. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
-573. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
-574. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
-575. *(station)* La petite gare. Le train ne repassera pas avant un moment.
-576. *(rails)* La voie ferrée. Elle file vers le sud.
-577. *(villa)* Très belle villa.
-578. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-579. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-580. *(T)* Une table en bois, avec une tasse oubliée dessus.
-581. *(P)* Une plante verte. Elle a l'air de bien se porter.
-582. *(C)* Un coffre. Vide, pour l'instant.
-583. *(N)* Un nid douillet, plein de paille.
-584. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-585. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-586. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-587. *(B)* Un lit fait au carré.
-588. *(F)* La fontaine du village. L'eau chante doucement.
-589. *(L)* Un lampadaire en fer forgé.
-590. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-591. *(b)* Un simple banc.
-592. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-593. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-594. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-595. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-596. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-597. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-598. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-599. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-600. *(sea)* La mer. Des voiliers attendent la marée.
-601. *(O)* Le four du restaurant.
-602. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-603. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-604. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-605. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-606. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-607. *(rockGrange)* De la roche dure.
-608. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+558. *(house)* Un jour cette cabane sera plus belle.
+559. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
+560. *(fence)* Une solide clôture en bois.
+561. *(water)* L'eau est claire. Je crois voir des têtards.
+562. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
+563. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
+564. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
+565. *(gate)* J'entends des bruits visqueux.
+566. *(coop)* Le poulailler. On entend glousser là-dedans.
+567. *(pigsty)* La porcherie. Ça sent… la porcherie.
+568. *(barn)* La bergerie. Une bêle bergerie !
+569. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
+570. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
+571. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
+572. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+573. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
+574. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
+575. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
+576. *(station)* La petite gare. Le train ne repassera pas avant un moment.
+577. *(rails)* La voie ferrée. Elle file vers le sud.
+578. *(villa)* Très belle villa.
+579. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+580. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+581. *(T)* Une table en bois, avec une tasse oubliée dessus.
+582. *(P)* Une plante verte. Elle a l'air de bien se porter.
+583. *(C)* Un coffre. Vide, pour l'instant.
+584. *(N)* Un nid douillet, plein de paille.
+585. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+586. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+587. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+588. *(B)* Un lit fait au carré.
+589. *(F)* La fontaine du village. L'eau chante doucement.
+590. *(L)* Un lampadaire en fer forgé.
+591. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+592. *(b)* Un simple banc.
+593. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+594. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+595. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+596. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+597. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+598. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+599. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+600. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+601. *(sea)* La mer. Des voiliers attendent la marée.
+602. *(O)* Le four du restaurant.
+603. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+604. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+605. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+606. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+607. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+608. *(rockGrange)* De la roche dure.
+609. *(wallGrange)* Des planches couvertes de toiles d'araignée.

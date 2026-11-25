@@ -8,6 +8,7 @@ import { LAYOUTS } from '../world/scenes.js';
 import { rng } from '../world/map.js';
 import { shade, disc } from './pixel.js';
 import { signBoard } from './pixfont.js';
+import { ENCLOS } from '../data/zoo.js';
 import { autotile, canopy, paintRiver, dress, roofFor, softPatches } from './terrain.js';
 import { GRASS } from './ground.js';
 import { treeSprite, pineSprite, cactusSprite, pebbleSprite } from './sprites.js';
@@ -161,6 +162,11 @@ export function buildWest(name, season) {
   if (name === 'port') for (const [bx, by] of [[3, 15], [12, 16], [22, 14], [31, 16]]) drawBoat(R, bx * T, by * T);
   // lot 11f : décor dense
   dress(g, W, H, (x, y) => 'sg'.includes((L[y] || '')[x] || '-'), (x, y) => 'HBEG'.includes((L[y] || '')[x] || '-'), name.length);
+  if (name === 'zoo') for (const E of ENCLOS) {   // 25/11 : les animaux du zoo (émojis, en attendant des sprites)
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.font = '26px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(E.i, (E.x + E.w / 2) * T, (E.y + E.h / 2) * T); g.fillText(E.i, (E.x + E.w / 2 - 1.6) * T, (E.y + E.h / 2 + 1) * T);
+    signBoard(R, (E.x + E.w / 2) * T, (E.y + E.h) * T + 6, E.n.replace(/^(Le |La |L’|Les )/, '').toUpperCase());
+  }
   return c;
 }
 

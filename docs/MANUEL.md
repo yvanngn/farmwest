@@ -159,3 +159,11 @@ Le **musée** existe dès le début, à l’est du ranch ; la fête foraine est 
 Le niveau max passe à 12 (8 400 et 11 000 XP). Au **niveau 11**, le Maire t’offre ses bottes de course par courrier : **+15 % de vitesse** de marche, pour toujours. Le niveau 12 (zoo) arrive bientôt.
 
 Le musée compte maintenant **5 collections de 8 pièces** (40 objets) : T-rex, tableaux, statues, plantes rares et **Égypte ancienne**.
+
+## Niveau 12 — le zoo
+Au sud du musée. Fermé avant le niveau 12 ; une lettre du Maire annonce l’ouverture. Sept enclos : lion (viande de marmotte), girafe (carottes), éléphant (foin), singe (maïs), zèbre (blé), ours (baies), manchots (poisson). Touche la clôture avec la bonne nourriture dans le sac : une fois par jour et par animal, un peu d’XP et ❤️ d’affection.
+
+## Duel entre joueurs (multijoueur)
+Près d’un autre joueur, la roue 😊 a un bouton ⚔️ : il propose un duel. Si l’autre accepte, le combat de la caverne s’ouvre, l’un contre l’autre. Les deux commencent avec leurs PV au max ; à la fin, chacun retrouve ses vrais PV (pas de clinique, pas de butin). Fuir = abandonner.
+
+⚠️ Serveur : redéployer server/ (nouvel évènement « duel »).
