@@ -24,7 +24,7 @@ import { PATTERNS, POT_RECIPES } from '../data/patterns.js';
 import { JOBS } from '../data/jobs.js';
 import { jobXp, jobLevel, jobNext } from '../systems/jobs.js';
 import { HAND_RECIPES, RECIPE_CATS } from '../data/recipes.js';
-import { recipeOpen, level } from '../systems/level.js';
+import { recipeOpen, level, levelOf } from '../systems/level.js';
 import { build, canBuild, canBuyAnimal, homeCount, buy, buyAnimal, buyBag, bagCost, buyStack, stackCost, STACKS, canCraft, craft } from '../systems/economy.js';
 import { consume, toggleQuick } from '../systems/player.js';
 import { SHEETS } from '../render/sheets.js';
@@ -40,6 +40,14 @@ import { VEINS } from '../data/nature.js';
 
 const JTABS = { journal: '📝 Activités', quests: '⭐ Quêtes en cours', social: '💞 Liens', histoire: '📖 Histoire' };   // 19/11 : onglets du journal
 const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', poissons: '🐟 Poissons', metiers: '🧑‍🔧 Métiers', forge: 'Forge', social: 'Liens', recettes: '📜 Recettes', reglages: '⚙ Réglages' };   // 20/11 : les réglages (et la sauvegarde) passent dans le menu   // 19/11 : recettes et quêtes ont leur bouton près de l'action
+// 25/11 (demande de l'utilisateur) : au début, on cache du menu ce qui ne sert pas encore et qui perturbe : la pêche (sans
+// canne), l'équipement (sans rien à porter) et la forge / compétences (avant le niveau 3).
+export function tabShown(S, k) {
+  if (k === 'poissons') return !!(S.tools && S.tools.rod) || Object.keys(S.fishLog || {}).length > 0;
+  if (k === 'equip') return Object.values(S.equip || {}).some(Boolean) || Object.keys(S.inv || {}).some(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
+  if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
+  return true;
+}
 const TITLES = { saloonShop: '🍹 Saloon Baloon', recettes: '🛠️ Recettes', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
@@ -221,7 +229,7 @@ export function createMenu(g, opts) {
     bag: () => buyBag(g), bench: () => repairBench(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };
   function render() {
-    $('#tabs').innerHTML = Object.entries(jmode ? JTABS : TABS).map(([k, v]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${v}</button>`).join('');
+    $('#tabs').innerHTML = Object.entries(jmode ? JTABS : TABS).filter(([k]) => jmode || tabShown(g.S, k)).map(([k, v]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${v}</button>`).join('');
     const G = g.S.game, code = G && G.mode === 'multi' && G.code && !$('#tabs').hidden ? `<p class="info code-partie">👥 Code pour rejoindre la partie : <b>${esc(G.code)}</b></p>` : '';
     const xb = xpBar(g.S), prof = !jmode && !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
     $('#tabBody').innerHTML = prof + code + views[tab](g.S);

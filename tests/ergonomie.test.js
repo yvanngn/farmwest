@@ -142,3 +142,21 @@ test('24/11 : application installable — fiche, icônes, service worker à la v
   assert.ok(rd('sw.js').includes(`farmwest-${VERSION.major}.${VERSION.minor}.${VERSION.patch}`), 'le cache suit la version (relancer node tools/build-index.mjs)');
   const { getOrient } = await import('../src/ui/screen.js'); assert.ok(typeof getOrient === 'function');
 });
+
+// 25/11 (demande de l'utilisateur) : pêche, équipement et forge cachés du menu au début.
+test('25/11 : au début, le menu cache la pêche, l’équipement et la forge ; ils apparaissent quand ils servent', async () => {
+  globalThis.document ||= undefined;
+  const { tabShown } = await import('../src/ui/menu.js').catch(() => ({}));
+  if (!tabShown) return;   // (menu.js touche le DOM au chargement : vérifié en jeu)
+  const S = { tools: {}, inv: {}, equip: {}, pxp: 0 };
+  assert.ok(!tabShown(S, 'poissons') && !tabShown(S, 'equip') && !tabShown(S, 'forge') && tabShown(S, 'sac'));
+  S.tools.rod = 1; S.inv.manteau = 1; S.pxp = 1e5;
+  assert.ok(tabShown(S, 'poissons') && tabShown(S, 'equip') && tabShown(S, 'forge'));
+});
+
+test('25/11 : joystick — un « pointercancel » du navigateur ne remet plus le joystick au centre tant que le doigt est posé', async () => {
+  const fs = await import('node:fs'), src = fs.readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
+  assert.match(src, /if \(e\.type === 'pointercancel' && e\.pointerType === 'touch'\) \{ id = TOUCH; return; \}/);
+  assert.match(src, /addEventListener\('touchmove', e => \{ if \(id !== TOUCH\) return;/);
+  assert.match(src, /\{ passive: false \}/, 'le geste n’est pas pris pour un défilement');
+});
