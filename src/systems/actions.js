@@ -231,6 +231,7 @@ function act0(g, tx, ty) {
     return t === 'B' ? (sleep(g) ? 'sleep' : 'none') : 'none';
   }
   if (BUILDINGS[sc]) return tileAt(sc, tx, ty) === 'H' ? (feedAll(g, sc) ? 'feedAll' : 'none') : 'none';
+  if (/^farm:\d$/.test(sc)) return 'none';   // 25/11 : chez un voisin, on regarde sans toucher (sa ferme n'est pas la mienne)
   if (isBin(tx, ty)) { g.bus.emit('open', 'sell'); return 'sell'; }
   if (S.objs[key(tx, ty)]) return hitObject(g, tx, ty) ? 'hit' : 'none';
   const a = findAnimalAt(S, tx, ty);

@@ -90,9 +90,32 @@ export function homeLot(g) {
   const taken = takenLots(g), free = FARM_LOTS.filter(l => taken[l.id] == null);
   return free.length ? free[(g.rnd() * free.length) | 0].id : 0;
 }
-function askFarm(g) {
-  const S = g.S; S.farmLot = homeLot(g); S.intro.step = 'fin';
-  myst(g, [...INTRO_MYST.rond, ...INTRO_MYST.fin], () => finishIntro(g));
+// 25/11 (demande de l'utilisateur) : en partie à plusieurs, on CHOISIT sa ferme ; le serveur nous l'attribue (g.lotApi,
+// branché dans main.js) et personne d'autre ne peut plus la prendre. En solo (ou sans serveur) : la ferme principale.
+export const choosing = g => !!(g.S.game && g.S.game.mode === 'multi' && g.lotApi && g.S.farmLot == null);
+export function lotChoices(taken) {
+  const by = {}; for (const t of taken || []) by[t.lot] = t.name;
+  return FARM_LOTS.map(l => ({ id: l.id, n: l.n, owner: by[l.id] ?? null }));
+}
+function askFarm(g, again = false) {
+  const S = g.S;
+  if (!choosing(g)) { if (S.farmLot == null) S.farmLot = homeLot(g); S.intro.step = 'fin'; myst(g, [...INTRO_MYST.rond, ...INTRO_MYST.fin], () => finishIntro(g)); return; }
+  if (g.lotAsking) return; g.lotAsking = true; g.introWait = true;
+  g.lotApi.list().then(taken => {
+    const all = lotChoices(taken), free = all.filter(l => l.owner == null);
+    if (!free.length) { g.lotAsking = false; g.bus.emit('toast', 'Toutes les fermes sont prises.'); return; }
+    const lines = [...(again ? INTRO_MYST.prise : INTRO_MYST.choix), ...all.filter(l => l.owner != null).map(l => `${l.n} : c'est celle de ${l.owner}.`)];
+    myst(g, lines, null, { choices: free.map(l => '🏡 ' + l.n), onChoose: i => claimFarm(g, free[i].id) });
+  }).catch(() => { g.lotAsking = false; g.S.farmLot = homeLot(g); askFarm(g); });   // serveur injoignable : comme en solo
+}
+export function claimFarm(g, lot) {
+  const S = g.S;
+  return g.lotApi.claim(lot).then(r => {
+    g.lotAsking = false; S.farmLot = r.lot; S.intro.step = 'fin';
+    g.bus.emit('lot', r.lot);   // la présence annonce ma ferme aux autres
+    myst(g, INTRO_MYST.fin, () => finishIntro(g));
+    return r.lot;
+  }).catch(e => { g.lotAsking = false; g.bus.emit('toast', '⚠️ ' + (e && e.message || 'Ferme indisponible')); askFarm(g, true); return null; });
 }
 // (gardé pour les anciennes sauvegardes / tests : choisir une ferme libre)
 export function chooseFarm(g, i) {
@@ -107,6 +130,7 @@ export function skipIntro(g) {
   const S = g.S;
   if (!introActive(S)) return false;
   g.introWait = false; g.introHidden = false; g.ride = null;
+  if (choosing(g)) { S.intro.step = 'choix'; askFarm(g); return true; }   // 25/11 : on passe l'intro, mais on choisit quand même sa ferme
   if (S.farmLot == null || S.intro.step !== 'fin') S.farmLot = homeLot(g);
   return finishIntro(g);
 }

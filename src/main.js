@@ -101,6 +101,7 @@ import { standTick } from './systems/stand.js';
 import { yvanGift } from './systems/equip.js';
 import { createChestPanel } from './ui/chestPanel.js';
 import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
+import { farmView, othersInView } from './systems/farmview.js';
 
 const g = createGame();
 g.autoTools = getAutoTools();   // 25/11 : outil automatique (réglages)
@@ -112,6 +113,7 @@ journalHook(g);   // 19/11 : le journal note chaque activité
 let started = false, net = { sb: null, uid: null }, mp = null, games = [], game = null, pending = null;
 const cv = $('#game');
 const renderer = createRenderer(cv, g);
+g.bus.on('lot', () => mp && mp.track());   // 25/11 : ferme choisie → annoncée aux autres joueurs
 preloadSheets();   // planches des personnages chargées dès l'écran titre
 preloadDecors().then(() => g.bus.emit('decors'));   // lot 32 : décors d'après les planches fournies (cactus, cailloux, filons, arbres, saloon, fontaine, diligence)
 let store = null; try { store = localStorage; } catch { /* stockage bloqué */ }
@@ -194,7 +196,7 @@ async function startPicked(name) {
   const old = p.kind === 'join' ? await saver.load() : null;   // déjà membre de cette partie : on reprend sa ferme
   if (old) { g.S = old; g.S.name = name; }
   else { g.S = defaultState(); g.S.look = look; g.S.name = name; g.S.treeSeed = (Math.random() * 1e9) | 0; g.S.objs = genObjects(g.S.treeSeed); }   // 19/11 : arbres placés au hasard à chaque nouvelle partie
-  g.S.game = { id: gm.id, code: gm.code, mode: gm.mode }; g.S.farmLot = gm.lot || 0;
+  g.S.game = { id: gm.id, code: gm.code, mode: gm.mode }; g.S.farmLot = gm.lot ?? (gm.mode === 'multi' ? null : 0);   // 25/11 : à plusieurs, la ferme se choisit pendant l'intro
   begin();
   if (gm.mode === 'multi') setTimeout(() => toast(`👥 Code de la partie : ${gm.code} — envoie-le à tes amis !`), 1200);
 }
@@ -212,7 +214,7 @@ async function continueGame(gm) {
   title.close(); custom.close();
   g.S = s; if (!g.S.objs) g.S.objs = genObjects(g.S.treeSeed || 12345);
   for (const k in g.S.objs) { const [x, y] = k.split(',').map(Number); if ((isPath(x, y) || nearFarmExit(x, y)) && g.S.objs[k].t !== 'bigtree') delete g.S.objs[k]; }   // 20/11 : nouvelles sorties au milieu de la ferme
-  g.S.game = { id: gm.id, code: gm.code || null, mode: gm.mode || 'solo' }; if (gm.lot != null) g.S.farmLot = gm.lot;
+  g.S.game = { id: gm.id, code: gm.code || null, mode: gm.mode || 'solo' }; if (gm.lot != null) g.S.farmLot = gm.lot; else if (gm.mode === 'multi' && !gm.offline && net.sb) g.S.farmLot = null;   // pas encore choisie (partie quittée pendant l'intro)
   begin();
 }
 async function deleteGame(gm) {   // lot 8 : solo ou à plusieurs (validation dans la fenêtre des parties)
@@ -326,7 +328,7 @@ async function begin() {
   }
   if (!g.S.xpQuests) seedQuestXp(g.S, QUESTS);   // lot 8 : ce qui est déjà fait ne rapporte pas d'XP d'un coup
   started = true; g.inGame = true; custom.close(); hud.show(); hotbar.show(); renderer.initWeather(); ensureOrders(g); levelMails(g, levelOf(g.S.pxp || 0));   /* 25/11 : parties déjà au niveau 3 */
-  if (net.sb && net.uid) { playerMarket = createPlayerMarket(net.sb, net.uid, g); await upsertProfile(net.sb, net.uid, g.S); if (game && game.mode === 'multi') { g.uid = net.uid; mp = createMultiplayer({ sb: net.sb, uid: net.uid, g, world: game.id }); mp.join(); } }
+  if (net.sb && net.uid) { playerMarket = createPlayerMarket(net.sb, net.uid, g); await upsertProfile(net.sb, net.uid, g.S); if (game && game.mode === 'multi') { g.uid = net.uid; const gid = game.id, api = net.sb; g.lotApi = { list: () => api.req('game_lots', { game: gid }), claim: lot => api.req('claim_lot', { game: gid, lot }) }; mp = createMultiplayer({ sb: net.sb, uid: net.uid, g, world: game.id }); mp.join(); } }
   doSave(false);
 }
 
@@ -398,7 +400,7 @@ function loop(now) {
     if (g.S.scene === 'dedale' && g.S.dedale) for (const k in g.S.dedale.trees) { const o = g.S.dedale.trees[k]; if (o.shake > 0) o.shake -= dt; }   // lot 30b
     for (let i = g.fx.length - 1; i >= 0; i--) { const f = g.fx[i]; f.life -= dt; f.y -= dt * 0.75; if (f.life <= 0) g.fx.splice(i, 1); }
     renderer.updateParticles(dt);
-    renderer.render(now);
+    { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
     if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); }
   }

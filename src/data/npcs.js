@@ -384,6 +384,12 @@ export const INTRO_MYST = {
   rond: [
     "Ta ferme est juste au-dessus. Il y en a 3 autres mais elles sont aussi abandonnées."
   ],
+  choix: [   // 25/11 : partie à plusieurs, on choisit sa ferme
+    "Il y a 4 fermes par ici, toutes abandonnées. Choisis la tienne : une fois prise, elle est à toi, personne d'autre ne pourra la prendre."
+  ],
+  prise: [
+    "Celle-là vient d'être prise par quelqu'un d'autre. Choisis-en une autre."
+  ],
   fin: [
     "Le cocher va te déposer devant chez toi.",
     "Tu devrais utiliser ta tente pour les premiers jours. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.",

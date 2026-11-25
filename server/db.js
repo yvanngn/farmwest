@@ -38,26 +38,48 @@ export function createDb(url) {
           try { g = (await t('insert into ferme_games (code, mode, owner_id, max_players) values ($1, $2, $3, $4) returning *', [mode === 'multi' ? newCode() : null, mode, uid, mode === 'solo' ? 1 : 4])).rows[0]; }
           catch (e) { if (e.code !== '23505' || k === 5) throw e; }   // code déjà pris : on retire
         }
-        await t('insert into ferme_players (game_id, player_id, farm_lot, name) values ($1, $2, 0, $3)', [g.id, uid, clean(name)]);
-        return row({ ...g, farm_lot: 0, players: 1 });
+        const lot = mode === 'solo' ? 0 : null;   // 25/11 : en multijoueur, le créateur choisit aussi sa ferme (claimLot)
+        await t('insert into ferme_players (game_id, player_id, farm_lot, name) values ($1, $2, $3, $4)', [g.id, uid, lot, clean(name)]);
+        return row({ ...g, farm_lot: lot, players: 1 });
       });
     },
-    // Rejoindre avec un code : ferme libre TIRÉE AU HASARD (décision du 25/11) ; déjà membre → on garde sa ferme.
-    async joinGame(uid, { code, name }, rnd = Math.random) {
+    // Rejoindre avec un code. 25/11 (demande de l'utilisateur) : plus de ferme tirée au hasard, le joueur la choisit
+    // ensuite (claimLot) ; déjà membre → on garde sa ferme.
+    async joinGame(uid, { code, name }) {
       return tx(async t => {
         const g = (await t("select * from ferme_games where code = $1 and mode = 'multi' for update", [normCode(code)])).rows[0];
         if (!g) throw new GameError('Partie introuvable : vérifie le code.');
         const me = (await t('select farm_lot from ferme_players where game_id = $1 and player_id = $2', [g.id, uid])).rows[0];
-        let lot = me && me.farm_lot;
-        if (lot == null) {
-          const taken = new Set((await t('select farm_lot from ferme_players where game_id = $1', [g.id])).rows.map(r => r.farm_lot));
-          const free = [0, 1, 2, 3].slice(0, g.max_players).filter(l => !taken.has(l));
-          if (!free.length) throw new GameError('Cette partie est complète (4 joueurs).');
-          lot = free[Math.floor(rnd() * free.length)];
-          await t('insert into ferme_players (game_id, player_id, farm_lot, name) values ($1, $2, $3, $4)', [g.id, uid, lot, clean(name)]);
+        if (!me) {
+          const n0 = (await t('select count(*)::int n from ferme_players where game_id = $1', [g.id])).rows[0].n;
+          if (n0 >= g.max_players) throw new GameError('Cette partie est complète (4 joueurs).');
+          await t('insert into ferme_players (game_id, player_id, farm_lot, name) values ($1, $2, null, $3)', [g.id, uid, clean(name)]);
         }
         const n = (await t('select count(*)::int n from ferme_players where game_id = $1', [g.id])).rows[0].n;
-        return row({ ...g, farm_lot: lot, players: n });
+        return row({ ...g, farm_lot: me ? me.farm_lot : null, players: n });
+      });
+    },
+    // Les fermes déjà attribuées de la partie : [{ lot, name }].
+    async gameLots(uid, { game }) {
+      if (!(await member(game, uid))) throw new GameError('Pas membre de cette partie');
+      return (await q('select farm_lot lot, name from ferme_players where game_id = $1 and farm_lot is not null order by farm_lot', [game])).rows;
+    },
+    // Se réserver une ferme. Une fois prise, elle est à ce joueur pour de bon : un autre ne peut plus la prendre, et l'on
+    // ne change pas de ferme ensuite (on garde la première). La base (unique game_id, farm_lot) tranche si deux joueurs
+    // choisissent la même ferme au même moment.
+    async claimLot(uid, { game, lot }) {
+      lot = Number(lot);
+      return tx(async t => {
+        const g = (await t('select max_players from ferme_games where id = $1 for update', [game])).rows[0];
+        const me = g && (await t('select farm_lot from ferme_players where game_id = $1 and player_id = $2', [game, uid])).rows[0];
+        if (!me) throw new GameError('Pas membre de cette partie');
+        if (me.farm_lot != null) return { lot: me.farm_lot, mine: true };
+        if (!Number.isInteger(lot) || lot < 0 || lot >= Math.min(4, g.max_players)) throw new GameError('Ferme inconnue');
+        const other = (await t('select name from ferme_players where game_id = $1 and farm_lot = $2', [game, lot])).rows[0];
+        if (other) throw new GameError(`Cette ferme est déjà prise par ${other.name}.`);
+        try { await t('update ferme_players set farm_lot = $3 where game_id = $1 and player_id = $2', [game, uid, lot]); }
+        catch (e) { if (e.code === '23505') throw new GameError('Cette ferme est déjà prise.'); throw e; }
+        return { lot, mine: false };
       });
     },
     async myGames(uid) {
