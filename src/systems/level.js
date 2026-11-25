@@ -46,19 +46,20 @@ export function gainPxp(g, n, why) {
 // Débloqué à un niveau : zones et recettes (les recettes sont passées par l'appelant pour éviter les dépendances circulaires).
 let RECIPE_LEVELS = [];
 export function registerRecipeLevels(list) { RECIPE_LEVELS = list; }   // [{ n: 'Nom', lvl }]
-export const unlocksAt = l => [...(UNLOCKS[l] || []), ...RECIPE_LEVELS.filter(r => r.lvl === l && l > 1).map(r => 'recette « ' + r.n + ' »')];
+export const unlocksAt = l => [...(UNLOCKS[l] || [])];   // 25/11 : plus de « recette débloquée » au passage de niveau (les recettes s'apprennent par les patrons et les quêtes)
 
 // Quêtes : XP quand une étape d'une quête principale est faite, et quand une quête entière est résolue.
 // Les quêtes se déduisent de l'état : on retient ce qui a déjà rapporté de l'XP (S.xpQuests), pour ne payer qu'une fois.
 export function questXpTick(g, QUESTS) {
   const S = g.S, seen = (S.xpQuests ||= {});
-  let total = 0;
+  let total = 0; const why = [];
   for (const id in QUESTS) {
     const q = QUESTS[id];
-    q.steps.forEach((st, i) => { const k = id + ':' + i; if (!seen[k] && !st.locked && st.done(S)) { seen[k] = 1; if (q.main) total += XP.step; } });
-    if (!seen[id] && q.steps.every(st => st.done(S))) { seen[id] = 1; total += q.xp ?? (q.main ? XP.questMain : XP.quest); }
+    q.steps.forEach((st, i) => { const k = id + ':' + i; if (!seen[k] && !st.locked && st.done(S)) { seen[k] = 1; if (q.main) { total += XP.step; why.push(st.t); } } });
+    if (!seen[id] && q.steps.every(st => st.done(S))) { seen[id] = 1; total += q.xp ?? (q.main ? XP.questMain : XP.quest); why.push('quête « ' + q.n + ' » terminée'); }
   }
-  if (total) gainPxp(g, total, 'quest');
+  // 25/11 : on dit d'où vient l'XP (avant, la barre montait « toute seule », par exemple en arrivant sur la place ou la nuit)
+  if (total) { g.bus.emit('toast', `⭐ +${total} XP : ${why.slice(0, 2).join(' · ')}${why.length > 2 ? '…' : ''}`); gainPxp(g, total, 'quest'); }
   return total;
 }
 // Partie déjà en cours avant le lot 8 : on marque les quêtes déjà faites sans rapporter d'XP d'un coup.

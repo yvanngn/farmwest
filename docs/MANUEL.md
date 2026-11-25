@@ -158,3 +158,8 @@ Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec
 ## Barre rapide (25/11)
 - En mode outil automatique, la barre du bas montre les objets que tu choisis : dans le sac, touche « ☆ Barre rapide » sur un objet (8 au plus).
 - Un plat se mange d'un toucher ; une graine ou un objet à poser se prend en main (retouche pour le reposer). « ＋ » ouvre le sac.
+
+## Arbres et tas (25/11)
+- Les arbres du centre-ville et du ranch, et les palmiers de la plage, se coupent à la hache ; ils repoussent à chaque saison. Un palmier donne parfois une noix de coco 🥥.
+- Les petits tas à creuser (pelle) : seulement sur ta ferme, en forêt, à la carrière et dans la caverne profonde.
+- Au niveau 3, un courrier t'annonce le patron de la tisane, en vente au magasin général.

@@ -172,6 +172,10 @@ import { buildWild, drawMob, drawZRock, drawShroom, drawForestTree } from './wil
 import { MUSHROOMS } from '../data/items.js';
 import { LAYOUTS, FOREST_CHEST, syncForest, forestKey } from '../world/scenes.js';
 import { toolIcon, drawToolPix, heroSheetName } from './sprites.js';
+import { zoneTrees } from '../world/zonetrees.js';
+import { MOUND_ZONES } from '../systems/mounds.js';
+import { dayNum as dayNumQ } from '../systems/quarry.js';
+import { zoneTreeCut } from '../systems/zonetrees.js';
 // Farmwest : le grand arbre de la ferme (incassable) : tronc large, racines, feuillage en trois étages qui ondule un peu.
 const BIG_LEAF = [['#3f7a32', '#5a9a46', '#7ab85a'], ['#4a8a3a', '#6aaa4a', '#8ac862'], ['#c87a2a', '#e09a3a', '#f2c25a'], ['#8a8a7a', '#a8a898', '#d8dcd4']];
 function drawBigTree(c, x, y, season, now) {
@@ -682,9 +686,18 @@ let swing = null;
     } });
     if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 112), signBoard((x, y, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x, y, w, h); }, (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T - 40, SALOON_NAME)) });   // lot 32 : le saloon ; 25/11 : son nom, « Baloon », sur une planche sous l'enseigne
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
+    // 25/11 : arbres coupables du centre-ville et du ranch, palmiers de la plage (souche quand ils sont coupés)
+    for (const k of zoneTrees(scene)) { const [tx, ty] = k.split(',').map(Number), px = tx * T, py = ty * T;
+      if (zoneTreeCut(S, scene, tx, ty)) { list.push({ z: ty + .5, d: () => { ctx.fillStyle = '#5a3a22'; ctx.fillRect(px + 4, py + 9, 8, 6); ctx.fillStyle = '#c99560'; ctx.fillRect(px + 5, py + 9, 6, 2); } }); continue; }
+      list.push({ z: ty + .9, d: () => {
+        if (scene === 'plage') { const R3 = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(px + a, py + b, w, h); };
+          R3(7, -14, 3, 28, '#8a5a32'); for (let j = 0; j < 28; j += 4) R3(7, -14 + j, 3, 1, '#6a4426');
+          for (const [dx, dy, w] of [[-8, -18, 10], [7, -18, 10], [-6, -22, 9], [5, -22, 9], [0, -24, 4]]) R3(5 + dx, dy, w, 3, '#3f8a34');
+          R3(6, -16, 2, 2, '#6a4426'); R3(9, -15, 2, 2, '#6a4426'); return; }
+        const im = treeSprite(S.season, (tx + ty) % 4); if (im) ctx.drawImage(im, px - 9, py - 28); } }); }
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
-    { const M = S.mounds && S.mounds[scene]; if (M) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
+    { const M = MOUND_ZONES.includes(scene) && S.mounds && S.mounds[scene]; if (M && M.day === dayNumQ(S)) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
     for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => { drawChar(ctx, Math.round(o.x * T - 6), Math.round(o.y * T - 19), o.look, o.dir, o.f, now + 777); label(o.name, o.x * T, o.y * T - 25); } }); }
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {   // pendant la diligence (et l'arrivée en train), le héros est dedans
       const pickArt = swing && (swing.tool === 'pick' || swing.tool === 'axe') && heroToolSheet(S.look, swing.tool);   // 19/11 : coup de pioche dessiné (planche fournie)

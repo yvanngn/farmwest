@@ -1,3 +1,4 @@
+import { zoneTreeAt } from '../world/zonetrees.js';
 import { decor, drawDecor } from './decors.js';
 // Farmwest (lot 2) : décors pré-rendus des nouvelles zones — rond-point, ranch du Maire, zone portuaire.
 // Style de docs/carte-region-farmwest.jpg : terre ocre, chemins de sable, planches, eau bleue. Dessiné une fois par saison.
@@ -137,6 +138,7 @@ export function buildWest(name, season) {
   const nearDoor = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => at(x + a, y + b) === 'D');   // 21/11 : rien qui déborde sur une sortie
   canopy(g, W, H, (x, y) => (L[y] || '')[x] === 'T' && !nearDoor(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => (L[y + b] || '')[x + a] === 'T').length >= 2, season);   // lot 11b : canopée continue
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (at(x, y) === 'T') {
+    if (zoneTreeAt(name, x, y)) continue;   // 25/11 : arbre coupable du ranch, dessiné en direct
     const v = (x * 7 + y * 3) % 4;
     if (nearDoor(x, y)) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; }
     // 7d : côté désert (gare, rond-point, ranch), des cactus se mêlent aux arbres de bordure
