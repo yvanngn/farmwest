@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.18** — 2026-11-25 22:36 — Poulailler avec Harry ; Sara et l'animalerie ; sprites dans Farm Ball
 - **0.2.17** — 2026-11-25 22:25 — Borne d'arcade Farm Ball au saloon ; correctif du chargement
 - **0.2.16** — 2026-11-25 22:07 — Raoul le voyageur à la halle du marché
 - **0.2.15** — 2026-11-25 21:55 — Recharge des techniques, coups critiques ; duel loyal et anti-triche

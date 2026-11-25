@@ -424,3 +424,8 @@ Réponses de l'utilisateur (18/11) — le lot est prêt à lancer :
 - Sur une somme qu'on doit recevoir de l'étal, une petite part disparaît : on doit enquêter.
 - En fait, Franck, le coursier de nuit, nous a volé pour rembourser son créancier, qui l'agresse. Il faudra l'aider.
 - ❓ À préciser avant le lot : qui est le créancier, comment on enquête (indices, témoins : Myst ? Jojo le shérif ?), comment on aide Franck, ce qu'on récupère.
+
+## Idées pour plus tard
+- Myst finira par tomber sous le charme de Sara (animalerie).
+- Pièces secrètes dans les maisons (accès et contenu à définir).
+- Récompenses : affection des animaux du zoo, autres collections du musée.

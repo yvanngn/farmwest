@@ -171,6 +171,16 @@ export const LAYOUTS = {
     '#.......#',
     '####D####'
   ],
+  // 25/11 : maison de Sara (animalerie) : lit (B), table (T), plantes (P), cuisine (K) ; ses quatre chats sont dessinés par-dessus
+  sara: [
+    '##########',
+    '#WWWWWWWW#',
+    '#KK....BB#',
+    '#......BB#',
+    '#P.TT...P#',
+    '#........#',
+    '####DD####'
+  ],
   luna: [
     '#########',
     '#WWWWWWW#',
@@ -704,6 +714,7 @@ export const SCENES = {
   ed: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 34.5, y: 15.8 } }, { x: 7, y: 2, to: 'ed_etage', spawn: { x: 6.5, y: 2.8 } }] },
   ed_etage: { W: 9, H: 7, doors: [{ x: 7, y: 2, to: 'ed', spawn: { x: 6.5, y: 3.4 } }] },
   myst: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 5.5, y: 27.8 } }] },
+  sara: { W: 10, H: 7, doors: [4, 5].map(x => ({ x, y: 6, to: 'quartier', spawn: { x: 30.5, y: 25.8 } })) },
   luna: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 8.5, y: 6.8 } }] },
   // Quartier résidentiel, au sud de la ferme : les maisons des habitants.
   quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 6.5, y: 7.4 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
@@ -743,6 +754,10 @@ openDoors('ranch', [[15, 0], [16, 0]], 'quartier', { x: 20.5, y: 28.8 });
 // ranch (est) ↔ fête foraine (ouest) — fermée jusqu'au dernier jour du premier mois (actions.js)
 openDoors('ranch', [[43, 21], [43, 22]], 'parc', { x: 1.6, y: 9.5 });
 openDoors('parc', [[0, 9], [0, 10]], 'ranch', { x: 41.4, y: 21.9 });
+// 25/11 : la maison de Sara, en bas à droite de la zone résidentielle
+for (let y = 22; y <= 24; y++) for (let x = 28; x <= 32; x++) setCell('quartier', x, y, 'X');
+setCell('quartier', 32, 25, 'k');
+openDoors('quartier', [[30, 24]], 'sara', { x: 4.9, y: 5.2 }, [...line(30, 25, 30, 27), ...line(22, 27, 30, 27)]);
 // place du panneau (est) → longue route → montagne (ouest)
 LAYOUTS.route = (() => {
   const W = 64, H = 11, m = grid(W, H, 's');
@@ -815,7 +830,7 @@ retarget('town', 'plage', 'route_plage', { x: 4.9, y: 1.8 });
 retarget('plage', 'town', 'route_plage', { x: 4.9, y: 42.2 });
 // 20/11 (demande de l'utilisateur) : on entre dans les magasins du centre-ville et on parle au vendeur, derrière son comptoir
 // (personne derrière tant que le personnage n'existe pas). Comptoir (K) : ouvre le magasin.
-export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry' };
+export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara' };   // 25/11 : Sara à l'animalerie
 export const SHOP_OF = { G: 'forge', M: 'market', U: 'upgrades', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 export const SHOP_NAMES = { market: 'La halle du marché', forge: 'La forge d’Igor', upgrades: 'Le magasin d’amélioration', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
 for (const [ch, ui] of Object.entries(SHOP_OF)) {

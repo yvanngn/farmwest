@@ -177,3 +177,11 @@ Deux soirs de suite par semaine (tirés au hasard, affichés sur le panneau d’
 
 ## Borne d’arcade « Farm Ball » (saloon)
 La borne est à droite du saloon. 2 $ la partie, +4 $ si on gagne. Foot à 3 contre 3 façon Brawl Ball : on joue en bas (bleus), on marque en haut ; 2 buts pour gagner. 3 cartes (prairie, canyon, ranch) avec caisses et hautes herbes pour se cacher. Glisser pour bouger ; 🔫 tire (ou ⚽ frappe le ballon quand on l’a : on ne tire plus) ; 💥 grosse attaque quand la jauge est pleine (4 touches). Le ballon frappé avance puis ralentit. Après un but, tout le monde revient à sa place. Clavier : flèches/ZQSD, Espace, E, Échap.
+
+## Le poulailler avec Harry
+Une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper le poulailler. Il reste sur le chantier, marteau en main, jusqu’à la fin : apporte 300 bois et 200 pierres en touchant le chantier (en plusieurs fois). Ensuite, achète une poule à Sara.
+
+## Sara et l’animalerie
+Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’animaux, végétarienne, elle vit dans la zone résidentielle (en bas à droite) avec ses 4 chats.
+
+Farm Ball : les joueurs ont les sprites des habitants (bleus : toi, Luna, Franck ; rouges : Jojo, Igor, Hailey).
