@@ -2,6 +2,8 @@ import { isSolid } from '../world/map.js';
 import { ADMIN, ADMIN_SPEED } from './admin.js';
 import { speedMult } from './equip.js';
 import { bodiesNear, bumps } from './bodies.js';
+import { farmView } from './farmview.js';
+import { setFarmLot } from '../world/map.js';
 
 export const SPEED = 4.5; // tuiles / s
 const R = 0.3;
@@ -46,7 +48,9 @@ export function updatePlayer(g, dt, keys, onArrive) {
   }
   if (dx || dy) {
     const l = Math.hypot(dx, dy), sp = SPEED * (ADMIN.on ? ADMIN_SPEED : 1) * speedMult(S) * dt * (analog ? Math.min(1, l) : 1), bx = S.x, by = S.y;
-    tryMove(S, dx / l * sp, dy / l * sp, ADMIN.on || g.cutscene ? [] : bodiesNear(g));
+    const V = farmView(g), body = ADMIN.on || g.cutscene ? [] : bodiesNear(g);
+    if (V) { setFarmLot(V.farmLot); tryMove(V, dx / l * sp, dy / l * sp, body); S.x = V.x; S.y = V.y; setFarmLot(S.farmLot); }   // 25/11 : chez un voisin, on se cogne à SA ferme
+    else tryMove(S, dx / l * sp, dy / l * sp, body);
     if (P.target && Math.hypot(S.x - bx, S.y - by) < sp * 0.1) P.target = null; // bloqué
     S.dir = dirFrom(dx, dy);
     P.walkT += dt; P.walkFrame = 1 + ((P.walkT * 1000 / 105 | 0) % 8);   // 7e : cycle de 8 images ; 19/11 : une pose toutes les 105 ms (foulée de 420 ms, façon Stardew)

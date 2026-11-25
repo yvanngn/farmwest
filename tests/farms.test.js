@@ -62,3 +62,43 @@ test('26/11 : ferme d’un voisin = même forme que chez lui (48 × 36, mêmes s
   for (const d of ['N', 'S', 'E', 'W']) assert.deepEqual(arrival(own, 2, d), arrival(visitor, 2, d), 'même point d’arrivée ' + d);
   assert.equal(LAYOUTS['farm:2'][24][11], 'w', 'l’étang au même endroit');
 });
+
+// 25/11 (demande de l'utilisateur) : à plusieurs, on choisit sa ferme ; une fois prise, elle est à soi, les autres ne
+// peuvent plus la prendre. Un faux serveur applique la même règle que server/db.js (claimLot).
+function fakeLots(owners = {}) {
+  const lots = { ...owners };   // lot → { uid, name }
+  return uid => ({
+    list: async () => Object.entries(lots).map(([lot, o]) => ({ lot: +lot, name: o.name })),
+    claim: async lot => { const mine = Object.entries(lots).find(([, o]) => o.uid === uid); if (mine) return { lot: +mine[0], mine: true };
+      if (lots[lot]) throw new Error('Cette ferme est déjà prise par ' + lots[lot].name + '.'); lots[lot] = { uid, name: uid }; return { lot, mine: false }; }
+  });
+}
+const tick = () => new Promise(r => setTimeout(r, 0));
+async function introAt(lotApi, said) {
+  const { g } = makeGame({ state: { farmLot: null, game: { mode: 'multi', id: 'p' }, intro: { step: 'choix' } } });
+  g.lotApi = lotApi; g.bus.on('say', m => said.push(m));
+  const { introTick } = await import('../src/systems/intro.js');
+  return { g, introTick };
+}
+test('25/11 : à plusieurs, on choisit sa ferme parmi les libres et elle nous est attribuée', async () => {
+  const srv = fakeLots({ 0: { uid: 'u1', name: 'Cloud' } }), said = [];
+  const { lotChoices, claimFarm, choosing } = await import('../src/systems/intro.js');
+  assert.deepEqual(lotChoices([{ lot: 0, name: 'Cloud' }]).map(l => l.owner), ['Cloud', null, null, null]);
+  const { g } = await introAt(srv('u2'), said); assert.ok(choosing(g));
+  const intro = await import('../src/systems/intro.js'); intro.skipIntro(g); await tick();
+  const ask = said.at(-1); assert.deepEqual(ask.choices, ['🏡 Ferme du Sud-Ouest', '🏡 Ferme de l’Ouest', '🏡 Ferme du Nord-Ouest'], 'la ferme de Cloud n’est pas proposée');
+  assert.ok(ask.lines.some(l => l.includes('Cloud')), 'on dit à qui elle est');
+  ask.onChoose(1); await tick(); assert.equal(g.S.farmLot, 2); assert.equal(choosing(g), false);
+  // un 3e joueur ne peut plus prendre la ferme de l'Ouest, ni celle de Cloud
+  const said3 = [], { g: g3 } = await introAt(srv('u3'), said3);
+  assert.equal(await claimFarm(g3, 2), null); assert.equal(g3.S.farmLot, null, 'déjà prise : refusée');
+  assert.equal(await claimFarm(g3, 0), null); await tick();
+  assert.deepEqual(said3.at(-1).choices, ['🏡 Ferme du Sud-Ouest', '🏡 Ferme du Nord-Ouest'], 'on repropose seulement les fermes libres');
+  assert.equal(await claimFarm(g3, 3), 3); assert.equal(g3.S.farmLot, 3);
+  assert.equal(await claimFarm(g3, 1), 3, 'on garde sa ferme : on ne change pas ensuite');
+});
+test('25/11 : en solo, pas de choix (ferme principale)', async () => {
+  const { g } = makeGame({ state: { farmLot: null, game: { mode: 'solo' }, intro: { step: 'choix' } } });
+  const { skipIntro, choosing } = await import('../src/systems/intro.js'); g.lotApi = fakeLots()('u');
+  assert.equal(choosing(g), false); skipIntro(g); assert.equal(g.S.farmLot, 0);
+});

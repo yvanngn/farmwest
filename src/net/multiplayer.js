@@ -5,6 +5,9 @@ import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js
 import { CFG } from '../config.js';
 import { setBubble, cleanChat } from '../ui/emotes.js';
 import { onDuel } from '../systems/duel.js';
+import { receiveFarm, snapshotDue, versionWarnings } from '../systems/farmview.js';
+import { VERSION } from '../version.js';
+export const VERSION_TAG = `${VERSION.major}.${VERSION.minor}.${VERSION.patch}`;
 
 export const STALE_MS = 15000;
 
@@ -24,7 +27,7 @@ export function applyPresence(others, state, selfId, now) {
     if (id === selfId) continue;
     const m = state[id][0];
     const o = others[id] || (others[id] = { x: 6, y: 7, tx: 6, ty: 7, dir: 0, f: 0 });
-    o.look = m.look; o.name = m.name; o.farmLot = m.farmLot ?? null; o.ts = now;
+    o.look = m.look; o.name = m.name; o.farmLot = m.farmLot ?? null; o.v = m.v || null; o.ts = now;
   }
   for (const id in others) if (!state[id]) delete others[id];
 }
@@ -42,8 +45,8 @@ export const posMessage = (S, frame) => [S.x.toFixed(2), S.y.toFixed(2), S.dir, 
 
 // --- Connexion (25/11 : salon de la partie sur le serveur de jeu ; avant : Supabase Realtime) ---
 export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
-  let on = false, last = 0, lastSent = '', lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
-  const meta = () => ({ name: g.S.name, look: g.S.look, farmLot: g.S.farmLot || 0, rock: bigRock(g.S).hits });   // chaque joueur annonce son emplacement de ferme
+  let on = false, snapSt = {}, seenV = {}, last = 0, lastSent = '', lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
+  const meta = () => ({ name: g.S.name, look: g.S.look, farmLot: g.S.farmLot ?? null, v: VERSION_TAG, rock: bigRock(g.S).hits });   // 25/11 : ferme pas encore choisie = null ; version du jeu   // chaque joueur annonce son emplacement de ferme
   return {
     join() {
       if (!api || on) return;
@@ -56,10 +59,13 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
         else if (ev === 'duel') onDuel(g, p);   // 25/11 : duel entre joueurs
         else if (ev === 'rock') mergeRockHits(g.S, p.h);
+        else if (ev === 'farm') receiveFarm(g, p);   // 25/11 : l'état de la ferme d'un autre joueur
         else if ((ev === 'emote' || ev === 'chat') && g.others[p.id]) setBubble(g.others[p.id], ev === 'chat' ? cleanChat(p.t) : String(p.e || '').slice(0, 4));   // 25/11 : émojis et chat   // lot 29 : coups partagés sur l'énorme rocher
       });
       api.on('presence', ({ state }) => { lastSent = '';   // quelqu'un arrive : on renvoie sa position (sinon il ne nous voit qu'au premier pas)
-        applyPresence(g.others, state, uid, Date.now()); for (const k in state) for (const m of state[k]) if (m && m.rock) mergeRockHits(g.S, m.rock); });
+        applyPresence(g.others, state, uid, Date.now());
+        for (const w of versionWarnings(g.others, VERSION_TAG, seenV)) g.bus.emit('toast', `⚠️ ${w.name} joue avec la version ${w.v} et toi la ${VERSION_TAG} : recharge le jeu (ou demande-lui de le faire) pour jouer sur la même carte.`);
+        for (const k in state) for (const m of state[k]) if (m && m.rock) mergeRockHits(g.S, m.rock); });
       api.joinRoom(world, meta());
     },
     track() { if (on) api.meta(meta()); },
@@ -72,6 +78,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
       const st = battleState(g);   // lot 30c : l'hôte d'un combat le diffuse (4 fois par seconde au plus), et encore 2 s après la fin
       if (st) btTail = { st, until: now + 2000 }; else if (btTail && now > btTail.until) btTail = null;
       if (btTail && now - lastBt > 250) { lastBt = now; api.bc('battle', { id: uid, st: st || btTail.st }); }
+      const snap = snapshotDue(g, now, snapSt); if (snap) api.bc('farm', { id: uid, lot: snap.lot, data: snap });   // 25/11 : ma ferme, pour ceux qui la visitent
       pruneStale(g.others, Date.now());
     },
     send(event, payload) { if (on) api.bc(event, payload); },   // lot 30c

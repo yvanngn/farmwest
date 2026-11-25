@@ -39,5 +39,11 @@
 - **Tout le monde se tutoie** (habitants entre eux et avec le héros), dans tous les textes présents et à venir.
 - **Accord au genre du héros** (`src/core/genre.js`, appliqué aux bulles et aux messages à l'écran) : écrire « fatigué(e) », « prêt(e) », « heureux(se) », « un(e) débutant(e) » (marque du féminin entre parenthèses, collée au mot), ou « {masculin|féminin} » pour deux formes différentes (« {notre nouvel habitant|notre nouvelle habitante} »). Ne jamais écrire un accord qui ne vaut que pour un homme.
 
+## Déploiement (règle de l'utilisateur, 25/11)
+- **Un `git push` sur `main` met le jeu en ligne** : la GitHub Action `.github/workflows/deploy.yml` lance les tests (`npm test`, puis ceux du serveur de jeu avec une vraie base PostgreSQL), régénère `index.html`, copie le site sur le VPS (https://zedtk.com/farmwest/) et met à jour + redémarre le serveur de jeu (`server/`, service `farmwest`). Si un test échoue, rien n'est déployé : vérifier l'onglet Actions après un push.
+- Détails et installation du VPS : `deploy/README.md`. Secrets GitHub : `VPS_HOST`, `VPS_SSH_KEY`.
+- Les tests du serveur (`server/test/`) ne tournent pas dans la séance Claude (pas de module `pg` ni de base) : ils tournent dans l'Action. Une règle du serveur (ferme attribuée, sauvegarde…) se teste là, et sa logique côté jeu se teste aussi dans `tests/` avec un faux serveur.
+- La page claude.ai (artifact) reste une copie de test ; le jeu des joueurs est celui du VPS.
+
 ## Application Android (24/11)
 - Farmwest s'installe depuis GitHub Pages (`manifest.webmanifest`, `icons/`, `sw.js`). `sw.js` est **généré** par `node tools/build-index.mjs` (le nom du cache suit la version : toujours relancer après `tools/version.mjs`). Paysage par défaut ; iPhone non visé.
