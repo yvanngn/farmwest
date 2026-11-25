@@ -19,7 +19,8 @@ export function createArcade(g) {
     .arc-top{display:flex;gap:12px;align-items:center;color:#fff;font:bold 18px sans-serif;padding:6px}.arc-top button{font-size:18px}
     #arcCv{height:calc(100% - 50px);image-rendering:pixelated;max-width:100%}#arcMsg{position:absolute;top:40%;width:100%;text-align:center;color:#ffd24a;font:bold 34px sans-serif;text-shadow:0 2px 0 #000;pointer-events:none}
     .arc-btns{position:absolute;right:14px;bottom:24px;display:flex;flex-direction:column;gap:12px}.arc-btns button{width:72px;height:72px;border-radius:50%;font-size:30px;border:3px solid #fff;background:#c0392b;color:#fff}
-    .arc-btns #arcSup{background:#f0b030}.arc-btns #arcSup:disabled{opacity:.35}`;
+    .arc-btns #arcSup{background:#f0b030}.arc-btns #arcSup:disabled{opacity:.35}
+    #arcJoy{position:absolute;left:18px;bottom:24px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.5);touch-action:none}#arcKnob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}`;   // 26/11 : joystick visible à gauche
   document.head.appendChild(st);
   const cv = ov.querySelector('#arcCv'), c = cv.getContext('2d'), $ = s => ov.querySelector(s);
   let G = null, raf = 0, last = 0, joy = null, keys = {};
@@ -31,7 +32,15 @@ export function createArcade(g) {
   $('#arcQuit').addEventListener('click', () => close());
   cv.addEventListener('pointerdown', e => { joy = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (!joy) return; const dx = e.clientX - joy.x, dy = e.clientY - joy.y, n = Math.hypot(dx, dy); if (n > 8) { inp.mx = dx / Math.max(n, 40); inp.my = dy / Math.max(n, 40); } });
-  const up = () => { joy = null; inp.mx = inp.my = 0; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const up = () => { joy = null; inp.mx = inp.my = 0; knob.style.transform = ''; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  // 26/11 (demande de l'utilisateur) : un vrai joystick en bas à gauche, comme dans le jeu
+  const pad = document.createElement('div'); pad.id = 'arcJoy'; pad.innerHTML = '<div id="arcKnob"></div>'; ov.querySelector('.arcade').appendChild(pad);
+  const knob = pad.firstChild, R = 45;
+  const padMove = e => { const r = pad.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), n = Math.hypot(dx, dy), k = n > R ? R / n : 1;
+    knob.style.transform = `translate(${dx * k}px,${dy * k}px)`; if (n > 6) { inp.mx = dx / Math.max(n, R); inp.my = dy / Math.max(n, R); } else inp.mx = inp.my = 0; };
+  pad.addEventListener('pointerdown', e => { e.stopPropagation(); pad.setPointerCapture(e.pointerId); padMove(e); });
+  pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) padMove(e); });
+  pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
   addEventListener('keydown', e => { if (!G) return; keys[e.key.toLowerCase()] = 1; if (e.key === ' ') { attack(G, me(), ...aim()); e.preventDefault(); } if (e.key.toLowerCase() === 'e') shoot(G, me(), ...aim(), true); if (e.key === 'Escape') close(); e.stopPropagation(); }, true);
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; }, true);
   function close() { cancelAnimationFrame(raf); G = null; ov.classList.remove('on'); g.arcade = false; }
