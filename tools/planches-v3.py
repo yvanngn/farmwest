@@ -16,6 +16,7 @@ PL = [
   dict(name='remy_v3', path='docs/sprites/remy-v3.jpg', H=44, flip=False, backfix={}, keep=228),   # 22/11 : le cuistot ; profil déjà vers la gauche ; keep : son tablier blanc n'est pas rongé
   dict(name='ed_v3', path='docs/sprites/ed-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,), keep=228, untowel=(150, 150, 150)),   # 22/11 : profil case 4 tournée vers la droite → retournée ; torchon (présent sur une case sur deux) retiré
   dict(name='suzie_v3', path='docs/sprites/suzie-v3.jpg', H=42, flip=False, backfix={}, pflip=(3,), keep=228, speck=16),   # 22/11 : profil case 4 tournée vers la droite → retournée ; keep : tablier crème ; speck : pixels blancs le long des bras
+  dict(name='franck_v3', path='docs/sprites/franck-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,)),   # 25/11 : Franck, coursier de nuit (grand) ; profil case 4 tournée vers la droite → retournée
   dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21, pfix={3: 1}),   # 22/11 : le forgeron ; profil case 4 : corps à l'envers → pfix
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
@@ -25,6 +26,7 @@ def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc 
         a = c[..., 3] > 0; rgb = c[..., :3].astype(int); edge = a & ndimage.binary_dilation(~a)
         grey = (rgb.max(2) - rgb.min(2) < 30) & (rgb.mean(2) > 120) & (rgb.min(2) < keep); c[edge & grey, 3] = 0
     return c
+if os.environ.get('ONLY'): PL = [d for d in PL if d['name'] in os.environ['ONLY'].split(',')]   # 25/11 : ONLY=franck_v3 → une seule planche
 lines = []
 for d in PL:
     F, B, P = grid(os.path.join(ROOT, d['path']))[:3]

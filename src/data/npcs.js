@@ -90,7 +90,7 @@ export const CHEF = {
 export const FRANCK = {
   id: 'franck', name: 'Franck', de: 'de lui', color: '#8ab4d8', voice: 'voiceFranck',
   // décrit par l'utilisateur : grand, cheveux mi-longs, l'air triste
-  look: { folk: 'franck', body: 'h', bottom: 'pant', skin: '#e8c4a4', hair: 0, curly: true, hairC: '#7a4a2a', hat: 'cowboy', shirt: '#a8432f', vest: '#6a4426', pants: '#6a4a2a', shoes: '#5a3a22', tall: true, sad: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
+  look: { planche: 'franck_v3', folk: 'franck', body: 'h', bottom: 'pant', skin: '#e8c4a4', hair: 0, curly: true, hairC: '#7a4a2a', hat: 'cowboy', shirt: '#a8432f', vest: '#6a4426', pants: '#6a4a2a', shoes: '#5a3a22', tall: true, sad: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   // 25/11 (l'utilisateur) : Franck n'est plus le voisin timide. C'est le coursier de nuit : chaque nuit, il fait sa tournée et
   // apporte à chacun l'argent de ses ventes à l'étal. Très dépensier, il laisse son salaire au saloon (black jack) ; il a des
   // dettes, et il lui arrive de prendre un peu des sous qu'il doit distribuer (quête de l'an 2, à venir : ROADMAP).
