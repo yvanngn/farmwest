@@ -1,3 +1,4 @@
+import { raoulNotice } from '../systems/raoul.js';
 import { CFG } from '../config.js';
 // Panneau d'affichage du village : demandes à code couleur (chantier, fête, habitant, caravane),
 // jauges du village et de la fête, jetons et déblocages de la caravane.
@@ -16,6 +17,7 @@ export function createBoard(g, audio) {
 
   function render() {
     const S = g.S, slots = ensureOrders(g), p = currentProject(S), F = S.festival;
+    const raoul = `<p class="info">${raoulNotice(S)}</p>`;   // 25/11 : affiche de Raoul le voyageur
     const legend = '<div class="legende">' + Object.values(KINDS).map(k => `<span style="--k:${k.color}">${k.i} ${k.n}</span>`).join('') + '</div>';
     const gauges = `<div class="jauges">
       <div class="jauge" style="--k:${KINDS.chantier.color}"><b>🔨 ${p ? p.n : 'Village reconstruit !'}</b>${p ? bar(S.village.progress, p.goal, KINDS.chantier.color) + `<small>${S.village.progress}/${p.goal} objets · chantier ${S.village.done.length + 1}/${PROJECTS.length}</small>` : ''}</div>
@@ -42,7 +44,7 @@ export function createBoard(g, audio) {
       return `<div class="card" style="border-color:${KINDS.caravane.color}"><div class="t">${u.i} <b>${u.n}</b></div><small>${u.kind}</small>`
         + (has ? '<div>Débloqué ✔</div>' : `<div>${u.cost} jeton(s)</div><button data-unlock="${u.id}" ${S.caravan.tokens >= u.cost ? '' : 'disabled'}>Échanger</button>`) + '</div>';
     }).join('') + '</div>';
-    body.innerHTML = dH + legend + gauges + cards + caravan;
+    body.innerHTML = dH + raoul + legend + gauges + cards + caravan;
   }
   body.addEventListener('click', e => {
     const d = e.target.dataset;

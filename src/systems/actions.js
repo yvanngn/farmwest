@@ -1,3 +1,4 @@
+import { raoulTalk } from './raoul.js';
 import { museumAct } from './museum.js';
 import { feedAnimal, zooOpen, ZOO_LEVEL } from './zoo.js';
 import { repairOven } from './resto.js';
@@ -215,6 +216,7 @@ function act0(g, tx, ty) {
     const ui = UI_TILES[t]; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } return 'none'; }
   if (SCENES[sc] && SCENES[sc].shop && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) {   // le comptoir (ou le vendeur derrière)
     const ui = SCENES[sc].shop, v = SHOP_VENDOR[ui] && NPCS_ALL[SHOP_VENDOR[ui]];
+    if (ui === 'market') { const r = raoulTalk(g); if (r) return r; }   // 25/11 : Raoul le voyageur (2 soirs par semaine)
     if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)
     if (v) g.bus.emit('toast', `${v.name} : « Bonjour ! Qu'est-ce qu'il te faut ? »`);
     g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; }
