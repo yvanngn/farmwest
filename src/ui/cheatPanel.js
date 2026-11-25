@@ -8,7 +8,7 @@ const NAMES = { farm: 'Ma ferme', place: 'Place du panneau', carriere: 'Carrièr
 const BTN = [['money', '💰 +1000 $'], ['full', '⚡ Énergie et vie'], ['level', '⭐ +1 niveau'], ['wood', '🪵 +100 bois / pierres'], ['hour', '⏩ +1 h'], ['morning', '🌅 8 h'], ['evening', '🌙 20 h']];
 export function createCheatPanel(g, audio, toast) {
   const fab = document.createElement('button'); fab.id = 'bCheat'; fab.textContent = '🧭'; fab.title = 'Menu de test';
-  fab.style.cssText = 'position:fixed;left:8px;top:45%;z-index:5;font-size:22px;padding:4px 8px;display:none';
+  fab.style.cssText = 'position:fixed;right:8px;top:calc(50% - 110px);z-index:5;font-size:22px;padding:4px 8px;display:none';
   const ov = document.createElement('div'); ov.id = 'ovCheat'; ov.className = 'overlay';
   ov.innerHTML = '<div class="panel box"><div class="row" style="justify-content:space-between;margin:0"><h2>🧭 Menu de test</h2><button id="chtClose" aria-label="Fermer">✕</button></div><div id="chtBody"></div></div>';
   document.body.append(fab, ov);
