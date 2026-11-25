@@ -9,7 +9,7 @@ import { WebSocketServer } from 'ws';
 import { createDb, GameError } from './db.js';
 
 const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
-const BC_EVENTS = new Set(['pos', 'battle', 'battleJoin', 'battleAct', 'rock']);   // évènements relayés entre joueurs
+const BC_EVENTS = new Set(['pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat']);   // 25/11 : émojis et chat   // évènements relayés entre joueurs
 
 export function createServer({ db, port = PORT, host = HOST, log = console.log }) {
   const rooms = new Map();   // id de partie → Set de connexions
@@ -58,6 +58,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
         rooms.get(ws.room).add(ws); presence(ws.room);
       } else if (m.t === 'meta' && ws.room) { ws.meta = m.meta || {}; presence(ws.room); }
       else if (m.t === 'bc' && ws.room && BC_EVENTS.has(m.ev)) {
+        if (m.ev === 'chat' && m.p) m.p.t = String(m.p.t || '').slice(0, 80);   // messages courts
         const msg = JSON.stringify({ t: 'bc', ev: m.ev, p: m.p });
         for (const c of rooms.get(ws.room) || []) if (c !== ws && c.readyState === 1) c.send(msg);
       }

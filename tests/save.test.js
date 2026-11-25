@@ -140,3 +140,11 @@ test('v0.2.0 : détection d’une nouvelle version publiée', async () => {
   assert.ok(isNewer(v, { major: 0, minor: 1, patch: 156 })); assert.ok(!isNewer(v, v)); assert.ok(!isNewer({ major: 0, minor: 1, patch: 200 }, v));
   assert.equal(parseVersion('<html>404</html>'), null); assert.ok(!isNewer(null, v));
 });
+
+test('25/11 : émojis et chat — bouton près d’un autre joueur (multi), messages nettoyés, bulle', async () => {
+  const { nearPlayer, cleanChat, setBubble, CHAT_MAX, BUBBLE_MS } = await import('../src/ui/emotes.js');
+  const g = { S: { game: { mode: 'multi' }, scene: 'town', x: 10, y: 10 }, others: { a: { scene: 'town', x: 14, y: 10 } } };
+  assert.ok(nearPlayer(g)); g.others.a.x = 30; assert.ok(!nearPlayer(g), 'trop loin'); g.others.a.x = 12; g.S.game.mode = 'solo'; assert.ok(!nearPlayer(g), 'solo : jamais');
+  assert.equal(cleanChat('  salut   toi  '), 'salut toi'); assert.equal(cleanChat('x'.repeat(200)).length, CHAT_MAX);
+  const o = {}; setBubble(o, '👋', 1000); assert.deepEqual(o.bubble, { t: '👋', until: 1000 + BUBBLE_MS });
+});
