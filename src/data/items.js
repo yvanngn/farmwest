@@ -32,6 +32,7 @@ export const ITEMS = {
   chaudron: { n: 'Chaudron', p: 0, i: '🍲', keep: true },        // à poser ; on y cuisine à la louche
   louche: { n: 'Louche', p: 10, i: '🥄', keep: true, buy: 30 },   // 💡 prix ; vendue à la forge
   bague_cuivre: { n: 'Bague de cuivre', p: 90, i: '💍' },
+  potion_vie: { n: 'Potion de vie', p: 90, i: '🧪', eat: { e: 5, h: 10 }, potion: true },   // 25/11 : niveau 9 (Luna) — 💡 prix
   tisane: { n: 'Tisane fleurie', p: 30, i: '🍵', eat: { e: 15, h: 10 } },
   bonnet: { n: 'Bonnet de laine', p: 200, i: '🧢' },
   ragout: { n: 'Ragoût', p: 160, i: '🍲', eat: { e: 60, h: 10 } },

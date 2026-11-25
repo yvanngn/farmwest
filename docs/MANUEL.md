@@ -147,3 +147,6 @@ Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devan
 ## 18. Golgolas et le centre de l'elfe
 - Au **niveau 5**, une lettre (boîte aux lettres de la ferme) ouvre le passage au **sud de la gare**.
 - Casser la **météorite** (5 000 coups, 1 pierre tous les 10 coups), puis apporter 500 bois, 500 pierres, 200 champignons pour le **centre niveau 1** : **piles de 15 objets**.
+
+## Niveau 9 — alchimie (Luna)
+Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.6** — 2026-11-25 20:10 — Niveau 9 : alchimie avec Luna, potion de vie cumulable
 - **0.2.5** — 2026-11-25 20:08 — Centre-ville deux fois plus grand (bâtiments espacés) ; diligence à 20 $
 - **0.2.4** — 2026-11-25 19:59 — Multijoueur : émojis et chat ; niveau 10 : la diligence (arrêts dans 8 zones)
 - **0.2.3** — 2026-11-25 19:50 — Quêtes en onglets (principales, secondaires, terminées) ; niveau 7 : la forge d'Igor (gros four, pantalon de forgeron +3 dégâts, tissu sur les monstres)

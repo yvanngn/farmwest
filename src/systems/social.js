@@ -8,6 +8,7 @@ import { CRAFT_LINES, FETE, FRANCK_JEU } from '../data/npcs.js';
 import { franckSaloonTalk } from './saloon.js';
 import { mystVetoTalk } from './veto.js';
 import { jojoTalk } from './wild.js';
+import { lunaTalk } from './alchemy.js';
 import { igorForgeTalk } from './forge.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
@@ -57,6 +58,7 @@ export function talk(g, id) {
   if (id === 'mineur' && minerTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 29
   if (id === 'rouky' && roukyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 12 : la canne de Rouky
   if (id === 'igor' && igorForgeTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : la forge (niveau 7)
+  if (id === 'luna' && lunaTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // niveau 9 : l'alchimie
   if (id === 'jojo' && jojoTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : épée et clé de la caverne
   if (id === 'myst' && mystVetoTalk(g, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le cabinet vétérinaire
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)
