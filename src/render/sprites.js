@@ -207,6 +207,11 @@ export const standCol = S => S.stand ?? 0;
 export const HERO_HAIR = ['', '#2a2026', '#4a2c1a', '#d8a850', '#b8482a', '#e8e0d0', '#6a6a72', '#3a5a9a'];   // '' = naturel
 export const heroSheetName = L => 'hero_' + (L.body === 'f' ? 'f' : 'h') + '_n';   // 21/11 (décision de l'utilisateur) : plus de sac à dos sur les héros, une seule planche par personnage
 const HERO_RECOLOR = new Map();
+const hexHsl = hex => { const c = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255), mx = Math.max(...c), mn = Math.min(...c), l = (mx + mn) / 2, dd = mx - mn;
+  if (!dd) return [0, 0, l]; const s = dd / (1 - Math.abs(2 * l - 1)); let h = mx === c[0] ? ((c[1] - c[2]) / dd) % 6 : mx === c[1] ? (c[2] - c[0]) / dd + 2 : (c[0] - c[1]) / dd + 4; return [h * 60, s, l]; };
+const hslRgb = (h, s, l) => { h = ((h % 360) + 360) % 360; const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return [r, g, b].map(v => Math.round((v + m) * 255)); };
+export { hexHsl, hslRgb };
 function heroSheetImage(name, hairC) {
   const base = sheetImage(name); if (!base || !base.complete || !base.naturalWidth) return base && base.complete ? base : null;
   if (!hairC) return base;
@@ -216,9 +221,20 @@ function heroSheetImage(name, hairC) {
   const w = base.naturalWidth, h = base.naturalHeight, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(base, 0, 0); const im = g.getImageData(0, 0, w, h);
   const mc = document.createElement('canvas'); mc.width = w; mc.height = h; const mg = mc.getContext('2d'); mg.drawImage(mk, 0, 0); const m = mg.getImageData(0, 0, w, h).data;
-  const t = [1, 3, 5].map(k => parseInt(hairC.slice(k, k + 2), 16)), d = im.data;
-  for (let i = 0; i < d.length; i += 4) if (m[i] > 128) { const l = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 96;   // 96 ≈ luminance moyenne des cheveux d'origine
-    for (let k = 0; k < 3; k++) d[i + k] = Math.max(0, Math.min(255, Math.round(l <= 1 ? t[k] * l : t[k] + (255 - t[k]) * (l - 1) * .6))); }
+  // 26/11 (demande de l'utilisateur : couleurs « étranges ») : l'ombrage d'origine devient une gamme autour de la couleur
+  // choisie (de l'ombre à la lumière, même teinte), et le contour des cheveux prend une teinte foncée de cette couleur.
+  const d = im.data, [H, Sa, Li] = hexHsl(hairC), lum = i => d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11;
+  let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4) if (m[i] > 128 && d[i + 3]) { const l = lum(i); if (l < lo) lo = l; if (l > hi) hi = l; }
+  const span = Math.max(1, hi - lo), out = new Uint8ClampedArray(d);
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    if (m[i] > 128) { const t = (lum(i) - lo) / span, L = Math.max(.06, Math.min(.96, Li + (t - .55) * (Li > .8 ? .34 : .46))), S2 = Math.min(1, Sa * (1.08 - t * .25));
+      const [r, gg, b] = hslRgb(H - (1 - t) * 8, S2, L); out[i] = r; out[i + 1] = gg; out[i + 2] = b; continue; }
+    if (lum(i) < 72) { const p = i / 4, x = p % w, y = (p / w) | 0;   // contour touchant les cheveux : teinte foncée de la couleur choisie
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => { const X = x + a, Y = y + c; return X >= 0 && Y >= 0 && X < w && Y < h && m[(Y * w + X) * 4] > 128; })) {
+        const [r, gg, b] = hslRgb(H, Math.min(1, Sa * .7), Math.max(.08, Math.min(.24, Li * .3))); out[i] = r; out[i + 1] = gg; out[i + 2] = b; } }
+  }
+  d.set(out);
   g.putImageData(im, 0, 0); HERO_RECOLOR.set(key, cv); return cv;
 }
 // 19/11 : coup de pioche dessiné d'après la planche fournie (héroïne pour l'instant) : levée haute, levée, frappe.
