@@ -57,7 +57,7 @@ export function createHud(g, controls) {
       const fight = S.scene === 'wild' || g.enemies.length > 0, hb = $('#hearts');
       hb.hidden = !fight;
       if (fight) { const n = Math.ceil(S.maxHp / 20), v = Math.max(0, S.hp) / 20; hb.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${v >= i + 1 ? 'plein' : v > i + .4 ? 'demi' : 'vide'}"></i>`).join(''); }
-      controls && controls.setAction(iconHTML(S.sel));
+      controls && controls.setAction(iconHTML(g.previewTool || S.sel));   // 25/11 : l'outil automatique
     },
     savedAt(res) {
       if (!res) return;

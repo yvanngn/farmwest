@@ -15,6 +15,7 @@ import { preloadSheets } from './render/sprites.js';
 import { preloadDecors } from './render/decors.js';
 import { autoLandscape } from './ui/screen.js';
 import { setupInstall } from './ui/install.js';
+import { hasTool } from './systems/skills.js';
 autoLandscape();   // 20/11 : paysage automatique sur téléphone
 setupInstall();   // 24/11 : bouton « Installer Farmwest » (Android) et voile « paysage » en portrait
 import { createHud } from './ui/hud.js';
@@ -22,7 +23,7 @@ import { createMenu } from './ui/menu.js';
 import { createCustomizer } from './ui/customize.js';
 import { createInput } from './ui/input.js';
 import { createAudio } from './audio/audio.js';
-import { createSettingsPanel, adminSaved, getEco } from './ui/settingsPanel.js';
+import { createSettingsPanel, adminSaved, getEco, getAutoTools } from './ui/settingsPanel.js';
 import { $, toast } from './ui/dom.js';
 import { createControls } from './ui/controls.js';
 import { createWheel } from './ui/wheel.js';
@@ -67,7 +68,7 @@ import { consume, boostTick } from './systems/player.js';
 import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
 import { updatePlayer } from './systems/movement.js';
-import { act, enterScene } from './systems/actions.js';
+import { act, enterScene, autoTool } from './systems/actions.js';
 import { genre } from './core/genre.js';
 import { feteTick, fetePlace, manuAtRanch, timePaused } from './systems/fete.js';
 import { franckAtSaloon } from './systems/saloon.js';
@@ -97,6 +98,7 @@ import { createChestPanel } from './ui/chestPanel.js';
 import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
 
 const g = createGame();
+g.autoTools = getAutoTools();   // 25/11 : outil automatique (réglages)
 if (typeof location !== "undefined" && location.search.includes("debug")) window.__g = g;   // 24/11 : pour les essais automatiques (play.html?debug)
 g.enterScene = (to, sp) => enterScene(g, to, sp);   // 22/11 : utilisé par la fête (le Maire nous emmène au ranch)
 let hudIdle = 0;
@@ -223,6 +225,14 @@ const input = createInput(cv, g, renderer, { isActive: () => started && !custom.
 // Bouton d'action : agit sur la tuile en face (ou frappe l'ennemi le plus proche avec l'épée).
 const ACT_COOLDOWN_MS = 300;   // 💡 au plus ~3 actions par seconde en restant appuyé
 let lastAct = -1e9;
+// 25/11 : l'icône du bouton ✋ montre l'outil que prendra la prochaine action (outil automatique)
+function previewTool() {
+  const S = g.S; if (g.autoTools === false || !started) return null;
+  const it = ITEMS[S.sel]; if (it && (it.eat || it.seed || it.keep)) return null;
+  const ft = facingTile(S); let t = autoTool(g, ft.tx, ft.ty);
+  if (!t) for (const tool of ['axe', 'pick']) { if (!hasTool(S, tool)) continue; const a = aimTile(S, tool, ft); if (a && autoTool(g, a.tx, a.ty) === tool) { t = tool; break; } }
+  return t && hasTool(S, t) ? t : 'hand';
+}
 let actHeldDlg = false;
 function doAction(first = true) {
   // 24/11 (demande de l'utilisateur) : pendant une bulle (habitant, conseil, scène), le bouton d'action fait avancer le texte
@@ -234,8 +244,11 @@ function doAction(first = true) {
   const S = g.S;
   const ft = facingTile(S);
   if (findNPCAt(g, ft.tx, ft.ty)) { act(g, ft.tx, ft.ty); return; } // parler / offrir avant de manger
-  // plus de choix automatique : on prend soi-même le bon outil dans la roue 🛠️
   const it = ITEMS[S.sel];
+  // 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul (actions.js, autoTool). Si rien n'est juste devant,
+  // on vise l'arbre ou le caillou le plus proche à portée.
+  if (g.autoTools !== false && !(it && it.eat && !it.seed) && !autoTool(g, ft.tx, ft.ty))
+    for (const tool of ['axe', 'pick']) { if (!hasTool(S, tool)) continue; const a = aimTile(S, tool, ft); if (a && autoTool(g, a.tx, a.ty) === tool) { act(g, a.tx, a.ty); return; } }
   const fireNear = (S.fires || []).some(f => Math.hypot(f.x + .5 - S.x, f.y + .5 - S.y) < 2.2);
   // 20/11 : plus de baies jetées sur le feu (la cuisine se fait au chaudron)
   if (it && it.eat && !it.seed) { if (consume(g, S.sel)) audio.play('feed'); return; }
@@ -372,7 +385,7 @@ function loop(now) {
     renderer.updateParticles(dt);
     renderer.render(now);
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);
