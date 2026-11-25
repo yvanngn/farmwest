@@ -308,7 +308,7 @@ export const SUZIE = {
     "Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.",
     "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.",
     "Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun ce qu'il a vendu.",
-    "Il y a aussi la décharge si jamais tu as besoin de vider tes sacs, au sud-est de la place. C'est bien moins intéressant mais ça peut dépanner.",
+    "Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain.",
     "Tiens, prends ce morceau de bois et essaie."
   ],
   etalFin: ["Et voilà, ta première vente ! Tu vois, ce n'est pas sorcier. Bonnes ventes !"],

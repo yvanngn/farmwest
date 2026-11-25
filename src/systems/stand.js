@@ -1,33 +1,53 @@
 // 19/11 (demande de l'utilisateur) : l'étal du centre-ville, à côté de la fontaine, remplace le bac de vente (façon Hay Day).
 // On y met des objets en vente : les habitants les achètent de temps en temps. Moins cher = vendu plus vite (quelques minutes) ;
-// au prix fort, il faut attendre que la nuit passe. Au début, 10 objets en vente au plus (une pile de 10).
+// au prix fort, il faut attendre que la nuit passe. Au début, 10 objets en vente au plus (une pile de 10). (25/11 : voir DELAYS)
 // Les habitants y mettent aussi en vente des objets, régulièrement, mais assez cher. Logique pure (g.rnd, g.now).
 import { ITEMS } from '../data/items.js';
 import { add, has } from './inventory.js';
 import { sellable } from './economy.js';
+import { dayIndex } from './time.js';
 
 export const STAND_CAP = 10;                          // objets en vente au début
-export const PRICE_STEPS = [0.5, 0.75, 1, 1.5, 2];   // × prix de base (19/11 : de la moitié au double)
 export const OFFERS_PER_DAY = 3, OFFER_MULT = 2.5;    // 💡 offres des habitants : 3 par jour, 2,5 × le prix de base
-export const BUYERS = ['Myst', 'Luna', 'Franck', 'Hailey', 'Manu', 'Igor', 'Ed', 'Suzie', 'Remy', 'Harry', 'Rouky'];
+export const BUYERS = ['Myst', 'Luna', 'Franck', 'Hailey', 'Manu', 'Igor', 'Ed', 'Suzie', 'Remy', 'Harry', 'Rouky', 'Jojo'];
 const ST = S => (S.stand ||= { lots: [], offers: [], day: null, log: [], pending: [] });
 export const stand = S => S.stand || { lots: [], offers: [], day: null, log: [] };
 export const used = S => stand(S).lots.reduce((a, l) => a + l.n, 0);
 export const unitPrice = (id, mult) => Math.max(1, Math.round(ITEMS[id].p * mult));
-// 19/11 (règles de l'utilisateur) : × 0,5 → vendu en 2 à 3 min ; de × 0,51 à × 0,99 → vendu dans la journée (5 à 15 min) ;
-// de × 1 à × 1,99 → vendu pendant la nuit ; × 2 → au bout de 2 nuits.
-// 20/11 : prix libre entre la moitié et le double (façon Hay Day), délai avec une part de hasard. Les règles ne sont plus
-// affichées : le joueur sait seulement que moins c'est cher, plus ça part vite.
-export const PRICE_MIN = 0.5, PRICE_MAX = 2;
+// 25/11 (règles de l'utilisateur) : étal façon Hay Day. TOUT se vend ; le prix ne décide que du délai (en temps de jeu) :
+// × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante.
+// Entre deux repères, le délai suit une courbe douce. Pas cher = vite vendu (la caisse se libère) ; cher = la caisse reste
+// prise longtemps, mais ça rapporte plus. L'argent arrive la nuit, avec Franck, le coursier.
+export const PRICE_MIN = 0.25, PRICE_MAX = 3.5;
+export const DELAYS = [[0.25, 10 / 60], [0.75, 10], [1, 30], [1.5, 60], [2, 240], [3, 480], [3.5, Infinity]];   // [prix, minutes de jeu]
+export const PRICE_STEPS = DELAYS.map(d => d[0]);
 export const priceRange = id => { const p = ITEMS[id].p; return [Math.max(1, Math.round(p * PRICE_MIN)), Math.max(1, Math.round(p * PRICE_MAX))]; };
-export const LUCK = [0.6, 1.6];   // 💡 coefficient de hasard sur la durée
-export function saleDelay(mult, r) {
-  if (mult >= 1) return Infinity;
-  const min = 2 + 13 * Math.max(0, Math.min(1, (mult - PRICE_MIN) / (1 - PRICE_MIN)));   // 2 min (moitié prix) → 15 min (presque le prix normal)
-  return Math.round(min * (LUCK[0] + (LUCK[1] - LUCK[0]) * r) * 60000);
+export const NIGHT_LAST = 960;   // entre × 3 et × 3,5, le délai va de 8 h à 16 h de jeu ; × 3,5 et plus : la nuit suivante
+export function saleDelay(mult) {   // en minutes de jeu (Infinity = la nuit suivante)
+  mult = Math.max(PRICE_MIN, Math.min(PRICE_MAX, mult));
+  for (let i = 1; i < DELAYS.length; i++) {
+    const [m0, d0] = DELAYS[i - 1], [m1, d1] = DELAYS[i];
+    if (mult > m1 - 1e-9 && i < DELAYS.length - 1) continue;
+    if (mult >= PRICE_MAX - 1e-9) return Infinity;
+    const t = (mult - m0) / (m1 - m0), b = d1 === Infinity ? NIGHT_LAST : d1;
+    return Math.exp(Math.log(d0) + (Math.log(b) - Math.log(d0)) * Math.max(0, Math.min(1, t)));
+  }
+  return Infinity;
 }
-export const nightsFor = (mult, r = 1) => mult < 1 ? 0 : (mult >= 1.75 ? 2 : 1) + (mult >= 1.3 && r < .25 ? 1 : 0);   // parfois une nuit de plus
-export const waitLabel = () => '';
+// Temps de jeu « absolu », en minutes (jour × 1440 + minute du jour).
+export const gameAbs = S => dayIndex(S) * 1440 + (S.minute || 0);
+export function leftLabel(S, l) {   // temps restant d'un lot en vente (25/11)
+  if (l.night || l.due == null) return 'cette nuit';
+  const d = Math.max(0, l.due - gameAbs(S));
+  return d < 1 ? 'tout de suite' : d < 59.5 ? `${Math.max(1, Math.round(d))} min` : `${Math.round(d / 30) / 2} h`.replace('.', ',');
+}
+export function waitLabel(mult) {
+  const d = saleDelay(mult);
+  if (d === Infinity) return 'la nuit prochaine';
+  if (d < 1) return 'en quelques secondes';
+  if (d < 59.5) return `en ${Math.max(1, Math.round(d))} min`;
+  const h = d / 60; return `en ${h < 10 ? Math.round(h * 2) / 2 : Math.round(h)} h`.replace('.', ',');
+}
 export function listItem(g, id, n, mult) {
   const S = g.S, st = ST(S);
   if (!sellable(id) || !(mult > 0)) return false;
@@ -35,7 +55,8 @@ export function listItem(g, id, n, mult) {
   n = Math.min(n | 0, STAND_CAP - used(S), S.inv[id] || 0);
   if (n <= 0 || !has(S, id, n)) { g.bus.emit('toast', used(S) >= STAND_CAP ? `🧺 L’étal est plein (${STAND_CAP} objets au plus).` : 'Rien à mettre en vente.'); return false; }
   add(g, id, -n);
-  st.lots.push({ id, n, mult, price: unitPrice(id, mult) * n, t0: g.now(), wait: saleDelay(mult, g.rnd()), nights: nightsFor(mult, g.rnd()) });
+  const d = saleDelay(mult);
+  st.lots.push({ id, n, mult, price: unitPrice(id, mult) * n, due: d === Infinity ? null : gameAbs(S) + d, night: d === Infinity });
   g.bus.emit('sfx', 'ui'); g.bus.emit('inv');
   return true;
 }
@@ -55,16 +76,19 @@ function sell(g, l, i, quiet = false) {
 }
 export const pendingTotal = S => (stand(S).pending || []).reduce((a, x) => a + x.v, 0);
 // Appelé souvent (HUD) : les lots dont le délai est passé trouvent preneur.
+// Les lots d'avant le 25/11 (délais en temps réel) sont convertis : le délai de leur prix, à partir de maintenant.
+const fix = (S, l) => { if (l.due === undefined && l.night === undefined) { const d = saleDelay(l.mult || 1); l.due = d === Infinity ? null : gameAbs(S) + d; l.night = d === Infinity; } return l; };
 export function standTick(g) {
-  const st = stand(g.S); let k = 0;
-  for (let i = st.lots.length - 1; i >= 0; i--) { const l = st.lots[i]; if (g.now() - l.t0 >= l.wait) { sell(g, l, i); k++; } }
+  const S = g.S, st = stand(S), now = gameAbs(S); let k = 0;
+  for (let i = st.lots.length - 1; i >= 0; i--) { const l = fix(S, st.lots[i]); if (!l.night && l.due != null && now >= l.due) { sell(g, l, i); k++; } }
   return k;
 }
 // La nuit : ce qui attendait la nuit est vendu (au prix fort, il faut 2 nuits), puis le coursier apporte l'argent de toutes
 // les ventes de la journée ; nouvelles offres des habitants. Renvoie le versement { total, sales } (ou null).
 export function standNewDay(g) {
   const S = g.S, st = ST(S);
-  for (let i = st.lots.length - 1; i >= 0; i--) { const l = st.lots[i]; l.nights = (l.nights || 0) - 1; if (l.nights <= 0) sell(g, l, i, true); }
+  const morning = gameAbs(S);   // (appelé au matin : tout ce qui devait partir pendant la nuit est vendu)
+  for (let i = st.lots.length - 1; i >= 0; i--) { const l = fix(S, st.lots[i]); if (l.night || (l.due != null && l.due <= morning)) sell(g, l, i, true); }
   const sales = st.pending || [], total = sales.reduce((a, x) => a + x.v, 0);
   st.pending = [];
   st.paid = sales.length ? { day: `${S.year}-${S.season}-${S.day}`, total, sales } : null;

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.145** — 2026-11-25 02:17 — Étal façon Hay Day : tout se vend, délai selon le prix ; plus de décharge ; marchands à 20 %
 - **0.1.144** — 2026-11-25 02:13 — Outil choisi automatiquement
 - **0.1.143** — 2026-11-25 01:51 — Franck coursier de nuit, Jojo le shérif, saloon Baloon et ses boissons
 - **0.1.142** — 2026-11-24 18:56 — Application installable sur Android (plein écran, paysage)

@@ -42,8 +42,8 @@ const P = {
   sowPerSquare: 0.4,       // s pour semer un carré (on glisse le doigt)
   harvestS: 4,             // s pour récolter tout le champ (un geste à la faucille, ramasser)
   listS: 15,               // s pour mettre un lot en vente à l'étal
-  standDay: 1,             // passages à l'étal en journée (× 0,75 : vendu dans la journée), en plus du soir (× 1 : vendu la nuit)
-  standFast: 0,            // tours rapides par jour à × 0,5 (on attend 2 à 3 min à côté de l'étal)
+  standDay: 1,             // 25/11 : passages à l'étal en journée (× 1,5 : vendu en 1 h de jeu), en plus du soir (× 3,5 : vendu la nuit)
+  standFast: 0,            // tours rapides par jour à × 0,75 (vendu en 10 min de jeu, on attend à côté)
   fieldMax: 120,           // carrés de champ au maximum (place libre sur la ferme)
   stockDays: 2,            // n'agrandit plus le champ si le stock invendu dépasse ce nombre de jours de ventes
   cook: 2,                 // 20/11 : fournées de pain par jour au chaudron (2 farines → 2 pains ; la farine s'achète à la boulangerie), mangées quand l'énergie manque
@@ -114,15 +114,15 @@ function simulateDay() {
     if (buy > 0) { S.money -= buy * seedPrice; spent.graines += buy * seedPrice; S.seeds += buy; toTown = true; }
     const n = Math.min(S.field, S.seeds); if (n && spend(n * P.sowPerSquare)) { S.seeds -= n; S.planted = n; if (!S.done.semer) { ms('semer', 'Premières graines semées'); gain(XP.step); } }
   }
-  // --- l'étal en journée (× 0,75, puis tours rapides × 0,5) ---
+  // --- l'étal en journée (25/11 : × 1,5, puis tours rapides × 0,75) ---
   const sell = (mult, night) => {   // met en vente jusqu'à STAND_CAP objets, les plus chers d'abord
     let room = STAND_CAP; const ids = Object.keys(S.stock).filter(id => S.stock[id] > 0).sort((a, b) => ITEMS[b].p - ITEMS[a].p);
     for (const id of ids) { const n = Math.min(room, S.stock[id]); if (!n) continue; S.stock[id] -= n; room -= n; const v = Math.max(1, Math.round(ITEMS[id].p * mult)) * n;
       S.onNight.push({ id, v }); }   // 22/11 : même vendu en journée, l'argent n'arrive que la nuit (coursier de nuit)
     return STAND_CAP - room;
   };
-  for (let k = 0; k < P.standDay; k++) if (stockN() && spend(P.tripPlace + P.listS)) sell(0.75);
-  for (let k = 0; k < P.standFast; k++) if (stockN() && spend(150 + P.listS)) sell(0.5);
+  for (let k = 0; k < P.standDay; k++) if (stockN() && spend(P.tripPlace + P.listS)) sell(1.5);
+  for (let k = 0; k < P.standFast; k++) if (stockN() && spend(20 + P.listS)) sell(0.75);
   // --- objectifs : matériaux, puis réparation / fabrication ---
   for (let guard = 0; guard < 60; guard++) {
     const G = goal();
@@ -182,10 +182,10 @@ function simulateDay() {
       stockAdd('wood', S.wood - w0); stockAdd('stone', S.stone - s0); S.wood = w0; S.stone = s0;
     }
   }
-  // --- le soir : l'étal (× 1, vendu pendant la nuit) ---
-  if (stockN() && spend(P.tripPlace + P.listS)) sell(1, true);
-  if (P.surplus) {   // 20/11 : se débarrasser du surplus (marchand 75 % en passant en ville, sinon décharge 50 %)
-    const keep = STAND_CAP * (1 + P.standDay + P.standFast) * P.stockDays, rate = toTown ? SELL_RATE.shop : SELL_RATE.dump;
+  // --- le soir : l'étal (25/11 : × 3,5, vendu pendant la nuit) ---
+  if (stockN() && spend(P.tripPlace + P.listS)) sell(3.5, true);
+  if (P.surplus && toTown) {   // 25/11 : surplus revendu au marchand (20 %) en passant en ville ; plus de décharge
+    const keep = STAND_CAP * (1 + P.standDay + P.standFast) * P.stockDays, rate = SELL_RATE.shop;
     let over = stockN() - keep;
     for (const id of Object.keys(S.stock).sort((a, b) => ITEMS[a].p - ITEMS[b].p)) { if (over <= 0) break;
       if (toTown && !Object.values(SHOP_BUYS).some(f => f(id, ITEMS[id]))) continue;

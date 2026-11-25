@@ -12,10 +12,10 @@ export const SHOPS = {
 };
 
 // 20/11 (demande de l'utilisateur) : se débarrasser de ses objets.
-// - la décharge (place du panneau, à côté de la ferme) reprend TOUT à 50 % du prix de l'étal ; 💡 gérée plus tard par Balthazar ;
-// - chaque marchand rachète ce qui correspond à ce qu'il vend, à 75 % du prix.
+// - (25/11 : plus de décharge) ;
+// - chaque marchand rachète ce qui correspond à ce qu'il vend, à 20 % du prix, payé tout de suite (avant : 75 %).
 // (l'étal reste le meilleur prix : jusqu'au double.)
-export const SELL_RATE = { dump: 0.5, shop: 0.75 };
+export const SELL_RATE = { shop: 0.2 };   // 25/11 (l'utilisateur) : les marchands rachètent à 20 % (payé tout de suite) ; plus de décharge
 const MUSH = /^(mousseron|morille|girolle|oronge|cepe|truffe_blanche|pied_mouton|trompette)_[sml]$/;
 const FLOWERS = ['paquerette', 'violette', 'muguet', 'coquelicot', 'bleuet', 'lavande', 'bruyere', 'souci', 'colchique', 'perce_neige', 'hellebore', 'edelweiss'];
 export const SHOP_BUYS = {

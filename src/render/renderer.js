@@ -681,14 +681,7 @@ let swing = null;
       signBoard(R2, px, py - 6, 'PLACE DE LA CAVALERIE');
     } });
     if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 112), signBoard((x, y, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x, y, w, h); }, (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T - 40, SALOON_NAME)) });   // lot 32 : le saloon ; 25/11 : son nom, « Baloon », sur une planche sous l'enseigne
-    if (scene === 'place') list.push({ z: DUMP_POS.y + .9, d: () => {   // 20/11 : la décharge (benne et tas de ferraille)
-      const x = DUMP_POS.x * T, y = DUMP_POS.y * T, R2 = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); };
-      R2(0, 13, 32, 3, 'rgba(30,15,5,.3)');
-      R2(1, 0, 22, 14, '#5d6b4a'); R2(1, 0, 22, 2, '#7d8c62'); R2(3, 4, 18, 1, '#46523a'); R2(3, 8, 18, 1, '#46523a');   // benne
-      R2(-1, -1, 26, 3, '#3e4632'); R2(4, -4, 4, 3, '#a0805a'); R2(9, -5, 5, 4, '#8a8f96'); R2(15, -3, 6, 2, '#b8463a');   // ce qui dépasse
-      R2(24, 6, 7, 8, '#7a5a3a'); R2(25, 7, 5, 6, '#9a7246'); R2(26, 3, 3, 3, '#6d737a');   // tonneau et vieux seau
-      R2(5, 6, 14, 5, '#f4ead2'); R2(7, 8, 2, 1, '#3e8a3a'); R2(11, 7, 2, 3, '#3e8a3a'); R2(15, 8, 2, 1, '#3e8a3a');   // pancarte ♻
-    } });
+    // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     { const M = S.mounds && S.mounds[scene]; if (M) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
