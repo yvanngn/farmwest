@@ -25,7 +25,8 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     if (set) { set.delete(ws); if (!set.size) rooms.delete(r); else presence(r); }
   }
   const FN = {
-    hello: async (ws, a) => { ws.uid = await db.hello(a.token); return { uid: ws.uid }; },
+    hello: async (ws, a) => { ws.uid = await db.hello(a.name); return { uid: ws.uid }; },   // 25/11 : par le nom du joueur
+    ping: () => true,
     profile: (ws, a) => db.profile(ws.uid, a),
     create_game: (ws, a) => db.createGame(ws.uid, a),
     join_game: (ws, a) => db.joinGame(ws.uid, a),
@@ -47,7 +48,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
       if (m.t === 'req') {
         const f = FN[m.fn];
         if (!f) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Fonction inconnue' });
-        if (m.fn !== 'hello' && !ws.uid) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Connexion requise' });
+        if (m.fn !== 'hello' && m.fn !== 'ping' && !ws.uid) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Connexion requise' });
         try { send(ws, { t: 'res', id: m.id, ok: true, data: await f(ws, m.args || {}) }); }
         catch (e) { if (!(e instanceof GameError)) log('erreur', m.fn, e.message); send(ws, { t: 'res', id: m.id, ok: false, error: e instanceof GameError ? e.message : 'Erreur du serveur' }); }
       } else if (m.t === 'room' && ws.uid) {

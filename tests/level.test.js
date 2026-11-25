@@ -10,14 +10,14 @@ import { POT_RECIPES } from '../src/data/patterns.js';
 import { migrate, defaultState } from '../src/core/state.js';
 
 test('lot 8 : niveau 1 vite, puis courbe exponentielle, niveau 10 maximum', () => {
-  assert.equal(LEVELS[1], 10, 'le niveau 1 en 10 XP');
+  assert.equal(LEVELS[1], 30, 'le niveau 1 en 30 XP (25/11)');
   assert.equal(LEVELS.length, MAX_LEVEL + 1);
   // 24/11 : les seuils des niveaux 2 et 3 sont fixés (100, 350) ; ensuite chaque niveau demande plus que le précédent
-  assert.equal(LEVELS[2], 100); assert.equal(LEVELS[3], 350);
+  assert.equal(LEVELS[2], 160); assert.equal(LEVELS[3], 420);
   for (let n = 4; n < MAX_LEVEL; n++) assert.ok(LEVELS[n + 1] - LEVELS[n] > LEVELS[n] - LEVELS[n - 1], 'chaque niveau demande plus que le précédent');
   // 25/11 : niveau 10 vers le 100e jour d'un joueur moyen (tools/simulate.mjs)
   assert.ok(LEVELS[MAX_LEVEL] >= 6000 && LEVELS[MAX_LEVEL] <= 6600, 'niveau 10 vers le 100e jour (25/11)');
-  assert.equal(levelOf(0), 0); assert.equal(levelOf(9), 0); assert.equal(levelOf(10), 1); assert.equal(levelOf(1e9), 10);
+  assert.equal(levelOf(0), 0); assert.equal(levelOf(29), 0); assert.equal(levelOf(30), 1); assert.equal(levelOf(1e9), 10);
   assert.deepEqual(xpBar({ pxp: 1e9 }).p, 1);
 });
 
@@ -26,7 +26,7 @@ test('lot 8 : 1 XP par arbre ou caillou cassé, 5 par objet fabriqué, plusieurs
   S.objs = { '20,20': { t: 'tree', k: 'oak', g: 3, hp: 1 }, '21,20': { t: 'rock', hp: 1 } };
   S.x = 20.5; S.y = 21; hitObject(g, 20, 20); assert.equal(S.pxp, 1);
   S.sel = 'pick'; hitObject(g, 21, 20); assert.equal(S.pxp, 2);
-  S.inv = { wood: 5, stone: 2 }; S.recipes = ['campfire']; S.pxp = 10; assert.equal(craftHand(g, 'campfire'), true); assert.equal(S.pxp, 15);
+  S.inv = { wood: 5, stone: 2 }; S.recipes = ['campfire']; S.pxp = 30; assert.equal(craftHand(g, 'campfire'), true); assert.equal(S.pxp, 35);
   const Q = { a: { n: 'A', steps: [{ done: () => true }] }, b: { n: 'B', main: true, steps: [{ done: () => true }, { done: s => !!s.fin }] } };
   S.pxp = 0; S.xpQuests = {};
   assert.equal(questXpTick(g, Q), XP.quest + XP.step, 'quête secondaire résolue + une étape de la principale');
@@ -50,7 +50,7 @@ test('lot 8 : passage de niveau annoncé ; 19/11 : forêt barrée par un gros ar
   const all = [...Object.values(HAND_RECIPES), ...Object.values(POT_RECIPES)].filter(r => !/sucree/.test(r.out));   // (25/11 : les confitures sucrées, comme les confitures, sont du début)
   assert.ok(all.filter(r => r.lvl > 1).length >= all.length / 2, 'la plupart des recettes dépendent du niveau');
   const s0 = { pxp: 0, recipes: ['campfire'], inv: { wood: 9, stone: 9 } };
-  assert.equal(canCraftHand(s0, 'campfire'), false, 'niveau 0 : pas encore'); s0.pxp = 10; assert.equal(canCraftHand(s0, 'campfire'), true);
+  assert.equal(canCraftHand(s0, 'campfire'), false, 'niveau 0 : pas encore'); s0.pxp = 30; assert.equal(canCraftHand(s0, 'campfire'), true);
   assert.equal(recipeOpen({ pxp: LEVELS[3] }, HAND_RECIPES.bague_cuivre), false);
 });
 
@@ -62,15 +62,16 @@ test('lot 8 : nouvelle partie au niveau 0 ; anciennes parties gardent leurs acc�
 });
 
 // 24/11 (demande de l'utilisateur) : niveau 2 à la fin du 1er jour, pas plus ; niveau 3 pas avant le 4e jour.
-test('24/11 : niveau 2 le 1er soir, niveau 3 pas avant le 4e jour (simulation des premiers jours)', async () => {
+test('25/11 : niveau 2 le 2e jour (plus en 2 minutes), niveau 3 vers la fin de la 1re semaine (simulation)', async () => {
   const { execFileSync } = await import('node:child_process'); const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fw-')), j = path.join(dir, 's.json');
   for (const prof of ['tranquille', 'moyen', 'acharne']) {
-    execFileSync('node', ['tools/simulate.mjs', '5', '12345', '--profil=' + prof, '--out=' + path.join(dir, 's.md'), '--json=' + j]);
+    execFileSync('node', ['tools/simulate.mjs', '9', '12345', '--profil=' + prof, '--out=' + path.join(dir, 's.md'), '--json=' + j]);
     const d = JSON.parse(fs.readFileSync(j, 'utf8')).days;
-    assert.equal(d[0].lvl, 2, `${prof} : niveau 2 à la fin du 1er jour (${d[0].xp} XP)`);
-    assert.ok(d[1].lvl < 3 && d[2].lvl < 3, `${prof} : pas de niveau 3 avant le 4e jour (${d[2].xp} XP à la fin du 3e)`);
-    assert.ok(d[4].lvl >= 3, `${prof} : niveau 3 vers le 4e-5e jour`);
+    assert.equal(d[0].lvl, 1, `${prof} : pas de niveau 2 le 1er jour (${d[0].xp} XP)`);
+    assert.equal(d[1].lvl, 2, `${prof} : niveau 2 le 2e jour (${d[1].xp} XP)`);
+    assert.ok(d[4].lvl < 3, `${prof} : pas de niveau 3 avant la fin de la 1re semaine`);
+    assert.ok(d[8].lvl >= 3, `${prof} : niveau 3 vers le 7e-9e jour`);
   }
 });
 

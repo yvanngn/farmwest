@@ -82,7 +82,7 @@ import { rainBoost } from './systems/farming.js';
 import { spawnEnemies, updateEnemies } from './systems/combat.js';
 import { registerNPC, talk, gift } from './systems/social.js';
 import { add } from './systems/inventory.js';
-import { initServer, upsertProfile } from './net/server.js';   // 25/11 : serveur de jeu (VPS) à la place de Supabase
+import { initServer, upsertProfile, rememberName } from './net/server.js';   // 25/11 : serveur de jeu (VPS) à la place de Supabase
 import { createSaveManager, localAdapter, serverAdapter, localKey } from './net/save.js';
 import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
@@ -171,8 +171,17 @@ const custom = createCustomizer({
 async function startPicked(name) {
   const p = pending || { kind: 'solo' }, look = g.S.look;
   let gm = null;
+  // 25/11 (choix de l'utilisateur) : on joue sous son NOM. Le même nom sur un autre appareil (téléphone perdu…) reprend sa partie.
+  if (net.sb) {
+    try { net.uid = await net.sb.hello(name); if (store) rememberName(store, name); }
+    catch (err) { toast('⚠️ Connexion au serveur impossible : partie sur cet appareil seulement.'); }
+    if (net.uid && p.kind === 'solo') {
+      const mine = (await myOnlineGames(net.sb)).filter(x => x.mode === 'solo' && x.at > 0);   // parties déjà sauvegardées sous ce nom
+      if (mine.length) { toast(`👋 Bon retour, ${name} ! Ta partie est retrouvée.`); games = mergeGames(games, mine); return continueGame(mine[0]); }
+    }
+  }
   try {
-    if (p.kind === 'solo') gm = net.sb ? await createOnlineGame(net.sb, 'solo', name).catch(() => localGame()) : localGame();
+    if (p.kind === 'solo') gm = net.sb && net.uid ? await createOnlineGame(net.sb, 'solo', name).catch(() => localGame()) : localGame();
     else if (p.kind === 'create') gm = await createOnlineGame(net.sb, 'multi', name);
     else gm = await joinOnlineGame(net.sb, p.code, name);
   } catch (err) { toast('⚠️ ' + err.message); return; }
@@ -188,7 +197,7 @@ async function startPicked(name) {
 function openGame(gm) {
   game = gm;
   const adapters = store ? [localAdapter(store, localKey(gm.id))] : [];
-  if (net.sb && !gm.offline) adapters.push(serverAdapter(net.sb, gm.id));
+  if (net.sb && net.uid && !gm.offline) adapters.push(serverAdapter(net.sb, gm.id));
   saver = createSaveManager({ adapters, getState: () => g.S, canSave: () => started });
   if (store) { unburyGame(store, gm.id); games = mergeGames(upsertIndex(store, gm), games); }   // (une partie rejointe de nouveau réapparaît)
 }
@@ -313,7 +322,7 @@ async function begin() {
   }
   if (!g.S.xpQuests) seedQuestXp(g.S, QUESTS);   // lot 8 : ce qui est déjà fait ne rapporte pas d'XP d'un coup
   started = true; g.inGame = true; custom.close(); hud.show(); hotbar.show(); renderer.initWeather(); ensureOrders(g); tisaneMail(g, levelOf(g.S.pxp || 0));   /* 25/11 : parties déjà au niveau 3 */
-  if (net.sb) { playerMarket = createPlayerMarket(net.sb, net.uid, g); await upsertProfile(net.sb, net.uid, g.S); if (game && game.mode === 'multi') { g.uid = net.uid; mp = createMultiplayer({ sb: net.sb, uid: net.uid, g, world: game.id }); mp.join(); } }
+  if (net.sb && net.uid) { playerMarket = createPlayerMarket(net.sb, net.uid, g); await upsertProfile(net.sb, net.uid, g.S); if (game && game.mode === 'multi') { g.uid = net.uid; mp = createMultiplayer({ sb: net.sb, uid: net.uid, g, world: game.id }); mp.join(); } }
   doSave(false);
 }
 
@@ -404,7 +413,7 @@ function loop(now) {
   const local = store ? readIndex(store) : [];
   // ancienne sauvegarde unique (avant les parties) : elle devient une partie solo de cet appareil
   try { const old = store && JSON.parse(store.getItem(CFG.LSKEY)); if (old && !local.some(x => x.id === 'local')) local.push({ id: 'local', mode: 'solo', code: null, lot: 0, offline: true, at: old.savedAt || 1 }); } catch { /* rien */ }
-  games = mergeGames(local, net.sb ? await myOnlineGames(net.sb) : []);
+  games = mergeGames(local, net.sb && net.uid ? await myOnlineGames(net.sb) : []);   // (parties en ligne du dernier nom utilisé ici)
   if (store) games = visibleGames(games, readTomb(store));   // parties effacées sur cet appareil
   if (games.length) title.setSave(true, games.length);
 })();

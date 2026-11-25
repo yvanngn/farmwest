@@ -12,9 +12,10 @@ test('serveur de jeu : parties, ferme au hasard, salon, sauvegarde, marché', { 
   const srv = createServer({ db, port: 3999, log: () => {} });
   const A = createApi('ws://127.0.0.1:3999'), B = createApi('ws://127.0.0.1:3999');
   try {
-    const ua = await A.hello('a'.repeat(40)), ub = await B.hello('b'.repeat(40));
-    assert.ok(ua && ub && ua !== ub); assert.equal(await A.hello('a'.repeat(40)), ua, 'même jeton → même joueur');
-    await assert.rejects(A.req('hello', { token: 'court' }), /Jeton/);
+    const ua = await A.hello('Cloud'), ub = await B.hello('Cloudy');
+    assert.ok(ua && ub && ua !== ub); assert.equal(await A.hello('  clOUD '), ua, 'même nom (majuscules, espaces) → même joueur');
+    await assert.rejects(A.req('hello', { name: '  ' }), /Nom requis/);
+    const C = createApi('ws://127.0.0.1:3999'); assert.equal(await C.hello('Cloud'), ua, 'nouveau téléphone, même nom → mêmes parties'); C.close();
     const g = await A.req('create_game', { mode: 'multi', name: 'Cloud' });
     assert.match(g.code, /^FERME-[A-Z0-9]{4}$/); assert.equal(g.lot, 0);
     const j = await B.req('join_game', { code: g.code.slice(6).toLowerCase(), name: 'Cloudy' });

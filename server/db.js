@@ -8,6 +8,7 @@ const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const newCode = () => 'FERME-' + Array.from({ length: 4 }, () => ALPHA[randomInt(ALPHA.length)]).join('');
 export const normCode = s => { const t = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^FERME/, ''); return t ? 'FERME-' + t : ''; };
 const clean = (s, n = 14) => String(s || '').trim().slice(0, n) || 'Fermier';
+export const nameKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 14);
 export class GameError extends Error {}
 
 export function createDb(url) {
@@ -21,11 +22,11 @@ export function createDb(url) {
   return {
     pool, member,
     async migrate() { await q(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8')); },
-    // Connexion : le navigateur envoie son jeton secret ; nouveau jeton → nouveau joueur.
-    async hello(token) {
-      if (!token || String(token).length < 20) throw new GameError('Jeton invalide');
-      const h = hashToken(token);
-      const r = await one('insert into ferme_players_acc (token_hash) values ($1) on conflict (token_hash) do update set seen_at = now() returning id', [h]);
+    // 25/11 (choix de l'utilisateur) : le joueur est reconnu par son NOM (sans mot de passe pour l'instant) :
+    // « Yvan » sur un autre téléphone retrouve les parties d'Yvan. Majuscules, accents et espaces en trop ne comptent pas.
+    async hello(name) {
+      const key = nameKey(name); if (!key) throw new GameError('Nom requis');
+      const r = await one('insert into ferme_players_acc (token_hash, name) values ($1, $2) on conflict (token_hash) do update set seen_at = now() returning id', [hashToken('nom:' + key), clean(name)]);
       return r.id;
     },
     async profile(uid, { name, look }) { await q('update ferme_players_acc set name = $2, look = $3, seen_at = now() where id = $1', [uid, clean(name), look || {}]); return true; },
