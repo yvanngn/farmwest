@@ -145,3 +145,7 @@ Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec
 - Parle à Ed au comptoir → « Qu’est-ce que tu sers ? » : limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡), coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 minutes).
 - Franck, le coursier de nuit, t'apporte chaque nuit l'argent de tes ventes à l'étal ; le soir, il joue au black jack au saloon.
 - Jojo, le shérif, se tient devant son bureau, au sud-ouest du centre-ville.
+
+## Outils (25/11)
+- Plus besoin de choisir l'outil : le bouton ✋ prend tout seul le bon (hache, pioche, marteau, pelle, faucille, canne, épée) selon ce que tu vises. Son icône montre l'outil qu'il va prendre.
+- Tiens une graine, un plat ou un objet à poser pour l'utiliser. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main.

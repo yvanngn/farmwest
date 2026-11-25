@@ -1,5 +1,5 @@
 import { repairOven } from './resto.js';
-import { forestTreeAt, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
+import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
 import { isBin, key, isPlot } from '../world/map.js';
 import { seaOpen } from './admin.js';
@@ -93,8 +93,41 @@ function knock(g, id) {
   return 'knock';
 }
 
+// 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul selon ce qu'on vise (hache pour un arbre, pioche pour un
+// caillou, marteau pour réparer, pelle pour un tas ou le champ, faucille pour une récolte mûre, canne pour l'eau, épée près
+// d'un monstre). Rien de reconnu → on garde ce qu'on a en main (une graine, un plat, un objet à poser…).
+// Renvoie l'outil qu'il faudrait (même si on ne l'a pas encore : la fonction de l'action dit alors ce qui manque), ou null.
+export function autoTool(g, tx, ty) {
+  const S = g.S, sc = S.scene || 'farm', k = key(tx, ty);
+  if (findNPCAt(g, tx, ty)) return null;
+  if (g.enemies && g.enemies.some(e => Math.hypot(e.x - S.x, e.y - S.y) < 1.8)) return 'sword';
+  if (moundAt(S, sc, tx, ty)) return 'shovel';
+  if (isBigRock(sc, tx, ty)) return 'pick';
+  if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return 'pick';
+  if (repairAt(S, tx, ty)) return 'hammer';
+  if (sc === 'resto' && tileAt('resto', tx, ty) === 'O') return 'hammer';
+  { const N = natureAt(S, sc); if (N && N.rocks[k]) return 'pick'; }
+  if (sc === 'wild' && S.wild && S.wild.rocks[k]) return 'pick';
+  if (sc === 'dedale' && dedaleTree(S, tx, ty)) return 'axe';
+  if (sc === 'foret' && (forestTreeAt(S, tx, ty) || forestStump(S, tx, ty))) return 'axe';
+  { const d = doorAt(sc, tx, ty); if (d && d.to === 'foret' && !forestOpen(S)) return 'axe'; }   // le gros arbre qui barre la forêt
+  if (sc === 'grange') { const t = tileAt('grange', tx, ty); if (t === 'p') return 'axe'; if (t === 'r') return 'pick'; }
+  if (sc === 'farm') {
+    const o = S.objs && S.objs[k]; if (o && TOOL_FOR[o.t]) return TOOL_FOR[o.t];
+    const p = S.plots && S.plots[k]; if (p && isRipe(p, g.now())) return 'sickle';
+    const held = ITEMS[S.sel]; if (held && held.seed) return null;   // une graine en main : on sème
+    if (isPlot(tx, ty) && !isTilled(S, tx, ty) && !p) return 'shovel';
+  }
+  if (hasTool(S, 'rod') && zoneAt(S, tx, ty)) return 'rod';
+  return null;
+}
+export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'hand'];
 export function act(g, tx, ty) {
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
+  if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)
+    const t = autoTool(g, tx, ty);
+    if (t && hasTool(g.S, t) && g.S.sel !== t) { g.S.sel = t; g.bus.emit('inv'); }   // (sans l'outil : on ne touche à rien, l'action dit ce qui manque)
+  }
   if (g.S.sel === 'rod' && zoneAt(g.S, tx, ty)) return cast(g, tx, ty) ? 'cast' : 'none';
   const r = act0(g, tx, ty);
   if (r === 'none' || r === false) {

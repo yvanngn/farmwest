@@ -5,9 +5,9 @@ import { hitObject } from '../src/systems/resources.js';
 import { harvest, plant } from '../src/systems/farming.js';
 import { migrate } from '../src/core/state.js';
 
-test('pas de choix automatique : devant un arbre, il faut prendre la hache soi-même', async () => {
+test('réglage « outil à la main » : devant un arbre, il faut prendre la hache soi-même (25/11 : l’automatique est le défaut)', async () => {
   const { act } = await import('../src/systems/actions.js');
-  const { g, S, toasts } = makeGame({ state: { sel: 'hand', tools: { axe: 1, pick: 1, hammer: 1 } } });
+  const { g, S, toasts } = makeGame({ state: { sel: 'hand', tools: { axe: 1, pick: 1, hammer: 1 } } }); g.autoTools = false;
   S.objs['30,20'] = { t: 'tree', k: 'oak', g: 3, hp: 8 };
   act(g, 30, 20); assert.equal(S.objs['30,20'].hp, 8, 'rien ne se passe');
   assert.match(toasts().at(-1), /roue des outils/);
