@@ -15,7 +15,7 @@ import { preloadSheets } from './render/sprites.js';
 import { preloadDecors } from './render/decors.js';
 import { autoLandscape } from './ui/screen.js';
 import { setupInstall } from './ui/install.js';
-import { tisaneMail } from './systems/mail.js';
+import { levelMails } from './systems/mail.js';
 import { levelOf } from './systems/level.js';
 import { hasTool } from './systems/skills.js';
 autoLandscape();   // 20/11 : paysage automatique sur téléphone
@@ -102,7 +102,7 @@ import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
 
 const g = createGame();
 g.autoTools = getAutoTools();   // 25/11 : outil automatique (réglages)
-g.bus.on('levelUp', e => tisaneMail(g, e.level));   // 25/11 : courrier de la tisane au niveau 3
+g.bus.on('levelUp', e => levelMails(g, e.level));   // 25/11 : courriers des niveaux 2 à 5 (tisane, champ, Rouky, Jojo)
 if (typeof location !== "undefined" && location.search.includes("debug")) window.__g = g;   // 24/11 : pour les essais automatiques (play.html?debug)
 g.enterScene = (to, sp) => enterScene(g, to, sp);   // 22/11 : utilisé par la fête (le Maire nous emmène au ranch)
 let hudIdle = 0;
@@ -322,7 +322,7 @@ async function begin() {
     setTimeout(() => g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { g.S.intro.arrived = true; } }), 2600);
   }
   if (!g.S.xpQuests) seedQuestXp(g.S, QUESTS);   // lot 8 : ce qui est déjà fait ne rapporte pas d'XP d'un coup
-  started = true; g.inGame = true; custom.close(); hud.show(); hotbar.show(); renderer.initWeather(); ensureOrders(g); tisaneMail(g, levelOf(g.S.pxp || 0));   /* 25/11 : parties déjà au niveau 3 */
+  started = true; g.inGame = true; custom.close(); hud.show(); hotbar.show(); renderer.initWeather(); ensureOrders(g); levelMails(g, levelOf(g.S.pxp || 0));   /* 25/11 : parties déjà au niveau 3 */
   if (net.sb && net.uid) { playerMarket = createPlayerMarket(net.sb, net.uid, g); await upsertProfile(net.sb, net.uid, g.S); if (game && game.mode === 'multi') { g.uid = net.uid; mp = createMultiplayer({ sb: net.sb, uid: net.uid, g, world: game.id }); mp.join(); } }
   doSave(false);
 }

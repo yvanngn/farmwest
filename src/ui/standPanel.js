@@ -7,9 +7,9 @@ import { ITEMS } from '../data/items.js';
 import { invOrder } from '../systems/inventory.js';
 import { sellable } from '../systems/economy.js';
 import { iconHTML } from './icons.js';
-import { stand, used, STAND_CAP, priceRange, listItem, unlist, ensureOffers, buyOffer, pendingTotal, waitLabel, leftLabel } from '../systems/stand.js';
+import { stand, used, standCap, priceRange, listItem, unlist, ensureOffers, buyOffer, pendingTotal, waitLabel, leftLabel } from '../systems/stand.js';
 
-export const SHELVES = 6;   // caisses affichées au plus (les lots en vente + une vide s'il reste de la place)
+export const SHELVES = 7;   // (25/11 : une caisse de plus au niveau 6)   // caisses affichées au plus (les lots en vente + une vide s'il reste de la place)
 export function createStandPanel(g, audio) {
   const ov = document.createElement('div');
   ov.id = 'ovStand'; ov.className = 'overlay';
@@ -22,7 +22,7 @@ export function createStandPanel(g, audio) {
   tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; audio.play('ui'); tab = b.dataset.tab; tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); };
   const tuto = S => S.quests && S.quests.etal && S.quests.etal.met && !S.quests.etal.fin && !stand(S).lots.length && !(stand(S).log || []).length;
   function mine() {
-    const S = g.S, st = stand(S), free = STAND_CAP - used(S), ids = invOrder(S).filter(sellable);
+    const S = g.S, st = stand(S), free = standCap(S) - used(S), ids = invOrder(S).filter(sellable);
     if (sel && !(S.inv[sel] > 0)) sel = null;
     const max = sel ? Math.max(1, Math.min(free, S.inv[sel])) : 1; n = Math.min(Math.max(1, n), max);
     const hint = tuto(S);
@@ -39,7 +39,7 @@ export function createStandPanel(g, audio) {
     const sold = pend.length ? `<h3>Vendu aujourd’hui · <b class="etal-tot">${tot} $</b></h3><p class="info">Franck, le coursier de nuit, t’apportera cet argent pendant la nuit.</p><ul class="sell-log">${pend.slice(-8).reverse().map(x => `<li>${x.who} : ${x.n} × ${ITEMS[x.id]?.n || x.id} → ${x.v} $</li>`).join('')}</ul>` : '';
     return `<p class="info">${hint ? '👉 Choisis ton bois à gauche, puis touche la caisse vide pour le poser.' : 'Tout finit par se vendre : pas cher, ça part vite et la caisse se libère ; cher, il faut patienter, mais ça rapporte plus. L’argent arrive la nuit, avec Franck.'}</p>
       <div class="etal-grille"><div class="etal-sac"><h3>Ton sac</h3><div class="etal-objets">${pick || '<p class="info">Rien à vendre dans ton sac.</p>'}</div></div>
-      <div class="etal-etals"><h3>Tes étalages <small>${used(S)} / ${STAND_CAP}</small></h3><div class="etal-caisses">${crates.join('')}</div></div></div>
+      <div class="etal-etals"><h3>Tes étalages <small>${used(S)} / ${standCap(S)}</small></h3><div class="etal-caisses">${crates.join('')}</div></div></div>
       ${form}${sold}`;
   }
   function theirs() {

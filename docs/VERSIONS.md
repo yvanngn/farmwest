@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.1** — 2026-11-25 19:32 — Niveaux 2 à 6 : tisane, premier champ, lettre de Rouky, épée et caverne par Jojo, caisse d'étal
 - **0.2.0** — 2026-11-25 18:50 — Version 0.2.0 : jeu hébergé sur zedtk.com avec son serveur de jeu (WebSocket + PostgreSQL), partie liée au nom du joueur, mise à jour proposée pendant le jeu, nouveaux dessins (saloon, fontaine, Franck, Rouky, Jojo, Golgolas), cabinet vétérinaire de Myst, accord au genre, nouvelle courbe d'XP
 - **0.1.156** — 2026-11-25 18:40 — Partie liée au nom du joueur (même nom sur un autre appareil = même partie) ; quêtes −20 % d'XP, plus d'XP par niveau
 - **0.1.155** — 2026-11-25 18:32 — Serveur de jeu sur le VPS (WebSocket + PostgreSQL) à la place de Supabase

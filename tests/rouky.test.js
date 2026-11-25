@@ -21,6 +21,8 @@ test('lot 12 : quête « La canne de Rouky » : le voir, trouver un os, le donne
   const { g, S } = makeGame({ state: { minute: 600, scene: 'plage', tools: { hammer: 1, shovel: 1 }, inv: {} } });
   registerNPC(g, ROUKY); placeNPC(g.npcs.rouky, S, 480, 1140);
   assert.equal(questVisible(S, 'rouky'), false, 'cachée tant qu’on n’a pas vu Rouky');
+  talk(g, 'rouky'); assert.equal(questVisible(S, 'rouky'), false, '25/11 : avant sa lettre (niveau 4), Rouky ne parle pas de la canne');
+  S.mail = { rouky: true, roukyRead: true }; g.S.social.rouky.talked = false;
   talk(g, 'rouky'); assert.ok(questVisible(S, 'rouky')); assert.equal(questProgress(S, 'rouky').cur, 1);
   const p = roxPos(g.npcs.rouky), rx = Math.floor(p.x), ry = Math.floor(p.y);
   assert.ok(roxAt(g, rx, ry)); assert.equal(petRox(g), 'rox'); assert.ok(!S.tools.rod, 'pas d’os, pas de canne');

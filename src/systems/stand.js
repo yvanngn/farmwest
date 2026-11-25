@@ -6,8 +6,11 @@ import { ITEMS } from '../data/items.js';
 import { add, has } from './inventory.js';
 import { sellable } from './economy.js';
 import { dayIndex } from './time.js';
+import { levelOf } from './level.js';
 
 export const STAND_CAP = 10;                          // objets en vente au début
+export const STAND_BONUS_LEVEL = 6, STAND_BONUS = 10;  // 25/11 (l'utilisateur) : au niveau 6, une caisse de plus (+10 objets)
+export const standCap = S => STAND_CAP + (levelOf((S && S.pxp) || 0) >= STAND_BONUS_LEVEL ? STAND_BONUS : 0);
 export const OFFERS_PER_DAY = 3, OFFER_MULT = 2.5;    // 💡 offres des habitants : 3 par jour, 2,5 × le prix de base
 export const BUYERS = ['Myst', 'Luna', 'Franck', 'Hailey', 'Manu', 'Igor', 'Ed', 'Suzie', 'Remy', 'Harry', 'Rouky', 'Jojo'];
 const ST = S => (S.stand ||= { lots: [], offers: [], day: null, log: [], pending: [] });
@@ -52,8 +55,8 @@ export function listItem(g, id, n, mult) {
   const S = g.S, st = ST(S);
   if (!sellable(id) || !(mult > 0)) return false;
   mult = Math.max(PRICE_MIN, Math.min(PRICE_MAX, mult));
-  n = Math.min(n | 0, STAND_CAP - used(S), S.inv[id] || 0);
-  if (n <= 0 || !has(S, id, n)) { g.bus.emit('toast', used(S) >= STAND_CAP ? `🧺 L’étal est plein (${STAND_CAP} objets au plus).` : 'Rien à mettre en vente.'); return false; }
+  n = Math.min(n | 0, standCap(S) - used(S), S.inv[id] || 0);
+  if (n <= 0 || !has(S, id, n)) { g.bus.emit('toast', used(S) >= standCap(S) ? `🧺 L’étal est plein (${standCap(S)} objets au plus).` : 'Rien à mettre en vente.'); return false; }
   add(g, id, -n);
   const d = saleDelay(mult);
   st.lots.push({ id, n, mult, price: unitPrice(id, mult) * n, due: d === Infinity ? null : gameAbs(S) + d, night: d === Infinity });

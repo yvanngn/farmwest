@@ -18,7 +18,7 @@ import { BUILDINGS } from '../data/buildings.js';
 import { hasTool } from './skills.js';
 import { grangeAction } from './grange.js';
 import { examineText } from './examine.js';
-import { hitZRock, isOpen, pickTestSword } from './wild.js';
+import { hitZRock, isOpen, pickTestSword , enterWild } from './wild.js';
 import { pickShroom } from './foret.js';
 import { repairAt, contribute, pickFieldTool, installBed, isRepaired } from './repair.js';
 import { pitchTent, tentAt, useTent } from './camp.js';
@@ -178,7 +178,8 @@ function act0(g, tx, ty) {
   if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🎡 La fête foraine est encore en montage : elle ouvrira plus tard.'); return 'locked'; }   // 20/11
   if (d && d.to === 'foret' && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
   if (d && d.to !== 'foret' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
-  if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'La grille de la caverne est fermée à clé.'); return 'locked'; }
+  if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…'); return 'locked'; }
+  if (d && d.to === 'wild') enterWild(S);   // 25/11 : quête « Des monstres à la caverne »
   if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…'); return 'locked'; }   // lot 13
   if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Le chemin de la plage est barré pour l’instant.'); return 'locked'; }
   if (d && HOME_OWNER[d.to] && !canEnterHome(S, HOME_OWNER[d.to])) return knock(g, HOME_OWNER[d.to]);

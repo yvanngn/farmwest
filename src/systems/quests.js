@@ -43,6 +43,7 @@ export const QUESTS = {
     n: 'Le premier champ', i: '🌾', main: true, unlock: S => !!S.mail?.seedsRead,
     steps: [
       { id: 'courrier', t: 'Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)', done: S => !!S.mail?.seedsRead },
+      { id: 'outils', t: 'Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres)', done: S => !!S.tools?.shovel && !!S.tools?.sickle },   // 25/11 : la quête du niveau 3 explique d'abord où trouver les outils
       { id: 'becher', t: 'Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme', done: S => Object.keys(S.tilled || {}).length > 0 },
       { id: 'semer', t: 'Choisir les graines de blé dans le sac et glisser sur les carrés pour semer', done: S => Object.values(S.plots || {}).some(p => p.crop === 'wheat') || !!S.quests?.champ?.recolte },
       { id: 'recolter', t: 'Le lendemain, récolter tout le champ d’un coup à la faucille', done: S => !!S.quests?.champ?.recolte }
@@ -84,7 +85,16 @@ export const QUESTS = {
       { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière", done: S => (S.bigRock?.hits || 0) >= 10000 }
     ]
   },
-  // Lot 12 : se débloque en allant voir Rouky à la cabane du pêcheur
+  // 25/11 (niveau 5) : Franck a vu des monstres ; Jojo le shérif donne l'épée et la clé de la caverne
+  monstres: {
+    n: 'Des monstres à la caverne', i: '🗡️', main: true, unlock: S => !!S.mail?.monstresRead,
+    steps: [
+      { id: 'lettre', t: 'Lire la lettre du shérif (boîte aux lettres de la ferme)', done: S => !!S.mail?.monstresRead },
+      { id: 'jojo', t: 'Aller voir Jojo, devant son bureau au sud-ouest du centre-ville', done: S => !!S.wildOpen },
+      { id: 'caverne', t: 'Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)', done: S => !!S.quests?.monstres?.entered }
+    ]
+  },
+  // Lot 12 : se débloque en allant voir Rouky (25/11 : seulement après sa lettre, au niveau 4)
   rouky: {
     n: 'La canne de Rouky', i: '🎣', main: true, unlock: S => !!S.quests?.rouky?.met,
     steps: [

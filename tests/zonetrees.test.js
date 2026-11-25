@@ -33,14 +33,13 @@ test('25/11 : tas à creuser seulement à la ferme, en forêt, à la carrière e
   assert.equal(ensureMounds(S, 'plage'), null); S.mounds = { plage: { day: 1, at: { '5,5': 1 } } }; assert.equal(moundAt(S, 'plage', 5, 5), false, 'vieux tas d’une ancienne partie : ignorés');
 });
 
-test('25/11 : au niveau 3, un courrier annonce le patron de la tisane (au magasin général) ; pas avant', async () => {
+test('25/11 : au niveau 2, un courrier annonce le patron de la tisane (au magasin général) ; pas avant', async () => {
   const { tisaneMail, openMailbox, TISANE_LEVEL } = await import('../src/systems/mail.js');
   const { PATTERNS } = await import('../src/data/patterns.js'), { buyPattern } = await import('../src/systems/pots.js');
   const { LEVELS, unlocksAt } = await import('../src/systems/level.js');
-  const { g, S } = makeGame({ state: { money: 500, pxp: LEVELS[2], recipes: [] } });
-  assert.ok(!unlocksAt(2).some(t => /tisane/i.test(t)), 'plus de « recette tisane » qui tombe du ciel au niveau 2');
-  assert.equal(tisaneMail(g, 2), false); assert.equal(buyPattern(g, 'p_tisane'), false, 'pas encore en vente');
-  assert.equal(PATTERNS.p_tisane.shop, 'stall'); assert.equal(TISANE_LEVEL, 3);
-  S.pxp = LEVELS[3]; assert.ok(tisaneMail(g, 3)); assert.equal(openMailbox(g), 'tisane');
+  const { g, S } = makeGame({ state: { money: 500, pxp: LEVELS[1], recipes: [] } });
+  assert.equal(tisaneMail(g, 1), 0); assert.equal(buyPattern(g, 'p_tisane'), false, 'pas encore en vente');
+  assert.equal(PATTERNS.p_tisane.shop, 'stall'); assert.equal(TISANE_LEVEL, 2);
+  S.pxp = LEVELS[2]; assert.ok(tisaneMail(g, 2)); assert.equal(openMailbox(g), 'tisane');
   assert.ok(buyPattern(g, 'p_tisane')); assert.ok(S.recipes.includes('tisane'));
 });

@@ -23,7 +23,7 @@ import { CROPS } from '../src/data/crops.js';
 import { ITEMS } from '../src/data/items.js';
 import { HAND_RECIPES } from '../src/data/recipes.js';
 import { OVEN_COST } from '../src/systems/resto.js';
-import { SEED_GIFT } from '../src/systems/mail.js';
+import { SEED_GIFT , SEED_LEVEL } from '../src/systems/mail.js';
 import { FOREST_TREE_HP } from '../src/systems/blockers.js';
 
 const ARGS = process.argv.slice(2), POS = ARGS.filter(a => !a.startsWith('--')), OPT = Object.fromEntries(ARGS.filter(a => a.startsWith('--')).map(a => { const [k, v = '1'] = a.slice(2).split('='); return [k, v]; }));
@@ -105,7 +105,7 @@ function simulateDay() {
   // --- le matin : ventes de la nuit, récolte, courrier, semis ---
   for (const l of S.onNight) { S.money += l.v; income[l.id] = (income[l.id] || 0) + l.v; } S.onNight = [];
   if (S.planted) { spend(P.harvestS); stockAdd('wheat', S.planted * W.yield); stockAdd('straw', S.planted * W.extra.straw); S.planted = 0; ms('recolte', 'Première récolte de blé'); }
-  if (S.shovelDay && S.day > S.shovelDay && !S.done.courrier) { S.seeds += SEED_GIFT; ms('courrier', `Courrier : ${SEED_GIFT} graines de blé`); gain(XP.step); }
+  if (S.shovelDay && S.day > S.shovelDay && levelOf(S.xp) >= SEED_LEVEL && !S.done.courrier) { S.seeds += SEED_GIFT; ms('courrier', `Courrier du niveau ${SEED_LEVEL} : ${SEED_GIFT} graines de blé`); gain(XP.step); }
   if (S.shovelDay) {
     const salesPerDay = STAND_CAP * (1 + P.standDay + P.standFast), perSquare = W.yield + W.extra.straw;
     const room = stockN() < salesPerDay * P.stockDays;

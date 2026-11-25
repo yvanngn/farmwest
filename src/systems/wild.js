@@ -25,10 +25,23 @@ export function pickTestSword(g, x, y) {
   return true;
 }
 
-// Ouverture de la zone : le Maire confie la clé du vieux portail et une épée.
+// 25/11 (niveau 5) : Jojo le shérif confie l'épée et la clé de la caverne, après sa lettre.
+export const JOJO_KEY = ["Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille.",
+  "Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière.",
+  "Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied."];
+export function jojoTalk(g, n) {
+  const S = g.S;
+  if (S.wildOpen || !(S.mail && S.mail.monstresRead)) return false;
+  S.wildOpen = true; S.tools = { ...S.tools, sword: Math.max(1, (S.tools && S.tools.sword) || 0) };
+  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: JOJO_KEY, onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !'); } });
+  g.bus.emit('inv');
+  return true;
+}
+export const enterWild = S => { (S.quests ||= {}).monstres = { ...(S.quests.monstres || {}), entered: true }; };
+// (ancien) Ouverture par le Maire après les lampadaires : remplacée par la lettre de Jojo (niveau 5).
 export function openWild(g) {
   const S = g.S;
-  if (S.wildOpen || !CFG.CAVE_OPEN) return false;   // caverne fermée pour l'instant
+  return false;
   S.wildOpen = true;
   S.tools = { ...S.tools, sword: Math.max(1, S.tools.sword || 0) };
   g.bus.emit('sfx', 'levelup');

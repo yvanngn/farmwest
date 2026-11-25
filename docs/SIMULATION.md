@@ -1,6 +1,6 @@
 # Simulation de Farmwest
 
-Générée par `node tools/simulate.mjs 120 12345 --profil=moyen` (version 0.1.155). Un joueur-type joue 120 jours de jeu en accéléré ;
+Générée par `node tools/simulate.mjs 120 12345 --profil=moyen` (version 0.2.0). Un joueur-type joue 120 jours de jeu en accéléré ;
 les valeurs viennent du jeu lui-même : changer un réglage puis relancer la simulation suffit.
 
 ## Hypothèses du joueur-type
@@ -47,7 +47,7 @@ les valeurs viennent du jeu lui-même : changer un réglage puis relancer la sim
 | 4 | 0 h 31 | Bûcheron niveau 4 | 2 | 500 $ |
 | 7 | 0 h 59 | Niveau 3 (438 XP) | 3 | 500 $ |
 | 7 | 0 h 59 | Grange rafistolée (pelle) — fin de « Premiers pas » | 3 | 500 $ |
-| 8 | 1 h 06 | Courrier : 20 graines de blé | 3 | 500 $ |
+| 8 | 1 h 06 | Courrier du niveau 3 : 20 graines de blé | 3 | 500 $ |
 | 8 | 1 h 06 | Premier carré bêché | 3 | 500 $ |
 | 8 | 1 h 06 | Premières graines semées | 3 | 500 $ |
 | 9 | 1 h 15 | Première récolte de blé | 3 | 500 $ |

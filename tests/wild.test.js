@@ -20,18 +20,19 @@ test('l’entrée de la caverne (au bout de la forêt) est fermée au début', (
   assert.equal(S.scene, 'foret');
 });
 
-test('le premier chantier fini (lampadaires) ouvre la zone et donne l’épée (quand la caverne sera ouverte)', () => {
-  CFG.CAVE_OPEN = true;
-  const { g, S } = makeGame({ state: { wildOpen: false, tools: { axe: 1 }, inv: { wood: PROJECTS[0].goal } } });
-  village(S);
-  S.market = { slots: [{ order: { id: 'a', kind: 'chantier', item: 'wood', qty: PROJECTS[0].goal, price: 1, bot: 'x' }, next: 0 }] };
-  fulfillOrder(g, 'a');
-  assert.equal(S.wildOpen, true);
-  assert.equal(S.tools.sword, 1);
-  assert.equal(openWild(g), false, 'une seule fois');
-  S.scene = 'foret'; assert.equal(act(g, GATE.x, GATE.y), 'door');
-  assert.equal(S.scene, 'wild');
-  CFG.CAVE_OPEN = false;
+test('25/11 : niveau 5 — lettre du shérif, Jojo donne l’épée et la clé, la caverne s’ouvre', async () => {
+  const { levelMails, openMailbox } = await import('../src/systems/mail.js'), { jojoTalk } = await import('../src/systems/wild.js');
+  const { questVisible, questProgress } = await import('../src/systems/quests.js');
+  const { g, S } = makeGame({ state: { wildOpen: false, tools: { axe: 1 }, inv: {}, mail: { tisane: true, tisaneRead: true, seeds: true, seedsRead: true, rouky: true, roukyRead: true } } });
+  const n = { name: 'Jojo', color: '#d8b04a' };
+  assert.equal(jojoTalk(g, n), false, 'avant sa lettre : rien');
+  S.scene = 'foret'; assert.equal(act(g, GATE.x, GATE.y), 'locked', 'grille fermée à clé');
+  assert.equal(levelMails(g, 4), 0); assert.equal(levelMails(g, 5), 1); assert.equal(openMailbox(g), 'monstres');
+  assert.ok(questVisible(S, 'monstres'));
+  assert.equal(jojoTalk(g, n), true); assert.equal(S.wildOpen, true); assert.equal(S.tools.sword, 1);
+  assert.equal(jojoTalk(g, n), false, 'une seule fois');
+  assert.equal(act(g, GATE.x, GATE.y), 'door'); assert.equal(S.scene, 'wild');
+  assert.equal(questProgress(S, 'monstres').cur, 3, 'quête finie en entrant');
 });
 
 test('chaque salle a ses monstres ; ils apparaissent en entrant dans la salle', () => {
