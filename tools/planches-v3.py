@@ -19,6 +19,7 @@ PL = [
   dict(name='franck_v3', path='docs/sprites/franck-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,)),   # 25/11 : Franck, coursier de nuit (grand) ; profil case 4 tournée vers la droite → retournée
   dict(name='rouky_v3', path='docs/sprites/rouky-v3.jpg', H=42, flip=False, backfix={}, pflip=(3,)),   # 25/11 : Rouky, le vieux pêcheur (petit, trapu) ; profil case 4 tournée vers la droite → retournée
   dict(name='jojo_v3', path='docs/sprites/jojo-v3.jpg', H=44, flip=False, backfix={}, pflip=(2, 3)),   # 25/11 : Jojo, le shérif ; profil cases 3 et 4 tournées vers la droite → retournées
+  dict(name='golgolas_v3', path='docs/sprites/golgolas-v3.jpg', H=42, flip=False, backfix={}, pflip=(2, 3), union=[(0, 2, 0), (0, 3, 0), (2, 1, 0)]),   # 25/11 : Golgolas ; profil 3-4 retournés ; bâton absent de face (cases 3-4) et de profil (case 2) → repris de la case 1
   dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21, pfix={3: 1}),   # 22/11 : le forgeron ; profil case 4 : corps à l'envers → pfix
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
@@ -49,6 +50,9 @@ for d in PL:
     sh = np.zeros((Hh * 3, W * 4, 4), 'uint8')
     for ri, r in enumerate(rows):
         for ci, c in enumerate(r): sh[ri * Hh:(ri + 1) * Hh, ci * W:(ci + 1) * W] = pad(c, W, Hh)
+    for (ri, dst, src) in d.get('union', ()):   # 25/11 : objet (bâton) oublié par Gemini sur une case : pixels de la case source à gauche du corps, là où la case cible est vide
+        S0 = sh[ri * Hh:(ri + 1) * Hh, src * W:(src + 1) * W]; D0 = sh[ri * Hh:(ri + 1) * Hh, dst * W:(dst + 1) * W]
+        m = (S0[..., 3] > 0) & (D0[..., 3] == 0); m[:, W // 2 - 3:] = False; D0[m] = S0[m]
     if d.get('speck'):   # 22/11 : pixels blancs enfermés (entre cheveux et épaule) sous la ligne des yeux → transparents
         yy = np.arange(sh.shape[0]) % Hh; sh[(sh[..., :3].min(2) > 235) & (sh[..., 3] > 0) & (yy[:, None] >= d['speck']), 3] = 0
     Image.fromarray(sh).save(os.path.join(ROOT, f"assets/sprites/{d['name']}.png"))

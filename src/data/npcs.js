@@ -476,7 +476,7 @@ export const ROUKY = {
 // météorite. Il a entendu parler de nos talents de bâtisseur. Répliques (💡 Claude).
 export const GOLGOLAS = {
   id: 'golgolas', name: 'Golgolas', title: 'elfe', de: 'de lui', color: '#a8c88a', voice: 'voiceFranck',
-  look: { folk: 'golgolas', body: 'h' }, home: 'golgolas', stay: true, inside: { x: 21.5, y: 9.6 },
+  look: { planche: 'golgolas_v3', folk: 'golgolas', body: 'h' }, home: 'golgolas', stay: true, inside: { x: 21.5, y: 9.6 },
   traits: ['Vieil elfe ermite', 'Vit dans un centre caché au sud de la gare', 'Une météorite a écrasé son centre'],
   taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },
   story: [{ h: 0, t: "On m'appelle Golgolas. Ce centre a une sacrée histoire et mérite d'être remise en état." }],

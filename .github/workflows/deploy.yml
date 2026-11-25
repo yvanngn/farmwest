@@ -9,8 +9,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm test
       - run: node tools/build-index.mjs
@@ -19,8 +19,12 @@ jobs:
           KEY: ${{ secrets.VPS_SSH_KEY }}
           HOST: ${{ secrets.VPS_HOST }}
         run: |
-          install -m 600 /dev/null ~/deploy_key && echo "$KEY" > ~/deploy_key
-          mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          [ -n "$HOST" ] || { echo "::error::Secret VPS_HOST vide ou absent"; exit 1; }
+          [ -n "$KEY" ] || { echo "::error::Secret VPS_SSH_KEY vide ou absent"; exit 1; }
+          install -m 600 /dev/null ~/deploy_key && printf '%s\n' "$KEY" | tr -d '\r' > ~/deploy_key   # fin de ligne obligatoire, pas de \r (copier-coller Windows)
+          ssh-keygen -y -f ~/deploy_key > /dev/null || { echo "::error::VPS_SSH_KEY n'est pas une clé privée valide (copier tout le fichier farmwest_deploy, lignes BEGIN/END comprises)"; exit 1; }
+          mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/deploy_key -o BatchMode=yes deploy@"$HOST" true || { echo "::error::Connexion SSH refusée pour deploy@$HOST (clé publique sur le VPS ? port 22 ouvert ?)"; exit 1; }
           rsync -az --delete -e "ssh -i ~/deploy_key" \
             index.html manifest.webmanifest sw.js css src assets icons \
             deploy@"$HOST":/var/www/zedtk/farmwest/
