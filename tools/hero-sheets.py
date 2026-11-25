@@ -142,12 +142,15 @@ open(p, 'w').write(js)
 TOOLS = [
     ('f', 'pick', 'docs/sprites/heroine-pioche-v2.jpg', (0, 1, 2)),   # 25/11 : nouvelle planche 3 × 3 (face, dos, profil droit) — coup vertical, de haut en bas
     ('f', 'axe', 'docs/sprites/heroine-hache-v2.jpg', (1, 2)),   # 25/11 : nouvelle hache (coup vertical) ; profil : cases 2 et 3 vers la droite → retournées
-    ('h', 'axe', 'docs/sprites/heros-hache.jpg', lambda F, L, B: [[F[3], F[2], F[0]], [B[2], B[2], B[0]], [L[2], L[2], L[0]]]),
+    ('h', 'axe', 'docs/sprites/heros-hache-v2.jpg', ()),   # 25/11 : coup vertical
+    ('h', 'pick', 'docs/sprites/heros-pioche-v2.jpg', ()),
 ]
 plines = []
 for sex, tool, path, pick in TOOLS:
-    if isinstance(pick, tuple): G = grid(os.path.join(ROOT, path), 3, 3); rows = [G[0], G[1], [c[:, ::-1].copy() if i in pick else c for i, c in enumerate(G[2])]]   # profil dessiné vers la droite → retourné
+    if isinstance(pick, tuple): G = grid(os.path.join(ROOT, path), 3, 3); rows = [G[0], G[1], [c[:, ::-1].copy() if i in pick else c for i, c in enumerate(G[2])]]   # profil dessiné vers la droite → retourné   # 25/11 : de dos, Gemini a mis la queue de cheval de l'héroïne → dos du héros pris sur la hache (outil caché)
     else: F, L, R, B = grid(os.path.join(ROOT, path)); rows = pick(F, L, B)
+    if sex == 'h' and tool == 'axe': BACK_H = rows[1][2]
+    if sex == 'h' and tool == 'pick': rows[1][2] = BACK_H   # 25/11 : de dos, Gemini a mis la queue de cheval de l'héroïne → dos du héros pris sur la hache (outil caché)
     Hh = max(c.shape[0] for r in rows for c in r)
     half = max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r); W = int(np.ceil(half * 2)) + 2
     sh = np.zeros((Hh * 3, W * 3, 4), 'uint8')
