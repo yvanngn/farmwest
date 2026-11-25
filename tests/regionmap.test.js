@@ -24,3 +24,8 @@ test('19/11 : la carte de la région fournie par l’utilisateur (88 × 48 cases
   const { REGION_IMG } = await import('../src/render/mapimage.js');
   assert.match(REGION_IMG, /^data:image\/jpeg;base64,/);
 });
+
+test('26/11 : sur une ferme, le point de la carte suit la position réelle', () => {
+  const R = FARM_RECT(FARM_LOTS[1]), a = regionPos({ scene: 'farm:1', x: 2, y: 18 }), b = regionPos({ scene: 'farm:1', x: 46, y: 18 });
+  assert.ok(a.x < b.x && a.x >= R.x && b.x <= R.x + R.w);
+});

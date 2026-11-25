@@ -164,12 +164,13 @@ export function createMenu(g, opts) {
         .sort((a, b) => (QUESTS[b].order || 0) - (QUESTS[a].order || 0));   // « Premiers pas » en tête
       // 25/11 (demande de l'utilisateur) : trois onglets — principales, secondaires (mis en avant s'il y en a en cours), terminées
       const fini = id => questProgress(S, id).cur >= QUESTS[id].steps.length;
-      const main = ids.filter(id => QUESTS[id].main && !fini(id)), side = ids.filter(id => !QUESTS[id].main && !fini(id)), over = ids.filter(fini);
+      // 26/11 (demande de l'utilisateur) : plus de « principales / secondaires » : une seule liste « En cours » (l'histoire en tête)
+      const cours = [...ids.filter(id => QUESTS[id].main && !fini(id)), ...ids.filter(id => !QUESTS[id].main && !fini(id))], over = ids.filter(fini);
       const doneCard = id => card(`<div class="t">${QUESTS[id].i} <b>${QUESTS[id].n}</b> <small>✔ terminée</small></div>`);
       const pane = (k, list, f) => `<div class="qp qp-${k}">${list.map(f).join('') || '<p class="info">Aucune pour l’instant.</p>'}</div>`;
       const tab = (k, t, n, hot, on) => `<input type="radio" name="qtab" id="qt-${k}"${on ? ' checked' : ''}><label for="qt-${k}" class="${hot ? 'hot' : ''}">${t}${n ? ` <b>${n}</b>` : ''}</label>`;
-      return (level(S) >= 8 || (S.museum && S.museum.given.length) ? `<p class="info">${museumCount(S)}</p>` : '') + `<div class="qtabs">${tab('main', '⭐ Principales', main.length, false, true)}${tab('side', '📋 Secondaires', side.length, side.length > 0, false)}${tab('over', '✔ Terminées', over.length, false, false)}`
-        + `${pane('main', main, one)}${pane('side', side, one)}${pane('over', over, doneCard)}</div>`;
+      return (level(S) >= 8 || (S.museum && S.museum.given.length) ? `<p class="info">${museumCount(S)}</p>` : '') + `<div class="qtabs">${tab('main', '📜 En cours', cours.length, false, true)}${tab('over', '✔ Terminées', over.length, false, false)}`
+        + `${pane('main', cours, one)}${pane('over', over, doneCard)}</div>`;
     },
     equip(S) {   // 19/11 : équipement
       const slots = Object.entries(SLOTS).map(([k, n]) => { const id = equipped(S, k), it = id && ALL_ITEMS[id];

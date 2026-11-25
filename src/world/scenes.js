@@ -600,18 +600,25 @@ LAYOUTS.ranch = (() => {
   border(m, [[15, 0], [16, 0], [W - 1, 21], [W - 1, 22], [15, H - 1], [16, H - 1]]);
   return m.map(r => r.join(''));
 })();
-// 19/11 : les fermes voisines (30 × 22), une par emplacement : maison, grange, champ clôturé ; sorties selon la place
-// dans le carré des 4 fermes (2 × 2) : vers la voisine de côté, au-dessus / au-dessous, la carrière (nord), le rond-point (sud),
-// la forêt (est).
+// 26/11 (bug du multijoueur) : la ferme d'un autre joueur a la MÊME forme et la même taille (48 × 36) que celle qu'il voit
+// chez lui : maison, grange, étang, champ, enclos, chemins et sorties aux mêmes places. Avant, le visiteur voyait une petite
+// ferme de 30 × 22 : les deux joueurs n'étaient pas aux mêmes coordonnées et ne se voyaient plus.
+// (Copie des formes de world/map.js, qu'on ne peut pas importer ici sans boucle d'imports.)
+export const VISIT_FARM = { W: CFG.W, H: CFG.H, exits: { N: [[15, 0], [16, 0], [17, 0]], S: [[15, CFG.H - 1], [16, CFG.H - 1], [17, CFG.H - 1]], E: [[CFG.W - 1, 17], [CFG.W - 1, 18], [CFG.W - 1, 19]], W: [[0, 17], [0, 18], [0, 19]] } };
+const vfPath1 = (x, y) => (y === 5 && x >= 2 && x <= 42) || (y === 20 && x >= 3 && x <= 15) || (x === 42 && y === 4) || (x === 16 && y >= 0 && y <= 35) || (y === 9 && x === 17)
+  || (y >= 33 && x >= 15 && x <= 17) || (y === 18 && x >= 1 && x <= 46) || (x >= 45 && y >= 17 && y <= 19) || (x <= 2 && y >= 17 && y <= 19);
+const vfPath = (x, y) => vfPath1(x, y) || vfPath1(x - 1, y) || vfPath1(x + 1, y) || vfPath1(x, y - 1) || vfPath1(x, y + 1);
+const vfIn = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
 for (let lot = 0; lot < 4; lot++) {
-  const W = 30, H = 22, m = grid(W, H, 's'), L = FARM_LINKS[lot];
-  for (let y = 0; y < H; y++) { m[y][15] = '.'; m[y][16] = '.'; } for (let x = 0; x < W; x++) { m[9][x] = '.'; m[10][x] = '.'; }
-  for (let y = 2; y <= 5; y++) for (let x = 3; x <= 8; x++) m[y][x] = lot === 0 ? 'H' : 'K';   // 19/11 : ailleurs que sur la ferme principale, un tas de planches (dessiné par-dessus)
-  for (let y = 2; y <= 6; y++) for (let x = 20; x <= 25; x++) m[y][x] = lot === 0 ? 'B' : 'K';   // 20/11 : grange en tas de planches aussi
-  for (let x = 4; x <= 13; x++) { m[12][x] = 'f'; m[19][x] = 'f'; } for (let y = 12; y <= 19; y++) { m[y][4] = 'f'; m[y][13] = 'f'; }
-  for (let y = 13; y <= 18; y++) for (let x = 5; x <= 12; x++) m[y][x] = 'g'; m[12][8] = '.';
-  for (const [x, y] of [[11, 3], [27, 13], [20, 16], [24, 19], [2, 8]]) m[y][x] = 'T';
-  const ex = []; if (L.N != null) ex.push([15, 0], [16, 0]); if (L.S != null) ex.push([15, H - 1], [16, H - 1]); if (L.E != null) ex.push([W - 1, 9], [W - 1, 10]); if (L.W != null) ex.push([0, 9], [0, 10]);
+  const { W, H } = VISIT_FARM, m = grid(W, H, 'g'), L = FARM_LINKS[lot];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (((x - 11.5) ** 2) / 20.25 + ((y - 24) ** 2) / 9 < 1) m[y][x] = 'w';   // étang
+    else if (vfPath(x, y)) m[y][x] = '.';
+    if (vfIn(x, y, 2, 1, 6, 4)) m[y][x] = lot === 0 ? 'H' : 'K';      // maison (tas de planches ailleurs que sur la ferme principale)
+    if (vfIn(x, y, 10, 1, 13, 4)) m[y][x] = lot === 0 ? 'B' : 'K';    // grange
+    if (vfIn(x, y, 18, 6, 33, 13) && !vfIn(x, y, 19, 7, 32, 12) && !(x === 18 && y === 9)) m[y][x] = 'f';   // enclos
+  }
+  const ex = []; for (const d of ['N', 'S', 'E', 'W']) if (L[d] != null) ex.push(...VISIT_FARM.exits[d]);
   border(m, ex);
   LAYOUTS['farm:' + lot] = m.map(r => r.join(''));
 }
@@ -701,10 +708,9 @@ export const SCENES = {
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
   carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'lot', lot: 0, dir: 'S' })), ...[-1, 0, 1].map(d => ({ x: 0, y: QUARRY_DOOR_W + d, to: 'lot', lot: 3, dir: 'W' }))] },
-  ...Object.fromEntries([0, 1, 2, 3].map(lot => { const D = [];
-    for (const x of [15, 16]) { D.push({ x, y: 0, to: 'edge:N' }); D.push({ x, y: 21, to: 'edge:S' }); }
-    for (const y of [9, 10]) { D.push({ x: 29, y, to: 'edge:E' }); D.push({ x: 0, y, to: 'edge:W' }); }
-    return ['farm:' + lot, { W: 30, H: 22, outdoor: true, doors: D }]; })),
+  ...Object.fromEntries([0, 1, 2, 3].map(lot => { const D = [];   // 26/11 : mêmes sorties que la ferme vue par son propriétaire
+    for (const d of ['N', 'S', 'E', 'W']) for (const [x, y] of VISIT_FARM.exits[d]) D.push({ x, y, to: 'edge:' + d });
+    return ['farm:' + lot, { W: VISIT_FARM.W, H: VISIT_FARM.H, outdoor: true, doors: D }]; })),
   // 19/11 : la place du panneau (calendrier, météo) et de l'étal, entre la ferme principale (nord), la ferme du Sud-Ouest (ouest)
   // et le rond-point de la fontaine (sud)
   place: { W: 26, H: 18, outdoor: true, doors: [{ x: 12, y: 0, to: 'lot', lot: 0, dir: 'N' }, { x: 13, y: 0, to: 'lot', lot: 0, dir: 'N' },

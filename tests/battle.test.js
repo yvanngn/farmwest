@@ -69,3 +69,8 @@ import { TECH_CD, techReady } from '../src/systems/battle.js';
 test('25/11 : techniques avec recharge (3 tours)', () => {
   const B = { hero: { cd: { fort: TECH_CD } } }; assert.equal(techReady(B, 'fort'), false); assert.equal(techReady(B, 'balayage'), true);
 });
+test('26/11 : chaque coup (du héros ou de l’ennemi) envoie une animation', () => {
+  const { g } = setup(); const B = g.battle, ev = []; g.bus.on('battleFx', e => ev.push(e));
+  B.turn = true; heroAct(g, { act: 'attack' }); B.foes[0].atb = 0.999; tickBattle(g, 0.01);
+  assert.deepEqual(ev.map(e => e.kind), ['heroHit', 'foeHit']); assert.ok(ev.every(e => e.dmg > 0 && e.foe === 0));
+});

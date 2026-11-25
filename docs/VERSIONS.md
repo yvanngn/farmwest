@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.19** — 2026-11-25 23:07 — Multi : fermes visitées à la même taille, l'autre joueur en temps réel sur la carte ; animations de combat ; teint du héros avec hache et pioche ; quêtes réunies
 - **0.2.18** — 2026-11-25 22:36 — Poulailler avec Harry ; Sara et l'animalerie ; sprites dans Farm Ball
 - **0.2.17** — 2026-11-25 22:25 — Borne d'arcade Farm Ball au saloon ; correctif du chargement
 - **0.2.16** — 2026-11-25 22:07 — Raoul le voyageur à la halle du marché
