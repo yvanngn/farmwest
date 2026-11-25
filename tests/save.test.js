@@ -124,11 +124,11 @@ test('une partie effacée ne revient pas au rechargement, même si la base en li
   unburyGame(mem, 'g1'); assert.equal(visibleGames(online, readTomb(mem)).length, 2, 'rejointe à nouveau : elle revient');
 });
 
-test('25/11 : adresse du serveur de jeu, à côté du jeu ; jeton d’appareil gardé', async () => {
-  const { serverUrl, deviceToken, TOKEN_KEY } = await import('../src/net/server.js');
+test('25/11 : adresse du serveur de jeu, à côté du jeu ; dernier nom de joueur gardé', async () => {
+  const { serverUrl, savedName, rememberName, NAME_KEY } = await import('../src/net/server.js');
   assert.equal(serverUrl({ protocol: 'https:', href: 'https://zedtk.com/farmwest/' }), 'wss://zedtk.com/farmwest/ws');
   assert.equal(serverUrl({ protocol: 'http:', href: 'http://203.0.113.10/farmwest/index.html?x=1' }), 'ws://203.0.113.10/farmwest/ws');
   assert.equal(serverUrl({ protocol: 'file:', href: 'file:///x/play.html' }), null, 'fichier local : hors ligne');
-  const mem = memoryStorage(), t = deviceToken(mem);
-  assert.ok(t.length >= 40); assert.equal(deviceToken(mem), t); assert.equal(mem.getItem(TOKEN_KEY), t);
+  const mem = memoryStorage(); assert.equal(savedName(mem), '', 'pas encore de nom');
+  rememberName(mem, 'Yvan'); assert.equal(savedName(mem), 'Yvan'); assert.equal(mem.getItem(NAME_KEY), 'Yvan');
 });

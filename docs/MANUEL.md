@@ -10,7 +10,7 @@ Le héros arrive en train à Farmwest pour reprendre une cabane abandonnée que 
 - **À plusieurs**, chaque nouveau joueur est **affecté au hasard** à l'une des 4 fermes encore libres (une ferme par joueur).
 
 ## 1 bis. Le personnage
-Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
+Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). **Ta partie est liée à ton nom** (sur zedtk.com) : sur un nouveau téléphone, « Nouvelle partie » → « Partie solo » avec le même nom, et ta ferme revient. Deux joueurs ne doivent donc pas prendre le même nom. Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
 
 ## 1 ter. Équipement
 Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
@@ -98,8 +98,8 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - 12 poissons (📜 → Poissons) : étang de la ferme, mer, lac gelé de la montagne.
 
 ## 11. Niveaux et expérience
-- **XP** : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 30 par quête du jour 💡 ; 40 par quête secondaire ; 100 par quête principale (+10 par étape) 💡 ; la fête d'accueil 40.
-- **Niveaux 1 à 10** : 10, 100, 350, 580, 1 000, 1 500, 2 250, 3 250, 4 550, **6 300 XP**. Repères pour un joueur moyen : niveau 2 le 1er soir, 3 au 4e jour, 5 vers le 13e, **10 vers le 100e jour** (25/11).
+- **XP** (25/11) : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 25 par quête du jour ; 32 par quête secondaire ; 80 par quête principale (+8 par étape) ; la fête d'accueil 32.
+- **Niveaux 1 à 10** : 30, 160, 420, 700, 1 100, 1 600, 2 350, 3 300, 4 600, **6 300 XP**. Repères pour un joueur moyen : niveau 2 le 2e jour, 3 vers le 7e, 5 vers le 16e, **10 vers le 100e jour**.
 - Au niveau 5 : la lettre de Golgolas et celle de Simplet. La caverne ⏳ s'ouvrira par une quête. Ce que débloquent les autres niveaux reste à décider ⏳.
 
 ## 12. Habitants et amitié
