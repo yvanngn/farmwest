@@ -81,7 +81,7 @@ export function buildInterior(name, S = {}) {
     }
     if (t === 'D') { R(px, py, T, T, '#3b2414'); R(px + 2, py + 2, 12, 12, '#5a3a22'); R(px + 3, py + 8, 10, 1, '#d6b46a'); R(px + 4, py + 10, 8, 4, '#8a3a2a'); }
   }
-  if (name === 'bar') { drawSaloon(R, g); return c; }
+  if (name === 'bar') { drawSaloon(R, g); drawArcade(R, 14 * T, 5 * T); return c; }
   if (name === 'musee_int') { drawMuseum(R, g, S); return c; }   // 25/11 : niveau 8   // 19/11 : saloon dessiné à part
   // meubles (dessinés après le sol, par blocs)
   const seen = new Set();
@@ -145,6 +145,13 @@ function drawMuseum(R, g, S) {
   });
   R(9 * t, 5 * t + 3, 4 * t, 11, '#6b4226'); R(9 * t, 5 * t + 3, 4 * t, 3, '#c9b28a');   // comptoir
   R(1 * t + 4, 1 * t + 1, 10, 9, '#8a6a2a'); R(1 * t + 5, 1 * t + 2, 8, 7, '#7aa6c8');   // petit tableau
+}
+
+// 25/11 : borne d'arcade du saloon (Farm Ball)
+function drawArcade(R, x, y) {
+  R(x + 1, y - 10, 14, 26, '#2a2440'); R(x + 2, y - 9, 12, 4, '#e0405a'); R(x + 3, y - 4, 10, 8, '#1a1a2a'); R(x + 4, y - 3, 8, 6, '#5fd05f');
+  R(x + 7, y - 1, 2, 2, '#fff'); R(x + 2, y + 5, 12, 3, '#3a3456'); R(x + 4, y + 5, 2, 2, '#ffd24a'); R(x + 9, y + 5, 2, 2, '#e0405a'); R(x + 11, y + 6, 2, 2, '#2a6ad0');
+  R(x + 1, y + 15, 14, 1, 'rgba(0,0,0,.3)');
 }
 
 // 19/11 : intérieur du saloon : scène à rideaux rouges et rampe de lumières, long comptoir et étagère à bouteilles,

@@ -1,0 +1,153 @@
+// 25/11 (demande de l'utilisateur) : borne d'arcade du saloon — « Farm Ball », un foot à 3 contre 3 façon Brawl Ball.
+// On joue l'équipe du bas (bleue) et on marque en haut. 2 buts pour gagner. Obstacles et hautes herbes (pour se cacher)
+// selon la carte (3 cartes). Attaque normale et grosse attaque quand la jauge est pleine. Avec le ballon on ne tire pas :
+// le bouton d'attaque frappe le ballon, qui avance puis ralentit jusqu'à s'arrêter. Après un but, chacun revient à sa place.
+// La partie coûte 2 $ ; la victoire rapporte 4 $. Logique pure (le hasard vient de g.rnd ou de la fonction passée).
+export const ARCADE_PRICE = 2, ARCADE_PRIZE = 4, GOALS_TO_WIN = 2;
+export const FW = 15, FH = 25;
+export const HP = 100, SPEED = 3.3, BOT_SPEED = 2.9, R = 0.38, BALL_R = 0.3;
+export const SHOT = { speed: 10, range: 5, dmg: 30, cd: 0.55 };   // 💡
+export const SUPER = { shots: 5, spread: 0.7, dmg: 30, gain: 0.25 };   // 💡 jauge pleine après 4 touches
+export const KICK = 9.5, FRICTION = 2.4, RESPAWN = 3, GOAL_PAUSE = 2;
+const TOP = ['######GGG######', '.....X...X.....', '.....X...X.....'];
+const MAPS0 = {
+  prairie: { n: 'La prairie', rows: ['...............', '.hh.........hh.', '.hh..XXXXX..hh.', '...............', '..X.........X..', '..X...hhh...X..', '......hhh......', '...............', '.XX.........XX.', '...............'] },
+  canyon: { n: 'Le canyon', rows: ['...X.......X...', '...X..hhh..X...', '......hhh......', 'XX...........XX', '.....X...X.....', '.hh..X...X..hh.', '.hh.........hh.', '.......X.......', '...hh..X..hh...', '...hh.....hh...'] },
+  ranch: { n: 'Le ranch', rows: ['..hhh.....hhh..', '...............', '...XX.....XX...', '....X.....X....', '.......h.......', '.X....hhh....X.', '.X.....h.....X.', '...............', '....XXX.XXX....', '...............'] }
+};
+// Carte complète : haut (lignes 0 à 12) puis le miroir pour le bas (ligne 24 = ligne 0).
+export const MAPS = Object.fromEntries(Object.entries(MAPS0).map(([k, m]) => { const top = [...TOP, ...m.rows]; return [k, { n: m.n, grid: [...top, ...top.slice(0, 12).reverse()] }]; }));
+export const MAP_IDS = Object.keys(MAPS);
+const SPAWNS = [[[7.5, 21.5], [4, 20.5], [11, 20.5]], [[7.5, 3.5], [4, 4.5], [11, 4.5]]];
+export const tile = (G, x, y) => (x < 0 || x >= FW) ? '#' : (y < 0 || y >= FH) ? (x >= 6 && x < 9 ? 'G' : '#') : G.grid[Math.floor(y)][Math.floor(x)];
+const solid = (G, x, y) => { const t = tile(G, x, y); return t === '#' || t === 'X'; };
+const blocked = (G, x, y, r) => solid(G, x - r, y - r) || solid(G, x + r, y - r) || solid(G, x - r, y + r) || solid(G, x + r, y + r) || (y - r < 0 && !(x - r >= 6 && x + r <= 9)) || (y + r > FH && !(x - r >= 6 && x + r <= 9)) || y < -1 || y > FH + 1;
+export const inBush = (G, b) => tile(G, b.x, b.y) === 'h';
+export const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+// Un joueur caché dans les herbes n'est visible de l'autre équipe qu'à moins de 2,2 cases.
+export const visibleTo = (G, b, team) => b.team === team || !inBush(G, b) || G.bs.some(o => o.team === team && !o.ko && dist(o, b) < 2.2);
+
+export function newMatch(mapId, rnd = Math.random) {
+  const G = { map: mapId, grid: MAPS[mapId].grid, score: [0, 0], t: 0, over: null, pause: 0, shots: [], rnd, msg: '' };
+  G.bs = SPAWNS.flatMap((sp, team) => sp.map(([x, y], i) => ({ id: team * 3 + i, team, human: team === 0 && i === 0, x, y, hp: HP, ko: 0, cd: 0, sup: 0, ax: 0, ay: team ? 1 : -1, stuck: 0 })));
+  resetPositions(G);
+  return G;
+}
+const freeSpot = (G, x, y) => { for (let r = 0; r < 4; r += .5) for (const [dx, dy] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, r], [r, -r], [-r, -r]]) if (!blocked(G, x + dx, y + dy, R) && tile(G, x + dx, y + dy) !== 'G') return [x + dx, y + dy]; return [x, y]; };
+export const spawnOf = (G, b) => freeSpot(G, ...SPAWNS[b.team][b.id % 3]);
+export function resetPositions(G) {
+  for (const b of G.bs) { const [x, y] = spawnOf(G, b); Object.assign(b, { x, y, hp: HP, ko: 0, cd: 0.4, ax: 0, ay: b.team ? 1 : -1 }); }
+  G.ball = { x: 7.5, y: 12.5, vx: 0, vy: 0, holder: null, noPick: {} }; G.shots = [];
+}
+function moveB(G, b, dx, dy) {
+  const nx = b.x + dx; if (!blocked(G, nx, b.y, R)) b.x = nx;
+  const ny = b.y + dy; if (!blocked(G, b.x, ny, R)) b.y = ny;
+  b.x = Math.max(R, Math.min(FW - R, b.x));
+}
+export function kick(G, b, ax, ay) {
+  const B = G.ball; if (B.holder !== b.id) return false;
+  const n = Math.hypot(ax, ay) || 1; B.holder = null; B.x = b.x + ax / n * .5; B.y = b.y + ay / n * .5; B.vx = ax / n * KICK; B.vy = ay / n * KICK; B.noPick = { [b.id]: 0.35 };
+  return true;
+}
+export function shoot(G, b, ax, ay, big = false) {
+  if (b.ko || G.ball.holder === b.id || (!big && b.cd > 0) || (big && b.sup < 1)) return false;
+  const n = Math.hypot(ax, ay) || 1, a0 = Math.atan2(ay / n, ax / n);
+  const k = big ? SUPER.shots : 1;
+  for (let i = 0; i < k; i++) { const a = a0 + (k > 1 ? (i / (k - 1) - .5) * SUPER.spread : 0); G.shots.push({ x: b.x, y: b.y, vx: Math.cos(a) * SHOT.speed, vy: Math.sin(a) * SHOT.speed, left: SHOT.range, team: b.team, from: b.id, dmg: big ? SUPER.dmg : SHOT.dmg, big }); }
+  if (big) b.sup = 0; else b.cd = SHOT.cd;
+  return true;
+}
+// Bouton d'attaque : frappe le ballon si on l'a, sinon tir.
+export const attack = (G, b, ax, ay) => G.ball.holder === b.id ? kick(G, b, ax, ay) : shoot(G, b, ax, ay);
+
+function ko(G, b) {
+  b.ko = RESPAWN; b.hp = 0;
+  if (G.ball.holder === b.id) { G.ball.holder = null; G.ball.vx = G.ball.vy = 0; }
+}
+// Chemin : distances (BFS) depuis la case cible ; on va vers la case voisine la plus proche du but (sans couper les coins).
+const wall = (G, x, y) => x < 0 || x >= FW || y < 0 || y >= FH || G.grid[y][x] === '#' || G.grid[y][x] === 'X';
+export function towards(G, b, tx, ty) {
+  const cx = Math.max(0, Math.min(FW - 1, Math.floor(tx))), cy = Math.max(0, Math.min(FH - 1, Math.floor(ty)));
+  const D = new Int16Array(FW * FH).fill(-1), q = [cy * FW + cx]; D[q[0]] = 0;
+  for (let i = 0; i < q.length; i++) { const k = q[i], x = k % FW, y = (k / FW) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (!wall(G, nx, ny) && D[ny * FW + nx] < 0) { D[ny * FW + nx] = D[k] + 1; q.push(ny * FW + nx); } } }
+  const bx = Math.floor(b.x), by = Math.floor(b.y), here = D[by * FW + bx];
+  if (here <= 1) return [tx - b.x, ty - b.y];
+  let best = null, bd = here;
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    const nx = bx + dx, ny = by + dy; if (wall(G, nx, ny) || (dx && dy && (wall(G, bx + dx, by) || wall(G, bx, by + dy)))) continue;
+    const d = D[ny * FW + nx]; if (d >= 0 && d < bd) { bd = d; best = [nx + .5 - b.x, ny + .5 - b.y]; }
+  }
+  return best || [tx - b.x, ty - b.y];
+}
+const clearLine = (G, x0, y0, x1, y1) => { for (let i = 1; i < 12; i++) { const t = i / 12; if (solid(G, x0 + (x1 - x0) * t, Math.max(.01, Math.min(FH - .01, y0 + (y1 - y0) * t)))) return false; } return true; };
+// IA simple : le plus proche va au ballon ; le porteur fonce vers le but adverse et tire de près ; les autres attaquent.
+function bot(G, b, dt) {
+  const B = G.ball, goalY = b.team ? FH + .3 : -.3, myGoalY = b.team ? -.3 : FH + .3, sp = BOT_SPEED * dt;
+  const foes = G.bs.filter(o => o.team !== b.team && !o.ko && visibleTo(G, o, b.team));
+  let tx, ty;
+  if (B.holder === b.id) {
+    tx = 7.5; ty = goalY;
+    if (Math.abs(b.y - goalY) < 3.6 && Math.abs(b.x - 7.5) < 3 && clearLine(G, b.x, b.y, 7.5, goalY)) { kick(G, b, 7.5 + (G.rnd() - .5) * 1.5 - b.x, goalY - b.y); return; }
+  } else if (B.holder == null) {
+    const mates = G.bs.filter(o => o.team === b.team && !o.ko && !o.human);
+    const near = mates.sort((p, q) => dist(p, B) - dist(q, B))[0];
+    if (near === b) { tx = B.x; ty = B.y; } else { tx = b.id % 3 === 1 ? 5 : 10; ty = (B.y + (b.team ? 3 : -3) * -1 + myGoalY * .15) / 1.15; }
+  } else {
+    const h = G.bs[B.holder];
+    if (h.team === b.team) { tx = h.x + (b.id % 3 === 1 ? -3 : 3); ty = h.y + (b.team ? 1.5 : -1.5); }
+    else { tx = h.x; ty = h.y + (b.team ? -1 : 1); }
+  }
+  const tgt = foes.sort((p, q) => dist(p, b) - dist(q, b))[0];
+  if (tgt && B.holder !== b.id) {
+    const d = dist(tgt, b), ex = tgt.x - b.x + (G.rnd() - .5) * .8, ey = tgt.y - b.y + (G.rnd() - .5) * .8;
+    if (b.sup >= 1 && d < 4) shoot(G, b, ex, ey, true); else if (d < SHOT.range - .3 && b.cd <= 0 && G.rnd() < .5) shoot(G, b, ex, ey);
+  }
+  if (Math.hypot(tx - b.x, ty - b.y) < .2) return;
+  let [dx, dy] = towards(G, b, tx, Math.max(0, Math.min(FH - .01, ty))); const n = Math.hypot(dx, dy) || 1;
+  dx /= n; dy /= n;
+  if (b.stuck > .4) { const s = b.id % 2 ? 1 : -1; [dx, dy] = [dx * .3 - dy * s, dy * .3 + dx * s]; if (b.stuck > 1.2) b.stuck = 0; }
+  const ox = b.x, oy = b.y; moveB(G, b, dx * sp, dy * sp); b.ax = dx; b.ay = dy;
+  b.stuck = Math.hypot(b.x - ox, b.y - oy) < sp * .3 ? b.stuck + dt : 0;
+}
+// Un pas de simulation. input = { mx, my } (direction du joueur humain, -1..1).
+export function step(G, dt, input = {}) {
+  if (G.over) return;
+  G.t += dt;
+  if (G.pause > 0) { G.pause -= dt; if (G.pause <= 0) { resetPositions(G); G.msg = ''; } return; }
+  for (const b of G.bs) {
+    if (b.ko > 0) { b.ko -= dt; if (b.ko <= 0) { const [x, y] = spawnOf(G, b); Object.assign(b, { x, y, hp: HP, ko: 0 }); } continue; }
+    b.cd = Math.max(0, b.cd - dt);
+    if (b.human) { const mx = input.mx || 0, my = input.my || 0, n = Math.hypot(mx, my); if (n > .15) { moveB(G, b, mx / Math.max(1, n) * SPEED * dt, my / Math.max(1, n) * SPEED * dt); b.ax = mx; b.ay = my; } }
+    else bot(G, b, dt);
+  }
+  // tirs
+  for (const s of G.shots) {
+    const d = Math.hypot(s.vx, s.vy) * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.left -= d;
+    if (solid(G, s.x, s.y)) s.left = 0;
+    for (const b of G.bs) if (s.left > 0 && !b.ko && b.team !== s.team && dist(b, s) < R + .15) {
+      b.hp -= s.dmg; s.left = 0; const a = G.bs[s.from]; if (!s.big) a.sup = Math.min(1, a.sup + SUPER.gain);
+      if (b.hp <= 0) ko(G, b);
+    }
+  }
+  G.shots = G.shots.filter(s => s.left > 0);
+  // ballon
+  const B = G.ball;
+  for (const k in B.noPick) B.noPick[k] -= dt;
+  if (B.holder != null) { const h = G.bs[B.holder]; B.x = h.x + (h.team ? 0 : 0); B.y = h.y + (h.team ? .45 : -.45); }
+  else {
+    const f = Math.exp(-FRICTION * dt); B.vx *= f; B.vy *= f; if (Math.hypot(B.vx, B.vy) < .15) B.vx = B.vy = 0;
+    const nx = B.x + B.vx * dt; if (blocked(G, nx, B.y, BALL_R)) B.vx = -B.vx * .6; else B.x = nx;
+    const ny = B.y + B.vy * dt; if (blocked(G, B.x, ny, BALL_R)) B.vy = -B.vy * .6; else B.y = ny;
+    for (const b of G.bs) if (!b.ko && dist(b, B) < R + BALL_R + .1 && !(B.noPick[b.id] > 0)) { B.holder = b.id; B.vx = B.vy = 0; break; }
+  }
+  // but : le ballon (ou son porteur) franchit une ligne de but
+  if (B.y < .1 && B.x > 6 && B.x < 9) goal(G, 0); else if (B.y > FH - .1 && B.x > 6 && B.x < 9) goal(G, 1);
+}
+function goal(G, team) {
+  G.score[team]++; G.msg = team === 0 ? '⚽ BUT !' : '😬 But adverse…';
+  if (G.score[team] >= GOALS_TO_WIN) { G.over = team === 0 ? 'win' : 'lose'; return; }
+  G.pause = GOAL_PAUSE; G.ball.holder = null; G.ball.vx = G.ball.vy = 0;
+}
+// Côté jeu : payer la partie, encaisser la victoire.
+export function payArcade(g) { if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🕹️ Une partie coûte ${ARCADE_PRICE} $.`); return false; } g.S.money -= ARCADE_PRICE; return true; }
+export function arcadeEnd(g, G) { if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏆 Victoire au Farm Ball ! +${ARCADE_PRIZE} $`); } else g.bus.emit('toast', '🕹️ Perdu… Retente ta chance !'); }
