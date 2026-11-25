@@ -8,6 +8,7 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
   // Un simple toucher (sans glisser) est renvoyé au jeu, comme avant (parler, ramasser, agir à portée).
   const stick = $('#stick'), knob = $('#knob'), cv = document.getElementById('game');
   const zone = document.createElement('div'); zone.id = 'joyZone'; document.getElementById('controls').prepend(zone);
+  const TOUCH = 'touch';   // 25/11 : doigt suivi par les événements tactiles (après un pointercancel)
   let id = null, cx = 0, cy = 0, R = 1, t0 = 0, sx = 0, sy = 0, moved = false;
   const DEAD = 0.22;
   const place = (x, y) => { stick.style.left = (x - R) + 'px'; stick.style.top = (y - R) + 'px'; stick.style.bottom = 'auto'; };
@@ -29,7 +30,12 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
     el.addEventListener('pointerdown', start);
     el.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); });
     const end = e => {
-      if (e.pointerId !== id) return; id = null; input.keys.ax = input.keys.ay = 0; rest();
+      if (e.pointerId !== id) return;
+      // 25/11 (bug signalé : le joystick se remettait au centre tout seul pendant qu'on avançait) : sur Android, le navigateur
+      // peut « annuler » le doigt (pointercancel) alors qu'il est toujours posé. On continue alors à suivre le doigt par les
+      // événements tactiles, jusqu'à ce qu'il soit vraiment levé.
+      if (e.type === 'pointercancel' && e.pointerType === 'touch') { id = TOUCH; return; }
+      id = null; input.keys.ax = input.keys.ay = 0; rest();
       if (!moved && performance.now() - t0 < 300 && cv && e.type === 'pointerup') {   // simple toucher : on le transmet au jeu
         const o = { clientX: sx, clientY: sy, pointerType: e.pointerType || 'touch', pointerId: 9999, bubbles: true };
         cv.dispatchEvent(new PointerEvent('pointerdown', o)); window.dispatchEvent(new PointerEvent('pointerup', o));
@@ -37,6 +43,13 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
     };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
+
+  // suivi par les événements tactiles après un pointercancel ; et on empêche le navigateur de prendre le geste pour un défilement
+  const nearest = list => { let b = null, d = 1e9; for (const t of list) { const k = Math.hypot(t.clientX - cx, t.clientY - cy); if (k < d) { d = k; b = t; } } return b; };
+  for (const el of [zone, stick]) el.addEventListener('touchmove', e => { if (id !== null) e.preventDefault(); }, { passive: false });
+  addEventListener('touchmove', e => { if (id !== TOUCH) return; const t = nearest(e.touches); if (t) move(t); }, { passive: true });
+  const touchEnd = e => { if (id !== TOUCH) return; if (![...e.touches].some(t => t.clientX < innerWidth / 2)) { id = null; input.keys.ax = input.keys.ay = 0; rest(); } };
+  addEventListener('touchend', touchEnd); addEventListener('touchcancel', touchEnd);
 
   const press = (el, fn) => el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('presse'); fn(); setTimeout(() => el.classList.remove('presse'), 120); });
   // Bouton d'action : un appui = une action ; maintenu = l'action se répète (couper, miner…).

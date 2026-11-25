@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.148** — 2026-11-25 11:26 — Joystick qui ne se remet plus au centre tout seul ; pêche, équipement et forge cachés au début
 - **0.1.147** — 2026-11-25 10:12 — Arbres et palmiers coupables, tas limités, courrier de la tisane, XP expliquée
 - **0.1.146** — 2026-11-25 09:29 — Barre rapide d'objets, perspective des maisons, plus de coup dans le vide
 - **0.1.145** — 2026-11-25 02:17 — Étal façon Hay Day : tout se vend, délai selon le prix ; plus de décharge ; marchands à 20 %
