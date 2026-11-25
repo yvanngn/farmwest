@@ -7,6 +7,9 @@ import { GRASS } from '../render/ground.js';
 
 const ROT_L = [2, 3, 1, 0], ROT_R = [3, 2, 0, 1];
 
+// 25/11 (demande de l'utilisateur) : Cloud Jimny pour l'homme, Cloudy Jimny pour la femme.
+export const DEFAULT_NAMES = ['Cloud Jimny', 'Cloudy Jimny'];
+export const defaultName = L => (L && L.body === 'f') ? 'Cloudy Jimny' : 'Cloud Jimny';
 export function createCustomizer({ getLook, getName, onStart, onContinue, onBack }) {
   const pctx = $('#preview').getContext('2d');
   let dir = 0, inGame = false;
@@ -36,7 +39,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   $('#lookOpts').onclick = e => {
     const { k, v, b } = e.target.dataset; if (!k) return;
     const L = getLook(); delete L.sheet; L.doll = true;
-    L[k] = b != null ? b === '1' : k === 'backpack' ? +v : v; buildOpts();
+    L[k] = b != null ? b === '1' : k === 'backpack' ? +v : v; if (k === 'body' && DEFAULT_NAMES.includes($('#iName').value.trim())) $('#iName').value = defaultName(L); buildOpts();   // 25/11 : nom par défaut selon le sexe
   };
   $('#rotL').onclick = () => { dir = ROT_L[dir]; };
   $('#rotR').onclick = () => { dir = ROT_R[dir]; };
@@ -45,14 +48,14 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   const iName = $('#iName'), hideKb = () => { if (document.activeElement === iName) iName.blur(); setTimeout(() => window.scrollTo(0, 0), 50); };
   iName.addEventListener('change', hideKb);
   document.addEventListener('pointerdown', e => { if (e.target !== iName && document.activeElement === iName) hideKb(); }, true);
-  $('#bStart').onclick = () => hideKb() || onStart(($('#iName').value.trim() || 'Cloud Jimny').slice(0, 14), inGame);
+  $('#bStart').onclick = () => hideKb() || onStart(($('#iName').value.trim() || defaultName(getLook())).slice(0, 14), inGame);
   $('#bContinue').onclick = () => onContinue();
   $('#bBack').onclick = () => onBack && onBack();
 
   return {
     open(game, hasSave) {
       inGame = game;
-      $('#ovLook').classList.add('on'); $('#iName').value = getName(); buildOpts();
+      $('#ovLook').classList.add('on'); { const nm = getName(); $('#iName').value = DEFAULT_NAMES.includes(nm) ? defaultName(getLook()) : nm; } buildOpts();
       $('#bStart').textContent = game ? 'Valider ✔' : (hasSave ? 'Nouvelle partie ▶' : 'Commencer ▶');
       $('#bContinue').style.display = 'none';
       $('#bBack').style.display = game ? 'none' : '';

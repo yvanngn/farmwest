@@ -1,59 +1,63 @@
 # Liste de complétion de Farmwest
 
-Tout ce qu'un joueur peut accomplir, à cocher. À jour au **18/11/2026 (v0.1.51)**. ⏳ = décidé, pas encore dans le jeu.
+Tout ce qu'un joueur peut accomplir, à cocher. À jour au **25/11/2026 (v0.1.149)**. ⏳ = décidé, pas encore dans le jeu.
 Le détail de chaque point est dans `docs/MANUEL.md`.
 
 ## Quêtes principales
 - [ ] **Premiers pas** : tente · première nuit · pioche · hache · cabane retapée · four de Remy (couteau) · grange et pelle
-- [ ] **Ghostbuster** : 3 nuits · approcher l'esprit · ⏳ lui parler (objet à venir)
-- [ ] **La canne de Rouky** : aller voir Rouky à la cabane du pêcheur · trouver un os en creusant un petit tas · donner l'os à Rox · recevoir la canne à pêche sommaire
-
-- [ ] **Le premier champ** : lire le courrier · bêcher des carrés · semer le blé · tout récolter à la faucille
-
-- [ ] **Le premier étal** : rencontrer Suzie · mettre un objet en vente · première vente
-- [ ] **Le rocher du centre** : rencontrer le mineur · lire sa lettre · casser l'énorme rocher
-- [ ] **Le dédale profond** : y descendre · abattre un chêne · vaincre une marmotte · obtenir une griffe de marmotte
-- [ ] **Recycler** : jeter un objet à la décharge · revendre à un marchand
+- [ ] **Se présenter au Maire** : aller à la fête du premier soir · faire connaissance · quitter le ranch
 - [ ] **La cuisine du chef** : plan du chaudron (Remy) · fabriquer · poser · cuire des baies ou des mûres
+- [ ] **Le premier étal** : rencontrer Suzie · mettre un objet en vente · première vente
+- [ ] **Le premier champ** : lire le courrier · bêcher des carrés · semer le blé · tout récolter à la faucille
+- [ ] **La canne de Rouky** : aller voir Rouky · trouver un os · le donner à Rox · recevoir la canne à pêche sommaire
+- [ ] **Ghostbuster** : 3 nuits · approcher l'esprit · ⏳ lui parler (objet à venir)
+- [ ] **Le centre de Golgolas** : lire la lettre · casser la météorite · centre niveau 1 (piles de 15)
 
 ## Quêtes secondaires
 - [ ] **Agrandir la cabane** (80 bois + 30 pierres)
 - [ ] **Un vrai lit** : plan chez Harry · fabriquer · installer
 - [ ] **Un coffre pour ranger** : plan chez Harry · fabriquer
-- [ ] **Aider Franck à sortir** : le rencontrer · 2 cœurs · 3 cœurs · 4 cœurs · ⏳ lui fabriquer l'objet qui l'animera
+- [ ] **Le rocher du centre** : lire la lettre de Simplet · casser l'énorme rocher (10 000 coups)
+- [ ] **Le cabinet de Myst** : 5 cœurs avec Myst · l'écouter · bâtir le cabinet vétérinaire (120 bois + 60 pierres) · le lui annoncer
 - [ ] Quêtes du jour du panneau (une par jour)
-- [ ] Demandes de fabrication (une par habitant et par semaine, + le panneau)
+- [ ] Demandes de fabrication (une par habitant et par semaine)
 
 ## Outils
-- [ ] Pioche · [ ] Hache · [ ] Marteau · [ ] Couteau · [ ] Pelle · [ ] Faucille · [ ] Canne à pêche sommaire
-- [ ] Pioche, hache, faucille, épée au palier Cuivre · Fer · Or · Iridium
+- [ ] Pioche · Hache · Marteau · Couteau · Pelle · Faucille · Canne à pêche sommaire · ⏳ Épée (avec la caverne)
+- [ ] Minage niveau 10 · Bûcheron niveau 10
 
-## Ferme
+## Ferme et élevage
 - [ ] Consulter le grand panneau de la place (calendrier, météo)
-- [ ] Cabane retapée · [ ] Cabane agrandie · [ ] Lit installé · [ ] Grange rafistolée · [ ] Premier coffre · [ ] Chaudron · [ ] Première récolte
-- [ ] Un animal de chaque espèce (poule, lapin, cochon, mouton, chien, chat)
+- [ ] Cabane retapée · Cabane agrandie · Lit installé · Grange rafistolée · Premier coffre · Chaudron posé
+- [ ] Récolter du blé · du maïs · des carottes · du foin
+- [ ] Un animal de chaque espèce (poule, lapin, cochon, mouton, chien, chat) · un produit de chacun (œuf, laine de lapin, truffe, laine)
 
-## Ramassage et creusage
-- [ ] Bois, pierres, minerai, fleurs, champignons, baies, mûres
-- [ ] Un gros rocher cassé (pioche Cuivre)
-- [ ] Un petit tas creusé · [ ] un os trouvé
+## Ramassage, minage et creusage
+- [ ] Bois, pierres, fleurs, champignons, baies, mûres, noix de coco
+- [ ] Chaque minerai : cuivre · zinc · fer · cobalt · nickel · argent · or
+- [ ] Un petit tas creusé · un os trouvé
+
+## Dédale profond et combat
+- [ ] Descendre dans le dédale profond · abattre un chêne · vaincre une marmotte à grandes griffes · obtenir une griffe
+- [ ] Gagner un combat à plusieurs
+
+## Ventes et commerce
+- [ ] Vendre à l'étal · vendre au prix fort (× 3,5) · revendre à un marchand
+- [ ] Boire chaque boisson du saloon Baloon · gagner une partie de black jack contre Franck
 
 ## Pêche
-- [ ] Premier poisson
-- [ ] Les 12 poissons
+- [ ] Premier poisson · Les 12 poissons
 
 ## Fabrication et cuisine
-- [ ] Toutes les recettes de chaque niveau
+- [ ] Une confiture · une confiture sucrée (sucre de Jade) · toutes les recettes de chaque niveau
 - [ ] Chaque métier au niveau 10 : Forgeron · Alchimiste · Couturier · Joaillier · Cuisinier · Charpentier
 
 ## Niveaux et zones
-- [ ] Niveau 3 (forêt) · [ ] niveau 5 (caverne) · [ ] niveau 10 (⏳ diligence)
-- [ ] Visiter chaque zone : gare · centre-ville · rond-point · zone résidentielle · ranch · fête foraine · cabane du pêcheur · port · forêt (coffre du labyrinthe) · montagne · caverne · clairière de Golgolas · carrière · carrière profonde
-- [ ] Aller à la fête d'accueil du Maire, le premier soir · gagner un chifoumi contre chacun des 5 joueurs
+- [ ] Niveau 5 (lettres de Golgolas et Simplet) · niveau 10 (⏳ diligence)
+- [ ] Visiter chaque zone : gare · centre-ville · rond-point · zone résidentielle · ranch · fête foraine · cabane du pêcheur · port · forêt (coffre du labyrinthe) · montagne · ⏳ caverne · clairière de Golgolas · carrière · dédale profond · les 4 fermes
+- [ ] Aller à la fête d'accueil du Maire · gagner un chifoumi contre chacun des 5 joueurs
+- [ ] Attraper Bynou pour Jade
 
 ## Amitié (10 cœurs)
-- [ ] Myst · Luna · Franck · Hailey · Manu · Igor · Ed · Suzie · Jade · Remy · Harry · Rouky
+- [ ] Myst · Luna · Franck · Hailey · Manu · Igor · Ed · Suzie · Jade · Remy · Harry · Jojo · Simplet · Rouky
 - [ ] Tous les goûts découverts pour chaque habitant
-
-## Golgolas
-- [ ] Lire la lettre · [ ] Casser la météorite · [ ] Centre niveau 1 (piles 15)

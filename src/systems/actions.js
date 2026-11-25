@@ -1,4 +1,5 @@
 import { repairOven } from './resto.js';
+import { buildVeto } from './veto.js';
 import { zoneTreeAlive, chopZoneTree } from './zonetrees.js';
 import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
@@ -184,6 +185,7 @@ function act0(g, tx, ty) {
   if (d && d.to === 'house' && isRepaired(S, 'house2')) { enterScene(g, 'maison', { x: 7.5, y: 9.4 }); return 'door'; }   // 18/11 : la cabane agrandie
   if (d && !(sc === 'farm' && BUILDINGS[d.to] && !(S.built && S.built[d.to]))) { enterScene(g, d.to, d.spawn); return 'door'; }
   if (sc === 'grange') { const r = grangeAction(g, tx, ty); if (r !== 'none') return r; }
+  if (sc === 'town' && tileAt('town', tx, ty) === 'P') return buildVeto(g);   // 25/11 : terrain du cabinet vétérinaire
   if (sc === 'resto' && tileAt('resto', tx, ty) === 'O') return repairOven(g);   // le four du cuistot (lot 5)
   if (sc === 'dedale' && dedaleTree(S, tx, ty)) return chopDedale(g, tx, ty) ? 'hit' : 'none';   // lot 30b
   if (sc === 'foret' && isForestChest(tx, ty)) return openForestChest(g) ? 'chest' : 'none';   // lot 8 : coffre au bout du labyrinthe

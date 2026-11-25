@@ -212,7 +212,8 @@ export const TOWN_B = {
   R: { x: 9, y: 13, w: 4, h: 3 },   // 16/11 : le bar d'Ed (porte x11)
   E: { x: 3, y: 26, w: 4, h: 3 },   // Farmwest (7c) : bureau du shérif (décor)
   G: { x: 23, y: 17, w: 4, h: 3 },   // 20/11 : la forge d'Igor
-  Y: { x: 13, y: 26, w: 5, h: 3 }   // Farmwest (lot 5) : le restaurant (porte x15), à la place de l'ancienne villa
+  Y: { x: 13, y: 26, w: 5, h: 3 },   // Farmwest (lot 5) : le restaurant (porte x15), à la place de l'ancienne villa
+  P: { x: 25, y: 26, w: 4, h: 3 }   // 25/11 (lettre P) : terrain réservé au cabinet vétérinaire de Myst (quête à 5 cœurs, src/systems/veto.js)
 };
 export const TOWN_LAMPS = [[10, 8], [23, 8], [8, 12], [23, 12], [10, 25], [24, 25]];
 function buildTown() {
@@ -224,8 +225,9 @@ function buildTown() {
   pave(12, 5, 21, 9);                     // place de la fontaine
   pave(2, 24, 31, 24);                    // rue des commerces
   pave(18, 29, 19, 29);   // trottoir du restaurant jusqu'à l'avenue
+  pave(22, 29, 23, 29);   // 25/11 : trottoir du cabinet vétérinaire jusqu'à l'avenue
   pave(20, 12, 21, 30);   // avenue jusqu'à la sortie sud (pont → station balnéaire) ; la villa du Maire est effacée (il vit au ranch)
-  for (const k of 'MUJAOVZRYE') { const b = TOWN_B[k]; pave(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }   // trottoir devant chaque porte
+  for (const k of 'MUJAOVZRYEP') { const b = TOWN_B[k]; pave(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }   // trottoir devant chaque porte
   pave(6, 5, 6, 9); pave(26, 5, 26, 9);   // halle et magasin → grande rue
   pave(7, 12, 7, 16); pave(30, 12, 30, 16); pave(4, 17, 4, 19); pave(28, 17, 28, 19); pave(15, 12, 15, 19);   // ruelles
   for (const [k, b] of Object.entries(TOWN_B)) put(k, b.x, b.y, b.w, b.h);
@@ -258,7 +260,7 @@ LAYOUTS.parc = (() => {
   const pave = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y][x] = '.'; };
   pave(1, 9, W - 2, 10); pave(1, 19, W - 2, 20); pave(16, 9, 17, H - 2); pave(11, 0, 11, 20); pave(22, 8, 22, 10);
   for (const [k, b] of Object.entries(PARC_B)) { pave(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) m[y][x] = k; }
-  m[0][11] = 'D';   // 20/11 : une seule entrée, au nord (la fête foraine est au sud du ranch)
+  m[0][11] = 'D';   // (porte du nord fermée plus bas : depuis le 21/11 la fête foraine est À L'EST du ranch, entrée à l'ouest)
   for (const [x, y] of [[2, 18], [8, 21], [26, 21], [31, 18], [31, 8], [20, 16]]) if (m[y][x] === 'g') m[y][x] = 'T';
   return m.map(r => r.join(''));
 })();
@@ -653,7 +655,7 @@ export const SCENES = {
   ranch: { W: 44, H: 28, outdoor: true, doors: [   // 24/11 : agrandi
     { x: 15, y: 0, to: 'rondpoint', spawn: { x: 23.4, y: 8.5 } }, { x: 16, y: 0, to: 'rondpoint', spawn: { x: 23.4, y: 8.5 } },
     { x: 43, y: 21, to: 'port', spawn: { x: 1.6, y: 7 } }, { x: 43, y: 22, to: 'port', spawn: { x: 1.6, y: 7 } },
-    { x: 15, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // au sud : la fête foraine
+    { x: 15, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // (fermée plus bas : la fête foraine est à l'est du ranch)
     { x: 6, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }, { x: 7, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }] },
   remy: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 20.5, y: 25.8 } }] },
   resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: 15.5, y: 29.8 } }] },

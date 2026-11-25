@@ -1,4 +1,4 @@
-# Farmwest — reprise du projet (à jour le 18/11/2026, v0.1.51)
+# Farmwest — reprise du projet (à jour le 25/11/2026, v0.1.149)
 
 Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis le dépôt yvanngn/farmwest, lis CLAUDE.md, HANDOFF.md, docs/ROADMAP.md et docs/CARNET.md, puis demande la suite (feuille de route : voir « Plus tard » et les ❓ du carnet). »
 
@@ -6,9 +6,9 @@ Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis l
 - **Code** : dépôt GitHub `yvanngn/farmwest` (branche `main`). CLAUDE.md et README.md font foi.
 - **Jeu en ligne** : GitHub Pages https://yvanngn.github.io/farmwest/ (index.html généré depuis play.html par `node tools/build-index.mjs`).
 - **Page claude.ai « Farmwest »** : artefact multi-fichiers (index.html tiré de play.html + `src/` + `css/`), republié depuis le compte Klee le 18/11 (https://claude.ai/artifact/QLpkFecSF5zoEtGHa418oD). Le mode en ligne n'y marche pas (les pages ne peuvent pas joindre Supabase) : le jeu à plusieurs passe par GitHub Pages.
-- **Personnages** : depuis le 18/11 au soir, style « pixel moderne » (`src/render/folk.js`, liste `CAST`, règle dans CLAUDE.md). Écran titre « pixel crépuscule » (`src/ui/title.js`). Maquettes des autres directions (Stardew 16 × 32, Day of the Tentacle) non retenues.
-- **Feuille de route** : `docs/ROADMAP.md` (lots 0-11 faits, lots 0-12 faits (lot 12 : cabane du pêcheur, Rouky et Rox, petits tas à creuser) ; suite : voir « Plus tard »). **Manuel du joueur** : `docs/MANUEL.md`. **Liste de complétion** : `docs/COMPLETION.md` (les deux à tenir à jour à chaque lot). **Mémoire** : `docs/CARNET.md` (questions ❓, idées 💡, abandons ❌). **Versions** : `docs/VERSIONS.md`. **Dialogues** : `docs/DIALOGUES.md` (répliques 🆕 en attente de relecture).
-- **Tests** : `npm test` (node:test, 250 tests).
+- **Personnages** : les habitants avec une planche Gemini (`look.planche` → `src/render/sheets.js`) : Manu, Luna, Hailey, Harry, Remy, Myst, Ed, Igor, Jade, Suzie, Simplet, le héros et l'héroïne. **Restent en « pixel moderne » dessiné par le code** (`src/render/folk.js`) : **Franck, Rouky, Golgolas, Jojo, le cocher** — à refaire (voir `docs/AUDIT.md`, § dessins). Décors d'après images fournies : `assets/decors/` (saloon refait le 25/11, fontaine à refaire). Écran titre « pixel crépuscule » (`src/ui/title.js`).
+- **Feuille de route** : `docs/ROADMAP.md`. **Manuel du joueur** : `docs/MANUEL.md`. **Liste de complétion** : `docs/COMPLETION.md` (les deux remis à jour le 25/11, à tenir à jour à chaque lot). **Audit** (bugs, incohérences, trous, équilibrage, dessins à refaire) : `docs/AUDIT.md`. **Simulation** : `docs/SIMULATION.md` (`node tools/simulate.mjs 120 12345`). **Mémoire** : `docs/CARNET.md`. **Versions** : `docs/VERSIONS.md`. **Dialogues** : `docs/DIALOGUES.md` (répliques 🆕 en attente de relecture). **Prompts Gemini** pour les dessins : `docs/PROMPTS_GEMINI.md`.
+- **Tests** : `npm test` (node:test, 339 tests). **Test dans un vrai navigateur** : `python3 -m http.server 8080` puis `node tools/audit.cjs` (toutes les zones du jeu, erreurs JS, captures dans /tmp/farmwest-audit).
 - **Publication depuis une session sans droit de push** : commit local, `git format-patch -1`, le patch déposé dans les Téléchargements de l'utilisateur, qui fait `git am` puis `git push` dans WSL (`/var/www/farmwest`).
 
 ## Règles de l'utilisateur (résumé ; détail dans CLAUDE.md)
@@ -19,3 +19,10 @@ Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis l
 - Zip seulement sur demande. SQL : seulement la partie nouvelle.
 - Systèmes (`src/systems`) sans DOM ni Math.random / Date.now ; un test par fonctionnalité dans le fichier du système.
 - Ne jamais renommer la clé de sauvegarde `ferme_save_v1` ni le préfixe Supabase `ferme_`.
+
+## Décisions du 25/11
+- Multijoueur : chaque nouveau joueur est affecté **au hasard** à une ferme libre (`homeLot`, src/systems/intro.js) ; en solo, la ferme principale.
+- Nom par défaut : **Cloud Jimny** (homme), **Cloudy Jimny** (femme).
+- La fête foraine est **à l'est du ranch** (seule entrée, à l'ouest). L'image de la carte de la région la montre encore au sud : à redessiner.
+- **Myst** : renfermé, timide, peu sûr de lui, semble avoir été abandonné petit ; cherche du travail mais effraie les patrons ; aime les animaux. **Quête « Le cabinet de Myst »** (src/systems/veto.js) : à 5 cœurs, bâtir le cabinet vétérinaire sur le terrain réservé du centre-ville (`TOWN_B.P`, 120 bois + 60 pierres 💡).
+- Courbe d'XP : niveau 10 vers le 100e jour (6 300 XP).
