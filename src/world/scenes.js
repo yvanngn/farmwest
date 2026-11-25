@@ -767,6 +767,29 @@ function roadLayout(W, H, horiz) {
   border(m, ex); return m.map(r => r.join(''));
 }
 const retarget = (sc, from, to, spawn) => { for (const d of SCENES[sc].doors) if (d.to === from) { d.to = to; d.spawn = spawn; } };
+// 25/11 (demande de l'utilisateur) — niveau 8 : le musée existe dès le début, entre le ranch et la fête foraine
+// (décalée à droite du musée) ; une route monte au nord vers la montagne.
+LAYOUTS.musee = (() => {
+  const W = 30, H = 24, m = grid(W, H, 's');
+  for (let x = 0; x < W; x++) { m[11][x] = '.'; m[12][x] = '.'; }   // route ouest-est (ranch → fête foraine)
+  for (let y = 0; y < 11; y++) { m[y][22] = '.'; m[y][23] = '.'; }  // route du nord (montagne)
+  for (let y = 3; y <= 8; y++) for (let x = 3; x <= 12; x++) m[y][x] = 'Q';   // le musée
+  for (let y = 9; y <= 10; y++) { m[y][7] = '.'; m[y][8] = '.'; }
+  for (let x = 4; x <= 11; x++) for (let y = 15; y <= 19; y++) m[y][x] = 'g';   // pelouse devant
+  for (const [x, y] of [[2, 15], [14, 2], [18, 6], [26, 3], [27, 16], [20, 20], [10, 21], [3, 20], [16, 16], [25, 8]]) m[y][x] = 'T';
+  border(m, [[0, 11], [0, 12], [W - 1, 11], [W - 1, 12], [22, 0], [23, 0]]);
+  return m.map(r => r.join(''));
+})();
+SCENES.musee = { W: 30, H: 24, outdoor: true, doors: [] };
+openDoors('musee', [[0, 11], [0, 12]], 'ranch', { x: 41.4, y: 21.9 });
+openDoors('musee', [[29, 11], [29, 12]], 'parc', { x: 1.6, y: 9.5 });
+openDoors('musee', [[22, 0], [23, 0]], 'montagne', { x: 29, y: 21.8 });
+openDoors('musee', [[7, 8], [8, 8]], 'musee_int', { x: 7.9, y: 6.2 });
+LAYOUTS.musee_int = ['################', '#WWWWWWWWWWWWWW#', '#.xx.xx..xx.xx.#', '#..............#', '#..............#', '#.....KKKK.....#', '#..............#', '#######DD#######'];
+SCENES.musee_int = { W: 16, H: 8, doors: [7, 8].map(x => ({ x, y: 7, to: 'musee', spawn: { x: 8, y: 9.8 } })) };
+retarget('ranch', 'parc', 'musee', { x: 1.6, y: 11.9 });
+retarget('parc', 'ranch', 'musee', { x: 28.2, y: 11.9 });
+openDoors('montagne', [[28, 23], [29, 23]], 'musee', { x: 22.9, y: 1.8 }, line(28, 19, 29, 22));
 LAYOUTS.route_ville = roadLayout(40, 10, true);
 SCENES.route_ville = { W: 40, H: 10, outdoor: true, doors: [{ x: 0, y: 4, to: 'town', spawn: { x: 32.2, y: 10.6 } }, { x: 0, y: 5, to: 'town', spawn: { x: 32.2, y: 10.6 } },
   { x: 39, y: 4, to: 'rondpoint', spawn: { x: 1.6, y: 8.9 } }, { x: 39, y: 5, to: 'rondpoint', spawn: { x: 1.6, y: 8.9 } }] };

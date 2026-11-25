@@ -1,0 +1,44 @@
+// 25/11 (demande de l'utilisateur) — niveau 8 : le musée, à l'est du ranch. On rapporte les objets volés trouvés
+// dans les petits tas ; chaque vitrine montre sa collection. Logique pure.
+import { COLLECTIONS, RELICS } from '../data/relics.js';
+import { level } from './level.js';
+import { add, has } from './inventory.js';
+export const MUSEUM_LEVEL = 8, RELIC_CHANCE = .01;
+export const museum = S => (S.museum ||= { found: [], given: [] });
+// Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
+export function rollRelic(g) {
+  const S = g.S; if (level(S) < MUSEUM_LEVEL || g.rnd() >= RELIC_CHANCE) return null;
+  const M = museum(S), left = Object.keys(RELICS).filter(id => !M.found.includes(id));
+  if (!left.length) return null;
+  const id = left[g.rnd() * left.length | 0];
+  M.found.push(id); add(g, id, 1);
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏛️ ${RELICS[id].i} ${RELICS[id].n} ! Un objet volé au musée.`);
+  return id;
+}
+export const CURATOR = [
+  "Bienvenue au musée de Farmwest… enfin, ce qu'il en reste.",
+  "Une nuit, des voleurs ont tout emporté, puis ont enterré leur butin un peu partout dans la région.",
+  "Si tu trouves un de nos trésors en creusant, rapporte-le ici. Chaque vitrine attend sa collection."
+];
+// Comptoir : on donne tout ce qu'on a trouvé.
+export function giveRelics(g) {
+  const S = g.S, M = museum(S), ids = Object.keys(RELICS).filter(id => has(S, id));
+  if (!ids.length) { g.bus.emit('say', { name: 'Le musée', color: '#c9b28a', lines: level(S) < MUSEUM_LEVEL ? CURATOR : ["Pas de nouvel objet pour le musée. Continue de creuser les petits tas !"] }); return 'curator'; }
+  for (const id of ids) { add(g, id, -1); M.given.push(id); }
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏛️ Merci ! ${ids.map(id => RELICS[id].n).join(', ')} retrouve sa vitrine.`); g.bus.emit('museum'); g.bus.emit('inv');
+  return 'give';
+}
+// Vitrines : x 2-3, 6-7, 9-10, 13-14 → collections 0 à 3.
+export const CASE_X = [[2, 3], [5, 6], [9, 10], [12, 13]];
+export function showCase(g, tx) {
+  const k = CASE_X.findIndex(([a, b]) => tx >= a && tx <= b); if (k < 0) return null;
+  const C = COLLECTIONS[k], M = museum(g.S), n = C.items.filter(([id]) => M.given.includes(id)).length;
+  g.bus.emit('say', { name: `${C.i} ${C.n}`, color: '#c9b28a', lines: [`${n} / ${C.items.length} pièces.`, C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').join(' · ')] });
+  return 'case';
+}
+export function museumAct(g, tx, ty) {
+  if (g.S.scene !== 'musee_int') return null;
+  if (ty === 2) return showCase(g, tx);
+  if (ty === 5 && tx >= 6 && tx <= 9) return giveRelics(g);
+  return null;
+}

@@ -151,3 +151,6 @@ Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devan
 
 ## Niveau 9 — alchimie (Luna)
 Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.
+
+## Niveau 8 — le musée
+Le **musée** existe dès le début, à l’est du ranch ; la fête foraine est maintenant à droite du musée, et une route monte au nord vers la montagne. Des voleurs ont tout emporté : à partir du niveau 8, chaque petit tas creusé a **1 % de chance** de cacher un objet volé, unique (jamais deux fois). Rapporte-le au comptoir du musée. Quatre vitrines : squelette de T-rex, tableaux « un peu différents », statues, plantes rares (4 pièces chacune). Récompenses : à venir.

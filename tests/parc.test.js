@@ -7,13 +7,13 @@ import { SCENES, LAYOUTS, PARC_B } from '../src/world/scenes.js';
 
 const tileOf = k => [PARC_B[k].x, PARC_B[k].y];
 
-test('20/11 : la fête foraine est à l’est du ranch du Maire', () => {
+test('25/11 : la fête foraine est à l’est du musée (lui-même à l’est du ranch)', () => {
   assert.ok(!SCENES.foret.doors.some(x => x.to === 'parc'), 'plus de trouée dans la forêt');
-  const d = SCENES.ranch.doors.find(x => x.to === 'parc'); assert.ok(d);
-  const { g, S } = makeGame({ state: { scene: 'ranch', day: 29 } });
+  const d = SCENES.musee.doors.find(x => x.to === 'parc'); assert.ok(d);
+  const { g, S } = makeGame({ state: { scene: 'musee', day: 29 } });
   assert.equal(act(g, d.x, d.y), 'locked', '20/11 : fermée avant le dernier jour du premier mois');
   S.day = 30; assert.equal(act(g, d.x, d.y), 'door'); assert.equal(S.scene, 'parc');
-  assert.ok(SCENES.parc.doors.every(x => x.to === 'ranch' && x.x === 0), 'une seule entrée, à l’ouest (le ranch)');
+  assert.ok(SCENES.parc.doors.every(x => x.to === 'musee' && x.x === 0), 'une seule entrée, à l’ouest (le musée)');
 });
 
 test('manèges : on paie, l’énergie remonte, le temps passe', () => {
