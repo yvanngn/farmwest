@@ -62,3 +62,11 @@ export function onDuel(g, p) {
 }
 // Fin du duel : les vrais PV reviennent.
 export function closeDuel(g) { const B = g.battle; g.S.hp = Math.min(g.S.maxHp, B.duel.hp0); g.battle = null; g.bus.emit('battle', 'close'); return B.over; }
+// 25/11 : sûreté — si l'adversaire se déconnecte ou quitte la zone, le duel s'annule (plus d'écran bloqué).
+export function duelTick(g) {
+  const B = g.battle; if (!B || !B.duel || B.over) return false;
+  const o = (g.others || {})[B.duel.peer];
+  if (o && (o.scene || 'farm') === (B.scene || 'farm')) return false;
+  log(B, '🏳️ Ton adversaire est parti : duel annulé.'); B.over = 'fled'; g.bus.emit('battle', 'fled');
+  return true;
+}

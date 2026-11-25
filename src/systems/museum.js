@@ -2,7 +2,7 @@
 // dans les petits tas ; chaque vitrine montre sa collection. Logique pure.
 import { COLLECTIONS, RELICS } from '../data/relics.js';
 import { level } from './level.js';
-import { add, has } from './inventory.js';
+import { add, has, museumDone, MUSEUM_PILES } from './inventory.js';
 export const MUSEUM_LEVEL = 8, RELIC_CHANCE = .01;   // 1 % par tas (validé le 25/11)
 export const museum = S => (S.museum ||= { found: [], given: [] });
 // Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
@@ -24,7 +24,9 @@ export const CURATOR = [
 export function giveRelics(g) {
   const S = g.S, M = museum(S), ids = Object.keys(RELICS).filter(id => has(S, id));
   if (!ids.length) { g.bus.emit('say', { name: 'Le musée', color: '#c9b28a', lines: level(S) < MUSEUM_LEVEL ? CURATOR : ["Pas de nouvel objet pour le musée. Continue de creuser les petits tas !"] }); return 'curator'; }
+  const before = museumDone(S);
   for (const id of ids) { add(g, id, -1); M.given.push(id); }
+  if (!before && museumDone(S)) { g.bus.emit('toast', `🏛️ Une collection complète ! Le musée te remercie : tes piles d’objets grandissent de ${MUSEUM_PILES}.`); g.bus.emit('sfx', 'levelup'); }
   g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏛️ Merci ! ${ids.map(id => RELICS[id].n).join(', ')} retrouve sa vitrine.`); g.bus.emit('museum'); g.bus.emit('inv');
   return 'give';
 }
@@ -42,3 +44,5 @@ export function museumAct(g, tx, ty) {
   if (ty === 5 && tx >= 9 && tx <= 12) return giveRelics(g);
   return null;
 }
+// Compteur affiché dans le menu des quêtes.
+export const museumCount = S => `🏛️ Musée : ${museum(S).given.length} / ${Object.keys(RELICS).length} objets rapportés`;

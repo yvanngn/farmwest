@@ -1,3 +1,4 @@
+import { museumCount } from '../systems/museum.js';
 import { genre } from '../core/genre.js';
 import { FISH, ZONE_NAMES } from '../data/fish.js';
 import { deployTent } from '../systems/camp.js';
@@ -167,7 +168,7 @@ export function createMenu(g, opts) {
       const doneCard = id => card(`<div class="t">${QUESTS[id].i} <b>${QUESTS[id].n}</b> <small>✔ terminée</small></div>`);
       const pane = (k, list, f) => `<div class="qp qp-${k}">${list.map(f).join('') || '<p class="info">Aucune pour l’instant.</p>'}</div>`;
       const tab = (k, t, n, hot, on) => `<input type="radio" name="qtab" id="qt-${k}"${on ? ' checked' : ''}><label for="qt-${k}" class="${hot ? 'hot' : ''}">${t}${n ? ` <b>${n}</b>` : ''}</label>`;
-      return `<div class="qtabs">${tab('main', '⭐ Principales', main.length, false, true)}${tab('side', '📋 Secondaires', side.length, side.length > 0, false)}${tab('over', '✔ Terminées', over.length, false, false)}`
+      return (level(S) >= 8 || (S.museum && S.museum.given.length) ? `<p class="info">${museumCount(S)}</p>` : '') + `<div class="qtabs">${tab('main', '⭐ Principales', main.length, false, true)}${tab('side', '📋 Secondaires', side.length, side.length > 0, false)}${tab('over', '✔ Terminées', over.length, false, false)}`
         + `${pane('main', main, one)}${pane('side', side, one)}${pane('over', over, doneCard)}</div>`;
     },
     equip(S) {   // 19/11 : équipement
