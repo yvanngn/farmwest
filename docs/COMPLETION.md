@@ -1,6 +1,6 @@
 # Liste de complétion de Farmwest
 
-Tout ce qu'un joueur peut accomplir, à cocher. À jour au **25/11/2026 (v0.1.150)**. ⏳ = décidé, pas encore dans le jeu.
+Tout ce qu'un joueur peut accomplir, à cocher. À jour au **25/11/2026 (v0.2.0)**. ⏳ = décidé, pas encore dans le jeu.
 Le détail de chaque point est dans `docs/MANUEL.md`.
 
 ## Quêtes principales

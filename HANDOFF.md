@@ -1,4 +1,4 @@
-# Farmwest — reprise du projet (à jour le 25/11/2026, v0.1.149)
+# Farmwest — reprise du projet (à jour le 25/11/2026, v0.2.0)
 
 Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis le dépôt yvanngn/farmwest, lis CLAUDE.md, HANDOFF.md, docs/ROADMAP.md et docs/CARNET.md, puis demande la suite (feuille de route : voir « Plus tard » et les ❓ du carnet). »
 
