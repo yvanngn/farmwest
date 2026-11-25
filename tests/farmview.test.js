@@ -20,7 +20,7 @@ test('25/11 : le propriétaire envoie sa ferme ; le visiteur la voit (arbres, ch
   assert.ok(V.objs['20,22'] && !V.objs['3,3'], 'les arbres du propriétaire, pas les miens');
   assert.equal(V.inv, g.S.inv, 'mon sac reste le mien'); assert.ok(g.S.objs['3,3'], 'ma ferme n’est pas touchée');
 });
-test('25/11 : chez un voisin, on se cogne à ses arbres, et on ne peut rien y casser', () => {
+test('25/11 : chez un voisin, on se cogne à ses arbres, et ma ferme n’est pas touchée', () => {
   const snap = farmSnapshot(makeGame({ state: { farmLot: 2, objs: { '12,20': { t: 'tree', hp: 5 } } } }).g.S);
   const { g } = makeGame({ state: { farmLot: 0, scene: 'farm:2', x: 11.5, y: 20.5, dir: 3, sel: 'axe', objs: { '12,20': { t: 'tree', hp: 5 } } } });
   receiveFarm(g, { lot: 2, data: snap });
@@ -42,4 +42,35 @@ test('25/11 : dans la vue, le propriétaire apparaît chez lui ; avertissement s
   const seen = {}, others = { a: { name: 'Lou', v: '0.2.18' }, b: { name: 'Max', v: '0.2.20' }, c: { name: 'Ana' } };
   assert.deepEqual(versionWarnings(others, '0.2.20', seen), [{ name: 'Lou', v: '0.2.18' }]);
   assert.deepEqual(versionWarnings(others, '0.2.20', seen), [], 'une seule fois');
+});
+
+// 25/11 : aider chez les autres (couper, casser, ouvrir les coffres) — les changements partent chez le propriétaire.
+test('25/11 : chez un voisin, je coupe son arbre : il disparaît chez lui, le bois et l’XP sont à moi', async () => {
+  const { diffFarm, applyFarmPatch, receiveFarmEdit } = await import('../src/systems/farmview.js');
+  const owner = makeGame({ state: { farmLot: 2, objs: { '12,20': { t: 'rock', hp: 1 } } } }).g;
+  const { g } = makeGame({ state: { farmLot: 0, scene: 'farm:2', x: 11.5, y: 20.9, dir: 3, sel: 'pick', objs: { '12,20': { t: 'tree', hp: 9 } }, inv: {} } });
+  const sent = []; g.bus.on('net', m => sent.push(m));
+  receiveFarm(g, { lot: 2, data: farmSnapshot(owner.S) });
+  const xp0 = g.S.pxp, r = act(g, 12, 20);
+  assert.equal(r, 'hit'); assert.ok((g.S.inv.stone || 0) > 0, 'les pierres dans MON sac'); assert.ok(g.S.pxp > xp0, 'mon XP');
+  assert.equal(g.S.objs['12,20'].hp, 9, 'mon arbre au même endroit n’est pas touché'); assert.equal(g.S.scene, 'farm:2');
+  assert.equal(sent.at(-1).event, 'farmEdit'); assert.deepEqual(sent.at(-1).payload.patch.objs.del, ['12,20']);
+  assert.ok(receiveFarmEdit(owner, sent.at(-1).payload)); assert.equal(owner.S.objs['12,20'], undefined, 'chez le propriétaire, le caillou a disparu');
+  assert.equal(receiveFarmEdit(makeGame({ state: { farmLot: 1 } }).g, sent.at(-1).payload), false, 'pas pour une autre ferme');
+  assert.equal(diffFarm({ objs: { a: 1 } }, { objs: { a: 1 } }), null); const S2 = { chests: [] }; applyFarmPatch(S2, { '=chests': [{ x: 1, y: 1, items: { wood: 3 } }] }); assert.equal(S2.chests[0].items.wood, 3);
+});
+test('25/11 : coffres : couleur et titre ; chez un voisin, on peut y prendre des objets', async () => {
+  const { styleChest, takeOut } = await import('../src/systems/chests.js'), { withView, receiveFarmEdit } = await import('../src/systems/farmview.js');
+  const c = styleChest({ x: 1, y: 1, items: {} }, { color: 'bleu', title: '  <b>Bois</b> de chêne du nord ' });
+  assert.equal(c.color, 'bleu'); assert.equal(c.title, 'bBois/b de chêne', 'titre court, sans balises'); assert.equal(styleChest(c, { color: 'rose' }).color, 'bois');
+  const owner = makeGame({ state: { farmLot: 2, chests: [{ x: 5, y: 9, items: { wood: 30 }, title: 'bois' }] } }).g;
+  const { g } = makeGame({ state: { farmLot: 0, scene: 'farm:2', x: 5.5, y: 10.5, inv: {}, chests: [] } }), sent = []; g.bus.on('net', m => sent.push(m));
+  receiveFarm(g, { lot: 2, data: farmSnapshot(owner.S) });
+  withView(g, () => takeOut(g, g.S.chests[0], 'wood', 10));
+  assert.equal(g.S.inv.wood, 10); receiveFarmEdit(owner, sent.at(-1).payload); assert.equal(owner.S.chests[0].items.wood, 20);
+});
+test('25/11 : remise à zéro locale : sauvegardes et parties effacées une fois, le nom reste', async () => {
+  const { resetLocal } = await import('../src/net/save.js'), m = new Map([['ferme_save_v1', '{}'], ['ferme_save_v1:abc', '{}'], ['ferme_parties', '[]'], ['ferme_nom', 'Yvan']]);
+  const st = { get length() { return m.size; }, key: i => [...m.keys()][i], getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) };
+  assert.equal(resetLocal(st, 'x'), 3); assert.deepEqual([...m.keys()].sort(), ['ferme_nom', 'ferme_reset']); assert.equal(resetLocal(st, 'x'), 0);
 });

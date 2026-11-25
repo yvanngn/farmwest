@@ -3,6 +3,14 @@ import { isSolid, isPath, key } from '../world/map.js';
 import { add, canAdd, stackSize } from './inventory.js';
 
 export const CHEST_CELLS = 24;   // 💡 cases d'un coffre
+// 25/11 (demande de l'utilisateur) : chaque coffre a une couleur et un titre (« bois »…), en solo comme à plusieurs.
+export const CHEST_COLORS = { bois: ['#6a3e1e', '#8a5428', '#a8703a'], rouge: ['#7a2420', '#a8362c', '#d05a44'], bleu: ['#22406a', '#30609a', '#5a8ac8'], vert: ['#2a5428', '#3c7a36', '#62a45a'], jaune: ['#8a6a14', '#c49a24', '#e8c44a'], violet: ['#4a2a62', '#6a3c8a', '#9466b8'], gris: ['#4a4650', '#6a6672', '#94909c'] };
+export const CHEST_TITLE_MAX = 16;
+export function styleChest(c, { color, title } = {}) {
+  if (color !== undefined) c.color = CHEST_COLORS[color] ? color : 'bois';
+  if (title !== undefined) { const t = String(title).replace(/[<>]/g, '').trim().slice(0, CHEST_TITLE_MAX); if (t) c.title = t; else delete c.title; }
+  return c;
+}
 export const chestAt = (S, x, y) => (S.scene || 'farm') === 'farm' && (S.chests || []).find(c => c.x === x && c.y === y) || null;
 const cellsUsed = (c, st) => Object.values(c.items).reduce((a, n) => a + Math.ceil(n / st), 0);
 export const chestRoom = (S, c, id) => { const st = stackSize(S), n = c.items[id] || 0, free = CHEST_CELLS - cellsUsed(c, st); return free * st + (n % st ? st - (n % st) : 0); };

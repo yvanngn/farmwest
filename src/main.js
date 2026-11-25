@@ -75,7 +75,8 @@ import { genre } from './core/genre.js';
 import { feteTick, fetePlace, manuAtRanch, timePaused } from './systems/fete.js';
 import { franckAtSaloon } from './systems/saloon.js';
 import { jadeChase } from './systems/bynou.js';
-import { ADMIN, setAdmin } from './systems/admin.js';
+import { ADMIN, setAdmin, isTester } from './systems/admin.js';
+import { createCheatPanel } from './ui/cheatPanel.js';
 import { tickTime } from './systems/time.js';
 import { wander } from './systems/animals.js';
 import { rainBoost } from './systems/farming.js';
@@ -86,7 +87,7 @@ import { initServer, upsertProfile, rememberName } from './net/server.js';
 import { watchUpdates } from './ui/update.js';
 import { createEmotes } from './ui/emotes.js';
 import { createArcade } from './ui/arcade.js';   // 25/11 : borne d'arcade du saloon   // 25/11 : émojis et chat en multijoueur   // v0.2.0 : « nouvelle version disponible »   // 25/11 : serveur de jeu (VPS) à la place de Supabase
-import { createSaveManager, localAdapter, serverAdapter, localKey } from './net/save.js';
+import { createSaveManager, localAdapter, serverAdapter, localKey , resetLocal } from './net/save.js';
 import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
@@ -101,7 +102,7 @@ import { standTick } from './systems/stand.js';
 import { yvanGift } from './systems/equip.js';
 import { createChestPanel } from './ui/chestPanel.js';
 import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
-import { farmView, othersInView } from './systems/farmview.js';
+import { farmView, othersInView, withView } from './systems/farmview.js';
 
 const g = createGame();
 g.autoTools = getAutoTools();   // 25/11 : outil automatique (réglages)
@@ -117,8 +118,10 @@ g.bus.on('lot', () => mp && mp.track());   // 25/11 : ferme choisie → annoncé
 preloadSheets();   // planches des personnages chargées dès l'écran titre
 preloadDecors().then(() => g.bus.emit('decors'));   // lot 32 : décors d'après les planches fournies (cactus, cailloux, filons, arbres, saloon, fontaine, diligence)
 let store = null; try { store = localStorage; } catch { /* stockage bloqué */ }
+resetLocal(store);   // 25/11 : tout le monde recommence sa partie (une fois)
 const audio = createAudio(g, store);
 const settingsPanel = createSettingsPanel(audio, g);
+createCheatPanel(g, audio, t => g.bus.emit('toast', t));   // 25/11 : menu de test d'Yvan
 if (adminSaved()) { ADMIN.on = true; document.body.classList.add('admin'); }
 const wheel = createWheel(g, audio);
 const invGrid = createInventoryGrid(g, audio);
@@ -252,7 +255,8 @@ function previewTool() {
   return t && hasTool(S, t) ? t : 'hand';
 }
 let actHeldDlg = false;
-function doAction(first = true) {
+function doAction(first = true) { return withView(g, () => doAction0(first)); }   // 25/11 : chez un voisin, on vise SES arbres
+function doAction0(first = true) {
   // 24/11 (demande de l'utilisateur) : pendant une bulle (habitant, conseil, scène), le bouton d'action fait avancer le texte
   // (un appui = une bulle ; le bouton maintenu ne fait pas défiler la suite).
   if (first) actHeldDlg = false; else if (actHeldDlg) return;   // bouton encore maintenu après une bulle : rien de plus
@@ -317,6 +321,7 @@ $('#bMap').onclick = () => { audio.play('ui'); mapView.open(); };
 
 async function begin() {
   if (!ADMIN.on && g.S.tools.rod && !g.S.rodFound) { const t = { ...g.S.tools }; delete t.rod; g.S.tools = t; }   // plus de canne de test
+  if (ADMIN.on && !isTester(g.S)) { ADMIN.on = false; document.body.classList.remove('admin'); }   // 25/11 : mode test réservé à Yvan
   if (ADMIN.on) setAdmin(g, true);
   // le chemin vers le village doit rester libre (anciennes sauvegardes)
   for (const k in g.S.objs) { const [x, y] = k.split(',').map(Number); if (isPath(x, y) || isGate(x, y) || isLunaLot(x, y)) delete g.S.objs[k]; }

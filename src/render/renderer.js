@@ -1,3 +1,4 @@
+import { CHEST_COLORS } from '../systems/chests.js';
 import { signBoard } from './pixfont.js';
 import { STOPS } from '../systems/coach.js';
 import { FOUR_POS } from '../systems/forge.js';
@@ -42,10 +43,10 @@ function drawBush(c, x, y, ripe, mure) {
   if (ripe) for (const [a, b] of [[3, 7], [7, 5], [11, 8], [5, 11], [10, 11], [13, 6]]) { c.fillStyle = mure ? '#3a1a3a' : '#3a4ad0'; c.fillRect(px + a, py + b, 2, 2); c.fillStyle = mure ? '#8a4a8a' : '#9aa8ff'; c.fillRect(px + a, py + b, 1, 1); }
 }
 // Coffre en bois cerclé de fer, posé au sol.
-function drawChest(c, x, y) {
-  const px = x * T, py = y * T;
+function drawChest(c, x, y, ch = {}) {
+  const px = x * T, py = y * T, [d0, d1, d2] = CHEST_COLORS[ch.color] || CHEST_COLORS.bois;   // 25/11 : couleur choisie
   c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(px + 1, py + 13, 14, 3);
-  c.fillStyle = '#6a3e1e'; c.fillRect(px + 1, py + 5, 14, 9); c.fillStyle = '#8a5428'; c.fillRect(px + 1, py + 3, 14, 4); c.fillStyle = '#a8703a'; c.fillRect(px + 2, py + 3, 12, 1);
+  c.fillStyle = d0; c.fillRect(px + 1, py + 5, 14, 9); c.fillStyle = d1; c.fillRect(px + 1, py + 3, 14, 4); c.fillStyle = d2; c.fillRect(px + 2, py + 3, 12, 1);
   c.fillStyle = '#3a3640'; c.fillRect(px + 1, py + 7, 14, 1); c.fillRect(px + 3, py + 3, 1, 11); c.fillRect(px + 12, py + 3, 1, 11);
   c.fillStyle = '#e8c26a'; c.fillRect(px + 7, py + 7, 2, 3); c.fillStyle = '#4a2a14'; c.fillRect(px + 1, py + 13, 14, 1);
 }
@@ -531,7 +532,8 @@ let swing = null;
     } });
     if (scene === 'farm') {
       for (const [x, y, k] of BUSHES) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) list.push({ z: y + .8, d: () => drawBush(ctx, x, y, bushRipe(S, x, y), k === 'mure') });
-      for (const ch of S.chests || []) list.push({ z: ch.y + .8, d: () => drawChest(ctx, ch.x, ch.y) });
+      for (const ch of S.chests || []) list.push({ z: ch.y + .8, d: () => { drawChest(ctx, ch.x, ch.y, ch);
+        if (ch.title) { ctx.save(); ctx.font = 'bold 6px sans-serif'; ctx.textAlign = 'center'; const tx = ch.x * T + 8, ty = ch.y * T + 1; ctx.lineWidth = 2; ctx.strokeStyle = '#2a1a10'; ctx.strokeText(ch.title, tx, ty); ctx.fillStyle = '#fff4d6'; ctx.fillText(ch.title, tx, ty); ctx.restore(); } } });   // 25/11 : titre du coffre
       for (const f of S.fires || []) list.push({ z: f.y + .7, d: () => drawFire(ctx, f.x, f.y, now) });
       if (ghostVisible(S)) list.push({ z: GHOST.y + .9, d: () => drawGhost(ctx, GHOST.x, GHOST.y, now) });
       for (const p of S.pots || []) list.push({ z: p.y + .7, d: () => { drawPot(ctx, p.x, p.y, now, !!p.cook);

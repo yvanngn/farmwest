@@ -5,7 +5,7 @@ import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js
 import { CFG } from '../config.js';
 import { setBubble, cleanChat } from '../ui/emotes.js';
 import { onDuel } from '../systems/duel.js';
-import { receiveFarm, snapshotDue, versionWarnings } from '../systems/farmview.js';
+import { receiveFarm, receiveFarmEdit, snapshotDue, versionWarnings } from '../systems/farmview.js';
 import { VERSION } from '../version.js';
 export const VERSION_TAG = `${VERSION.major}.${VERSION.minor}.${VERSION.patch}`;
 
@@ -59,7 +59,8 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
         else if (ev === 'duel') onDuel(g, p);   // 25/11 : duel entre joueurs
         else if (ev === 'rock') mergeRockHits(g.S, p.h);
-        else if (ev === 'farm') receiveFarm(g, p);   // 25/11 : l'état de la ferme d'un autre joueur
+        else if (ev === 'farm') receiveFarm(g, p);
+        else if (ev === 'farmEdit') receiveFarmEdit(g, p);   // 25/11 : un voisin m'aide sur ma ferme   // 25/11 : l'état de la ferme d'un autre joueur
         else if ((ev === 'emote' || ev === 'chat') && g.others[p.id]) setBubble(g.others[p.id], ev === 'chat' ? cleanChat(p.t) : String(p.e || '').slice(0, 4));   // 25/11 : émojis et chat   // lot 29 : coups partagés sur l'énorme rocher
       });
       api.on('presence', ({ state }) => { lastSent = '';   // quelqu'un arrive : on renvoie sa position (sinon il ne nous voit qu'au premier pas)

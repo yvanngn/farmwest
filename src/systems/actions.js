@@ -31,6 +31,7 @@ import { pitchTent, tentAt, useTent } from './camp.js';
 import { cast, hook, zoneAt } from './fishing.js';
 import { parcAt, ride, startGame, buyStall } from './parc.js';
 import { chestAt, placeChest } from './chests.js';
+import { withView } from './farmview.js';
 import { fireAt, startCook, pickBush, placeFire } from './cooking.js';
 import { potAt, usePot, placePot } from './pots.js';
 import { pickFlower, hitNature, natureAt, digTreasure } from './nature.js';
@@ -132,7 +133,9 @@ export function autoTool(g, tx, ty) {
   return null;
 }
 export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'hand'];
-export function act(g, tx, ty) {
+// 25/11 : chez un voisin, l'action se joue sur SA ferme (farmview.js : withView)
+export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
+function actHere(g, tx, ty) {
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
   { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty) || coopDeposit(g, tx, ty); if (m) return m; }   // 25/11 : chantier du poulailler   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
@@ -231,7 +234,6 @@ function act0(g, tx, ty) {
     return t === 'B' ? (sleep(g) ? 'sleep' : 'none') : 'none';
   }
   if (BUILDINGS[sc]) return tileAt(sc, tx, ty) === 'H' ? (feedAll(g, sc) ? 'feedAll' : 'none') : 'none';
-  if (/^farm:\d$/.test(sc)) return 'none';   // 25/11 : chez un voisin, on regarde sans toucher (sa ferme n'est pas la mienne)
   if (isBin(tx, ty)) { g.bus.emit('open', 'sell'); return 'sell'; }
   if (S.objs[key(tx, ty)]) return hitObject(g, tx, ty) ? 'hit' : 'none';
   const a = findAnimalAt(S, tx, ty);
