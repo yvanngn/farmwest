@@ -584,3 +584,6 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 #tourne.on { display: flex }
 #tourne div { font-size: 54px; margin-bottom: 12px; animation: tourne 1.6s ease-in-out infinite }
 @keyframes tourne { 0%, 30% { transform: rotate(0) } 60%, 100% { transform: rotate(90deg) } }
+/* 25/11 : barre rapide d'objets (mode outil automatique) */
+#hotbar button.vide { opacity: .4 }
+#hotbar button.ajout { font-size: 20px; opacity: .8 }

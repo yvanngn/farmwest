@@ -104,9 +104,13 @@ export function fountainSprite(r) {   // r = rayon du bassin (px)
 export function facadeSprite(w, trim, trim2, opt = {}) {
   const uw = w * 16, tall = opt.tall || 0, H0 = 28 + tall;   // hauteur au-dessus de la ligne du bâtiment
   return cached('facade' + JSON.stringify([w, trim, trim2, opt.wall, tall, opt.step, opt.balcony, !!opt.door]), () => {
-    const W = uw + 12, H = H0 + 8 + 50, ox = 6, oy = H0 + 8, p = [], A = (path, mat, z) => p.push({ path, mat, z }), top = oy - H0;
+    // 25/11 : vue de dessus (angle du jeu) : derrière la fausse façade, on voit le toit à deux pans qui file vers le fond
+    const RF = Math.round(Math.min(30, 10 + uw * .14));
+    const W = uw + 12, H = H0 + 8 + RF + 50, ox = 6, oy = H0 + 8 + RF, p = [], A = (path, mat, z) => p.push({ path, mat, z }), top = oy - H0;
     const step = opt.step !== false;
-    A(RR(ox + 6, top + 2, uw - 12, 12, 2), 'roof', 0.5);                                       // toit derrière la façade
+    A(POLY(ox + 3, top + 10, ox + 8, top - RF, ox + uw - 8, top - RF, ox + uw - 3, top + 10), 'roof', 0.5);   // pan du toit, vu d'en haut
+    for (let k = 1; k < 4; k++) A(RR(ox + 4 + k, top + 10 - (RF + 10) * k / 4, uw - 8 - 2 * k, 1.3, .3), 'roofD', 0.6);   // rangées de tôles
+    A(RR(ox + 8, top - RF - 1.5, uw - 16, 3, 1), 'roofD', 0.7);                                                   // faîtage au fond
     A(RR(ox, top + 7, uw, oy + 46 - top - 7, 1), 'wall', 1);
     if (step) { A(RR(ox + 10, top, uw - 20, 9, 1), 'wall', 1); A(RR(ox + uw / 2 - 8, top - 4, 16, 6, 1), 'wall', 1); }
     A(RR(ox - 2, top + 6, uw + 4, 4, 1), 'trim', 3); if (step) { A(RR(ox + 9, top - 1, uw - 18, 2.5, 1), 'trim', 3); A(RR(ox + uw / 2 - 9, top - 5, 18, 2.5, 1), 'trim2', 3); }
@@ -125,9 +129,9 @@ export function facadeSprite(w, trim, trim2, opt = {}) {
     const win = (wx, ww) => { A(RR(wx - 1, oy + 20, ww + 2, 15, 1), 'frame', 2); A(RR(wx, oy + 21, ww, 13, 1), 'lit', 3); A(RR(wx + ww / 2 - .5, oy + 21, 1.2, 13, .5), 'frame', 4); A(RR(wx - 2, oy + 34, ww + 4, 2.5, 1), 'trim', 3); };
     if (uw - 16 > 34) { win(ox + 4, 13); win(ox + uw - 17, 13); } else win(ox + 3, 9);
     const wall = opt.wall || '#9a6a3c';
-    const im = draw(p, { roof: tones(trim).sh, wall, trim, trim2, board: tones(wall).sh, shutter: tones(trim).sh, frame: tones(wall).dk, glass: '#7aa4c0', curtain: '#e8d4ac', box: '#7a4f2e',
+    const im = draw(p, { roof: tones(trim).sh, roofD: tones(trim).dk, wall, trim, trim2, board: tones(wall).sh, shutter: tones(trim).sh, frame: tones(wall).dk, glass: '#7aa4c0', curtain: '#e8d4ac', box: '#7a4f2e',
       awning: tones(trim2).base, post: '#7a4f2e', door: '#6a4428', lit: '#ffd98a' }, W, H, { wall: { type: 'planks' }, awning: { type: 'awning', col: tones(trim2).hi } });
-    return { im, ox: -6, oy: -H0 - 8 };
+    return { im, ox: -6, oy: -H0 - 8 - RF };
   });
 }
 
@@ -136,15 +140,29 @@ export function facadeSprite(w, trim, trim2, opt = {}) {
 // déborde de 6 px sur les côtés et monte de roofH + 8 au-dessus du mur.
 export function houseSprite(o) {
   return cached('house' + JSON.stringify(o), () => {
-    const { w, h } = o, roofH = o.falseFront ? 16 : (o.roofH || 22), PX = 6, PY = roofH + 10, W = w + 12, H = h + PY + 6, p = [], A = (path, mat, z) => p.push({ path, mat, z });
+    // 25/11 (demande de l'utilisateur) : perspective à l'angle du jeu (vue de dessus à environ 70°, façon Stardew) : on voit
+    // surtout le TOIT, un grand pan incliné vers nous (bardeaux en rangées, faîtage en haut, avant-toit qui dépasse), et une
+    // façade plus basse dessous. Avant : un pignon triangulaire vu de face, qui faisait « dessin de profil ».
+    const { w, h } = o, roofH = o.falseFront ? 16 : Math.round(Math.max(o.roofH || 22, Math.min(44, w * .46))), PX = 7, PY = roofH + 10, W = w + 14, H = h + PY + 6, p = [], A = (path, mat, z) => p.push({ path, mat, z });
     const X = x => x + PX, Y = y => y + PY;
     A(RR(X(0), Y(0), w, h, 1), 'wall', 1);
     A(RR(X(0), Y(0), 3, h, 1), 'trim', 2); A(RR(X(w - 3), Y(0), 3, h, 1), 'trim', 2);                       // poteaux d'angle
     if (o.storeyY) A(RR(X(0), Y(o.storeyY), w, 3, 1), 'trim', 2);
     if (o.falseFront) { A(RR(X(0), Y(-14), w, 15, 1), 'wall', 1); A(RR(X(-2), Y(-16), w + 4, 3, 1), 'trim', 3); A(RR(X(w / 2 - 10), Y(-20), 20, 5, 1), 'trim', 3); }
-    else A(POLY(X(-5), Y(2), X(w / 2), Y(-roofH), X(w + 5), Y(2)), 'roof', 3);                              // pignon en bardeaux
-    if (o.chimney != null) { A(RR(X(o.chimney), Y(-roofH + 2), 7, roofH - 4, 1), 'stone', 2.5); A(RR(X(o.chimney - 1), Y(-roofH + 1), 9, 2.5, 1), 'stoneD', 2.6); }
-    if (o.gableWin) { A(E(X(w / 2), Y(-roofH * .45), 5, 4), 'frame', 4); A(E(X(w / 2), Y(-roofH * .45), 3.5, 2.8), o.lit ? 'lit' : 'glass', 5); }
+    else {   // toit vu de dessus : pan avant (trapèze), pan arrière à peine visible, pignons de côté, faîtage, avant-toit
+      A(POLY(X(4), Y(-roofH), X(w - 4), Y(-roofH), X(w - 2), Y(-roofH - 4), X(2), Y(-roofH - 4)), 'roofHi', 2.9);    // pan arrière (fin liseré éclairé)
+      A(POLY(X(-6), Y(3), X(4), Y(-roofH), X(w - 4), Y(-roofH), X(w + 6), Y(3)), 'roof', 3);                          // pan avant
+      for (let k = 1; k < 5; k++) { const t = k / 5, yy = Y(-roofH + (roofH + 3) * t), lx = X(4 - 10 * t), rx = X(w - 4 + 10 * t);
+        A(RR(lx, yy, rx - lx, 1.3, .3), 'roofD', 3.2); }                                                                  // rangées de bardeaux (plus espacées vers nous)
+      A(POLY(X(-6), Y(3), X(4), Y(-roofH), X(-1), Y(3)), 'roofSide', 3.1); A(POLY(X(w + 6), Y(3), X(w - 4), Y(-roofH), X(w + 1), Y(3)), 'roofSide', 3.1);   // rives en biais
+      A(RR(X(3), Y(-roofH - 1.5), w - 6, 3, 1), 'roofD', 3.3);                                                        // faîtage
+      A(RR(X(-6), Y(2), w + 12, 3, 1), 'roofD', 3.4);                                                                 // avant-toit (ombre sur la façade)
+    }
+    if (o.chimney != null) { const cy = o.falseFront ? -roofH + 2 : -roofH * .78; A(RR(X(o.chimney), Y(cy), 7, 12, 1), 'stone', o.falseFront ? 2.5 : 3.6); A(RR(X(o.chimney - 1), Y(cy - 1), 9, 2.5, 1), 'stoneD', o.falseFront ? 2.6 : 3.7); }   // 25/11 : cheminée posée sur le toit
+    if (o.gableWin && !o.falseFront) {   // lucarne posée sur le pan du toit (petit chien-assis)
+      const cy = Y(-roofH * .45); A(POLY(X(w / 2 - 8), cy + 6, X(w / 2), cy - 6, X(w / 2 + 8), cy + 6), 'roofD', 3.6); A(RR(X(w / 2 - 6), cy - 1, 12, 8, 1), 'wall', 3.7);
+      A(RR(X(w / 2 - 4), cy + 1, 8, 6, 1), o.lit ? 'lit' : 'glass', 3.8); }
+    else if (o.gableWin) { A(E(X(w / 2), Y(-roofH * .45), 5, 4), 'frame', 4); A(E(X(w / 2), Y(-roofH * .45), 3.5, 2.8), o.lit ? 'lit' : 'glass', 5); }
     for (const [wx, wy] of o.windows || []) {
       if (o.shutters !== false) { A(RR(X(wx - 4), Y(wy - 1), 3.5, 13, 1), 'shutter', 4); A(RR(X(wx + 12.5), Y(wy - 1), 3.5, 13, 1), 'shutter', 4); }
       A(RR(X(wx - 1), Y(wy - 1), 14, 13, 1), 'frame', 4); A(RR(X(wx), Y(wy), 12, 11, 1), o.lit ? 'lit' : 'glass', 5);
@@ -154,7 +172,8 @@ export function houseSprite(o) {
       A(RR(X(-4), Y(h - 3), w + 8, 4, 1), 'deck', 7); }
     if (o.door) { const d = o.door; A(RR(X(d.x - 1), Y(h - d.h - 1), d.w + 2, d.h + 1, 1), 'frame', 6.5); A(RR(X(d.x), Y(h - d.h), d.w, d.h, 1), 'door', 6.6);
       if (d.cross) { A(POLY(X(d.x + 1), Y(h - d.h + 1), X(d.x + 3.5), Y(h - d.h + 1), X(d.x + d.w - 1), Y(h - 1.5), X(d.x + d.w - 3.5), Y(h - 1.5)), 'trim', 6.8); A(POLY(X(d.x + d.w - 1), Y(h - d.h + 1), X(d.x + d.w - 3.5), Y(h - d.h + 1), X(d.x + 1), Y(h - 1.5), X(d.x + 3.5), Y(h - 1.5)), 'trim', 6.8); } }
-    const im = draw(p, { wall: o.wall, trim: o.trim, roof: o.roof, stone: '#8a8078', stoneD: '#5a524a', frame: tones(o.trim).dk, glass: '#8ab8d4', lit: '#ffd98a', shutter: tones(o.trim).sh,
+    const RT = tones(o.roof);
+    const im = draw(p, { wall: o.wall, trim: o.trim, roof: o.roof, roofD: RT.sh, roofHi: RT.hi, roofSide: RT.dk, stone: '#8a8078', stoneD: '#5a524a', frame: tones(o.trim).dk, glass: '#8ab8d4', lit: '#ffd98a', shutter: tones(o.trim).sh,
       door: o.doorCol || '#7a4f2e', deck: '#a8774a' }, W, H, { wall: { type: o.planks ? 'planks' : 'boards' }, roof: { type: 'boards' }, door: { type: 'planks' } });
     return { im, ox: -PX, oy: -PY };
   });

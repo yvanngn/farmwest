@@ -154,3 +154,7 @@ Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec
 - Tout finit par se vendre. Choisis le prix : pas cher, c'est vendu vite et la caisse se libère ; cher, la caisse reste prise plus longtemps mais ça rapporte plus.
 - Repères (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante.
 - L'argent arrive la nuit, avec Franck, le coursier. Les marchands du centre-ville rachètent aussi, tout de suite, mais seulement 20 % du prix. Il n'y a plus de décharge.
+
+## Barre rapide (25/11)
+- En mode outil automatique, la barre du bas montre les objets que tu choisis : dans le sac, touche « ☆ Barre rapide » sur un objet (8 au plus).
+- Un plat se mange d'un toucher ; une graine ou un objet à poser se prend en main (retouche pour le reposer). « ＋ » ouvre le sac.

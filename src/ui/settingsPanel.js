@@ -29,7 +29,7 @@ export function getEco() { try { return localStorage.getItem(ECO_KEY) === '1'; }
 // 25/11 : outil choisi automatiquement (par défaut) ou à la main
 const AUTO_KEY = 'ferme_outil_auto';
 export function getAutoTools() { try { return localStorage.getItem(AUTO_KEY) !== '0'; } catch { return true; } }
-function setAutoTools(g, v) { try { localStorage.setItem(AUTO_KEY, v ? '1' : '0'); } catch {} g.autoTools = v; }
+function setAutoTools(g, v) { try { localStorage.setItem(AUTO_KEY, v ? '1' : '0'); } catch {} g.autoTools = v; g.bus.emit('inv'); }   // (la barre du bas change : objets ou outils)
 function setEco(v) { try { localStorage.setItem(ECO_KEY, v ? '1' : '0'); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 function setZoom(v) { try { localStorage.setItem(ZOOM_KEY, v); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 import { versionLabel } from '../version.js';

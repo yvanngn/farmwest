@@ -20,3 +20,20 @@ test('25/11 : en agissant, le bon outil est pris tout seul ; sans l’outil, on 
   act(g, 21, 20); assert.equal(S.sel, 'pick', 'pas de hache : on ne change rien (le jeu dit ce qui manque)');
   g.autoTools = false; S.sel = 'hammer'; act(g, 20, 20); assert.equal(S.sel, 'hammer', 'réglage « à la main » : on ne change rien');
 });
+
+test('25/11 : pas de coup dans le vide (rien devant : pas d’animation d’outil)', async () => {
+  const fs = await import('node:fs'), main = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.ok(!/emit\('swing', S\.sel\)/.test(main), 'le bouton ne lance plus l’animation sans cible');
+});
+
+test('25/11 : barre rapide — on choisit ses objets ; toucher un plat le mange, une graine se prend en main', async () => {
+  const { toggleQuick, useQuick, QUICK_MAX } = await import('../src/systems/player.js');
+  const { g, S } = makeGame({ state: { inv: { confiture_baies: 2, wheat_seed: 5 }, energy: 20, quick: [] } });
+  assert.ok(toggleQuick(g, 'confiture_baies')); assert.ok(toggleQuick(g, 'wheat_seed')); assert.deepEqual(S.quick, ['confiture_baies', 'wheat_seed']);
+  assert.equal(useQuick(g, 'confiture_baies'), 'eat'); assert.equal(S.inv.confiture_baies, 1); assert.ok(S.energy > 20);
+  assert.equal(useQuick(g, 'wheat_seed'), 'hold'); assert.equal(S.sel, 'wheat_seed');
+  assert.equal(useQuick(g, 'wheat_seed'), 'hold'); assert.equal(S.sel, 'hand', 'retoucher : on le repose');
+  toggleQuick(g, 'wheat_seed'); assert.deepEqual(S.quick, ['confiture_baies']);
+  for (let i = 0; i < QUICK_MAX + 2; i++) S.quick.length < QUICK_MAX && S.quick.push('x' + i);
+  assert.equal(toggleQuick(g, 'stone'), false, 'barre pleine');
+});
