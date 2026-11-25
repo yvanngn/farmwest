@@ -14,7 +14,7 @@ import { add } from './inventory.js';
 import { hasTool, toolTier } from './skills.js';
 import { gainPxp } from './level.js';
 import { toClinic } from './clinic.js';
-import { duelAct, closeDuel } from './duel.js';
+import { duelAct, closeDuel, duelTick } from './duel.js';
 
 export const ATB_RATE = 0.4;           // jauge pleine en 2,5 s à la vitesse 1 💡
 export const HERO_SPD = 1;
@@ -45,6 +45,7 @@ export function startBattle(g, first, others = []) {
 // Avance les jauges ; le temps s'arrête pendant que le héros choisit (mode « attente »).
 export function tickBattle(g, dt) {
   const B = g.battle; if (!B || B.remote || B.over) return;
+  if (B.duel && duelTick(g)) return;   // 25/11 : adversaire parti
   for (const a of Object.values(B.allies || {})) if (!a.down && !a.turn) { a.atb = Math.min(1, a.atb + dt * ATB_RATE * HERO_SPD); if (a.atb >= 1) a.turn = true; }   // 30c : les alliés ne mettent pas le combat en pause
   if (B.turn) return;
   if (B.duel) { B.hero.atb = Math.min(1, B.hero.atb + dt * ATB_RATE * HERO_SPD); if (B.hero.atb >= 1) { B.turn = true; g.bus.emit('battle', 'turn'); } return; }   // 25/11 : duel (l'adversaire joue chez lui)

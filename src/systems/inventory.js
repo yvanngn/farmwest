@@ -1,3 +1,4 @@
+import { COLLECTIONS } from '../data/relics.js';
 import { ITEMS } from '../data/items.js';
 // Sac à cases : chaque case contient au plus stackSize(S) unités d'un même objet.
 // 25 bois avec des piles de 10 = 3 cases. S.inv garde le total par objet.
@@ -11,7 +12,10 @@ export const count = (S, id) => S.inv[id] || 0;
 export const slots = S => S.invSlots || CFG.INV_SLOTS;
 // lot 13 : les piles s'agrandissent au centre de Golgolas (niveau 1 : 15) ; les paliers déjà achetés au magasin restent acquis.
 export const CENTER_PILES = [10, 15];
-export const stackSize = S => Math.max(STACKS[Math.min(S.stackLvl || 0, STACKS.length - 1)], CENTER_PILES[Math.min((S.golgo && S.golgo.lvl) || 0, CENTER_PILES.length - 1)]);
+// 25/11 (l'utilisateur) : 1re récompense du musée — une collection complète agrandit les piles d'autant que le centre (+5).
+export const MUSEUM_PILES = 5;
+export const museumDone = S => COLLECTIONS.filter(C => C.items.every(([id]) => ((S.museum && S.museum.given) || []).includes(id))).length;
+export const stackSize = S => (museumDone(S) ? MUSEUM_PILES : 0) + Math.max(STACKS[Math.min(S.stackLvl || 0, STACKS.length - 1)], CENTER_PILES[Math.min((S.golgo && S.golgo.lvl) || 0, CENTER_PILES.length - 1)]);
 const cells = (n, st) => Math.ceil(n / st);
 export const usedSlots = S => { const st = stackSize(S); let u = 0; for (const id in S.inv) u += cells(S.inv[id], st); return u; };
 

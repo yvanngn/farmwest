@@ -27,3 +27,8 @@ test('25/11 : duel refusé', () => {
   const { a, b, flush } = pair(); askDuel(a); flush(); b.choose(1); flush();
   assert.ok(!a.battle && !b.battle);
 });
+test('25/11 : duel annulé si l’adversaire part', () => {
+  const { a, b, flush } = pair(); askDuel(a); flush(); b.choose(0); flush();
+  delete a.others.b; tickBattle(a, .1);
+  assert.equal(a.battle.over, 'fled'); closeBattle(a); assert.equal(a.S.hp, 40);
+});

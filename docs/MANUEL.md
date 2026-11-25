@@ -167,3 +167,5 @@ Au sud du musée. Fermé avant le niveau 12 ; une lettre du Maire annonce l’ou
 Près d’un autre joueur, la roue 😊 a un bouton ⚔️ : il propose un duel. Si l’autre accepte, le combat de la caverne s’ouvre, l’un contre l’autre. Les deux commencent avec leurs PV au max ; à la fin, chacun retrouve ses vrais PV (pas de clinique, pas de butin). Fuir = abandonner.
 
 ⚠️ Serveur : redéployer server/ (nouvel évènement « duel »).
+
+Récompense du musée : la première collection complète agrandit les piles d’objets de 5 (comme le centre de Golgolas). Le menu des quêtes affiche « 🏛️ Musée : x / 40 ». Un duel s’annule si l’adversaire se déconnecte ou change de zone.

@@ -23,3 +23,10 @@ test('25/11 : les objets du musée ne se vendent pas (marchands, étal, vente di
   const g = { S: { inv: { rx_crane: 1 }, money: 0 }, bus: { emit() {} } };
   sellItems(g, { rx_crane: 1 }); assert.equal(g.S.inv.rx_crane, 1); assert.equal(g.S.money, 0);
 });
+import { stackSize } from '../src/systems/inventory.js';
+import { COLLECTIONS } from '../src/data/relics.js';
+test('25/11 : une collection complète du musée → piles +5 (comme le centre)', () => {
+  const S = { inv: {}, museum: { found: [], given: COLLECTIONS[0].items.slice(1).map(([id]) => id) } };
+  const base = stackSize(S); S.museum.given.push(COLLECTIONS[0].items[0][0]);
+  assert.equal(stackSize(S), base + 5);
+});
