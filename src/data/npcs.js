@@ -77,7 +77,16 @@ export const CHEF = {
     { h: 2, t: 'Je serai absent quelques jours. Un séminaire. Très fatigant, les séminaires.' },
     { h: 2, t: "Ce bronzage ? C'est… à force de travailler dehors, sur la place." }
   ],
+  // 25/11 : la cachette (pièce cachée derrière la bibliothèque), au maximum d'amitié — 💡 textes à valider
+  cachette: {
+    livre: ["Tu sais… je crois que je peux te faire confiance, maintenant.", "Dans ma bibliothèque, chez moi, il y a un livre qui ne se lit pas. Prends-le. Tu verras bien."],
+    avant: '📚 Une belle bibliothèque, pleine de livres de comptes. Manu n’aime pas qu’on y touche.',
+    parler: '📚 Un livre dépasse un peu des autres… Mieux vaut d’abord en parler à Manu.',
+    ouverte: '📖 Tu tires le vieux livre… un déclic ! La bibliothèque pivote : un passage secret !'
+  },
   topics: [
+    { t: 'Cette cachette, derrière la bibliothèque ?', h: 10, lines: ['Chut. Ça reste entre nous.', 'Tout le monde a besoin d’un endroit à soi, non ?'] },   // 25/11 : 💡 à valider
+    { t: 'Tu y gardes quoi, au juste ?', h: 10, lines: ['Des souvenirs. Et deux ou trois choses qui ne regardent que moi.', 'Le coffre en or ? Garde-le. Tu l’as bien mérité.'] },
     { t: 'Parle-moi du village.', lines: ['Un village magnifique, avec des gens formidables. Il a juste besoin de quelques réparations.', 'Grâce aux demandes du panneau, on avance un peu chaque jour !'] },
     { t: 'Comment es-tu devenu maire ?', lines: ["Élu à l'unanimité ! Les gens m'ont fait confiance tout de suite.", "Et depuis, je me donne corps et âme pour eux. Corps et âme !"] },
     { t: 'Et les impôts, ça sert à quoi ?', h: 1, lines: ['À tout ! Les routes, les lampadaires, la fontaine…', '… Et quelques frais de représentation. Rien de bien important.'] }

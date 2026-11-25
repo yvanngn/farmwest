@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.22** — 2026-11-25 23:49 — On entre chez les voisins ; cachette de Manu à 10 cœurs et son coffre en or
 - **0.2.21** — 2026-11-25 23:32 — Aider chez les autres, coffres en couleur avec titre, menu de test d'Yvan, parties remises à zéro
 - **0.2.20** — 2026-11-25 23:20 — Multi : on voit la ferme des autres telle quelle, choix de sa ferme (réservée), avertissement de version
 - **0.2.19** — 2026-11-25 23:07 — Multi : fermes visitées à la même taille, l'autre joueur en temps réel sur la carte ; animations de combat ; teint du héros avec hache et pioche ; quêtes réunies

@@ -8,13 +8,13 @@ import { iconHTML } from './icons.js';
 export function createChestPanel(g, audio) {
   const ov = document.createElement('div');
   ov.id = 'ovChest'; ov.className = 'overlay';
-  ov.innerHTML = '<div class="panel box chest-panel"><div class="row" style="justify-content:space-between;margin:0"><h2>📦 Coffre</h2><button id="chClose" aria-label="Fermer">✕</button></div><div id="chBody"></div></div>';
+  ov.innerHTML = '<div class="panel box chest-panel"><div class="row" style="justify-content:space-between;margin:0"><h2 id="chTitleH">📦 Coffre</h2><button id="chClose" aria-label="Fermer">✕</button></div><div id="chBody"></div></div>';
   document.body.appendChild(ov);
   const body = ov.querySelector('#chBody');
   let cur = null, all = false;
   // 25/11 : chez un voisin, le coffre est le SIEN : chaque geste se joue sur sa ferme (withView) et lui est envoyé ;
   // on retrouve le coffre par sa place (la vue peut avoir été refaite entre deux gestes).
-  const live = () => cur && ((g.S.chests || []).find(c => c.x === cur.x && c.y === cur.y) || null);
+  const live = () => cur && ((g.S.scene === 'manu_cache' && g.S.cachette && g.S.cachette.chest) || (g.S.chests || []).find(c => c.x === cur.x && c.y === cur.y) || null);   // (le coffre en or de la cachette de Manu)
   const onChest = fn => withView(g, () => { const c = live(); if (c) { cur = c; fn(c); } });
   const close = () => { ov.classList.remove('on'); cur = null; };
   ov.querySelector('#chClose').onclick = () => { audio.play('ui'); close(); };
@@ -22,7 +22,8 @@ export function createChestPanel(g, audio) {
   function render() {
     let c = null; withView(g, () => { c = live(); }); const S = g.S; if (!c) return; cur = c;
     const esc = t => String(t || '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-    const colors = Object.entries(CHEST_COLORS).map(([k, v]) => `<button class="ch-col${(c.color || 'bois') === k ? ' on' : ''}" data-col="${k}" title="${k}" style="background:${v[1]};width:26px;height:26px;border-radius:6px;${(c.color || 'bois') === k ? 'outline:3px solid #ffd24a' : ''}"></button>`).join('');
+    ov.querySelector('#chTitleH').textContent = c.gold ? '🧰 Coffre en or' : '📦 Coffre';
+    const colors = Object.entries(CHEST_COLORS).filter(([k]) => k !== 'or' || c.gold).map(([k, v]) => `<button class="ch-col${(c.color || 'bois') === k ? ' on' : ''}" data-col="${k}" title="${k}" style="background:${v[1]};width:26px;height:26px;border-radius:6px;${(c.color || 'bois') === k ? 'outline:3px solid #ffd24a' : ''}"></button>`).join('');
     const bag = invOrder(S).filter(id => !(id === 'chest' && false)).map(id => cell(id, S.inv[id], 'sac')).join('');
     const box = Object.entries(c.items).map(([id, n]) => cell(id, n, 'coffre')).join('');
     const used = Object.values(c.items).reduce((a, n) => a + Math.ceil(n / stackSize(S)), 0);

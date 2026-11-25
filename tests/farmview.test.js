@@ -74,3 +74,15 @@ test('25/11 : remise à zéro locale : sauvegardes et parties effacées une fois
   const st = { get length() { return m.size; }, key: i => [...m.keys()][i], getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) };
   assert.equal(resetLocal(st, 'x'), 3); assert.deepEqual([...m.keys()].sort(), ['ferme_nom', 'ferme_reset']); assert.equal(resetLocal(st, 'x'), 0);
 });
+
+test('25/11 : on entre dans la cabane et la grange d’un voisin (on y voit les siennes), puis on ressort chez lui', async () => {
+  const { sceneTag, sceneHome } = await import('../src/systems/farmview.js'), { SCENES } = await import('../src/world/scenes.js');
+  assert.equal(sceneTag('house', 2), 'house@2'); assert.equal(sceneTag('town', 2), 'town'); assert.equal(sceneHome('house@0', 0), 'house'); assert.equal(sceneHome('house@1', 0), 'house@1');
+  const owner = makeGame({ state: { farmLot: 2, bed: true, workbench: true } }).g;
+  const d = SCENES.farm.doors.find(x => x.to === 'house'), { g } = makeGame({ state: { farmLot: 0, scene: 'farm:2', x: d.x + .5, y: d.y + 1.2, dir: 1, bed: false, repair: {} } });
+  receiveFarm(g, { lot: 2, data: farmSnapshot(owner.S) });
+  act(g, d.x, d.y);
+  assert.match(g.S.scene, /^(house|maison)@2$/, 'rien n’empêche d’entrer chez lui'); assert.equal(farmView(g).bed, true, 'son lit, pas le mien');
+  const out = SCENES[g.S.scene].doors[0]; g.S.x = out.x + .5; g.S.y = out.y - .3; g.S.dir = 0; act(g, out.x, out.y);
+  assert.equal(g.S.scene, 'farm:2', 'on ressort sur SA ferme');
+});

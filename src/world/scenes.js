@@ -138,6 +138,15 @@ export const LAYOUTS = {
     '#.......#',
     '####D####'
   ],
+  // 25/11 : la cachette de Manu, derrière sa bibliothèque (le coffre en or est dessiné à part, en (3, 3))
+  manu_cache: [
+    '#######',
+    '#WWWWW#',
+    '#K...K#',
+    '#.....#',
+    '#..T..#',
+    '###D###'
+  ],
   // Maison de Myst : sombre, bibliothèque (K), fauteuil (A), lit (B), plante (P) ; la pièce secrète viendra plus tard
   myst: [
     '#########',
@@ -686,6 +695,7 @@ export const SCENES = {
   resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: TOWN_B.Y.x + 2.5, y: TOWN_B.Y.y + TOWN_B.Y.h + .8 } }] },
   rouky: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'plage', spawn: { x: 12.5, y: 5.6 } }] },   // lot 12
   ranch_maison: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'ranch', spawn: { x: 7, y: 6.8 } }] },
+  manu_cache: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'ranch_maison', spawn: { x: 2.5, y: 3.6 } }] },   // 25/11 : on y entre par la bibliothèque
   port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 41.4, y: 21.9 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 41.4, y: 21.9 } },
     { x: 0, y: 10, to: 'plage', spawn: { x: 37.4, y: 10 } }, { x: 0, y: 11, to: 'plage', spawn: { x: 37.4, y: 10 } },   // lot 2e : le long de la plage
     { x: 23, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }, { x: 24, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }] },   // lot 2e : route de l'est
@@ -944,3 +954,9 @@ for (const [sc, S] of Object.entries(SCENES)) { const L = LAYOUTS[sc]; if (!S.ou
 
 // 21/11 (demande de l'utilisateur) : plus de fontaine au centre-ville (la place pavée reste) ; seule la fontaine du rond-point (place de la cavalerie) est gardée.
 LAYOUTS.town = LAYOUTS.town.map(r => r.replace(/F/g, '.'));
+
+// 25/11 : chez un voisin, ses bâtiments (« house@2 »…) ont la même forme que les miens.
+for (const b of ['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']) for (let l = 0; l < 4; l++) {
+  if (SCENES[b]) SCENES[b + '@' + l] = { ...SCENES[b], doors: SCENES[b].doors.map(d => d.to === 'farm' ? { ...d, to: 'farm:' + l } : d) };
+  if (LAYOUTS[b]) LAYOUTS[b + '@' + l] = LAYOUTS[b];
+}

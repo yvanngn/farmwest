@@ -50,7 +50,8 @@ export const ITEMS = {
   coca: { n: 'Coca', p: 10, i: '🥤', buy: 20, eat: { e: 15 }, boost: { speed: 0.5, ms: 5 * 60 * 1000 } },
   confiture_baies_sucree: { n: 'Confiture de baies sucrée', p: 40, i: '🍯', eat: { e: 60 } },
   confiture_mures_sucree: { n: 'Confiture de mûres sucrée', p: 45, i: '🍯', eat: { e: 60 } },
-  chest: { n: 'Coffre', p: 0, i: '📦', keep: true },             // appris auprès d'Igor ; à poser plus tard
+  chest: { n: 'Coffre', p: 0, i: '📦', keep: true },
+  chest_gold: { n: 'Coffre en or', p: 1500, i: '🧰', keep: true },   // 25/11 : la cachette de Manu ; se pose comme un coffre, se vend cher (💡 1500 $)             // appris auprès d'Igor ; à poser plus tard
   bed: { n: 'Lit', p: 0, i: '🛏️', keep: true },                 // 18/11 : plan acheté chez Harry, s'installe dans la cabane
   bone: { n: 'Os', p: 2, i: '🦴' },                              // lot 12 : trouvé en creusant les petits tas ; Rox en raffole
   manteau: { n: 'Manteau d’hiver', p: 150, i: '🧥', keep: true, buy: 400, equip: 'corps' },
