@@ -171,3 +171,6 @@ Près d’un autre joueur, la roue 😊 a un bouton ⚔️ : il propose un duel.
 Récompense du musée : la première collection complète agrandit les piles d’objets de 5 (comme le centre de Golgolas). Le menu des quêtes affiche « 🏛️ Musée : x / 40 ». Un duel s’annule si l’adversaire se déconnecte ou change de zone.
 
 Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques (×1,2). Duel : 100 PV pour chacun, mêmes dégâts pour tous (12), ni objet ni potion ; c’est le joueur touché qui calcule les dégâts et vérifie le rythme des coups et la recharge des techniques (anti-triche).
+
+## Raoul le voyageur
+Deux soirs de suite par semaine (tirés au hasard, affichés sur le panneau d’affichage), de 18 h à 23 h, Raoul tient la halle du marché. Il vend 4 articles par soir : fruits exotiques (mangue, ananas, noix de coco, banane) et composants rares (vanille, cacao, soie, cuir fin, perle, pierre de lune, poudre d’étoile, mandragore) qui serviront à des fabrications plus tard. Une visite sur 4, il apporte aussi un objet unique (jamais deux fois). Hors de ses soirs, la halle s’ouvre comme avant. Pas encore de sprite.
