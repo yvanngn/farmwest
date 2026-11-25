@@ -2,7 +2,11 @@
 // On propose un duel depuis la roue d'émojis ; l'autre accepte ou refuse. Chacun garde son propre combat :
 // mes coups partent par le réseau, l'autre les encaisse et renvoie ses PV. Le duel se fait avec des PV « de duel »
 // (pleins au départ) : les vrais PV reviennent ensuite, personne ne finit à la clinique. Pas de butin. Logique pure.
-import { heroAtk } from './battle.js';
+import { TECHS, TECH_CD, CRIT_P, CRIT_MULT, ATB_RATE } from './battle.js';
+// 25/11 (anti-triche) : celui qui ENCAISSE calcule les dégâts (même base pour tous, l'équipement ne compte pas),
+// vérifie le rythme des coups (pas plus vite que la jauge) et la recharge des techniques.
+export const DUEL_HP = 100, DUEL_ATK = 12;   // 💡
+const minGap = () => 0.85 * 1000 / ATB_RATE;   // un coup au plus toutes les ~2,1 s
 export const DUEL_NEAR = 8;
 const send = (g, payload) => g.bus.emit('net', { event: 'duel', payload: { ...payload, from: g.uid || 'moi' } });
 const log = (B, t) => { B.log.push(t); if (B.log.length > 4) B.log.shift(); };
@@ -19,9 +23,9 @@ export function askDuel(g, to = nearestPlayer(g)) {
 }
 export function startDuel(g, peer, name) {
   const S = g.S;
-  g.battle = { id: 'duel:' + peer, duel: { peer, hp0: S.hp }, foes: [{ type: 'duel', n: name || 'Adversaire', hp: S.maxHp, max: S.maxHp, atb: 0, look: g.others && g.others[peer] && g.others[peer].look }],
+  g.battle = { id: 'duel:' + peer, duel: { peer, hp0: S.hp, maxHp0: S.maxHp, lastHit: -1e9, cd: {} }, foes: [{ type: 'duel', n: name || 'Adversaire', hp: DUEL_HP, max: DUEL_HP, atb: 0, look: g.others && g.others[peer] && g.others[peer].look }],
     hero: { atb: 0.5, defend: false }, turn: false, log: [], over: null, scene: S.scene, allies: {} };
-  S.hp = S.maxHp; log(g.battle, `⚔️ Duel contre ${name || 'ton adversaire'} !`);
+  S.maxHp = DUEL_HP; S.hp = DUEL_HP; log(g.battle, `⚔️ Duel contre ${name || 'ton adversaire'} !`);
   g.bus.emit('battle', 'start'); g.bus.emit('sfx', 'hurt');
   return g.battle;
 }
@@ -29,8 +33,8 @@ export function startDuel(g, peer, name) {
 export function duelAct(g, a) {
   const B = g.battle, S = g.S, f = B.foes[0], peer = B.duel.peer;
   if (a.act === 'attack' || a.act === 'tech') {
-    const mult = a.act === 'tech' ? (a.mult || 1) : 1, dmg = Math.max(1, Math.round(heroAtk(S) * mult * (0.85 + g.rnd() * 0.3)));
-    send(g, { act: 'hit', to: peer, dmg }); log(B, `${a.icon || '⚔️'} Tu frappes ${f.n} !`); f.hurt = 1;
+    const T = a.act === 'tech' && TECHS[a.tech];
+    send(g, { act: 'hit', to: peer, tech: T ? a.tech : null }); log(B, `${T ? T.i : '⚔️'} Tu frappes ${f.n} !`); f.hurt = 1;
   } else if (a.act === 'defend') send(g, { act: 'hp', to: peer, hp: S.hp });
   else if (a.act === 'flee') { send(g, { act: 'flee', to: peer }); log(B, '🏳️ Tu abandonnes le duel.'); B.over = 'fled'; g.bus.emit('battle', 'fled'); }
   else send(g, { act: 'hp', to: peer, hp: S.hp });
@@ -51,8 +55,13 @@ export function onDuel(g, p) {
   if (!B || !B.duel || B.duel.peer !== p.from || B.over) return false;
   const f = B.foes[0];
   if (p.act === 'hit') {
-    const dmg = Math.max(1, Math.min(200, Math.round((+p.dmg || 1) * (B.hero.defend ? 0.5 : 1))));
-    S.hp = Math.max(0, S.hp - dmg); f.anim = 1; log(B, `${f.n} frappe : −${dmg} ❤️${B.hero.defend ? ' (paré)' : ''}`);
+    const now = g.now(), D = B.duel, T = p.tech && TECHS[p.tech];
+    if (now - D.lastHit < minGap()) return false;   // trop rapide : ignoré
+    for (const k in D.cd) if (D.cd[k] > 0) D.cd[k]--;
+    if (p.tech && (!T || D.cd[p.tech] > 0)) return false;   // technique inconnue ou pas rechargée : ignorée
+    if (T) D.cd[p.tech] = TECH_CD; D.lastHit = now;
+    const crit = g.rnd() < CRIT_P, dmg = Math.max(1, Math.round(DUEL_ATK * (T ? T.mult : 1) * (0.85 + g.rnd() * 0.3) * (crit ? CRIT_MULT : 1) * (B.hero.defend ? 0.5 : 1)));
+    S.hp = Math.max(0, S.hp - dmg); f.anim = 1; log(B, `${f.n} frappe : −${dmg} ❤️${crit ? ' 💥 Critique !' : ''}${B.hero.defend ? ' (paré)' : ''}`);
     g.bus.emit('sfx', 'hurt'); g.bus.emit('battle', 'hit');
     send(g, { act: 'hp', to: p.from, hp: S.hp });
     if (S.hp <= 0) { log(B, '💫 Tu as perdu le duel !'); B.over = 'lose'; send(g, { act: 'ko', to: p.from }); g.bus.emit('battle', 'lose'); }
@@ -61,7 +70,7 @@ export function onDuel(g, p) {
   return true;
 }
 // Fin du duel : les vrais PV reviennent.
-export function closeDuel(g) { const B = g.battle; g.S.hp = Math.min(g.S.maxHp, B.duel.hp0); g.battle = null; g.bus.emit('battle', 'close'); return B.over; }
+export function closeDuel(g) { const B = g.battle; g.S.maxHp = B.duel.maxHp0; g.S.hp = Math.min(g.S.maxHp, B.duel.hp0); g.battle = null; g.bus.emit('battle', 'close'); return B.over; }
 // 25/11 : sûreté — si l'adversaire se déconnecte ou quitte la zone, le duel s'annule (plus d'écran bloqué).
 export function duelTick(g) {
   const B = g.battle; if (!B || !B.duel || B.over) return false;

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.15** — 2026-11-25 21:55 — Recharge des techniques, coups critiques ; duel loyal et anti-triche
 - **0.2.14** — 2026-11-25 21:46 — Musée : compteur, 1re collection = piles +5 ; duel annulé si l'adversaire part
 - **0.2.13** — 2026-11-25 21:38 — Étincelles d'impact sur les coups d'outil
 - **0.2.12** — 2026-11-25 21:31 — Pioche et hache du héros (coup vertical) ; carte de la région v3 (musée, zoo, fête)

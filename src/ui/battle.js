@@ -1,5 +1,5 @@
 // Lot 30a : écran de combat au tour par tour (fond de la zone, héros à gauche, monstres à droite, menu en bas).
-import { heroAct, closeBattle, TECHS, foodIds, joinable, joinBattle } from '../systems/battle.js';
+import { heroAct, closeBattle, techReady, TECHS, foodIds, joinable, joinBattle } from '../systems/battle.js';
 import { ITEMS } from '../data/items.js';
 import { MOBS } from '../data/wild.js';
 import { drawChar } from '../render/sprites.js';
@@ -24,9 +24,9 @@ export function createBattleUI(g, audio) {
     if (!B.turn) { M.innerHTML = `<p class="info">${B.joining ? '🤝 On te fait une place dans le combat…' : '⏳ Ta jauge se remplit…'}</p>`; return; }
     const alive = B.foes.filter(f => f.hp > 0);
     if (pend) { M.innerHTML = '<p class="info">Quel ennemi ?</p>' + alive.map((f, i) => `<button data-k="target" data-v="${i}">${f.n} (${f.hp})</button>`).join('') + '<button data-k="back">◀</button>'; return; }
-    if (sub === 'tech') { M.innerHTML = Object.entries(TECHS).map(([id, T]) => `<button data-k="tech" data-v="${id}" ${g.S.energy < T.e ? 'disabled' : ''} title="${T.txt}">${T.i} ${T.n} <small>${T.e} ⚡</small></button>`).join('') + '<button data-k="back">◀</button>'; return; }
+    if (sub === 'tech') { M.innerHTML = Object.entries(TECHS).map(([id, T]) => `<button data-k="tech" data-v="${id}" ${g.S.energy < T.e || !techReady(B, id) ? 'disabled' : ''} title="${T.txt}">${T.i} ${T.n} <small>${techReady(B, id) ? T.e + ' ⚡' : '⏳ ' + B.hero.cd[id] + ' tour' + (B.hero.cd[id] > 1 ? 's' : '')}</small></button>`).join('') + '<button data-k="back">◀</button>'; return; }
     if (sub === 'item') { const ids = foodIds(g.S); M.innerHTML = (ids.length ? ids.map(id => `<button data-k="item" data-v="${id}">${iconHTML(id)} ${ITEMS[id].n} ×${g.S.inv[id]}</button>`).join('') : '<p class="info">Rien à manger dans le sac.</p>') + '<button data-k="back">◀</button>'; return; }
-    M.innerHTML = '<button data-k="attack">⚔️ Attaquer</button><button data-k="sub" data-v="tech">💥 Techniques</button><button data-k="sub" data-v="item">🍞 Objets</button><button data-k="defend">🛡️ Se défendre</button><button data-k="flee">💨 Fuir</button>';
+    M.innerHTML = '<button data-k="attack">⚔️ Attaquer</button><button data-k="sub" data-v="tech">💥 Techniques</button>${B.duel ? '' : '<button data-k="sub" data-v="item">🍞 Objets</button>'}<button data-k="defend">🛡️ Se défendre</button><button data-k="flee">💨 Fuir</button>';
   }
   const act = a => { const B = g.battle, n = B.foes.filter(f => f.hp > 0).length; if ((a.act === 'attack' || (a.act === 'tech' && !TECHS[a.tech].all)) && n > 1 && a.target == null) { pend = a; menu(); return; } pend = null; sub = null; heroAct(g, a); audio && audio.play && audio.play('ui'); menu(); };
   $('#btMenu').addEventListener('click', e => {

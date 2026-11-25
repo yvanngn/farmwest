@@ -22,11 +22,15 @@ export const FLEE_P = 0.6;             // chance de fuir 💡
 export const JOIN_R = 4;               // les monstres de la même salle à moins de 4 cases rejoignent le combat 💡
 export const MAX_FOES = 3, MAX_ALLIES = 3;
 export const JOIN_DIST = 8;            // on peut rejoindre un combat à moins de 8 cases 💡
+export const TECH_CD = 3;           // 25/11 (l'utilisateur) : une technique se recharge pendant 3 tours 💡
+export const CRIT_P = 0.1, CRIT_MULT = 1.2;   // 25/11 (l'utilisateur) : coup critique (10 % 💡, ×1,2)
 export const TECHS = {                 // 💡 techniques de base (la magie viendra plus tard)
   fort: { n: 'Coup puissant', i: '💥', e: 4, mult: 1.8, txt: 'Un coup lourd sur un ennemi.' },
   balayage: { n: 'Balayage', i: '🌀', e: 6, mult: 0.8, all: true, txt: 'Frappe tous les ennemis.' }
 };
 export const heroAtk = S => (hasTool(S, 'sword') ? 14 + 7 * (toolTier(S, 'sword') - 1) : 5) + equipAtk(S);   // à mains nues : 5 ; 25/11 : + équipement (pantalon +3)
+export const techReady = (B, id) => !((B.hero.cd || {})[id] > 0);
+const cdTurn = (B, used) => { const cd = (B.hero.cd ||= {}); for (const k in cd) if (cd[k] > 0) cd[k]--; if (used) cd[used] = TECH_CD; };
 export const foodIds = S => Object.keys(S.inv || {}).filter(id => S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat);
 const alive = B => B.foes.filter(f => f.hp > 0);
 const roll = g => 0.85 + g.rnd() * 0.3;
@@ -77,16 +81,16 @@ export function heroAct(g, a) {
   const B = g.battle, S = g.S; if (!B || B.over || !B.turn) return false;
   if (B.remote) return remoteAct(g, a);   // 30c : je suis l'allié d'un autre joueur
   if (B.duel) {   // 25/11 : duel entre joueurs
-    if (a.act === 'tech') { const T = TECHS[a.tech]; if (!T) return false; if (S.energy < T.e) { say(B, `Pas assez d'énergie pour ${T.n} (${T.e} ⚡).`); return false; } S.energy -= T.e; a = { ...a, mult: T.mult, icon: T.i }; }
-    if (a.act === 'item') { const it = ITEMS[a.item]; if (!it || !it.eat || !(S.inv[a.item] > 0)) return false; add(g, a.item, -1); S.energy = Math.min(S.maxE, S.energy + (it.eat.e || 0)); S.hp = Math.min(S.maxHp, S.hp + (it.eat.h || 0)); say(B, `${it.n} : +${it.eat.h || 0} ❤️`); }
+    if (a.act === 'item') { say(B, 'Pas d’objets pendant un duel.'); return false; }   // 25/11 : ni objet ni potion en duel
+    if (a.act === 'tech') { const T = TECHS[a.tech]; if (!T || !techReady(B, a.tech)) return false; if (S.energy < T.e) { say(B, `Pas assez d'énergie pour ${T.n} (${T.e} ⚡).`); return false; } S.energy -= T.e; }
     B.hero.defend = a.act === 'defend'; if (B.hero.defend) say(B, '🛡️ Tu te mets en garde.');
-    duelAct(g, a); B.hero.atb = 0; B.turn = false; return true;
+    duelAct(g, a); cdTurn(B, a.act === 'tech' && a.tech); B.hero.atb = 0; B.turn = false; return true;
   }
   const targets = alive(B), tgt = targets[a.target | 0] || targets[0];
   B.hero.defend = false;
   if (a.act === 'attack') hitFoe(g, tgt, heroAtk(S), '⚔️');
   else if (a.act === 'tech') {
-    const T = TECHS[a.tech]; if (!T) return false;
+    const T = TECHS[a.tech]; if (!T || !techReady(B, a.tech)) return false;
     if (S.energy < T.e) { say(B, `Pas assez d'énergie pour ${T.n} (${T.e} ⚡).`); return false; }
     S.energy -= T.e;
     for (const f of T.all ? targets : [tgt]) hitFoe(g, f, heroAtk(S) * T.mult, T.i);
@@ -99,15 +103,16 @@ export function heroAct(g, a) {
     if (g.rnd() < FLEE_P) { say(B, '💨 Tu prends la fuite !'); end(g, 'fled'); }
     else say(B, '💨 Impossible de fuir !');
   } else return false;
+  cdTurn(B, a.act === 'tech' && a.tech);
   B.hero.atb = 0; B.turn = false;
   if (!B.over && !alive(B).length) win(g);
   return true;
 }
 
 function hitFoe(g, f, base, icon) {
-  const B = g.battle, dmg = Math.max(1, Math.round(base * roll(g)));
+  const B = g.battle, crit = g.rnd() < CRIT_P, dmg = Math.max(1, Math.round(base * roll(g) * (crit ? CRIT_MULT : 1)));
   f.hp = Math.max(0, f.hp - dmg); f.hurt = 1;
-  say(B, `${icon} ${f.n} : −${dmg}${f.hp <= 0 ? ' — vaincu !' : ''}`);
+  say(B, `${icon} ${f.n} : −${dmg}${crit ? ' 💥 Critique !' : ''}${f.hp <= 0 ? ' — vaincu !' : ''}`);
   g.bus.emit('sfx', 'hit');
 }
 
@@ -210,9 +215,9 @@ export function claimWin(g, types) {
 }
 function remoteAct(g, a) {
   const B = g.battle, S = g.S, p = { bid: B.id, host: B.host, id: g.uid || 'moi', a, atk: heroAtk(S) };
-  if (a.act === 'tech') { const T = TECHS[a.tech]; if (!T) return false; if (S.energy < T.e) { say(B, `Pas assez d'énergie pour ${T.n} (${T.e} ⚡).`); return false; } S.energy -= T.e; }
+  if (a.act === 'tech') { const T = TECHS[a.tech]; if (!T || !techReady(B, a.tech)) return false; if (S.energy < T.e) { say(B, `Pas assez d'énergie pour ${T.n} (${T.e} ⚡).`); return false; } S.energy -= T.e; }
   if (a.act === 'item') { const it = ITEMS[a.item]; if (!it || !it.eat || !(S.inv[a.item] > 0)) return false; add(g, a.item, -1); S.energy = Math.min(S.maxE, S.energy + (it.eat.e || 0)); p.heal = it.eat.h || 0; }
-  g.bus.emit('net', { event: 'battleAct', payload: p });
+  g.bus.emit('net', { event: 'battleAct', payload: p }); cdTurn(B, a.act === 'tech' && a.tech);
   B.turn = false; B.sent = true; B.hero.atb = 0;
   if (a.act === 'flee') { B.over = 'fled'; say(B, '💨 Tu quittes le combat.'); g.bus.emit('battle', 'fled'); }
   return true;
