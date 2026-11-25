@@ -450,7 +450,7 @@ export const HARRY = {
 // Peu de gens viennent le voir. Le jour, il dort à côté de sa cabane ; le soir, il est chez lui. Répliques (💡 Claude).
 export const ROUKY = {
   id: 'rouky', name: 'Rouky', title: 'pêcheur', de: 'de lui', color: '#7aa6c8', voice: 'voiceChef',
-  look: { folk: 'rouky', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#e8e4dc', beard: '#e8e4dc', hat: 'cap', shirt: '#5a7aa8', overalls: '#6a5a3a', pants: '#6a5a3a', shoes: '#4a3a2a', stout: true },
+  look: { planche: 'rouky_v3', folk: 'rouky', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#e8e4dc', beard: '#e8e4dc', hat: 'cap', shirt: '#5a7aa8', overalls: '#6a5a3a', pants: '#6a5a3a', shoes: '#4a3a2a', stout: true },
   home: 'rouky', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'plage', at: { x: 16.5, y: 4.6 }, from: 360, to: 1080 }, napping: true,   // dort dehors le jour, chez lui le soir
   traits: ['Vieux pêcheur, vit de la pêche', 'Son chien s’appelle Rox', 'Semble être né ici', 'A travaillé dans les chemins de fer', 'Peu de gens viennent le voir'],
   taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },   // 💡 à décrire

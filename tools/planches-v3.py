@@ -17,6 +17,7 @@ PL = [
   dict(name='ed_v3', path='docs/sprites/ed-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,), keep=228, untowel=(150, 150, 150)),   # 22/11 : profil case 4 tournée vers la droite → retournée ; torchon (présent sur une case sur deux) retiré
   dict(name='suzie_v3', path='docs/sprites/suzie-v3.jpg', H=42, flip=False, backfix={}, pflip=(3,), keep=228, speck=16),   # 22/11 : profil case 4 tournée vers la droite → retournée ; keep : tablier crème ; speck : pixels blancs le long des bras
   dict(name='franck_v3', path='docs/sprites/franck-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,)),   # 25/11 : Franck, coursier de nuit (grand) ; profil case 4 tournée vers la droite → retournée
+  dict(name='rouky_v3', path='docs/sprites/rouky-v3.jpg', H=42, flip=False, backfix={}, pflip=(3,)),   # 25/11 : Rouky, le vieux pêcheur (petit, trapu) ; profil case 4 tournée vers la droite → retournée
   dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21, pfix={3: 1}),   # 22/11 : le forgeron ; profil case 4 : corps à l'envers → pfix
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
