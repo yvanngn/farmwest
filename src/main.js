@@ -63,7 +63,7 @@ import { isPath, isGate, nearFarmExit } from './world/map.js';
 import { createPlayerMarket } from './net/market.js';
 import { facingTile } from './systems/movement.js';
 import { aimTile } from './systems/reach.js';
-import { consume } from './systems/player.js';
+import { consume, boostTick } from './systems/player.js';
 import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
 import { updatePlayer } from './systems/movement.js';
@@ -334,6 +334,7 @@ function loop(now) {
     else if (g.talking || arrivee || g.battle || g.cutscene) { g.player.target = null; if (!inIntro || g.introWait) g.player.walkFrame = 0;   // 22/11 : pendant l'intro, c'est elle qui fait marcher le héros (descente du train)
       if (g.battle) tickBattle(g, dt); }   // lot 30a : pendant un combat, seules les jauges avancent   // pendant un dialogue ou l'arrivée, on ne bouge pas
     else updatePlayer(g, dt, input.keys, (tx, ty) => act(g, tx, ty));
+    boostTick(g, dt * 1000);   // 25/11 : le coca
     const wf = g.player.walkFrame; if (wf !== lastFrame && (wf === 1 || wf === 3)) audio.play('step'); lastFrame = wf;
     if (!timePaused(g.S)) tickTime(g, dt * 1000);   // 22/11 : le temps est en pause pendant la fête d'accueil
     wander(g, dt);

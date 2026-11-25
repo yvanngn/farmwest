@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.143** — 2026-11-25 01:51 — Franck coursier de nuit, Jojo le shérif, saloon Baloon et ses boissons
 - **0.1.142** — 2026-11-24 18:56 — Application installable sur Android (plein écran, paysage)
 - **0.1.141** — 2026-11-24 14:01 — Ranch agrandi pour la fête, Igor et Myst debout, Jade et Bynou, confitures sucrées
 - **0.1.140** — 2026-11-24 13:38 — Journal dans le menu, barre d'XP sous la vie

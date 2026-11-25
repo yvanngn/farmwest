@@ -418,3 +418,9 @@ Réponses de l'utilisateur (18/11) — le lot est prêt à lancer :
 - Routines quotidiennes de tous les PNJ (modèle : Hailey).
 - Objet pour parler à l'esprit de la quête Ghostbuster (lanceur à neutrons ?).
 - ~~Qui donne la canne à pêche~~ → Rouky (lot 12).
+- ~~Boissons pour le bar~~ → Ed vend limonade, jus et coca au saloon Baloon (25/11).
+
+## Idée de quête (an 2, décrite par l'utilisateur le 25/11) : « L'argent qui disparaît »
+- Sur une somme qu'on doit recevoir de l'étal, une petite part disparaît : on doit enquêter.
+- En fait, Franck, le coursier de nuit, nous a volé pour rembourser son créancier, qui l'agresse. Il faudra l'aider.
+- ❓ À préciser avant le lot : qui est le créancier, comment on enquête (indices, témoins : Myst ? Jojo le shérif ?), comment on aide Franck, ce qu'on récupère.

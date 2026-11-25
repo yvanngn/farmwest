@@ -29,7 +29,7 @@ export const SPOTS = {   // où se tient chacun pendant la fête (en cases), sur
   chef: { x: 17.8, y: 3.9, dir: 2 }, harry: { x: 25.8, y: 6.0, dir: 0 }, rouky: { x: 28.0, y: 6.0, dir: 0 }, ed: { x: 30.2, y: 6.0, dir: 0 },
   luna: { x: 12.4, y: 5.4, dir: 3 }, franck: { x: 10.6, y: 7.8, dir: 1 }, hailey: { x: 20.6, y: 11.0, dir: 1 }, suzie: { x: 23.6, y: 11.0, dir: 1 },
   jade: { x: 13.8, y: 10.2, dir: 0 }, cuistot: { x: 27.4, y: 11.0, dir: 1 }, igor: { x: 33.2, y: 8.8, dir: 2 }, myst: { x: 35.4, y: 12.0, dir: 2 },
-  mineur: { x: 30.4, y: 11.2, dir: 1 }
+  mineur: { x: 30.4, y: 11.2, dir: 1 }, jojo: { x: 21.2, y: 4.6, dir: 2 }
 };   // (Golgolas, l'ermite caché, ne vient pas : on le découvre plus tard)
 export const CHIFOUMI = ['luna', 'jade', 'hailey', 'igor', 'cuistot'];   // 💡 ceux qui jouent au chifoumi
 export const GIFTS = ['croissant', 'confiture_baies', 'confiture_mures', 'tisane', 'bread', 'egg'];   // 💡 petits cadeaux

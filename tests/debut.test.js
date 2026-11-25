@@ -102,8 +102,8 @@ test('forêt : des habitants s’y promènent à certaines heures', () => {
   S.day = 3; placeNPC(g.npcs.luna, S, OUT_FROM, OUT_TO);
   assert.equal(g.npcs.luna.scene, 'quartier', 'pas tous les jours');
   S.minute = 400; S.day = 2; placeNPC(g.npcs.franck, S, OUT_FROM, OUT_TO);
-  assert.equal(g.npcs.franck.scene, 'franck', 'Franck, trop timide au début');
-  for (const n of [LUNA, FRANCK, CHEF]) for (const w of n.walks) assert.equal(LAYOUTS.foret[Math.floor(w.at.y)][Math.floor(w.at.x)], '.');
+  assert.equal(g.npcs.franck.scene, 'franck', 'Franck dort le matin (coursier de nuit, 25/11)');
+  for (const n of [LUNA, CHEF]) for (const w of n.walks) assert.equal(LAYOUTS.foret[Math.floor(w.at.y)][Math.floor(w.at.x)], '.');
 });
 
 test('une ferme de départ par joueur : 4 emplacements, chacun annonce le sien', () => {
@@ -312,9 +312,9 @@ test('Farmwest lot 4 : quêtes principales (cabane, coffre, pioche, hache, pelle
   assert.ok(!ids.includes('coffre'), '18/11 : le coffre devient une quête secondaire'); assert.ok(QUESTS.coffre && !QUESTS.coffre.main);
   assert.ok(!ids.includes('cuisine') && !ids.includes('pelle'), 'confiture retirée ; pelle fusionnée avec la grange');
   const { g, S } = start({ repair: { house: { wood: 39, stone: 15 }, grange: { wood: 0, stone: 0 } }, inv: { wood: 5, stone: 5 }, sel: 'hammer' });
-  assert.equal(questVisible(S, 'franck'), false, 'secondaire cachée'); assert.ok(questVisible(S, 'debut'));
+  assert.equal(questVisible(S, 'coffre'), false, 'secondaire cachée'); assert.ok(questVisible(S, 'debut'));
   for (let i = 0; i < 3 && !isRepaired(S, 'house'); i++) contribute(g, 'house'); assert.ok(isRepaired(S, 'house'));
-  assert.ok(!S.recipes.includes('chest'), 'le coffre s’apprend auprès de Harry (lot 6)'); assert.ok(questVisible(S, 'franck'));
+  assert.ok(!S.recipes.includes('chest'), 'le coffre s’apprend auprès de Harry (lot 6)'); assert.ok(questVisible(S, 'coffre'));
 });
 
 test('Farmwest lot 6 (revu le 18/11) : Harry vend le plan du coffre ; métier de charpentier', async () => {

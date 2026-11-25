@@ -21,7 +21,7 @@ export function createNight({ audio, save }) {
     // 22/11 : le coursier de nuit apporte l'argent de l'étal — total et détail des ventes
     const P = n.paid; ventes.hidden = !P;
     if (P) { const rows = P.sales.map(x => `<li><span>${esc(x.who)} : ${x.n} × ${esc(itemName(x.id))}</span><b>+${x.v} $</b></li>`).join('');
-      ventes.innerHTML = `<h3>🌙 Le coursier de nuit est passé</h3><p>Tes ventes à l'étal : <b class="nuit-total">+${P.total} $</b></p><ul>${rows}</ul>`; }
+      ventes.innerHTML = `<h3>🌙 Franck, le coursier de nuit, est passé</h3><p>Tes ventes à l'étal : <b class="nuit-total">+${P.total} $</b></p><ul>${rows}</ul>`; }
     const t0 = performance.now(), D = 2600, pct = v => Math.round(100 * v / (n.max || 100));
     const step = now => {   // l'énergie remonte doucement
       const k = Math.min(1, (now - t0) / D), e = Math.round(n.from + (n.to - n.from) * (1 - (1 - k) ** 2));

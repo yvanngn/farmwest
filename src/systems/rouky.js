@@ -8,7 +8,10 @@ export const roukyMet = S => !!(S.quests && S.quests.rouky && S.quests.rouky.met
 export const hasRod = S => !!(S.tools && S.tools.rod);
 
 // Rox est couché à côté de son maître (dehors le jour, dans la cabane le soir).
-export const roxPos = n => n && n.scene && n.scene !== 'none' ? { scene: n.scene, x: n.x + 1.1, y: n.y + .3 } : null;
+// 25/11 (l'utilisateur) : pendant la fête, Rox reste au pied de la scène (Rouky joue du banjo dessus).
+export const ROX_FETE = { x: 27.2, y: 7.6 };
+export const roxPos = n => !(n && n.scene && n.scene !== 'none') ? null : n.scene === 'ranch' ? { scene: 'ranch', ...ROX_FETE }   // (Rouky ne va au ranch que pour la fête)
+   : { scene: n.scene, x: n.x + 1.1, y: n.y + .3 };
 export function roxAt(g, x, y) {
   const p = roxPos(g.npcs.rouky);
   return !!p && p.scene === (g.S.scene || 'farm') && Math.floor(p.x) === x && Math.floor(p.y) === y;

@@ -114,27 +114,15 @@ test('Luna : dehors le jour devant sa maison (quartier), chez elle le soir ; sa 
 import { FRANCK } from '../src/data/npcs.js';
 import { questProgress } from '../src/systems/quests.js';
 
-test('Franck reste chez lui ; à 2 cœurs il sort s’asseoir devant chez lui en fin de journée', () => {
-  const { g, S } = makeGame({ state: { minute: 1060 } });
-  registerNPC(g, FRANCK); const n = g.npcs.franck;
-  placeNPC(n, S, OUT_FROM, OUT_TO);
-  assert.equal(n.scene, 'franck', 'timide : il reste à l’intérieur');
-  S.social.franck.points = 2 * POINTS_PER_HEART; placeNPC(n, S, OUT_FROM, OUT_TO);
-  assert.equal(n.scene, 'quartier');
-  assert.equal(n.justOut, true, 'première sortie annoncée');
-  S.minute = 700; placeNPC(n, S, OUT_FROM, OUT_TO);
-  assert.equal(n.scene, 'franck', 'pas en pleine journée');
-});
-
-test('Franck ne parle jamais de son traumatisme ; la quête avance avec la confiance', () => {
-  assert.ok(FRANCK.story.every(l => !/(accident|mort|perdu|abandon)/i.test(l.t)), 'on ne saura jamais ce qui s’est passé');
-  const { g, S } = makeGame({ state: { minute: 600 } });
-  registerNPC(g, FRANCK);
-  assert.equal(questProgress(S, 'franck').cur, 0);
-  S.scene = 'franck'; placeNPC(g.npcs.franck, S, OUT_FROM, OUT_TO); talk(g, 'franck');
-  assert.equal(questProgress(S, 'franck').cur, 1);
-  S.social.franck.points = 4 * POINTS_PER_HEART;
-  assert.equal(questProgress(S, 'franck').cur, 4, 'reste : l’objet à fabriquer');
+// 25/11 (l'utilisateur) : Franck n'est plus le voisin timide : c'est le coursier de nuit, très dépensier, qui joue au saloon.
+test('25/11 : Franck est le coursier de nuit ; plus de quête « Aider Franck à sortir »', async () => {
+  const { QUESTS } = await import('../src/systems/quests.js');
+  assert.ok(!QUESTS.franck, 'quête retirée');
+  assert.ok(FRANCK.traits.includes('Coursier de nuit') && !FRANCK.traits.includes('Timide'));
+  assert.ok(!FRANCK.shy && !FRANCK.walks, 'plus de sorties « timides »');
+  assert.ok(FRANCK.story.some(l => /coursier|ventes/i.test(l.t)), 'il dit qu’il apporte l’argent des ventes');
+  const fs = await import('node:fs'), night = fs.readFileSync(new URL('../src/ui/night.js', import.meta.url), 'utf8');
+  assert.match(night, /Franck, le coursier de nuit, est passé/);
 });
 
 test('maison de Franck à côté de celle de Luna, on y entre par sa porte', () => {
@@ -269,4 +257,14 @@ test('24/11 : le bouton d’action fait avancer une bulle, une fois par appui', 
   const main = fs.readFileSync(new URL('../src/main.js', import.meta.url), 'utf8'), ctl = fs.readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
   assert.match(main, /if \(dialog\.isOpen\) \{ actHeldDlg = true; if \(first\) dialog\.advance\(\); return; \}/);
   assert.match(ctl, /onAct\(true\);.*setInterval\(\(\) => onAct\(false\)/);
+});
+
+test('25/11 : Jojo, le shérif, devant son bureau au centre-ville, et invité à la fête', async () => {
+  const { JOJO, NPCS } = await import('../src/data/npcs.js'), { SPOTS } = await import('../src/systems/fete.js'), { CAST } = await import('../src/render/folk.js');
+  assert.equal(NPCS.jojo, JOJO); assert.ok((Array.isArray(CAST) ? CAST.some(c => c.id === 'jojo') : !!CAST.jojo), 'apparence « pixel moderne »');
+  assert.ok(JOJO.traits.some(t => /veuf/i.test(t)) && JOJO.traits.some(t => /tireur/i.test(t)));
+  const { g, S } = makeGame({ state: { minute: 700, scene: 'town' } }); registerNPC(g, JOJO);
+  placeNPC(g.npcs.jojo, S, OUT_FROM, OUT_TO);
+  assert.equal(g.npcs.jojo.scene, 'town'); assert.ok(!isSolid(S, Math.floor(JOJO.day.x), Math.floor(JOJO.day.y)));
+  assert.ok(SPOTS.jojo, 'il vient à la fête');
 });

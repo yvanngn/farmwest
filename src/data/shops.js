@@ -7,7 +7,8 @@ export const SHOPS = {
   stall: { n: 'Magasin général',   // 💡 nom western (avant : Étal du marché)
     i: '🌱', sells: ['hay_seed', 'wheat_seed', 'carrot_seed', 'corn_seed', 'manteau'] },
   forge: { n: 'Forge d’Igor', i: '⚒️', sells: [] },   // 20/11 : plus besoin de louche
-  feed: { n: 'Marchand d\'animaux', i: '🐾', sells: ['hay'] }
+  feed: { n: 'Marchand d\'animaux', i: '🐾', sells: ['hay'] },
+  saloon: { n: 'Saloon Baloon', i: '🍹', sells: ['limonade', 'jus', 'coca'] }   // 25/11 : les boissons d'Ed
 };
 
 // 20/11 (demande de l'utilisateur) : se débarrasser de ses objets.

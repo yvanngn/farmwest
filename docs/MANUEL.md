@@ -140,3 +140,8 @@ Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec
 ## Installer Farmwest sur Android (24/11)
 - Ouvre https://yvanngn.github.io/farmwest/ dans Chrome, puis touche « 📲 Installer Farmwest » sur l'écran titre (ou menu ⋮ → « Installer l'application »).
 - L'icône Farmwest apparaît sur l'écran d'accueil : le jeu s'ouvre en plein écran et en paysage, et se lance même sans réseau.
+
+## Saloon Baloon et Jojo (25/11)
+- Parle à Ed au comptoir → « Qu’est-ce que tu sers ? » : limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡), coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 minutes).
+- Franck, le coursier de nuit, t'apporte chaque nuit l'argent de tes ventes à l'étal ; le soir, il joue au black jack au saloon.
+- Jojo, le shérif, se tient devant son bureau, au sud-ouest du centre-ville.

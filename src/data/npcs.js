@@ -85,53 +85,50 @@ export const CHEF = {
   chat: ['Le village renaît un peu plus chaque jour.', "Tu as fouillé la grange ? On dit qu'elle s'enfonce loin sous la colline."],
   react: { aime: 'Oh, c\'est gentil ! Merci.', neutre: 'Merci bien.', deteste: 'Hum… je vais faire semblant de ne pas avoir vu ça.' }
 };
-// Franck, voisin de Luna (décrit par l'utilisateur) : timide, sort peu. Un traumatisme d'enfance
-// dont il ne parle pas — on ne le saura jamais. Il laisse passer le temps ; un objet fabriqué l'animera un jour.
+// Franck (25/11, décrit par l'utilisateur) : le coursier de nuit, très dépensier, joue son salaire au saloon, a des dettes.
 // Apparence, goûts, répliques et questions : 💡 propositions de Claude, à valider.
 export const FRANCK = {
   id: 'franck', name: 'Franck', de: 'de lui', color: '#8ab4d8', voice: 'voiceFranck',
   // décrit par l'utilisateur : grand, cheveux mi-longs, l'air triste
   look: { folk: 'franck', body: 'h', bottom: 'pant', skin: '#e8c4a4', hair: 0, curly: true, hairC: '#7a4a2a', hat: 'cowboy', shirt: '#a8432f', vest: '#6a4426', pants: '#6a4a2a', shoes: '#5a3a22', tall: true, sad: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
+  // 25/11 (l'utilisateur) : Franck n'est plus le voisin timide. C'est le coursier de nuit : chaque nuit, il fait sa tournée et
+  // apporte à chacun l'argent de ses ventes à l'étal. Très dépensier, il laisse son salaire au saloon (black jack) ; il a des
+  // dettes, et il lui arrive de prendre un peu des sous qu'il doit distribuer (quête de l'an 2, à venir : ROADMAP).
+  // Le jour, il dort (il travaille la nuit) ; il sort l'après-midi devant chez lui, et passe ses soirées au saloon.
   home: 'franck', outScene: 'quartier', inside: { x: 5.5, y: 2.7 }, day: { x: 11.5, y: 16.4 },
-  walks: [{ scene: 'foret', from: 390, to: 450, every: 2, at: { x: 5.5, y: 12.5 } }],   // à l'aube, quand personne ne le voit (à partir de 2 cœurs) (💡)
-  shy: { minHearts: 2, from: 1020, to: 1140 },   // à partir de 2 cœurs, il s'assoit devant chez lui en fin de journée
-  traits: ['Timide', 'Sort peu', 'Laisse passer le temps', 'Aimait peut-être fabriquer des choses'],
-  taste: { adore: ['croissant'], aime: ['bread', 'egg', 'wood'], naime: ['slime'], deteste: ['truffle'] },
+  traits: ['Coursier de nuit', 'Très dépensier', 'Passe ses soirées au saloon', 'Toujours un peu à court d’argent'],   // 💡 goûts ci-dessous
+  taste: { adore: ['coca'], aime: ['croissant', 'limonade', 'bread'], naime: ['slime'], deteste: ['truffle'] },
   react: {
-    adore: '… Pour moi ? … Merci. Vraiment.',
-    aime: '… Merci. C\'est gentil.',
-    neutre: 'Oh. … Merci.',
-    naime: '… Je vais le poser là.',
-    deteste: "Ça sent… bizarre. Tu peux le garder ?"
+    adore: 'Un coca ? Pour moi ? Toi, tu sais parler aux gens !',
+    aime: 'Oh, merci ! Ça tombe bien, je suis un peu juste ce mois-ci.',
+    neutre: 'Merci. C’est gentil.',
+    naime: 'Euh… je vais le garder pour plus tard. Beaucoup plus tard.',
+    deteste: 'Ça, même pour me rembourser, je n’en voudrais pas.'
   },
-  already: '… Tu m\'as déjà apporté quelque chose aujourd\'hui.',
+  already: 'Tu m’as déjà fait un cadeau aujourd’hui. Garde tes sous, crois-moi.',
   story: [
-    { h: 0, t: '… Oh. Bonjour.' },
-    { h: 0, t: 'Je… je ne reçois pas beaucoup de visites.' },
-    { h: 0, t: 'Tu peux bien refermer la porte en partant ? Merci.' },
-    { h: 1, t: "Je m'appelle Franck. J'habite ici depuis longtemps." },
-    { h: 1, t: 'Les journées passent. Je regarde par la fenêtre, surtout.' },
-    { h: 2, t: "Il s'est passé quelque chose, quand j'étais petit. Je… je préfère ne pas en parler." },
-    { h: 2, t: 'Depuis, je laisse le temps passer. Rien ne me donne vraiment envie.' },
-    { h: 3, t: "J'ai ouvert les volets, ce matin. Ça fait bizarre, toute cette lumière." },
-    { h: 3, t: "Luna m'a fait signe, hier. J'ai… fait signe aussi." },
-    { h: 4, t: "Avant, j'aimais bien fabriquer des choses, je crois. Je ne sais plus trop quoi." },
-    { h: 4, t: "Si un jour tu trouves quelque chose qui… je ne sais pas. Qui me donnerait envie." }
+    { h: 0, t: 'Salut ! Moi c’est Franck. C’est moi qui t’apporte l’argent de tes ventes, la nuit.' },
+    { h: 0, t: 'Je dors le jour, alors si j’ai l’air d’un zombie l’après-midi, c’est normal.' },
+    { h: 1, t: 'Coursier de nuit, c’est tranquille : personne dans les rues, juste moi et ma sacoche.' },
+    { h: 1, t: 'Le soir, je passe au saloon d’Ed. Une petite partie de cartes, ça détend.' },
+    { h: 2, t: 'Mon salaire ? Il ne fait pas long feu. Je n’ai jamais su garder un sou.' },
+    { h: 3, t: 'Je dois un peu d’argent à des gens. Rien de grave. … Enfin, j’espère.' },
+    { h: 4, t: 'Si un jour il te manque quelques dollars… ne pense pas tout de suite au pire, d’accord ?' }
   ],
   topics: [
-    { t: 'Tu veux sortir un peu ?', lines: ['… Pas aujourd\'hui.'] },
-    { t: 'Tu connais Luna, ta voisine ?', h: 1, lines: ['Un peu. Elle dit bonjour. Elle a l\'air… gentille.'] }
+    { t: 'C’est comment, coursier de nuit ?', lines: ['Calme. Je passe chez tout le monde avec ma sacoche, et je dépose les sous de l’étal.', 'Le plus dur, c’est de ne pas m’arrêter au saloon en chemin.'] },
+    { t: 'Tu joues souvent au saloon ?', h: 1, lines: ['Presque tous les soirs. Je finis toujours par me refaire… un jour.'] }
   ],
-  chat: ['…', "Il fait beau ? Je n'ai pas regardé."],
+  chat: ['Bien dormi ? Moi, je viens de me lever.', 'Tu as vendu des choses à l’étal ? Je passerai cette nuit !'],
   questions: [
-    { id: 'reste', h: 0, q: 'Tu… tu restes longtemps ?', a: [
-      { t: 'Juste le temps de dire bonjour.', pts: 12, r: "D'accord. C'est… gentil." },
-      { t: 'Toute la journée, si tu veux !', pts: -5, r: 'Ah. Euh…' },
-      { t: 'Je repasserai demain.', pts: 8, r: "… D'accord." }] },
-    { id: 'sortir', h: 1, q: 'Tu sors beaucoup, toi ?', a: [
-      { t: 'Tous les jours, il y a tant à voir !', pts: 5, r: 'Ça doit être fatigant.' },
-      { t: 'Un peu. Tu pourrais venir avec moi, un jour.', pts: 12, r: '… Peut-être. Un jour.' },
-      { t: 'Pas plus que nécessaire.', pts: 8, r: 'Je comprends.' }] }
+    { id: 'argent', h: 0, q: 'Tu mets de l’argent de côté, toi ?', a: [
+      { t: 'Oui, un peu chaque jour.', pts: 5, r: 'Ah. Tu ferais un bon trésorier.' },
+      { t: 'Non, je profite tant que je peux !', pts: 12, r: 'Voilà quelqu’un qui me comprend !' },
+      { t: 'Ça ne te regarde pas.', pts: -5, r: 'Oh là, d’accord, d’accord.' }] },
+    { id: 'cartes', h: 1, q: 'Tu crois à la chance, aux cartes ?', a: [
+      { t: 'Oui, il suffit d’y croire.', pts: 12, r: 'Exactement ! Ce soir, c’est mon soir.' },
+      { t: 'Non, à la fin c’est toujours la banque qui gagne.', pts: 5, r: 'Hm. Ne dis pas ça trop fort au saloon.' },
+      { t: 'Tu devrais arrêter de jouer.', pts: 8, r: '… Peut-être. Un jour.' }] }
   ]
 };
 // Myst (décrit par l'utilisateur) : grand et mince, long manteau noir. Vit un peu à l'écart dans une vieille maison
@@ -161,7 +158,7 @@ export const MYST = {
     { t: 'Et comment sont les gens du village ?', lines: ['Ils parlent beaucoup mais sont plutôt sympathiques pour la plupart.'] },
     { t: 'Pourquoi tu vis à l\'écart ?', h: 1, lines: ['Au moins, on ne me dérange pas souvent. Ça me va.'] }
   ],
-  chat: ['… Bonsoir.', "J'aime le silence de la nuit? I'm a creature of the night."],
+  chat: ['… Bonsoir.', "J'aime le silence de la nuit. I'm a creature of the night."],
   questions: []
 };
 // Hailey (décrite par l'utilisateur) : infirmière de la clinique, fraîchement diplômée, motivée ; elle découvre
@@ -287,7 +284,8 @@ export const ED = {
   ],
   topics: [
     { t: 'Tu as besoin d’aide ?', lines: ["Ne t'inquiète pas, ma femme Suzie m'aide parfois.", "Si jamais je me blesse un jour, oui avec plaisir."] },
-    { t: 'Tu vis seul ?', lines: ["Non, il y a Suzie, ma femme, et notre petite Jade. On habite la grande maison au bout du quartier."] }
+    { t: 'Tu vis seul ?', lines: ["Non, il y a Suzie, ma femme, et notre petite Jade. On habite la grande maison au bout du quartier."] },
+    { t: 'Qu’est-ce que tu sers ?', lines: ["Limonade, jus de fruits, et du coca pour ceux qui ont besoin d’un coup de fouet ! Bienvenue au saloon Baloon."], open: 'saloonShop' }   // 25/11
   ],
   chat: ["Qu'est-ce que je te sers ?", "Un jour, j'aurai le plus grand saloon de la région.", "J'aimerai que mon saloon soit un lieu de rassemblement paisible."],
   chatAway: ["Une journée de repos sans comptoir, ça fait du bien.", "Tu penses qu'il y a des clients qui attendent devant mon saloon ?", "Jade a encore dessiné sur les murs… Que vais-je faire d'elle ?"],   // 19/11 : quand il n'est pas au saloon
@@ -309,7 +307,7 @@ export const SUZIE = {
     "Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Suzie.",
     "Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.",
     "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.",
-    "Les sous, tu ne les touches pas tout de suite : la nuit, un coursier fait sa tournée et rapporte à chacun ce qu'il a vendu.",
+    "Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun ce qu'il a vendu.",
     "Il y a aussi la décharge si jamais tu as besoin de vider tes sacs, au sud-est de la place. C'est bien moins intéressant mais ça peut dépanner.",
     "Tiens, prends ce morceau de bois et essaie."
   ],
@@ -373,7 +371,7 @@ export const INTRO_MYST = {
   fin: [
     "Le cocher va te déposer devant chez toi.",
     "Tu devrais utiliser ta tente pour les premiers jours. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.",
-    "Ta liste des tâches 📜, te dira quoi faire. Et le plan est dans 🗺️.",
+    "Ta liste des tâches ⭐ te dira quoi faire. Et le plan est dans 🗺️.",
     "Ah, et je donne une petite fête pour toi ce soir, à mon ranch. Tout le monde sera là.",
     "Si tu entends des bruits la nuit, ce n'est sûrement rien. Je te laisse. À plus tard."
   ]
@@ -503,7 +501,31 @@ export const MINEUR = {
   ],
   chat: ["Les allées sont larges : on s'y perd quand même.", "Il y a des coins où les filons sont plus nombreux."], questions: []
 };
-NPCS.cuistot = CUISTOT; NPCS.harry = HARRY; NPCS.rouky = ROUKY; NPCS.golgolas = GOLGOLAS; NPCS.mineur = MINEUR;
+// 25/11 (décrit par l'utilisateur) : Jojo, le shérif. Vieux mais juste et sage, très bon tireur et très malin.
+// Il est veuf et aimait sa femme. Il se tient devant le bureau du shérif, au sud-ouest du centre-ville.
+// Apparence, horaires, goûts et répliques : 💡 propositions de Claude.
+export const JOJO = {
+  id: 'jojo', name: 'Jojo', title: 'shérif', de: 'de lui', color: '#d8b04a', voice: 'voiceChef',
+  look: { folk: 'jojo', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#d8d4cc', hat: 'cowboy', shirt: '#c8b48a', vest: '#6a4426', pants: '#4a4a5a', shoes: '#4a3020' },
+  home: null, dayScene: 'town', day: { x: 5.5, y: 29.4 },   // devant le bureau du shérif 💡
+  traits: ['Shérif de Farmwest', 'Vieux mais juste et sage', 'Très bon tireur', 'Très malin', 'Veuf, il aimait sa femme'],
+  taste: { adore: [], aime: ['tisane', 'bread'], naime: ['slime'], deteste: [] },   // 💡
+  story: [
+    { h: 0, t: "Jojo, shérif de Farmwest. Tant que je porte cette étoile, personne ne fera la loi à ma place." },
+    { h: 1, t: "On me dit vieux. C'est vrai. Mais je n'ai jamais raté une cible, et je ne vais pas commencer maintenant." },
+    { h: 2, t: "Un bon shérif tire peu. Il écoute, il observe… et il comprend avant les autres." },
+    { h: 3, t: "Ma femme s'appelait… Enfin. Elle me trouvait trop sérieux. Elle avait raison, comme toujours." },
+    { h: 4, t: "Elle me manque chaque jour. Mais je crois qu'elle serait contente de voir le village revivre." }
+  ],
+  topics: [
+    { t: 'Il se passe des choses, au village ?', lines: ["Pas grand-chose. Des disputes, des poules envolées…", "Mais je garde l'œil ouvert. On ne sait jamais."] },
+    { t: 'Tu tires bien, alors ?', h: 1, lines: ["Une pièce lancée en l'air, à trente pas. Mais je préfère ne pas avoir à le prouver."] }
+  ],
+  chat: ["La justice, c'est d'abord du bon sens.", "Rien à signaler. C'est comme ça que j'aime mes journées."],
+  react: { aime: 'Merci. Ça me touche, vraiment.', neutre: 'Merci bien.', naime: 'Hm. Je vais le garder… quelque part.', deteste: 'Ça, non merci.' },
+  questions: []
+};
+NPCS.cuistot = CUISTOT; NPCS.harry = HARRY; NPCS.jojo = JOJO; NPCS.rouky = ROUKY; NPCS.golgolas = GOLGOLAS; NPCS.mineur = MINEUR;
 
 // 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire, le premier soir.
 export const FETE = {
@@ -533,7 +555,7 @@ export const FETE = {
     igor: "Une fête ce soir, chez Manu. Moi, j'y vais pour le buffet.",
     ed: "Ce soir, je ferme le saloon un peu plus tôt : on est tous invités au ranch du Maire, pour toi.",
     myst: "N'oublie pas : ce soir, au ranch du Maire. Il aime qu'on vienne quand il invite.",
-    franck: "… Le Maire veut que tout le monde vienne à sa fête, ce soir."
+    franck: "Tu viens à la fête du Maire, ce soir ? Moi, je n’y reste pas trop : j’ai ma tournée après."
   },
   // ce que chacun dit à la fête (on fait connaissance)
   lines: {
@@ -545,10 +567,11 @@ export const FETE = {
     cuistot: "Le ragoût, c'est moi. Passe me voir à l'occasion au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.",
     igor: "Si un jour tes outils te lâchent, passe à la forge.",
     harry: "Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.",
+    jojo: "Jojo, le shérif. Bienvenue à Farmwest. Si quelqu'un t'embête, tu sais où me trouver : au bureau, au centre-ville.",
     rouky: "Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.",
     ed: "Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.",
     myst: "Tu t'en sors ? Je ne suis pas trop fêtes, mais je ne voulais pas manquer ton arrivée.",
-    franck: "… Bonsoir. J'espère que tu es content(e) d'être ici.",
+    franck: "Salut ! C’est moi, Franck, le coursier de nuit. Si tu vends à l’étal, c’est moi qui t’apporte les sous.",
     mineur: "La carrière, au nord de ta ferme, j'y passe mes journées. Il y a un mystère là-dedans, j'en suis sûr."
   }
 };
