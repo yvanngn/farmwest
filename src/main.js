@@ -84,7 +84,8 @@ import { registerNPC, talk, gift } from './systems/social.js';
 import { add } from './systems/inventory.js';
 import { initServer, upsertProfile, rememberName } from './net/server.js';
 import { watchUpdates } from './ui/update.js';
-import { createEmotes } from './ui/emotes.js';   // 25/11 : émojis et chat en multijoueur   // v0.2.0 : « nouvelle version disponible »   // 25/11 : serveur de jeu (VPS) à la place de Supabase
+import { createEmotes } from './ui/emotes.js';
+import { createArcade } from './ui/arcade.js';   // 25/11 : borne d'arcade du saloon   // 25/11 : émojis et chat en multijoueur   // v0.2.0 : « nouvelle version disponible »   // 25/11 : serveur de jeu (VPS) à la place de Supabase
 import { createSaveManager, localAdapter, serverAdapter, localKey } from './net/save.js';
 import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
@@ -129,6 +130,7 @@ const chestPanel = createChestPanel(g, audio);
 createFishPanel(g, audio);
 createParcPanel(g, audio);
 const mapView = createMapView(g, renderer, audio);
+const arcade = createArcade(g); g.bus.on('arcade', () => arcade.open());
 const board = createBoard(g, audio);
 const dialog = createDialog(g, audio);
 const night = createNight({ audio, save: () => doSave(false) });

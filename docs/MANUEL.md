@@ -174,3 +174,6 @@ Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques 
 
 ## Raoul le voyageur
 Deux soirs de suite par semaine (tirés au hasard, affichés sur le panneau d’affichage), de 18 h à 23 h, Raoul tient la halle du marché. Il vend 4 articles par soir : fruits exotiques (mangue, ananas, noix de coco, banane) et composants rares (vanille, cacao, soie, cuir fin, perle, pierre de lune, poudre d’étoile, mandragore) qui serviront à des fabrications plus tard. Une visite sur 4, il apporte aussi un objet unique (jamais deux fois). Hors de ses soirs, la halle s’ouvre comme avant. Pas encore de sprite.
+
+## Borne d’arcade « Farm Ball » (saloon)
+La borne est à droite du saloon. 2 $ la partie, +4 $ si on gagne. Foot à 3 contre 3 façon Brawl Ball : on joue en bas (bleus), on marque en haut ; 2 buts pour gagner. 3 cartes (prairie, canyon, ranch) avec caisses et hautes herbes pour se cacher. Glisser pour bouger ; 🔫 tire (ou ⚽ frappe le ballon quand on l’a : on ne tire plus) ; 💥 grosse attaque quand la jauge est pleine (4 touches). Le ballon frappé avance puis ralentit. Après un but, tout le monde revient à sa place. Clavier : flèches/ZQSD, Espace, E, Échap.
