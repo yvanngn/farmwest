@@ -9,6 +9,6 @@ test('19/11 : équipement — le manteau se porte, les bottes de vent ×3, cadea
   assert.ok(equip(g, 'manteau')); assert.equal(S.inv.manteau || 0, 0); assert.equal(equipped(S, 'corps'), 'manteau'); assert.ok(isWarm(S));
   assert.ok(unequip(g, 'corps')); assert.equal(S.inv.manteau, 1);
   assert.equal(yvanGift(g), false, 'pas pour Lucie');
-  S.name = 'Yvan'; assert.ok(yvanGift(g)); assert.equal(equipped(S, 'pieds'), 'bottes_vent'); assert.equal(speedMult({ ...S, pxp: 0 }), 3); assert.ok(Math.abs(speedMult(S) - 3 * 1.15) < 1e-9, 'niveau 11 : +15 %');
+  S.name = 'Yvan'; assert.ok(yvanGift(g)); assert.equal(equipped(S, 'pieds'), 'bottes_vent'); assert.equal(speedMult({ ...S, pxp: 0 }), 3); assert.ok(Math.abs(speedMult(S) - 3) < 1e-9, 'niveau 11 bloqué : pas de bonus');
   assert.equal(yvanGift(g), false, 'une seule fois');
 });

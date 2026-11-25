@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.11** — 2026-11-25 21:17 — Hache de l'héroïne (coup vertical) ; niveau max bloqué à 10 ; bonus de vitesse +5 %
 - **0.2.10** — 2026-11-25 21:09 — Nouvelle pioche de l'héroïne (coup vertical) ; objets du musée invendables
 - **0.2.9** — 2026-11-25 20:30 — Niveau 12 : le zoo ; duel entre joueurs
 - **0.2.8** — 2026-11-25 20:21 — Musée : 5 collections de 8 (Égypte) ; niveau 11 : +15 % de vitesse ; niveau max 12

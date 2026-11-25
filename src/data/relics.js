@@ -1,5 +1,5 @@
 // 25/11 (demande de l'utilisateur) — niveau 8 : le musée. Tout a été volé ; les objets sont uniques et se trouvent
-// dans les petits tas (1 % 💡), jamais avant le niveau 8, jamais deux fois. Quatre collections. Récompenses : plus tard.
+// dans les petits tas (1 %, validé), jamais avant le niveau 8, jamais deux fois. Quatre collections. Récompenses : plus tard.
 export const COLLECTIONS = [
   { id: 'trex', n: 'Le squelette de T-rex', i: '🦖', items: [
     ['rx_crane', 'Crâne de T-rex', '🦴'], ['rx_machoire', 'Mâchoire de T-rex', '🦴'], ['rx_dent', 'Dent de T-rex', '🦷'], ['rx_cotes', 'Côtes de T-rex', '🦴'],

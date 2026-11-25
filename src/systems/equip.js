@@ -4,7 +4,7 @@
 import { ITEMS } from '../data/items.js';
 import { add, has } from './inventory.js';
 import { levelOf } from './level.js';
-export const SPEED_LEVEL = 11, SPEED_BONUS = 1.15;   // 💡 +15 % de vitesse au niveau 11
+export const SPEED_LEVEL = 11, SPEED_BONUS = 1.05;   // 25/11 (l'utilisateur) : +5 % de vitesse au niveau 11
 export const SLOTS = { tete: '🎩 Tête', corps: '🧥 Corps', jambes: '👖 Jambes', pieds: '👢 Pieds', accessoire: '💍 Accessoire' };   // 25/11 : jambes (pantalon de la forge)
 const E = S => (S.equip ||= { tete: null, corps: null, jambes: null, pieds: null, accessoire: null });
 export const equipped = (S, slot) => (S.equip || {})[slot] || null;
