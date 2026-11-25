@@ -75,7 +75,7 @@ test('fête : on en parle avant ; Remy donne le chaudron le lendemain ; Ghostbus
   talk(g, 'luna'); assert.match(said.at(-1).lines[0], /ce soir/i, 'Luna parle de la fête');
   assert.equal(questVisible(S, 'ghost'), false); S.quests.ghost = { n1: 1 }; assert.equal(questVisible(S, 'ghost'), true);
   assert.equal(questVisible(S, 'cuisine'), false);
-  feteQ(S).done = true; assert.equal(questVisible(S, 'cuisine'), true);
+  feteQ(S).done = true; assert.equal(questVisible(S, 'cuisine'), false, '25/11 : quête de la cuisine retirée de la liste');
   cuistotTalk(g, g.npcs.cuistot); assert.ok(S.recipes.includes('chaudron'), 'le plan du chaudron, sans le four');
   cuistotTalk(g, g.npcs.cuistot); assert.ok(S.resto.asked, 'ensuite, il parle de son four');
 });

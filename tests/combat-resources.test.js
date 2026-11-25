@@ -6,7 +6,7 @@ import { hitObject } from '../src/systems/resources.js';
 import { useEnergy, consume } from '../src/systems/player.js';
 
 test('3 coups d’épée tuent un slime et donnent de la gelée', () => {
-  const { g, S } = makeGame();
+  const { g, S } = makeGame({ state: { pxp: 0 } });   // (niveau 0 : énergie pleine par coup)
   const e = { x: S.x + 1, y: S.y, hp: 100, cd: 0, hit: 0 };
   g.enemies.push(e);
   attack(g, e); attack(g, e); attack(g, e);
@@ -31,7 +31,7 @@ test('pas de monstre le jour par beau temps', () => {
 });
 
 test('arbre : hache obligatoire, 3 coups, bois récolté', () => {
-  const { g, S, toasts } = makeGame({ rnd: seq(0.9) });
+  const { g, S, toasts } = makeGame({ rnd: seq(0.9), state: { pxp: 0 } });
   S.objs['30,20'] = { t: 'tree', hp: 3 };
   assert.equal(hitObject(g, 30, 20), false);
   assert.match(toasts()[0], /hache/);
@@ -156,7 +156,7 @@ test('coups de hache et de pioche plus lents (un geste à la fois) ; 20/11 : plu
   const { energyCost } = await import('../src/data/tools.js');
   const old = CFG.HIT_MS; CFG.HIT_MS = 650;
   try {
-    const { g: g1, S: S1, clock: c1 } = makeGame({ state: { sel: 'axe', energy: 100, tools: { axe: 3 } } });
+    const { g: g1, S: S1, clock: c1 } = makeGame({ state: { sel: 'axe', energy: 100, tools: { axe: 3 }, pxp: 0 } });
     S1.objs = { '20,20': { t: 'tree', k: 'oak', g: 3, hp: 8 } }; S1.x = 20.5; S1.y = 21; const t0 = c1.t;
     while (S1.objs['20,20'] && S1.objs['20,20'].t === 'tree') { hitObject(g1, 20, 20); c1.t += 50; }
     assert.ok(c1.t - t0 >= 7 * 650, 'arbre : 8 coups, même avec une ancienne « hache en fer »');
@@ -182,4 +182,12 @@ test('19/11 : souche — coupée elle donne un peu de bois ; laissée, elle repo
   assert.ok(S.drops.filter(d => d.id === 'wood').reduce((a, d) => a + (d.n || 1), 0) > w, 'un peu plus de bois');
   for (let d = 0; d < 4; d++) regrow(g);
   assert.equal(S.objs['31,20'].t, 'tree'); assert.equal(S.objs['31,20'].g, 0, 'repousse petit à petit');
+});
+
+test('25/11 : plus on monte de niveau, moins d’énergie par effort et des coups plus rapides (avec un plancher)', async () => {
+  const { energyFactor, hitFactor, LEVELS, ENERGY_MIN, HIT_MIN } = await import('../src/systems/level.js');
+  assert.equal(energyFactor({ pxp: 0 }), 1); assert.equal(hitFactor({ pxp: 0 }), 1);
+  assert.ok(Math.abs(energyFactor({ pxp: LEVELS[5] }) - 0.88) < 1e-9); assert.ok(Math.abs(hitFactor({ pxp: LEVELS[5] }) - 0.92) < 1e-9);
+  assert.ok(energyFactor({ pxp: 1e9 }) >= ENERGY_MIN && hitFactor({ pxp: 1e9 }) >= HIT_MIN);
+  const { g, S } = makeGame({ state: { energy: 50, pxp: LEVELS[10] } }); useEnergy(g, 10); assert.ok(Math.abs(S.energy - (50 - 10 * energyFactor(S))) < 1e-9);
 });

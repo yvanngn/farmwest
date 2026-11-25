@@ -2,8 +2,10 @@ import { toClinic } from './clinic.js';
 import { ITEMS } from '../data/items.js';
 import { SPAWN } from '../world/map.js';
 import { add, has } from './inventory.js';
+import { energyFactor } from './level.js';
 
 export function useEnergy(g, n) {
+  n *= energyFactor(g.S);   // 25/11 : moins d'énergie par effort quand le niveau monte
   if (g.S.energy < n) {
     if (g.S.energy <= 0) { toClinic(g); return false; }
     g.bus.emit('toast', 'Trop fatigué(e)… va dormir 🛏️'); g.bus.emit('sfx', 'denied'); return false;

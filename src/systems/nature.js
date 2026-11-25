@@ -22,6 +22,7 @@ export const natureAt = (S, sc) => (S.nature && S.nature[sc]) || null;
 export function freeSpot(S, sc, x, y) {
   const N = natureAt(S, sc), k = key(x, y);
   if (N && (N.flowers[k] || N.rocks[k])) return false;
+  if (N) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (N.flowers[key(x + dx, y + dy)]) return false;   // 25/11 : fleurs espacées (une case libre autour)
   if (sc === 'farm') return freeForObj(x, y) && !(S.objs && S.objs[k]) && !(S.plots && S.plots[k]) && !(S.tilled && S.tilled[k]) && !isSolid({ ...S, scene: 'farm' }, x, y) && Math.hypot(x - S.x, y - S.y) > 2;
   const L = LAYOUTS[sc];
   if ((sc === 'montagne' || sc === 'plage') && L && L[y]) return 'ns'.includes(L[y][x]) && Math.hypot(x - S.x, y - S.y) > 2;
@@ -80,7 +81,7 @@ export const KNIFE_FLOWER = "Je ne vais pas arracher ces fleurs à la main… Il
 export function cueillir(g, x, y, needLine) {
   const S = g.S, sc = S.scene || 'farm', k = sc + ':' + key(x, y);
   if (!(S.tools && S.tools.knife)) {
-    if (g.now() - (g.knifeT || -1e9) > 4000) { g.knifeT = g.now(); g.bus.emit('toast', needLine); }
+    if (g.now() - (g.knifeT || -1e9) > 60000) { g.knifeT = g.now(); g.bus.emit('toast', needLine); }   // 25/11 : une fois par minute au plus
     return false;
   }
   if (!g.cueille || g.cueille.k !== k) g.cueille = { k, scene: sc, x, y, n: 0 };

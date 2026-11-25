@@ -62,3 +62,10 @@ export function seedQuestXp(S, QUESTS) {
   const seen = (S.xpQuests ||= {});
   for (const id in QUESTS) { const q = QUESTS[id]; q.steps.forEach((st, i) => { if (st.done(S)) seen[id + ':' + i] = 1; }); if (q.steps.every(st => st.done(S))) seen[id] = 1; }
 }
+
+// 25/11 (demande de l'utilisateur) : plus on monte de niveau, moins chaque effort coûte d'énergie et plus on casse vite
+// (arbres, cailloux…), avec un plancher dans les deux cas.
+export const ENERGY_PER_LEVEL = 0.03, ENERGY_MIN = 0.7;   // −3 % par niveau, jamais moins de 70 %
+export const HIT_PER_LEVEL = 0.02, HIT_MIN = 0.8;         // −2 % de temps entre deux coups par niveau, jamais moins de 80 %
+export const energyFactor = S => Math.max(ENERGY_MIN, 1 - ENERGY_PER_LEVEL * Math.max(0, level(S) - 1));
+export const hitFactor = S => Math.max(HIT_MIN, 1 - HIT_PER_LEVEL * Math.max(0, level(S) - 1));

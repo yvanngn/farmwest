@@ -13,7 +13,7 @@ export function bodiesNear(g) {
   const person = (x, y) => out.push({ x, y, r: BODY_R.person }), animal = (x, y) => out.push({ x, y, r: BODY_R.animal });
   for (const id in g.npcs || {}) { const n = g.npcs[id]; if ((n.scene || 'farm') === scene && n.x != null) person(n.x, n.y); }
   if (scene === 'farm') for (const a of S.animals || []) animal(a.x, a.y);
-  if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { person(SUZIE_STAND.x, SUZIE_STAND.y); if (g.etalScene && g.etalScene.buyer) person(g.etalScene.buyer.x, g.etalScene.buyer.y); }
+  if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { person(SUZIE_STAND.x, SUZIE_STAND.y); if (g.etalScene && g.etalScene.buyer) person(g.etalScene.buyer.x, g.etalScene.buyer.y); if (!g.etalScene && g.haileyStay) person(g.haileyStay.x, g.haileyStay.y); }
   const rox = g.npcs && g.npcs.rouky && roxPos(g.npcs.rouky); if (rox && rox.scene === scene) animal(rox.x, rox.y);
   const cat = bynouPos(S, g.now ? g.now() : 0); if (cat && cat.scene === scene && !cat.chase) animal(cat.x, cat.y);   // (pendant la course, on peut l'attraper : pas de corps)
   for (const id in g.others || {}) { const o = g.others[id]; if ((o.scene || 'farm') === scene && o.x != null) person(o.x, o.y); }   // les autres joueurs

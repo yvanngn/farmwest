@@ -13,7 +13,7 @@ import { SCENES, LAYOUTS } from '../src/world/scenes.js';
 const fresh = st => makeGame({ state: { repair: { house: { wood: 0, stone: 0 }, grange: { wood: 0, stone: 0 } }, intro: { met: true, myst: false, arrived: true }, bed: false, tent: null, inv: { tent: 1 }, tools: {}, ...st } });
 
 test('énergie à 0 : réveil à la clinique, 10 % de frais (Hailey au travail)', () => {
-  const { g, S } = makeGame({ state: { energy: 3, money: 1000, scene: 'farm', day: 2, minute: 600 } });
+  const { g, S } = makeGame({ state: { energy: 3, money: 1000, scene: 'farm', day: 2, minute: 600, pxp: 0 } });   // (niveau 0 : pas de réduction d'énergie)
   const said = []; g.bus.on('clinic', d => said.push(d));
   assert.equal(useEnergy(g, 3), true);
   assert.equal(S.scene, 'clinique'); assert.equal(S.money, 900); assert.ok(S.energy > 0);
