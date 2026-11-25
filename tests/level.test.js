@@ -49,7 +49,7 @@ test('lot 8 : passage de niveau annoncé ; 19/11 : forêt barrée par un gros ar
   assert.equal(zoneOpen({ pxp: LEVELS[4] }, 'wild'), false); assert.equal(zoneOpen({ pxp: LEVELS[5] }, 'wild'), true);
   for (const id of ['campfire', 'chest', 'chaudron']) assert.equal(HAND_RECIPES[id].lvl, 1, 'recettes du début : niveau 1');
   for (const id of ['confiture_baies', 'confiture_mures']) assert.equal(POT_RECIPES[id].lvl, 1);
-  const all = [...Object.values(HAND_RECIPES), ...Object.values(POT_RECIPES)];
+  const all = [...Object.values(HAND_RECIPES), ...Object.values(POT_RECIPES)].filter(r => !/sucree/.test(r.out));   // (25/11 : les confitures sucrées, comme les confitures, sont du début)
   assert.ok(all.filter(r => r.lvl > 1).length >= all.length / 2, 'la plupart des recettes dépendent du niveau');
   const s0 = { pxp: 0, recipes: ['campfire'], inv: { wood: 9, stone: 9 } };
   assert.equal(canCraftHand(s0, 'campfire'), false, 'niveau 0 : pas encore'); s0.pxp = 10; assert.equal(canCraftHand(s0, 'campfire'), true);

@@ -20,7 +20,7 @@ test('20/11 : Suzie, à l’étal, apprend à vendre et donne un bois', () => {
   assert.ok(said.some(d => d.name === 'Hailey'), 'Hailey achète un pot');
   assert.equal(S.inv.wood, 1); assert.ok(!g.cutscene); assert.deepEqual(opened, ['stand'], 'l’étal s’ouvre');
   const all = said.flatMap(d => d.lines).join(' ');
-  assert.match(all, /moins c'est cher/i); assert.match(all, /décharge/); assert.match(all, /la nuit, un coursier/);
+  assert.match(all, /moins c'est cher/i); assert.match(all, /décharge/); assert.match(all, /la nuit, Franck, le coursier/);
   assert.equal(questVisible(S, 'etal'), true); assert.equal(questProgress(S, 'etal').cur, 1);
   assert.equal(listItem(g, 'wood', 1, 0.5), true); assert.equal(questProgress(S, 'etal').cur, 2);
   clock.t += 10 * 60000; standTick(g); assert.equal(questProgress(S, 'etal').cur, 3, 'vendu');
