@@ -3,18 +3,19 @@
 // 5 XP par objet fabriqué ; plusieurs dizaines par quête résolue, plus pour une quête principale.
 // Niveaux : le niveau 1 vient vite, puis la courbe est exponentielle ; niveau 10 maximum pour l'instant.
 export const MAX_LEVEL = 12;   // 25/11 : 11 (vitesse) et 12 (zoo)
+export const LEVEL_CAP = 10;   // 25/11 (l'utilisateur) : on ne dépasse pas le niveau 10 pour l'instant (11 et 12 sont prêts)
 export const XP = { small: 1, craft: 5, quest: 32, questMain: 80, step: 8, daily: 25, fete: 32 };   // 25/11 (l'utilisateur) : quêtes un peu moins généreuses (−20 %)   // 24/11 : la fête d'accueil rapporte comme une petite quête (40), pas comme une quête principale (100)   // 💡 quêtes : 40 / 100, étape d'une quête principale 10, quête du jour 30
 // XP totale pour atteindre chaque niveau : LEVELS[n] (LEVELS[0] = 0). Niveau 1 en 10 XP, niveau 2 à la fin du 1er jour (100),
 // niveau 3 pas avant le 4e jour (350) — 24/11. 25/11 (demande de l'utilisateur) : niveau 10 vers le 100e jour pour un joueur
 // moyen (tools/simulate.mjs : ≈ 60 XP par jour une fois lancé) ; les écarts grandissent à chaque niveau.
 export const EARLY_LEVELS = [0, 30, 160, 420];   // 25/11 (l'utilisateur) : plus d'XP par niveau au début (on ne passe plus niveau 2 en 2 minutes)
-export const LEVELS = [...EARLY_LEVELS, 700, 1100, 1600, 2350, 3300, 4600, 6300, 8400, 11000];   // 💡 niveaux 11 et 12
-export function levelOf(xp) { let n = 0; while (n < MAX_LEVEL && (xp || 0) >= LEVELS[n + 1]) n++; return n; }
+export const LEVELS = [...EARLY_LEVELS, 700, 1100, 1600, 2350, 3300, 4600, 6300, 8400, 11000];   // niveaux 11 et 12 (validés le 25/11)
+export function levelOf(xp) { let n = 0; while (n < Math.min(MAX_LEVEL, LEVEL_CAP) && (xp || 0) >= LEVELS[n + 1]) n++; return n; }
 export const level = S => levelOf(S.pxp || 0);
 // Barre d'XP : progression vers le niveau suivant (0 → 1), pleine au niveau maximum.
 export function xpBar(S) {
   const xp = S.pxp || 0, n = levelOf(xp);
-  if (n >= MAX_LEVEL) return { level: n, cur: xp - LEVELS[n], need: 0, p: 1 };
+  if (n >= Math.min(MAX_LEVEL, LEVEL_CAP)) return { level: n, cur: xp - LEVELS[n], need: 0, p: 1 };
   const cur = xp - LEVELS[n], need = LEVELS[n + 1] - LEVELS[n];
   return { level: n, cur, need, p: cur / need };
 }

@@ -4,8 +4,8 @@ import { SCENES } from '../src/world/scenes.js';
 import { LEVELS } from '../src/systems/level.js';
 test('25/11 : niveau 12 — le zoo au sud du musée ; nourrir un animal une fois par jour', () => {
   assert.ok(SCENES.musee.doors.some(d => d.to === 'zoo')); assert.ok(SCENES.zoo.doors.some(d => d.to === 'musee'));
-  assert.ok(!zooOpen({ pxp: LEVELS[11] })); assert.ok(zooOpen({ pxp: LEVELS[12] }));
-  const ev = [], g = { S: { scene: 'zoo', inv: { carrot: 2 }, pxp: LEVELS[12], day: 3 }, bus: { emit: (e, d) => ev.push([e, d]) } };
+  assert.ok(!zooOpen({ pxp: 1e9 }), 'bloqué tant que le niveau max est 10');
+  const ev = [], g = { S: { scene: 'zoo', inv: { carrot: 2 }, pxp: 0, day: 3 }, bus: { emit: (e, d) => ev.push([e, d]) } };
   const G = ENCLOS.find(e => e.id === 'girafe');
   assert.equal(feedAnimal(g, G.x, G.y), 'feed'); assert.equal(g.S.inv.carrot, 1);
   assert.equal(feedAnimal(g, G.x, G.y), 'fed', 'une fois par jour');

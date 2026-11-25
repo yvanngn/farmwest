@@ -3,7 +3,7 @@
 import { COLLECTIONS, RELICS } from '../data/relics.js';
 import { level } from './level.js';
 import { add, has } from './inventory.js';
-export const MUSEUM_LEVEL = 8, RELIC_CHANCE = .01;
+export const MUSEUM_LEVEL = 8, RELIC_CHANCE = .01;   // 1 % par tas (validé le 25/11)
 export const museum = S => (S.museum ||= { found: [], given: [] });
 // Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
 export function rollRelic(g) {

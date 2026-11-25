@@ -140,13 +140,13 @@ open(p, 'w').write(js)
 # ---- 19/11 : coups d'outils (planches fournies) : 3 temps par direction (levée haute, levée, frappe), têtes alignées ;
 # masque des cheveux pris avec les couleurs de cheveux de la planche de marche (pour ne pas teinter le manche).
 TOOLS = [
-    ('f', 'pick', 'docs/sprites/heroine-pioche-v2.jpg', None),   # 25/11 : nouvelle planche 3 × 3 (face, dos, profil droit) — coup vertical, de haut en bas
-    ('f', 'axe', 'docs/sprites/heroine-hache.jpg', lambda F, L, B: [[F[3], F[2], F[0]], [B[2], B[2], B[0]], [L[2], L[2], L[0]]]),
+    ('f', 'pick', 'docs/sprites/heroine-pioche-v2.jpg', (0, 1, 2)),   # 25/11 : nouvelle planche 3 × 3 (face, dos, profil droit) — coup vertical, de haut en bas
+    ('f', 'axe', 'docs/sprites/heroine-hache-v2.jpg', (1, 2)),   # 25/11 : nouvelle hache (coup vertical) ; profil : cases 2 et 3 vers la droite → retournées
     ('h', 'axe', 'docs/sprites/heros-hache.jpg', lambda F, L, B: [[F[3], F[2], F[0]], [B[2], B[2], B[0]], [L[2], L[2], L[0]]]),
 ]
 plines = []
 for sex, tool, path, pick in TOOLS:
-    if pick is None: G = grid(os.path.join(ROOT, path), 3, 3); rows = [G[0], G[1], [c[:, ::-1].copy() for c in G[2]]]   # profil dessiné vers la droite → retourné
+    if isinstance(pick, tuple): G = grid(os.path.join(ROOT, path), 3, 3); rows = [G[0], G[1], [c[:, ::-1].copy() if i in pick else c for i, c in enumerate(G[2])]]   # profil dessiné vers la droite → retourné
     else: F, L, R, B = grid(os.path.join(ROOT, path)); rows = pick(F, L, B)
     Hh = max(c.shape[0] for r in rows for c in r)
     half = max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r); W = int(np.ceil(half * 2)) + 2
@@ -156,7 +156,7 @@ for sex, tool, path, pick in TOOLS:
             h, w = c.shape[:2]; x = int(round(W / 2 - head_x(c))); sh[ri * Hh + Hh - h:ri * Hh + Hh, ci * W + x:ci * W + x + w] = c
     hair, _ = hair_mask(sh, W, Hh, 3, REF[sex]); mk = np.zeros_like(sh); mk[..., 0] = hair * 255; mk[..., 3] = 255
     Image.fromarray(sh).save(os.path.join(ROOT, f'assets/sprites/hero_{sex}_{tool}.png'))
-    ref = rows[1][2].shape[0] if pick is None else Hh   # 25/11 : planche v2 : échelle prise sur le héros seul (dos, frappe : outil caché)
+    ref = rows[1][2].shape[0] if isinstance(pick, tuple) else Hh   # 25/11 : planche v2 : échelle prise sur le héros seul (dos, frappe : outil caché)
     plines.append(f"  hero_{sex}_{tool}: {{ fw: {round(W * H / ref)}, fh: {round(Hh * H / ref)}, sw: {W}, sh: {Hh}, n: 3, url: '{to_url(sh)}', mask: '{to_url(mk)}' }}")
     print('outil', sex, tool, W, Hh, 'cheveux', int(hair.sum()))
 js = open(p).read(); js = re.sub(r"\n  hero_[hf]_(pick|axe): \{[^\n]*", '', js)
