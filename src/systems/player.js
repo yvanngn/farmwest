@@ -45,5 +45,21 @@ export function consume(g, id) {
   const b = ITEMS[id].boost; if (b) { g.S.boost = { speed: b.speed, left: b.ms }; g.bus.emit('toast', '🥤 Coup de fouet ! Tu vas plus vite pendant 5 minutes.'); }   // 25/11 : le coca
   return true;
 }
+// 25/11 (demande de l'utilisateur) : en mode outil automatique, la barre du bas montre les objets choisis par le joueur
+// (nourriture, graines, objets à poser…), pour s'en servir vite. 8 au plus.
+export const QUICK_MAX = 8;
+export function toggleQuick(g, id) {
+  const S = g.S, q = (S.quick ||= []), i = q.indexOf(id);
+  if (i >= 0) q.splice(i, 1);
+  else { if (q.length >= QUICK_MAX) { g.bus.emit('toast', `La barre rapide est pleine (${QUICK_MAX} objets).`); return false; } q.push(id); }
+  g.bus.emit('inv'); return true;
+}
+// Toucher un objet de la barre rapide : on le mange s'il se mange, sinon on le prend en main (ou on le repose).
+export function useQuick(g, id) {
+  const S = g.S; if (!(S.inv[id] > 0)) return 'none';
+  const it = ITEMS[id];
+  if (it && it.eat && !it.seed) return consume(g, id) ? 'eat' : 'none';
+  S.sel = S.sel === id ? 'hand' : id; g.bus.emit('inv'); return 'hold';
+}
 // 25/11 : le coup de vitesse du coca s'use en temps réel de jeu (pas pendant les pauses : appelé par la boucle de jeu).
 export function boostTick(g, dtMs) { const B = g.S.boost; if (!B) return; B.left -= dtMs; if (B.left <= 0) { g.S.boost = null; g.bus.emit('toast', '🥤 L’effet du coca est passé.'); } }

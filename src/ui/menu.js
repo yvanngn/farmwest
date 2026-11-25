@@ -26,7 +26,7 @@ import { jobXp, jobLevel, jobNext } from '../systems/jobs.js';
 import { HAND_RECIPES, RECIPE_CATS } from '../data/recipes.js';
 import { recipeOpen } from '../systems/level.js';
 import { build, canBuild, canBuyAnimal, homeCount, buy, buyAnimal, buyBag, bagCost, buyStack, stackCost, STACKS, canCraft, craft } from '../systems/economy.js';
-import { consume } from '../systems/player.js';
+import { consume, toggleQuick } from '../systems/player.js';
 import { SHEETS } from '../render/sheets.js';
 import { dollPortrait } from '../render/paperdoll.js';
 import { folkPortrait } from '../render/folk.js';
@@ -82,7 +82,7 @@ export function createMenu(g, opts) {
     },
     sac(S) {
       const ids = Object.keys(S.inv);
-      return `<p class="info">${usedSlots(S)}/${slots(S)} cases utilisées · ${stackSize(S)} objets max par case</p>` + (ids.length ? '<div class="grid">' + ids.map(id => card(`<div class="t">${iconHTML(id)} <b>${it(id).n}</b></div><div>×${S.inv[id]} · ${Math.ceil(S.inv[id] / stackSize(S))} case(s) · ${it(id).p}$/u</div>${it(id).eat ? `<button data-use="${id}">Utiliser</button>` : it(id).tent ? `<button data-deploy="${id}" class="primaire">⛺ Déployer</button>` : ''}`)).join('') + '</div>' : 'Sac vide.');
+      return `<p class="info">${usedSlots(S)}/${slots(S)} cases utilisées · ${stackSize(S)} objets max par case</p>` + (ids.length ? '<div class="grid">' + ids.map(id => card(`<div class="t">${iconHTML(id)} <b>${it(id).n}</b></div><div>×${S.inv[id]} · ${Math.ceil(S.inv[id] / stackSize(S))} case(s) · ${it(id).p}$/u</div>${it(id).eat ? `<button data-use="${id}">Utiliser</button>` : it(id).tent ? `<button data-deploy="${id}" class="primaire">⛺ Déployer</button>` : ''}<button data-quick="${id}" class="mini">${(S.quick || []).includes(id) ? '★ Retirer de la barre' : '☆ Barre rapide'}</button>`)).join('') + '</div>' : 'Sac vide.');
     },
     workshop(S) { return '<p class="info">Ton établi, à la maison. D\'autres plans viendront plus tard.</p>' + views.craft(S); },
     craft(S) {
@@ -216,7 +216,7 @@ export function createMenu(g, opts) {
   }
 
   const handlers = {
-    use: id => consume(g, id), deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
+    use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
     sellto: s => { document.getElementById('ovBag').classList.remove('on'); g.bus.emit('open', 'sellTo:' + s); }, equip: id => equip(g, id), unequip: k => unequip(g, k),
     bag: () => buyBag(g), bench: () => repairBench(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };

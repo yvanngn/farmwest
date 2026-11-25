@@ -255,8 +255,7 @@ function doAction(first = true) {
   if (S.sel === 'axe' || S.sel === 'pick') {   // 20/11 : on vise la cible la plus proche ; sinon, coup dans le vide
     const aim = aimTile(S, S.sel, ft);
     if (aim) { act(g, aim.tx, aim.ty); return; }
-    const r = act(g, ft.tx, ft.ty);
-    if (!r || r === 'none' || r === 'look') { g.bus.emit('swing', S.sel); audio.play('swish'); }
+    act(g, ft.tx, ft.ty);   // 25/11 (demande de l'utilisateur) : plus de coup dans le vide (animation inutile quand il n'y a rien)
     return;
   }
   act(g, ft.tx, ft.ty);
