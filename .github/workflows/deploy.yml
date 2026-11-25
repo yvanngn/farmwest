@@ -1,0 +1,26 @@
+# Déploiement automatique : à chaque push sur main, les tests tournent puis le jeu est copié sur le VPS (zedtk.com/farmwest).
+# Secrets à créer dans GitHub (Settings → Secrets and variables → Actions) : VPS_HOST, VPS_SSH_KEY (clé privée de déploiement).
+name: Déploiement VPS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: node tools/build-index.mjs
+      - name: Copie sur le VPS
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          install -m 600 /dev/null ~/deploy_key && echo "$KEY" > ~/deploy_key
+          mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/deploy_key" \
+            index.html manifest.webmanifest sw.js css src assets icons \
+            deploy@"$HOST":/var/www/zedtk/farmwest/

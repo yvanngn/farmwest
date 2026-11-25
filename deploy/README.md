@@ -1,0 +1,25 @@
+# Mettre Farmwest sur le VPS (zedtk.com/farmwest)
+
+## 1. Nom de domaine (chez le registrar)
+Créer deux enregistrements DNS de type **A** : `zedtk.com` → IP du VPS, et `www` → IP du VPS. La propagation prend de quelques minutes à quelques heures.
+
+## 2. Clé de déploiement (sur ton PC)
+    ssh-keygen -t ed25519 -f farmwest_deploy -N "" -C github-deploy
+Cela crée `farmwest_deploy` (privée, pour GitHub) et `farmwest_deploy.pub` (publique, pour le VPS).
+
+## 3. Préparer le VPS (une seule fois)
+    scp -r deploy root@IP_DU_VPS:/root/
+    ssh root@IP_DU_VPS
+    sudo bash /root/deploy/setup-vps.sh "$(cat farmwest_deploy.pub)"   # coller le contenu de la clé publique
+Puis, quand le DNS répond : `sudo certbot --nginx -d zedtk.com -d www.zedtk.com` (HTTPS, renouvelé tout seul).
+
+## 4. Brancher GitHub
+Dans le dépôt : Settings → Secrets and variables → Actions → New repository secret :
+- `VPS_HOST` : l'IP du VPS (ou zedtk.com) ;
+- `VPS_SSH_KEY` : tout le contenu du fichier `farmwest_deploy` (clé privée).
+Ensuite, chaque `git push` sur main lance les tests puis copie le jeu sur le VPS (onglet Actions). Premier déploiement : Actions → « Déploiement VPS » → Run workflow.
+
+Le dépôt peut passer en privé : le VPS n'a pas besoin d'accéder à GitHub, c'est GitHub qui envoie les fichiers.
+
+## 5. Étape suivante
+Serveur de jeu Node.js (WebSocket) + PostgreSQL (déjà installé, base `farmwest`, identifiants dans `/etc/farmwest/env`, sauvegarde chaque nuit dans `/var/backups/farmwest`), puis passage du multijoueur de Supabase au serveur.
