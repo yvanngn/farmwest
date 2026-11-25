@@ -110,5 +110,6 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 513. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.
 521. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
 522. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
-523. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
-553. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !
+523. *(mail.js)* 👢 Tu marches 15 % plus vite !
+524. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
+554. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !

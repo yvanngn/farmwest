@@ -140,10 +140,10 @@ function drawMuseum(R, g, S) {
   COLLECTIONS.forEach((C, k) => {
     const x = CASE_X[k][0] * t, y = 2 * t, w = 2 * t;
     R(x + 1, y + 10, w - 2, 6, '#6a4a32'); R(x + 1, y + 10, w - 2, 2, '#8a6a4a'); R(x + 2, y - 4, w - 4, 15, 'rgba(190,225,240,.45)'); R(x + 2, y - 4, w - 4, 1, '#ffffff');
-    C.items.forEach(([id], i) => { const ok = given.includes(id), cx = x + 6 + (i % 2) * 14, cy = y + (i < 2 ? 1 : 7);
-      R(cx - 3, cy, 7, 4, ok ? ['#f4efe4', '#e8c26a', '#c9c0b0', '#6bb33f'][k] : 'rgba(60,50,40,.35)'); });
+    C.items.forEach(([id], i) => { const ok = given.includes(id), cx = x + 5 + (i % 4) * 7, cy = y + (i < 4 ? 1 : 7);
+      R(cx - 2, cy, 5, 4, ok ? ['#f4efe4', '#e8c26a', '#c9c0b0', '#6bb33f', '#e0b040'][k] : 'rgba(60,50,40,.35)'); });
   });
-  R(6 * t, 5 * t + 3, 4 * t, 11, '#6b4226'); R(6 * t, 5 * t + 3, 4 * t, 3, '#c9b28a');   // comptoir
+  R(9 * t, 5 * t + 3, 4 * t, 11, '#6b4226'); R(9 * t, 5 * t + 3, 4 * t, 3, '#c9b28a');   // comptoir
   R(1 * t + 4, 1 * t + 1, 10, 9, '#8a6a2a'); R(1 * t + 5, 1 * t + 2, 8, 7, '#7aa6c8');   // petit tableau
 }
 

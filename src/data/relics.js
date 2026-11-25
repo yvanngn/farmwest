@@ -2,12 +2,19 @@
 // dans les petits tas (1 % 💡), jamais avant le niveau 8, jamais deux fois. Quatre collections. Récompenses : plus tard.
 export const COLLECTIONS = [
   { id: 'trex', n: 'Le squelette de T-rex', i: '🦖', items: [
-    ['rx_crane', 'Crâne de T-rex', '🦴'], ['rx_cotes', 'Côtes de T-rex', '🦴'], ['rx_patte', 'Patte de T-rex', '🦴'], ['rx_queue', 'Queue de T-rex', '🦴']] },
+    ['rx_crane', 'Crâne de T-rex', '🦴'], ['rx_machoire', 'Mâchoire de T-rex', '🦴'], ['rx_dent', 'Dent de T-rex', '🦷'], ['rx_cotes', 'Côtes de T-rex', '🦴'],
+    ['rx_bras', 'Petit bras de T-rex', '🦴'], ['rx_patte', 'Patte de T-rex', '🦴'], ['rx_bassin', 'Bassin de T-rex', '🦴'], ['rx_queue', 'Queue de T-rex', '🦴']] },
   { id: 'tableaux', n: 'Les tableaux', i: '🖼️', items: [
-    ['tb_joconde', 'La Joconde qui louche', '🖼️'], ['tb_nuit', 'La Nuit étoilée… en plein jour', '🖼️'], ['tb_cri', 'Le Cri… qui rit', '🖼️'], ['tb_perle', 'La Jeune Fille au cornichon', '🖼️']] },
+    ['tb_joconde', 'La Joconde qui louche', '🖼️'], ['tb_nuit', 'La Nuit étoilée… en plein jour', '🖼️'], ['tb_cri', 'Le Cri… qui rit', '🖼️'], ['tb_perle', 'La Jeune Fille au cornichon', '🖼️'],
+    ['tb_venus', 'La Naissance de Vénus… en bouée', '🖼️'], ['tb_nympheas', 'Les Nymphéas… avec un canard', '🖼️'], ['tb_horloges', 'Les Montres molles… à l’heure', '🖼️'], ['tb_pipe', 'Ceci est une pipe', '🖼️']] },
   { id: 'statues', n: 'Les statues', i: '🗿', items: [
-    ['st_penseur', 'Le Penseur qui bâille', '🗿'], ['st_venus', 'Vénus avec ses bras', '🗿'], ['st_david', 'David en chapeau de cowboy', '🗿'], ['st_cactus', 'Le Cactus d’or', '🌵']] },
+    ['st_penseur', 'Le Penseur qui bâille', '🗿'], ['st_venus', 'Vénus avec ses bras', '🗿'], ['st_david', 'David en chapeau de cowboy', '🗿'], ['st_cactus', 'Le Cactus d’or', '🌵'],
+    ['st_moai', 'Petit moaï qui sourit', '🗿'], ['st_liberte', 'Statue de la Liberté… avec un cornet de glace', '🗽'], ['st_victoire', 'Victoire de Samothrace avec sa tête', '🗿'], ['st_lasso', 'Le Cowboy au lasso de bronze', '🤠']] },
   { id: 'plantes', n: 'Les plantes rares', i: '🌿', items: [
-    ['pl_rose', 'Rose de cristal', '🌹'], ['pl_cactus', 'Cactus lune', '🌵'], ['pl_orchidee', 'Orchidée fantôme', '🌸'], ['pl_fougere', 'Fougère millénaire', '🌿']] }
+    ['pl_rose', 'Rose de cristal', '🌹'], ['pl_cactus', 'Cactus lune', '🌵'], ['pl_orchidee', 'Orchidée fantôme', '🌸'], ['pl_fougere', 'Fougère millénaire', '🌿'],
+    ['pl_lotus', 'Lotus d’or', '🪷'], ['pl_tournesol', 'Tournesol de nuit', '🌻'], ['pl_bonsai', 'Bonsaï de mille ans', '🌳'], ['pl_trefle', 'Trèfle à sept feuilles', '🍀']] },
+  { id: 'egypte', n: 'L’Égypte ancienne', i: '🏺', items: [
+    ['eg_masque', 'Masque d’or du pharaon', '👑'], ['eg_scarabee', 'Scarabée de jade', '🪲'], ['eg_canope', 'Vase canope', '🏺'], ['eg_ankh', 'Croix ânkh', '☥'],
+    ['eg_papyrus', 'Papyrus du Livre des morts', '📜'], ['eg_chat', 'Statuette de chat Bastet', '🐈'], ['eg_sphinx', 'Petit sphinx avec son nez', '🗿'], ['eg_momie', 'Momie de crocodile', '🐊']] }
 ];
 export const RELICS = Object.fromEntries(COLLECTIONS.flatMap(c => c.items.map(([id, n, i]) => [id, { n, i, col: c.id }])));
