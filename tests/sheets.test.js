@@ -30,3 +30,8 @@ test('24/11 : chaque planche de marche a sa colonne « debout », utilisée à l
   const src = (await import('node:fs')).readFileSync(new URL('../src/render/sprites.js', import.meta.url), 'utf8');
   assert.equal((src.match(/HERO_SHEET_MS\) % 4 : standCol\(S\)/g) || []).length, 2, 'héros et habitants prennent la case debout quand ils ne marchent pas');
 });
+
+test('26/11 : couleur des cheveux — conversion de couleurs fidèle (teinte gardée pour la gamme ombre → lumière)', async () => {
+  const { hexHsl, hslRgb } = await import('../src/render/sprites.js'), { HERO_HAIR } = await import('../src/render/sprites.js');
+  for (const c of HERO_HAIR.filter(Boolean)) { const back = hslRgb(...hexHsl(c)), want = [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)); back.forEach((v, i) => assert.ok(Math.abs(v - want[i]) <= 1, c)); }
+});

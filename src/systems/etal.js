@@ -12,7 +12,9 @@ export const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT
 export const BUYER_SPEED = 2.4;   // cases par seconde
 export const SUZIE_IDLE_DIR = 1;   // 24/11 : hors scène, Suzie est de dos, tournée vers son étal (debout, sans marcher)
 export const SUZIE_DAY = [420, 1140];   // 7 h – 19 h
-export const suzieAtStand = S => (S.minute ?? 600) >= SUZIE_DAY[0] && (S.minute ?? 600) < SUZIE_DAY[1];   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
+const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
+// 26/11 : le jour où elle nous montre l'étal (souvent avant 7 h : on arrive à 6 h), elle reste à son étal (et Hailey avec elle).
+export const suzieAtStand = S => { const m = S.minute ?? 600, q = S.quests && S.quests.etal; return m < SUZIE_DAY[1] && (m >= SUZIE_DAY[0] || !!(q && q.met && q.day === dayNo(S))); };   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
 const sayAs = (g, who, lines, onEnd) => g.bus.emit('say', { name: who.name, color: who.color, voice: who.voice, lines, onEnd });
 
 // Tourne Suzie vers le héros (0 bas, 1 haut, 2 gauche, 3 droite).
@@ -22,7 +24,7 @@ export function etalTick(g) {
   const S = g.S, q = ((S.quests ||= {}).etal ||= {});
   if (S.scene !== 'place' || g.etalScene) return null;
   if (!q.met) { startEtalScene(g); return 'scene'; }   // 24/11 (demande de l'utilisateur) : la scène part dès qu'on arrive sur la place
-  if (q.met && !q.fin && S.stand && S.stand.log && S.stand.log.length) { q.fin = true; sayAs(g, SUZIE, SUZIE.etalFin); return 'fin'; }
+  if (q.met && !q.fin && S.stand && S.stand.log && S.stand.log.length) { q.fin = true; return 'fin'; }   // 26/11 (l'utilisateur) : plus de message de Suzie en revenant après la 1re vente
   return null;
 }
 
@@ -75,7 +77,7 @@ export function etalSceneTick(g, dt) {
 }
 export function endEtalScene(g, open = true) {
   const S = g.S, q = ((S.quests ||= {}).etal ||= {});
-  if (!q.met) { q.met = true; add(g, 'wood', 1); }
+  if (!q.met) { q.met = true; q.day = dayNo(S); add(g, 'wood', 1); }
   g.etalScene = null; g.cutscene = false;
   g.bus.emit('toast', '🪵 Suzie t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.');
   if (open) g.bus.emit('open', 'stand');

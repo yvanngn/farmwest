@@ -59,3 +59,13 @@ test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzi
   assert.equal(etalTick(g), 'scene');
   assert.equal(g.etalScene.suzieDir, 1, 'de dos au début'); assert.equal(SUZIE_IDLE_DIR, 1);
 });
+
+test('26/11 : après la présentation de l’étal (à 6 h 30), Suzie et Hailey restent ; plus de message de Suzie après la 1re vente', async () => {
+  const E = await import('../src/systems/etal.js');
+  const { g, S } = makeGame({ state: { scene: 'place', minute: 390, quests: {} } }), said = []; g.bus.on('say', m => said.push(m));
+  E.startEtalScene(g); E.endEtalScene(g, false);
+  assert.ok(E.suzieAtStand(S), 'Suzie reste à son étal, même avant 7 h, le jour de la présentation');
+  S.day++; assert.equal(E.suzieAtStand(S), false, 'les autres jours : de 7 h à 19 h'); S.day--;
+  S.stand = { ...(S.stand || {}), log: [{ id: 'wood' }] }; const n = said.length;
+  assert.equal(E.etalTick(g), 'fin'); assert.equal(said.length, n, 'pas de bulle');
+});
