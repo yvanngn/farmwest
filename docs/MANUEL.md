@@ -1,6 +1,6 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **25/11/2026 (v0.1.150)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **25/11/2026 (v0.2.0)**.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
@@ -22,7 +22,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 - **Magasins** (centre-ville) : on entre et on s'adresse au comptoir.
 - **Menus** : 🗺️ carte (ferme et région), ☰ menu (nom, niveau, XP ; sac, journal, poissons, métiers, forge, liens — pêche, équipement et forge apparaissent quand on en a besoin), ⚙ Réglages (💾 sauvegarder, zoom, son, 🔋 économie d'énergie). À côté du bouton d'action : ⭐ quêtes et 🛠️ recettes. Clavier : E menu, I sac, M carte, Échap ferme.
 - **Cadre du haut** (argent, date, météo) toujours affiché ; **vie, énergie et barre d'XP** en haut à droite, et au-dessus du héros quand elles passent à l'orange. Sur téléphone, le jeu passe en paysage ; la caméra suit le héros jusqu'aux bords de chaque zone.
-- **Android** : sur https://yvanngn.github.io/farmwest/ dans Chrome, « 📲 Installer Farmwest » sur l'écran titre ; le jeu s'ouvre en plein écran et marche sans réseau.
+- **Android** : sur https://zedtk.com/farmwest/ dans Chrome, « 📲 Installer Farmwest » sur l'écran titre ; le jeu s'ouvre en plein écran et marche sans réseau. Il se met à jour tout seul à chaque ouverture ; si une nouvelle version sort pendant que tu joues, un bandeau « 🆕 Nouvelle version » propose de sauvegarder et de recharger.
 
 ## 3. Une journée
 - Une journée dure **environ 15 minutes** (6 h → 1 h du matin). La nuit tombe à 18 h.

@@ -132,3 +132,11 @@ test('25/11 : adresse du serveur de jeu, à côté du jeu ; dernier nom de joueu
   const mem = memoryStorage(); assert.equal(savedName(mem), '', 'pas encore de nom');
   rememberName(mem, 'Yvan'); assert.equal(savedName(mem), 'Yvan'); assert.equal(mem.getItem(NAME_KEY), 'Yvan');
 });
+
+test('v0.2.0 : détection d’une nouvelle version publiée', async () => {
+  const { parseVersion, isNewer } = await import('../src/ui/update.js');
+  const v = parseVersion("export const VERSION = { major: 0, minor: 2, patch: 0, date: '2026-11-25T19:00' };");
+  assert.deepEqual(v, { major: 0, minor: 2, patch: 0 });
+  assert.ok(isNewer(v, { major: 0, minor: 1, patch: 156 })); assert.ok(!isNewer(v, v)); assert.ok(!isNewer({ major: 0, minor: 1, patch: 200 }, v));
+  assert.equal(parseVersion('<html>404</html>'), null); assert.ok(!isNewer(null, v));
+});
