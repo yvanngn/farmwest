@@ -11,11 +11,14 @@ Tests : 339 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, 4
 - **Myst** : traits et répliques 🆕 (timide, abandonné petit, cherche du travail, aime les animaux) ; **terrain réservé** au centre-ville et **quête « Le cabinet de Myst »** à 5 cœurs (construction au marteau, bâtiment « VÉTÉRINAIRE »).
 - **Saloon Baloon** refait (image Gemini, réduite à la taille du jeu, nom dans l'image).
 - MANUEL, COMPLETION, HANDOFF remis à jour.
+- **Fontaine** refaite (image Gemini) et jets d'eau animés recalés.
+- **Genre du héros** : accord aussi dans les choix de réponse, les étapes de quêtes et les rêves ; textes corrigés (ramené(e), reposé(e), emmené(e), visiteur/visiteuse, trésorier/trésorière, bâtisseur/bâtisseuse, Hailey « obligée »).
+- **Black jack** : 5 parties par jour avec Franck. **Sucre de Jade** : 1 par jour. **Cabinet vétérinaire** : 1 200 bois + 600 pierres.
+- Dialogues corrigés par l'utilisateur appliqués et validés ; `docs/DIALOGUES_NOUVELLES.md` ne contient que les 🆕.
 
 ## 2. Bugs et défauts restants
 - **Épée introuvable** : elle n'est donnée qu'à l'ouverture de la caverne (`openWild`), qui est fermée (`CAVE_OPEN`). Dans le dédale profond, on se bat à mains nues.
 - **Carte de la région** (image) : la fête foraine y est encore dessinée **au sud** du ranch, alors que le jeu la relie à l'est. À redessiner (voir § 6) ; `regionPos.parc` à recaler ensuite.
-- `fountainWater` (jets animés) suppose les proportions de l'ancienne image de la fontaine : à recaler avec la nouvelle.
 
 ## 3. Incohérences restantes
 - `UPGRADABLE` (data/tools.js) et le « magasin d'amélioration » existent encore alors que les paliers d'outils ont été remplacés par les compétences : à clarifier (que vend ce magasin ?).
@@ -43,7 +46,6 @@ Tests : 339 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, 4
 ## 6. Dessins à refaire ou améliorer
 | Quoi | État actuel | Priorité |
 |---|---|---|
-| **Fontaine** (place de la cavalerie) | image trop fine, hors style | haute — prompt prêt |
 | **Franck** | « pixel moderne » du code, pas de planche | haute |
 | **Rouky** (pêcheur) | « pixel moderne » du code | haute |
 | **Jojo** (shérif) | « pixel moderne » du code | haute |
@@ -60,7 +62,7 @@ Tests : 339 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, 4
 | **Carte de la région** | fête foraine au mauvais endroit | haute |
 
 ## 7. Priorités proposées
-1. Fontaine, puis Franck, Rouky, Jojo et la pioche verticale (prompts dans `docs/PROMPTS_GEMINI.md`).
+1. Franck, Rouky, Jojo et la pioche verticale (prompts dans `docs/PROMPTS_GEMINI.md`).
 2. Trancher l'épée (la donner plus tôt ?) et l'énergie ; récompenses des niveaux.
 3. Flux de pierres (carrière) et débouchés de l'étal (plus de caisses à débloquer ?).
 4. Services du cabinet vétérinaire de Myst.

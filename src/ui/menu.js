@@ -1,3 +1,4 @@
+import { genre } from '../core/genre.js';
 import { FISH, ZONE_NAMES } from '../data/fish.js';
 import { deployTent } from '../systems/camp.js';
 // Menu : sac, fabrication, boutique, forge, marché, liens.
@@ -155,7 +156,7 @@ export function createMenu(g, opts) {
         const todo = q.steps.map((st, i) => i).filter(i => !done[i]), shown = todo.slice(0, 3), ndone = done.filter(Boolean).length, more = todo.length - shown.length;
         return card(`<div class="t" style="font-size:1.1em">${q.i} <b>${q.n}</b></div><ol class="etapes">`
           + (ndone ? `<li class="fait">✔ ${ndone} étape${ndone > 1 ? 's' : ''} faite${ndone > 1 ? 's' : ''}</li>` : '')
-          + shown.map(i => { const st = q.steps[i]; return `<li class="${i === cur ? 'encours' : 'avenir'}">${i === cur ? '▸ ' : ''}${esc(st.t)}${st.locked && i === cur ? ' <small>(bientôt)</small>' : ''}</li>`; }).join('')
+          + shown.map(i => { const st = q.steps[i]; return `<li class="${i === cur ? 'encours' : 'avenir'}">${i === cur ? '▸ ' : ''}${esc(genre(st.t, g.S))}${st.locked && i === cur ? ' <small>(bientôt)</small>' : ''}</li>`; }).join('')
           + (more > 0 ? `<li class="avenir"><small>… et ${more} étape${more > 1 ? 's' : ''} de plus</small></li>` : '') + '</ol>');
       };
       const ids = Object.keys(QUESTS).filter(id => questVisible(S, id) && (dn >= (QUESTS[id].from || 0) || Object.keys(S.quests?.[id] || {}).length))

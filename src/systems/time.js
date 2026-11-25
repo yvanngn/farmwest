@@ -1,3 +1,4 @@
+import { genre } from '../core/genre.js';   // 25/11 : rêves accordés au genre du héros
 import { forecastNewDay } from './calendar.js';
 import { standNewDay } from './stand.js';
 import { cropsNewDay } from './farming.js';
@@ -56,7 +57,7 @@ export function pickDream(g) {
   S.lastDream = i; return DREAMS[i];
 }
 export function nightTransition(g, from) {
-  const S = g.S, n = { from: Math.max(0, Math.round(from)), to: Math.round(S.energy), max: S.maxE, dream: pickDream(g), name: S.name, paid: (S.stand && S.stand.paid) || null };   // 22/11 : récapitulatif des ventes de l'étal
+  const S = g.S, n = { from: Math.max(0, Math.round(from)), to: Math.round(S.energy), max: S.maxE, dream: genre(pickDream(g), S), name: S.name, paid: (S.stand && S.stand.paid) || null };   // 22/11 : récapitulatif des ventes de l'étal
   g.bus.emit('night', n); return n;
 }
 

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.1.150** — 2026-11-25 15:09 — Fontaine refaite, accord au genre partout (choix, quêtes, rêves), 5 parties de black jack par jour, 1 sucre, cabinet à 1 200 bois + 600 pierres, dialogues relus
 - **0.1.149** — 2026-11-25 14:27 — Saloon Baloon refait, cabinet vétérinaire de Myst (quête à 5 cœurs), ferme au hasard en multijoueur, Cloudy Jimny, niveau 10 vers le jour 100, scène inconnue sans blocage, audit et simulation à jour
 - **0.1.148** — 2026-11-25 11:26 — Joystick qui ne se remet plus au centre tout seul ; pêche, équipement et forge cachés au début
 - **0.1.147** — 2026-11-25 10:12 — Arbres et palmiers coupables, tas limités, courrier de la tisane, XP expliquée

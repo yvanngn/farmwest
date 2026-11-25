@@ -32,7 +32,7 @@ export const LUNA = {
       { t: 'Si, et ça me fait un peu peur aussi.', pts: 8, r: 'Au moins, on est deux.' },
       { t: 'Tant mieux, je ferai la sieste.', pts: -5, r: "Facile à dire quand on a encore son travail…" }] },
     { id: 'reve', h: 2, q: "Si tu avais une ferme de rêve, tu y mettrais quoi en premier ?", a: [
-      { t: 'Des poules, évidemment.', pts: 12, r: "Pareil ! On est faits pour s'entendre." },
+      { t: 'Des poules, évidemment.', pts: 12, r: "Pareil ! On est {faits|faites} pour s'entendre." },
       { t: 'Un grand potager.', pts: 10, r: 'Ah bon ? Faut qu\'il soit d\'accord pour ça ton ami haha.' },
       { t: 'Un hamac.', pts: 3, r: '… Je note. Le hamac.' }] }
   ],
@@ -103,26 +103,26 @@ export const FRANCK = {
     aime: 'Oh, merci ! Ça tombe bien, je suis un peu juste ce mois-ci.',
     neutre: 'Merci. C’est gentil.',
     naime: 'Euh… je vais le garder pour plus tard. Beaucoup plus tard.',
-    deteste: 'Ça, même pour me rembourser, je n’en voudrais pas.'
+    deteste: 'J’imagine que ça fait plaisir à des gens.'
   },
-  already: 'Tu m’as déjà fait un cadeau aujourd’hui. Garde tes sous, crois-moi.',
+  already: 'Tu m’as déjà fait un cadeau aujourd’hui. C’est trop. Garde !',
   story: [
     { h: 0, t: 'Salut ! Moi c’est Franck. C’est moi qui t’apporte l’argent de tes ventes, la nuit.' },
-    { h: 0, t: 'Je dors le jour, alors si j’ai l’air d’un zombie l’après-midi, c’est normal.' },
-    { h: 1, t: 'Coursier de nuit, c’est tranquille : personne dans les rues, juste moi et ma sacoche.' },
-    { h: 1, t: 'Le soir, je passe au saloon d’Ed. Une petite partie de cartes, ça détend.' },
-    { h: 2, t: 'Mon salaire ? Il ne fait pas long feu. Je n’ai jamais su garder un sou.' },
-    { h: 3, t: 'Je dois un peu d’argent à des gens. Rien de grave. … Enfin, j’espère.' },
-    { h: 4, t: 'Si un jour il te manque quelques dollars… ne pense pas tout de suite au pire, d’accord ?' }
+    { h: 0, t: 'Je travaille de nuit, alors si j’ai l’air d’un zombie, c’est normal.' },
+    { h: 1, t: 'Coursier de nuit, c’est tranquille : personne dans les rues. Juste des bruits étranges vers chez toi.' },
+    { h: 1, t: 'Je suis souvent au saloon le soir, si ça te dit.' },
+    { h: 2, t: 'Mon salaire ? Il ne fait pas long feu.' },
+    { h: 3, t: 'Je dois un peu d’argent à des gens. Rien de grave. …' },
+    { h: 4, t: 'C’est pas simple de joindre les deux bouts.' }
   ],
   topics: [
-    { t: 'C’est comment, coursier de nuit ?', lines: ['Calme. Je passe chez tout le monde avec ma sacoche, et je dépose les sous de l’étal.', 'Le plus dur, c’est de ne pas m’arrêter au saloon en chemin.'] },
-    { t: 'Tu joues souvent au saloon ?', h: 1, lines: ['Presque tous les soirs. Je finis toujours par me refaire… un jour.'] }
+    { t: 'C’est comment, coursier de nuit ?', lines: ['C’est comme un coursier de jour. Je dépose les sous de l’étal chez tout le monde.', 'Le plus dur, c’est de ne pas m’arrêter au saloon en chemin.'] },
+    { t: 'Tu joues souvent au saloon ?', h: 1, lines: ['Presque tous les soirs. Des fois je gagne et souvent je perds.'] }
   ],
-  chat: ['Bien dormi ? Moi, je viens de me lever.', 'Tu as vendu des choses à l’étal ? Je passerai cette nuit !'],
+  chat: ['Bien dormi ? Moi, je viens de me lever.', 'Tu as vendu des choses à l’étal ? Ça rapporte !!'],
   questions: [
     { id: 'argent', h: 0, q: 'Tu mets de l’argent de côté, toi ?', a: [
-      { t: 'Oui, un peu chaque jour.', pts: 5, r: 'Ah. Tu ferais un bon trésorier.' },
+      { t: 'Oui, un peu chaque jour.', pts: 5, r: 'Ah. Tu ferais {un bon trésorier|une bonne trésorière}.' },
       { t: 'Non, je profite tant que je peux !', pts: 12, r: 'Voilà quelqu’un qui me comprend !' },
       { t: 'Ça ne te regarde pas.', pts: -5, r: 'Oh là, d’accord, d’accord.' }] },
     { id: 'cartes', h: 1, q: 'Tu crois à la chance, aux cartes ?', a: [
@@ -155,14 +155,14 @@ export const MYST = {
     { h: 1, t: 'Dans le quartier, on me considère un peu comme le voisin bizarre.' },
     { h: 2, t: "J'ai toujours eu du mal à m'intégrer dans les groupes." },
     { h: 3, t: "Ta présence fait un peu bouger les choses. J'aime bien." },
-    { h: 3, t: "Je cherche du travail. Mais à chaque fois, le patron me regarde… et la place est déjà prise. 🆕" },
-    { h: 4, t: "Petit, j'ai grandi chez des gens qui n'étaient pas les miens. Je ne sais pas trop d'où je viens. 🆕" },
-    { h: 4, t: "Les animaux, eux, ne me trouvent pas bizarre. Les chats du quartier viennent toujours me voir. 🆕" }
+    { h: 3, t: "Je cherche du travail. Mais je perds toujours mes moyens." },
+    { h: 4, t: "Petit, j'ai grandi chez des gens qui n'étaient pas mes parents." },
+    { h: 4, t: "Les animaux, eux, ne me trouvent pas bizarre. Les chats du quartier viennent toujours me voir." }
   ],
   topics: [
     { t: 'Et comment sont les gens du village ?', lines: ['Ils parlent beaucoup mais sont plutôt sympathiques pour la plupart.'] },
     { t: 'Pourquoi tu vis à l\'écart ?', h: 1, lines: ['Au moins, on ne me dérange pas souvent. Ça me va.'] },
-    { t: 'Tu as trouvé du travail ?', h: 3, lines: ['Non… Je fais peur, je crois. Je ne sais pas parler aux patrons. 🆕'] }
+    { t: 'Tu as trouvé du travail ?', h: 3, lines: ['Non… Je dois faire peur.'] }
   ],
   chat: ['… Bonsoir.', "J'aime le silence de la nuit. I'm a creature of the night."],
   questions: []
@@ -205,9 +205,9 @@ export const HAILEY = {
     { t: 'Ça va, le travail ?', lines: ["Ça va ! Beaucoup de monde. Mais ça va !"] },
     { t: 'Tu prends des pauses ?', h: 2, lines: ['Des pauses ? Hm. La nuit parfois, je dors, ça compte ?'] }
   ],
-  chat: ['Bonjour ! Pas de bobo, j\'espère ?', 'Pense à dormir la nuit, hein. C\'est important de travailler reposé.'],
+  chat: ['Bonjour ! Pas de bobo, j\'espère ?', 'Pense à dormir la nuit, hein. C\'est important de travailler reposé(e).'],
   clinic: [
-    "Ah, tu te réveilles, le veilleur de nuit t'a ramené chez moi.",
+    "Ah, tu te réveilles, le veilleur de nuit t'a ramené(e) chez moi.",
     "Je t'ai gardé(e) un moment ici. Il faut se reposer.",
     "Pour les soins, il y a des frais malheureusement."
   ],
@@ -215,7 +215,7 @@ export const HAILEY = {
   clinicRepos: [
     "Ah, tu te réveilles enfin. C'était mon jour de repos mais je me suis quand même occupée de toi.",
     "On m'a appelée en urgence, fais attention à toi.",
-    "Je suis obligé d'appliquer le tarif max. Désolée."
+    "Je suis obligée d'appliquer le tarif max. Désolée."
   ],
   clinicNuit: [
     "Heureusement que je suis de garde !",
@@ -264,7 +264,7 @@ export const DREAMS = [
   "J'entends un grondement sous la terre, très loin, du côté de la caverne. Comme si elle m'attendait.",
   "Le grand arbre de la ferme me parle. Je ne comprends pas, mais sa voix me réconforte.",
   "Je vois mes champs couverts d'épis dorés jusqu'à l'horizon. Je me sens riche.",
-  "Un train siffle dans la nuit. C'est celui qui m'a emmené.",
+  "Un train siffle dans la nuit. C'est celui qui m'a emmené(e).",
   "Ma grange veut être plus grande",
   "Des pas dans la poussière autour de la cabane. Au matin, je saurai peut-être à qui ils sont.",
   "Rien. Une nuit noire et paisible, sans aucun rêve."
@@ -313,7 +313,7 @@ export const SUZIE = {
     "Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Suzie.",
     "Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.",
     "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.",
-    "Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun ce qu'il a vendu.",
+    "Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun son argent.",
     "Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain.",
     "Tiens, prends ce morceau de bois et essaie."
   ],
@@ -331,7 +331,7 @@ export const JADE = {
 
 // 24/11 (demande de l'utilisateur) : Jade court après Bynou dans le quartier ; si on attrape le chat pour elle, elle donne du sucre.
 export const JADE_BYNOU = {
-  merci: ["Tu l'as attrapé ! T'es trop fort(e) !", "Tiens, c'est du sucre. Je l'ai pris dans la cuisine de maman, mais chut. Avec des baies, ça fait de la confiture toute sucrée !"]
+  merci: ["Tu l'as attrapé ! T'es trop fort(e) !", "Tiens, c'est du sucre. J'en ai plein !"]
 };
 export const NPCS = { luna: LUNA, chef: CHEF, franck: FRANCK, myst: MYST, hailey: HAILEY, igor: IGOR, ed: ED, suzie: SUZIE, jade: JADE };
 // Luna est dehors de 8 h à 19 h, chez elle le reste du temps.
@@ -440,7 +440,7 @@ export const HARRY = {
   topics: [{ t: 'Tu construis quoi ?', lines: ['Des bâtiments pour les fermes, et des meubles quand j’ai le temps. N\'hésite pas à venir jeter un coup d\'oeil de temps en temps.'], open: 'carpenter' }],
   chest: [
     "Tu as réussi à construire ta cabane ? Joli travail, pour un(e) débutant(e).",
-    "Tiens, je te montre comment faire un coffre. Tu pourras y tes affaires."
+    "Tiens, je te montre comment faire un coffre. Tu pourras y ranger tes affaires."
   ],
   chat: ["Le travail du bois, ça se respecte !", "Encore une commande pour Manu… Elles ne finissent jamais."],
   questions: []
@@ -496,7 +496,7 @@ export const MINEUR = {
   traits: ['Mineur, étudie la carrière', 'Pas très malin, mais très gentil', 'Toujours plein de suie, la pioche sur l’épaule', 'Costaud et chauve', 'Cherche à percer un mystère'],
   taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },   // ⏳ à décrire
   intro: [
-    "Ah, un visiteur ! Bienvenue dans la carrière. Moi, c'est Simplet. Je suis mineur, et j'étudie ces galeries, c'est un vrai labyrinthe. On appelle ce lieu le dédale de pierre.",
+    "Ah, {un visiteur|une visiteuse} ! Bienvenue dans la carrière. Moi, c'est Simplet. Je suis mineur, et j'étudie ces galeries, c'est un vrai labyrinthe. On appelle ce lieu le dédale de pierre.",
     "J'adore ce métier : chaque coup de pioche raconte une histoire.",
     "Et puis il y a ce mystère… J'ai trouvé une lettre, à l'entrée. Je n'arrive pas à la comprendre mais c'est à moi ! Je ne te laisse pas la lire"
   ],
@@ -519,8 +519,8 @@ export const JOJO = {
   story: [
     { h: 0, t: "Jojo, shérif de Farmwest. Tant que je porte cette étoile, personne ne fera la loi à ma place." },
     { h: 1, t: "On me dit vieux. C'est vrai. Mais je n'ai jamais raté une cible, et je ne vais pas commencer maintenant." },
-    { h: 2, t: "Un bon shérif tire peu. Il écoute, il observe… et il comprend avant les autres." },
-    { h: 3, t: "Ma femme s'appelait… Enfin. Elle me trouvait trop sérieux. Elle avait raison, comme toujours." },
+    { h: 2, t: "Un bon shérif tire peu. Il écoute, il observe… et il comprend avant les autres. Et il tire !" },
+    { h: 3, t: "Ma femme me trouvait trop sérieux. Elle avait raison, comme toujours." },
     { h: 4, t: "Elle me manque chaque jour. Mais je crois qu'elle serait contente de voir le village revivre." }
   ],
   topics: [
@@ -540,7 +540,7 @@ export const FETE = {
   sleep: ["Dormir maintenant ? Je dois d'abord aller me présenter au ranch absolument."],
   fetch: ["Ah, te voilà enfin ! Il est minuit passé, tout le monde t'attend !", "Allez, suis-moi au ranch. On ne fait pas attendre une fête donnée en ton honneur !"],
   welcome: [
-    "Te voilà, {nom} ! Bienvenue, bienvenue chez moi !",
+    "Te voilà, {nom} ! Bienvenue parmi nous !",
     "J'ai invité tout Farmwest pour t'accueillir : il y a à manger sur les tables, de la musique… Fais comme chez toi !",
     "Va donc saluer les habitants, ils sont tous là. Et ne te gêne pas pour emporter un petit quelque chose du buffet.",
     "Ce soir, on ne regarde pas l'heure : la fête dure tant que tu restes au ranch."
@@ -553,7 +553,7 @@ export const FETE = {
   },
   // 23/11 : avant la fête, chacun en parle
   avant: {
-    chef: "Ah, {notre nouvel habitant|notre nouvelle habitante} ! Ce soir, à mon ranch, une petite fête t'attend à partir de 18 heures. Ne sois pas en retard !",
+    chef: "Ah, {notre nouvel habitant|notre nouvelle habitante} ! Ce soir, à mon ranch dans le sud, une petite fête t'attend à partir de 18 heures. Ne sois pas en retard !",
     luna: "Tu viens ce soir, chez le Maire ? Il paraît qu'il y aura de la musique. Ça va nous changer !",
     hailey: "Ce soir, tout le monde va au ranch du Maire, pour toi. Moi, j'essaierai de m'échapper de la clinique.",
     jade: "Ce soir, c'est la fête ! Le Maire a dit qu'il y aurait des gâteaux. Tu viens, hein ?",
@@ -573,7 +573,7 @@ export const FETE = {
     cuistot: "Le ragoût, c'est moi. Passe me voir à l'occasion au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.",
     igor: "Si un jour tes outils te lâchent, passe à la forge.",
     harry: "Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.",
-    jojo: "Jojo, le shérif. Bienvenue à Farmwest. Si quelqu'un t'embête, tu sais où me trouver : au bureau, au centre-ville.",
+    jojo: "Jojo, le shérif. Bienvenue à Farmwest. Si quelqu'un t'embête, tu sais où me trouver : au bureau du centre-ville.",
     rouky: "Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.",
     ed: "Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.",
     myst: "Tu t'en sors ? Je ne suis pas trop fêtes, mais je ne voulais pas manquer ton arrivée.",
@@ -586,6 +586,7 @@ export const FETE = {
 export const FRANCK_JEU = {
   salut: "… Ah. C'est toi. Tu t'assois ? Une petite partie, ça ne se refuse pas.",
   pauvre: "Il faut 5 $ pour jouer. Reviens quand tu les auras.",
+  assez: "Cinq parties, ça suffit pour aujourd'hui. Reviens demain soir.",   // 25/11 : 5 parties par jour
   mancheGagnee: "… Celle-là est pour moi.",
   manchePerdue: "Hm. Bien joué.",
   egalite: "Égalité. On rejoue la suivante.",

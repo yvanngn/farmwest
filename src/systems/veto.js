@@ -5,17 +5,17 @@ import { has, add } from './inventory.js';
 import { hearts } from './social.js';
 
 export const VETO_HEARTS = 5;
-export const VETO_COST = { wood: 120, stone: 60 };   // 💡 quantités à valider
+export const VETO_COST = { wood: 1200, stone: 600 };   // 25/11 : quantités fixées par l'utilisateur
 export const vetoQ = S => (S.veto ||= { asked: false, built: false, told: false });
 export const vetoUnlocked = S => !!(S.veto && S.veto.asked) || hearts((S.social && S.social.myst) || { points: 0 }) >= VETO_HEARTS;
 
 // 🆕 répliques de Myst pour la quête (à relire)
 export const VETO_LINES = {
-  ask: ["… Je peux te dire un truc ? 🆕", "Les patrons ne veulent pas de moi. Je leur fais peur, je crois. 🆕",
-    "Avec les bêtes, c'est différent. Elles ne me jugent pas. 🆕",
-    "Il y a un terrain vide au centre-ville, près du restaurant. Si quelqu'un y bâtissait un cabinet… je pourrais soigner les animaux. 🆕"],
-  reminder: "Le terrain près du restaurant… tu crois que c'est possible ? 🆕",
-  thanks: ["Tu… tu l'as construit ? Pour moi ? 🆕", "Je ne sais pas quoi dire. Personne n'avait jamais fait ça. 🆕", "Je vais m'occuper des animaux du village. Merci. 🆕"]
+  ask: ["… Je peux te dire un truc ?", "Les patrons ne veulent pas de moi. Je leur fais peur, je crois.",
+    "Avec les bêtes, c'est différent. Elles ne me jugent pas.",
+    "Il y a un terrain vide au centre-ville, près du restaurant. Si quelqu'un y bâtissait un cabinet… je pourrais soigner les animaux."],
+  reminder: "Le terrain près du restaurant… tu crois que c'est possible ?",
+  thanks: ["Tu… tu l'as construit ? Pour moi ?", "Je ne sais pas quoi dire. Personne n'avait jamais fait ça.", "Je vais m'occuper des animaux du village. Merci."]
 };
 
 // Parler à Myst : la quête prend la main quand elle a quelque chose à dire (true), sinon false.

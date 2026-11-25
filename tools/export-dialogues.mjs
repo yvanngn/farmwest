@@ -2,9 +2,11 @@
 // Validées = présentes dans tools/dialogues_valides.txt (une réplique par ligne).
 // Usage : node tools/export-dialogues.mjs            → écrit le fichier et affiche le nombre de 🆕
 //         node tools/export-dialogues.mjs --valider  → marque toutes les répliques actuelles comme validées
+// Écrit aussi docs/DIALOGUES_NOUVELLES.md : seulement les 🆕 (c'est ce fichier qu'on envoie à l'utilisateur).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES, FETE, FRANCK_JEU, JADE_BYNOU } from '../src/data/npcs.js';
 import { BYNOU_LINES } from '../src/systems/bynou.js';
+import { VETO_LINES } from '../src/systems/veto.js';
 import { NIGHT_TIP } from '../src/systems/camp.js';
 import { EXAMINE } from '../src/data/examine.js';
 // 20/11 : aussi les textes de quêtes et de tuto (courrier, conseils, messages à l'écran)
@@ -14,7 +16,7 @@ import { LETTER } from '../src/systems/golgolas.js';
 import { SELL_TIP } from '../src/systems/inventory.js';
 import { readdirSync } from 'node:fs';
 
-const VALID = new URL('./dialogues_valides.txt', import.meta.url), OUT = new URL('../docs/DIALOGUES.md', import.meta.url);
+const VALID = new URL('./dialogues_valides.txt', import.meta.url), OUT = new URL('../docs/DIALOGUES.md', import.meta.url), NEW_OUT = new URL('../docs/DIALOGUES_NOUVELLES.md', import.meta.url);
 const valid = new Set(existsSync(VALID) ? readFileSync(VALID, 'utf8').split('\n').filter(Boolean) : []);
 const all = [];
 for (const n of Object.values(NPCS)) {
@@ -53,6 +55,8 @@ for (const n of Object.values(NPCS)) {
   for (const [id, t] of Object.entries(FETE.lines)) all.push({ npc: nm(id), where: 'à la fête', t }); }
 for (const [k, t] of Object.entries(FRANCK_JEU)) all.push({ npc: 'Franck (black jack au saloon)', where: k, t });   // 23/11
 for (const t of BYNOU_LINES) all.push({ npc: 'Bynou, le chat de la famille d’Ed', where: 'caresse', t });
+// 25/11 : la quête du cabinet vétérinaire de Myst
+for (const [k, w] of [['ask', 'il en parle (5 ♥)'], ['thanks', 'le cabinet est bâti']]) for (const t of VETO_LINES[k]) all.push({ npc: 'Myst (quête du cabinet vétérinaire)', where: w, t });
 for (const [k, v] of Object.entries(JADE_BYNOU)) for (const t of [].concat(v)) all.push({ npc: 'Jade (course après Bynou)', where: k, t });   // 24/11
 for (const t of NIGHT_TIP) all.push({ npc: 'Conseil (à 18h)', where: 'nuit', t });
 for (const t of Object.values(GHOST_LINES).flat()) all.push({ npc: 'Le héros (quête Ghostbuster)', where: 'nuit', t });
@@ -88,5 +92,9 @@ if (process.argv.includes('--valider')) {
     md += `${++num}. *(${l.where})* ${l.t}${isNew ? ' 🆕' : ''}\n`;
   }
   writeFileSync(OUT, md);
-  console.log(`${num} répliques, dont ${nouv} 🆕 à valider → docs/DIALOGUES.md`);
+  // 25/11 (règle de l'utilisateur) : pour la relecture, un fichier court avec SEULEMENT les répliques 🆕
+  let nm = "# Nouvelles répliques de Farmwest (🆕 à relire)\n\nCorrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOGUES.md.\n"; cur = ''; num = 0;
+  for (const l of all) { num++; if (valid.has(l.t)) continue; if (l.npc !== cur) { nm += `\n## ${l.npc}\n\n`; cur = l.npc; } nm += `${num}. *(${l.where})* ${l.t}\n`; }
+  writeFileSync(NEW_OUT, nm);
+  console.log(`${num} répliques, dont ${nouv} 🆕 à valider → docs/DIALOGUES.md (et docs/DIALOGUES_NOUVELLES.md, les 🆕 seules)`);
 }

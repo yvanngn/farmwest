@@ -75,3 +75,12 @@ test('24/11 : Jade poursuit Bynou, on l’attrape pour elle → sucre (une fois 
     assert.ok(ITEMS[k].eat.e > ITEMS[base].eat.e, 'rend un peu plus');
   }
 });
+
+test('25/11 : 5 parties de black jack par jour au plus avec Franck', async () => {
+  const { startBlackjack, bjLeft, BJ_PER_DAY } = await import('../src/systems/saloon.js');
+  const { g, S } = makeGame({ state: { money: 1000, day: 3 } });
+  const said = []; const say = l => said.push(l[0]);
+  for (let k = 0; k < BJ_PER_DAY; k++) assert.notEqual(startBlackjack(g, say), 'assez');
+  assert.equal(bjLeft(S), 0); assert.equal(startBlackjack(g, say), 'assez', '6e partie refusée');
+  S.day = 4; assert.equal(bjLeft(S), BJ_PER_DAY, 'le lendemain, ça repart');
+});

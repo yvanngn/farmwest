@@ -39,9 +39,14 @@ export function roundResult(me, him) {
 
 const show = h => h.map(cardName).join(' + ') + ` (${handValue(h)})`;
 // Une partie : say(lines, extra) affiche une bulle de Franck (avec choix).
+export const BJ_PER_DAY = 5;   // 25/11 (l'utilisateur) : 5 parties par jour au plus avec Franck
+const dayIndex = S => (S.year || 1) * 1000 + (S.season || 0) * 100 + (S.day || 1);   // (pas d'import de time.js : boucle d'imports)
+export const bjLeft = S => { const d = dayIndex(S), b = S.blackjack; return BJ_PER_DAY - (b && b.day === d ? b.n : 0); };
 export function startBlackjack(g, say) {
   const S = g.S;
+  if (bjLeft(S) <= 0) { say([FRANCK_JEU.assez]); return 'assez'; }
   if ((S.money || 0) < BJ_BET) { say([FRANCK_JEU.pauvre]); return 'pauvre'; }
+  { const d = dayIndex(S); S.blackjack = S.blackjack && S.blackjack.day === d ? { day: d, n: S.blackjack.n + 1 } : { day: d, n: 1 }; }
   S.money -= BJ_BET; g.bus.emit('sfx', 'coin');
   const P = { round: 0, me: 0, him: 0 };
   const next = () => {

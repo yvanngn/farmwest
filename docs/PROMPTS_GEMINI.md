@@ -29,7 +29,7 @@ OUTPUT:
 - Draw it at native size 112x96, then upscale x8 with nearest-neighbor (final image 896x768) so every game pixel is an 8x8 block.
 ```
 
-## Fontaine de la place de la cavalerie
+## Fontaine de la place de la cavalerie (validée le 25/11)
 
 Joindre : capture de la place (`reference_place_cavalerie.png`) + le saloon validé.
 

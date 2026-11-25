@@ -1,6 +1,6 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **25/11/2026 (v0.1.149)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **25/11/2026 (v0.1.150)**.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
@@ -10,7 +10,7 @@ Le héros arrive en train à Farmwest pour reprendre une cabane abandonnée que 
 - **À plusieurs**, chaque nouveau joueur est **affecté au hasard** à l'une des 4 fermes encore libres (une ferme par joueur).
 
 ## 1 bis. Le personnage
-Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer).
+Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
 
 ## 1 ter. Équipement
 Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
@@ -104,12 +104,12 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 
 ## 12. Habitants et amitié
 - On gagne de l'amitié en **parlant** (une discussion par jour, sauf quête) et en **offrant** (une fois par jour). 10 cœurs ; chaque palier dévoile un peu de leur vie. Les goûts se découvrent en offrant (📜 → Liens).
-- **Myst** : grand, long manteau noir, renfermé et timide, peu sûr de lui ; on l'entend dire qu'il a été abandonné petit. Il cherche du travail mais son allure effraie les patrons. Il aime les animaux. **À 5 cœurs**, il parle de son rêve : la quête « Le cabinet de Myst » demande de bâtir le **cabinet vétérinaire** sur le terrain réservé du centre-ville.
+- **Myst** : grand, long manteau noir, renfermé et timide, peu sûr de lui ; on l'entend dire qu'il a été abandonné petit. Il cherche du travail mais son allure effraie les patrons. Il aime les animaux. **À 5 cœurs**, il parle de son rêve : la quête « Le cabinet vétérinaire de Myst » demande de bâtir le **cabinet vétérinaire** sur le terrain réservé du centre-ville.
 - Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
 
 ## 13. Quêtes
 - **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « La cuisine du chef » · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas ».
-- **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 120 bois + 60 pierres 💡, puis l'annoncer à Myst).
+- **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet vétérinaire de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 1 200 bois + 600 pierres, puis l'annoncer à Myst).
 - **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
 
 ## 14. La région
@@ -123,14 +123,14 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accesso
 
 ## 15. Le centre-ville
 Magasin général (graines, manteau), halle du marché, forge d'Igor, charpentier (Harry), marchand d'animaux, boulangerie, boucherie, poissonnerie, magasin d'amélioration, restaurant de Remy, bureau du shérif (Jojo), **saloon Baloon** d'Ed et le **terrain réservé au cabinet vétérinaire** (au sud-est, à côté du restaurant).
-- **Saloon Baloon** : Ed sert limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡) et coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 min). Le soir (20 h – 23 h 30, sauf le dimanche), **black jack** avec Franck : 5 $ la partie en 5 manches, 10 $ si tu gagnes plus de manches. La cuisine du fond est fermée ⏳.
+- **Saloon Baloon** : Ed sert limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡) et coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 min). Le soir (20 h – 23 h 30, sauf le dimanche), **black jack** avec Franck : 5 $ la partie en 5 manches, 10 $ si tu gagnes plus de manches ; **5 parties par jour** au plus. La cuisine du fond est fermée ⏳.
 - **Clinique** : salle d'attente et bureau de Hailey.
 
 ## 16. La fête d'accueil (le premier soir)
 À 18 h, le Maire t'attend à son ranch. Tant que tu n'y es pas allé, tu ne peux aller que dans sa direction ni dormir ; à minuit il vient te chercher. Au ranch : banderole, buffet (3 plats à emporter), concert, **chifoumi** pour de petits cadeaux. Le temps s'arrête pendant la fête.
 
 ## 17. Jade et Bynou
-Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat : 2 sucres, une fois par jour.
+Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat : 1 sucre, une fois par jour.
 
 ## 18. Golgolas et le centre de l'elfe
 - Au **niveau 5**, une lettre (boîte aux lettres de la ferme) ouvre le passage au **sud de la gare**.
