@@ -103,14 +103,14 @@ test('ancienne sauvegarde (commandes du jour) migrée vers le panneau', () => {
 test('village : portail, halle du marché et panneau d’affichage', () => {
   const { g, S } = makeGame();
   const opened = []; g.bus.on('open', w => opened.push(w));
-  S.scene = 'town'; S.x = 16.5; S.y = 10.5;
-  assert.equal(act(g, 13, 4), 'board');
+  S.scene = 'town'; S.x = 19.5; S.y = 7.5;
+  assert.equal(act(g, 19, 6), 'board');
   assert.equal(act(g, 5, 4), 'door', '20/11 : on entre dans la halle'); assert.equal(S.scene, 'shop_market');
   assert.equal(act(g, 4, 3), 'market', 'le comptoir ouvre le magasin');
   assert.deepEqual(opened, ['board', 'market']);
   assert.equal(act(g, 4, 6), 'door'); assert.equal(S.scene, 'town'); S.x = 16.5; S.y = 10.5;
-  assert.ok(!isSolid(S, 12, 6), 'la place est praticable');
-  assert.equal(act(g, 33, 10), 'door');
+  assert.ok(!isSolid(S, 20, 8), 'la place est praticable');
+  assert.equal(act(g, 50, 14), 'door');
   assert.equal(S.scene, 'route_ville', '20/11 : une route mène au rond-point');
 });
 
@@ -122,7 +122,7 @@ test('multijoueur : la scène voyage avec la position', () => {
 
 test('village : le magasin d’amélioration ouvre son interface', async () => {
   const { UI_TILES, tileAt } = await import('../src/world/scenes.js');
-  assert.equal(tileAt('town', 26, 3), 'U');
+  assert.equal(tileAt('town', 39, 3), 'U');
   assert.equal(UI_TILES.U, 'upgrades');
 });
 
@@ -199,7 +199,7 @@ test('lot 2e : centre-ville entouré par la rivière, route de l’est montagne 
   const { LAYOUTS, SCENES, SOLID_TILES } = await import('../src/world/scenes.js');
   const T = LAYOUTS.town, H = T.length;
   for (let y = 2; y < H - 1; y++) assert.ok('w='.includes(T[y][1]), `rivière à l’ouest (y${y})`);
-  assert.equal(T[10][1], '=', 'pont vers la gare'); assert.equal(T[10][T[0].length - 2], '=', 'pont vers le rond-point');
+  assert.equal(T[14][1], '=', 'pont vers la gare'); assert.equal(T[14][T[0].length - 2], '=', 'pont vers le rond-point');
   const link = (a, b) => SCENES[a].doors.filter(d => d.to === b);
   assert.ok(!link('montagne', 'port').length && !link('port', 'montagne').length, '20/11 : le port ne s’atteint que par la cabane du pêcheur');
   for (const [a, b] of [['plage', 'port'], ['port', 'plage'], ['place', 'route'], ['route', 'montagne'], ['montagne', 'route'], ['quartier', 'ranch'], ['ranch', 'parc']]) {

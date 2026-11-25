@@ -178,7 +178,7 @@ export const HAILEY = {
   // Lieux nommés, puis la journée : [heure de début, lieu]. Les variantes sont choisies selon le jour.
   places: {
     maison: { scene: 'hailey', x: 3.5, y: 3.7 }, clinique: { scene: 'clinique', x: 10, y: 4.6 },   /* 23/11 : derrière son bureau */
-    perron: { scene: 'quartier', x: 25.5, y: 15.8 }, place: { scene: 'town', x: 13.5, y: 6.2 },
+    perron: { scene: 'quartier', x: 25.5, y: 15.8 }, place: { scene: 'town', x: 13.5 * 1.5, y: 6.2 * 1.4 },   /* (25/11 : ville agrandie × 1,5 × 1,4) */
     foret: { scene: 'foret', x: 19.5, y: 12.5 }
   },
   routine: {
@@ -427,7 +427,7 @@ export const CUISTOT = {
 export const HARRY = {
   id: 'harry', name: 'Harry Fordson', title: 'charpentier', de: 'de lui', color: '#c99560', voice: 'voiceChef',
   look: { planche: 'harry_v3', folk: 'harry', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#a86a32', hat: 'plat', shirt: '#c0392b', plaid: true, toolbelt: true, pants: '#3a5a8a', shoes: '#5a3a22', tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
-  home: null, dayScene: 'town', day: { x: 7.5, y: 16.6 },   // devant son atelier
+  home: null, dayScene: 'town', day: { x: 9.5, y: 21.6 },   // devant son atelier (25/11 : ville agrandie)
   traits: ['Charpentier de père en fils', 'Très doué', 'Malade, sans symptôme visible', 'Aimerait se marier un jour', 'Beaucoup de dettes envers Manu, le Maire'],
   taste: { adore: [], aime: ['wood'], naime: ['slime'], deteste: [] },   // 💡
   story: [
@@ -513,7 +513,7 @@ export const MINEUR = {
 export const JOJO = {
   id: 'jojo', name: 'Jojo', title: 'shérif', de: 'de lui', color: '#d8b04a', voice: 'voiceChef',
   look: { planche: 'jojo_v3', folk: 'jojo', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#d8d4cc', hat: 'cowboy', shirt: '#c8b48a', vest: '#6a4426', pants: '#4a4a5a', shoes: '#4a3020' },
-  home: null, dayScene: 'town', day: { x: 5.5, y: 29.4 },   // devant le bureau du shérif 💡
+  home: null, dayScene: 'town', day: { x: 7.5, y: 39.4 },   // devant le bureau du shérif 💡 (25/11 : ville agrandie)
   traits: ['Shérif de Farmwest', 'Vieux mais juste et sage', 'Très bon tireur', 'Très malin', 'Veuf, il aimait sa femme'],
   taste: { adore: [], aime: ['tisane', 'bread'], naime: ['slime'], deteste: [] },   // 💡
   story: [

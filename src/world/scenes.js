@@ -205,7 +205,11 @@ export const LAYOUTS = {
 // U magasin d'amélioration, W villa du maire, J charpentier, A marchand d'animaux, F fontaine, T arbre, L lampadaire, b banc, f jardinière, D sortie vers la ferme.
 // Centre-ville réorganisé (16/11) : bâtiments espacés, pelouses entre eux, une grande rue (y10-11),
 // une rue des commerces au sud (y24), une avenue (x20-21) qui descend jusqu'à la villa du maire.
-export const TOWN_B = {
+// 25/11 (demande de l'utilisateur) : centre-ville deux fois plus grand (× 1,5 en largeur, × 1,4 en hauteur) ; les bâtiments
+// gardent leur taille mais s'écartent (rues et places plus larges, on peut s'y promener). Plan d'origine ci-dessous, mis à l'échelle.
+export const TOWN_SX = 1.5, TOWN_SY = 1.4;
+export const tX = v => Math.round(v * TOWN_SX), tY = v => Math.round(v * TOWN_SY);
+const TOWN_B0 = {
   M: { x: 3, y: 2, w: 7, h: 3 }, Q: { x: 12, y: 4, w: 3, h: 1 }, U: { x: 25, y: 2, w: 4, h: 3 },
   F: { x: 15, y: 6, w: 3, h: 3 }, J: { x: 3, y: 13, w: 4, h: 3 }, A: { x: 27, y: 13, w: 3, h: 3 },
   O: { x: 3, y: 20, w: 4, h: 3 }, V: { x: 13, y: 20, w: 4, h: 3 }, Z: { x: 26, y: 20, w: 4, h: 3 },
@@ -215,35 +219,39 @@ export const TOWN_B = {
   Y: { x: 13, y: 26, w: 5, h: 3 },   // Farmwest (lot 5) : le restaurant (porte x15), à la place de l'ancienne villa
   P: { x: 25, y: 26, w: 4, h: 3 }   // 25/11 (lettre P) : terrain réservé au cabinet vétérinaire de Myst (quête à 5 cœurs, src/systems/veto.js)
 };
-export const TOWN_LAMPS = [[10, 8], [23, 8], [8, 12], [23, 12], [10, 25], [24, 25]];
+export const TOWN_B = Object.fromEntries(Object.entries(TOWN_B0).map(([k, b]) => [k, { ...b, x: tX(b.x), y: tY(b.y) }]));
+export const TOWN_LAMPS = [[10, 8], [23, 8], [8, 12], [23, 12], [10, 25], [24, 25]].map(([x, y]) => [tX(x), tY(y)]);
+export const TOWN_W = tX(34), TOWN_H = tY(32);
+export const TOWN_STREET = [tY(10), tY(12) - 1], TOWN_SHOPS_ROW = [tY(24), tY(25) - 1], TOWN_AVENUE = [tX(20), tX(22) - 1], TOWN_PLAZA = [tX(12), tY(5), tX(22) - 1, tY(10) - 1];
 function buildTown() {
-  const W = 34, H = 32;
+  const W = TOWN_W, H = TOWN_H;
   const m = Array.from({ length: H }, () => Array(W).fill('g'));
-  const pave = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y][x] = '.'; };
+  const pave0 = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m[y] && m[y][x] != null) m[y][x] = '.'; };
+  const pave = (x0, y0, x1, y1) => pave0(x0 === 0 ? 0 : tX(x0), tY(y0), x1 === W - 1 ? W - 1 : tX(x1 + 1) - 1, tY(y1 + 1) - 1);   // (coordonnées du plan d'origine)
   const put = (ch, x0, y0, w = 1, h = 1) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) m[y][x] = ch; };
-  pave(0, 10, W - 1, 11);                 // grande rue (ouest → est)
+  pave0(0, TOWN_STREET[0], W - 1, TOWN_STREET[1]);   // grande rue (ouest → est)
   pave(12, 5, 21, 9);                     // place de la fontaine
-  pave(2, 24, 31, 24);                    // rue des commerces
+  pave0(tX(2), TOWN_SHOPS_ROW[0], tX(32) - 1, TOWN_SHOPS_ROW[1]);   // rue des commerces
   pave(18, 29, 19, 29);   // trottoir du restaurant jusqu'à l'avenue
   pave(22, 29, 23, 29);   // 25/11 : trottoir du cabinet vétérinaire jusqu'à l'avenue
-  pave(20, 12, 21, 30);   // avenue jusqu'à la sortie sud (pont → station balnéaire) ; la villa du Maire est effacée (il vit au ranch)
-  for (const k of 'MUJAOVZRYEP') { const b = TOWN_B[k]; pave(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }   // trottoir devant chaque porte
+  pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue jusqu'à la sortie sud (pont → station balnéaire) ; la villa du Maire est effacée (il vit au ranch)
+  for (const k of 'MUJAOVZRYEP') { const b = TOWN_B[k]; pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }   // trottoir devant chaque porte
   pave(6, 5, 6, 9); pave(26, 5, 26, 9);   // halle et magasin → grande rue
   pave(7, 12, 7, 16); pave(30, 12, 30, 16); pave(4, 17, 4, 19); pave(28, 17, 28, 19); pave(15, 12, 15, 19);   // ruelles
   for (const [k, b] of Object.entries(TOWN_B)) put(k, b.x, b.y, b.w, b.h);
-  put('D', 20, H - 1); put('D', 21, H - 1);   // au sud : le pont vers la station balnéaire
-  put('D', 0, 10); put('D', W - 1, 10); put('g', 0, 11); put('g', W - 1, 11);   // Farmwest : à l'ouest la gare, à l'est le pont vers le rond-point
-  for (let y = 0; y < H; y++) for (const x of [0, W - 1]) if (m[y][x] === 'g' || (m[y][x] === '.' && y !== 10)) m[y][x] = y % 3 === 1 ? 'T' : 'h';   // bordures : arbres et haies
+  put('D', TOWN_AVENUE[0], H - 1); put('D', TOWN_AVENUE[0] + 1, H - 1);   // au sud : le pont vers la station balnéaire
+  put('D', 0, TOWN_STREET[0]); put('D', W - 1, TOWN_STREET[0]);   // Farmwest : à l'ouest la gare, à l'est le pont vers le rond-point
+  for (let y = 0; y < H; y++) for (const x of [0, W - 1]) if (m[y][x] === 'g' || (m[y][x] === '.' && y !== TOWN_STREET[0])) m[y][x] = y % 3 === 1 ? 'T' : 'h';   // bordures : arbres et haies
   for (let x = 0; x < W; x++) for (const y of [0, H - 1]) if (m[y][x] === 'g' || (m[y][x] === '.' && m[y][x] !== 'D')) m[y][x] = x % 3 === 0 ? 'T' : 'h';
-  for (const [x, y] of [[9, 3], [23, 3], [10, 15], [24, 15], [9, 21], [23, 21], [8, 28], [26, 28], [12, 14], [18, 16]]) if (m[y][x] === 'g') m[y][x] = 'T';
+  for (const [x, y] of [[9, 3], [23, 3], [10, 15], [24, 15], [9, 21], [23, 21], [8, 28], [26, 28], [12, 14], [18, 16], [16, 18], [7, 9], [27, 9], [19, 27]].map(([x, y]) => [tX(x), tY(y)])) if (m[y][x] === 'g') m[y][x] = 'T';   // (plus d'arbres : la ville est plus grande)
   for (const [x, y] of TOWN_LAMPS) put('L', x, y);
-  for (const [x, y] of [[13, 5], [19, 5], [12, 9], [20, 9]]) put('b', x, y);
-  for (const [x, y] of [[11, 2], [22, 2], [2, 26], [31, 26], [12, 22], [24, 22]]) if (m[y][x] === 'g') put('f', x, y);
+  for (const [x, y] of [[13, 5], [19, 5], [12, 9], [20, 9], [16, 23], [9, 23]].map(([x, y]) => [tX(x), tY(y)])) put('b', x, y);
+  for (const [x, y] of [[11, 2], [22, 2], [2, 26], [31, 26], [12, 22], [24, 22], [8, 18], [25, 18]].map(([x, y]) => [tX(x), tY(y)])) if (m[y] && m[y][x] === 'g') put('f', x, y);
   // Farmwest (7b) : le centre-ville sur son plateau — falaise en terrasses au nord (^), rivière à l'est et au sud (w), ponts en bois (=)
   for (let x = 0; x < W; x++) { m[0][x] = '^'; m[1][x] = '^'; }
-  for (let y = 2; y < H; y++) m[y][W - 2] = y === 10 ? '=' : 'w';
-  for (let x = 0; x < W - 1; x++) m[H - 2][x] = (x === 20 || x === 21) ? '=' : 'w';
-  for (let y = 2; y < H - 1; y++) m[y][1] = y === 10 ? '=' : 'w';   // lot 2e : rivière à l'ouest aussi (le centre-ville est entouré d'eau), pont vers la gare
+  for (let y = 2; y < H; y++) m[y][W - 2] = y === TOWN_STREET[0] ? '=' : 'w';
+  for (let x = 0; x < W - 1; x++) m[H - 2][x] = (x === TOWN_AVENUE[0] || x === TOWN_AVENUE[0] + 1) ? '=' : 'w';
+  for (let y = 2; y < H - 1; y++) m[y][1] = y === TOWN_STREET[0] ? '=' : 'w';   // lot 2e : rivière à l'ouest aussi (le centre-ville est entouré d'eau), pont vers la gare
   return m.map(r => r.join(''));
 }
 LAYOUTS.town = buildTown();
@@ -658,7 +666,7 @@ export const SCENES = {
     { x: 15, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // (fermée plus bas : la fête foraine est à l'est du ranch)
     { x: 6, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }, { x: 7, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }] },
   remy: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 20.5, y: 25.8 } }] },
-  resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: 15.5, y: 29.8 } }] },
+  resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: TOWN_B.Y.x + 2.5, y: TOWN_B.Y.y + TOWN_B.Y.h + .8 } }] },
   rouky: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'plage', spawn: { x: 12.5, y: 5.6 } }] },   // lot 12
   ranch_maison: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'ranch', spawn: { x: 7, y: 6.8 } }] },
   port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 41.4, y: 21.9 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 41.4, y: 21.9 } },
@@ -669,7 +677,7 @@ export const SCENES = {
   plage: { W: 40, H: 20, outdoor: true, doors: [{ x: 19, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } }, { x: 20, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } },
     { x: 39, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: 39, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
     { x: 12, y: 4, to: 'rouky', spawn: { x: 4.5, y: 5.4 } }] },   // lot 12 : la cabane de Rouky
-  town: { W: 34, H: 32, outdoor: true, doors: [{ x: 20, y: 31, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: 21, y: 31, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: 33, y: 10, to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: 10, to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: 15, y: 28, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: 11, y: 15, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },
+  town: { W: TOWN_W, H: TOWN_H, outdoor: true, doors: [{ x: TOWN_AVENUE[0], y: TOWN_H - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
   house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 5.5, y: 5.9 } }] },
   maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 5.5, y: 5.9 } }] },   // la cabane agrandie (même porte sur la ferme)
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 8.9 } }] },
@@ -692,7 +700,7 @@ export const SCENES = {
   place: { W: 26, H: 18, outdoor: true, doors: [{ x: 12, y: 0, to: 'lot', lot: 0, dir: 'N' }, { x: 13, y: 0, to: 'lot', lot: 0, dir: 'N' },
     { x: 0, y: 8, to: 'lot', lot: 1, dir: 'W' }, { x: 0, y: 9, to: 'lot', lot: 1, dir: 'W' },
     { x: 12, y: 17, to: 'rondpoint', spawn: { x: 13, y: 1.8 } }, { x: 13, y: 17, to: 'rondpoint', spawn: { x: 13, y: 1.8 } }] },
-  bar: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'town', spawn: { x: 11.5, y: 16.8 } }] },
+  bar: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'town', spawn: { x: TOWN_B.R.x + 2.5, y: TOWN_B.R.y + TOWN_B.R.h + .8 } }] },
   ed: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 34.5, y: 15.8 } }, { x: 7, y: 2, to: 'ed_etage', spawn: { x: 6.5, y: 2.8 } }] },
   ed_etage: { W: 9, H: 7, doors: [{ x: 7, y: 2, to: 'ed', spawn: { x: 6.5, y: 3.4 } }] },
   myst: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 5.5, y: 27.8 } }] },
@@ -859,16 +867,17 @@ export function widenTownExits() {
     const d = D.find(o => o.x === x && o.y === y) || (D.push({ ...n, x, y }), D[D.length - 1]);
     d.spawn = map(n.spawn);
   };
-  for (let y = 9; y <= 12; y++) {
-    exit(0, y, 'w', { x: 1, y }, { x: 0, y: 10 }, sp => ({ x: sp.x, y: y - 2 + .5 }));            // gare : rangées 7 à 10
-    exit(W - 1, y, 'e', { x: W - 2, y }, { x: W - 1, y: 10 }, sp => ({ x: sp.x, y: y - 6 + .5 })); // route du rond-point : 3 à 6
+  const r0 = TOWN_STREET[0] - 1, c0 = TOWN_AVENUE[0] - 1;   // 25/11 : ville agrandie (rangées r0 à r0+3, colonnes c0 à c0+3)
+  for (let y = r0; y <= r0 + 3; y++) {
+    exit(0, y, 'w', { x: 1, y }, { x: 0, y: TOWN_STREET[0] }, sp => ({ x: sp.x, y: y - (r0 - 7) + .5 }));            // gare : rangées 7 à 10
+    exit(W - 1, y, 'e', { x: W - 2, y }, { x: W - 1, y: TOWN_STREET[0] }, sp => ({ x: sp.x, y: y - (r0 - 3) + .5 })); // route du rond-point : 3 à 6
   }
-  for (let x = 19; x <= 22; x++) exit(x, H - 1, 's', { x, y: H - 2 }, { x: 20, y: H - 1 }, sp => ({ x: x - 16 + .5, y: sp.y }));   // route de la plage : 3 à 6
+  for (let x = c0; x <= c0 + 3; x++) exit(x, H - 1, 's', { x, y: H - 2 }, { x: TOWN_AVENUE[0], y: H - 1 }, sp => ({ x: x - (c0 - 3) + .5, y: sp.y }));   // route de la plage : 3 à 6
   LAYOUTS[sc] = L.map(r => r.join(''));
   // et dans l'autre sens : on arrive sur la case en face
-  for (const d of SCENES.gare.doors) if (d.to === 'town') d.spawn = { x: 1.6, y: d.y + 2 + .5 };
-  for (const d of SCENES.route_ville.doors) if (d.to === 'town') d.spawn = { x: W - 1.8, y: d.y + 6 + .5 };
-  for (const d of SCENES.route_plage.doors) if (d.to === 'town') d.spawn = { x: d.x + 16 + .5, y: H - 2.2 };
+  for (const d of SCENES.gare.doors) if (d.to === 'town') d.spawn = { x: 1.6, y: d.y + (r0 - 7) + .5 };
+  for (const d of SCENES.route_ville.doors) if (d.to === 'town') d.spawn = { x: W - 1.8, y: d.y + (r0 - 3) + .5 };
+  for (const d of SCENES.route_plage.doors) if (d.to === 'town') d.spawn = { x: d.x + (c0 - 3) + .5, y: H - 2.2 };
 }
 widenTownExits();
 // 21/11 : aucun arbre à moins de 3 cases d'une sortie, dans toutes les zones extérieures (son feuillage cacherait la route).

@@ -5,7 +5,8 @@ import { paintGrass, paintOchre, paintRoad, paintPlanks, softEdge, OCHRE, paintR
 // Centre du village pré-rendu : place pavée, halle du marché, panneau d'affichage,
 // fontaine, lampadaires, bancs, jardinières et arbres. Reconstruit à chaque saison.
 import { CFG } from '../config.js';
-import { LAYOUTS, QUARTIER, TOWN_B, TOWN_LAMPS, PARC_B, ROUKY_CABIN } from '../world/scenes.js';
+import { LAYOUTS, QUARTIER, TOWN_B, TOWN_LAMPS, PARC_B, ROUKY_CABIN, TOWN_STREET, TOWN_SHOPS_ROW, TOWN_AVENUE, TOWN_PLAZA } from '../world/scenes.js';
+const inPlaza = (x, y) => x >= TOWN_PLAZA[0] && x <= TOWN_PLAZA[2] && y >= TOWN_PLAZA[1] && y <= TOWN_PLAZA[3];   // 25/11 : place pavée (ville agrandie)
 import { rng } from '../world/map.js';
 import { shade, disc } from './pixel.js';
 import { GRASS, drawLunaHouse, drawFranckHouse, drawMystHouse } from './ground.js';
@@ -39,9 +40,9 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
     }
     const isB = (a, b) => 'MUJAOVZRYE'.includes((L[b] || '')[a] || '');
     if (isB(x, y - 1) || isB(x - 1, y - 1) || isB(x + 1, y - 1)) { paintPlanks(R, r, px, py, x, y); continue; }   // trottoir de bois
-    const plaza = x >= 12 && x <= 21 && y >= 5 && y <= 9;
+    const plaza = inPlaza(x, y);
     if (!plaza) {
-      paintRoad(R, r, px, py, x, y, (y === 10 || y === 11 || y === 24) ? 1 : (x === 20 || x === 21) ? 2 : 0);
+      paintRoad(R, r, px, py, x, y, (y >= TOWN_STREET[0] && y <= TOWN_STREET[1]) || (y >= TOWN_SHOPS_ROW[0] && y <= TOWN_SHOPS_ROW[1]) ? 1 : (x >= TOWN_AVENUE[0] && x <= TOWN_AVENUE[1]) ? 2 : 0);   // 25/11 : ville agrandie
       continue;
     }
     R(px, py, T, T, '#a9a29a');
@@ -53,7 +54,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
   softPatches(g, W, H, (x, y) => 'gTE'.includes((L[y] || '')[x] || '-') ? 'ocre' : null, { ocre: OCHRE[season] || OCHRE[0] });
   // lot 11a : bords propres entre terre ocre et rues (coins arrondis)
   { const isB = (a, b) => 'MUJAOVZRYE'.includes((L[b] || '')[a] || ''), plank = (x, y) => isB(x, y - 1) || isB(x - 1, y - 1) || isB(x + 1, y - 1);
-    autotile(g, W, H, (x, y) => { const ch = (L[y] || '')[x]; if (ch == null) return null; if ('gTE'.includes(ch)) return 'ocre'; if (ch === '.' && !plank(x, y) && !(x >= 12 && x <= 21 && y >= 5 && y <= 9)) return 'rue'; return null; }, { rue: 1, ocre: 2 }, { ocre: shade(OCHRE[season] || OCHRE[0], 1) }); }
+    autotile(g, W, H, (x, y) => { const ch = (L[y] || '')[x]; if (ch == null) return null; if ('gTE'.includes(ch)) return 'ocre'; if (ch === '.' && !plank(x, y) && !inPlaza(x, y)) return 'rue'; return null; }, { rue: 1, ocre: 2 }, { ocre: shade(OCHRE[season] || OCHRE[0], 1) }); }
   // bordure de la place
 
   // halle du marché (x4-10, y2-4) : socle de pierre, poteaux, auvent rayé, étal garni

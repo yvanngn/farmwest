@@ -1,4 +1,5 @@
 import { cuistotTalk, harryTalk } from './resto.js';
+import { TOWN_SX, TOWN_SY } from '../world/scenes.js';
 import { minerTalk } from './bigrock.js';
 import { roukyTalk } from './rouky.js';
 import { golgolasTalk } from './golgolas.js';
@@ -137,8 +138,8 @@ export function orbitNPC(n, t) {
   n.dir = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 2 : 3) : (vy < 0 ? 1 : 0);
 }
 // 19/11 : lieux de détente du week-end (samedi : la place du centre-ville ; dimanche : le parc et la plage)
-const LEISURE_SAT = [{ scene: 'town', x: 13.5, y: 9.6 }, { scene: 'town', x: 22.5, y: 9.6 }, { scene: 'town', x: 18.5, y: 5.6 }, { scene: 'town', x: 12.6, y: 6.6 }];
-const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 14.5, y: 9.6 }];
+const LEISURE_SAT = [[13.5, 9.6], [22.5, 9.6], [18.5, 5.6], [12.6, 6.6]].map(([x, y]) => ({ scene: 'town', x: x * TOWN_SX, y: y * TOWN_SY }));   // (25/11 : ville agrandie)
+const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 14.5 * TOWN_SX, y: 9.6 * TOWN_SY }];
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
