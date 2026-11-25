@@ -587,3 +587,14 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 /* 25/11 : barre rapide d'objets (mode outil automatique) */
 #hotbar button.vide { opacity: .4 }
 #hotbar button.ajout { font-size: 20px; opacity: .8 }
+
+/* 25/11 : quêtes en onglets (principales, secondaires, terminées) — sans JS, boutons radio */
+.qtabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start }
+.qtabs > input { display: none }
+.qtabs > label { padding: 6px 12px; border-radius: 10px; background: rgba(0,0,0,.18); cursor: pointer; font-weight: 600 }
+.qtabs > label b { display: inline-block; min-width: 1.4em; padding: 0 5px; border-radius: 8px; background: rgba(255,255,255,.18); text-align: center; font-size: .85em }
+.qtabs > label.hot { background: #c8902a; color: #fff6dc; box-shadow: 0 0 0 2px #ffe08a; animation: qhot 1.6s ease-in-out infinite }
+@keyframes qhot { 50% { box-shadow: 0 0 0 4px rgba(255,224,138,.35) } }
+.qtabs > input:checked + label { background: var(--or-vif, #e8c26a); color: #2a1a0a }
+.qtabs > .qp { display: none; flex-basis: 100%; margin-top: 8px }
+#qt-main:checked ~ .qp-main, #qt-side:checked ~ .qp-side, #qt-over:checked ~ .qp-over { display: block }

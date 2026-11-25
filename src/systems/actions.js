@@ -1,5 +1,6 @@
 import { repairOven } from './resto.js';
 import { buildVeto } from './veto.js';
+import { useFour, igorForgeTalk } from './forge.js';
 import { zoneTreeAlive, chopZoneTree } from './zonetrees.js';
 import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
@@ -107,6 +108,7 @@ export function autoTool(g, tx, ty) {
   if (isBigRock(sc, tx, ty)) return 'pick';
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return 'pick';
   if (repairAt(S, tx, ty)) return 'hammer';
+  if (sc === 'shop_forge' && tileAt('shop_forge', tx, ty) === 'O' && !(S.forge && S.forge.four)) return 'hammer';
   if (sc === 'resto' && tileAt('resto', tx, ty) === 'O') return 'hammer';
   { const N = natureAt(S, sc); if (N && N.rocks[k]) return 'pick'; }
   if (sc === 'wild' && S.wild && S.wild.rocks[k]) return 'pick';
@@ -187,6 +189,7 @@ function act0(g, tx, ty) {
   if (d && !(sc === 'farm' && BUILDINGS[d.to] && !(S.built && S.built[d.to]))) { enterScene(g, d.to, d.spawn); return 'door'; }
   if (sc === 'grange') { const r = grangeAction(g, tx, ty); if (r !== 'none') return r; }
   if (sc === 'town' && tileAt('town', tx, ty) === 'P') return buildVeto(g);   // 25/11 : terrain du cabinet vétérinaire
+  if (sc === 'shop_forge' && tileAt('shop_forge', tx, ty) === 'O') return useFour(g);   // 25/11 : le gros four d'Igor
   if (sc === 'resto' && tileAt('resto', tx, ty) === 'O') return repairOven(g);   // le four du cuistot (lot 5)
   if (sc === 'dedale' && dedaleTree(S, tx, ty)) return chopDedale(g, tx, ty) ? 'hit' : 'none';   // lot 30b
   if (sc === 'foret' && isForestChest(tx, ty)) return openForestChest(g) ? 'chest' : 'none';   // lot 8 : coffre au bout du labyrinthe
@@ -206,6 +209,7 @@ function act0(g, tx, ty) {
     const ui = UI_TILES[t]; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } return 'none'; }
   if (SCENES[sc] && SCENES[sc].shop && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) {   // le comptoir (ou le vendeur derrière)
     const ui = SCENES[sc].shop, v = SHOP_VENDOR[ui] && NPCS_ALL[SHOP_VENDOR[ui]];
+    if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)
     if (v) g.bus.emit('toast', `${v.name} : « Bonjour ! Qu'est-ce qu'il te faut ? »`);
     g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; }
   if (isHome(sc)) {

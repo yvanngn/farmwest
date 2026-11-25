@@ -22,7 +22,11 @@ export const TUTO = [
 // niveau 2 → patron de la tisane · 3 → graines et quête « Le premier champ » · 4 → invitation de Rouky (pêche)
 // · 5 → lettre de Jojo (monstres vus par Franck : épée et clé de la caverne).
 export const TISANE_LEVEL = 2;
-export const SEED_LEVEL = 3, ROUKY_LEVEL = 4, MONSTRES_LEVEL = 5;
+export const SEED_LEVEL = 3, ROUKY_LEVEL = 4, MONSTRES_LEVEL = 5, FORGE_LEVEL = 7;
+export const FORGE_MAIL = [
+  "« Salut ! C'est Igor, le forgeron.",
+  "Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor »"
+];
 export const ROUKY_MAIL = [
   "« Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.",
   "On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »"
@@ -38,14 +42,14 @@ export const TISANE_MAIL = [
 ];
 const M = S => (S.mail ||= {});
 export const seedMail = S => S.mail || {};
-export const hasUnread = S => !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
+export const hasUnread = S => !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
 
 // Au lever du jour : si l'on avait la pelle la veille, le courrier arrive.
 // Le courrier de la tisane arrive dès qu'on atteint le niveau 3 (main.js, sur l'événement levelUp).
 // Courriers des niveaux (appelé au passage de niveau, au chargement d'une partie et chaque matin).
 export function levelMails(g, lvl) {
   const m = M(g.S); let n = 0;
-  for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
+  for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
   if (n) g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !');
   return n;
 }
@@ -63,6 +67,7 @@ export function openMailbox(g) {
   }
   if (m.tisane && !m.tisaneRead) { m.tisaneRead = true; g.bus.emit('say', { name: 'Courrier', color: '#e6c34a', lines: TISANE_MAIL }); g.bus.emit('sfx', 'ui'); return 'tisane'; }
   if (m.rouky && !m.roukyRead) { m.roukyRead = true; g.bus.emit('say', { name: 'Lettre de Rouky', color: '#7aa6c8', lines: ROUKY_MAIL }); g.bus.emit('sfx', 'ui'); return 'rouky'; }
+  if (m.forge && !m.forgeRead && !(m.monstres && !m.monstresRead)) { m.forgeRead = true; g.bus.emit('say', { name: 'Lettre d’Igor', color: '#e0884a', lines: FORGE_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête principale : La forge d’Igor'); return 'forge'; }
   if (m.monstres && !m.monstresRead) { m.monstresRead = true; g.bus.emit('say', { name: 'Lettre du shérif', color: '#d8b04a', lines: MONSTRES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête principale : Des monstres à la caverne'); return 'monstres'; }
   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
   if (B.letter && !B.read && !(G.letter && !G.read)) return readRockLetter(g);

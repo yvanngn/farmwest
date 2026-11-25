@@ -4,6 +4,7 @@
 export const PATTERNS = {
   p_coffre: { n: 'Plan du coffre', recipe: 'chest', price: 60, shop: 'carpenter', job: 'charpentier' },   // 18/11 : chez Harry Fordson (💡 prix)
   p_lit: { n: 'Plan du lit', recipe: 'lit', price: 80, shop: 'carpenter', job: 'charpentier' },
+  p_pantalon: { n: 'Patron : pantalon de forgeron', recipe: 'pantalon_force', price: 150, shop: 'forge', job: 'forgeron', lvl: 7, forge: true },   // 25/11 : se forge au gros four d'Igor 💡 prix
   p_chaudron: { n: 'Patron du chaudron', recipe: 'chaudron', price: 50, shop: 'forge', job: 'forgeron', soon: true },   // 20/11 : c'est Remy qui le donne (quête « La cuisine du chef »)
   p_bague: { n: 'Patron : bague de cuivre', recipe: 'bague_cuivre', price: 120, shop: 'forge', job: 'joaillier', soon: true },
   p_tisane: { n: 'Patron : tisane fleurie', recipe: 'tisane', price: 60, shop: 'stall', job: 'alchimiste', lvl: 2 },   // 25/11 : en vente au niveau 2 (courrier)

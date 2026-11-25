@@ -7,6 +7,7 @@
 // il diffuse l'état (≤ 4 fois par seconde) ; un joueur proche peut le rejoindre (bouton « Rejoindre le combat ») : ses
 // actions partent vers l'hôte. Les monstres frappent au hasard un des héros. Chacun reçoit son XP et son butin.
 // Tout passe par g.bus.emit('net', { event, payload }) : le réseau est branché dans main.js.
+import { equipAtk } from './forge.js';
 import { MOBS } from '../data/wild.js';
 import { ITEMS } from '../data/items.js';
 import { add } from './inventory.js';
@@ -24,7 +25,7 @@ export const TECHS = {                 // 💡 techniques de base (la magie vien
   fort: { n: 'Coup puissant', i: '💥', e: 4, mult: 1.8, txt: 'Un coup lourd sur un ennemi.' },
   balayage: { n: 'Balayage', i: '🌀', e: 6, mult: 0.8, all: true, txt: 'Frappe tous les ennemis.' }
 };
-export const heroAtk = S => hasTool(S, 'sword') ? 14 + 7 * (toolTier(S, 'sword') - 1) : 5;   // à mains nues : 5
+export const heroAtk = S => (hasTool(S, 'sword') ? 14 + 7 * (toolTier(S, 'sword') - 1) : 5) + equipAtk(S);   // à mains nues : 5 ; 25/11 : + équipement (pantalon +3)
 export const foodIds = S => Object.keys(S.inv || {}).filter(id => S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat);
 const alive = B => B.foes.filter(f => f.hp > 0);
 const roll = g => 0.85 + g.rnd() * 0.3;

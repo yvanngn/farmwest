@@ -578,215 +578,237 @@
 401. *(secondaire « Le rocher du centre » : titre)* Le rocher du centre
 402. *(« Le rocher du centre » : étape)* Lire la lettre envoyée par Simplet, le mineur
 403. *(« Le rocher du centre » : étape)* Casser l'énorme rocher au centre de la carrière
-404. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
-405. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
-406. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
-407. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
-408. *(principale « La canne de Rouky » : titre)* La canne de Rouky
-409. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
-410. *(« La canne de Rouky » : étape)* Trouver un os pour Rox aide toi de la pelle 🪏
-411. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
-412. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
-413. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
-414. *(secondaire « Un vrai lit » : titre)* Un vrai lit
-415. *(« Un vrai lit » : étape)* Acheter le plan du lit chez Harry Fordson, le charpentier
-416. *(« Un vrai lit » : étape)* Fabriquer le lit
-417. *(« Un vrai lit » : étape)* L'installer dans la cabane
-418. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
-419. *(« Un coffre pour ranger » : étape)* Acheter le plan du coffre chez Harry Fordson, le charpentier
-420. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
-421. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
-422. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
-423. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
-424. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
-425. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
+404. *(principale « La forge d’Igor » : titre)* La forge d’Igor 🆕
+405. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme) 🆕
+406. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville 🆕
+407. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) 🆕
+408. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge 🆕
+409. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres) 🆕
+410. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
+411. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
+412. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
+413. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
+414. *(principale « La canne de Rouky » : titre)* La canne de Rouky
+415. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
+416. *(« La canne de Rouky » : étape)* Trouver un os pour Rox aide toi de la pelle 🪏
+417. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
+418. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
+419. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
+420. *(secondaire « Un vrai lit » : titre)* Un vrai lit
+421. *(« Un vrai lit » : étape)* Acheter le plan du lit chez Harry Fordson, le charpentier
+422. *(« Un vrai lit » : étape)* Fabriquer le lit
+423. *(« Un vrai lit » : étape)* L'installer dans la cabane
+424. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
+425. *(« Un coffre pour ranger » : étape)* Acheter le plan du coffre chez Harry Fordson, le charpentier
+426. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
+427. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
+428. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
+429. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
+430. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
+431. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
 
 ## Courrier (graines de blé et tuto du champ)
 
-426. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
-427. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
-428. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
-429. *(courrier)* 📖 Tuto — ton premier champ :
-430. *(courrier)* 1. Prends la pelle 🪏 et touche l'herbe de ta ferme : chaque toucher bêche un carré (1 ⚡). Glisse pour en faire plusieurs.
-431. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
-432. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
-433. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
+432. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
+433. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
+434. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
+435. *(courrier)* 📖 Tuto — ton premier champ :
+436. *(courrier)* 1. Prends la pelle 🪏 et touche l'herbe de ta ferme : chaque toucher bêche un carré (1 ⚡). Glisse pour en faire plusieurs.
+437. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
+438. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
+439. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
 
 ## Courrier du niveau 2 (tisane)
 
-434. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
-435. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
+440. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
+441. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
 
 ## Courrier du niveau 4 (Rouky)
 
-436. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
-437. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
+442. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
+443. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
 
 ## Courrier du niveau 5 (le shérif)
 
-438. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
-439. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
-440. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
+444. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
+445. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
+446. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
+
+## Courrier du niveau 7 (Igor)
+
+447. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
+448. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
+
+## Igor (la forge)
+
+449. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
+450. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
+451. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
+452. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
 
 ## Jojo (épée et clé de la caverne)
 
-441. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
-442. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
-443. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
+453. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
+454. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
+455. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
 
 ## Courrier (lettre de Golgolas)
 
-444. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
-445. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
-446. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
+456. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
+457. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
+458. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
 
 ## Tuto (conseils à l’écran)
 
-447. *(vente)* 💰 Tu peux vendre ce que tu ramasses à ton étal, sur la place du panneau, juste au sud de ta ferme.
-448. *(vente)* Choisis l’objet, la quantité et le prix : moins cher, les habitants l’achètent en quelques minutes ; au prix fort, il faut attendre la nuit.
-449. *(vente)* Garde quand même du bois et des pierres : il en faut pour réparer la cabane !
-450. *(farming.js : till)* 🟫 Carré bêché ! Ouvre le sac 🎒, choisis les graines de blé, puis glisse le doigt sur tes carrés pour tout planter d’un coup.
-451. *(farming.js : plant)* 🌱 Planté ! Le blé pousse en 1 jour. Demain, prends la faucille et touche un épi : tout le champ se récolte d’un coup.
-452. *(farming.js : harvest)* 🌾 Récolte faite ! La paille se vend à l’étal ; le blé sert à cuisiner et à faire du foin.
+459. *(vente)* 💰 Tu peux vendre ce que tu ramasses à ton étal, sur la place du panneau, juste au sud de ta ferme.
+460. *(vente)* Choisis l’objet, la quantité et le prix : moins cher, les habitants l’achètent en quelques minutes ; au prix fort, il faut attendre la nuit.
+461. *(vente)* Garde quand même du bois et des pierres : il en faut pour réparer la cabane !
+462. *(farming.js : till)* 🟫 Carré bêché ! Ouvre le sac 🎒, choisis les graines de blé, puis glisse le doigt sur tes carrés pour tout planter d’un coup.
+463. *(farming.js : plant)* 🌱 Planté ! Le blé pousse en 1 jour. Demain, prends la faucille et touche un épi : tout le champ se récolte d’un coup.
+464. *(farming.js : harvest)* 🌾 Récolte faite ! La paille se vend à l’étal ; le blé sert à cuisiner et à faire du foin.
 
 ## Messages à l’écran
 
-453. *(actions.js)* 🔨 Prends le marteau dans la roue des outils 🛠️ pour réparer.
-454. *(actions.js)* 🚧 Ce passage est fermé pour l’instant.
-455. *(actions.js)* 🎡 La fête foraine est encore en montage : elle ouvrira plus tard.
-456. *(actions.js)* La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé… 🆕
-457. *(actions.js)* 🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…
-458. *(actions.js)* 🚧 Le chemin de la plage est barré pour l’instant.
-459. *(actions.js)* 🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.
-460. *(actions.js)* ⬇️ Un escalier s’enfonce vers l’étage 2… bloqué par des éboulis pour l’instant.
-461. *(actions.js)* 🍳 La cuisine d’Ed. « Pas pour l’instant, c’est mon domaine ! » On y entrera plus tard.
-462. *(actions.js)* 🃏 La table de jeu. Franck y joue souvent, le soir.
-463. *(actions.js)* Un vieil établi tout branlant… Le charpentier du village pourrait le réparer.
-464. *(actions.js)* Il n’y a pas encore de lit ici… En attendant, la tente fera l’affaire.
-465. *(bigrock.js)* 🕳️ Un trou noir et profond… Il faudra une échelle, ou revenir plus tard.
-466. *(bigrock.js)* ⛏️ Un rocher immense… Il faudrait une pioche en main, et beaucoup de patience.
-467. *(bigrock.js)* 💥 L’énorme rocher s’effondre ! Un trou s’ouvre dans le sol…
-468. *(bigrock.js)* 📬 Du courrier t’attend dans la boîte aux lettres de la ferme !
-469. *(bigrock.js)* 📜 Nouvelle quête : Le rocher du centre
-470. *(blockers.js)* 🌳 Un énorme arbre est tombé en travers du chemin de la forêt. Il faudrait le couper…
-471. *(blockers.js)* 🌲 Le gros arbre est tombé : le chemin de la forêt est ouvert !
-472. *(bynou.js)* 🍬 Jade t’a donné 1 sucre.
-473. *(camp.js)* ⛺ Pose ta tente sur l’herbe, juste à côté de la cabane.
-474. *(camp.js)* ⛺ Tente montée ! Tu pourras y dormir à partir de 18h.
-475. *(camp.js)* ⛺ Tente repliée dans ton sac.
-476. *(camp.js)* Trop tôt pour dormir (attends 18h)
-477. *(camp.js)* Nuit sous la tente… bien reposé(e) ! ⛺
-478. *(camp.js)* ⛺ Va juste à côté de ta cabane pour déployer la tente.
-479. *(chests.js)* 📦 Pose le coffre sur une case libre, tout près de toi.
-480. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires. 🆕
-481. *(chests.js)* Vide d’abord le coffre.
-482. *(cold.js)* 🥶 Brr… il fait glacial ! Sans manteau d’hiver, ta vie baisse doucement.
-483. *(cooking.js)* Plus de baies… elles repoussent en 2 jours 🌿
-484. *(economy.js)* Rien de choisi à vendre
-485. *(equip.js)* 👢 Pour Yvan : les bottes de vent ! Tu marches 3 fois plus vite (menu → 🎽 Équipement pour les retirer).
-486. *(etal.js)* 🪵 Suzie t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.
-487. *(farming.js)* Impossible de bêcher ici : il faut de l’herbe libre sur la ferme.
-488. *(farming.js)* Il faut d'abord bêcher la terre avec la pelle 🪏
-489. *(fete.js)* 📜 Nouvelle quête : Se présenter au Maire
-490. *(fete.js)* 🎉 Quête terminée : Se présenter au Maire. Le temps reprend son cours.
-491. *(fishing.js)* 🎣 Vise l’eau pour lancer ta ligne.
-492. *(fishing.js)* Raté ! Le poisson s’est décroché. Touche vite quand le « ! » apparaît.
-493. *(fishing.js)* Sac plein : tu relâches le poisson.
-494. *(foret.js)* Un gros champignon ! 🍄
-495. *(foret.js)* Il faut la hache 🪓 pour arracher la souche.
-496. *(foret.js)* 📦 Le coffre est vide. Il sera peut-être de nouveau rempli à la prochaine saison…
-497. *(golgolas.js)* 📭 La boîte aux lettres est vide.
-498. *(golgolas.js)* 📜 Nouvelle quête principale : Le centre de Golgolas
-499. *(golgolas.js)* ⛏️ Il faut une pioche en main pour attaquer la météorite.
-500. *(golgolas.js)* 💥 La météorite vole en éclats ! Va parler à Golgolas.
-501. *(intro.js)* Cette ferme est déjà prise.
-502. *(inventory.js)* Sac plein 🎒 : posé au sol
-503. *(mail.js)* 📜 Nouvelle quête principale : Le premier champ
-504. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne 🆕
-505. *(market.js)* Demande retirée du panneau
-506. *(mounds.js)* 🟫 Un petit tas de terre… Il faudrait une pelle pour creuser.
-507. *(mounds.js)* 🪏 Prends la pelle pour creuser ce petit tas.
-508. *(mounds.js)* 🦴 Un os ! Un chien serait ravi…
-509. *(player.js)* Trop fatigué(e)… va dormir 🛏️
-510. *(player.js)* 🥤 Coup de fouet ! Tu vas plus vite pendant 5 minutes.
-511. *(player.js)* 🥤 L’effet du coca est passé.
-512. *(pots.js)* 🍲 Chaudron posé ! Touche-le pour y mettre des ingrédients.
-513. *(pots.js)* 🍲 Hmm… ces ingrédients ne donnent rien. Essaie un autre mélange !
-514. *(pots.js)* 🍲 Ça mijote encore un peu…
-515. *(pots.js)* Sac plein ! Le plat attend dans le chaudron.
-516. *(repair.js)* Il te manque du bois ou des pierres : va en chercher !
-517. *(repair.js)* 📜 Nouvelles quêtes secondaires : agrandir la cabane, fabriquer un lit et un coffre.
-518. *(repair.js)* 🏠 Ta cabane est plus grande : il y a de la place pour s’installer !
-519. *(repair.js)* 🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !
-520. *(resources.js)* Ce vieil arbre est bien trop grand pour être abattu. Il veille sur la ferme depuis toujours.
-521. *(resto.js)* 🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé).
-522. *(resto.js)* 📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes
-523. *(resto.js)* 🔥 Le four chauffe. Le cuistot est ravi.
-524. *(resto.js)* Le four est fissuré… Il faudrait le marteau 🔨 pour le réparer.
-525. *(resto.js)* 🔥 Le four est réparé ! Va le dire au cuistot.
-526. *(resto.js)* 📦 Nouvelle recette : le coffre (80 bois + 20 pierres) — 📜 Recettes
-527. *(rouky.js)* 🎣 Tu as reçu une canne à pêche sommaire ! Vise l’eau pour lancer.
-528. *(rouky.js)* 📜 Nouvelle quête principale : La canne de Rouky
-529. *(time.js)* 🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !
-530. *(veto.js)* 🐾 Nouvelle quête : le cabinet vétérinaire de Myst
-531. *(veto.js)* 🪧 Terrain réservé — « Bientôt ici : un cabinet vétérinaire ».
-532. *(veto.js)* 🐾 Le cabinet vétérinaire est construit ! Va l’annoncer à Myst.
-533. *(wild.js)* 🗡️ Tu as trouvé une épée !
-534. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne ! 🆕
-535. *(zonetrees.js)* 🥥 Une noix de coco est tombée du palmier !
-536. *(inventoryGrid.js)* 📍 Touche une case libre juste à côté de toi pour le poser.
+465. *(actions.js)* 🔨 Prends le marteau dans la roue des outils 🛠️ pour réparer.
+466. *(actions.js)* 🚧 Ce passage est fermé pour l’instant.
+467. *(actions.js)* 🎡 La fête foraine est encore en montage : elle ouvrira plus tard.
+468. *(actions.js)* La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé… 🆕
+469. *(actions.js)* 🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…
+470. *(actions.js)* 🚧 Le chemin de la plage est barré pour l’instant.
+471. *(actions.js)* 🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.
+472. *(actions.js)* ⬇️ Un escalier s’enfonce vers l’étage 2… bloqué par des éboulis pour l’instant.
+473. *(actions.js)* 🍳 La cuisine d’Ed. « Pas pour l’instant, c’est mon domaine ! » On y entrera plus tard.
+474. *(actions.js)* 🃏 La table de jeu. Franck y joue souvent, le soir.
+475. *(actions.js)* Un vieil établi tout branlant… Le charpentier du village pourrait le réparer.
+476. *(actions.js)* Il n’y a pas encore de lit ici… En attendant, la tente fera l’affaire.
+477. *(bigrock.js)* 🕳️ Un trou noir et profond… Il faudra une échelle, ou revenir plus tard.
+478. *(bigrock.js)* ⛏️ Un rocher immense… Il faudrait une pioche en main, et beaucoup de patience.
+479. *(bigrock.js)* 💥 L’énorme rocher s’effondre ! Un trou s’ouvre dans le sol…
+480. *(bigrock.js)* 📬 Du courrier t’attend dans la boîte aux lettres de la ferme !
+481. *(bigrock.js)* 📜 Nouvelle quête : Le rocher du centre
+482. *(blockers.js)* 🌳 Un énorme arbre est tombé en travers du chemin de la forêt. Il faudrait le couper…
+483. *(blockers.js)* 🌲 Le gros arbre est tombé : le chemin de la forêt est ouvert !
+484. *(bynou.js)* 🍬 Jade t’a donné 1 sucre.
+485. *(camp.js)* ⛺ Pose ta tente sur l’herbe, juste à côté de la cabane.
+486. *(camp.js)* ⛺ Tente montée ! Tu pourras y dormir à partir de 18h.
+487. *(camp.js)* ⛺ Tente repliée dans ton sac.
+488. *(camp.js)* Trop tôt pour dormir (attends 18h)
+489. *(camp.js)* Nuit sous la tente… bien reposé(e) ! ⛺
+490. *(camp.js)* ⛺ Va juste à côté de ta cabane pour déployer la tente.
+491. *(chests.js)* 📦 Pose le coffre sur une case libre, tout près de toi.
+492. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires. 🆕
+493. *(chests.js)* Vide d’abord le coffre.
+494. *(cold.js)* 🥶 Brr… il fait glacial ! Sans manteau d’hiver, ta vie baisse doucement.
+495. *(cooking.js)* Plus de baies… elles repoussent en 2 jours 🌿
+496. *(economy.js)* Rien de choisi à vendre
+497. *(equip.js)* 👢 Pour Yvan : les bottes de vent ! Tu marches 3 fois plus vite (menu → 🎽 Équipement pour les retirer).
+498. *(etal.js)* 🪵 Suzie t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.
+499. *(farming.js)* Impossible de bêcher ici : il faut de l’herbe libre sur la ferme.
+500. *(farming.js)* Il faut d'abord bêcher la terre avec la pelle 🪏
+501. *(fete.js)* 📜 Nouvelle quête : Se présenter au Maire
+502. *(fete.js)* 🎉 Quête terminée : Se présenter au Maire. Le temps reprend son cours.
+503. *(fishing.js)* 🎣 Vise l’eau pour lancer ta ligne.
+504. *(fishing.js)* Raté ! Le poisson s’est décroché. Touche vite quand le « ! » apparaît.
+505. *(fishing.js)* Sac plein : tu relâches le poisson.
+506. *(foret.js)* Un gros champignon ! 🍄
+507. *(foret.js)* Il faut la hache 🪓 pour arracher la souche.
+508. *(foret.js)* 📦 Le coffre est vide. Il sera peut-être de nouveau rempli à la prochaine saison…
+509. *(forge.js)* 🧱 Un tas de vieilles briques au fond de la forge. 🆕
+510. *(forge.js)* 🔥 Le gros four est bâti ! Tu peux forger. 🆕
+511. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir. 🆕
+512. *(golgolas.js)* 📭 La boîte aux lettres est vide.
+513. *(golgolas.js)* 📜 Nouvelle quête principale : Le centre de Golgolas
+514. *(golgolas.js)* ⛏️ Il faut une pioche en main pour attaquer la météorite.
+515. *(golgolas.js)* 💥 La météorite vole en éclats ! Va parler à Golgolas.
+516. *(intro.js)* Cette ferme est déjà prise.
+517. *(inventory.js)* Sac plein 🎒 : posé au sol
+518. *(mail.js)* 📜 Nouvelle quête principale : Le premier champ
+519. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor 🆕
+520. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne 🆕
+521. *(market.js)* Demande retirée du panneau
+522. *(mounds.js)* 🟫 Un petit tas de terre… Il faudrait une pelle pour creuser.
+523. *(mounds.js)* 🪏 Prends la pelle pour creuser ce petit tas.
+524. *(mounds.js)* 🦴 Un os ! Un chien serait ravi…
+525. *(player.js)* Trop fatigué(e)… va dormir 🛏️
+526. *(player.js)* 🥤 Coup de fouet ! Tu vas plus vite pendant 5 minutes.
+527. *(player.js)* 🥤 L’effet du coca est passé.
+528. *(pots.js)* 🍲 Chaudron posé ! Touche-le pour y mettre des ingrédients.
+529. *(pots.js)* 🍲 Hmm… ces ingrédients ne donnent rien. Essaie un autre mélange !
+530. *(pots.js)* 🍲 Ça mijote encore un peu…
+531. *(pots.js)* Sac plein ! Le plat attend dans le chaudron.
+532. *(repair.js)* Il te manque du bois ou des pierres : va en chercher !
+533. *(repair.js)* 📜 Nouvelles quêtes secondaires : agrandir la cabane, fabriquer un lit et un coffre.
+534. *(repair.js)* 🏠 Ta cabane est plus grande : il y a de la place pour s’installer !
+535. *(repair.js)* 🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !
+536. *(resources.js)* Ce vieil arbre est bien trop grand pour être abattu. Il veille sur la ferme depuis toujours.
+537. *(resto.js)* 🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé).
+538. *(resto.js)* 📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes
+539. *(resto.js)* 🔥 Le four chauffe. Le cuistot est ravi.
+540. *(resto.js)* Le four est fissuré… Il faudrait le marteau 🔨 pour le réparer.
+541. *(resto.js)* 🔥 Le four est réparé ! Va le dire au cuistot.
+542. *(resto.js)* 📦 Nouvelle recette : le coffre (80 bois + 20 pierres) — 📜 Recettes
+543. *(rouky.js)* 🎣 Tu as reçu une canne à pêche sommaire ! Vise l’eau pour lancer.
+544. *(rouky.js)* 📜 Nouvelle quête principale : La canne de Rouky
+545. *(time.js)* 🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !
+546. *(veto.js)* 🐾 Nouvelle quête : le cabinet vétérinaire de Myst
+547. *(veto.js)* 🪧 Terrain réservé — « Bientôt ici : un cabinet vétérinaire ».
+548. *(veto.js)* 🐾 Le cabinet vétérinaire est construit ! Va l’annoncer à Myst.
+549. *(wild.js)* 🗡️ Tu as trouvé une épée !
+550. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne ! 🆕
+551. *(zonetrees.js)* 🥥 Une noix de coco est tombée du palmier !
+552. *(inventoryGrid.js)* 📍 Touche une case libre juste à côté de toi pour le poser.
 
 ## Décor (le héros commente)
 
-537. *(house)* Un jour cette cabane sera plus belle.
-538. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
-539. *(fence)* Une solide clôture en bois.
-540. *(water)* L'eau est claire. Je crois voir des têtards.
-541. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
-542. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
-543. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
-544. *(gate)* J'entends des bruits visqueux.
-545. *(coop)* Le poulailler. On entend glousser là-dedans.
-546. *(pigsty)* La porcherie. Ça sent… la porcherie.
-547. *(barn)* La bergerie. Une bêle bergerie !
-548. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
-549. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
-550. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
-551. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
-552. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
-553. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
-554. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
-555. *(station)* La petite gare. Le train ne repassera pas avant un moment.
-556. *(rails)* La voie ferrée. Elle file vers le sud.
-557. *(villa)* Très belle villa.
-558. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-559. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-560. *(T)* Une table en bois, avec une tasse oubliée dessus.
-561. *(P)* Une plante verte. Elle a l'air de bien se porter.
-562. *(C)* Un coffre. Vide, pour l'instant.
-563. *(N)* Un nid douillet, plein de paille.
-564. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-565. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-566. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-567. *(B)* Un lit fait au carré.
-568. *(F)* La fontaine du village. L'eau chante doucement.
-569. *(L)* Un lampadaire en fer forgé.
-570. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-571. *(b)* Un simple banc.
-572. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-573. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-574. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-575. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-576. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-577. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-578. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-579. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-580. *(sea)* La mer. Des voiliers attendent la marée.
-581. *(O)* Le four du restaurant.
-582. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-583. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-584. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-585. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-586. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-587. *(rockGrange)* De la roche dure.
-588. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+553. *(house)* Un jour cette cabane sera plus belle.
+554. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
+555. *(fence)* Une solide clôture en bois.
+556. *(water)* L'eau est claire. Je crois voir des têtards.
+557. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
+558. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
+559. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
+560. *(gate)* J'entends des bruits visqueux.
+561. *(coop)* Le poulailler. On entend glousser là-dedans.
+562. *(pigsty)* La porcherie. Ça sent… la porcherie.
+563. *(barn)* La bergerie. Une bêle bergerie !
+564. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
+565. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
+566. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
+567. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+568. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
+569. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
+570. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
+571. *(station)* La petite gare. Le train ne repassera pas avant un moment.
+572. *(rails)* La voie ferrée. Elle file vers le sud.
+573. *(villa)* Très belle villa.
+574. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+575. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+576. *(T)* Une table en bois, avec une tasse oubliée dessus.
+577. *(P)* Une plante verte. Elle a l'air de bien se porter.
+578. *(C)* Un coffre. Vide, pour l'instant.
+579. *(N)* Un nid douillet, plein de paille.
+580. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+581. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+582. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+583. *(B)* Un lit fait au carré.
+584. *(F)* La fontaine du village. L'eau chante doucement.
+585. *(L)* Un lampadaire en fer forgé.
+586. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+587. *(b)* Un simple banc.
+588. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+589. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+590. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+591. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+592. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+593. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+594. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+595. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+596. *(sea)* La mer. Des voiliers attendent la marée.
+597. *(O)* Le four du restaurant.
+598. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+599. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+600. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+601. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+602. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+603. *(rockGrange)* De la roche dure.
+604. *(wallGrange)* Des planches couvertes de toiles d'araignée.

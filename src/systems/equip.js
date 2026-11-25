@@ -3,8 +3,8 @@
 // quand on le retire. Bottes de vent : marche 4 fois plus vite (offertes à Yvan, objet à gagner plus tard). Logique pure.
 import { ITEMS } from '../data/items.js';
 import { add, has } from './inventory.js';
-export const SLOTS = { tete: '🎩 Tête', corps: '🧥 Corps', pieds: '👢 Pieds', accessoire: '💍 Accessoire' };
-const E = S => (S.equip ||= { tete: null, corps: null, pieds: null, accessoire: null });
+export const SLOTS = { tete: '🎩 Tête', corps: '🧥 Corps', jambes: '👖 Jambes', pieds: '👢 Pieds', accessoire: '💍 Accessoire' };   // 25/11 : jambes (pantalon de la forge)
+const E = S => (S.equip ||= { tete: null, corps: null, jambes: null, pieds: null, accessoire: null });
 export const equipped = (S, slot) => (S.equip || {})[slot] || null;
 export const equippable = S => Object.keys(S.inv || {}).filter(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
 export function equip(g, id) {
