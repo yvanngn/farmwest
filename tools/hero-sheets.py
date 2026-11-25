@@ -8,7 +8,7 @@ from PIL import Image
 from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = 42   # 19/11 : un peu plus petit (46 → 42 pixels du monde)
-def grid(path):
+def grid(path, nc=4, nr=4):
     a = np.array(Image.open(path).convert('RGB')).astype(float)
     def pp(ax):
         g = np.abs(np.diff(a.mean(2), axis=ax)).sum(1 - ax); idx = np.arange(len(g)) + .5
@@ -29,7 +29,7 @@ def grid(path):
     fl, _ = ndimage.label(~bg)
     objs = [b for b in ndimage.find_objects(fl) if b is not None and b[0].stop - b[0].start > o.shape[0] // 8]
     objs.sort(key=lambda b: (b[0].start + b[0].stop) / 2)
-    rows = [sorted(objs[k:k + 4], key=lambda b: b[1].start) for k in range(0, 16, 4)]
+    rows = [sorted(objs[k:k + nc], key=lambda b: b[1].start) for k in range(0, nc * nr, nc)]
     cells = []
     for r in rows:
         row = []
@@ -140,13 +140,14 @@ open(p, 'w').write(js)
 # ---- 19/11 : coups d'outils (planches fournies) : 3 temps par direction (levée haute, levée, frappe), têtes alignées ;
 # masque des cheveux pris avec les couleurs de cheveux de la planche de marche (pour ne pas teinter le manche).
 TOOLS = [
-    ('f', 'pick', 'docs/sprites/heroine-pioche.jpg', lambda F, L, B: [[F[3], F[2], F[1]], [B[2], B[2], B[0]], [L[2], L[2], L[0]]]),
+    ('f', 'pick', 'docs/sprites/heroine-pioche-v2.jpg', None),   # 25/11 : nouvelle planche 3 × 3 (face, dos, profil droit) — coup vertical, de haut en bas
     ('f', 'axe', 'docs/sprites/heroine-hache.jpg', lambda F, L, B: [[F[3], F[2], F[0]], [B[2], B[2], B[0]], [L[2], L[2], L[0]]]),
     ('h', 'axe', 'docs/sprites/heros-hache.jpg', lambda F, L, B: [[F[3], F[2], F[0]], [B[2], B[2], B[0]], [L[2], L[2], L[0]]]),
 ]
 plines = []
 for sex, tool, path, pick in TOOLS:
-    F, L, R, B = grid(os.path.join(ROOT, path)); rows = pick(F, L, B)
+    if pick is None: G = grid(os.path.join(ROOT, path), 3, 3); rows = [G[0], G[1], [c[:, ::-1].copy() for c in G[2]]]   # profil dessiné vers la droite → retourné
+    else: F, L, R, B = grid(os.path.join(ROOT, path)); rows = pick(F, L, B)
     Hh = max(c.shape[0] for r in rows for c in r)
     half = max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r); W = int(np.ceil(half * 2)) + 2
     sh = np.zeros((Hh * 3, W * 3, 4), 'uint8')
@@ -155,7 +156,8 @@ for sex, tool, path, pick in TOOLS:
             h, w = c.shape[:2]; x = int(round(W / 2 - head_x(c))); sh[ri * Hh + Hh - h:ri * Hh + Hh, ci * W + x:ci * W + x + w] = c
     hair, _ = hair_mask(sh, W, Hh, 3, REF[sex]); mk = np.zeros_like(sh); mk[..., 0] = hair * 255; mk[..., 3] = 255
     Image.fromarray(sh).save(os.path.join(ROOT, f'assets/sprites/hero_{sex}_{tool}.png'))
-    plines.append(f"  hero_{sex}_{tool}: {{ fw: {round(W * H / Hh)}, fh: {H}, sw: {W}, sh: {Hh}, n: 3, url: '{to_url(sh)}', mask: '{to_url(mk)}' }}")
+    ref = rows[1][2].shape[0] if pick is None else Hh   # 25/11 : planche v2 : échelle prise sur le héros seul (dos, frappe : outil caché)
+    plines.append(f"  hero_{sex}_{tool}: {{ fw: {round(W * H / ref)}, fh: {round(Hh * H / ref)}, sw: {W}, sh: {Hh}, n: 3, url: '{to_url(sh)}', mask: '{to_url(mk)}' }}")
     print('outil', sex, tool, W, Hh, 'cheveux', int(hair.sum()))
 js = open(p).read(); js = re.sub(r"\n  hero_[hf]_(pick|axe): \{[^\n]*", '', js)
 head, tail = js.rsplit('};', 1); js = head.rstrip().rstrip(',') + ',\n' + ',\n'.join(plines) + '\n};' + tail
