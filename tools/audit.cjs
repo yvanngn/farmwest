@@ -16,10 +16,12 @@ const { chromium } = require('playwright'); const fs = require('fs'); const OUT 
   // chaque zone
   const scenes = await q.evaluate(() => Object.keys(window.Engine.SCENES || {}));
   console.log('scenes exposées', scenes.length);
-  const list = ['farm','place','rondpoint','route_ville','town','gare','golgolas','route_plage','plage','port','quartier','ranch','parc','route','montagne','carriere','carriere2','foret','farm:1','farm:2','farm:3','house','grange','resto','bar','shop_upgrades','shop_carpenter','shop_market','luna','myst','clinique','wild'];
+  // 25/11 : la liste des zones vient du jeu lui-même (plus de zone oubliée ou supprimée)
+  const list = await q.evaluate(async () => Object.keys((await import('./src/world/scenes.js')).SCENES));
+  console.log('zones', list.length);
   fs.mkdirSync(OUT, { recursive: true });
   for (const sc of list) {
-    const ok = await q.evaluate(sc => { const g = window.Engine.game, S = g.S; try { const D = (window.__SC = window.__SC || null); const DROP = { farm: [16.5, 30], place: [13, 12], rondpoint: [5, 9], route_ville: [20, 5], town: [16.5, 10.5], gare: [10, 9], golgolas: [15, 10], route_plage: [5, 20], plage: [20, 5], port: [5, 10], quartier: [20, 10], ranch: [16, 9], parc: [5, 9.5], route: [30, 6], montagne: [5, 8.6], carriere: [16, 15], carriere2: [13, 13], foret: [2, 9.5], 'farm:1': [16, 10], 'farm:2': [16, 10], 'farm:3': [16, 10] }[sc] || [5, 5]; S.x = DROP[0]; S.y = DROP[1]; S.scene = sc; const W = { farm: [16.5, 20] }[sc]; g.bus.emit('scene', sc); return 'ok'; } catch (e) { return e.message; } }, sc);
+    const ok = await q.evaluate(sc => { const g = window.Engine.game, S = g.S; try { const D = (window.__SC = window.__SC || null); const DROP = { farm: [16.5, 30], place: [13, 12], rondpoint: [5, 9], route_ville: [20, 5], town: [16.5, 10.5], gare: [10, 9], golgolas: [15, 10], route_plage: [5, 20], plage: [20, 5], port: [5, 10], quartier: [20, 10], ranch: [16, 9], parc: [5, 9.5], route: [30, 6], montagne: [5, 8.6], carriere: [16, 15], dedale: [13, 13], foret: [2, 9.5], 'farm:1': [16, 10], 'farm:2': [16, 10], 'farm:3': [16, 10] }[sc] || [5, 5]; S.x = DROP[0]; S.y = DROP[1]; S.scene = sc; const W = { farm: [16.5, 20] }[sc]; g.bus.emit('scene', sc); return 'ok'; } catch (e) { return e.message; } }, sc);
     await q.evaluate(sc => { const g = window.Engine.game, S = g.S; const d = (g.scenesDoors && g.scenesDoors(sc)) || null; }, sc);
     await q.evaluate(() => document.querySelectorAll('.overlay.on').forEach(o => o.classList.remove('on'))); await q.waitForTimeout(500); await q.screenshot({ path: `${OUT}/${sc.replace(':', '_')}.png` });
   }

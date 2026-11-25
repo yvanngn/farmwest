@@ -4,16 +4,11 @@
 // Niveaux : le niveau 1 vient vite, puis la courbe est exponentielle ; niveau 10 maximum pour l'instant.
 export const MAX_LEVEL = 10;
 export const XP = { small: 1, craft: 5, quest: 40, questMain: 100, step: 10, daily: 30, fete: 40 };   // 24/11 : la fête d'accueil rapporte comme une petite quête (40), pas comme une quête principale (100)   // 💡 quêtes : 40 / 100, étape d'une quête principale 10, quête du jour 30
-// XP totale pour atteindre chaque niveau : LEVELS[n] (LEVELS[0] = 0). 10 pour le niveau 1, puis l'écart grandit de × 1,75
-// jusqu'au niveau 6 ; 20/11 (demande de l'utilisateur) : la hausse ralentit ensuite (× 1,3, 1,2, 1,15, 1,1) pour que les
-// niveaux hauts restent atteignables (niveau 10 vers le 100e jour pour un joueur moyen, d'après tools/equilibrage.mjs).
-export const LEVEL_GROWTH = [1.75, 1.75, 1.75, 1.75, 1.3, 1.2, 1.15, 1.1];   // croissance de l'écart, du niveau 2→3 au 9→10
-// 24/11 (demande de l'utilisateur) : niveau 2 à la fin du 1er jour, pas plus ; niveau 3 pas avant le 4e jour. Les premières
-// quêtes rapportent beaucoup d'un coup (≈ 140 XP le 1er jour, ≈ 330 à la fin du 3e, d'après tools/simulate.mjs) : les seuils
-// des niveaux 2 et 3 sont donc fixés (100 et 350 XP), puis les écarts d'avant reprennent (niveau 10 à 2350 XP au lieu de 2079).
+// XP totale pour atteindre chaque niveau : LEVELS[n] (LEVELS[0] = 0). Niveau 1 en 10 XP, niveau 2 à la fin du 1er jour (100),
+// niveau 3 pas avant le 4e jour (350) — 24/11. 25/11 (demande de l'utilisateur) : niveau 10 vers le 100e jour pour un joueur
+// moyen (tools/simulate.mjs : ≈ 60 XP par jour une fois lancé) ; les écarts grandissent à chaque niveau.
 export const EARLY_LEVELS = [0, 10, 100, 350];
-export const LEVELS = (() => { const O = [0, 10]; let need = 25; for (let n = 2; n <= MAX_LEVEL; n++) { O.push(O[n - 1] + Math.round(need)); need *= LEVEL_GROWTH[n - 2] ?? 1.1; }
-  const L = [...EARLY_LEVELS]; for (let n = L.length; n <= MAX_LEVEL; n++) L.push(L[n - 1] + O[n] - O[n - 1]); return L; })();
+export const LEVELS = [...EARLY_LEVELS, 580, 1000, 1500, 2250, 3250, 4550, 6300];
 export function levelOf(xp) { let n = 0; while (n < MAX_LEVEL && (xp || 0) >= LEVELS[n + 1]) n++; return n; }
 export const level = S => levelOf(S.pxp || 0);
 // Barre d'XP : progression vers le niveau suivant (0 → 1), pleine au niveau maximum.

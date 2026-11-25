@@ -15,10 +15,8 @@ test('lot 8 : niveau 1 vite, puis courbe exponentielle, niveau 10 maximum', () =
   // 24/11 : les seuils des niveaux 2 et 3 sont fixés (100, 350) ; ensuite chaque niveau demande plus que le précédent
   assert.equal(LEVELS[2], 100); assert.equal(LEVELS[3], 350);
   for (let n = 4; n < MAX_LEVEL; n++) assert.ok(LEVELS[n + 1] - LEVELS[n] > LEVELS[n] - LEVELS[n - 1], 'chaque niveau demande plus que le précédent');
-  // 20/11 : forte hausse jusqu'au niveau 6, puis plus douce, pour que les niveaux hauts restent atteignables
-  for (let n = 4; n < 6; n++) assert.ok(LEVELS[n + 1] - LEVELS[n] > (LEVELS[n] - LEVELS[n - 1]) * 1.5, 'début : × 1,75');
-  for (let n = 6; n < MAX_LEVEL; n++) assert.ok(LEVELS[n + 1] - LEVELS[n] <= (LEVELS[n] - LEVELS[n - 1]) * 1.31, 'niveaux hauts : hausse ralentie');
-  assert.ok(LEVELS[MAX_LEVEL] < 2500, 'niveau 10 atteignable (moins de 2 500 XP)');
+  // 25/11 : niveau 10 vers le 100e jour d'un joueur moyen (tools/simulate.mjs)
+  assert.ok(LEVELS[MAX_LEVEL] >= 6000 && LEVELS[MAX_LEVEL] <= 6600, 'niveau 10 vers le 100e jour (25/11)');
   assert.equal(levelOf(0), 0); assert.equal(levelOf(9), 0); assert.equal(levelOf(10), 1); assert.equal(levelOf(1e9), 10);
   assert.deepEqual(xpBar({ pxp: 1e9 }).p, 1);
 });

@@ -66,6 +66,9 @@ Légende : ✅ fait · ⏳ à faire · ❓ question pour l'utilisateur · 💡 i
 **Liens dits par l'utilisateur** : Franck → le saloon (joue son salaire), ses créanciers (dettes) ; Myst ↔ le village (mis de côté) ; Manu ↔ villageois (impôts, future enquête) ; Hailey soigne tout le monde ; Luna ↔ héros (même parcours) ; Harry → Manu (dettes) ; Remy → son père (haine) ; Ed ↔ Suzie, Jade.
 
 ## 3. Questions en suspens (❓ à trancher par l'utilisateur)
+- ✅ **25/11** : multijoueur → ferme tirée au hasard ; noms Cloud Jimny / Cloudy Jimny ; fête foraine à l'est du ranch ; Myst (timide, abandonné petit, aime les animaux) ouvrira le vétérinaire : terrain réservé au centre-ville, quête à 5 cœurs ; niveau 10 vers le jour 100.
+- ❓ **Cabinet vétérinaire** : coût (💡 120 bois + 60 pierres) ; que fait Myst une fois installé (soins, remèdes, intérieur) ?
+- ❓ **Épée** : seulement avec la caverne (fermée) — la donner plus tôt (dédale profond) ?
 - ✅ **Canne à pêche** (18/11) : Rouky, contre un os pour Rox (lot 12).
 - ✅ **Quête du coffre** (18/11) : quête secondaire ; le plan du coffre s'achète chez Harry, comme le plan du lit. Autres premières quêtes secondaires : agrandir la cabane (double des composants), fabriquer son lit (v0.1.50).
 - ✅ **Quêtes secondaires** (18/11) : restent cachées jusqu'à la cabane retapée ; l'utilisateur ajustera le moment à l'usage.

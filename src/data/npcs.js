@@ -141,7 +141,9 @@ export const MYST = {
   // trajet du quartier jusqu'à la cabane : du portail sud de la ferme, on remonte le grand chemin
   route: [{ x: 16.5, y: 34.4 }, { x: 16.5, y: 20.6 }, { x: 3.6, y: 20.6 }],   // de la gare au quartier par le grand chemin
   outScene: 'quartier', night: { from: 1140, to: 1380, at: { x: 6.5, y: 28.4 } },   // sort le soir devant chez lui (💡 19h-23h)
-  traits: ['Grand et mince', 'Long manteau noir', 'Sort le soir', 'Parle peu, écoute tout', 'Mis de côté par le village'],
+  // 25/11 (décrit par l'utilisateur) : renfermé, timide, peu sûr de lui ; semble avoir été abandonné petit (on l'entend en parler) ;
+  // cherche du travail mais son comportement effraie les patrons ; aime les animaux ; finira par ouvrir le vétérinaire (src/systems/veto.js).
+  traits: ['Grand et mince', 'Long manteau noir', 'Renfermé et timide, peu sûr de lui', 'Semble avoir été abandonné petit', 'Cherche du travail ; il effraie les patrons', 'Aime les animaux'],
   taste: { adore: [], aime: ['colchique', 'lavande'], naime: ['slime'], deteste: [] },   // 💡 fleurs calmes du soir
   // Accueil : il attend sur le quai de la gare, vient parler au joueur après ses premières pensées,
   // explique le plan, la tente (sac) et la liste des tâches, parle d'un outil pour couper les arbres, puis repart.
@@ -152,11 +154,15 @@ export const MYST = {
     { h: 0, t: "Je parle peu mais j'aime écouter les gens." },
     { h: 1, t: 'Dans le quartier, on me considère un peu comme le voisin bizarre.' },
     { h: 2, t: "J'ai toujours eu du mal à m'intégrer dans les groupes." },
-    { h: 3, t: "Ta présence fait un peu bouger les choses. J'aime bien." }
+    { h: 3, t: "Ta présence fait un peu bouger les choses. J'aime bien." },
+    { h: 3, t: "Je cherche du travail. Mais à chaque fois, le patron me regarde… et la place est déjà prise. 🆕" },
+    { h: 4, t: "Petit, j'ai grandi chez des gens qui n'étaient pas les miens. Je ne sais pas trop d'où je viens. 🆕" },
+    { h: 4, t: "Les animaux, eux, ne me trouvent pas bizarre. Les chats du quartier viennent toujours me voir. 🆕" }
   ],
   topics: [
     { t: 'Et comment sont les gens du village ?', lines: ['Ils parlent beaucoup mais sont plutôt sympathiques pour la plupart.'] },
-    { t: 'Pourquoi tu vis à l\'écart ?', h: 1, lines: ['Au moins, on ne me dérange pas souvent. Ça me va.'] }
+    { t: 'Pourquoi tu vis à l\'écart ?', h: 1, lines: ['Au moins, on ne me dérange pas souvent. Ça me va.'] },
+    { t: 'Tu as trouvé du travail ?', h: 3, lines: ['Non… Je fais peur, je crois. Je ne sais pas parler aux patrons. 🆕'] }
   ],
   chat: ['… Bonsoir.', "J'aime le silence de la nuit. I'm a creature of the night."],
   questions: []

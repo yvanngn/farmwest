@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { QUARRY_DOOR_S, QUARRY_H } from '../src/world/scenes.js';
 import assert from 'node:assert/strict';
-import { makeGame } from './helpers.js';
+import { makeGame, seq } from './helpers.js';
 import { act } from '../src/systems/actions.js';
 import { neighborLot } from '../src/systems/farms.js';
 import { setFarmLot, isSolid } from '../src/world/map.js';
@@ -41,4 +41,13 @@ test('ferme principale : chemin libre de la sortie sud à la carrière', () => {
   _sl(0); const S = _ds(); S.scene = 'farm'; S.farmLot = 0;
   for (let y = 35.7; y > 0.3; y -= .2) assert.ok(!_blocked(S, 16.5, y), 'bloqué en y = ' + y.toFixed(1));
   for (const x of [15, 16, 17]) assert.equal(_ff(x, 0), false, 'barrière sur le passage en x = ' + x);
+});
+
+test('25/11 : en multijoueur, ferme tirée au hasard parmi les libres ; en solo, la ferme principale', async () => {
+  const { homeLot } = await import('../src/systems/intro.js');
+  const solo = makeGame({ rnd: seq(0.9) }).g; solo.S.game = { mode: 'solo' };
+  assert.equal(homeLot(solo), 0, 'solo : ferme principale');
+  const { g } = makeGame({ rnd: seq(0.9) }); g.S.game = { mode: 'multi' }; g.others = { a: { farmLot: 0, name: 'A' } };
+  const lot = homeLot(g); assert.notEqual(lot, 0, 'jamais une ferme prise'); assert.equal(lot, 3, 'tirage : la dernière des fermes libres (1, 2, 3) avec 0,9');
+  g.rnd = seq(0); assert.equal(homeLot(g), 1);
 });

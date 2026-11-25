@@ -5,6 +5,7 @@ import { golgolasTalk } from './golgolas.js';
 import { craftRequest, craftReady, deliverCraft, craftLabel } from './craftquests.js';
 import { CRAFT_LINES, FETE, FRANCK_JEU } from '../data/npcs.js';
 import { franckSaloonTalk } from './saloon.js';
+import { mystVetoTalk } from './veto.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. Une discussion et un cadeau par jour.
@@ -52,6 +53,7 @@ export function talk(g, id) {
   if (id === 'golgolas' && golgolasTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 13
   if (id === 'mineur' && minerTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 29
   if (id === 'rouky' && roukyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 12 : la canne de Rouky
+  if (id === 'myst' && mystVetoTalk(g, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le cabinet vétérinaire
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)
   if (feteOn(g.S) && n.scene === 'ranch' && FETE.lines[id]) return feteTalk(g, id, n, r, say);
   if (id === 'franck' && n.scene === 'bar') { const first = !r.talked; if (first) { r.points += 20; r.talked = true; r.talks++; } return franckSaloonTalk(g, n, say, first ? null : FRANCK_JEU.salut); }   // 23/11 : à la table de jeu du saloon   // 22/11 : à la fête d'accueil, on fait connaissance

@@ -118,7 +118,7 @@ function simulateDay() {
   const sell = (mult, night) => {   // met en vente jusqu'à STAND_CAP objets, les plus chers d'abord
     let room = STAND_CAP; const ids = Object.keys(S.stock).filter(id => S.stock[id] > 0).sort((a, b) => ITEMS[b].p - ITEMS[a].p);
     for (const id of ids) { const n = Math.min(room, S.stock[id]); if (!n) continue; S.stock[id] -= n; room -= n; const v = Math.max(1, Math.round(ITEMS[id].p * mult)) * n;
-      S.onNight.push({ id, v }); }   // 22/11 : même vendu en journée, l'argent n'arrive que la nuit (coursier de nuit)
+      S.onNight.push({ id, v }); S.standIn = (S.standIn || 0) + v; S.standN = (S.standN || 0) + n; }   // 22/11 : même vendu en journée, l'argent n'arrive que la nuit (coursier de nuit)
     return STAND_CAP - room;
   };
   for (let k = 0; k < P.standDay; k++) if (stockN() && spend(P.tripPlace + P.listS)) sell(1.5);
@@ -224,14 +224,14 @@ const stuck = GOALS.filter(G => !S.done[G.id]); if (stuck.length) L.push(`**Pas 
 L.push('## Niveaux', '', '| Niveau | XP nécessaire | Atteint le jour | Minage atteint le jour | Bûcheron atteint le jour |', '|---|---|---|---|---|',
   ...LEVELS.slice(1).map((x, i) => `| ${i + 1} | ${x} | ${S.done['niv' + (i + 1)] || '—'} | ${i + 1 === 1 ? 1 : S.done['mining' + (i + 1)] || '—'} | ${i + 1 === 1 ? 1 : S.done['wood' + (i + 1)] || '—'} |`), '');
 L.push('## Économie', '', '| Vendu | $ | Part |', '|---|---|---|', ...Object.entries(income).sort((a, b) => b[1] - a[1]).map(([id, v]) => `| ${ITEMS[id].n} | ${fmt(v)} | ${share([id])} % |`), '',
-  `- Blé : un carré rend ${W.yield} blés (${ITEMS.wheat.p} $) + ${W.extra.straw} pailles (${ITEMS.straw.p} $) = ${W.yield + W.extra.straw} objets à vendre ; la graine coûte ${seedPrice} $. L'étal n'en prend que ${STAND_CAP} à la fois : c'est lui qui limite le champ (${S.field} carrés à la fin).`,
-  `- Dépensé : graines ${fmt(spent.graines)} $, plans ${fmt(spent.plans)} $. Cuisine : ${fmt(spent.cuisine || 0)} $ de farine, ${fmt(S.hpHealed || 0)} PV rendus. Revente du surplus (marchands / décharge) : ${fmt(S.resold || 0)} $. Fin : ${fmt(S.money)} $, stock invendu ${fmt(stockN())} objets, niveau ${levelOf(S.xp)} (${S.xp} XP), minage ${skill('mining')}, bûcheron ${skill('wood')}.`, '');
+  `- Blé : un carré rend ${W.yield} blés (${ITEMS.wheat.p} $) + ${W.extra.straw} pailles (${ITEMS.straw.p} $) = ${W.yield + W.extra.straw} objets à vendre ; la graine coûte ${seedPrice} $. L'étal (façon Hay Day, 25/11) vend tout, ${STAND_CAP} objets à la fois ; le prix choisi ne décide que du délai (× 0,75 → 10 min, × 1,5 → 1 h, × 3,5 → la nuit). Le champ suit ce qu'on peut écouler (${S.field} carrés à la fin).`,
+  `- Dépensé : graines ${fmt(spent.graines)} $, plans ${fmt(spent.plans)} $. Cuisine : ${fmt(spent.cuisine || 0)} $ de farine, ${fmt(S.hpHealed || 0)} PV rendus. Ventes à l'étal : ${fmt(S.standIn || 0)} $ (${fmt(S.standN || 0)} objets). Surplus revendu aux marchands (× ${SELL_RATE.shop}) : ${fmt(S.resold || 0)} $. Fin : ${fmt(S.money)} $, stock invendu ${fmt(stockN())} objets, niveau ${levelOf(S.xp)} (${S.xp} XP), minage ${skill('mining')}, bûcheron ${skill('wood')}.`, '');
 L.push('## Goulets', '', `- Journées finies par manque d'**énergie** : ${cnt('énergie')} ; par manque de **temps** : ${cnt('temps')}.`,
   `- Journées où il a manqué : de l'argent ${lim('argent')}, des cailloux ${lim('cailloux')}, des arbres ${lim('arbres')}.`, '');
 L.push('## Constats automatiques', '',
   `- « Premiers pas » se termine le jour ${S.done.grange || '—'} ; la pierre est le frein (${Q.rocksDay} cailloux par jour à la carrière une fois vidée).`,
   `- La forêt s'ouvre le jour ${S.done.foret || '—'} (bûcheron ${NEED.forestTree[1]}). Filons : ${Object.entries(NEED.vein).filter(([v]) => v !== 'tin').map(([v, n]) => `${VEINS[v].n.replace('Filon ', '')} niv. ${n} → jour ${S.done['ore_' + v] || '—'}`).join(', ')}.`,
-  `- Revenus : blé et paille ${share(['wheat', 'straw'])} %, bois et pierres ${share(['wood', 'stone'])} %, minerais ${100 - share(['wheat', 'straw']) - share(['wood', 'stone'])} %. L'étal (${STAND_CAP} objets, ${1 + P.standDay + P.standFast} passages par jour) plafonne les ventes.`,
+  `- Revenus : blé et paille ${share(['wheat', 'straw'])} %, bois et pierres ${share(['wood', 'stone'])} %, minerais ${100 - share(['wheat', 'straw']) - share(['wood', 'stone'])} %. Étal : ${Math.round(100 * (S.standIn || 0) / Math.max(1, (S.standIn || 0) + (S.resold || 0)))} % des ventes (${STAND_CAP} objets par passage ; ${P.standDay} passage(s) en journée à × 1,5, ${P.standFast} rapide(s) à × 0,75, 1 le soir à × 3,5) ; le reste part aux marchands.`,
   `- Niveau ${MAX_LEVEL} : ${S.done['niv' + MAX_LEVEL] ? 'jour ' + S.done['niv' + MAX_LEVEL] : 'pas atteint en ' + DAYS + ' jours'} ; compétences au plus ${SKILL_MAX}.`, '');
 L.push('## Jour par jour', '', '| Jour | Argent | Bois | Pierres | Niveau (XP) | Minage | Bûcheron | Champ | Stock | Énergie | Temps joué | Fin | Manques |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
   ...days.filter(d => d.day <= 30 || d.day % 5 === 0).map(d => `| ${d.day} | ${fmt(d.money)} | ${d.wood} | ${d.stone} | ${d.lvl} (${d.xp}) | ${d.mining} | ${d.wood_} | ${d.field} | ${d.stock} | ${d.energy} | ${d.time} min | ${d.ended} | ${d.limits} |`), '');

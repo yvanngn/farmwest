@@ -2,6 +2,7 @@
 import { hearts } from './social.js';
 import { isRepaired } from './repair.js';
 import { XP } from './level.js';
+import { vetoUnlocked, VETO_COST, VETO_HEARTS } from './veto.js';
 
 // 24/11 : est-on vraiment allé à la fête ? (les parties d'avant le 24/11 : on y a parlé à quelqu'un)
 const feteWent = S => { const q = S.quests?.fete; return !!q && (!!q.attended || (!!q.done && (q.met || []).length > 0)); };
@@ -112,6 +113,16 @@ export const QUESTS = {
     steps: [
       { id: 'plan', t: 'Acheter le plan du coffre chez Harry Fordson, le charpentier', done: S => (S.recipes || []).includes('chest') },
       { id: 'fabriquer', t: 'Fabriquer un coffre', done: S => (S.chests || []).length > 0 || (S.inv?.chest || 0) > 0 }
+    ]
+  },
+  // 25/11 (demande de l'utilisateur) : à 5 cœurs, Myst parle de son rêve ; on bâtit le cabinet sur le terrain réservé
+  veto: {
+    n: 'Le cabinet de Myst', i: '🐾', unlock: S => vetoUnlocked(S),
+    steps: [
+      { id: 'coeurs', t: `Devenir ami avec Myst (${VETO_HEARTS} cœurs)`, done: S => vetoUnlocked(S) },
+      { id: 'parler', t: 'Écouter Myst : il rêve de soigner les animaux', done: S => !!S.veto?.asked },
+      { id: 'batir', t: `Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (${VETO_COST.wood} bois, ${VETO_COST.stone} pierres)`, done: S => !!S.veto?.built },
+      { id: 'annoncer', t: 'Annoncer la nouvelle à Myst', done: S => !!S.veto?.told }
     ]
   },
   // 25/11 : la quête « Aider Franck à sortir » est retirée (Franck n'est plus le voisin timide, c'est le coursier de nuit)

@@ -83,8 +83,15 @@ export function takenLots(g) { const t = {}; for (const id in g.others || {}) { 
 
 // 19/11 : plus de choix de ferme : la ferme principale (0) si elle est libre, sinon la première libre.
 export const firstFreeLot = g => { const taken = takenLots(g), lot = FARM_LOTS.find(l => taken[l.id] == null); return lot ? lot.id : 0; };
+// 25/11 (demande de l'utilisateur) : en multijoueur, chaque nouveau joueur est affecté AU HASARD à une des fermes libres ;
+// en solo, on garde la ferme principale (0).
+export function homeLot(g) {
+  if (!(g.S.game && g.S.game.mode === 'multi')) return firstFreeLot(g);
+  const taken = takenLots(g), free = FARM_LOTS.filter(l => taken[l.id] == null);
+  return free.length ? free[(g.rnd() * free.length) | 0].id : 0;
+}
 function askFarm(g) {
-  const S = g.S; S.farmLot = firstFreeLot(g); S.intro.step = 'fin';
+  const S = g.S; S.farmLot = homeLot(g); S.intro.step = 'fin';
   myst(g, [...INTRO_MYST.rond, ...INTRO_MYST.fin], () => finishIntro(g));
 }
 // (gardé pour les anciennes sauvegardes / tests : choisir une ferme libre)
@@ -100,7 +107,7 @@ export function skipIntro(g) {
   const S = g.S;
   if (!introActive(S)) return false;
   g.introWait = false; g.introHidden = false; g.ride = null;
-  if (S.farmLot == null || S.intro.step !== 'fin') S.farmLot = firstFreeLot(g);
+  if (S.farmLot == null || S.intro.step !== 'fin') S.farmLot = homeLot(g);
   return finishIntro(g);
 }
 export function finishIntro(g) {

@@ -1,165 +1,137 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **18/11/2026 (v0.1.51)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **25/11/2026 (v0.1.149)**.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
 ## 1. Le principe
-Le héros (**Cloud Jimny** par défaut) arrive en train à Farmwest pour reprendre une cabane abandonnée sur l'une des **4 fermes du Nord**, que personne n'ose habiter à cause de la légende du fantôme. Il retape sa ferme, cultive, cuisine, fabrique, se lie d'amitié avec les habitants et explore la région. Jeu solo ou à plusieurs (une ferme par joueur).
+Le héros arrive en train à Farmwest pour reprendre une cabane abandonnée que personne n'ose habiter à cause de la légende du fantôme. Il retape sa ferme, cultive, élève des animaux, cuisine, fabrique, se lie d'amitié avec les habitants, explore la région et combat dans les profondeurs.
+- **En solo**, on s'installe sur la **ferme principale**.
+- **À plusieurs**, chaque nouveau joueur est **affecté au hasard** à l'une des 4 fermes encore libres (une ferme par joueur).
 
 ## 1 bis. Le personnage
-Au début, on choisit **homme ou femme**, avec ou sans **sac à dos**, et la **couleur des cheveux**.
+Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer).
 
 ## 1 ter. Équipement
-Menu → 🎽 Équipement : tête, corps, pieds, accessoire. Le manteau d'hiver protège du froid ; les **bottes de vent** font marcher 3 fois plus vite.
+Menu → 🎽 Équipement (caché au tout début) : tête, corps, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
 
 ## 2. Commandes
-- **Se déplacer** : joystick (écran tactile) ou flèches / ZQSD / WASD. Dès qu'on se sert du joystick, toucher l'écran ne fait plus marcher le héros : on touche seulement ce qui est à portée.
-- **Agir** : bouton ✋ ou espace (couper, casser, ramasser, parler, réparer…). Avec la hache ou la pioche, le coup vise l'arbre ou le caillou le plus proche devant soi ; sans rien devant, on frappe dans le vide.
-- **Magasins** (centre-ville) : on entre, et on s'adresse au comptoir (Igor à la forge, nouveau bâtiment du centre-ville ; Harry chez le charpentier). Un court délai caché sépare deux actions quand on reste appuyé.
-- **Outils** : barre d'outils sous la scène (touches 1-8, Tab pour la roue des outils).
-- **Menus** : 🗺️ carte (ferme et région), ☰ menu (nom, niveau et XP en tête ; sac, poissons, métiers, forge, liens), menu → ⚙ Réglages (💾 sauvegarder, zoom, son, 🔋 économie d'énergie si le téléphone chauffe). À côté du bouton d'action : ⭐ quêtes et 🛠️ recettes. Clavier : E menu, I sac, M carte, Échap ferme.
-- **Cadre du haut** (argent, date, météo, énergie) : toujours affiché. **Vie et énergie** aussi en haut à droite, et au-dessus de Cloud dès qu'elles passent à l'orange. Sur téléphone, le jeu passe tout seul en paysage au premier toucher. La caméra suit le héros jusqu'aux bords de chaque zone.
+- **Se déplacer** : joystick flottant (écran tactile) ou flèches / ZQSD / WASD. On ne traverse ni les habitants ni les animaux.
+- **Agir** : bouton ✋ ou espace (couper, casser, ramasser, parler, réparer, creuser…). **L'outil se choisit tout seul** selon ce qu'on vise (hache, pioche, marteau, pelle, faucille, canne, épée) ; l'icône du bouton le montre. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main (touches 1-8, Tab pour la roue).
+- **Barre rapide** (en bas) : les objets choisis dans le sac (« ☆ Barre rapide », 8 au plus). Un plat se mange d'un toucher ; une graine ou un objet à poser se prend en main. « ＋ » ouvre le sac.
+- **Magasins** (centre-ville) : on entre et on s'adresse au comptoir.
+- **Menus** : 🗺️ carte (ferme et région), ☰ menu (nom, niveau, XP ; sac, journal, poissons, métiers, forge, liens — pêche, équipement et forge apparaissent quand on en a besoin), ⚙ Réglages (💾 sauvegarder, zoom, son, 🔋 économie d'énergie). À côté du bouton d'action : ⭐ quêtes et 🛠️ recettes. Clavier : E menu, I sac, M carte, Échap ferme.
+- **Cadre du haut** (argent, date, météo) toujours affiché ; **vie, énergie et barre d'XP** en haut à droite, et au-dessus du héros quand elles passent à l'orange. Sur téléphone, le jeu passe en paysage ; la caméra suit le héros jusqu'aux bords de chaque zone.
+- **Android** : sur https://yvanngn.github.io/farmwest/ dans Chrome, « 📲 Installer Farmwest » sur l'écran titre ; le jeu s'ouvre en plein écran et marche sans réseau.
 
 ## 3. Une journée
 - Une journée dure **environ 15 minutes** (6 h → 1 h du matin). La nuit tombe à 18 h.
-- Un mois (une saison) dure **30 jours** ; la semaine va du **lundi au dimanche**. Le week-end, les habitants ne travaillent pas : ils se promènent en ville ou à la plage.
-- **Énergie** : chaque coup d'outil en coûte (un peu aussi chaque coup de marteau quand on répare). Manger prend un petit moment : on ne peut pas enchaîner les bouchées. On la regagne en dormant (tente ou cabane) et en mangeant (baies, mûres, plats).
-- **Manger** rend de l'énergie **et** un peu de vie (un tiers de l'effet principal sur l'autre jauge) 💡.
-- **Se débarrasser d'objets** : la **décharge** (place du panneau, coin sud-est) reprend tout à **50 %** du prix ; chaque **marchand** rachète ce qui correspond à son commerce à **75 %** (« 💰 Vendre ici »). L'étal de Suzie reste le meilleur prix.
-- **Pas couché à 1 h** : on se réveille à la clinique, et Hailey se fait payer.
-- **La nuit** : rêve ou prémonition, énergie qui remonte, sauvegarde automatique.
+- Un mois (une saison) dure **30 jours** ; la semaine va du **lundi au dimanche**. Le week-end, les habitants se promènent en ville ou à la plage.
+- **Énergie** : chaque coup d'outil en coûte. On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi un peu de vie.
+- **Pas couché à 1 h** : réveil à la clinique, et Hailey se fait payer.
+- **La nuit** : rêve ou prémonition, énergie qui remonte, sauvegarde automatique ; **Franck, le coursier de nuit**, apporte l'argent des ventes de l'étal.
 
 ## 4. Outils
 | Outil | Où on l'obtient | Sert à |
 |---|---|---|
-| Pioche | contre la grange de la ferme | casser cailloux et rochers |
-| Hache | plantée dans le grand arbre de la ferme | couper les arbres |
-| Marteau | dès le départ | réparer (cabane, grange, four…) avec bois et pierres |
+| Pioche | contre la grange de la ferme | casser cailloux, filons, rochers |
+| Hache | plantée dans le grand arbre de la ferme | couper les arbres (ferme, forêt, centre-ville, ranch, palmiers de la plage) |
+| Marteau | dès le départ | réparer et bâtir (cabane, grange, four, cabinet vétérinaire…) avec bois et pierres |
 | Couteau | Remy, après la réparation de son four | cueillir fleurs et champignons (jauge) |
-| Pelle | dans la grange une fois rafistolée | bêcher, planter ; **creuser les petits tas** (§ 6) |
-| Faucille | grange | couper l'herbe |
-| Canne à pêche sommaire | **Rouky**, contre un os pour son chien Rox (§ 9) | pêcher |
+| Pelle | dans la grange une fois rafistolée | bêcher ; creuser les petits tas |
+| Faucille | grange | récolter, couper l'herbe |
+| Canne à pêche sommaire | Rouky, contre un os pour son chien Rox | pêcher |
+| Épée | ⏳ le Maire, avec la clé de la caverne (pas encore ouverte) ; d'ici là on se bat à mains nues | se battre |
 
-- **Plus de paliers d'outils** (20/11) : ce sont les **compétences** (niveau 1 à 10, menu → ⚒️) qui comptent. **Minage** (casser cailloux et filons) et **Bûcheron** (couper arbres et souches). Elles débloquent les gros obstacles : gros cailloux de la carrière et rochers des bouches (minage 3), arbre tombé de la forêt (bûcheron 3), et les filons : cuivre 3, zinc 4, fer 5, cobalt 6, nickel 7, argent 8, or 10.
+- **Pas de paliers d'outils** : ce sont les **compétences** (niveaux 1 à 10, menu → ⚒️) qui comptent. **Minage** (cailloux, filons) et **Bûcheron** (arbres, souches). Elles débloquent l'arbre tombé de la forêt (bûcheron 3) et les filons : cuivre 3, zinc 4, fer 5, cobalt 6, nickel 7, argent 8, or 10.
 - On n'a **jamais deux fois le même outil**, même à plusieurs.
 
 ## 5. Ressources
-- **Arbres** (hache) → bois. Un arbre abattu laisse sa **souche** : coupée, elle donne encore 1 à 2 bois (l'arbre ne revient qu'à la saison suivante) ; laissée, elle repousse au bout de 4 jours, petit à petit. Pareil dans la forêt. Plus de cailloux à la ferme : ils sont à la **carrière**, au nord de la ferme (chemin au bout de l'allée centrale). Elle est pleine au premier passage ; une fois vidée, 6 cailloux reviennent chaque jour. Elle est bordée de **gros cailloux** (plus longs à casser, 4 à 6 pierres, ils repoussent en 3 jours).
-- **Carrière profonde** : chaque jour, l'une des trois bouches de tunnel de la paroi nord est ouverte (casser le gros caillou devant, minage niveau 3). Derrière, un canyon de grès rouge riche en filons de fer, cobalt, nickel, argent et or.
-- **Filons** → minerai ; les filons rares (fer, or) montrent un morceau de métal qui **scintille**.
-- **Fleurs et champignons** : couteau, en restant appuyé.
-- **Baies et mûres** : buissons et ronces, repoussent en 2 jours.
-- Arbres et cailloux sont **remis à chaque saison**, autant qu'au départ.
+- **Arbres** (hache) → bois. Un arbre abattu laisse une **souche** : coupée, elle donne encore 1 à 2 bois ; laissée, elle repousse en 4 jours. Les arbres hors de la ferme repoussent à chaque saison ; un palmier donne parfois une noix de coco 🥥.
+- **Cailloux** : à la **carrière** (au nord de la ferme), plus sur la ferme.
+- **Filons** → minerai ; les filons rares scintillent.
+- **Fleurs et champignons** : couteau, en restant appuyé. **Baies et mûres** : buissons et ronces, repoussent en 2 jours.
 
 ## 5 bis. La carrière
-- Au nord de la ferme : un grand **dédale** aux allées larges. Les cailloux repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons.
+- Au nord de la ferme : un grand **dédale** aux allées larges. Les cailloux repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons (5 filons au plus).
 - Au centre, l'**énorme rocher** : 10 000 coups de pioche (2 cailloux tous les 10 coups, parfois un minerai). À plusieurs, tout le monde tape le même. Une fois cassé, un trou s'ouvre.
-- Le **mineur** attend à l'entrée ; au niveau 5, il t'envoie une lettre.
+- **Simplet, le mineur**, attend à l'entrée ; au niveau 5, il t'envoie une lettre.
 
-## 5 bis bis. Le dédale profond
-- Une fois l'énorme rocher cassé, son trou mène au **dédale profond**, premier sous-sol, plus grand. L'échelle au centre remonte à la carrière.
-- On y trouve des arbres, des **chênes** (plus durs, bois de chêne), des cailloux, des filons un peu plus fréquents, des fleurs… et des **marmottes à grandes griffes** (griffes rares, viande pour la cuisine).
+## 5 ter. Le dédale profond
+- Par le trou de l'énorme rocher : premier sous-sol, plus grand. L'échelle au centre remonte.
+- Arbres, **chênes** (bois de chêne), cailloux, filons plus fréquents, fleurs… et **marmottes à grandes griffes** (griffes rares, viande).
 
-## 5 ter. Combat
-- On voit les monstres ; les **toucher** ouvre l'écran de combat (les monstres proches se joignent au combat, 3 au plus).
-- **Au tour par tour avec jauge** : chaque combattant agit quand sa jauge est pleine ; pendant que tu choisis, le temps s'arrête.
-- Actions : **⚔️ Attaquer** (l'épée frappe plus fort qu'à mains nues), **💥 Techniques** (Coup puissant 4 ⚡, Balayage 6 ⚡ sur tous), **🍞 Objets** (manger), **🛡️ Se défendre** (dégâts divisés par deux jusqu'à ton prochain tour), **💨 Fuir** (pas toujours possible).
-- Victoire : XP et butin. Défaite : réveil à la clinique (frais de Hailey).
-- **À plusieurs** : si un autre joueur se bat tout près, un bouton **⚔️ Rejoindre le combat** apparaît. Jusqu'à 4 héros par combat ; chacun reçoit son XP et son butin.
+## 5 quater. Combat
+- On voit les monstres ; les **toucher** ouvre le combat (3 monstres au plus).
+- **Tour par tour avec jauge** : chacun agit quand sa jauge est pleine ; le temps s'arrête pendant ton choix.
+- Actions : **⚔️ Attaquer**, **💥 Techniques** (Coup puissant 4 ⚡, Balayage 6 ⚡), **🍞 Objets**, **🛡️ Se défendre**, **💨 Fuir**.
+- Victoire : XP et butin. Défaite : réveil à la clinique.
+- **À plusieurs** : « ⚔️ Rejoindre le combat » près d'un autre joueur, 4 héros au plus.
 
 ## 6. Petits tas à creuser
-- Partout sur la carte, **une vingtaine de petits tas par zone**, placés au hasard. On peut marcher dessus.
-- Une fois **la pelle** obtenue, on les creuse. Ils **reviennent chaque jour, à de nouvelles places**. Toutes les zones extérieures en ont, sauf la gare et le centre-ville.
-- On y trouve : **rien** (10 %), des **pierres** (30 %), du **bois** (25 %), un **champignon** de saison (20 %), un **os** (15 %). Creuser coûte 1 ⚡. Liste et répartition évolueront.
+- Sur **ta ferme, en forêt, à la carrière et dans le dédale profond** ; ils reviennent chaque jour à de nouvelles places. Il faut la pelle (1 ⚡).
+- On y trouve : rien (10 %), des pierres (30 %), du bois (25 %), un champignon de saison (20 %), un **os** (15 %).
 
 ## 7. La ferme
-- **Tente** (dans le sac au départ) : à déployer à côté de la cabane, pour dormir les premières nuits.
-- **Journal** : dans le menu ☰ (onglet 📓 Journal) ou sur la table de la cabane. Il garde les 200 dernières activités et s'ouvre par onglets : activités, quêtes en cours, liens, histoire. Il se rouvre sur le dernier onglet choisi.
-- **Cabane** : à retaper (40 bois + 15 pierres), puis à **agrandir** (80 bois + 30 pierres, marteau en main devant la cabane) : l'intérieur devient bien plus grand.
-- **Lit** : plan chez Harry (80 $), à fabriquer (50 bois + 10 pierres) puis à installer dans la cabane ; avant, on dort sous la tente.
-- **Grange** : à rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.
-- **Champ** : le lendemain du jour où l'on trouve la pelle, un **courrier** arrive (boîte aux lettres) avec **20 graines de blé**. À la pelle, on bêche des **carrés** sur l'herbe libre de la ferme ; on choisit les graines dans le sac et on **glisse** sur les carrés pour tout semer. Le **blé pousse en 1 jour** ; le lendemain, à la **faucille**, toucher un épi mûr récolte **tout le champ d'un coup**, sans bouger. Chaque carré donne 2 blés et 3 **pailles** (1 $ pièce).
-- **Coffre** : rangement (80 bois + 20 pierres), plan acheté chez Harry (60 $).
-- **Vendre** : à l'**étal**, sur la place du panneau (façon Hay Day). 10 objets en vente au plus au début. On règle soi-même le prix à l'unité (de la moitié au double du prix de base) : moins c'est cher, plus ça part vite ; plus c'est cher, plus il faut être patient (le délai exact n'est pas affiché et varie un peu au hasard). Dans la fenêtre de l'étal : ton sac à gauche, tes étalages (caisses) à droite ; choisis un objet puis touche une caisse vide pour régler la quantité et le prix. **L'argent n'arrive pas tout de suite** : la nuit, le **coursier de nuit** fait sa tournée et t'apporte ce que tu as vendu ; en dormant, l'écran de nuit montre le total et le détail des ventes. Les habitants y vendent aussi quelques objets chaque jour, assez cher (onglet « 🛒 Les habitants vendent »). La première fois, Suzie te montre comment faire.
-- **Animaux** : poule, lapin, cochon, mouton, chien et chat (marchand d'animaux du centre-ville).
+- **Tente** (dans le sac au départ) : à déployer à côté de la cabane pour les premières nuits.
+- **Journal** : menu ☰ (📓) ou table de la cabane ; onglets activités, quêtes, liens, histoire.
+- **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres) : l'intérieur devient plus grand ⏳ (l'extérieur ne change pas encore).
+- **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
+- **Grange** : rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.
+- **Champ** : le lendemain de la pelle, un **courrier** apporte **20 graines de blé**. On bêche des carrés à la pelle, on choisit les graines et on glisse pour semer.
+  - **Blé** : pousse en 1 jour ; 2 blés et 3 pailles par carré ; la faucille récolte tout le champ d'un coup.
+  - **Maïs, carotte, foin** : graines au magasin général ; ils poussent en quelques minutes.
+- **Animaux** (marchand d'animaux) : poule (œufs), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
 
-## 8. Fabriquer et cuisiner
-- Plus de feu de camp (20/11) : on cuisine au chaudron. **Dès le jour 2**, Remy (au restaurant) te donne le plan du chaudron (10 pierres + 5 bois) : une confiture (4 baies ou 3 mûres) rend 45 ⚡, presque la moitié d'une journée.
-- **Chaudron** (20 pierres + 10 bois) : Remy, le cuistot, en offre le plan une fois son four réparé. On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on fait cuire (quelques secondes) et on découvre le plat — façon Breath of the Wild. Baies ou mûres → confiture. Chaque plat découvert s'ajoute au menu → 📜 Recettes.
-- **Établi** de la cabane : objets.
-- Les recettes se débloquent **selon le niveau**.
-- **Métiers** (10 niveaux chacun) : Forgeron, Alchimiste, Couturier, Joaillier, Cuisinier, Charpentier ; on gagne de l'XP de métier en fabriquant.
+## 8. Vendre
+- **L'étal** (place du panneau, façon Hay Day) : tout finit par se vendre ; **le prix ne décide que du délai** (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante. 10 objets en vente à la fois au début.
+- L'argent arrive **la nuit**, avec Franck. Les habitants y vendent aussi quelques objets, assez cher.
+- Les **marchands** du centre-ville rachètent tout de suite ce qui correspond à leur commerce, à **20 %** du prix. Il n'y a plus de décharge.
 
-## 9. Pêche
-- La **station balnéaire** devient la **cabane du pêcheur** (la fête foraine reste à côté) : y vivent **Rouky**, un vieux monsieur, et son chien **Rox**. Le jour, Rouky dort à côté de sa cabane ; le soir, il est chez lui.
-- En allant le voir, une **quête principale** se débloque : trouver un **os** (dans les petits tas, § 6) et le donner à Rox ; Rouky donne alors une **canne à pêche sommaire** : plus lente, elle attrape moins de poissons ; elle sera améliorable.
-- 12 poissons à découvrir (📜 → Poissons) : à l'étang de la ferme, en mer et au lac gelé de la montagne. Avec la canne sommaire, les poissons rares (thon, pieuvre, lotte bleue) ne mordent pas.
+## 9. Fabriquer et cuisiner
+- **Chaudron** : dès le jour 2, Remy (restaurant) donne le plan (10 pierres + 5 bois). On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on découvre le plat (façon Breath of the Wild). 4 baies ou 3 mûres → confiture (+45 ⚡) ; avec 1 sucre → confiture sucrée (+60 ⚡). Chaque plat découvert va dans 📜 Recettes.
+- **Établi** de la cabane : objets. Les recettes se débloquent selon le niveau ; au niveau 3, un courrier annonce le patron de la tisane (magasin général).
+- **Métiers** (10 niveaux) : Forgeron, Alchimiste, Couturier, Joaillier, Cuisinier, Charpentier.
 
-## 10. Niveaux et expérience
-- **XP** : 1 par arbre, caillou, fleur ou champignon (2 par gros rocher) ; 5 par objet fabriqué ou plat ; 30 par quête du jour 💡 ; 40 par quête secondaire ; 100 par quête principale (+10 par étape) 💡.
-- **Niveaux 1 à 10** (niveau 10 à 2079 XP ; les derniers niveaux grimpent moins vite). La forêt est barrée par un **énorme arbre tombé** (il faut le niveau 3 de bûcheron), la caverne s'ouvre au **niveau 5** (⏳ quête qui l'ouvre).
+## 10. Pêche
+- À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Aller le voir lance « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
+- 12 poissons (📜 → Poissons) : étang de la ferme, mer, lac gelé de la montagne.
 
-## 11. Habitants et amitié
-- On gagne de l'amitié en **parlant** (une seule discussion par jour et par habitant, sauf quête spéciale) et en **offrant** des objets (une fois par jour). 10 cœurs maximum ; chaque palier dévoile un peu de leur vie.
-- Leurs **goûts** se découvrent en offrant (📜 → Liens).
-- Habitants : **Myst**, **Luna**, **Franck**, **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forgeron), **Ed** (saloon), **Suzie**, **Jade**, **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme) ; **Rouky** et **Rox** (cabane du pêcheur).
+## 11. Niveaux et expérience
+- **XP** : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 30 par quête du jour 💡 ; 40 par quête secondaire ; 100 par quête principale (+10 par étape) 💡 ; la fête d'accueil 40.
+- **Niveaux 1 à 10** : 10, 100, 350, 580, 1 000, 1 500, 2 250, 3 250, 4 550, **6 300 XP**. Repères pour un joueur moyen : niveau 2 le 1er soir, 3 au 4e jour, 5 vers le 13e, **10 vers le 100e jour** (25/11).
+- Au niveau 5 : la lettre de Golgolas et celle de Simplet. La caverne ⏳ s'ouvrira par une quête. Ce que débloquent les autres niveaux reste à décider ⏳.
 
-## 12. Quêtes
-- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle), « Ghostbuster » (l'esprit de la ferme) ; « Le premier champ » (courrier des graines → bêcher → semer → récolter) ; « La canne de Rouky » (elle apparaît quand on va le voir : os pour Rox → canne à pêche). « Le premier étal » (Suzie, à l'étal de la place, apprend à vendre et donne un bois pour essayer) ; « La cuisine du chef » (le plan du chaudron de Remy, le fabriquer, le poser, y cuire des baies ou des mûres).
-- **Secondaires** : elles apparaissent quand la cabane est retapée. Les premières : **Agrandir la cabane**, **Un vrai lit**, **Un coffre pour ranger** (plans chez Harry), **Aider Franck à sortir**.
-- **Du jour** : au panneau d'affichage du centre-ville.
-- **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »), et une au panneau.
+## 12. Habitants et amitié
+- On gagne de l'amitié en **parlant** (une discussion par jour, sauf quête) et en **offrant** (une fois par jour). 10 cœurs ; chaque palier dévoile un peu de leur vie. Les goûts se découvrent en offrant (📜 → Liens).
+- **Myst** : grand, long manteau noir, renfermé et timide, peu sûr de lui ; on l'entend dire qu'il a été abandonné petit. Il cherche du travail mais son allure effraie les patrons. Il aime les animaux. **À 5 cœurs**, il parle de son rêve : la quête « Le cabinet de Myst » demande de bâtir le **cabinet vétérinaire** sur le terrain réservé du centre-ville.
+- Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
 
-## 13. La région
-Du sud au nord sur l'axe central : **zone résidentielle** → **rond-point** (fontaine ; le ranch à l'est, le centre-ville à l'ouest) → **place du panneau** → **ferme principale** (où l'on s'installe toujours au début, plus de choix) → **carrière**. La forêt est à l'est de la ferme principale et la ferme de l'Ouest à l'ouest, toutes deux par le chemin du milieu. À l'est de la place, une **longue route** mène à la montagne. Au sud du rond-point, la zone résidentielle, puis le ranch ; à l'est du ranch, la fête foraine. Une route relie le centre-ville au rond-point, une autre descend du centre-ville jusqu'à la cabane du pêcheur, tout en bas ; le port ne s'atteint que par la cabane du pêcheur, à son est. La carte de la région (🗺️) montre tout cela.
-Trois autres fermes à l'ouest : la **ferme du Sud-Ouest** (à l'ouest de la place), la **ferme de l'Ouest** (à l'ouest de la ferme principale) et la **ferme du Nord-Ouest** (au-dessus, à l'ouest de la carrière). Elles n'ont ni cabane ni grange mais des **tas de planches** : la cabane coûte le double (80 bois + 30 pierres), la grange le prix normal.
-**Place du panneau** : le grand panneau (calendrier) donne la météo du jour et des 3 jours suivants et les événements à venir (début de saison, dernier jour de la fête, week-ends) ; l'**étal** de vente est juste à côté.
-Gare (ouest) · centre-ville (entouré par la rivière, ponts vers la gare, le rond-point et la plage) · les 4 fermes et la place du panneau (nord) · rond-point et fontaine (centre) · zone résidentielle (au sud de la fontaine) · ranch du Maire · fête foraine (au sud du ranch, une seule entrée ; ouverte à partir du dernier jour du premier mois) · **cabane du pêcheur** (à la place de la station balnéaire, au sud du centre-ville) · zone portuaire (sud-est ; reliée au ranch, à la plage par le quai et à la montagne par la route de l'est) · forêt (nord-est, labyrinthe qui change à chaque saison) · montagne (est ; par la zone résidentielle ou par la route de l'est depuis le port) · caverne sombre.
-- ⏳ **Diligence** : débloquée au niveau 10, un arrêt à chaque carrefour.
+## 13. Quêtes
+- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « La cuisine du chef » · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas ».
+- **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 120 bois + 60 pierres 💡, puis l'annoncer à Myst).
+- **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
 
-## Golgolas et le centre de l'elfe
-- Au **niveau 5**, une lettre arrive dans la **boîte aux lettres de la ferme** (drapeau rouge). La lire ouvre le passage barré au **sud de la gare**.
-- Dans la clairière : casser la **météorite** à la pioche (5000 coups, 1 pierre tous les 10 coups, énergie normale).
-- Puis apporter à Golgolas, pour le **centre niveau 1** : 500 bois, 500 pierres, 200 champignons (dons en plusieurs fois). Récompense : **piles de 15 objets**.
+## 14. La région
+- **Axe central, du nord au sud** : carrière → ferme principale → place du panneau → rond-point (place de la cavalerie, fontaine au cheval) → zone résidentielle → ranch du Maire.
+- **À l'est du ranch : la fête foraine** (entrée à l'ouest, ouverte à partir du dernier jour du premier mois).
+- **À l'ouest** : la ferme du Sud-Ouest (à l'ouest de la place), la ferme de l'Ouest (à l'ouest de la ferme principale), la ferme du Nord-Ouest (à l'ouest de la carrière). Elles ont des **tas de planches** : la cabane y coûte 80 bois + 30 pierres, la grange le prix normal.
+- **Est** : la forêt (à l'est de la ferme principale, labyrinthe qui change à chaque saison), la longue route vers la montagne (depuis la place), la caverne sombre.
+- **Centre-ville** (à l'ouest du rond-point, entouré par la rivière) : gare à l'ouest ; route vers le rond-point ; route vers la cabane du pêcheur au sud ; la zone portuaire ne s'atteint que par la cabane du pêcheur.
+- **Place du panneau** : calendrier (météo du jour et des 3 suivants, événements) et l'étal.
+- **Diligence** : à l'arrêt place de la cavalerie ; ⏳ débloquée au niveau 10, un arrêt à chaque carrefour.
 
-## La fête d'accueil (le premier soir)
-À 18 h, le premier soir, le Maire t'attend à son **ranch, à l'est du rond-point** (sors de la ferme par le sud, traverse la place). Tant que tu n'y es pas allé, tu ne peux aller que dans sa direction, et tu ne peux pas dormir. À minuit, s'il ne t'a pas vu, il vient te chercher.
-Au ranch : une banderole à ton nom, tous les habitants, un buffet et un petit concert. **Le temps s'arrête** pendant la fête et repart dès que tu quittes le ranch. Aux tables, tu peux manger (énergie) et emporter **3 plats au plus**. Certains habitants jouent au **chifoumi** : gagne, et ils t'offrent un petit cadeau.
+## 15. Le centre-ville
+Magasin général (graines, manteau), halle du marché, forge d'Igor, charpentier (Harry), marchand d'animaux, boulangerie, boucherie, poissonnerie, magasin d'amélioration, restaurant de Remy, bureau du shérif (Jojo), **saloon Baloon** d'Ed et le **terrain réservé au cabinet vétérinaire** (au sud-est, à côté du restaurant).
+- **Saloon Baloon** : Ed sert limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡) et coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 min). Le soir (20 h – 23 h 30, sauf le dimanche), **black jack** avec Franck : 5 $ la partie en 5 manches, 10 $ si tu gagnes plus de manches. La cuisine du fond est fermée ⏳.
+- **Clinique** : salle d'attente et bureau de Hailey.
 
-## Le saloon d'Ed
-Au saloon : le bar (Ed), la scène, des tables, et la **table de jeu**. Le soir (20 h – 23 h 30, sauf le dimanche), **Franck** y joue souvent : propose-lui une partie de **black jack** (5 $ la partie, en 5 manches ; gagne plus de manches que lui et tu remportes 10 $). La cuisine d'Ed, au fond, est fermée pour l'instant.
+## 16. La fête d'accueil (le premier soir)
+À 18 h, le Maire t'attend à son ranch. Tant que tu n'y es pas allé, tu ne peux aller que dans sa direction ni dormir ; à minuit il vient te chercher. Au ranch : banderole, buffet (3 plats à emporter), concert, **chifoumi** pour de petits cadeaux. Le temps s'arrête pendant la fête.
 
-## La clinique
-Deux pièces : la salle d'attente à gauche, le bureau de Hailey à droite (avec les lits).
+## 17. Jade et Bynou
+Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat : 2 sucres, une fois par jour.
 
-## Jade et Bynou (24/11)
-- Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat (bouton d'action) : elle te donne 2 sucres, une fois par jour.
-- Au chaudron : 4 baies (ou 3 mûres) + 1 sucre = une confiture sucrée, +60 ⚡.
-
-## Installer Farmwest sur Android (24/11)
-- Ouvre https://yvanngn.github.io/farmwest/ dans Chrome, puis touche « 📲 Installer Farmwest » sur l'écran titre (ou menu ⋮ → « Installer l'application »).
-- L'icône Farmwest apparaît sur l'écran d'accueil : le jeu s'ouvre en plein écran et en paysage, et se lance même sans réseau.
-
-## Saloon Baloon et Jojo (25/11)
-- Parle à Ed au comptoir → « Qu’est-ce que tu sers ? » : limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡), coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 minutes).
-- Franck, le coursier de nuit, t'apporte chaque nuit l'argent de tes ventes à l'étal ; le soir, il joue au black jack au saloon.
-- Jojo, le shérif, se tient devant son bureau, au sud-ouest du centre-ville.
-
-## Outils (25/11)
-- Plus besoin de choisir l'outil : le bouton ✋ prend tout seul le bon (hache, pioche, marteau, pelle, faucille, canne, épée) selon ce que tu vises. Son icône montre l'outil qu'il va prendre.
-- Tiens une graine, un plat ou un objet à poser pour l'utiliser. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main.
-
-## L'étal (25/11)
-- Tout finit par se vendre. Choisis le prix : pas cher, c'est vendu vite et la caisse se libère ; cher, la caisse reste prise plus longtemps mais ça rapporte plus.
-- Repères (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante.
-- L'argent arrive la nuit, avec Franck, le coursier. Les marchands du centre-ville rachètent aussi, tout de suite, mais seulement 20 % du prix. Il n'y a plus de décharge.
-
-## Barre rapide (25/11)
-- En mode outil automatique, la barre du bas montre les objets que tu choisis : dans le sac, touche « ☆ Barre rapide » sur un objet (8 au plus).
-- Un plat se mange d'un toucher ; une graine ou un objet à poser se prend en main (retouche pour le reposer). « ＋ » ouvre le sac.
-
-## Arbres et tas (25/11)
-- Les arbres du centre-ville et du ranch, et les palmiers de la plage, se coupent à la hache ; ils repoussent à chaque saison. Un palmier donne parfois une noix de coco 🥥.
-- Les petits tas à creuser (pelle) : seulement sur ta ferme, en forêt, à la carrière et dans la caverne profonde.
-- Au niveau 3, un courrier t'annonce le patron de la tisane, en vente au magasin général.
+## 18. Golgolas et le centre de l'elfe
+- Au **niveau 5**, une lettre (boîte aux lettres de la ferme) ouvre le passage au **sud de la gare**.
+- Casser la **météorite** (5 000 coups, 1 pierre tous les 10 coups), puis apporter 500 bois, 500 pierres, 200 champignons pour le **centre niveau 1** : **piles de 15 objets**.

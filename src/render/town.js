@@ -17,7 +17,7 @@ const T = CFG.T;
 // Lampadaires allumés la nuit (px du village).
 export const TOWN_LIGHTS = TOWN_LAMPS.map(([x, y]) => ({ x: x * T + 8, y: y * T - 6, r: 40 }));
 
-export function buildTown(season) {
+export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vétérinaire de Myst construit
   const L = LAYOUTS.town, H = L.length, W = L[0].length;
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d'), r = rng(31 + season);
@@ -186,6 +186,17 @@ export function buildTown(season) {
     R(ux + uw - 10, uy + 36, 8, 6, '#3a5a7a'); R(ux + uw - 9, uy + 37, 6, 2, '#6aa0c8');
   });
 
+  // 25/11 : terrain réservé au cabinet vétérinaire de Myst (TOWN_B.P) ; une fois bâti (quête à 5 cœurs), une boutique western
+  if (vet) shop(TOWN_B.P.x, TOWN_B.P.y, 4, '#2f6a6a', '#4a9a90', 'VÉTÉRINAIRE', (ux, uy, uw) => {
+    for (const [px, py] of [[4, 34], [9, 31], [14, 34]]) { R(ux + px, uy + py, 3, 3, '#f4ead2'); R(ux + px - 2, uy + py - 3, 2, 2, '#f4ead2'); R(ux + px + 3, uy + py - 3, 2, 2, '#f4ead2'); }   // empreintes de pattes
+    R(ux + uw - 14, uy + 34, 12, 8, '#a8774a'); R(ux + uw - 13, uy + 35, 10, 3, '#5a9ad0');   // gamelle d'eau
+  });
+  else { const lx = TOWN_B.P.x * T, ly = TOWN_B.P.y * T, lw = TOWN_B.P.w * T, lh = TOWN_B.P.h * T;
+    R(lx + 2, ly + 4, lw - 4, lh - 6, '#b8925a'); for (let k = 0; k < 14; k++) R(lx + 4 + ((k * 23) % (lw - 10)), ly + 8 + ((k * 13) % (lh - 14)), 2, 1, '#9a7448');   // terre battue
+    for (let k = 0; k <= lw; k += 8) { R(lx + k - 1, ly + 2, 2, 8, '#6a4426'); R(lx + k - 1, ly + lh - 8, 2, 8, '#6a4426'); }   // piquets
+    R(lx, ly + 4, lw, 2, '#8a5a32'); R(lx, ly + lh - 6, lw, 2, '#8a5a32');   // cordes
+    R(lx + lw / 2 - 1, ly + lh - 22, 2, 16, '#5b3a22'); signBoard(R, lx + lw / 2, ly + lh - 30, 'À BÂTIR');   // panneau
+  }
   // saloon d'Ed (x9-12, y13-15) : grande fausse façade, balcon, portes battantes, tonneau et chope
   western(TOWN_B.R.x, TOWN_B.R.y, 4, '#7a2a3a', '#a8453a', 'SALOON', (ux, uy, uw, top) => {
     // balcon de l'étage avec garde-corps
