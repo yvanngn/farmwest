@@ -8,11 +8,21 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    services:
+      postgres:   # base de test pour le serveur de jeu
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test, POSTGRES_DB: farmwest_test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm test
+      - name: Tests du serveur de jeu
+        working-directory: server
+        env: { DATABASE_URL: 'postgres://postgres:test@localhost:5432/farmwest_test' }
+        run: npm ci --no-audit --no-fund && npm test
       - run: node tools/build-index.mjs
       - name: Copie sur le VPS
         env:
@@ -28,3 +38,10 @@ jobs:
           rsync -az --delete -e "ssh -i ~/deploy_key" \
             index.html manifest.webmanifest sw.js css src assets icons \
             deploy@"$HOST":/var/www/zedtk/farmwest/
+      - name: Serveur de jeu (WebSocket + PostgreSQL)
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if ! ssh -i ~/deploy_key deploy@"$HOST" test -d /srv/farmwest-server; then echo "::warning::Serveur de jeu pas encore installé sur le VPS (deploy/setup-server.sh) : seul le site est mis à jour."; exit 0; fi
+          rsync -az --delete --exclude node_modules --exclude test -e "ssh -i ~/deploy_key" server/ deploy@"$HOST":/srv/farmwest-server/
+          ssh -i ~/deploy_key deploy@"$HOST" "cd /srv/farmwest-server && npm ci --omit=dev --no-audit --no-fund && sudo /usr/bin/systemctl restart farmwest && sleep 2 && systemctl is-active farmwest"

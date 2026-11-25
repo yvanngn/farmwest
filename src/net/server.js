@@ -1,0 +1,66 @@
+// 25/11/2026 : connexion au serveur de jeu Farmwest (WebSocket, sur le VPS) — remplace Supabase.
+// Une seule connexion par joueur : demandes (req → réponse), salon de la partie (présence + évènements diffusés).
+// Le joueur est reconnu par un jeton secret gardé dans le navigateur (ferme_jeton) : pas de compte à créer.
+import { CFG } from '../config.js';
+
+export const TOKEN_KEY = 'ferme_jeton';
+// Adresse du serveur : à côté du jeu (https://zedtk.com/farmwest/ → wss://zedtk.com/farmwest/ws).
+export function serverUrl(loc = globalThis.location) {
+  if (CFG.SERVER_URL) return CFG.SERVER_URL;
+  if (!loc || !/^https?:$/.test(loc.protocol)) return null;
+  const u = new URL('ws', loc.href); u.protocol = loc.protocol === 'https:' ? 'wss:' : 'ws:'; u.search = ''; u.hash = '';
+  return u.href;
+}
+export function deviceToken(storage) {
+  let t = null; try { t = storage && storage.getItem(TOKEN_KEY); } catch { /* rien */ }
+  if (!t) { const b = new Uint8Array(24); (globalThis.crypto || {}).getRandomValues?.(b); t = Array.from(b, x => x.toString(16).padStart(2, '0')).join('') || String(Math.random()).slice(2) + Date.now(); try { storage && storage.setItem(TOKEN_KEY, t); } catch { /* rien */ } }
+  return t;
+}
+
+// Client : api.req(fn, args) → Promise ; api.joinRoom(game, meta) ; api.meta(meta) ; api.bc(ev, p) ; api.on(type, cb).
+export function createApi(url, { WS = globalThis.WebSocket, timeout = 8000 } = {}) {
+  let ws = null, seq = 0, ready = null, room = null, lastMeta = null;
+  const wait = new Map(), handlers = {};
+  const emit = (t, ...a) => (handlers[t] || []).forEach(f => f(...a));
+  function open() {
+    if (ready) return ready;
+    ready = new Promise((res, rej) => {
+      let s; try { s = new WS(url); } catch (e) { ready = null; return rej(e); }
+      const to = setTimeout(() => { try { s.close(); } catch { /* rien */ } }, timeout);
+      s.onopen = () => { clearTimeout(to); ws = s; res(s); };
+      s.onerror = () => {};
+      s.onclose = () => { clearTimeout(to); const was = ws === s; ws = null; ready = null; for (const [, w] of wait) w.rej(new Error('Connexion au serveur perdue')); wait.clear(); if (was) { emit('close'); setTimeout(reconnect, 2000); } else rej(new Error('Serveur injoignable')); };
+      s.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; }
+        if (m.t === 'res') { const w = wait.get(m.id); if (!w) return; wait.delete(m.id); m.ok ? w.res(m.data) : w.rej(new Error(m.error || 'Erreur')); }
+        else emit(m.t, m); };
+    });
+    return ready;
+  }
+  async function reconnect() {   // le téléphone a coupé la connexion : on la rétablit, on se ré-identifie, on revient dans le salon
+    try { await api.hello(api.token); if (room) send({ t: 'room', game: room, meta: lastMeta }); emit('reconnect'); } catch { setTimeout(reconnect, 5000); }
+  }
+  const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
+  const api = {
+    uid: null, token: null,
+    async req(fn, args = {}) {
+      await open(); const id = ++seq;
+      return new Promise((res, rej) => { wait.set(id, { res, rej }); send({ t: 'req', id, fn, args }); setTimeout(() => { if (wait.delete(id)) rej(new Error('Le serveur ne répond pas')); }, timeout); });
+    },
+    async hello(token) { api.token = token; const r = await api.req('hello', { token }); api.uid = r.uid; return r.uid; },
+    joinRoom(game, meta) { room = game; lastMeta = meta; send({ t: 'room', game, meta }); },
+    meta(meta) { lastMeta = meta; send({ t: 'meta', meta }); },
+    bc(ev, p) { send({ t: 'bc', ev, p }); },
+    on(t, f) { (handlers[t] ||= []).push(f); },
+    close() { room = null; const s = ws; ws = null; ready = null; if (s) { s.onclose = null; s.close(); } },
+    get connected() { return !!ws; }
+  };
+  return api;
+}
+
+// Démarrage : connexion + identification. Renvoie { sb, uid, status } (sb : le client, nom gardé pour main.js).
+export async function initServer({ storage = globalThis.localStorage, url = serverUrl() } = {}) {
+  if (!url) return { sb: null, uid: null, status: 'Mode hors ligne (sauvegarde sur cet appareil).' };
+  try { const api = createApi(url); const uid = await api.hello(deviceToken(storage)); return { sb: api, uid, status: 'Connecté ✔' }; }
+  catch (err) { return { sb: null, uid: null, status: 'Serveur injoignable : sauvegarde sur cet appareil (' + err.message + ')' }; }
+}
+export async function upsertProfile(api, uid, S) { if (api) await api.req('profile', { name: S.name, look: S.look }).catch(() => {}); }

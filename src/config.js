@@ -1,9 +1,8 @@
-// Configuration globale du moteur. Seul fichier à modifier pour brancher Supabase.
+// Configuration globale du moteur.
 export const CFG = {
-  SUPABASE_URL: 'https://hhyudxnkuoxzrkfkjipn.supabase.co',
-  SUPABASE_KEY: 'sb_publishable_buAHqM4Mu-XuRKMM8uJaNQ_PYZhJZ23',   // clé publique (faite pour être dans le jeu)
-  TABLE: 'ferme_',           // préfixe des tables (le projet Supabase contient d'autres jeux)
-  WORLD: 'monde-principal',  // nom du canal multijoueur
+  SERVER_URL: '',            // 25/11 : serveur de jeu (WebSocket). Vide = à côté du jeu (https://zedtk.com/farmwest/ → wss://zedtk.com/farmwest/ws)
+  TABLE: 'ferme_',           // préfixe des tables (base du serveur de jeu)
+  WORLD: 'monde-principal',  // salon multijoueur par défaut (sinon : l'id de la partie)
   T: 16,                     // taille d'une tuile (px)
   W: 48, H: 36,              // taille de la carte (tuiles)
   AUTOSAVE_MS: 30000,        // sauvegarde auto

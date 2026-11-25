@@ -21,5 +21,13 @@ Ensuite, chaque `git push` sur main lance les tests puis copie le jeu sur le VPS
 
 Le dépôt peut passer en privé : le VPS n'a pas besoin d'accéder à GitHub, c'est GitHub qui envoie les fichiers.
 
-## 5. Étape suivante
-Serveur de jeu Node.js (WebSocket) + PostgreSQL (déjà installé, base `farmwest`, identifiants dans `/etc/farmwest/env`, sauvegarde chaque nuit dans `/var/backups/farmwest`), puis passage du multijoueur de Supabase au serveur.
+## 5. Serveur de jeu (WebSocket + PostgreSQL)
+Le code est dans `server/` (Node.js : `server.js`, `db.js`, `schema.sql`). Une seule fois, sur le VPS :
+
+    scp -i ~/.ssh/farmwest deploy/setup-server.sh ubuntu@IP_DU_VPS:~/
+    ssh -i ~/.ssh/farmwest ubuntu@IP_DU_VPS "sudo bash ~/setup-server.sh"
+
+Ensuite chaque `git push` met à jour le site ET le serveur de jeu (tests du serveur avec une vraie base dans GitHub, copie dans `/srv/farmwest-server`, `npm ci`, redémarrage du service `farmwest`). Les tables sont créées toutes seules au démarrage.
+- Messages du serveur : `sudo journalctl -u farmwest -f` · état : `systemctl status farmwest`
+- Base : `farmwest` (identifiants dans `/etc/farmwest/env`), sauvegarde chaque nuit dans `/var/backups/farmwest`.
+- Le jeu se connecte tout seul à `wss://zedtk.com/farmwest/ws` ; ailleurs (GitHub Pages, fichier local) il joue hors ligne, avec la sauvegarde de l'appareil.

@@ -1,0 +1,76 @@
+// Farmwest — serveur de jeu (25/11/2026) : une connexion WebSocket par joueur, sur /farmwest/ws (Nginx la transmet ici).
+// Messages JSON :
+//   → { t: 'req', id, fn, args }      ← { t: 'res', id, ok, data | error }      (demandes : parties, sauvegarde, marché…)
+//   → { t: 'room', game, meta }       rejoindre le salon de sa partie (multijoueur) ; meta = nom, apparence, ferme…
+//   → { t: 'meta', meta }             mettre à jour sa présence
+//   → { t: 'bc', ev, p }              diffuser un évènement aux autres joueurs du salon (positions, combats, rocher)
+//   ← { t: 'bc', ev, p }   ← { t: 'presence', state: { uid: [meta] } }
+import { WebSocketServer } from 'ws';
+import { createDb, GameError } from './db.js';
+
+const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
+const BC_EVENTS = new Set(['pos', 'battle', 'battleJoin', 'battleAct', 'rock']);   // évènements relayés entre joueurs
+
+export function createServer({ db, port = PORT, host = HOST, log = console.log }) {
+  const rooms = new Map();   // id de partie → Set de connexions
+  const wss = new WebSocketServer({ port, host, maxPayload: 4 * 1024 * 1024 });
+  const send = (ws, m) => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
+  function presence(room) {
+    const set = rooms.get(room); if (!set) return;
+    const state = {}; for (const c of set) if (c.uid) state[c.uid] = [c.meta || {}];
+    for (const c of set) send(c, { t: 'presence', state });
+  }
+  function leave(ws) {
+    const r = ws.room; if (!r) return; const set = rooms.get(r); ws.room = null;
+    if (set) { set.delete(ws); if (!set.size) rooms.delete(r); else presence(r); }
+  }
+  const FN = {
+    hello: async (ws, a) => { ws.uid = await db.hello(a.token); return { uid: ws.uid }; },
+    profile: (ws, a) => db.profile(ws.uid, a),
+    create_game: (ws, a) => db.createGame(ws.uid, a),
+    join_game: (ws, a) => db.joinGame(ws.uid, a),
+    my_games: ws => db.myGames(ws.uid),
+    delete_game: (ws, a) => db.deleteGame(ws.uid, a),
+    save_read: (ws, a) => db.saveRead(ws.uid, a),
+    save_write: (ws, a) => db.saveWrite(ws.uid, a),
+    market_list: () => db.marketList(),
+    market_mine: ws => db.marketMine(ws.uid),
+    market_sell: (ws, a) => db.marketSell(ws.uid, a),
+    market_buy: (ws, a) => db.marketBuy(ws.uid, a),
+    market_cancel: (ws, a) => db.marketCancel(ws.uid, a),
+    market_claim: ws => db.marketClaim(ws.uid)
+  };
+  wss.on('connection', ws => {
+    ws.isAlive = true; ws.on('pong', () => { ws.isAlive = true; });
+    ws.on('message', async raw => {
+      let m; try { m = JSON.parse(raw); } catch { return; }
+      if (m.t === 'req') {
+        const f = FN[m.fn];
+        if (!f) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Fonction inconnue' });
+        if (m.fn !== 'hello' && !ws.uid) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Connexion requise' });
+        try { send(ws, { t: 'res', id: m.id, ok: true, data: await f(ws, m.args || {}) }); }
+        catch (e) { if (!(e instanceof GameError)) log('erreur', m.fn, e.message); send(ws, { t: 'res', id: m.id, ok: false, error: e instanceof GameError ? e.message : 'Erreur du serveur' }); }
+      } else if (m.t === 'room' && ws.uid) {
+        if (!(await db.member(m.game, ws.uid))) return send(ws, { t: 'err', error: 'Pas membre de cette partie' });
+        leave(ws); ws.room = m.game; ws.meta = m.meta || {};
+        if (!rooms.has(ws.room)) rooms.set(ws.room, new Set());
+        rooms.get(ws.room).add(ws); presence(ws.room);
+      } else if (m.t === 'meta' && ws.room) { ws.meta = m.meta || {}; presence(ws.room); }
+      else if (m.t === 'bc' && ws.room && BC_EVENTS.has(m.ev)) {
+        const msg = JSON.stringify({ t: 'bc', ev: m.ev, p: m.p });
+        for (const c of rooms.get(ws.room) || []) if (c !== ws && c.readyState === 1) c.send(msg);
+      }
+    });
+    ws.on('close', () => leave(ws));
+  });
+  const beat = setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); } }, 30000);   // connexions mortes (téléphone en veille)
+  wss.on('close', () => clearInterval(beat));
+  return { wss, rooms, close: () => new Promise(r => wss.close(r)) };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const db = createDb(process.env.DATABASE_URL);
+  await db.migrate();
+  createServer({ db });
+  console.log(`Farmwest : serveur de jeu sur ${HOST}:${PORT}`);
+}

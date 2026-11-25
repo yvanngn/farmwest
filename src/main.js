@@ -82,8 +82,8 @@ import { rainBoost } from './systems/farming.js';
 import { spawnEnemies, updateEnemies } from './systems/combat.js';
 import { registerNPC, talk, gift } from './systems/social.js';
 import { add } from './systems/inventory.js';
-import { initSupabase, upsertProfile } from './net/supabase.js';
-import { createSaveManager, localAdapter, supabaseAdapter, localKey } from './net/save.js';
+import { initServer, upsertProfile } from './net/server.js';   // 25/11 : serveur de jeu (VPS) à la place de Supabase
+import { createSaveManager, localAdapter, serverAdapter, localKey } from './net/save.js';
 import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
@@ -188,7 +188,7 @@ async function startPicked(name) {
 function openGame(gm) {
   game = gm;
   const adapters = store ? [localAdapter(store, localKey(gm.id))] : [];
-  if (net.sb && !gm.offline) adapters.push(supabaseAdapter(net.sb, net.uid, gm.id));
+  if (net.sb && !gm.offline) adapters.push(serverAdapter(net.sb, gm.id));
   saver = createSaveManager({ adapters, getState: () => g.S, canSave: () => started });
   if (store) { unburyGame(store, gm.id); games = mergeGames(upsertIndex(store, gm), games); }   // (une partie rejointe de nouveau réapparaît)
 }
@@ -397,7 +397,7 @@ function loop(now) {
 (async () => {
   title.open(false);
   requestAnimationFrame(loop);
-  net = await initSupabase();
+  net = await initServer();
   custom.status(net.status);
   setInterval(() => doSave(false), CFG.AUTOSAVE_MS);
   document.addEventListener('visibilitychange', () => { if (document.hidden) doSave(false); });

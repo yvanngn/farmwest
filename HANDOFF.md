@@ -18,7 +18,7 @@ Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis l
 - Répliques nouvelles = 🆕 dans src/data/npcs.js ; dès 100, envoyer docs/DIALOGUES.md pour relecture.
 - Zip seulement sur demande. SQL : seulement la partie nouvelle.
 - Systèmes (`src/systems`) sans DOM ni Math.random / Date.now ; un test par fonctionnalité dans le fichier du système.
-- Ne jamais renommer la clé de sauvegarde `ferme_save_v1` ni le préfixe Supabase `ferme_`.
+- Ne jamais renommer la clé de sauvegarde `ferme_save_v1` ni le préfixe des tables `ferme_`.
 
 ## Décisions du 25/11
 - Multijoueur : chaque nouveau joueur est affecté **au hasard** à une ferme libre (`homeLot`, src/systems/intro.js) ; en solo, la ferme principale.
@@ -26,3 +26,8 @@ Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis l
 - La fête foraine est **à l'est du ranch** (seule entrée, à l'ouest). L'image de la carte de la région la montre encore au sud : à redessiner.
 - **Myst** : renfermé, timide, peu sûr de lui, semble avoir été abandonné petit ; cherche du travail mais effraie les patrons ; aime les animaux. **Quête « Le cabinet de Myst »** (src/systems/veto.js) : à 5 cœurs, bâtir le cabinet vétérinaire sur le terrain réservé du centre-ville (`TOWN_B.P`, 1 200 bois + 600 pierres).
 - Courbe d'XP : niveau 10 vers le 100e jour (6 300 XP).
+
+## Hébergement et serveur de jeu (25/11)
+- Jeu en ligne : **https://zedtk.com/farmwest/** (VPS). Chaque push sur main : tests (jeu + serveur avec une vraie base), copie du site et du serveur, redémarrage (`.github/workflows/deploy.yml`, secrets `VPS_HOST`, `VPS_SSH_KEY`). Mode d'emploi : `deploy/README.md`.
+- **Serveur de jeu** (`server/`, Node.js + `ws` + `pg`) : remplace Supabase (repartis de zéro, décision du 25/11). Une connexion WebSocket par joueur sur `/farmwest/ws` : parties (création, code, ferme libre au hasard), sauvegardes, marché entre joueurs, salon de la partie (présence, positions, combats, rocher). Joueur reconnu par un jeton d'appareil (`ferme_jeton` dans le navigateur). Client : `src/net/server.js`. Base PostgreSQL `farmwest` sur le VPS (`server/schema.sql`), sauvegardée chaque nuit.
+- GitHub Pages et la page claude.ai n'ont pas de serveur : le jeu y tourne hors ligne (sauvegarde de l'appareil).
