@@ -5,13 +5,13 @@ import { isSolid, isPath, key } from '../world/map.js';
 import { add, has, canAdd } from './inventory.js';
 import { ITEMS } from '../data/items.js';
 import { gainJob } from './jobs.js';
-import { gainPxp, XP, recipeOpen } from './level.js';
+import { gainPxp, XP, recipeOpen, level } from './level.js';
 export const knowsPot = (S, id) => !recipeOpen(S, POT_RECIPES[id]) ? false : !!POT_RECIPES[id].base ? (S.recipes || []).includes('chaudron') : (S.recipes || []).includes(id);
 
 export const hasPattern = (S, id) => (S.recipes || []).includes(PATTERNS[id].recipe);
 export function buyPattern(g, id) {
   const S = g.S, p = PATTERNS[id];
-  if (!p || p.soon || hasPattern(S, id) || S.money < p.price) { g.bus.emit('sfx', 'denied'); return false; }
+  if (!p || p.soon || hasPattern(S, id) || S.money < p.price || (p.lvl && level(S) < p.lvl)) { g.bus.emit('sfx', 'denied'); return false; }
   S.money -= p.price; if (p.recipe === 'chaudron') { /* les confitures de baies et de mûres viennent avec */ }
   S.recipes = [...new Set([...(S.recipes || []), p.recipe])];
   g.bus.emit('sfx', 'buy'); g.bus.emit('toast', `📜 Nouvelle recette : ${ITEMS[p.recipe] ? ITEMS[p.recipe].n : p.n.replace('Patron : ', '')} ${p.pot ? ' — à préparer au chaudron 🍲' : ' — onglet 📜 Recettes'}`);

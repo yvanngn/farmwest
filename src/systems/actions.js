@@ -1,4 +1,5 @@
 import { repairOven } from './resto.js';
+import { zoneTreeAlive, chopZoneTree } from './zonetrees.js';
 import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
 import { isBin, key, isPlot } from '../world/map.js';
@@ -110,6 +111,7 @@ export function autoTool(g, tx, ty) {
   if (sc === 'wild' && S.wild && S.wild.rocks[k]) return 'pick';
   if (sc === 'dedale' && dedaleTree(S, tx, ty)) return 'axe';
   if (sc === 'foret' && (forestTreeAt(S, tx, ty) || forestStump(S, tx, ty))) return 'axe';
+  if (zoneTreeAlive(S, sc, tx, ty)) return 'axe';   // 25/11 : arbres du centre-ville, du ranch, palmiers
   { const d = doorAt(sc, tx, ty); if (d && d.to === 'foret' && !forestOpen(S)) return 'axe'; }   // le gros arbre qui barre la forêt
   if (sc === 'grange') { const t = tileAt('grange', tx, ty); if (t === 'p') return 'axe'; if (t === 'r') return 'pick'; }
   if (sc === 'farm') {
@@ -186,6 +188,7 @@ function act0(g, tx, ty) {
   if (sc === 'dedale' && dedaleTree(S, tx, ty)) return chopDedale(g, tx, ty) ? 'hit' : 'none';   // lot 30b
   if (sc === 'foret' && isForestChest(tx, ty)) return openForestChest(g) ? 'chest' : 'none';   // lot 8 : coffre au bout du labyrinthe
   if (sc === 'foret' && forestTreeAt(S, tx, ty)) return chopForest(g, tx, ty) ? 'hit' : 'none';
+  if (zoneTreeAlive(S, sc, tx, ty)) { const r = chopZoneTree(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }   // 25/11
   if (sc === 'foret') { const r = chopStump(g, tx, ty); if (r) return 'hit'; }   // 19/11 : souche de la forêt
   if (sc === 'foret') { const r = pickShroom(g, tx, ty); return r === 'progress' ? 'progress' : r ? 'pick' : r === false ? 'noknife' : 'none'; }
   if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }

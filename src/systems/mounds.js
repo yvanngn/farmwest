@@ -9,7 +9,7 @@ import { useEnergy } from './player.js';
 import { hasTool } from './skills.js';
 import { gainPxp, XP } from './level.js';
 
-export const MOUND_ZONES = ['farm', 'rondpoint', 'quartier', 'ranch', 'parc', 'port', 'montagne', 'plage', 'foret'];
+export const MOUND_ZONES = ['farm', 'foret', 'carriere', 'dedale'];   // 25/11 (l'utilisateur) : la ferme, la forêt, la carrière et la caverne profonde (dédale) ; plus ailleurs
 export const MOUNDS_PER_ZONE = 20;
 // Butin (décision du 18/11) : rien 10 %, pierres 30 %, bois 25 %, champignons 20 %, os 15 %.
 export const MOUND_LOOT = [['rien', .10], ['stone', .30], ['wood', .25], ['champignon', .20], ['bone', .15]];
@@ -43,7 +43,7 @@ export function ensureMounds(S, sc) {
   }
   return (S.mounds[sc] = { day: d, at });
 }
-export const moundAt = (S, sc, x, y) => { const M = S.mounds && S.mounds[sc]; return !!(M && M.day === dayNum(S) && M.at[key(x, y)]); };
+export const moundAt = (S, sc, x, y) => { if (!MOUND_ZONES.includes(sc)) return false; const M = S.mounds && S.mounds[sc]; return !!(M && M.day === dayNum(S) && M.at[key(x, y)]); };
 
 export function pickLoot(r) {
   let t = r;
