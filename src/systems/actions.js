@@ -1,6 +1,7 @@
 import { repairOven } from './resto.js';
 import { buildVeto } from './veto.js';
 import { useFour, igorForgeTalk } from './forge.js';
+import { stopAt, useStop } from './coach.js';
 import { zoneTreeAlive, chopZoneTree } from './zonetrees.js';
 import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
@@ -129,6 +130,7 @@ export function autoTool(g, tx, ty) {
 export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'hand'];
 export function act(g, tx, ty) {
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
+  if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
   if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)
     const t = autoTool(g, tx, ty);
     if (t && hasTool(g.S, t) && g.S.sel !== t) { g.S.sel = t; g.bus.emit('inv'); }   // (sans l'outil : on ne touche à rien, l'action dit ce qui manque)

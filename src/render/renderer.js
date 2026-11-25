@@ -1,4 +1,5 @@
 import { signBoard } from './pixfont.js';
+import { STOPS } from '../systems/coach.js';
 import { FOUR_POS } from '../systems/forge.js';
 import { drawDecor, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY } from './decors.js';
 import { folkSprite, CAST } from './folk.js';
@@ -692,6 +693,10 @@ let swing = null;
       R2(px - 1, py - 2, 3, 17, '#5b3a22'); R2(px - 3, py + 14, 7, 2, 'rgba(30,15,5,.3)');
       signBoard(R2, px, py - 6, 'PLACE DE LA CAVALERIE');
     } });
+    if (STOPS[scene]) { const P = STOPS[scene]; list.push({ z: P.y + .8, d: () => {   // 25/11 : arrêt de la diligence (panneau)
+      const x = P.x * T, y = P.y * T, R = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); };
+      R(7, -4, 2, 18, '#5b3a22'); R(1, -12, 14, 10, '#3a2414'); R(2, -11, 12, 8, '#c99560'); R(2, -11, 12, 1, '#e8c08a');
+      ctx.font = '7px sans-serif'; ctx.fillText('🐴', x + 4, y - 4); R(4, 14, 8, 2, 'rgba(30,20,10,.25)'); } }); }
     if (scene === 'shop_forge') list.push({ z: FOUR_POS.y + .9, d: () => {   // 25/11 : le gros four d'Igor (en ruine, puis bâti et allumé)
       const x = FOUR_POS.x * T, y = FOUR_POS.y * T, R = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); };
       if (!(S.forge && S.forge.four)) { for (const [a, b, k] of [[1, 10, '#8a4a32'], [6, 11, '#a85a3a'], [10, 9, '#7a3e2a'], [3, 6, '#9a5236'], [8, 5, '#b8683e']]) { R(a, b, 5, 3, k); R(a, b, 5, 1, '#c8805a'); } return; }
