@@ -49,9 +49,20 @@ export function tabShown(S, k) {
   if (k === 'poissons') return !!(S.tools && S.tools.rod) || Object.keys(S.fishLog || {}).length > 0;
   if (k === 'equip') return Object.values(S.equip || {}).some(Boolean) || Object.keys(S.inv || {}).some(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
   if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
+  if (k === 'carte' || k === 'reglages' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social') return true;
   if (k === 'joueurs') return !!(S.game && S.game.mode === 'multi');   // 26/11 : qui joue dans la partie
   return true;
 }
+// 26/11 (refonte validée par l'utilisateur) : un seul menu, en 4 rubriques, chacune en tuiles. Le journal y est fondu
+// (« Carnet ») : plus de menu dans le menu. Les écrans eux-mêmes (views) ne changent pas.
+export const GROUPS = [
+  { id: 'sac', n: '🎒 Sac', items: [['sac', '🎒', 'Sac'], ['equip', '🎽', 'Équipement']] },
+  { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📜', 'Recettes'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
+  { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['poissons', '🐟', 'Poissons']] },
+  { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['reglages', '⚙', 'Réglages']] }
+];
+export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
+export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
 const TITLES = { saloonShop: '🍹 Saloon Baloon', recettes: '🛠️ Recettes', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
@@ -251,22 +262,44 @@ export function createMenu(g, opts) {
     bag: () => buyBag(g), bench: () => repairBench(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };
   function render() {
-    $('#tabs').innerHTML = Object.entries(jmode ? JTABS : TABS).filter(([k]) => jmode || tabShown(g.S, k)).map(([k, v]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${v}</button>`).join('');
-    const G = g.S.game, code = G && G.mode === 'multi' && G.code && !$('#tabs').hidden ? `<p class="info code-partie">👥 Code pour rejoindre la partie : <b>${esc(G.code)}</b></p>` : '';
-    const xb = xpBar(g.S), prof = !jmode && !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
+    const gid = groupOf(tab), dots = opts.dots ? opts.dots() : {};
+    $('#tabs').innerHTML = `<div class="m-seg">${GROUPS.filter(G => tilesOf(g.S, G.id).length).map(G => `<button data-g="${G.id}" class="${G.id === gid ? 'on' : ''}">${G.n}</button>`).join('')}</div>`
+      + `<div class="m-tiles">${tilesOf(g.S, gid).map(([k, i, n]) => `<button data-t="${k}" class="m-tile${k === tab ? ' on' : ''}"><big>${i}</big>${n}${k === 'quests' && dots.quests ? '<i class="m-dot"></i>' : ''}</button>`).join('')}</div>`;
+    const G = g.S.game, code = G && G.mode === 'multi' && G.code && !$('#tabs').hidden && gid === 'partie' ? `<p class="info code-partie">👥 Code pour rejoindre la partie : <b>${esc(G.code)}</b></p>` : '';
+    const xb = xpBar(g.S), prof = !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
     $('#tabBody').innerHTML = prof + code + views[tab](g.S);
     if (tab === 'market') renderPlayers();
     if (tab === 'joueurs') renderGamePlayers();
   }
-  $('#tabs').onclick = e => { const t = e.target.dataset.t; if (t === 'journal' && !jmode) { audio.play('ui'); openJournal(); return; }   // 24/11 : le journal aussi depuis le menu ☰ (pas seulement sur la table de la cabane)
-    if (t === 'reglages') { $('#ovBag').classList.remove('on'); audio.play('ui'); g.bus.emit('open', 'settings'); return; } if (t) { tab = t; if (jmode) setJournalTab(g.S, t); audio.play('ui'); render(); } };   // 19/11 : l'onglet du journal est gardé dans la sauvegarde
+  $('#tabs').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; audio.play('ui');
+    if (b.dataset.g) { const first = tilesOf(g.S, b.dataset.g)[0]; if (first) go(first[0]); return; }
+    if (b.dataset.t) go(b.dataset.t);
+  };
+  function go(t) {
+    if (t === 'reglages') { close(); g.bus.emit('open', 'settings'); return; }
+    if (t === 'carte') { close(); g.bus.emit('open', 'map'); return; }
+    tab = t; if (['journal', 'quests', 'social', 'histoire'].includes(t)) setJournalTab(g.S, t);
+    if (t === 'quests' && opts.seenQuests) opts.seenQuests();
+    render();
+  }
   $('#tabBody').addEventListener('click', e => {
     for (const k in handlers) { const v = e.target.dataset[k]; if (v != null) { handlers[k](v); render(); return; } }
   });
-  $('#bClose').onclick = () => $('#ovBag').classList.remove('on');
+  const close = () => $('#ovBag').classList.remove('on');
+  $('#bClose').onclick = close;
+  // 26/11 : tiroir — glisser vers le bas (sur la poignée ou le titre) le ferme
+  { let y0 = null; const head = $('#ovBag .panel');
+    head.addEventListener('pointerdown', e => { if (e.target.closest('.m-grip, #menuTitle')) y0 = e.clientY; });
+    head.addEventListener('pointerup', e => { if (y0 != null && e.clientY - y0 > 60) close(); y0 = null; });
+    head.addEventListener('pointercancel', () => { y0 = null; }); }
   // seul = ouvert depuis un lieu (halle du marché) : pas d'onglets
-  function openJournal() { jmode = true; tab = journal(g.S).tab || 'journal'; $('#tabs').hidden = false; $('#menuTitle').textContent = '📓 Journal'; $('#ovBag').classList.add('on'); render(); }
-  return {
-    openJournal,
-    open(t, seul) { jmode = false; if (t) tab = t; else if (tab in TITLES) tab = 'sac'; $('#tabs').hidden = !!seul; $('#menuTitle').textContent = seul ? (TITLES[t] || '🏪') : '☰ Menu'; $('#ovBag').classList.add('on'); render(); } };
+  function openJournal() { open(journal(g.S).tab || 'journal'); }   // 26/11 : la table de la cabane ouvre le Carnet
+  function open(t, seul) {
+    jmode = false; if (t) tab = t; else if (tab in TITLES || tab === 'carte' || tab === 'reglages') tab = 'sac';
+    $('#tabs').hidden = !!seul; $('#ovBag').classList.toggle('seul', !!seul); $('#menuTitle').textContent = seul ? (TITLES[t] || '🏪') : '☰ Menu';
+    if (tab === 'quests' && opts.seenQuests) opts.seenQuests(); if (!seul && opts.seenMenu) opts.seenMenu();
+    $('#ovBag').classList.add('on'); render();
+  }
+  return { openJournal, open };
 }

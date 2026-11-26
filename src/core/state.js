@@ -26,7 +26,8 @@ export function defaultState() {
     intro: { met: true, myst: 'wait', arrived: false, step: 'train' },   // Farmwest : train → Myst → diligence → choix de la ferme   // arrivée en train ; Myst attend sur le quai et accueille le joueur
     repair: { house: { wood: 0, stone: 0 }, grange: { wood: 0, stone: 0 } },   // cabane et grange délabrées au début
     tilled: {},
-    cachette: { told: false, open: false, taken: false },   // 25/11 : la cachette de Manu
+    cachette: { told: false, open: false, taken: false },
+    ui: {},                          // 26/11 : pastilles du menu (ce qu'on a déjà vu)   // 25/11 : la cachette de Manu
     farmLot: 0, game: null,          // partie en cours { id, code, mode: 'solo'|'multi' }                      // emplacement de ferme de ce joueur (multijoueur : un par joueur)
     drops: [],                       // objets posés au sol (sac plein)
     workbench: false,                // établi de la maison, à faire réparer par le charpentier
