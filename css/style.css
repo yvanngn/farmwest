@@ -540,6 +540,24 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .bt-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px }
 .bt-menu .info { grid-column: 1 / -1; margin: 0 }
 .bt-allies { display: flex; gap: 6px; flex-wrap: wrap } .bt-allies:empty { display: none }
+/* 26/11 : combat — onglets Combat / Journal ; sur téléphone, tout tient dans l'écran */
+.bt-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0 }
+.bt-tabs { display: flex; gap: 4px } .bt-tabs button { flex: 1; padding: 4px 6px; font-size: 13px; min-height: 0 } .bt-tabs button.on { background: var(--or); color: #2a1a10 }
+.bt-pane { display: flex; flex-direction: column; gap: 6px; min-height: 0 } .bt-pane[hidden] { display: none }
+.bt-last { font-size: 12px; color: var(--doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.2em }
+@media (orientation: landscape) and (max-height: 600px) {
+  .battle { width: 96vw; max-width: none; max-height: 96vh; flex-direction: row; align-items: stretch; padding: 8px; gap: 10px; overflow: hidden }
+  .battle canvas { width: auto; height: auto; max-width: 52%; max-height: calc(96vh - 18px); align-self: center; flex: 0 1 auto }
+  .bt-side { flex: 1; gap: 4px }
+  .bt-pane { gap: 4px }
+  .bt-foe, .bt-hero { font-size: 11px } .bt-bar { height: 10px } .bt-bar span { font-size: 9px; line-height: 11px }
+  .bt-menu { grid-template-columns: 1fr 1fr; gap: 4px } .bt-menu button { padding: 5px 6px; min-height: 0; font-size: 13px }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .battle { max-height: 96vh; overflow: hidden; gap: 6px }
+  .battle canvas { width: auto; max-width: 100%; max-height: 32vh; align-self: center }
+  .bt-menu { grid-template-columns: 1fr 1fr; gap: 4px } .bt-menu button { padding: 6px; min-height: 0 }
+}
 #bJoinFight { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(150px + env(safe-area-inset-bottom, 0px)); z-index: 30; animation: pulse 1.2s ease-in-out infinite alternate }
 @keyframes pulse { to { filter: brightness(1.25) } }
 @media (prefers-reduced-motion: reduce) { #bJoinFight { animation: none } }
