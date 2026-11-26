@@ -23,3 +23,7 @@ export const BODY_NAMES = { h: 'Homme', f: 'Femme' };
 export const BOTTOM_NAMES = { pant: 'Pantalon', skirt: 'Jupe', robe: 'Robe de saloon' };
 export const SEASONS = ['Printemps', 'Été', 'Automne', 'Hiver'];
 export const WEATHER_LABELS = { sun: '☀️ Soleil', cloud: '⛅ Nuageux', rain: '🌧️ Pluie', storm: '⛈️ Orage', snow: '❄️ Neige' };
+
+// 26/11 (demande de l'utilisateur) : couleurs de peau et d'yeux proposées au joueur.
+export const HERO_SKIN = ['#f6d2b0', '#f4c8a0', '#e8b088', '#d2956a', '#a9704a', '#7a4e30'];
+export const HERO_EYE = ['#3a6aa8', '#4a8a4a', '#6a4a2a', '#2a2a2a', '#7a4aa8', '#a83a3a'];

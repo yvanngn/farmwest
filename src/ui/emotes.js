@@ -1,7 +1,7 @@
 // 25/11 (demande de l'utilisateur) : en partie à plusieurs, quand un autre joueur est tout près, un bouton 😊 apparaît
 // près du bouton d'action. Il ouvre une roue d'émojis classiques ; le dernier, 💬, ouvre le chat pour écrire un message.
 // L'émoji ou le message s'affiche quelques secondes dans une bulle au-dessus de la tête (chez tout le monde).
-export const EMOTES = ['👋', '😀', '😂', '😮', '😢', '😡', '❤️', '👍'];
+export const EMOTES = ['👋', '😀', '😂', '😮', '😢', '😡', '❤️', '👍', '🐰', '🐱'];   // 26/11 : + lapin et chat
 export const BUBBLE_MS = 5000, CHAT_MAX = 80, NEAR = 8;
 export const cleanChat = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, CHAT_MAX);
 export const nearPlayer = g => g.S.game && g.S.game.mode === 'multi' && Object.values(g.others || {}).some(o => (o.scene || 'farm') === (g.S.scene || 'farm') && Math.hypot(o.x - g.S.x, o.y - g.S.y) < NEAR);

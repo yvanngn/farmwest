@@ -212,27 +212,34 @@ const hexHsl = hex => { const c = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2
 const hslRgb = (h, s, l) => { h = ((h % 360) + 360) % 360; const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
   const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x]; return [r, g, b].map(v => Math.round((v + m) * 255)); };
 export { hexHsl, hslRgb };
-function heroSheetImage(name, hairC) {
+export const DEFAULT_SKIN = '#f4c8a0';   // teinte de peau des planches hero_* (on ne recolore que si on en choisit une autre)
+// 26/11 (demande de l'utilisateur) : un pixel « peau » de la planche (chaud, clair, hors cheveux). Sert à recolorer la peau
+// sans refaire les planches. Le rouge de la chemise (r−g large) et le bleu de la salopette (b>r) sont exclus.
+const isSkinPx = (r, g, b) => r > 150 && g > 95 && r >= b && r - b > 22 && r - g < 95 && r - g > 4;
+function heroSheetImage(name, hairC, skin) {
   const base = sheetImage(name); if (!base || !base.complete || !base.naturalWidth) return base && base.complete ? base : null;
-  if (!hairC) return base;
-  const key = name + hairC; if (HERO_RECOLOR.has(key)) return HERO_RECOLOR.get(key);
-  const S = SHEETS[name]; if (!S.mask) return base;
-  const mk = S._maskIm || (S._maskIm = Object.assign(new Image(), { src: S.mask })); if (!mk.complete || !mk.naturalWidth) return base;
+  const doHair = !!hairC, doSkin = !!skin && skin.toLowerCase() !== DEFAULT_SKIN;
+  if (!doHair && !doSkin) return base;
+  const key = name + '|' + (hairC || '') + '|' + (doSkin ? skin : ''); if (HERO_RECOLOR.has(key)) return HERO_RECOLOR.get(key);
+  const S = SHEETS[name]; if (doHair && !S.mask) hairC = null;
   const w = base.naturalWidth, h = base.naturalHeight, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(base, 0, 0); const im = g.getImageData(0, 0, w, h);
-  const mc = document.createElement('canvas'); mc.width = w; mc.height = h; const mg = mc.getContext('2d'); mg.drawImage(mk, 0, 0); const m = mg.getImageData(0, 0, w, h).data;
-  // 26/11 (demande de l'utilisateur : couleurs « étranges ») : l'ombrage d'origine devient une gamme autour de la couleur
-  // choisie (de l'ombre à la lumière, même teinte), et le contour des cheveux prend une teinte foncée de cette couleur.
-  const d = im.data, [H, Sa, Li] = hexHsl(hairC), lum = i => d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11;
-  let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4) if (m[i] > 128 && d[i + 3]) { const l = lum(i); if (l < lo) lo = l; if (l > hi) hi = l; }
-  const span = Math.max(1, hi - lo), out = new Uint8ClampedArray(d);
+  let m = null;
+  if (hairC && S.mask) { const mk = S._maskIm || (S._maskIm = Object.assign(new Image(), { src: S.mask })); if (!mk.complete || !mk.naturalWidth) { if (!doSkin) return base; }
+    else { const mc = document.createElement('canvas'); mc.width = w; mc.height = h; const mg = mc.getContext('2d'); mg.drawImage(mk, 0, 0); m = mg.getImageData(0, 0, w, h).data; } }
+  // L'ombrage d'origine devient une gamme autour de la couleur choisie (de l'ombre à la lumière, même teinte).
+  const d = im.data, lum = i => d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11, inHair = i => m && m[i] > 128, isSkin = i => isSkinPx(d[i], d[i + 1], d[i + 2]) && !inHair(i);
+  const range = pred => { let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] && pred(i)) { const l = lum(i); if (l < lo) lo = l; if (l > hi) hi = l; } return [lo, Math.max(1, hi - lo)]; };
+  const [hH, hSa, hLi] = m ? hexHsl(hairC) : [0, 0, 0], [sH, sSa, sLi] = doSkin ? hexHsl(skin) : [0, 0, 0];
+  const [hlo, hspan] = m ? range(inHair) : [0, 1], [slo, sspan] = doSkin ? range(isSkin) : [0, 1], out = new Uint8ClampedArray(d);
+  const band = (i, lo, span, H, Sa, Li, lift) => { const t = (lum(i) - lo) / span, L = Math.max(.06, Math.min(.96, Li + (t - .55) * lift)), S2 = Math.min(1, Sa * (1.08 - t * .25)); return hslRgb(H - (1 - t) * 8, S2, L); };
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue;
-    if (m[i] > 128) { const t = (lum(i) - lo) / span, L = Math.max(.06, Math.min(.96, Li + (t - .55) * (Li > .8 ? .34 : .46))), S2 = Math.min(1, Sa * (1.08 - t * .25));
-      const [r, gg, b] = hslRgb(H - (1 - t) * 8, S2, L); out[i] = r; out[i + 1] = gg; out[i + 2] = b; continue; }
-    if (lum(i) < 72) { const p = i / 4, x = p % w, y = (p / w) | 0;   // contour touchant les cheveux : teinte foncée de la couleur choisie
+    if (m && m[i] > 128) { const [r, gg, b] = band(i, hlo, hspan, hH, hSa, hLi, hLi > .8 ? .34 : .46); out[i] = r; out[i + 1] = gg; out[i + 2] = b; continue; }
+    if (doSkin && isSkin(i)) { const [r, gg, b] = band(i, slo, sspan, sH, sSa, sLi, .5); out[i] = r; out[i + 1] = gg; out[i + 2] = b; continue; }
+    if (m && lum(i) < 72) { const p = i / 4, x = p % w, y = (p / w) | 0;   // contour touchant les cheveux : teinte foncée de la couleur choisie
       if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => { const X = x + a, Y = y + c; return X >= 0 && Y >= 0 && X < w && Y < h && m[(Y * w + X) * 4] > 128; })) {
-        const [r, gg, b] = hslRgb(H, Math.min(1, Sa * .7), Math.max(.08, Math.min(.24, Li * .3))); out[i] = r; out[i + 1] = gg; out[i + 2] = b; } }
+        const [r, gg, b] = hslRgb(hH, Math.min(1, hSa * .7), Math.max(.08, Math.min(.24, hLi * .3))); out[i] = r; out[i + 1] = gg; out[i + 2] = b; } }
   }
   d.set(out);
   g.putImageData(im, 0, 0); HERO_RECOLOR.set(key, cv); return cv;
@@ -241,16 +248,16 @@ function heroSheetImage(name, hairC) {
 export const heroToolSheet = (L, tool = 'pick') => { const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 19/11 : pioche, hache
 export const heroPickSheet = L => heroToolSheet(L, 'pick');
 export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
-  const name = heroToolSheet(L, tool), S = SHEETS[name], img = name && heroSheetImage(name, L.hairC && HERO_HAIR.includes(L.hairC) ? L.hairC : ''); if (!img) return false;
+  const name = heroToolSheet(L, tool), S = SHEETS[name], img = name && heroSheetImage(name, L.hairC && HERO_HAIR.includes(L.hairC) ? L.hairC : '', L.skin); if (!img) return false;
   const col = p < .3 ? 0 : p < .55 ? 1 : 2, row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
-  drawCell(c, name + (L.hairC || ''), img, S, col, row, d, x, y);
+  drawCell(c, name + (L.hairC || '') + (L.skin || ''), img, S, col, row, d, x, y);
   return true;
 }
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   const name = heroSheetName(L), S = SHEETS[name]; if (!S) return false;
-  const img = heroSheetImage(name, L.hairC && HERO_HAIR.includes(L.hairC) ? L.hairC : ''); if (!img) return false;
+  const img = heroSheetImage(name, L.hairC && HERO_HAIR.includes(L.hairC) ? L.hairC : '', L.skin); if (!img) return false;
   const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S), row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
-  drawCell(c, name + (L.hairC || ''), img, S, col, row, d, x, y);
+  drawCell(c, name + (L.hairC || '') + (L.skin || ''), img, S, col, row, d, x, y);
   return true;
 }
 function drawNpcPlanche(c, ox, oy, L, d, f, t = 0) {
