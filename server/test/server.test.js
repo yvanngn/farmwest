@@ -34,9 +34,19 @@ test('serveur de jeu : parties, choix de la ferme, salon, sauvegarde, marché', 
     assert.deepEqual(pl.map(p => [p.name, p.lot, p.money, p.pxp]), [['Cloud', 2, 777, 420], ['Cloudy', 1, null, null]]); assert.ok(pl[0].seen > 0);
     const j = await B.req('join_game', { code: g.code, name: 'Cloudy' });
     assert.equal(j.lot, 1, 'déjà membre : même ferme');
+    // 26/11 : parcourir les parties ouvertes et rejoindre sans code
+    const list = await A.req('list_games'); const mine = list.find(x => x.id === g.id);
+    assert.ok(mine, 'la partie figure dans la liste'); assert.equal(mine.code, g.code); assert.equal(mine.players, 2); assert.equal(mine.max, 4); assert.equal(mine.host, 'Cloud'); assert.equal(mine.mine, true);
+    const C3 = createApi('ws://127.0.0.1:3999'); await C3.hello('Zoé'); assert.equal((await C3.req('list_games')).find(x => x.id === g.id).mine, false, 'pas encore membre'); C3.close();
     const C2 = createApi('ws://127.0.0.1:3999'); await C2.hello('Intrus');
     await assert.rejects(C2.req('claim_lot', { game: g.id, lot: 0 }), /membre/, 'pas membre : pas de ferme'); C2.close();
+    const C4 = createApi('ws://127.0.0.1:3999'), C5 = createApi('ws://127.0.0.1:3999'); await C4.hello('Jo'); await C5.hello('Mel');
+    await C4.req('join_game', { code: g.code, name: 'Jo' });
+    assert.ok((await A.req('list_games')).some(x => x.id === g.id), '3/4 : encore dans la liste');
+    await C5.req('join_game', { code: g.code, name: 'Mel' });
+    assert.equal((await A.req('list_games')).some(x => x.id === g.id), false, '4/4 : complète, retirée de la liste'); C4.close(); C5.close();
     const sz = await A.req('create_game', { mode: 'solo', name: 'Cloud' }); assert.equal(sz.lot, 0, 'solo : la ferme principale');
+    assert.equal((await A.req('list_games')).some(x => x.id === sz.id), false, 'une partie solo n’est pas listée');
     await A.req('delete_game', { game: sz.id });
     await assert.rejects(B.req('join_game', { code: 'FERME-ZZZZ' }), /introuvable/);
     // sauvegarde

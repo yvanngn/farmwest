@@ -27,6 +27,9 @@ export const localGame = (now = Date.now()) => ({ id: 'solo-' + now.toString(36)
 export async function createOnlineGame(api, mode, name) { return api.req('create_game', { mode, name }); }
 export async function joinOnlineGame(api, code, name) { return api.req('join_game', { code: normCode(code), name }); }
 export async function myOnlineGames(api) { try { return await api.req('my_games'); } catch { return []; } }
+// 26/11 : les parties à plusieurs qu'on peut rejoindre (pas pleines).
+export async function listOnlineGames(api) { try { return await api.req('list_games'); } catch { return []; } }
+export const openGameLabel = x => `👥 Partie de ${x.host || '?'}${x.mine ? ' (déjà la tienne)' : ''} · ${x.code || '?'} · ${x.players}/${x.max} joueur${x.players > 1 ? 's' : ''}`;
 
 // Lot 8 : texte de la validation, pour toute suppression de partie (solo ou à plusieurs).
 export const deleteQuestion = gm => gm && gm.mode === 'multi'
