@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+// 26/11 (demande de l'utilisateur : jeu qui ne répond plus, appli qui ne s'ouvre pas sur un autre téléphone).
+const ROOT = new URL('..', import.meta.url).pathname, read = f => readFileSync(join(ROOT, f), 'utf8');
+const files = d => readdirSync(join(ROOT, d)).flatMap(f => statSync(join(ROOT, d, f)).isDirectory() ? files(join(d, f)) : f.endsWith('.js') ? [join(d, f)] : []);
+
+test('26/11 : pas de fonction trop récente pour les vieux téléphones (le jeu ne démarrerait pas)', () => {
+  const BAD = [/\bstructuredClone\(/, /\.findLast(Index)?\(/, /\.to(Sorted|Reversed|Spliced)\(/, /\.at\(-?\d/, /Object\.hasOwn\(/, /Array\.fromAsync/, /\bObject\.groupBy\(/, /\.with\(\d/];
+  const hits = [];
+  for (const f of [...files('src'), 'sw.js']) { const t = read(f); for (const re of BAD) if (re.test(t)) hits.push(f + ' : ' + re); }
+  assert.deepEqual(hits, []);
+});
+test('26/11 : la boucle du jeu continue même si une image plante (elle redemande l’image suivante d’abord)', () => {
+  const m = read('src/main.js'), loop = m.slice(m.indexOf('function loop(now) {'), m.indexOf('function frame(now) {'));
+  assert.match(loop, /^function loop\(now\) \{\s*requestAnimationFrame\(loop\);/);
+  assert.match(loop, /try \{ frame\(now\); \} catch \(e\) \{ reportError\(e/);
+  assert.ok(!/requestAnimationFrame\(loop\)/.test(m.slice(m.indexOf('function frame(now) {'), m.indexOf('(async () => {'))), 'frame() ne relance pas la boucle elle-même');
+  assert.ok(m.includes("addEventListener('error'") && m.includes("addEventListener('unhandledrejection'"), 'les erreurs sont notées, le jeu continue');
+});
+test('26/11 : un toucher qui arrive sur « window » (joystick) ne plante plus les bulles', () => {
+  const d = read('src/ui/dialog.js'); assert.ok(d.includes('e.target instanceof Element'));
+  // toute écoute globale qui lit e.target doit vérifier que c'est un élément
+  for (const f of files('src/ui')) { const t = read(f); for (const m of t.matchAll(/^\s*addEventListener\('pointer\w+', (\w+) => \{([^\n]*)/gm)) if (/\.target\.(closest|contains)|\.contains\(\w+\.target\)/.test(m[2])) assert.fail(f + ' : e.target utilisé sans vérification'); }
+});
+test('26/11 : appli installée — le cache ne fait plus attendre indéfiniment un réseau faible', () => {
+  const sw = read('sw.js'); assert.match(sw, /setTimeout\(\(\) => caches\.match/); assert.match(sw, /4000/);
+});
+test('26/11 : on ne relance pas deux fois une partie en retouchant le bouton pendant la connexion', () => {
+  const m = read('src/main.js'); assert.match(m, /if \(starting\) return; starting = true;/);
+});

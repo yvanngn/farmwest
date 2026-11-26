@@ -27,6 +27,7 @@ import { createInput } from './ui/input.js';
 import { createAudio } from './audio/audio.js';
 import { createSettingsPanel, adminSaved, getEco, getAutoTools } from './ui/settingsPanel.js';
 import { $, toast } from './ui/dom.js';
+import { versionLabel } from './version.js';
 import { createControls } from './ui/controls.js';
 import { createWheel } from './ui/wheel.js';
 import { createMapView } from './ui/mapView.js';
@@ -111,6 +112,15 @@ if (typeof location !== "undefined" && location.search.includes("debug")) window
 g.enterScene = (to, sp) => enterScene(g, to, sp);   // 22/11 : utilisé par la fête (le Maire nous emmène au ranch)
 let hudIdle = 0;
 journalHook(g);   // 19/11 : le journal note chaque activité
+// 26/11 : toute erreur est notée (ferme_erreurs, les 20 dernières : visibles dans ⚙ en mode test) et le jeu continue.
+const ERR_KEY = 'ferme_erreurs'; let errToastT = 0;
+function reportError(e, where) {
+  const msg = String((e && (e.stack || e.message)) || e).slice(0, 400);
+  try { console.error('[Farmwest]', where, e); const L = JSON.parse(store && store.getItem(ERR_KEY) || '[]'); L.push({ t: Date.now(), where, v: versionLabel(), msg }); store && store.setItem(ERR_KEY, JSON.stringify(L.slice(-20))); } catch { /* rien */ }
+  const now = Date.now(); if (now - errToastT > 15000) { errToastT = now; try { toast('⚠️ Petit souci, le jeu continue. (Si ça bloque : ⚙ → ♻️ Recharger le jeu.)'); } catch { /* rien */ } }
+}
+addEventListener('error', e => reportError(e.error || e.message, 'page'));
+addEventListener('unhandledrejection', e => reportError(e.reason, 'promesse'));
 let started = false, net = { sb: null, uid: null }, mp = null, games = [], game = null, pending = null;
 const cv = $('#game');
 const renderer = createRenderer(cv, g);
@@ -177,7 +187,13 @@ const custom = createCustomizer({
   onBack() { custom.close(); title.open(); }
 });
 // Une nouvelle partie : solo (en ligne si possible, sinon sur l'appareil), créée à plusieurs, ou rejointe avec un code.
+let starting = false;   // 26/11 : un seul démarrage à la fois (on retouchait le bouton pendant la connexion)
 async function startPicked(name) {
+  if (starting) return; starting = true; custom.status('⏳ Connexion…');
+  try { await startPicked0(name); } catch (e) { reportError(e, 'démarrage'); toast('⚠️ ' + (e && e.message || 'Impossible de lancer la partie') + ' — réessaie.'); }
+  finally { starting = false; }
+}
+async function startPicked0(name) {
   const p = pending || { kind: 'solo' }, look = g.S.look;
   let gm = null;
   // 25/11 (choix de l'utilisateur) : on joue sous son NOM. Le même nom sur un autre appareil (téléphone perdu…) reprend sa partie.
@@ -354,8 +370,14 @@ function fastNeeded(now) {
   return !started || !!g.player.walkFrame || !!g.player.target || !!g.fishing || !!g.parcGame || !!g.ride || introActive(g.S) || now - lastInput < 1500 || !!document.querySelector('.overlay.on #fishFight:not([hidden])');
 }
 let lastDraw = 0;
+// 26/11 (demande de l'utilisateur : jeu qui ne répond plus) : la boucle redemande TOUJOURS l'image suivante d'abord. Avant,
+// une seule erreur dans une image arrêtait la boucle pour de bon (écran figé, plus rien ne répondait).
 function loop(now) {
-  if (!fastNeeded(now) && now - lastDraw < 31) { requestAnimationFrame(loop); return; }
+  requestAnimationFrame(loop); g.frames = (g.frames || 0) + 1;   // (compteur : le robot de test vérifie que la boucle tourne)
+  try { frame(now); } catch (e) { reportError(e, 'image'); }
+}
+function frame(now) {
+  if (!fastNeeded(now) && now - lastDraw < 31) return;
   lastDraw = now; setFarmLot(g.S.farmLot);   // 19/11 : emplacement de ma ferme (passages vers les voisines)
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (started) {
@@ -411,7 +433,6 @@ function loop(now) {
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);
-  requestAnimationFrame(loop);
 }
 
 (async () => {

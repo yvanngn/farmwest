@@ -9,7 +9,7 @@ export function loadSettings(storage) {
     const s = JSON.parse(storage && storage.getItem(KEY));
     if (s && s.music && s.sfx) return { music: { ...DEFAULTS.music, ...s.music }, sfx: { ...DEFAULTS.sfx, ...s.sfx } };
   } catch { /* stockage indisponible */ }
-  return structuredClone(DEFAULTS);
+  return JSON.parse(JSON.stringify(DEFAULTS));   // 26/11 : structuredClone n'existe pas sur les vieux téléphones (le jeu ne démarrait pas)
 }
 export function saveSettings(storage, s) { try { storage && storage.setItem(KEY, JSON.stringify(s)); } catch { /* ignoré */ } }
 

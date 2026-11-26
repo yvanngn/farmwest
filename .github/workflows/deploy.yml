@@ -23,6 +23,8 @@ jobs:
         working-directory: server
         env: { DATABASE_URL: 'postgres://postgres:test@localhost:5432/farmwest_test' }
         run: npm ci --no-audit --no-fund && npm test
+      - name: Robot qui touche l'écran au hasard (le jeu ne doit jamais se figer)
+        run: node tools/robot.mjs 24 7
       - run: node tools/build-index.mjs
       - name: Copie sur le VPS
         env:

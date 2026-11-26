@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.26** — 2026-11-26 08:17 — Le jeu ne se fige plus (boucle, bulles, vieux téléphones, appli sur réseau faible) ; robot de test
 - **0.2.25** — 2026-11-26 07:20 — Combat : journal en onglet, tout tient sur téléphone
 - **0.2.24** — 2026-11-26 00:06 — Bouton 🧭 en haut à droite ; joystick dans Farm Ball
 - **0.2.23** — 2026-11-26 00:03 — Suzie et Hailey restent après l'étal ; plus de message après la 1re vente ; couleur des cheveux refaite
