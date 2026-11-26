@@ -8,7 +8,7 @@ export const FW = 15, FH = 25;
 export const HP = 100, SPEED = 3.3, BOT_SPEED = 2.9, R = 0.38, BALL_R = 0.3;
 export const SHOT = { speed: 10, range: 5, dmg: 30, cd: 0.55 };   // 💡
 export const SUPER = { shots: 5, spread: 0.7, dmg: 30, gain: 0.25 };   // 💡 jauge pleine après 4 touches
-export const KICK = 9.5, FRICTION = 2.4, RESPAWN = 3, GOAL_PAUSE = 2;
+export const KICK = 9.5, FRICTION = 1.7, STOP_V = 0.1, RESPAWN = 3, GOAL_PAUSE = 2;   // 26/11 : ballon qui roule plus naturellement (moins de frein, s'arrête en douceur)
 const TOP = ['######GGG######', '.....X...X.....', '.....X...X.....'];
 const MAPS0 = {
   prairie: { n: 'La prairie', rows: ['...............', '.hh.........hh.', '.hh..XXXXX..hh.', '...............', '..X.........X..', '..X...hhh...X..', '......hhh......', '...............', '.XX.........XX.', '...............'] },
@@ -37,7 +37,7 @@ const freeSpot = (G, x, y) => { for (let r = 0; r < 4; r += .5) for (const [dx, 
 export const spawnOf = (G, b) => freeSpot(G, ...SPAWNS[b.team][b.id % 3]);
 export function resetPositions(G) {
   for (const b of G.bs) { const [x, y] = spawnOf(G, b); Object.assign(b, { x, y, hp: HP, ko: 0, cd: 0.4, ax: 0, ay: b.team ? 1 : -1 }); }
-  G.ball = { x: 7.5, y: 12.5, vx: 0, vy: 0, holder: null, noPick: {} }; G.shots = [];
+  G.ball = { x: 7.5, y: 12.5, vx: 0, vy: 0, holder: null, noPick: {}, spin: 0 }; G.shots = [];
 }
 function moveB(G, b, dx, dy) {
   const nx = b.x + dx; if (!blocked(G, nx, b.y, R)) b.x = nx;
@@ -135,9 +135,13 @@ export function step(G, dt, input = {}) {
   for (const k in B.noPick) B.noPick[k] -= dt;
   if (B.holder != null) { const h = G.bs[B.holder]; B.x = h.x + (h.team ? 0 : 0); B.y = h.y + (h.team ? .45 : -.45); }
   else {
-    const f = Math.exp(-FRICTION * dt); B.vx *= f; B.vy *= f; if (Math.hypot(B.vx, B.vy) < .15) B.vx = B.vy = 0;
-    const nx = B.x + B.vx * dt; if (blocked(G, nx, B.y, BALL_R)) B.vx = -B.vx * .6; else B.x = nx;
-    const ny = B.y + B.vy * dt; if (blocked(G, B.x, ny, BALL_R)) B.vy = -B.vy * .6; else B.y = ny;
+    // 26/11 : roulement — frein proportionnel à la vitesse (il roule loin puis ralentit doucement) + un petit frein fixe
+    // à basse vitesse (résistance au roulement) pour qu'il finisse par s'arrêter net, comme un vrai ballon sur l'herbe.
+    const sp0 = Math.hypot(B.vx, B.vy);
+    if (sp0 > 0) { const sp = Math.max(0, sp0 * Math.exp(-FRICTION * dt) - 1.4 * dt); if (sp < STOP_V) { B.vx = B.vy = 0; } else { const r = sp / sp0; B.vx *= r; B.vy *= r; } }
+    B.spin += sp0 * dt * 2.2;   // la marque tourne : on voit qu'il roule
+    const nx = B.x + B.vx * dt; if (blocked(G, nx, B.y, BALL_R)) B.vx = -B.vx * .55; else B.x = nx;
+    const ny = B.y + B.vy * dt; if (blocked(G, B.x, ny, BALL_R)) B.vy = -B.vy * .55; else B.y = ny;
     for (const b of G.bs) if (!b.ko && dist(b, B) < R + BALL_R + .1 && !(B.noPick[b.id] > 0)) { B.holder = b.id; B.vx = B.vy = 0; break; }
   }
   // but : le ballon (ou son porteur) franchit une ligne de but

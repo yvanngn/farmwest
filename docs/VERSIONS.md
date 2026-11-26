@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.31** — 2026-11-26 19:21 — Smileys sans fond + lapin/chat, ballon qui roule, couleur de peau
 - **0.2.30** — 2026-11-26 13:54 — Duel en multi : plus d'annulation ni de joueur qui disparaît
 - **0.2.29** — 2026-11-26 13:40 — Carte en multi, passer l'intro, joueurs immobiles visibles, courir
 - **0.2.28** — 2026-11-26 11:50 — Nouvelle interface : 3 boutons, menu en tiroir à 4 rubriques, pastilles

@@ -1,7 +1,7 @@
 // Écran de personnalisation du personnage.
 import { $ } from './dom.js';
-import { LOOK_OPTS, HAIR_NAMES, BODY_NAMES, BOTTOM_NAMES, WEST_OPTS, HAT_NAMES, YESNO } from '../data/look.js';
-import { drawChar, HERO_HAIR } from '../render/sprites.js';
+import { LOOK_OPTS, HAIR_NAMES, BODY_NAMES, BOTTOM_NAMES, WEST_OPTS, HAT_NAMES, YESNO, HERO_SKIN, HERO_EYE } from '../data/look.js';
+import { drawChar, HERO_HAIR, DEFAULT_SKIN } from '../render/sprites.js';
 import { HERO_OPTS } from '../render/folk.js';
 import { GRASS } from '../render/ground.js';
 
@@ -24,7 +24,9 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
     // 19/11 : personnalisation simplifiée (planches fournies) : homme ou femme, sac à dos, couleur des cheveux
     const O = HERO_OPTS, bt = (title, k) => sec(title, k, Object.keys(O[k]), O[k]);
     $('#lookOpts').innerHTML = bt('Sexe', 'body')
-      + `<div style="margin-top:8px"><b>Couleur des cheveux</b><div class="row">` + HERO_HAIR.map(v => v ? `<div class="chip ${L.hairC === v ? 'sel' : ''}" style="background:${v}" data-k="hairC" data-v="${v}"></div>` : `<button class="${!HERO_HAIR.includes(L.hairC) || !L.hairC ? 'on' : ''}" data-k="hairC" data-v="">Naturelle</button>`).join('') + '</div></div>';
+      + `<div style="margin-top:8px"><b>Couleur des cheveux</b><div class="row">` + HERO_HAIR.map(v => v ? `<div class="chip ${L.hairC === v ? 'sel' : ''}" style="background:${v}" data-k="hairC" data-v="${v}"></div>` : `<button class="${!HERO_HAIR.includes(L.hairC) || !L.hairC ? 'on' : ''}" data-k="hairC" data-v="">Naturelle</button>`).join('') + '</div></div>'
+      + sec('Couleur de peau', 'skin', HERO_SKIN, 1)
+      + sec('Couleur des yeux', 'eye', HERO_EYE, 1);
   }
   // couleur facultative : « Aucun » puis le nuancier
   function opt(title, k, vals = WEST_OPTS[k]) {

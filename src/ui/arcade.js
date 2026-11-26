@@ -67,7 +67,8 @@ export function createArcade(g) {
       c.globalAlpha = 1;
     }
     for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (G.grid[y][x] === 'h') { const px = x * T, py = y * T; c.fillStyle = 'rgba(40,110,40,.82)'; c.fillRect(px, py, T, T); c.fillStyle = '#3e8a34'; for (let k = 0; k < 4; k++) c.fillRect(px + 1 + k * 4, py + 2 + (k % 2) * 3, 2, 9); }
-    const B = G.ball; c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x * T, B.y * T, BALL_R * T, 0, 7); c.fill(); c.strokeStyle = '#222'; c.stroke(); c.fillStyle = '#222'; c.fillRect(B.x * T - 1, B.y * T - 1, 2, 2);
+    const B = G.ball; const br = BALL_R * T; c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x * T, B.y * T, br, 0, 7); c.fill(); c.strokeStyle = '#222'; c.stroke();
+    c.fillStyle = '#222'; for (let k = 0; k < 2; k++) { const a = (B.spin || 0) + k * Math.PI, rr = br * .5; c.fillRect(B.x * T + Math.cos(a) * rr - 1, B.y * T + Math.sin(a) * rr - 1, 2, 2); }   // 26/11 : la marque tourne (le ballon roule)
     $('#arcScore').textContent = `🔵 ${G.score[0]} – ${G.score[1]} 🔴  (${GOALS_TO_WIN} buts)`;
     $('#arcSup').disabled = !(me().sup >= 1) || G.ball.holder === 0;
     $('#arcAtk').textContent = G.ball.holder === 0 ? '⚽' : '🔫';
