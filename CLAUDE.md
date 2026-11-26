@@ -11,6 +11,7 @@
 - Ne pas renommer la clé de sauvegarde (`ferme_save_v1`) ni le préfixe des tables (`ferme_`, base du serveur de jeu ; avant : Supabase) : les parties existantes seraient perdues.
 
 - **Économie maximale (règle de l'utilisateur, 26/11), à chaque demande sans qu'il le redise** : réflexion courte, lire seulement les morceaux de fichiers utiles, lancer uniquement le test concerné (robot et tests à deux tournent dans l'Action), captures seulement si indispensables, pas de vérifications en double, réponses brèves.
+- **Choix du modèle (règle de l'utilisateur, 26/11)** : Claude choisit lui-même le modèle le moins cher qui suffit. Lectures et recherches larges → agent `Explore`/`haiku` (seulement si > ~5 lectures, sinon soi-même) ; résumés → `haiku` ; planification → `sonnet` ; code difficile (réseau, multijoueur) → modèle principal. Barème et astuces : `docs/OPTIMISATION-MODELES.md`.
 - Lire ce fichier et README.md avant tout ; ils font foi.
 - `src/systems/` ne touche JAMAIS le DOM ni `Math.random`/`Date.now` directement : utiliser `g.bus.emit`, `g.rnd()`, `g.now()`.
 - Tout ce qui persiste vit dans `g.S` (sérialisable JSON). L'éphémère (ennemis, autres joueurs, fx) vit hors de `S`.
