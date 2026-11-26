@@ -9,14 +9,20 @@ import { iconHTML } from './icons.js';
 const BG = { wild: ['#2a2430', '#3a3240', '#4a4050'], carriere: ['#8a8070', '#b8ac96', '#a09482'], dedale: ['#7a3a2a', '#c47a4e', '#a8603a'] };
 export function createBattleUI(g, audio) {
   const ov = document.createElement('div'); ov.id = 'ovBattle'; ov.className = 'overlay';
+  // 26/11 (demande de l'utilisateur) : sur téléphone, tout tient dans l'écran sans défiler ; le journal passe dans un onglet
+  // (la dernière ligne reste visible dans l'onglet Combat). En paysage : la scène à gauche, le combat à droite.
   ov.innerHTML = `<div class="panel box battle"><canvas id="btCv" width="320" height="150"></canvas>
-    <div id="btFoes" class="bt-foes"></div><div id="btAllies" class="bt-allies"></div><div id="btLog" class="bt-log"></div>
+    <div class="bt-side"><div class="bt-tabs"><button data-tab="fight" class="on">⚔️ Combat</button><button data-tab="log">📜 Journal</button></div>
+    <div class="bt-pane" data-pane="fight"><div id="btFoes" class="bt-foes"></div><div id="btAllies" class="bt-allies"></div><div id="btLast" class="bt-last"></div>
     <div class="bt-hero"><b id="btName"></b><div class="bt-bar vie"><i id="btHp"></i><span id="btHpT"></span></div><div class="bt-bar nrj"><i id="btEn"></i><span id="btEnT"></span></div><div class="bt-bar atb"><i id="btAtb"></i></div></div>
-    <div id="btMenu" class="bt-menu"></div></div>`;
+    <div id="btMenu" class="bt-menu"></div></div>
+    <div class="bt-pane" data-pane="log" hidden><div id="btLog" class="bt-log"></div></div></div></div>`;
   document.body.appendChild(ov);
   const cv = ov.querySelector('#btCv'), ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   let sub = null, pend = null, raf = 0;   // sous-menu ouvert ; action qui attend sa cible
   const $ = s => ov.querySelector(s);
+  const tab = t => { ov.querySelectorAll('.bt-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); ov.querySelectorAll('.bt-pane').forEach(p => { p.hidden = p.dataset.pane !== t; }); };
+  ov.querySelector('.bt-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { audio && audio.play && audio.play('ui'); tab(b.dataset.tab); } });
   function menu() {
     const B = g.battle, M = $('#btMenu');
     if (!B) return;
@@ -88,14 +94,14 @@ export function createBattleUI(g, audio) {
     $('#btEn').style.width = (100 * S.energy / S.maxE) + '%'; $('#btEnT').textContent = `⚡ ${Math.round(S.energy)}`;
     $('#btAtb').style.width = (100 * B.hero.atb) + '%'; $('#btAtb').parentElement.classList.toggle('pleine', B.turn);
     $('#btFoes').innerHTML = B.foes.map(f => `<div class="bt-foe${f.hp <= 0 ? ' ko' : ''}"><span>${f.n}</span><div class="bt-bar vie"><i style="width:${100 * f.hp / f.max}%"></i></div><div class="bt-bar atb"><i style="width:${100 * Math.min(1, f.atb)}%"></i></div></div>`).join('');
-    $('#btLog').innerHTML = B.log.map(t => `<div>${t}</div>`).join('');
+    $('#btLog').innerHTML = B.log.map(t => `<div>${t}</div>`).join(''); $('#btLast').textContent = B.log.length ? B.log[B.log.length - 1] : '';
     const al = [...(B.remote && B.hostInfo ? [B.hostInfo] : []), ...Object.values(B.allies || {})];   // 30c : les autres héros du combat
     $('#btAllies').innerHTML = al.map(a => `<div class="bt-foe${a.down ? ' ko' : ''}"><span>🤝 ${a.name}</span><div class="bt-bar vie"><i style="width:${100 * a.hp / a.maxHp}%"></i></div><div class="bt-bar atb"><i style="width:${100 * Math.min(1, a.atb)}%"></i></div></div>`).join('');
     raf = requestAnimationFrame(draw);
   }
   g.bus.on('battle', what => {
-    if (what === 'start') { sub = pend = null; ov.classList.add('on'); menu(); cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
-    else if (what === 'turn' || what === 'win' || what === 'lose' || what === 'fled' || what === 'join') menu();
+    if (what === 'start') { sub = pend = null; tab('fight'); ov.classList.add('on'); menu(); cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    else if (what === 'turn' || what === 'win' || what === 'lose' || what === 'fled' || what === 'join') { if (what === 'turn' || what !== 'join') tab('fight'); menu(); }   // à ton tour (ou à la fin), retour à l'onglet Combat
   });
   // 30c : bouton « Rejoindre le combat » quand un autre joueur se bat tout près
   const jb = document.createElement('button'); jb.id = 'bJoinFight'; jb.className = 'primaire'; jb.hidden = true; document.body.appendChild(jb);

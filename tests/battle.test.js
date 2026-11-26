@@ -74,3 +74,8 @@ test('26/11 : chaque coup (du héros ou de l’ennemi) envoie une animation', ()
   B.turn = true; heroAct(g, { act: 'attack' }); B.foes[0].atb = 0.999; tickBattle(g, 0.01);
   assert.deepEqual(ev.map(e => e.kind), ['heroHit', 'foeHit']); assert.ok(ev.every(e => e.dmg > 0 && e.foe === 0));
 });
+test('26/11 : écran de combat — journal dans un onglet, mise en page téléphone sans défilement', async () => {
+  const fs = await import('node:fs'), ui = fs.readFileSync(new URL('../src/ui/battle.js', import.meta.url), 'utf8'), css = fs.readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.ok(ui.includes('data-tab="log"') && ui.includes('data-pane="log"') && ui.includes('btLast'));
+  assert.match(css, /orientation: landscape\) and \(max-height: 600px\)[^}]*\.battle \{[^}]*flex-direction: row/);
+});
