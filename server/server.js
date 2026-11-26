@@ -30,7 +30,8 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     profile: (ws, a) => db.profile(ws.uid, a),
     create_game: (ws, a) => db.createGame(ws.uid, a),
     join_game: (ws, a) => db.joinGame(ws.uid, a),
-    game_lots: (ws, a) => db.gameLots(ws.uid, a),   // 25/11 : choix de la ferme
+    game_lots: (ws, a) => db.gameLots(ws.uid, a),
+    game_players: (ws, a) => db.gamePlayers(ws.uid, a),   // 26/11 : liste des joueurs de la partie   // 25/11 : choix de la ferme
     claim_lot: (ws, a) => db.claimLot(ws.uid, a),
     my_games: ws => db.myGames(ws.uid),
     delete_game: (ws, a) => db.deleteGame(ws.uid, a),
