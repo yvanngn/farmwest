@@ -21,10 +21,9 @@ export function unequip(g, slot) {
 // Vitesse de marche : produit des bonus des objets portés.
 export const speedMult = S => Object.values(S.equip || {}).reduce((m, id) => m * ((id && ITEMS[id] && ITEMS[id].speed) || 1), 1) * (S.boost && S.boost.left > 0 ? 1 + S.boost.speed : 1) * (levelOf(S.pxp || 0) >= SPEED_LEVEL ? SPEED_BONUS : 1);   // 25/11 : + le coca ; + niveau 11
 export const wearing = (S, id) => Object.values(S.equip || {}).includes(id);
-// Cadeau pour Yvan : les bottes de vent, une seule fois, équipées d'office.
+// 26/11 (l'utilisateur) : plus de bottes de vent pour Yvan (téléportation et course suffisent) : on reprend celles offertes, une fois.
 export function yvanGift(g) {
-  const S = g.S; if (!S.name || S.name.trim().toLowerCase() !== 'yvan' || (S.flags && S.flags.yvanBoots)) return false;
-  (S.flags ||= {}).yvanBoots = true; add(g, 'bottes_vent', 1); equip(g, 'bottes_vent');
-  g.bus.emit('toast', '👢 Pour Yvan : les bottes de vent ! Tu marches 3 fois plus vite (menu → 🎽 Équipement pour les retirer).');
-  return true;
+  const S = g.S, f = S.flags || {}; if (!f.yvanBoots || f.yvanBootsOff) return false;
+  f.yvanBootsOff = true; for (const k in E(S)) if (E(S)[k] === 'bottes_vent') E(S)[k] = null;
+  if (S.inv.bottes_vent) delete S.inv.bottes_vent; g.bus.emit('inv'); return true;
 }

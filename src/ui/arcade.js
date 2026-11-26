@@ -18,7 +18,7 @@ export function createArcade(g) {
   const st = document.createElement('style'); st.textContent = `#ovArcade{background:#111;z-index:60}.arcade{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;touch-action:none}
     .arc-top{display:flex;gap:12px;align-items:center;color:#fff;font:bold 18px sans-serif;padding:6px}.arc-top button{font-size:18px}
     #arcCv{height:calc(100% - 50px);image-rendering:pixelated;max-width:100%}#arcMsg{position:absolute;top:40%;width:100%;text-align:center;color:#ffd24a;font:bold 34px sans-serif;text-shadow:0 2px 0 #000;pointer-events:none}
-    .arc-btns{position:absolute;right:14px;bottom:24px;display:flex;flex-direction:column;gap:12px}.arc-btns button{width:72px;height:72px;border-radius:50%;font-size:30px;border:3px solid #fff;background:#c0392b;color:#fff}
+    .arc-btns{position:absolute;right:14px;bottom:24px;display:flex;flex-direction:column;gap:12px}.arc-btns button{width:104px;height:104px;border-radius:50%;font-size:46px;border:3px solid #fff;background:#c0392b;color:#fff}
     .arc-btns #arcSup{background:#f0b030}.arc-btns #arcSup:disabled{opacity:.35}
     #arcJoy{position:absolute;left:18px;bottom:24px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.5);touch-action:none}#arcKnob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}`;   // 26/11 : joystick visible à gauche
   document.head.appendChild(st);
@@ -102,11 +102,14 @@ export function createArcade(g) {
       if (t === 'G') { c.fillStyle = y < 12 ? '#e8e8f0' : '#e8e8f0'; c.fillRect(px, py, T, T); c.strokeStyle = '#999'; for (let k = 2; k < T; k += 4) { c.beginPath(); c.moveTo(px + k, py); c.lineTo(px + k, py + T); c.stroke(); } }
     }
     c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, FH * T / 2); c.lineTo(cv.width, FH * T / 2); c.stroke(); c.beginPath(); c.arc(cv.width / 2, FH * T / 2, 2 * T, 0, 7); c.stroke(); c.lineWidth = 1;
-    for (const s of G.shots) { c.fillStyle = s.team ? '#ff6a5a' : '#6ab0ff'; c.beginPath(); c.arc(X(s.x), Y(s.y), s.big ? 4 : 3, 0, 7); c.fill(); }
+    for (const s of G.shots) { const col = s.team ? '#ff6a5a' : '#6ab0ff', sx = X(s.x), sy = Y(s.y), k = (F ? -1 : 1) * .35, r = s.big ? 7 : 5;   // 26/11 : tirs plus gros, avec traînée et contour
+      c.strokeStyle = col; c.globalAlpha = .5; c.lineWidth = r; c.lineCap = 'round'; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx - s.vx * k * T / 10 * 3, sy - s.vy * k * T / 10 * 3); c.stroke(); c.globalAlpha = 1; c.lineWidth = 1;
+      c.fillStyle = col; c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke(); c.lineWidth = 1; }
     for (const b of G.bs) {
       if (b.ko > 0 || !visibleTo(G, b, mt)) continue;
       const bx = X(b.x), by = Y(b.y), mine = b === me(), human = b.human || b.human2;
       c.globalAlpha = inBush(G, b) ? .55 : 1;
+      if (b.fl > 0) { c.fillStyle = 'rgba(255,230,90,' + Math.min(1, b.fl * 6) + ')'; c.beginPath(); c.arc(bx, by - 6, 13, 0, 7); c.fill(); }   // 26/11 : éclair au tir
       c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(bx, by + 5, 6, 3, 0, 0, 7); c.fill();
       c.strokeStyle = mine ? '#ffd24a' : human ? '#ffffff' : b.team ? '#ff5a4a' : '#4a9aff'; c.lineWidth = 2; c.beginPath(); c.ellipse(bx, by + 4, 7, 3.5, 0, 0, 7); c.stroke(); c.lineWidth = 1;
       { const id = CREW[b.team][b.id % 3], L = mine ? g.S.look : human ? (peerLook || (id && id.look) || g.S.look) : id ? id.look : g.S.look, dd = F ? { ax: -(b.ax || 0), ay: -(b.ay || 0) } : b;

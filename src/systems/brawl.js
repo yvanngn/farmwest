@@ -5,7 +5,7 @@
 // La partie coûte 2 $ ; la victoire rapporte 4 $. Logique pure (le hasard vient de g.rnd ou de la fonction passée).
 export const ARCADE_PRICE = 2, ARCADE_PRIZE = 4, GOALS_TO_WIN = 2;
 export const FW = 15, FH = 25;
-export const HP = 100, SPEED = 3.3, BOT_SPEED = 2.9, R = 0.38, BALL_R = 0.3;
+export const HP = 160, SPEED = 3.3, BOT_SPEED = 2.9, R = 0.38, BALL_R = 0.3;
 export const SHOT = { speed: 10, range: 5, dmg: 30, cd: 0.55 };   // 💡
 export const SUPER = { shots: 5, spread: 0.7, dmg: 30, gain: 0.25 };   // 💡 jauge pleine après 4 touches
 export const KICK = 9.5, FRICTION = 1.7, STOP_V = 0.1, RESPAWN = 3, GOAL_PAUSE = 2;   // 26/11 : ballon qui roule plus naturellement (moins de frein, s'arrête en douceur)
@@ -55,6 +55,7 @@ export function shoot(G, b, ax, ay, big = false) {
   if (b.ko || G.ball.holder === b.id || (!big && b.cd > 0) || (big && b.sup < 1)) return false;
   const n = Math.hypot(ax, ay) || 1, a0 = Math.atan2(ay / n, ax / n);
   const k = big ? SUPER.shots : 1;
+  b.fl = 0.18;   // 26/11 : éclair au tir (on voit qu'on attaque)
   for (let i = 0; i < k; i++) { const a = a0 + (k > 1 ? (i / (k - 1) - .5) * SUPER.spread : 0); G.shots.push({ x: b.x, y: b.y, vx: Math.cos(a) * SHOT.speed, vy: Math.sin(a) * SHOT.speed, left: SHOT.range, team: b.team, from: b.id, dmg: big ? SUPER.dmg : SHOT.dmg, big }); }
   if (big) b.sup = 0; else b.cd = SHOT.cd;
   return true;
@@ -117,6 +118,7 @@ export function step(G, dt, input = {}, input2 = {}) {
   G.t += dt;
   if (G.pause > 0) { G.pause -= dt; if (G.pause <= 0) { resetPositions(G); G.msg = ''; } return; }
   for (const b of G.bs) {
+    if (b.fl > 0) b.fl -= dt;
     if (b.ko > 0) { b.ko -= dt; if (b.ko <= 0) { const [x, y] = spawnOf(G, b); Object.assign(b, { x, y, hp: HP, ko: 0 }); } continue; }
     b.cd = Math.max(0, b.cd - dt);
     if (b.human || b.human2) { const I = b.human ? input : input2, mx = I.mx || 0, my = I.my || 0, n = Math.hypot(mx, my); if (n > .15) { moveB(G, b, mx / Math.max(1, n) * SPEED * dt, my / Math.max(1, n) * SPEED * dt); b.ax = mx; b.ay = my; } }
@@ -163,7 +165,7 @@ export function arcadeEnd(g, G) { if (G.over === 'win') { g.S.money += ARCADE_PR
 const r2 = v => Math.round(v * 100) / 100;
 export function snapshot(G) {
   return { map: G.map, sc: G.score, w: G.winner, p: r2(G.pause), lg: G.lastGoal, t: r2(G.t),
-    bs: G.bs.map(b => [r2(b.x), r2(b.y), Math.round(b.hp), r2(b.ko), r2(b.sup), r2(b.ax || 0), r2(b.ay || 0)]),
+    bs: G.bs.map(b => [r2(b.x), r2(b.y), Math.round(b.hp), r2(b.ko), r2(b.sup), r2(b.ax || 0), r2(b.ay || 0), r2(b.fl > 0 ? b.fl : 0)]),
     b: [r2(G.ball.x), r2(G.ball.y), r2(G.ball.vx), r2(G.ball.vy), G.ball.holder, r2(G.ball.spin || 0)],
     sh: G.shots.map(s => [r2(s.x), r2(s.y), s.team, s.big ? 1 : 0]) };
 }
@@ -171,7 +173,7 @@ export function snapshot(G) {
 export function applySnapshot(G, s) {
   if (!s || !s.bs) return false;
   G.score = s.sc; G.winner = s.w; G.over = s.w == null ? null : (s.w === 1 ? 'win' : 'lose'); G.pause = s.p; G.lastGoal = s.lg; G.t = s.t;
-  s.bs.forEach((a, i) => { const b = G.bs[i]; if (!b) return; [b.x, b.y, b.hp, b.ko, b.sup, b.ax, b.ay] = a; });
+  s.bs.forEach((a, i) => { const b = G.bs[i]; if (!b) return; [b.x, b.y, b.hp, b.ko, b.sup, b.ax, b.ay, b.fl] = a; });
   [G.ball.x, G.ball.y, G.ball.vx, G.ball.vy, G.ball.holder, G.ball.spin] = s.b;
   G.shots = s.sh.map(([x, y, team, big]) => ({ x, y, team, big: !!big }));
   return true;

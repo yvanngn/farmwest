@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.35** — 2026-11-26 21:19 — Cheveux entièrement recolorés, bottes d'Yvan retirées, Farm Ball : gros bouton, tirs visibles, PV 160
 - **0.2.34** — 2026-11-26 20:58 — Viser en glissant à Farm Ball ; couleurs des vêtements ; couleur des cheveux qui sautait pendant les coups
 - **0.2.33** — 2026-11-26 19:59 — Farm Ball à deux sur la borne
 - **0.2.32** — 2026-11-26 19:28 — Liste des parties à rejoindre ; bases remises à zéro
