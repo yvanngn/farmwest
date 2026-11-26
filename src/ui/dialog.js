@@ -41,7 +41,8 @@ export function createDialog(g, audio) {
   });
   // un clic / toucher n'importe où fait avancer le texte (sauf sur un bouton ou une fenêtre ouverte) ; une question attend sa réponse
   addEventListener('pointerup', e => {
-    if (!cur || cur.choices || box.contains(e.target) || e.target.closest('button, input, .overlay.on, #controls, #hotbar, #topbtns')) return;
+    const t = e.target instanceof Element ? e.target : null;   // 26/11 : un toucher venu du joystick arrive sur « window » (pas un élément) : avant, ça plantait et la bulle restait bloquée
+    if (!cur || cur.choices || (t && (box.contains(t) || t.closest('button, input, .overlay.on, #controls, #hotbar, #topbtns')))) return;
     if (performance.now() - shownAt < 250) return;   // le clic qui a ouvert la bulle ne la fait pas avancer
     swallowUntil = performance.now() + 450; ADMIN.on ? close() : next();
   });

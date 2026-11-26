@@ -46,6 +46,7 @@
 - La page claude.ai (artifact) reste une copie de test ; le jeu des joueurs est celui du VPS.
 - **Remettre toutes les parties à zéro** (sur demande seulement) : changer `RESET_EPOCH` (server/db.js) et `LOCAL_RESET` (src/net/save.js), puis pousser. Le serveur efface parties, fermes, sauvegardes et marché à son démarrage (une fois par repère) ; chaque appareil efface ses sauvegardes locales. Les noms des joueurs restent.
 - Mode test et menu 🧭 : réservés au joueur « Yvan » (`isTester`, src/systems/admin.js).
+- **Robot de test** (26/11) : `node tools/robot.mjs [tours] [graine]` touche l'écran au hasard dans toutes les zones (paysage et portrait) ; il tourne avant chaque déploiement. Après un changement d'interface, le lancer. Ne jamais remettre `requestAnimationFrame(loop)` à la fin de la boucle (une erreur figerait le jeu) ; dans une écoute globale (`addEventListener` sur window/document), vérifier que `e.target` est un élément.
 
 ## Application Android (24/11)
 - Farmwest s'installe depuis GitHub Pages (`manifest.webmanifest`, `icons/`, `sw.js`). `sw.js` est **généré** par `node tools/build-index.mjs` (le nom du cache suit la version : toujours relancer après `tools/version.mjs`). Paysage par défaut ; iPhone non visé.
