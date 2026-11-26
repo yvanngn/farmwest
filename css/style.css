@@ -651,3 +651,18 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .m-tile big { font-size: 22px; line-height: 26px } .m-tile.on { outline: 3px solid var(--or); background: #ffe9b8 }
 .m-dot { position: absolute; top: 3px; right: 6px; width: 11px; height: 11px; border-radius: 50%; background: #e5383b; border: 2px solid #fff4d6 }
 @media (orientation: landscape) and (max-height: 600px) { .m-tile { flex-direction: row; justify-content: center; gap: 6px; padding: 3px 6px } .m-tile big { font-size: 18px; line-height: 20px } .m-seg button { padding: 4px } }
+
+/* 26/11 : personnalisation — toutes les couleurs tiennent sans défiler (téléphone en paysage : 2 colonnes, pastilles plus petites) */
+#lookOpts > div { margin-top: 6px !important }
+#lookOpts .row { gap: 5px }
+@media (orientation: landscape) and (max-height: 600px) {
+  #lookOpts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start }
+  #lookOpts > div { margin-top: 3px !important }
+  #lookOpts b { font-size: 11px; letter-spacing: .02em }
+  #lookOpts .row { gap: 4px; margin: 2px 0 }
+  #lookOpts .chip { width: 22px; height: 22px; border-width: 2px }
+  #lookOpts button { padding: 3px 8px; font-size: 13px; min-height: 0 }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  #lookOpts .chip { width: 26px; height: 26px }
+}

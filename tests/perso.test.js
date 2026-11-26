@@ -33,3 +33,34 @@ test('26/11 : le ballon roule puis s’arrête en douceur (pas net ni à vitesse
   const mid = speeds.findIndex(v => v > 0 && v < KICK * .5);
   assert.ok(mid > 3, 'ralentissement progressif, pas un arrêt net');
 });
+
+// 26/11 : petit décodeur PNG (RGBA 8 bits ou palette/gris convertis par zlib) pour vérifier les masques des planches.
+import { inflateSync } from 'node:zlib';
+function decodePng(b64) {
+  const buf = Buffer.from(b64, 'base64'); let p = 8, w = 0, h = 0, ct = 0, idat = [];
+  while (p < buf.length) { const len = buf.readUInt32BE(p), type = buf.toString('ascii', p + 4, p + 8), data = buf.subarray(p + 8, p + 8 + len);
+    if (type === 'IHDR') { w = data.readUInt32BE(0); h = data.readUInt32BE(4); ct = data[9]; } else if (type === 'IDAT') idat.push(data); p += 12 + len; }
+  const ch = { 6: 4, 2: 3, 0: 1, 4: 2 }[ct], raw = inflateSync(Buffer.concat(idat)), stride = w * ch, out = Buffer.alloc(h * stride);
+  for (let y = 0; y < h; y++) { const f = raw[y * (stride + 1)], row = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    for (let x = 0; x < stride; x++) { const a = x >= ch ? out[y * stride + x - ch] : 0, b = y ? out[(y - 1) * stride + x] : 0, c = x >= ch && y ? out[(y - 1) * stride + x - ch] : 0;
+      const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c), pr = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      out[y * stride + x] = (row[x] + [0, a, b, (a + b) >> 1, pr][f]) & 255; } }
+  return { w, h, ch, px: (x, y) => out[y * stride + x * ch] };
+}
+test('26/11 : chaque image de chaque planche du héros a son masque de cheveux (sinon la couleur choisie saute sur certaines images)', async () => {
+  const { SHEETS } = await import('../src/render/sheets.js'), bad = [];
+  for (const n of Object.keys(SHEETS).filter(k => /^hero_[hf]_/.test(k))) {
+    const S = SHEETS[n]; if (!S.mask) { bad.push(n + ' : pas de masque'); continue; }
+    const M = decodePng(S.mask.split(',')[1]), sw = S.sw || S.fw, sh = S.sh || S.fh;
+    for (let r = 0; r < Math.floor(M.h / sh); r++) for (let c = 0; c < Math.floor(M.w / sw); c++) {
+      let n2 = 0; for (let y = r * sh; y < (r + 1) * sh; y++) for (let x = c * sw; x < (c + 1) * sw; x++) if (M.px(x, y) > 128) n2++;
+      if (n2 < 40) bad.push(`${n} rangée ${r + 1} image ${c + 1} : ${n2} px`); }
+  }
+  assert.deepEqual(bad, []);
+});
+test('26/11 : couleurs des vêtements — la 1re est celle d’origine des planches ; les choix du joueur sont bien lus', async () => {
+  const { HERO_SHIRT, HERO_OVERALLS } = await import('../src/data/look.js'), Sp = await import('../src/render/sprites.js');
+  assert.equal(HERO_SHIRT[0], Sp.DEFAULT_SHIRT); assert.equal(HERO_OVERALLS[0], Sp.DEFAULT_OVERALLS);
+  assert.deepEqual(Sp.heroColors({ hairC: '#d8a850', skin: '#a9704a', shirt: '#3a7ad0', extraC: '#3a7a3a' }), { hairC: '#d8a850', skin: '#a9704a', shirt: '#3a7ad0', overalls: '#3a7a3a' });
+  assert.equal(Sp.heroColors({ hairC: '#123456' }).hairC, '', 'une couleur de cheveux inconnue est ignorée');
+});

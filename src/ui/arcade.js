@@ -1,7 +1,7 @@
 // 25/11 : écran de la borne d'arcade « Farm Ball » (saloon). Terrain vertical, on joue en bas (bleus).
 // Tactile : glisser à gauche pour bouger ; boutons ⚽/🔫 (attaque ou frappe du ballon) et 💥 (grosse attaque, jauge pleine).
 // Clavier : flèches / ZQSD, Espace = attaque, E = grosse attaque, Échap = quitter.
-import { newMatch, step, attack, shoot, MAPS, MAP_IDS, FW, FH, R, BALL_R, visibleTo, inBush, payArcade, arcadeEnd, GOALS_TO_WIN, ARCADE_PRICE, snapshot, applySnapshot, pickHost, WAIT_MS } from '../systems/brawl.js';
+import { newMatch, step, attack, shoot, SHOT, KICK, FRICTION, MAPS, MAP_IDS, FW, FH, R, BALL_R, visibleTo, inBush, payArcade, arcadeEnd, GOALS_TO_WIN, ARCADE_PRICE, snapshot, applySnapshot, pickHost, WAIT_MS } from '../systems/brawl.js';
 import { drawChar } from '../render/sprites.js';
 const T = 16;
 // 25/11 : petits sprites des habitants pour reconnaître les joueurs (bleus : toi, Luna, Franck ; rouges : Jojo, Igor, Hailey)
@@ -32,9 +32,22 @@ export function createArcade(g) {
   const send = payload => g.bus.emit('net', { event: 'arcade', payload: { ...payload, id: g.uid || 'moi' } });
   if (typeof window !== 'undefined') window.__arcade = { st: () => ({ G, mode, peer, waiting: !!waiting }) };   // (pour les tests)
   const aim = () => { const b = me(); return [b.ax || 0, b.ay || (myTeam() ? 1 : -1)]; };
-  const doAtk = big => { if (!G || G.over || G.pause) return; if (mode === 'guest') { big ? mySup++ : myAtk++; return; } big ? shoot(G, me(), ...aim(), true) : attack(G, me(), ...aim()); };
-  $('#arcAtk').addEventListener('pointerdown', e => { e.stopPropagation(); doAtk(false); });
-  $('#arcSup').addEventListener('pointerdown', e => { e.stopPropagation(); doAtk(true); });
+  // 26/11 (demande de l'utilisateur) : viser en glissant — on pose le doigt sur 🔫/⚽ (ou 💥), on glisse dans une direction
+  // (une ligne montre la visée), on lâche : ça tire, ou ça frappe le ballon, dans cette direction. Un simple appui vise devant soi.
+  // dir = direction dans le terrain (le 2e joueur voit le terrain retourné : on retourne sa visée).
+  const doAtk = (big, dir) => { if (!G || G.over || G.pause) return; const [ax, ay] = dir || aim();
+    if (mode === 'guest') { send({ act: 'fire', to: peer, big: !!big, ax, ay }); return; }
+    big ? shoot(G, me(), ax, ay, true) : attack(G, me(), ax, ay); };
+  let aiming = null;   // { big, x0, y0, dir (terrain) }
+  const AIM_MIN = 14;
+  for (const [sel, big] of [['#arcAtk', false], ['#arcSup', true]]) {
+    const el = $(sel);
+    el.addEventListener('pointerdown', e => { e.stopPropagation(); if (el.disabled) return; try { el.setPointerCapture(e.pointerId); } catch (_) {} aiming = { big, x0: e.clientX, y0: e.clientY, dir: null }; });
+    el.addEventListener('pointermove', e => { if (!aiming || aiming.big !== big) return; const dx = e.clientX - aiming.x0, dy = e.clientY - aiming.y0, n = Math.hypot(dx, dy);
+      aiming.dir = n < AIM_MIN ? null : (flip() ? [-dx / n, -dy / n] : [dx / n, dy / n]); });
+    const release = e => { if (!aiming || aiming.big !== big) return; const a = aiming; aiming = null; if (e.type === 'pointerup') doAtk(big, a.dir); };
+    el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+  }
   $('#arcQuit').addEventListener('click', () => close());
   cv.addEventListener('pointerdown', e => { joy = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (!joy) return; const dx = e.clientX - joy.x, dy = e.clientY - joy.y, n = Math.hypot(dx, dy); if (n > 8) { inp.mx = dx / Math.max(n, 40); inp.my = dy / Math.max(n, 40); } });
@@ -62,8 +75,9 @@ export function createArcade(g) {
     if (p.to !== (g.uid || 'moi')) return;
     if (p.act === 'join' && waiting && !peer) { startHost(p.id, p.name, p.look); return; }
     if (p.act === 'start' && mode === 'guest' && peer === p.id && !G) { startGuest(p.map); return; }
-    if (p.act === 'in' && mode === 'host' && p.id === peer && G) { heard = now; const atk = p.atk | 0, sup = p.sup | 0, b = G.bs[3]; gin.mx = +p.mx || 0; gin.my = +p.my || 0;
-      if (atk > gin.atk && b && b.human2) attack(G, b, b.ax || 0, b.ay || 1); if (sup > gin.sup && b && b.human2) shoot(G, b, b.ax || 0, b.ay || 1, true); gin.atk = Math.max(gin.atk, atk); gin.sup = Math.max(gin.sup, sup); return; }
+    if (p.act === 'in' && mode === 'host' && p.id === peer && G) { heard = now; gin.mx = +p.mx || 0; gin.my = +p.my || 0; return; }
+    if (p.act === 'fire' && mode === 'host' && p.id === peer && G && !G.over && !G.pause) { heard = now; const b = G.bs[3]; if (!b || !b.human2) return;   // tir ou frappe du 2e joueur, dans la direction visée
+      const ax = Number.isFinite(+p.ax) ? +p.ax : (b.ax || 0), ay = Number.isFinite(+p.ay) ? +p.ay : (b.ay || 1); p.big ? shoot(G, b, ax, ay, true) : attack(G, b, ax, ay); return; }
     if (p.act === 'st' && mode === 'guest' && p.id === peer && G) { heard = now; applySnapshot(G, p.s); return; }
     if (p.act === 'bye' && p.id === peer) { if (mode === 'host' && G) { G.bs[3].human2 = false; g.bus.emit('toast', `🕹️ ${peerName || 'L’autre joueur'} est parti : un bot prend sa place.`); peer = null; mode = 'solo'; }
       else if (mode === 'guest') { g.bus.emit('toast', '🕹️ La partie a été interrompue.'); close(true); } }
@@ -103,6 +117,10 @@ export function createArcade(g) {
       c.globalAlpha = 1;
     }
     for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (G.grid[y][x] === 'h') { const px = CX(x), py = CY(y); c.fillStyle = 'rgba(40,110,40,.82)'; c.fillRect(px, py, T, T); c.fillStyle = '#3e8a34'; for (let k = 0; k < 4; k++) c.fillRect(px + 1 + k * 4, py + 2 + (k % 2) * 3, 2, 9); }
+    if (aiming && aiming.dir && me() && !me().ko) {   // la ligne de visée
+      const b = me(), [ax, ay] = aiming.dir, kick = G.ball.holder === b.id && !aiming.big, len = kick ? KICK / FRICTION * .62 : SHOT.range;
+      c.save(); c.strokeStyle = kick ? 'rgba(255,255,255,.85)' : aiming.big ? 'rgba(255,210,74,.9)' : 'rgba(255,255,255,.7)'; c.lineWidth = aiming.big ? 5 : 3; c.setLineDash([6, 5]);
+      c.beginPath(); c.moveTo(X(b.x), Y(b.y)); c.lineTo(X(b.x + ax * len), Y(b.y + ay * len)); c.stroke(); c.restore(); }
     const B = G.ball, br = BALL_R * T, ballX = X(B.x), ballY = Y(B.y); c.fillStyle = '#fff'; c.beginPath(); c.arc(ballX, ballY, br, 0, 7); c.fill(); c.strokeStyle = '#222'; c.stroke();
     c.fillStyle = '#222'; for (let k = 0; k < 2; k++) { const a = (B.spin || 0) + k * Math.PI, rr = br * .5; c.fillRect(ballX + Math.cos(a) * rr - 1, ballY + Math.sin(a) * rr - 1, 2, 2); }   // 26/11 : la marque tourne (le ballon roule)
     const other = mode === 'solo' ? 'Bots' : (peerName || 'Adversaire');
@@ -118,7 +136,7 @@ export function createArcade(g) {
       const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.q || keys.a ? 1 : 0), ky = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.z || keys.w ? 1 : 0);
       const mine = kx || ky ? { mx: kx, my: ky } : inp;
       if (mode === 'guest') {   // le 2e joueur n'avance pas le match : il envoie ses gestes (retournés : son « haut » est le bas du terrain)
-        if (t - netT > 100) { netT = t; send({ act: 'in', to: peer, mx: -(mine.mx || 0), my: -(mine.my || 0), atk: myAtk, sup: mySup }); }
+        if (t - netT > 100) { netT = t; send({ act: 'in', to: peer, mx: -(mine.mx || 0), my: -(mine.my || 0) }); }
         if (t - heard > 8000) { g.bus.emit('toast', '🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.'); close(true); return; }
       } else {
         step(G, dt, mine, gin);
