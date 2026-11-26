@@ -20,3 +20,9 @@ test('25/11 : Farm Ball — but, retour aux places, 2 buts pour gagner ; 2 $ la 
 test('25/11 : Farm Ball — les robots jouent sans planter (match simulé)', () => {
   for (const m of MAP_IDS) { const G = newMatch(m, rnd); for (let i = 0; i < 60 * 240 && !G.over; i++) step(G, 1 / 60, { mx: 0, my: -1 }); assert.ok(G.score[0] + G.score[1] >= 0); }
 });
+test('26/11 : plus de PV (6 tirs pour un KO) et éclair visible au tir, transmis au 2e joueur', async () => {
+  const B = await import('../src/systems/brawl.js');
+  assert.equal(B.HP, 160); assert.equal(Math.ceil(B.HP / B.SHOT.dmg), 6);
+  const G = B.newMatch('prairie', () => .5, { duo: true }), b = G.bs[0]; b.fl = .1;
+  const G2 = B.newMatch('prairie', () => .5, { duo: true }); B.applySnapshot(G2, JSON.parse(JSON.stringify(B.snapshot(G)))); assert.ok(G2.bs[0].fl > 0);
+});

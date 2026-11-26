@@ -45,7 +45,7 @@ function decodePng(b64) {
     for (let x = 0; x < stride; x++) { const a = x >= ch ? out[y * stride + x - ch] : 0, b = y ? out[(y - 1) * stride + x] : 0, c = x >= ch && y ? out[(y - 1) * stride + x - ch] : 0;
       const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c), pr = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
       out[y * stride + x] = (row[x] + [0, a, b, (a + b) >> 1, pr][f]) & 255; } }
-  return { w, h, ch, px: (x, y) => out[y * stride + x * ch] };
+  return { w, h, ch, px: (x, y) => out[y * stride + x * ch], at: (x, y, k) => out[y * stride + x * ch + k] };
 }
 test('26/11 : chaque image de chaque planche du héros a son masque de cheveux (sinon la couleur choisie saute sur certaines images)', async () => {
   const { SHEETS } = await import('../src/render/sheets.js'), bad = [];
@@ -55,6 +55,25 @@ test('26/11 : chaque image de chaque planche du héros a son masque de cheveux (
     for (let r = 0; r < Math.floor(M.h / sh); r++) for (let c = 0; c < Math.floor(M.w / sw); c++) {
       let n2 = 0; for (let y = r * sh; y < (r + 1) * sh; y++) for (let x = c * sw; x < (c + 1) * sw; x++) if (M.px(x, y) > 128) n2++;
       if (n2 < 40) bad.push(`${n} rangée ${r + 1} image ${c + 1} : ${n2} px`); }
+  }
+  assert.deepEqual(bad, []);
+});
+test('26/11 : le masque couvre toutes les mèches (aucun pixel couleur cheveux collé au masque qui en sort ; tools/hair-mask-fix.py)', async () => {
+  const { SHEETS } = await import('../src/render/sheets.js'), bad = [];
+  const skin = (r, g, b) => r > 150 && g > 95 && r >= b && r - b > 22 && r - g < 95 && r - g > 4;
+  for (const n of Object.keys(SHEETS).filter(k => /^hero_[hf]_/.test(k) && SHEETS[k].mask)) {
+    const I = decodePng(SHEETS[n].url.split(',')[1]), M = decodePng(SHEETS[n].mask.split(',')[1]), W = I.w, H = I.h;
+    const al = (x, y) => I.ch < 4 || I.at(x, y, 3) > 0, c = (x, y) => [0, 1, 2].map(k => I.at(x, y, k)), inM = (x, y) => M.px(x, y) > 128;
+    const cin = new Map(), cout = new Map(), low = {};
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (al(x, y)) { const k = c(x, y).join(), t = inM(x, y) ? cin : cout; t.set(k, (t.get(k) || 0) + 1); if (inM(x, y)) low[x] = Math.max(low[x] ?? -1, y); }
+    const pal = [...cin].filter(([k, v]) => v >= 2 * (cout.get(k) || 0)).map(([k]) => k.split(',').map(Number));
+    let n2 = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (inM(x, y) || !al(x, y) || y > (low[x] ?? -1)) continue; const p = c(x, y);
+      if (p[0] * .3 + p[1] * .59 + p[2] * .11 < 45 || skin(...p) || !pal.some(q => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) + Math.abs(p[2] - q[2]) <= 10)) continue;
+      let touch = false, sk = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const X = x + a, Y = y + b; if ((a || b) && X >= 0 && Y >= 0 && X < W && Y < H) { if (inM(X, Y)) touch = true; if (al(X, Y) && skin(...c(X, Y))) sk++; } }
+      if (touch && sk < 4) n2++; }
+    if (n2) bad.push(`${n} : ${n2} px de cheveux hors masque`);
   }
   assert.deepEqual(bad, []);
 });
