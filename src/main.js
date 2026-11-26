@@ -338,7 +338,8 @@ addEventListener('pointerdown', e => { if (e.button === 2) { e.preventDefault();
 addEventListener('mousedown', e => { if (e.button === 2) e.preventDefault(); }, true);
 $('#bSet').onclick = () => { audio.play('ui'); settingsPanel.open(); };
 $('#bMap').onclick = () => { audio.play('ui'); mapView.open(); };
-g.bus.on('openMap', () => mapView.open());   // 26/11 : la carte s'ouvre depuis le menu (rubrique Partie) — signal à part : « open » ouvrait aussi une boutique vide
+g.bus.on('openMap', () => mapView.open());
+g.bus.on('battle', w => { if (w === 'close' && mp && mp.resendPos) mp.resendPos(); });   // 26/11 : après un combat ou un duel, les autres nous revoient tout de suite   // 26/11 : la carte s'ouvre depuis le menu (rubrique Partie) — signal à part : « open » ouvrait aussi une boutique vide
 // 26/11 : pastilles rouges sur ⭐ et ☰
 const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {

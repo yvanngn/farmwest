@@ -8,6 +8,7 @@ import { TECHS, TECH_CD, CRIT_P, CRIT_MULT, ATB_RATE } from './battle.js';
 export const DUEL_HP = 100, DUEL_ATK = 12;   // 💡
 const minGap = () => 0.85 * 1000 / ATB_RATE;   // un coup au plus toutes les ~2,1 s
 export const DUEL_NEAR = 8;
+const sceneMatch = (a, b) => (a || 'farm') === (b || 'farm');
 const send = (g, payload) => g.bus.emit('net', { event: 'duel', payload: { ...payload, from: g.uid || 'moi' } });
 const log = (B, t) => { B.log.push(t); if (B.log.length > 4) B.log.shift(); };
 export const nearestPlayer = g => {
@@ -53,6 +54,7 @@ export function onDuel(g, p) {
   if (p.act === 'go' && g.duelAsked === p.from && !B) { g.duelAsked = null; startDuel(g, p.from, p.name); return true; }
   if (p.act === 'no') { g.duelAsked = null; g.bus.emit('toast', '⚔️ Duel refusé.'); return true; }
   if (!B || !B.duel || B.duel.peer !== p.from || B.over) return false;
+  B.duel.goneSince = null;   // il est bien là
   const f = B.foes[0];
   if (p.act === 'hit') {
     const now = g.now(), D = B.duel, T = p.tech && TECHS[p.tech];
@@ -72,10 +74,15 @@ export function onDuel(g, p) {
 // Fin du duel : les vrais PV reviennent.
 export function closeDuel(g) { const B = g.battle; g.S.maxHp = B.duel.maxHp0; g.S.hp = Math.min(g.S.maxHp, B.duel.hp0); g.battle = null; g.bus.emit('battle', 'close'); return B.over; }
 // 25/11 : sûreté — si l'adversaire se déconnecte ou quitte la zone, le duel s'annule (plus d'écran bloqué).
+// 26/11 : pas d'annulation sur une absence passagère (message en retard, reconnexion) : l'adversaire doit être parti
+// depuis DUEL_GONE_MS. Avant, un duel s'annulait dès qu'il manquait un instant (et on était « sorti » du duel).
+export const DUEL_GONE_MS = 8000;
 export function duelTick(g) {
   const B = g.battle; if (!B || !B.duel || B.over) return false;
-  const o = (g.others || {})[B.duel.peer];
-  if (o && (o.scene || 'farm') === (B.scene || 'farm')) return false;
+  const o = (g.others || {})[B.duel.peer], D = B.duel, now = g.now();
+  if (o && (o.scene == null || sceneMatch(o.scene, B.scene))) { D.goneSince = null; return false; }
+  if (D.goneSince == null) { D.goneSince = now; return false; }
+  if (now - D.goneSince < DUEL_GONE_MS) return false;
   log(B, '🏳️ Ton adversaire est parti : duel annulé.'); B.over = 'fled'; g.bus.emit('battle', 'fled');
   return true;
 }
