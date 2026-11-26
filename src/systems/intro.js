@@ -21,7 +21,8 @@ export const RIDE = {
 export const FARM_DROP = { x: 16.5, y: 33.6 };   // devant l'entrée sud de la ferme
 
 export const introActive = S => !!(S.intro && S.intro.step && S.intro.step !== 'done');
-const myst = (g, lines, onEnd, extra = {}) => { g.introWait = true; g.bus.emit('say', { name: CHEF.name, title: CHEF.title, color: CHEF.color, voice: CHEF.voice, lines, ...extra, onEnd: () => { g.introWait = false; onEnd && onEnd(); } }); };
+// 26/11 : une bulle encore ouverte quand on passe l'intro ne doit plus relancer la suite (diligence…) : jeton g.introTok.
+const myst = (g, lines, onEnd, extra = {}) => { const tok = g.introTok || 0; g.introWait = true; g.bus.emit('say', { name: CHEF.name, title: CHEF.title, color: CHEF.color, voice: CHEF.voice, lines, ...extra, ...(extra.onChoose ? { onChoose: i => { if ((g.introTok || 0) === tok) extra.onChoose(i); } } : {}), onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; onEnd && onEnd(); } }); };
 
 function startRide(g, scene) {
   const S = g.S, R = RIDE[scene];
@@ -42,7 +43,7 @@ export function introTick(g, dt) {
     if (!g.whistled && g.introT > 500) { g.whistled = true; g.bus.emit('sfx', 'whistle'); }
     if (g.introT < TRAIN_MS) return 'train';
     g.introWait = true;
-    g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { g.introWait = false; I.step = 'descente'; } });
+    { const tok = g.introTok || 0; g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; I.step = 'descente'; } }); }
     return 'thoughts';
   }
   if (I.step === 'descente') {   // il descend du wagon et marche jusqu'au quai, où le Maire l'attend (23/11)
@@ -129,7 +130,8 @@ export function chooseFarm(g, i) {
 export function skipIntro(g) {
   const S = g.S;
   if (!introActive(S)) return false;
-  g.introWait = false; g.introHidden = false; g.ride = null;
+  g.introTok = (g.introTok || 0) + 1; g.bus.emit('sayClose');   // les bulles de l'intro encore ouvertes ne relancent plus rien
+  g.introWait = false; g.introHidden = false; g.ride = null; g.lotAsking = false; g.cutscene = null;
   if (choosing(g)) { S.intro.step = 'choix'; askFarm(g); return true; }   // 25/11 : on passe l'intro, mais on choisit quand même sa ferme
   if (S.farmLot == null || S.intro.step !== 'fin') S.farmLot = homeLot(g);
   return finishIntro(g);

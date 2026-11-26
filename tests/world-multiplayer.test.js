@@ -70,3 +70,21 @@ test('Farmwest 2d : ferme → forêt (à l’est) → caverne (fermée)', async 
   assert.equal(act(g, 29, 9), 'locked', 'la caverne est fermée');
   assert.equal(act(g, 0, 9), 'door'); assert.equal(S.scene, 'farm');
 });
+
+test('26/11 : un joueur immobile reste visible chez les autres (position renvoyée toutes les 3 s)', async () => {
+  const M = await import('../src/net/multiplayer.js');
+  assert.ok(M.HEARTBEAT_MS * 3 < M.STALE_MS, 'renvoyé bien avant d’être effacé');
+  assert.equal(M.posDue('a', 'a', 1000, 0), false); assert.equal(M.posDue('a', 'a', 3000, 0), true); assert.equal(M.posDue('b', 'a', 10, 0), true);
+  // sans renvoi, il était effacé au bout de 15 s ; avec, il reste
+  const others = {}; M.applyPos(others, { id: 'x', x: 3, y: 4, s: 'farm:1' }, 0, 0);
+  for (let t = 3000; t <= 30000; t += 3000) { M.applyPos(others, { id: 'x', x: 3, y: 4, s: 'farm:1' }, t, 0); M.pruneStale(others, t + 100); }
+  assert.ok(others.x, 'toujours là après 30 s sans bouger');
+});
+
+test('26/11 : courir — bouton d’action maintenu en marchant (ou Maj) : plus rapide', async () => {
+  const { updatePlayer, RUN_MULT } = await import('../src/systems/movement.js');
+  const run = on => { const { g } = makeGame({ state: { scene: 'farm', x: 20.5, y: 18.5 } }); g.running = on; const x0 = g.S.x; for (let i = 0; i < 10; i++) updatePlayer(g, 0.02, { right: true }); return g.S.x - x0; };
+  const walk = run(false), sprint = run(true); assert.ok(Math.abs(sprint / walk - RUN_MULT) < .01, `course ×${RUN_MULT}`);
+  const fs = await import('node:fs'), c = fs.readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
+  assert.match(c, /if \(walking\(\)\) \{ g\.running = true; return; \}/); assert.match(c, /g\.running = false/);
+});

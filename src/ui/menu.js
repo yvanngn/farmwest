@@ -278,7 +278,7 @@ export function createMenu(g, opts) {
   };
   function go(t) {
     if (t === 'reglages') { close(); g.bus.emit('open', 'settings'); return; }
-    if (t === 'carte') { close(); g.bus.emit('open', 'map'); return; }
+    if (t === 'carte') { close(); g.bus.emit('openMap'); return; }
     tab = t; if (['journal', 'quests', 'social', 'histoire'].includes(t)) setJournalTab(g.S, t);
     if (t === 'quests' && opts.seenQuests) opts.seenQuests();
     render();

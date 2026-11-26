@@ -54,7 +54,7 @@ export function createMapView(g, renderer, audio) {
     }
     if (!useImg) for (const [t, x, y] of LABELS) { const [px, py] = P(x, y); drawLabel(ctx, t, px, py, fs * .7); }   // 19/11 : les noms des lieux reviennent (demande de l'utilisateur)
     // moi : point rouge qui pulse ; les autres joueurs : points bleus
-    for (const o of others) { if (!o.scene) continue; const q = regionPos({ scene: o.scene, farmLot: (o.scene || 'farm') === 'farm' ? (S.farmLot || 0) : o.farmLot, x: o.x, y: o.y }), [px, py] = P(q.x, q.y); if (o.name) drawLabel(ctx, o.name, px, py - 14 * d, fs * .5); ctx.fillStyle = '#5aa8ff'; ctx.beginPath(); ctx.arc(px, py, 5 * d, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 * d; ctx.stroke(); }
+    for (const o of others) { if (!o.scene) continue; const sc0 = /@(\d)$/.test(o.scene) ? 'farm:' + o.scene.slice(-1) : o.scene, q = regionPos({ scene: sc0, farmLot: (sc0 || 'farm') === 'farm' ? (S.farmLot || 0) : o.farmLot, x: /@/.test(o.scene) ? null : o.x, y: o.y }), [px, py] = P(q.x, q.y); if (o.name) drawLabel(ctx, o.name, px, py - 14 * d, fs * .5); ctx.fillStyle = '#5aa8ff'; ctx.beginPath(); ctx.arc(px, py, 5 * d, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 * d; ctx.stroke(); }
     const me = regionPos(S), [mx, my] = P(me.x, me.y), pr = (6 + Math.sin(now / 200) * 1.5) * d;
     ctx.fillStyle = 'rgba(229,83,75,.3)'; ctx.beginPath(); ctx.arc(mx, my, pr * 2, 0, 7); ctx.fill();
     ctx.fillStyle = '#e5534b'; ctx.beginPath(); ctx.arc(mx, my, pr, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * d; ctx.stroke();

@@ -440,3 +440,15 @@ test('18/11 : quêtes secondaires de la cabane (agrandir, lit, coffre), visibles
   // coffre : plan chez Harry → fabriquer
   assert.ok(buyPattern(g, 'p_coffre')); assert.ok(craftHand(g, 'chest')); assert.ok(questProgress(S, 'coffre').done.every(Boolean));
 });
+
+test('26/11 : passer l’intro pendant qu’une bulle du Maire est ouverte ne bloque plus le jeu', async () => {
+  const I = await import('../src/systems/intro.js');
+  const { g, S } = makeGame({ state: { scene: 'gare', intro: { met: true, myst: 'wait', arrived: false, step: 'train' }, farmLot: 0 } });
+  const bubbles = []; g.bus.on('say', m => bubbles.push(m)); let closed = 0; g.bus.on('sayClose', () => closed++);
+  for (let t = 0; t < 400 && !bubbles.length; t++) I.introTick(g, 0.1);   // on avance jusqu'à la 1re bulle du Maire
+  assert.ok(bubbles.length, 'une bulle est ouverte');
+  assert.ok(I.skipIntro(g)); assert.equal(S.scene, 'farm'); assert.equal(closed, 1, 'la bulle est fermée');
+  bubbles[0].onEnd && bubbles[0].onEnd();   // la bulle se ferme après coup : elle ne relance pas la suite de l'intro
+  for (let t = 0; t < 50; t++) I.introTick(g, 0.1);
+  assert.equal(S.scene, 'farm'); assert.equal(g.ride, null); assert.equal(g.introWait, false); assert.equal(S.intro.step, 'done');
+});
