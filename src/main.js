@@ -89,7 +89,7 @@ import { watchUpdates } from './ui/update.js';
 import { createEmotes } from './ui/emotes.js';
 import { createArcade } from './ui/arcade.js';   // 25/11 : borne d'arcade du saloon   // 25/11 : émojis et chat en multijoueur   // v0.2.0 : « nouvelle version disponible »   // 25/11 : serveur de jeu (VPS) à la place de Supabase
 import { createSaveManager, localAdapter, serverAdapter, localKey , resetLocal } from './net/save.js';
-import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames } from './net/games.js';
+import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames , listOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
 import { createSellPanel } from './ui/sellPanel.js';
@@ -249,7 +249,7 @@ async function deleteGame(gm) {   // lot 8 : solo ou à plusieurs (validation da
   toast('🗑️ Partie effacée.');
   return games;
 }
-const gamesPanel = createGamesPanel({ audio, online: () => !!net.sb, onDelete: deleteGame, onPick(p) {
+const gamesPanel = createGamesPanel({ audio, online: () => !!net.sb, onDelete: deleteGame, listGames: () => net.sb ? listOnlineGames(net.sb) : Promise.resolve([]), onPick(p) {
   if (p.kind === 'continue') return continueGame(p.game);
   pending = p; title.close(); custom.open(false, false);
 } });

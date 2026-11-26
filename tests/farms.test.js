@@ -115,3 +115,12 @@ test('26/11 : onglet 👥 Joueurs — ferme, argent, XP, niveau, dernière conne
   const { tabShown } = await import('../src/ui/menu.js').catch(() => ({}));
   if (tabShown) { assert.equal(tabShown({ game: { mode: 'solo' } }, 'joueurs'), false); assert.equal(tabShown({ game: { mode: 'multi' } }, 'joueurs'), true); }
 });
+
+test('26/11 : parcourir les parties à rejoindre — libellé clair avec le code unique', async () => {
+  const { openGameLabel } = await import('../src/net/games.js');
+  assert.equal(openGameLabel({ host: 'Lou', code: 'FERME-7K2Q', players: 2, max: 4, mine: false }), '👥 Partie de Lou · FERME-7K2Q · 2/4 joueurs');
+  assert.match(openGameLabel({ host: 'Yvan', code: 'FERME-AB12', players: 1, max: 4, mine: true }), /déjà la tienne/);
+  assert.match(openGameLabel({ host: 'Max', code: 'FERME-ZZ99', players: 1, max: 4 }), /1\/4 joueur\b/);
+  const fs = await import('node:fs'), gp = fs.readFileSync(new URL('../src/ui/gamesPanel.js', import.meta.url), 'utf8');
+  assert.ok(gp.includes("data-k=\"browse\"") && gp.includes('showBrowse'), 'un bouton pour voir les parties ouvertes');
+});

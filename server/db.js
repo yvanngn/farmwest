@@ -13,7 +13,7 @@ export class GameError extends Error {}
 // 25/11 (demande de l'utilisateur) : tous les joueurs recommencent leur partie (solo et multi). Au démarrage, si ce
 // repère n'a pas encore été appliqué, les parties, fermes, sauvegardes et annonces du marché sont effacées (les noms des
 // joueurs restent). Changer ce repère = une nouvelle remise à zéro au prochain déploiement.
-export const RESET_EPOCH = '2026-11-25-a';
+export const RESET_EPOCH = '2026-11-26-b';   // 26/11 : nouvelle remise à zéro (parties propres)
 
 export function createDb(url) {
   const pool = new pg.Pool({ connectionString: url, max: 10 });
@@ -99,6 +99,19 @@ export function createDb(url) {
         catch (e) { if (e.code === '23505') throw new GameError('Cette ferme est déjà prise.'); throw e; }
         return { lot, mine: false };
       });
+    },
+    // 26/11 (demande de l'utilisateur) : la liste des parties à plusieurs qu'on peut rejoindre (pas pleines), pour choisir
+    // sans code. Les plus récentes d'abord ; au plus 40. Chacune garde son code unique pour la retrouver.
+    async openGames(uid) {
+      const r = await q(`select g.id, g.code, g.max_players,
+          (select count(*)::int from ferme_players x where x.game_id = g.id) players,
+          a.name host, g.created_at,
+          exists(select 1 from ferme_players me where me.game_id = g.id and me.player_id = $1) mine
+        from ferme_games g join ferme_players_acc a on a.id = g.owner_id
+        where g.mode = 'multi'
+          and (select count(*)::int from ferme_players x where x.game_id = g.id) < g.max_players
+        order by g.created_at desc limit 40`, [uid]);
+      return r.rows.map(x => ({ id: x.id, code: x.code, players: x.players, max: x.max_players, host: x.host, mine: x.mine, at: x.created_at ? Date.parse(x.created_at) : 0 }));
     },
     async myGames(uid) {
       const r = await q(`select g.id, g.code, g.mode, p.farm_lot,
