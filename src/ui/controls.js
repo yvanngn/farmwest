@@ -54,8 +54,12 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
   const press = (el, fn) => el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('presse'); fn(); setTimeout(() => el.classList.remove('presse'), 120); });
   // Bouton d'action : un appui = une action ; maintenu = l'action se répète (couper, miner…).
   const bAct = $('#bAct'); let rep = null;
-  const stop = () => { clearInterval(rep); rep = null; bAct.classList.remove('presse'); };
-  bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse'); onAct(true); clearInterval(rep); rep = setInterval(() => onAct(false), 340); });
+  // 26/11 (demande de l'utilisateur) : on marche et on appuie sur le bouton → on court (tant qu'il reste appuyé)
+  const stop = () => { clearInterval(rep); rep = null; bAct.classList.remove('presse'); g.running = false; };
+  const walking = () => !!(input.keys.ax || input.keys.ay || input.keys.up || input.keys.down || input.keys.left || input.keys.right);
+  bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse');
+    if (walking()) { g.running = true; return; }
+    onAct(true); clearInterval(rep); rep = setInterval(() => onAct(false), 340); });
   bAct.addEventListener('pointerup', stop); bAct.addEventListener('pointercancel', stop); bAct.addEventListener('lostpointercapture', stop);
   $('#bItems').onclick = onItems;   // les outils sont dans la barre du bas (hotbar.js)
 

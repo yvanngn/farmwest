@@ -13,9 +13,10 @@ export function createInput(cv, g, renderer, { isActive, onMenu }) {
   const keys = { up: false, down: false, left: false, right: false };
   addEventListener('keydown', e => {
     const k = MAP[e.key.toLowerCase()]; if (k) keys[k] = true;
+    if (e.key === 'Shift') keys.run = true;   // 26/11 : Maj = courir
     if (e.key.toLowerCase() === 'e' && isActive()) onMenu();
   });
-  addEventListener('keyup', e => { const k = MAP[e.key.toLowerCase()]; if (k) keys[k] = false; });
+  addEventListener('keyup', e => { const k = MAP[e.key.toLowerCase()]; if (k) keys[k] = false; if (e.key === 'Shift') keys.run = false; });
 
   let dragging = false, dragMode = false, lastTile = null, hold = 0;
   cv.addEventListener('pointerdown', e => {

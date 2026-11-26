@@ -21,6 +21,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 ## 2. Commandes
 - **Se déplacer** : joystick flottant (écran tactile) ou flèches / ZQSD / WASD. On ne traverse ni les habitants ni les animaux.
 - **Agir** : bouton ✋ ou espace (couper, casser, ramasser, parler, réparer, creuser…). **L'outil se choisit tout seul** selon ce qu'on vise (hache, pioche, marteau, pelle, faucille, canne, épée) ; l'icône du bouton le montre. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main (touches 1-8, Tab pour la roue).
+- **Courir** (26/11) : en marchant, garde le bouton ✋ appuyé (ou Maj au clavier) : on va 1,6 fois plus vite.
 - **Barre rapide** (en bas) : les objets choisis dans le sac (« ☆ Barre rapide », 8 au plus). Un plat se mange d'un toucher ; une graine ou un objet à poser se prend en main. « ＋ » ouvre le sac.
 - **Magasins** (centre-ville) : on entre et on s'adresse au comptoir.
 - **Menus** (26/11) : à l'écran, ☰ (le menu), ⭐ (les quêtes) et 🎒 (le sac) ; une pastille rouge signale du nouveau. Le menu ☰ monte du bas (glisser vers le bas pour le fermer) et a 4 rubriques en tuiles : **🎒 Sac** (sac, équipement), **🛠️ Fabriquer** (recettes, forge, métiers), **📓 Carnet** (quêtes, activités, liens, histoire, poissons), **👥 Partie** (joueurs en multi, carte, réglages). Pêche, équipement et forge apparaissent quand ils servent. Carte : aussi la touche M.

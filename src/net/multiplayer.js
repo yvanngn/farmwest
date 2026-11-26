@@ -10,6 +10,10 @@ import { VERSION } from '../version.js';
 export const VERSION_TAG = `${VERSION.major}.${VERSION.minor}.${VERSION.patch}`;
 
 export const STALE_MS = 15000;
+// 26/11 : même immobile, on renvoie sa position toutes les 3 s. Avant, un joueur qui ne bougeait pas pendant 15 s
+// disparaissait chez les autres (effacé comme « parti »), et celui qui arrivait ne le voyait pas.
+export const HEARTBEAT_MS = 3000;
+export const posDue = (msg, lastSent, now, lastT) => msg !== lastSent || now - lastT >= HEARTBEAT_MS;
 
 // --- Fonctions pures (testables sans réseau) ---
 // Chaque joueur a sa propre ferme : on envoie « farm:<emplacement> ». On ne voit un autre joueur sur
@@ -46,7 +50,7 @@ export const posMessage = (S, frame) => [S.x.toFixed(2), S.y.toFixed(2), S.dir, 
 
 // --- Connexion (25/11 : salon de la partie sur le serveur de jeu ; avant : Supabase Realtime) ---
 export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
-  let on = false, snapSt = {}, seenV = {}, last = 0, lastSent = '', lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
+  let on = false, snapSt = {}, seenV = {}, last = 0, lastSent = '', lastPosT = 0, lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
   const meta = () => ({ name: g.S.name, look: g.S.look, farmLot: g.S.farmLot ?? null, v: VERSION_TAG, rock: bigRock(g.S).hits });   // 25/11 : ferme pas encore choisie = null ; version du jeu   // chaque joueur annonce son emplacement de ferme
   return {
     join() {
@@ -75,7 +79,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
       if (!on || now - last < CFG.NET_MS) return;
       last = now;
       const S = g.S, msg = posMessage(S, g.player.walkFrame);
-      if (msg !== lastSent) { lastSent = msg; api.bc('pos', { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot) }); }
+      if (posDue(msg, lastSent, now, lastPosT)) { lastSent = msg; lastPosT = now; api.bc('pos', { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot) }); }
       const h = bigRock(S).hits; if (h !== lastRock && now - lastRockT > 2000) { lastRock = h; lastRockT = now; api.bc('rock', { id: uid, h }); }   // ≤ 1 envoi / 2 s, seulement si ça change
       const st = battleState(g);   // lot 30c : l'hôte d'un combat le diffuse (4 fois par seconde au plus), et encore 2 s après la fin
       if (st) btTail = { st, until: now + 2000 }; else if (btTail && now > btTail.until) btTail = null;

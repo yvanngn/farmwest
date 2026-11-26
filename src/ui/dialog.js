@@ -31,6 +31,7 @@ export function createDialog(g, audio) {
   });
   const next = () => { audio.play('ui'); show(); };
   const close = () => { queue = []; show(); };
+  g.bus.on('sayClose', () => { if (cur || queue.length) { cur = null; close(); } });   // 26/11 : on passe l'intro → ses bulles se ferment (sans relancer leur suite)
   function pick(i) { const c = cur; audio.play('ui'); show(); c.onChoose(i); }
   box.addEventListener('pointerup', e => {
     const b = e.target.closest('[data-c]');
