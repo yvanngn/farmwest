@@ -9,7 +9,7 @@ import { WebSocketServer } from 'ws';
 import { createDb, GameError } from './db.js';
 
 const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
-const BC_EVENTS = new Set(['pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat', 'duel', 'farm', 'farmEdit']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
+const BC_EVENTS = new Set(['pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
 
 export function createServer({ db, port = PORT, host = HOST, log = console.log }) {
   const rooms = new Map();   // id de partie → Set de connexions
