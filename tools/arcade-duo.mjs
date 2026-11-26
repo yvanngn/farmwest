@@ -53,9 +53,17 @@ check(yA1 > yA0 + .5, 'les gestes du 2e joueur le font avancer chez l’hôte (v
 check(Math.abs(yB1 - yA1) < .8, 'chez le 2e joueur, sa position suit celle de l’hôte');
 // B tire : chez A, un tir rouge apparaît
 const shotsBefore = await A.ev(`window.__arcade.st().G.shots.filter(s=>s.team===1&&s.from===3).length`);
-await B.ev(`document.querySelector('#arcAtk').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))`);
-let seen = 0; for (let k = 0; k < 25; k++) { seen = Math.max(seen, await A.ev(`window.__arcade.st().G.shots.filter(s=>s.from===3).length`)); await sleep(40); }
-check(seen >= 1, 'le tir du 2e joueur part chez l’hôte');
+// 26/11 : visée en glissant — le 2e joueur glisse vers la DROITE de son écran (retourné) : chez l'hôte, le tir part vers la gauche
+await B.ev(`(()=>{const b=document.querySelector('#arcAtk'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o=(t,dx)=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:7,clientX:x+dx,clientY:y}));
+  o('pointerdown',0); o('pointermove',30); o('pointermove',60); o('pointerup',60);})()`);
+let seen = null; for (let k = 0; k < 25 && !seen; k++) { seen = await A.ev(`(()=>{const s=window.__arcade.st().G.shots.find(s=>s.from===3); return s ? {vx:s.vx, vy:s.vy} : null})()`); await sleep(40); }
+check(!!seen, 'le tir du 2e joueur part chez l’hôte');
+check(seen && seen.vx < -5 && Math.abs(seen.vy) < 2, 'il part dans la direction visée en glissant (vers la gauche du terrain, vu de l’hôte)');
+await sleep(700);
+await A.ev(`(()=>{const b=document.querySelector('#arcAtk'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o=(t,dx,dy)=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:8,clientX:x+dx,clientY:y+dy}));
+  o('pointerdown',0,0); o('pointermove',40,-40); o('pointerup',40,-40);})()`);
+let mine = null; for (let k = 0; k < 25 && !mine; k++) { mine = await A.ev(`(()=>{const s=window.__arcade.st().G.shots.find(s=>s.from===0); return s ? {vx:s.vx, vy:s.vy} : null})()`); await sleep(40); }
+check(mine && mine.vx > 3 && mine.vy < -3, 'l’hôte vise lui aussi en glissant (en haut à droite)');
 // fin : A marque deux fois
 await A.ev(`(()=>{const G=window.__arcade.st().G; G.score=[1,0]; G.pause=0; G.ball.holder=null; G.ball.x=7.5; G.ball.y=.05; G.ball.vx=0; G.ball.vy=0;})()`); await sleep(1200);
 { const oa = await A.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`), ob = await B.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`); check(oa === 'win' && ob === 'lose', 'la fin est vue du bon côté (hôte gagne, 2e joueur perd)'); }

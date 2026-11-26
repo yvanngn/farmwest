@@ -27,3 +27,6 @@ export const WEATHER_LABELS = { sun: '☀️ Soleil', cloud: '⛅ Nuageux', rain
 // 26/11 (demande de l'utilisateur) : couleurs de peau et d'yeux proposées au joueur.
 export const HERO_SKIN = ['#f6d2b0', '#f4c8a0', '#e8b088', '#d2956a', '#a9704a', '#7a4e30'];
 export const HERO_EYE = ['#3a6aa8', '#4a8a4a', '#6a4a2a', '#2a2a2a', '#7a4aa8', '#a83a3a'];
+// 26/11 (demande de l'utilisateur) : couleurs des vêtements (chemise à carreaux et salopette ; la 1re = celle d'origine).
+export const HERO_SHIRT = ['#c0342e', '#3a7ad0', '#3f9a4a', '#e0b03a', '#8a4ad0', '#e8e4d8', '#3a3a3a', '#e07ab0'];
+export const HERO_OVERALLS = ['#3f62a8', '#3a7a3a', '#8a5a32', '#a8302b', '#4a4a52', '#6a4aa0'];
