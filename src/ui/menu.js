@@ -1,3 +1,4 @@
+import { playerRows } from '../systems/players.js';
 import { museumCount } from '../systems/museum.js';
 import { genre } from '../core/genre.js';
 import { FISH, ZONE_NAMES } from '../data/fish.js';
@@ -41,13 +42,14 @@ import { NEED, SKILL_NAMES, SKILL_MAX } from '../data/tools.js';
 import { VEINS } from '../data/nature.js';
 
 const JTABS = { journal: '📝 Activités', quests: '⭐ Quêtes en cours', social: '💞 Liens', histoire: '📖 Histoire' };   // 19/11 : onglets du journal
-const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', poissons: '🐟 Poissons', metiers: '🧑‍🔧 Métiers', forge: 'Forge', social: 'Liens', recettes: '📜 Recettes', reglages: '⚙ Réglages' };   // 20/11 : les réglages (et la sauvegarde) passent dans le menu   // 19/11 : recettes et quêtes ont leur bouton près de l'action
+const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', poissons: '🐟 Poissons', metiers: '🧑‍🔧 Métiers', forge: 'Forge', social: 'Liens', recettes: '📜 Recettes', joueurs: '👥 Joueurs', reglages: '⚙ Réglages' };   // 20/11 : les réglages (et la sauvegarde) passent dans le menu   // 19/11 : recettes et quêtes ont leur bouton près de l'action
 // 25/11 (demande de l'utilisateur) : au début, on cache du menu ce qui ne sert pas encore et qui perturbe : la pêche (sans
 // canne), l'équipement (sans rien à porter) et la forge / compétences (avant le niveau 3).
 export function tabShown(S, k) {
   if (k === 'poissons') return !!(S.tools && S.tools.rod) || Object.keys(S.fishLog || {}).length > 0;
   if (k === 'equip') return Object.values(S.equip || {}).some(Boolean) || Object.keys(S.inv || {}).some(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
   if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
+  if (k === 'joueurs') return !!(S.game && S.game.mode === 'multi');   // 26/11 : qui joue dans la partie
   return true;
 }
 const TITLES = { saloonShop: '🍹 Saloon Baloon', recettes: '🛠️ Recettes', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
@@ -66,6 +68,7 @@ export function createMenu(g, opts) {
       return card(`<div class="t">📜 <b>${p.n}</b></div><div>${o.i} ${o.n} : ${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}`).join(' ')}</div><div>${p.price} $ · ${JOBS[p.job].i} ${JOBS[p.job].n}${p.pot ? ' · chaudron 🍲' : ''}</div>${own ? '<small>✅ Déjà appris</small>' : p.soon ? '<button disabled>⏳ Bientôt</button>' : p.lvl && level(S) < p.lvl ? `<button disabled>🔒 Niveau ${p.lvl}</button>` : `<button data-pattern="${id}" ${S.money >= p.price ? '' : 'disabled'}>Acheter le patron</button>`}`); }).join('') + '</div>'; };
   const sellBtn = shop => `<p class="row" style="margin:4px 0"><button data-sellto="${shop}">💰 Vendre ici (${SELL_RATE.shop * 100} % du prix)</button></p>`;   // 20/11
   const views = {
+    joueurs: S => `<p class="info">👥 Les joueurs de la partie${S.game && S.game.code ? ' (code ' + esc(S.game.code) + ')' : ''}. Dernière connexion : dernière sauvegarde.</p><div id="plList"><p class="info">⏳ Chargement…</p></div>`,
     saloonShop: S => `<p class="info">Les boissons d’Ed : elles rendent de l’énergie. Le coca donne en plus un coup de vitesse (+50 %) pendant 5 minutes.</p>${shopGrid(S, 'saloon')}`,   // 25/11
     igorShop: S => `<p class="info">Patrons et outils du forgeron.</p>${sellBtn('forge')}${patternGrid(S, 'forge')}${shopGrid(S, 'forge')}`,
     bakery: S => `<p class="info">Farine et patrons : le pain se prépare au chaudron.</p>${sellBtn('bakery')}${patternGrid(S, 'bakery')}${shopGrid(S, 'bakery')}`,
@@ -232,6 +235,16 @@ export function createMenu(g, opts) {
     };
   }
 
+  // 26/11 (demande de l'utilisateur) : les joueurs de la partie (en ligne ou non), leur ferme, argent, XP, niveau, dernière connexion
+  async function renderGamePlayers() {
+    const box = document.getElementById('plList'); if (!box) return;
+    let rows = null; try { rows = opts.gamePlayers ? await opts.gamePlayers() : null; } catch { rows = null; }
+    if (!document.getElementById('plList')) return;
+    if (!rows) { box.innerHTML = '<p class="info">Liste indisponible hors ligne.</p>'; return; }
+    const L = playerRows(rows, g.S, g.others, Date.now());
+    box.innerHTML = L.map(p => card(`<div class="pl-row"><b>${p.online ? '🟢' : '⚪'} ${esc(p.name)}${p.self ? ' (toi)' : ''}</b><small>${esc(p.farm)}</small>
+      <div class="pl-stats"><span>💰 ${p.money == null ? '—' : p.money + ' $'}</span><span>⭐ Niv. ${p.level == null ? '—' : p.level}</span><span>✨ ${p.pxp == null ? '—' : p.pxp + ' XP'}</span><span>🕒 ${esc(p.seen)}</span></div></div>`)).join('');
+  }
   const handlers = {
     use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
     sellto: s => { document.getElementById('ovBag').classList.remove('on'); g.bus.emit('open', 'sellTo:' + s); }, equip: id => equip(g, id), unequip: k => unequip(g, k),
@@ -243,6 +256,7 @@ export function createMenu(g, opts) {
     const xb = xpBar(g.S), prof = !jmode && !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
     $('#tabBody').innerHTML = prof + code + views[tab](g.S);
     if (tab === 'market') renderPlayers();
+    if (tab === 'joueurs') renderGamePlayers();
   }
   $('#tabs').onclick = e => { const t = e.target.dataset.t; if (t === 'journal' && !jmode) { audio.play('ui'); openJournal(); return; }   // 24/11 : le journal aussi depuis le menu ☰ (pas seulement sur la table de la cabane)
     if (t === 'reglages') { $('#ovBag').classList.remove('on'); audio.play('ui'); g.bus.emit('open', 'settings'); return; } if (t) { tab = t; if (jmode) setJournalTab(g.S, t); audio.play('ui'); render(); } };   // 19/11 : l'onglet du journal est gardé dans la sauvegarde

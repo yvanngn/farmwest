@@ -174,7 +174,8 @@ async function doSave(manual) {
   if (manual && res) toast(ok ? 'Partie sauvegardée ✔' : 'Sauvegardé localement (cloud indisponible)');
 }
 
-const menu = createMenu(g, { online: () => !!(mp && mp.online), audio, get market() { return playerMarket; } });
+const menu = createMenu(g, { online: () => !!(mp && mp.online), audio, get market() { return playerMarket; },
+  gamePlayers: () => net.sb && g.S.game && g.S.game.id ? net.sb.req('game_players', { game: g.S.game.id }) : Promise.resolve(null) });   // 26/11 : onglet 👥 Joueurs
 const custom = createCustomizer({
   getLook: () => g.S.look,
   getName: () => g.S.name,

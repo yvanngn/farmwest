@@ -70,6 +70,13 @@ export function createDb(url) {
         return row({ ...g, farm_lot: me ? me.farm_lot : null, players: n });
       });
     },
+    // 26/11 (demande de l'utilisateur) : qui joue dans la partie — nom, ferme, argent, XP, dernière sauvegarde.
+    async gamePlayers(uid, { game }) {
+      if (!(await member(game, uid))) throw new GameError('Pas membre de cette partie');
+      return (await q(`select p.name, p.farm_lot lot, (s.data->>'money')::numeric money, (s.data->>'pxp')::numeric pxp, s.saved_at
+        from ferme_players p left join ferme_saves s on s.game_id = p.game_id and s.player_id = p.player_id
+        where p.game_id = $1 order by p.joined_at`, [game])).rows.map(r => ({ name: r.name, lot: r.lot, money: r.money == null ? null : Math.round(+r.money), pxp: r.pxp == null ? null : Math.round(+r.pxp), seen: r.saved_at ? +new Date(r.saved_at) : null }));
+    },
     // Les fermes déjà attribuées de la partie : [{ lot, name }].
     async gameLots(uid, { game }) {
       if (!(await member(game, uid))) throw new GameError('Pas membre de cette partie');

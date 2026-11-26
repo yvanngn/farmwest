@@ -1,3 +1,4 @@
+import { farmLabel } from '../systems/players.js';
 // Carte de la ferme : vue d'ensemble dézoomée, 4 niveaux de zoom,
 // déplacement au doigt (glisser), pincement et molette.
 import { $ } from './dom.js';
@@ -49,7 +50,7 @@ export function createMapView(g, renderer, audio) {
       const F = FARM_RECT(l), [x0, y0] = P(F.x, F.y), w = F.w * T * s, h = F.h * T * s, mine = l.id === (S.farmLot || 0);
       const who = mine ? S.name : (others.find(o => o.farmLot === l.id) || {}).name;
       if (mine) { ctx.strokeStyle = `rgba(242,200,50,${.6 + .4 * Math.sin(now / 300)})`; ctx.lineWidth = 3 * d; ctx.strokeRect(x0 - 2 * d, y0 - 2 * d, w + 4 * d, h + 4 * d); }
-      if (who) drawLabel(ctx, (mine ? '★ ' : '') + who, x0 + w / 2, y0 + h + fs * .3, fs * .62);
+      if (who) drawLabel(ctx, (mine ? '★ ' : '') + farmLabel(l.id, who), x0 + w / 2, y0 + h + fs * .3, fs * .62);   // 26/11 : « Ferme de Lou »
     }
     if (!useImg) for (const [t, x, y] of LABELS) { const [px, py] = P(x, y); drawLabel(ctx, t, px, py, fs * .7); }   // 19/11 : les noms des lieux reviennent (demande de l'utilisateur)
     // moi : point rouge qui pulse ; les autres joueurs : points bleus

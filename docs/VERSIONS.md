@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.27** — 2026-11-26 09:08 — Ferme de X sur la carte ; onglet Joueurs en multi
 - **0.2.26** — 2026-11-26 08:17 — Le jeu ne se fige plus (boucle, bulles, vieux téléphones, appli sur réseau faible) ; robot de test
 - **0.2.25** — 2026-11-26 07:20 — Combat : journal en onglet, tout tient sur téléphone
 - **0.2.24** — 2026-11-26 00:06 — Bouton 🧭 en haut à droite ; joystick dans Farm Ball

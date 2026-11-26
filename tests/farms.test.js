@@ -102,3 +102,16 @@ test('25/11 : en solo, pas de choix (ferme principale)', async () => {
   const { skipIntro, choosing } = await import('../src/systems/intro.js'); g.lotApi = fakeLots()('u');
   assert.equal(choosing(g), false); skipIntro(g); assert.equal(g.S.farmLot, 0);
 });
+
+test('26/11 : onglet 👥 Joueurs — ferme, argent, XP, niveau, dernière connexion ; « Ferme de X » sur la carte', async () => {
+  const { playerRows, farmLabel, since } = await import('../src/systems/players.js'), { levelOf } = await import('../src/systems/level.js');
+  assert.equal(farmLabel(2, 'Lou'), 'Ferme de Lou');
+  const now = 1e12, rows = [{ name: 'Lou', lot: 2, money: 300, pxp: 500, seen: now - 3 * 3600e3 }, { name: 'Yvan', lot: 0, money: 10, pxp: 0, seen: now - 9e5 }, { name: 'Max', lot: null, money: null, pxp: null, seen: null }, { name: 'Ana', lot: 1, money: 5, pxp: 5, seen: now - 2 * 86400e3 }];
+  const L = playerRows(rows, { name: 'Yvan', money: 999, pxp: 160 }, { x: { name: 'Ana' } }, now);
+  assert.deepEqual(L.map(p => p.name), ['Yvan', 'Ana', 'Lou', 'Max'], 'moi, puis ceux en ligne');
+  assert.equal(L[0].money, 999, 'mes chiffres à jour (pas la dernière sauvegarde)'); assert.equal(L[0].level, levelOf(160));
+  assert.equal(L[1].seen, 'en ligne'); assert.equal(L[2].seen, 'il y a 3 h'); assert.equal(L[2].farm, 'Ferme de Lou'); assert.equal(L[3].farm, 'Ferme pas encore choisie');
+  assert.equal(since(now - 2 * 86400e3, now), 'il y a 2 jours'); assert.equal(since(null, now), 'jamais');
+  const { tabShown } = await import('../src/ui/menu.js').catch(() => ({}));
+  if (tabShown) { assert.equal(tabShown({ game: { mode: 'solo' } }, 'joueurs'), false); assert.equal(tabShown({ game: { mode: 'multi' } }, 'joueurs'), true); }
+});

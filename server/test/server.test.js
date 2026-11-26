@@ -28,6 +28,10 @@ test('serveur de jeu : parties, choix de la ferme, salon, sauvegarde, marché', 
     assert.deepEqual(both.map(r => r.status), ['fulfilled', 'fulfilled']);
     assert.equal(both[1].value.lot, 2, 'on garde sa première ferme : on ne change pas de ferme');
     assert.deepEqual(await A.req('game_lots', { game: g.id }), [{ lot: 1, name: 'Cloudy' }, { lot: 2, name: 'Cloud' }]);
+    // 26/11 : la liste des joueurs (argent, XP, dernière sauvegarde)
+    await A.req('save_write', { game: g.id, data: { money: 777, pxp: 420 }, version: 'x' });
+    const pl = await B.req('game_players', { game: g.id });
+    assert.deepEqual(pl.map(p => [p.name, p.lot, p.money, p.pxp]), [['Cloud', 2, 777, 420], ['Cloudy', 1, null, null]]); assert.ok(pl[0].seen > 0);
     const j = await B.req('join_game', { code: g.code, name: 'Cloudy' });
     assert.equal(j.lot, 1, 'déjà membre : même ferme');
     const C2 = createApi('ws://127.0.0.1:3999'); await C2.hello('Intrus');
