@@ -62,7 +62,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'battle') noteBattle(g, p.id, p.st);   // lot 30c : combats des autres joueurs
         else if (ev === 'battleJoin') { if (p.host === uid) onJoin(g, p); }
         else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
-        else if (ev === 'duel') onDuel(g, p);   // 25/11 : duel entre joueurs
+        else if (ev === 'duel') { if (p && g.others[p.from]) g.others[p.from].ts = Date.now(); onDuel(g, p); }   // 25/11 : duel entre joueurs (26/11 : un message de l'adversaire prouve qu'il est là)
         else if (ev === 'rock') mergeRockHits(g.S, p.h);
         else if (ev === 'farm') receiveFarm(g, p);
         else if (ev === 'farmEdit') receiveFarmEdit(g, p);   // 25/11 : un voisin m'aide sur ma ferme   // 25/11 : l'état de la ferme d'un autre joueur
@@ -74,6 +74,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         for (const k in state) for (const m of state[k]) if (m && m.rock) mergeRockHits(g.S, m.rock); });
       api.joinRoom(world, meta());
     },
+    resendPos() { lastSent = ''; lastPosT = 0; },   // 26/11 : après un combat, on renvoie sa position tout de suite
     track() { if (on) api.meta(meta()); },
     tick(now) {
       if (!on || now - last < CFG.NET_MS) return;
