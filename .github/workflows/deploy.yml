@@ -25,6 +25,8 @@ jobs:
         run: npm ci --no-audit --no-fund && npm test
       - name: Robot qui touche l'écran au hasard (le jeu ne doit jamais se figer)
         run: node tools/robot.mjs 24 7
+      - name: Farm Ball à deux (deux navigateurs reliés)
+        run: node tools/arcade-duo.mjs
       - run: node tools/build-index.mjs
       - name: Copie sur le VPS
         env:

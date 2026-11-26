@@ -65,7 +65,8 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'duel') { if (p && g.others[p.from]) g.others[p.from].ts = Date.now(); onDuel(g, p); }   // 25/11 : duel entre joueurs (26/11 : un message de l'adversaire prouve qu'il est là)
         else if (ev === 'rock') mergeRockHits(g.S, p.h);
         else if (ev === 'farm') receiveFarm(g, p);
-        else if (ev === 'farmEdit') receiveFarmEdit(g, p);   // 25/11 : un voisin m'aide sur ma ferme   // 25/11 : l'état de la ferme d'un autre joueur
+        else if (ev === 'farmEdit') receiveFarmEdit(g, p);
+        else if (ev === 'arcade') g.bus.emit('arcadeNet', p);   // 26/11 : Farm Ball à deux   // 25/11 : un voisin m'aide sur ma ferme   // 25/11 : l'état de la ferme d'un autre joueur
         else if ((ev === 'emote' || ev === 'chat') && g.others[p.id]) setBubble(g.others[p.id], ev === 'chat' ? cleanChat(p.t) : String(p.e || '').slice(0, 4));   // 25/11 : émojis et chat   // lot 29 : coups partagés sur l'énorme rocher
       });
       api.on('presence', ({ state }) => { lastSent = '';   // quelqu'un arrive : on renvoie sa position (sinon il ne nous voit qu'au premier pas)

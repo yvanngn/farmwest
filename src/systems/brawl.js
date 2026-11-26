@@ -27,9 +27,11 @@ export const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // Un joueur caché dans les herbes n'est visible de l'autre équipe qu'à moins de 2,2 cases.
 export const visibleTo = (G, b, team) => b.team === team || !inBush(G, b) || G.bs.some(o => o.team === team && !o.ko && dist(o, b) < 2.2);
 
-export function newMatch(mapId, rnd = Math.random) {
-  const G = { map: mapId, grid: MAPS[mapId].grid, score: [0, 0], t: 0, over: null, pause: 0, shots: [], rnd, msg: '' };
-  G.bs = SPAWNS.flatMap((sp, team) => sp.map(([x, y], i) => ({ id: team * 3 + i, team, human: team === 0 && i === 0, x, y, hp: HP, ko: 0, cd: 0, sup: 0, ax: 0, ay: team ? 1 : -1, stuck: 0 })));
+// 26/11 (demande de l'utilisateur) : à deux sur la borne — duo = le 2e joueur commande le premier de l'équipe rouge (human2),
+// chacun avec 2 bots. Un seul téléphone (l'hôte) fait tourner le match ; l'autre reçoit l'état (snapshot) et envoie ses gestes.
+export function newMatch(mapId, rnd = Math.random, { duo = false } = {}) {
+  const G = { map: mapId, grid: MAPS[mapId].grid, score: [0, 0], t: 0, over: null, winner: null, lastGoal: null, pause: 0, shots: [], rnd, msg: '', duo };
+  G.bs = SPAWNS.flatMap((sp, team) => sp.map(([x, y], i) => ({ id: team * 3 + i, team, human: team === 0 && i === 0, human2: duo && team === 1 && i === 0, x, y, hp: HP, ko: 0, cd: 0, sup: 0, ax: 0, ay: team ? 1 : -1, stuck: 0 })));
   resetPositions(G);
   return G;
 }
@@ -89,7 +91,7 @@ function bot(G, b, dt) {
     tx = 7.5; ty = goalY;
     if (Math.abs(b.y - goalY) < 3.6 && Math.abs(b.x - 7.5) < 3 && clearLine(G, b.x, b.y, 7.5, goalY)) { kick(G, b, 7.5 + (G.rnd() - .5) * 1.5 - b.x, goalY - b.y); return; }
   } else if (B.holder == null) {
-    const mates = G.bs.filter(o => o.team === b.team && !o.ko && !o.human);
+    const mates = G.bs.filter(o => o.team === b.team && !o.ko && !o.human && !o.human2);
     const near = mates.sort((p, q) => dist(p, B) - dist(q, B))[0];
     if (near === b) { tx = B.x; ty = B.y; } else { tx = b.id % 3 === 1 ? 5 : 10; ty = (B.y + (b.team ? 3 : -3) * -1 + myGoalY * .15) / 1.15; }
   } else {
@@ -110,14 +112,14 @@ function bot(G, b, dt) {
   b.stuck = Math.hypot(b.x - ox, b.y - oy) < sp * .3 ? b.stuck + dt : 0;
 }
 // Un pas de simulation. input = { mx, my } (direction du joueur humain, -1..1).
-export function step(G, dt, input = {}) {
+export function step(G, dt, input = {}, input2 = {}) {
   if (G.over) return;
   G.t += dt;
   if (G.pause > 0) { G.pause -= dt; if (G.pause <= 0) { resetPositions(G); G.msg = ''; } return; }
   for (const b of G.bs) {
     if (b.ko > 0) { b.ko -= dt; if (b.ko <= 0) { const [x, y] = spawnOf(G, b); Object.assign(b, { x, y, hp: HP, ko: 0 }); } continue; }
     b.cd = Math.max(0, b.cd - dt);
-    if (b.human) { const mx = input.mx || 0, my = input.my || 0, n = Math.hypot(mx, my); if (n > .15) { moveB(G, b, mx / Math.max(1, n) * SPEED * dt, my / Math.max(1, n) * SPEED * dt); b.ax = mx; b.ay = my; } }
+    if (b.human || b.human2) { const I = b.human ? input : input2, mx = I.mx || 0, my = I.my || 0, n = Math.hypot(mx, my); if (n > .15) { moveB(G, b, mx / Math.max(1, n) * SPEED * dt, my / Math.max(1, n) * SPEED * dt); b.ax = mx; b.ay = my; } }
     else bot(G, b, dt);
   }
   // tirs
@@ -148,10 +150,35 @@ export function step(G, dt, input = {}) {
   if (B.y < .1 && B.x > 6 && B.x < 9) goal(G, 0); else if (B.y > FH - .1 && B.x > 6 && B.x < 9) goal(G, 1);
 }
 function goal(G, team) {
-  G.score[team]++; G.msg = team === 0 ? '⚽ BUT !' : '😬 But adverse…';
-  if (G.score[team] >= GOALS_TO_WIN) { G.over = team === 0 ? 'win' : 'lose'; return; }
+  G.score[team]++; G.lastGoal = team; G.msg = team === 0 ? '⚽ BUT !' : '😬 But adverse…';
+  if (G.score[team] >= GOALS_TO_WIN) { G.winner = team; G.over = team === 0 ? 'win' : 'lose'; return; }
   G.pause = GOAL_PAUSE; G.ball.holder = null; G.ball.vx = G.ball.vy = 0;
 }
 // Côté jeu : payer la partie, encaisser la victoire.
 export function payArcade(g) { if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🕹️ Une partie coûte ${ARCADE_PRICE} $.`); return false; } g.S.money -= ARCADE_PRICE; return true; }
 export function arcadeEnd(g, G) { if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏆 Victoire au Farm Ball ! +${ARCADE_PRIZE} $`); } else g.bus.emit('toast', '🕹️ Perdu… Retente ta chance !'); }
+
+// ---------------------------------------------------------------- 26/11 : à deux (logique pure)
+// L'état envoyé par l'hôte au 2e joueur (≤ 10 fois par seconde), arrondi pour rester léger.
+const r2 = v => Math.round(v * 100) / 100;
+export function snapshot(G) {
+  return { map: G.map, sc: G.score, w: G.winner, p: r2(G.pause), lg: G.lastGoal, t: r2(G.t),
+    bs: G.bs.map(b => [r2(b.x), r2(b.y), Math.round(b.hp), r2(b.ko), r2(b.sup), r2(b.ax || 0), r2(b.ay || 0)]),
+    b: [r2(G.ball.x), r2(G.ball.y), r2(G.ball.vx), r2(G.ball.vy), G.ball.holder, r2(G.ball.spin || 0)],
+    sh: G.shots.map(s => [r2(s.x), r2(s.y), s.team, s.big ? 1 : 0]) };
+}
+// Chez le 2e joueur : on recopie l'état reçu dans son match local (qui ne fait que s'afficher).
+export function applySnapshot(G, s) {
+  if (!s || !s.bs) return false;
+  G.score = s.sc; G.winner = s.w; G.over = s.w == null ? null : (s.w === 1 ? 'win' : 'lose'); G.pause = s.p; G.lastGoal = s.lg; G.t = s.t;
+  s.bs.forEach((a, i) => { const b = G.bs[i]; if (!b) return; [b.x, b.y, b.hp, b.ko, b.sup, b.ax, b.ay] = a; });
+  [G.ball.x, G.ball.y, G.ball.vx, G.ball.vy, G.ball.holder, G.ball.spin] = s.b;
+  G.shots = s.sh.map(([x, y, team, big]) => ({ x, y, team, big: !!big }));
+  return true;
+}
+// Mise en relation : quelqu'un attend à la borne ; le premier arrivé (le plus petit identifiant en cas d'égalité) est l'hôte.
+export const WAIT_MS = 5000;
+export function pickHost(lobby, me, now) {
+  const live = Object.entries(lobby || {}).filter(([id, w]) => id !== me && now - w.t < WAIT_MS).sort((a, b) => a[1].since - b[1].since || (a[0] < b[0] ? -1 : 1));
+  return live.length ? live[0][0] : null;
+}

@@ -1,7 +1,7 @@
 // 25/11 : écran de la borne d'arcade « Farm Ball » (saloon). Terrain vertical, on joue en bas (bleus).
 // Tactile : glisser à gauche pour bouger ; boutons ⚽/🔫 (attaque ou frappe du ballon) et 💥 (grosse attaque, jauge pleine).
 // Clavier : flèches / ZQSD, Espace = attaque, E = grosse attaque, Échap = quitter.
-import { newMatch, step, attack, shoot, MAPS, MAP_IDS, FW, FH, R, BALL_R, visibleTo, inBush, payArcade, arcadeEnd, GOALS_TO_WIN } from '../systems/brawl.js';
+import { newMatch, step, attack, shoot, MAPS, MAP_IDS, FW, FH, R, BALL_R, visibleTo, inBush, payArcade, arcadeEnd, GOALS_TO_WIN, ARCADE_PRICE, snapshot, applySnapshot, pickHost, WAIT_MS } from '../systems/brawl.js';
 import { drawChar } from '../render/sprites.js';
 const T = 16;
 // 25/11 : petits sprites des habitants pour reconnaître les joueurs (bleus : toi, Luna, Franck ; rouges : Jojo, Igor, Hailey)
@@ -25,10 +25,16 @@ export function createArcade(g) {
   const cv = ov.querySelector('#arcCv'), c = cv.getContext('2d'), $ = s => ov.querySelector(s);
   let G = null, raf = 0, last = 0, joy = null, keys = {};
   const inp = { mx: 0, my: 0 };
-  const me = () => G.bs[0];
-  const aim = () => { const b = me(); return [b.ax || 0, b.ay || -1]; };
-  $('#arcAtk').addEventListener('pointerdown', e => { e.stopPropagation(); if (G && !G.over && !G.pause) attack(G, me(), ...aim()); });
-  $('#arcSup').addEventListener('pointerdown', e => { e.stopPropagation(); if (G && !G.over && !G.pause) shoot(G, me(), ...aim(), true); });
+  // 26/11 (demande de l'utilisateur) : à deux. mode = 'solo' | 'host' (fait tourner le match) | 'guest' (reçoit l'état).
+  // Le 2e joueur (rouge) voit le terrain retourné : lui aussi marque « en haut ». Rien n'est écrit en base.
+  let mode = 'solo', peer = null, peerName = '', peerLook = null, waiting = null, netT = 0, heard = 0, gin = { mx: 0, my: 0, atk: 0, sup: 0 }, myAtk = 0, mySup = 0;
+  const lobby = {}, me = () => G.bs[myTeam() * 3], myTeam = () => mode === 'guest' ? 1 : 0, flip = () => mode === 'guest';
+  const send = payload => g.bus.emit('net', { event: 'arcade', payload: { ...payload, id: g.uid || 'moi' } });
+  if (typeof window !== 'undefined') window.__arcade = { st: () => ({ G, mode, peer, waiting: !!waiting }) };   // (pour les tests)
+  const aim = () => { const b = me(); return [b.ax || 0, b.ay || (myTeam() ? 1 : -1)]; };
+  const doAtk = big => { if (!G || G.over || G.pause) return; if (mode === 'guest') { big ? mySup++ : myAtk++; return; } big ? shoot(G, me(), ...aim(), true) : attack(G, me(), ...aim()); };
+  $('#arcAtk').addEventListener('pointerdown', e => { e.stopPropagation(); doAtk(false); });
+  $('#arcSup').addEventListener('pointerdown', e => { e.stopPropagation(); doAtk(true); });
   $('#arcQuit').addEventListener('click', () => close());
   cv.addEventListener('pointerdown', e => { joy = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (!joy) return; const dx = e.clientX - joy.x, dy = e.clientY - joy.y, n = Math.hypot(dx, dy); if (n > 8) { inp.mx = dx / Math.max(n, 40); inp.my = dy / Math.max(n, 40); } });
@@ -41,55 +47,114 @@ export function createArcade(g) {
   pad.addEventListener('pointerdown', e => { e.stopPropagation(); pad.setPointerCapture(e.pointerId); padMove(e); });
   pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) padMove(e); });
   pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
-  addEventListener('keydown', e => { if (!G) return; keys[e.key.toLowerCase()] = 1; if (e.key === ' ') { attack(G, me(), ...aim()); e.preventDefault(); } if (e.key.toLowerCase() === 'e') shoot(G, me(), ...aim(), true); if (e.key === 'Escape') close(); e.stopPropagation(); }, true);
+  addEventListener('keydown', e => { if (!G && !waiting) return; if (e.key === 'Escape') { close(); return; } if (!G) return; keys[e.key.toLowerCase()] = 1; if (e.key === ' ') { doAtk(false); e.preventDefault(); } if (e.key.toLowerCase() === 'e') doAtk(true); e.stopPropagation(); }, true);
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; }, true);
-  function close() { cancelAnimationFrame(raf); G = null; ov.classList.remove('on'); g.arcade = false; }
+  function close(quiet) {
+    if (waiting) send({ act: 'cancel' }); if (peer && G && !G.over && !quiet) send({ act: 'bye', to: peer });
+    cancelAnimationFrame(raf); G = null; waiting = null; peer = null; mode = 'solo'; ov.classList.remove('on'); g.arcade = false; $('#arcMsg').textContent = '';
+  }
+  // ---- messages réseau (événement « arcade », reçus de toute la partie)
+  g.bus.on('arcadeNet', p => {
+    if (!p || p.id === (g.uid || 'moi')) return;
+    const now = performance.now();
+    if (p.act === 'wait') { const w = lobby[p.id] || (lobby[p.id] = { since: now }); w.t = now; w.name = p.name; w.since = Math.min(w.since, now - (+p.age || 0)); /* chacun son horloge : on compare des durées d'attente */ if (waiting && !peer && pickHost(lobby, g.uid || 'moi', now) === p.id && (waiting.since > w.since || ((waiting.since === w.since) && (g.uid || 'moi') > p.id))) joinHost(p.id); return; }
+    if (p.act === 'cancel') { delete lobby[p.id]; return; }
+    if (p.to !== (g.uid || 'moi')) return;
+    if (p.act === 'join' && waiting && !peer) { startHost(p.id, p.name, p.look); return; }
+    if (p.act === 'start' && mode === 'guest' && peer === p.id && !G) { startGuest(p.map); return; }
+    if (p.act === 'in' && mode === 'host' && p.id === peer && G) { heard = now; const atk = p.atk | 0, sup = p.sup | 0, b = G.bs[3]; gin.mx = +p.mx || 0; gin.my = +p.my || 0;
+      if (atk > gin.atk && b && b.human2) attack(G, b, b.ax || 0, b.ay || 1); if (sup > gin.sup && b && b.human2) shoot(G, b, b.ax || 0, b.ay || 1, true); gin.atk = Math.max(gin.atk, atk); gin.sup = Math.max(gin.sup, sup); return; }
+    if (p.act === 'st' && mode === 'guest' && p.id === peer && G) { heard = now; applySnapshot(G, p.s); return; }
+    if (p.act === 'bye' && p.id === peer) { if (mode === 'host' && G) { G.bs[3].human2 = false; g.bus.emit('toast', `🕹️ ${peerName || 'L’autre joueur'} est parti : un bot prend sa place.`); peer = null; mode = 'solo'; }
+      else if (mode === 'guest') { g.bus.emit('toast', '🕹️ La partie a été interrompue.'); close(true); } }
+  });
+  function joinHost(id) { if (g.S.money < ARCADE_PRICE) { close(); return; } send({ act: 'cancel' }); waiting = null; mode = 'guest'; peer = id; peerName = (lobby[id] || {}).name || ''; peerLook = g.others && g.others[id] && g.others[id].look; heard = performance.now(); send({ act: 'join', to: id, name: g.S.name, look: g.S.look }); $('#arcMsg').textContent = '🤝 Connexion…'; }
+  function startHost(id, name, look) {
+    if (!payArcade(g)) { close(); return; }
+    waiting = null; send({ act: 'cancel' }); mode = 'host'; peer = id; peerName = name || ''; peerLook = look || (g.others && g.others[id] && g.others[id].look); heard = performance.now(); gin = { mx: 0, my: 0, atk: 0, sup: 0 };
+    const map = MAP_IDS[Math.floor(Math.random() * MAP_IDS.length)]; G = newMatch(map, Math.random, { duo: true }); $('#arcMap').textContent = '🗺️ ' + MAPS[map].n;
+    send({ act: 'start', to: id, map }); g.bus.emit('toast', `🕹️ Farm Ball contre ${peerName || 'un joueur'} ! (−${ARCADE_PRICE} $)`); begin();
+  }
+  function startGuest(map) { if (!payArcade(g)) { send({ act: 'bye', to: peer }); close(true); return; } G = newMatch(map, () => .5, { duo: true }); $('#arcMap').textContent = '🗺️ ' + MAPS[map].n; heard = performance.now(); g.bus.emit('toast', `🕹️ Farm Ball contre ${peerName || 'un joueur'} ! (−${ARCADE_PRICE} $)`); begin(); }
+  function begin() { ov.classList.add('on'); g.arcade = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
   function draw() {
+    const F = flip(), X = x => (F ? FW - x : x) * T, Y = y => (F ? FH - y : y) * T, CX = x => (F ? FW - 1 - x : x) * T, CY = y => (F ? FH - 1 - y : y) * T, mt = myTeam();
     c.fillStyle = '#5f9e46'; c.fillRect(0, 0, cv.width, cv.height);
     for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
-      const t = G.grid[y][x], px = x * T, py = y * T;
+      const t = G.grid[y][x], px = CX(x), py = CY(y);
       if ((x + y) % 2) { c.fillStyle = '#67a84d'; c.fillRect(px, py, T, T); }
       if (t === '#') { c.fillStyle = '#5b3a22'; c.fillRect(px, py, T, T); c.fillStyle = '#7a5030'; c.fillRect(px + 1, py + 1, T - 2, 4); }
       if (t === 'X') { c.fillStyle = '#8a5a32'; c.fillRect(px + 1, py + 1, T - 2, T - 2); c.fillStyle = '#b07a48'; c.fillRect(px + 1, py + 1, T - 2, 3); c.strokeStyle = '#5b3a22'; c.strokeRect(px + 3.5, py + 5.5, T - 7, T - 8); }
       if (t === 'G') { c.fillStyle = y < 12 ? '#e8e8f0' : '#e8e8f0'; c.fillRect(px, py, T, T); c.strokeStyle = '#999'; for (let k = 2; k < T; k += 4) { c.beginPath(); c.moveTo(px + k, py); c.lineTo(px + k, py + T); c.stroke(); } }
     }
     c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, FH * T / 2); c.lineTo(cv.width, FH * T / 2); c.stroke(); c.beginPath(); c.arc(cv.width / 2, FH * T / 2, 2 * T, 0, 7); c.stroke(); c.lineWidth = 1;
-    for (const s of G.shots) { c.fillStyle = s.team ? '#ff6a5a' : '#6ab0ff'; c.beginPath(); c.arc(s.x * T, s.y * T, s.big ? 4 : 3, 0, 7); c.fill(); }
+    for (const s of G.shots) { c.fillStyle = s.team ? '#ff6a5a' : '#6ab0ff'; c.beginPath(); c.arc(X(s.x), Y(s.y), s.big ? 4 : 3, 0, 7); c.fill(); }
     for (const b of G.bs) {
-      if (b.ko > 0 || !visibleTo(G, b, 0)) continue;
+      if (b.ko > 0 || !visibleTo(G, b, mt)) continue;
+      const bx = X(b.x), by = Y(b.y), mine = b === me(), human = b.human || b.human2;
       c.globalAlpha = inBush(G, b) ? .55 : 1;
-      c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(b.x * T, b.y * T + 5, 6, 3, 0, 0, 7); c.fill();
-      c.strokeStyle = b.human ? '#ffd24a' : b.team ? '#ff5a4a' : '#4a9aff'; c.lineWidth = 2; c.beginPath(); c.ellipse(b.x * T, b.y * T + 4, 7, 3.5, 0, 0, 7); c.stroke(); c.lineWidth = 1;
-      { const id = CREW[b.team][b.id % 3], L = id ? id.look : g.S.look;
-        c.save(); c.translate(b.x * T, b.y * T + 5); c.scale(.55, .55); drawChar(c, -6, -20, L, dirOf(b), 0, performance.now()); c.restore(); }
-      c.fillStyle = '#000'; c.fillRect(b.x * T - 8, b.y * T - 16, 16, 3); c.fillStyle = b.team ? '#ff6a5a' : '#5fd05f'; c.fillRect(b.x * T - 8, b.y * T - 16, 16 * b.hp / 100, 3);
-      if (b.sup >= 1) { c.fillStyle = '#ffd24a'; c.fillRect(b.x * T - 8, b.y * T - 13, 16, 1.5); }
+      c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(bx, by + 5, 6, 3, 0, 0, 7); c.fill();
+      c.strokeStyle = mine ? '#ffd24a' : human ? '#ffffff' : b.team ? '#ff5a4a' : '#4a9aff'; c.lineWidth = 2; c.beginPath(); c.ellipse(bx, by + 4, 7, 3.5, 0, 0, 7); c.stroke(); c.lineWidth = 1;
+      { const id = CREW[b.team][b.id % 3], L = mine ? g.S.look : human ? (peerLook || (id && id.look) || g.S.look) : id ? id.look : g.S.look, dd = F ? { ax: -(b.ax || 0), ay: -(b.ay || 0) } : b;
+        c.save(); c.translate(bx, by + 5); c.scale(.55, .55); drawChar(c, -6, -20, L, dirOf(dd), 0, performance.now()); c.restore(); }
+      c.fillStyle = '#000'; c.fillRect(bx - 8, by - 16, 16, 3); c.fillStyle = b.team !== mt ? '#ff6a5a' : '#5fd05f'; c.fillRect(bx - 8, by - 16, 16 * b.hp / 100, 3);
+      if (b.sup >= 1) { c.fillStyle = '#ffd24a'; c.fillRect(bx - 8, by - 13, 16, 1.5); }
+      if (human && !mine && mode !== 'solo') { c.font = 'bold 7px sans-serif'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText(peerName.slice(0, 10), bx, by - 19); c.textAlign = 'left'; }
       c.globalAlpha = 1;
     }
-    for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (G.grid[y][x] === 'h') { const px = x * T, py = y * T; c.fillStyle = 'rgba(40,110,40,.82)'; c.fillRect(px, py, T, T); c.fillStyle = '#3e8a34'; for (let k = 0; k < 4; k++) c.fillRect(px + 1 + k * 4, py + 2 + (k % 2) * 3, 2, 9); }
-    const B = G.ball; const br = BALL_R * T; c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x * T, B.y * T, br, 0, 7); c.fill(); c.strokeStyle = '#222'; c.stroke();
-    c.fillStyle = '#222'; for (let k = 0; k < 2; k++) { const a = (B.spin || 0) + k * Math.PI, rr = br * .5; c.fillRect(B.x * T + Math.cos(a) * rr - 1, B.y * T + Math.sin(a) * rr - 1, 2, 2); }   // 26/11 : la marque tourne (le ballon roule)
-    $('#arcScore').textContent = `🔵 ${G.score[0]} – ${G.score[1]} 🔴  (${GOALS_TO_WIN} buts)`;
-    $('#arcSup').disabled = !(me().sup >= 1) || G.ball.holder === 0;
-    $('#arcAtk').textContent = G.ball.holder === 0 ? '⚽' : '🔫';
-    $('#arcMsg').textContent = G.over ? (G.over === 'win' ? '🏆 Victoire !' : '😢 Défaite') : G.msg || (me().ko > 0 ? `💫 Retour dans ${Math.ceil(me().ko)} s` : '');
+    for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) if (G.grid[y][x] === 'h') { const px = CX(x), py = CY(y); c.fillStyle = 'rgba(40,110,40,.82)'; c.fillRect(px, py, T, T); c.fillStyle = '#3e8a34'; for (let k = 0; k < 4; k++) c.fillRect(px + 1 + k * 4, py + 2 + (k % 2) * 3, 2, 9); }
+    const B = G.ball, br = BALL_R * T, ballX = X(B.x), ballY = Y(B.y); c.fillStyle = '#fff'; c.beginPath(); c.arc(ballX, ballY, br, 0, 7); c.fill(); c.strokeStyle = '#222'; c.stroke();
+    c.fillStyle = '#222'; for (let k = 0; k < 2; k++) { const a = (B.spin || 0) + k * Math.PI, rr = br * .5; c.fillRect(ballX + Math.cos(a) * rr - 1, ballY + Math.sin(a) * rr - 1, 2, 2); }   // 26/11 : la marque tourne (le ballon roule)
+    const other = mode === 'solo' ? 'Bots' : (peerName || 'Adversaire');
+    $('#arcScore').textContent = `🟡 Toi ${G.score[mt]} – ${G.score[1 - mt]} ${other}  (${GOALS_TO_WIN} buts)`;
+    $('#arcSup').disabled = !(me().sup >= 1) || G.ball.holder === me().id;
+    $('#arcAtk').textContent = G.ball.holder === me().id ? '⚽' : '🔫';
+    const goalMsg = G.pause > 0 && G.lastGoal != null ? (G.lastGoal === mt ? '⚽ BUT !' : '😬 But adverse…') : '';
+    $('#arcMsg').textContent = G.winner != null ? (G.winner === mt ? '🏆 Victoire !' : '😢 Défaite') : goalMsg || (me().ko > 0 ? `💫 Retour dans ${Math.ceil(me().ko)} s` : '');
   }
   function loop(t) {
     const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
     if (G && !G.over) {
       const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.q || keys.a ? 1 : 0), ky = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.z || keys.w ? 1 : 0);
-      step(G, dt, kx || ky ? { mx: kx, my: ky } : inp);
-      if (G.over) { arcadeEnd(g, G); setTimeout(() => { if (G && G.over) close(); }, 2500); }
+      const mine = kx || ky ? { mx: kx, my: ky } : inp;
+      if (mode === 'guest') {   // le 2e joueur n'avance pas le match : il envoie ses gestes (retournés : son « haut » est le bas du terrain)
+        if (t - netT > 100) { netT = t; send({ act: 'in', to: peer, mx: -(mine.mx || 0), my: -(mine.my || 0), atk: myAtk, sup: mySup }); }
+        if (t - heard > 8000) { g.bus.emit('toast', '🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.'); close(true); return; }
+      } else {
+        step(G, dt, mine, gin);
+        if (mode === 'host') {
+          if (t - netT > 100) { netT = t; send({ act: 'st', to: peer, s: snapshot(G) }); }
+          if (t - heard > 8000 && G.bs[3].human2) { G.bs[3].human2 = false; g.bus.emit('toast', `🕹️ ${peerName || 'L’autre joueur'} ne répond plus : un bot prend sa place.`); }
+        }
+      }
+      if (G && G.over) { if (mode === 'host' && peer) send({ act: 'st', to: peer, s: snapshot(G) }); arcadeEnd(g, G); setTimeout(() => { if (G && G.over) close(true); }, 2500); }
+    } else if (mode === 'guest' && !G) {   // on a demandé à rejoindre : sans réponse, on se remet à attendre
+      if (t - heard > 6000) { delete lobby[peer]; peer = null; mode = 'solo'; waiting = { since: t }; netT = 0; }
+    } else if (waiting) {
+      if (t - netT > 2000) { netT = t; send({ act: 'wait', name: g.S.name, age: t - waiting.since }); }   // « j'attends » toutes les 2 s, pour ceux qui arrivent
+      const h = pickHost(lobby, g.uid || 'moi', t); if (h && !peer && (lobby[h].since < waiting.since || (lobby[h].since === waiting.since && (g.uid || 'moi') > h))) joinHost(h);
+      $('#arcMsg').textContent = '⏳ En attente d’un autre joueur…';
     }
-    if (G) { draw(); raf = requestAnimationFrame(loop); }
+    if (G) draw();
+    if (G || waiting || (mode === 'guest' && peer)) raf = requestAnimationFrame(loop);
   }
   return {
-    open() {
+    // 26/11 : open('solo') joue tout de suite ; open('multi') attend n'importe quel autre joueur de la partie.
+    open(kind = 'solo') {
+      if (kind === 'multi') {
+        if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🕹️ Une partie coûte ${ARCADE_PRICE} $.`); return; }
+        mode = 'solo'; peer = null; G = null; waiting = { since: performance.now() }; netT = 0;
+        const c0 = cv.getContext('2d'); c0.fillStyle = '#1a1a1a'; c0.fillRect(0, 0, cv.width, cv.height);
+        $('#arcScore').textContent = '🕹️ Farm Ball à deux'; $('#arcMap').textContent = ''; ov.classList.add('on'); g.arcade = true; last = performance.now();
+        send({ act: 'wait', name: g.S.name, age: 0 }); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); return;
+      }
       if (!payArcade(g)) return;
+      mode = 'solo'; peer = null; waiting = null;
       const id = MAP_IDS[Math.floor(Math.random() * MAP_IDS.length)];
-      G = newMatch(id, Math.random); g.arcade = true; $('#arcMap').textContent = '🗺️ ' + MAPS[id].n;
-      ov.classList.add('on'); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+      G = newMatch(id, Math.random); $('#arcMap').textContent = '🗺️ ' + MAPS[id].n;
+      begin();
       g.bus.emit('toast', `🕹️ Farm Ball : marque ${GOALS_TO_WIN} buts en haut ! (−2 $)`);
-    }
+    },
+    isOpen: () => ov.classList.contains('on')
   };
 }
