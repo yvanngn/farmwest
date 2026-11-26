@@ -629,3 +629,25 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 
 /* 26/11 : liste des joueurs de la partie */
 .pl-row { display: flex; flex-direction: column; gap: 2px } .pl-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px }
+
+/* 26/11 (refonte validée) : 3 boutons à l'écran (☰, ⭐, 🎒) ; carte et recettes passent dans le menu */
+#bMap, #bRecipes { display: none !important }
+#bQuests { right: calc(var(--act) * 1.08); bottom: calc(var(--act) * .78) }
+#bItems { right: calc(var(--act) * 1.08); bottom: calc(var(--act) * .12) }
+#bQuests.dot::after, #bBag.dot::after { content: ''; position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #e5383b; border: 2px solid #fff4d6 }
+#bBag { position: relative }
+/* Menu en tiroir qui monte du bas (les boutiques gardent leur fenêtre : .seul) */
+#ovBag:not(.seul) { align-items: flex-end }
+#ovBag:not(.seul) .panel { width: min(780px, 98vw); max-width: none; max-height: 90vh; margin: 0 auto; border-radius: 16px 16px 0 0; border-bottom: none; display: flex; flex-direction: column; animation: m-up .18s ease-out; padding-top: 4px }
+#ovBag:not(.seul) #tabBody { overflow: auto; min-height: 0; flex: 1 }
+@keyframes m-up { from { transform: translateY(40px); opacity: .4 } to { transform: none; opacity: 1 } }
+.m-grip { width: 64px; height: 5px; border-radius: 3px; background: rgba(232, 194, 106, .55); margin: 2px auto 4px; cursor: grab }
+#ovBag.seul .m-grip { display: none }
+#tabs { display: flex; flex-direction: column; gap: 6px }
+.m-seg { display: flex; gap: 6px } .m-seg button { flex: 1; padding: 6px 4px; font-size: 14px; border-radius: 10px; min-height: 0 }
+.m-seg button.on { background: var(--or); color: #2a1a10; font-weight: 700 }
+.m-tiles { display: flex; gap: 6px; flex-wrap: wrap }
+.m-tile { position: relative; flex: 1 1 80px; max-width: 130px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 4px 5px; font-size: 12px; font-weight: 600; border-radius: 12px; background: #f3e2bf; color: #3a2414; border: 2px solid #c9a25a; min-height: 0 }
+.m-tile big { font-size: 22px; line-height: 26px } .m-tile.on { outline: 3px solid var(--or); background: #ffe9b8 }
+.m-dot { position: absolute; top: 3px; right: 6px; width: 11px; height: 11px; border-radius: 50%; background: #e5383b; border: 2px solid #fff4d6 }
+@media (orientation: landscape) and (max-height: 600px) { .m-tile { flex-direction: row; justify-content: center; gap: 6px; padding: 3px 6px } .m-tile big { font-size: 18px; line-height: 20px } .m-seg button { padding: 4px } }

@@ -23,7 +23,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - **Agir** : bouton ✋ ou espace (couper, casser, ramasser, parler, réparer, creuser…). **L'outil se choisit tout seul** selon ce qu'on vise (hache, pioche, marteau, pelle, faucille, canne, épée) ; l'icône du bouton le montre. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main (touches 1-8, Tab pour la roue).
 - **Barre rapide** (en bas) : les objets choisis dans le sac (« ☆ Barre rapide », 8 au plus). Un plat se mange d'un toucher ; une graine ou un objet à poser se prend en main. « ＋ » ouvre le sac.
 - **Magasins** (centre-ville) : on entre et on s'adresse au comptoir.
-- **Menus** : 🗺️ carte (ferme et région), ☰ menu (nom, niveau, XP ; sac, journal, poissons, métiers, forge, liens — pêche, équipement et forge apparaissent quand on en a besoin), ⚙ Réglages (💾 sauvegarder, zoom, son, 🔋 économie d'énergie). À côté du bouton d'action : ⭐ quêtes et 🛠️ recettes. Clavier : E menu, I sac, M carte, Échap ferme.
+- **Menus** (26/11) : à l'écran, ☰ (le menu), ⭐ (les quêtes) et 🎒 (le sac) ; une pastille rouge signale du nouveau. Le menu ☰ monte du bas (glisser vers le bas pour le fermer) et a 4 rubriques en tuiles : **🎒 Sac** (sac, équipement), **🛠️ Fabriquer** (recettes, forge, métiers), **📓 Carnet** (quêtes, activités, liens, histoire, poissons), **👥 Partie** (joueurs en multi, carte, réglages). Pêche, équipement et forge apparaissent quand ils servent. Carte : aussi la touche M.
 - **Cadre du haut** (argent, date, météo) toujours affiché ; **vie, énergie et barre d'XP** en haut à droite, et au-dessus du héros quand elles passent à l'orange. Sur téléphone, le jeu passe en paysage ; la caméra suit le héros jusqu'aux bords de chaque zone.
 - **Android** : sur https://zedtk.com/farmwest/ dans Chrome, « 📲 Installer Farmwest » sur l'écran titre ; le jeu s'ouvre en plein écran et marche sans réseau. Il se met à jour tout seul à chaque ouverture ; si une nouvelle version sort pendant que tu joues, un bandeau « 🆕 Nouvelle version » propose de sauvegarder et de recharger.
 
@@ -77,7 +77,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 
 ## 7. La ferme
 - **Tente** (dans le sac au départ) : à déployer à côté de la cabane pour les premières nuits.
-- **Journal** : menu ☰ (📓) ou table de la cabane ; onglets activités, quêtes, liens, histoire.
+- **Journal** : menu ☰ → 📓 Carnet (ou la table de la cabane) : quêtes, activités, liens, histoire.
 - **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres) : l'intérieur devient plus grand ⏳ (l'extérieur ne change pas encore).
 - **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
 - **Grange** : rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.

@@ -104,6 +104,8 @@ import { yvanGift } from './systems/equip.js';
 import { createChestPanel } from './ui/chestPanel.js';
 import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
 import { farmView, othersInView, withView } from './systems/farmview.js';
+import { dots, initDots, seeQuests, seeMenu } from './systems/uidots.js';
+import { GROUPS, tilesOf } from './ui/menu.js';
 
 const g = createGame();
 g.autoTools = getAutoTools();   // 25/11 : outil automatique (réglages)
@@ -175,6 +177,7 @@ async function doSave(manual) {
 }
 
 const menu = createMenu(g, { online: () => !!(mp && mp.online), audio, get market() { return playerMarket; },
+  dots: () => dots(g.S, shownTiles()), seenQuests: () => { seeQuests(g.S); syncDots(); }, seenMenu: () => { seeMenu(g.S, shownTiles()); syncDots(); },
   gamePlayers: () => net.sb && g.S.game && g.S.game.id ? net.sb.req('game_players', { game: g.S.game.id }) : Promise.resolve(null) });   // 26/11 : onglet 👥 Joueurs
 const custom = createCustomizer({
   getLook: () => g.S.look,
@@ -322,7 +325,7 @@ g.bus.on('refreshView', () => renderer.invalidate());   // 20/11   // 20/11 : bo
   $('#bIntroSkip').onclick = () => { if (!introActive(g.S)) return; audio.play('ui'); on(false); dialog.reset(); skipIntro(g); }; }
 $('#bBag').onclick = () => { audio.play('ui'); menu.open(); };
 $('#bRecipes').onclick = () => { audio.play('ui'); menu.open('recettes', true); };
-$('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests', true); };   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
+$('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests'); };   // 26/11 : ouvre le menu sur Carnet → Quêtes   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
 // Revenir au menu principal : on sauvegarde, puis on recharge le jeu sur l'écran titre (tout repart proprement, multijoueur compris).
 g.bus.on('toTitle', () => {
   if (!started) return;
@@ -335,6 +338,14 @@ addEventListener('pointerdown', e => { if (e.button === 2) { e.preventDefault();
 addEventListener('mousedown', e => { if (e.button === 2) e.preventDefault(); }, true);
 $('#bSet').onclick = () => { audio.play('ui'); settingsPanel.open(); };
 $('#bMap').onclick = () => { audio.play('ui'); mapView.open(); };
+g.bus.on('open', w => { if (w === 'map') mapView.open(); });   // 26/11 : la carte s'ouvre depuis le menu (rubrique Partie)
+// 26/11 : pastilles rouges sur ⭐ et ☰
+const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
+function syncDots() {
+  if (!g.inGame) return; initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
+  for (const [id, on] of [['bQuests', d.quests], ['bBag', d.menu]]) { const b = document.getElementById(id); if (b) b.classList.toggle('dot', !!on); }
+}
+setInterval(() => { try { syncDots(); } catch (e) { reportError(e, 'pastilles'); } }, 1000);
 
 async function begin() {
   if (!ADMIN.on && g.S.tools.rod && !g.S.rodFound) { const t = { ...g.S.tools }; delete t.rod; g.S.tools = t; }   // plus de canne de test
