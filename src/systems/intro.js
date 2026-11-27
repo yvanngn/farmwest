@@ -4,7 +4,7 @@
 // → choix (au rond-point, on choisit une des 4 fermes) → done (dépôt devant la ferme).
 import { INTRO_LINES, INTRO_MYST, CHEF } from '../data/npcs.js';   // 23/11 : le Maire accueille (plus Myst)
 import { FARM_LOTS } from '../data/buildings.js';
-import { VOY_P, VOY_RAIL } from '../world/scenes.js';
+import { VOY_P, VOY_RAIL, LAYOUTS } from '../world/scenes.js';
 
 export const TRAIN_MS = 3200;            // la locomotive entre en gare et s'arrête
 export const LOCO_LEAVE_S = 2.5;         // lot 8 : la locomotive repart une fois le héros dans la diligence
@@ -23,7 +23,9 @@ export const FARM_DROP = { x: 16.5, y: 51.6 };   // devant l'entrée sud de la f
 
 // 27/11 (soir, demande de l'utilisateur) : d'abord le voyage — le train traverse la campagne (vu du dessus) pendant les pensées
 // du héros ; quand elles sont finies, il arrive en gare et le Maire l'accueille.
-export const VOY_SPEED = 5, VOY_END = 1.5;   // cases par seconde ; secondes de trajet après la dernière pensée (💡)
+export const VOY_SPEED = 5, VOY_END = 1.5, VOY_DOWN = 11, TRAIN_W = 230;   // TRAIN_W : longueur du train dessiné (pixels du monde)   // VOY_DOWN : cases parcourues vers le bas avant d'arriver en gare
+// Une colonne sans arbre ni rivière sous la voie, pour y faire descendre le train.
+export const turnColumn = x0 => { const L = LAYOUTS.voyage; for (let x = x0; x < x0 + 60; x++) { let ok = true; for (let y = VOY_RAIL + 1; y < L.length; y++) for (const d of [-1, 0, 1]) if ('Tw='.includes((L[y] || '')[x + d] || 'T')) ok = false; if (ok) return x; } return x0; };   // cases par seconde ; secondes de trajet après la dernière pensée (💡)
 export const introActive = S => !!(S.intro && S.intro.step && S.intro.step !== 'done');
 // 26/11 : une bulle encore ouverte quand on passe l'intro ne doit plus relancer la suite (diligence…) : jeton g.introTok.
 const myst = (g, lines, onEnd, extra = {}) => { const tok = g.introTok || 0; g.introWait = true; g.bus.emit('say', { name: CHEF.name, title: CHEF.title, color: CHEF.color, voice: CHEF.voice, lines, ...extra, ...(extra.onChoose ? { onChoose: i => { if ((g.introTok || 0) === tok) extra.onChoose(i); } } : {}), onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; onEnd && onEnd(); } }); };
@@ -41,11 +43,16 @@ export function introTick(g, dt) {
   const I = S.intro;
   if (I.step === 'voyage') {
     if (S.scene !== 'voyage') { S.scene = 'voyage'; g.bus.emit('scene', 'voyage'); g.voyX = 8; }
-    g.introHidden = true; g.voyX = (g.voyX || 8) + VOY_SPEED * dt; if (g.voyX > VOY_P * 3) g.voyX -= VOY_P * 2;   // le paysage se répète : on boucle sans couture
-    S.x = g.voyX; S.y = VOY_RAIL + .5;   // la caméra suit le train
+    g.introHidden = true; g.voyX = (g.voyX || 8) + VOY_SPEED * dt; if (!g.voyTurn && g.voyX > VOY_P * 3) g.voyX -= VOY_P * 2;   // le paysage se répète : on boucle sans couture
+    if (!(g.voyTurn && g.voyTurn.down > 0)) { S.x = g.voyX; S.y = VOY_RAIL + .5; }   // la caméra suit le train
     if (!g.voyLines) { g.voyLines = true; const tok = g.introTok || 0; g.introWait = true; g.bus.emit('sfx', 'whistle');
-      g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; I.voyEnd = VOY_END; } }); }
-    if (I.voyEnd != null) { I.voyEnd -= dt; if (I.voyEnd <= 0) { I.step = 'train'; I.thought = true; g.introT = 0; } }
+      g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; g.voyTurn = { tx: turnColumn(Math.floor(g.voyX) + Math.ceil(TRAIN_W / 32) + 2), down: 0 }; } }); }
+    // 27/11 (soir, demande de l'utilisateur) : après les pensées, le train tourne vers le bas (il arrivera en gare par le haut)
+    if (g.voyTurn) { const T = g.voyTurn, turnAt = (T.tx * 16 + 16 - (TRAIN_W / 2 - 8)) / 16;   // le centre du train quand la locomotive arrive au virage
+      T.down = Math.max(0, g.voyX - turnAt);
+      if (T.down > 0) { S.x = T.tx + 1; S.y = VOY_RAIL + .5 + T.down; }
+      if (T.down > VOY_DOWN) { g.voyTurn = null; I.step = 'train'; I.thought = true; g.introT = 0; }
+    }
     return 'voyage';
   }
   if (g.introWait) return null;

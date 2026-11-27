@@ -6,7 +6,7 @@
 // - 25/11 (demande de l'utilisateur) : on peut AIDER chez les autres (couper, casser, réparer, semer, ouvrir les coffres) :
 //   l'action se joue sur la vue (withView), ce qui a changé sur la ferme part chez le propriétaire (« farmEdit »), qui
 //   l'applique (applyFarmPatch) ; ce qu'on récolte va dans notre sac, l'XP et l'énergie sont les nôtres.
-import { setFarmLot } from '../world/map.js';
+import { setFarmLot, genObjects, freeForObj } from '../world/map.js';
 export const FARM_KEYS = ['objs', 'plots', 'animals', 'built', 'repair', 'tent', 'fires', 'chests', 'pots', 'tilled', 'coopJob', 'flags', 'tools', 'bed', 'workbench', 'rainbow', 'grange', 'home', 'furni'];   // 27/11 (soir) : + la maison (niveaux, pièces) et ses meubles
 export const SNAP_MS = 2000;
 // 25/11 : chez un voisin, sa ferme est « farm:N » et ses bâtiments « house@N », « grange@N »… (on y entre librement).
@@ -32,8 +32,19 @@ export function farmSnapshot(S) {
 // heure, objet en main) restent les miens ; la ferme est celle du propriétaire. La même vue est réutilisée d'une image à
 // l'autre (les secousses d'objets y vivent) ; elle est refaite quand un nouvel état arrive.
 const MINE = ['x', 'y', 'dir', 'look', 'name', 'sel', 'hp', 'maxHp', 'energy', 'maxE', 'minute', 'day', 'season', 'year', 'weather', 'inv', 'money', 'intro', 'game'];
+// 27/11 (soir, demande de l'utilisateur) : une ferme sans propriétaire en ligne a le même modèle que la ferme principale
+// (herbe, arbres, baies, fleurs, quelques cailloux) : un état de départ tiré de son numéro (toujours le même).
+const DEFAULTS = {};
+export function defaultFarm(lot, season = 0, myLot = 0) {
+  const k = lot + ':' + season; if (DEFAULTS[k]) return DEFAULTS[k];
+  setFarmLot(lot); const objs = genObjects(9001 + lot * 7919), flowers = {}; let seed = 4242 + lot * 31 + season * 7; const r = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const FL = FLOWERS[season] || FLOWERS[0];
+  for (let t = 0, n = 0; t < 4000 && n < NATURE.farm.flowers; t++) { const x = 1 + (r() * (CFG.W - 2) | 0), y = 1 + (r() * (CFG.H - 2) | 0), kk = x + ',' + y; if (!freeForObj(x, y) || objs[kk]) continue; const v = r(); flowers[kk] = v < .08 ? FL[2].id : v < .3 ? FL[1].id : FL[0].id; n++; }
+  setFarmLot(myLot);
+  return (DEFAULTS[k] = { lot, objs, built: {}, repair: {}, nature: { farm: { day: null, flowers, rocks: {} } }, _default: true });
+}
 export function farmView(g) {
-  const S = g.S, lot = lotOfScene(S.scene), snap = lot != null && g.farmViews && g.farmViews[lot];
+  const S = g.S, lot = lotOfScene(S.scene), snap = lot != null && ((g.farmViews && g.farmViews[lot]) || (lot !== (S.farmLot ?? -1) && defaultFarm(lot, S.season || 0, S.farmLot || 0)));
   if (!snap) return null;
   let V = g._farmView;
   if (!V || V._snap !== snap) {
@@ -48,6 +59,9 @@ export function farmView(g) {
 
 // Reçu d'un autre joueur : on garde l'état de sa ferme (jamais la mienne).
 import { homeFor } from './home.js';
+import { FLOWERS } from '../data/items.js';
+import { NATURE } from '../data/nature.js';
+import { CFG } from '../config.js';
 export function receiveFarm(g, p) {
   if (!p || !p.data || typeof p.lot !== 'number' || p.lot === (g.S.farmLot ?? -1)) return false;
   (g.farmViews ||= {})[p.lot] = p.data;

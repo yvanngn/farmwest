@@ -269,7 +269,7 @@ test('Farmwest lot 3 : train → le Maire → diligence (arrêts le temps des ex
   // 27/11 (soir) : le voyage — le train roule dans la campagne pendant les pensées du héros, puis arrive en gare
   introTick(g, .1); assert.equal(g.S.scene, 'voyage'); assert.ok(sfx.includes('whistle'), 'sifflet du train'); assert.equal(said.length, 1, 'pensées du héros dans le train');
   const x0 = g.voyX; introTick(g, 1); assert.ok(g.voyX > x0 + 3, 'le train roule pendant les pensées'); end();
-  introTick(g, 2); assert.equal(g.S.intro.step, 'train');
+  { let k = 0, wentDown = false; while (g.S.intro.step === 'voyage' && k++ < 300) { introTick(g, .1); if (g.voyTurn && g.voyTurn.down > 0) wentDown = true; } assert.ok(wentDown, '27/11 (soir) : le train tourne vers le bas'); } assert.equal(g.S.intro.step, 'train');
   introTick(g, TRAIN_MS / 1000 + .1); assert.equal(g.S.scene, 'gare');
   assert.ok(g.S.intro.step === 'descente' || g.introHidden, 'il arrive en gare dans le train'); assert.equal(said.length, 1, 'pas deux fois les pensées');
   let n = 0; while (g.S.intro.step === 'descente' && n++ < 100) introTick(g, .1);

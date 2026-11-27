@@ -135,6 +135,7 @@ export function genObjects(seed = 12345) {
       // 19/11 : plus de cailloux ni de gros rochers à la ferme : tout est à la carrière, au nord
     }
     else if (v < 0.30) o[key(x, y)] = newTree(kind);   // 27/11 (soir) : × 3
+    else if (v < 0.312) o[key(x, y)] = newRock(r() < .25);   // 27/11 (soir, demande de l'utilisateur) : quelques cailloux dans les fermes
   }
   for (const [x, y] of AXE_GROVE) o[key(x, y)] = newTree(KINDS[(x + y) % 3]);   // petit bois du sud
   for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [1, 2], [0, 2], [-1, 2]]) delete o[key(BIG_TREE.x + dx, BIG_TREE.y + dy)];
@@ -153,13 +154,13 @@ export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
     const [x, y] = dq.shift(), c = cost.get(K(x, y));
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy, k = K(nx, ny); if (nx < 0 || ny < 0 || nx >= W || ny >= H || isSolid(S0, nx, ny)) continue;
-      const ob = o[k], w = ob ? (ob.t === 'tree' || ob.t === 'stump' ? 1 : 1e6) : 0, nc = c + w;
+      const ob = o[k], w = ob ? (ob.t === 'tree' || ob.t === 'stump' || ob.t === 'rock' || ob.t === 'rock_big' ? 1 : 1e6) : 0, nc = c + w;
       if (nc < (cost.get(k) ?? Infinity)) { cost.set(k, nc); prev.set(k, K(x, y)); w ? dq.push([nx, ny]) : dq.unshift([nx, ny]); }
     }
   }
   for (const G of ACCESS_GOALS) {   // 27/11 (soir) : la hache, et aussi la pioche (contre la grange)
     const goal = G.map(([x, y]) => K(x, y)).filter(k => cost.has(k)).sort((a, b) => cost.get(a) - cost.get(b))[0];
-    for (let k = goal; k; k = prev.get(k)) if (o[k] && (o[k].t === 'tree' || o[k].t === 'stump')) delete o[k];
+    for (let k = goal; k; k = prev.get(k)) if (o[k] && /^(tree|stump|rock|rock_big)$/.test(o[k].t)) delete o[k];
   }
   return o;
 }

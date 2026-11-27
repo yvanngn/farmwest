@@ -12,7 +12,7 @@ test('25/11 : le propriétaire envoie sa ferme ; le visiteur la voit (arbres, ch
   assert.equal(snap.lot, 2); assert.ok(snap.objs['20,22']); assert.deepEqual(snap.drops.map(d => d.id), ['wood'], 'seulement ce qui est par terre sur sa ferme');
   assert.equal(snap.inv, undefined, 'ni son sac ni son argent'); assert.equal(snap.money, undefined);
   const { g } = makeGame({ state: { farmLot: 0, scene: 'farm:2', x: 10.5, y: 20.5, objs: { '3,3': { t: 'rock', hp: 2 } } } });
-  assert.equal(farmView(g), null, 'rien reçu : pas de vue');
+  { const D = farmView(g); assert.ok(D && Object.values(D.objs).some(o => o.t === 'tree'), '27/11 (soir) : rien reçu : la ferme a quand même le modèle de la ferme principale (arbres…)'); }
   assert.equal(receiveFarm(g, { lot: 0, data: snap }), false, 'jamais ma propre ferme');
   assert.ok(receiveFarm(g, { lot: 2, data: snap }));
   const V = farmView(g);
