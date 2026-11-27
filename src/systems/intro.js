@@ -6,7 +6,7 @@ import { INTRO_LINES, INTRO_MYST, CHEF } from '../data/npcs.js';   // 23/11 : le
 import { FARM_LOTS } from '../data/buildings.js';
 import { VOY_P, VOY_RAIL, LAYOUTS } from '../world/scenes.js';
 
-export const TRAIN_MS = 3200;            // la locomotive entre en gare et s'arrête
+export const TRAIN_MS = 3200, GARE_PAUSE = 1500;   // GARE_PAUSE : le train reste à quai un moment avant que le héros descende (💡)            // la locomotive entre en gare et s'arrête
 export const LOCO_LEAVE_S = 2.5;         // lot 8 : la locomotive repart une fois le héros dans la diligence
 export const COACH_SPEED = 7;   // 20/11 : plus rapide (avant 3,2)          // cases par seconde
 export const GARE_QUAI = { x: 4.5, y: 7.6 }, MYST_QUAI = { x: 4.5, y: 5.8 };
@@ -23,7 +23,7 @@ export const FARM_DROP = { x: 16.5, y: 51.6 };   // devant l'entrée sud de la f
 
 // 27/11 (soir, demande de l'utilisateur) : d'abord le voyage — le train traverse la campagne (vu du dessus) pendant les pensées
 // du héros ; quand elles sont finies, il arrive en gare et le Maire l'accueille.
-export const VOY_SPEED = 5, VOY_END = 1.5, VOY_DOWN = 11, TRAIN_W = 230;   // TRAIN_W : longueur du train dessiné (pixels du monde)   // VOY_DOWN : cases parcourues vers le bas avant d'arriver en gare
+export const VOY_SPEED = 5, VOY_END = 1.5, VOY_DOWN = 15, TRAIN_W = 230;   // TRAIN_W : longueur du train dessiné (pixels du monde)   // VOY_DOWN : cases parcourues vers le bas avant d'arriver en gare
 // Une colonne sans arbre ni rivière sous la voie, pour y faire descendre le train.
 export const turnColumn = x0 => { const L = LAYOUTS.voyage; for (let x = x0; x < x0 + 60; x++) { let ok = true; for (let y = VOY_RAIL + 1; y < L.length; y++) for (const d of [-1, 0, 1]) if ('Tw='.includes((L[y] || '')[x + d] || 'T')) ok = false; if (ok) return x; } return x0; };   // cases par seconde ; secondes de trajet après la dernière pensée (💡)
 export const introActive = S => !!(S.intro && S.intro.step && S.intro.step !== 'done');
@@ -44,13 +44,14 @@ export function introTick(g, dt) {
   if (I.step === 'voyage') {
     if (S.scene !== 'voyage') { S.scene = 'voyage'; g.bus.emit('scene', 'voyage'); g.voyX = 8; }
     g.introHidden = true; g.voyX = (g.voyX || 8) + VOY_SPEED * dt; if (!g.voyTurn && g.voyX > VOY_P * 3) g.voyX -= VOY_P * 2;   // le paysage se répète : on boucle sans couture
-    if (!(g.voyTurn && g.voyTurn.down > 0)) { S.x = g.voyX; S.y = VOY_RAIL + .5; }   // la caméra suit le train
+    if (!g.voyTurn) { S.x = g.voyX; S.y = VOY_RAIL + .5; }   // la caméra suit le train
     if (!g.voyLines) { g.voyLines = true; const tok = g.introTok || 0; g.introWait = true; g.bus.emit('sfx', 'whistle');
       g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; g.voyTurn = { tx: turnColumn(Math.floor(g.voyX) + Math.ceil(TRAIN_W / 32) + 2), down: 0 }; } }); }
     // 27/11 (soir, demande de l'utilisateur) : après les pensées, le train tourne vers le bas (il arrivera en gare par le haut)
     if (g.voyTurn) { const T = g.voyTurn, turnAt = (T.tx * 16 + 16 - (TRAIN_W / 2 - 8)) / 16;   // le centre du train quand la locomotive arrive au virage
       T.down = Math.max(0, g.voyX - turnAt);
-      if (T.down > 0) { S.x = T.tx + 1; S.y = VOY_RAIL + .5 + T.down; }
+      // 27/11 (nuit, demande de l'utilisateur) : la caméra suit le milieu du train le long du virage (plus de saut, les wagons restent à l'écran)
+      const c = g.voyX - (T.tx + 1); S.x = c < 0 ? g.voyX : T.tx + 1; S.y = VOY_RAIL + .5 + Math.max(0, c);
       if (T.down > VOY_DOWN) { g.voyTurn = null; I.step = 'train'; I.thought = true; g.introT = 0; }
     }
     return 'voyage';
@@ -63,7 +64,7 @@ export function introTick(g, dt) {
     g.introT = (g.introT || 0) + dt * 1000;
     if (!g.whistled && g.introT > 500) { g.whistled = true; g.bus.emit('sfx', 'whistle'); }
     if (g.introT < TRAIN_MS) return 'train';
-    if (I.thought) { I.step = 'descente'; return 'train'; }   // 27/11 (soir) : les pensées ont déjà eu lieu pendant le voyage
+    if (I.thought) { if (g.introT < TRAIN_MS + GARE_PAUSE) return 'train'; I.step = 'descente'; return 'train'; }   // 27/11 (nuit) : un temps d'arrêt en gare avant de descendre   // 27/11 (soir) : les pensées ont déjà eu lieu pendant le voyage
     g.introWait = true;
     { const tok = g.introTok || 0; g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; I.step = 'descente'; } }); }
     return 'thoughts';

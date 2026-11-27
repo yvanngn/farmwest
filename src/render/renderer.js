@@ -9,7 +9,7 @@ import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, 
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
 import { GOLGO_CENTER, METEOR, VISIT_FARM, VOY_RAIL, VOY_H } from '../world/scenes.js';
-import { TRAIN_W } from '../systems/intro.js';
+import { TRAIN_W, VOY_DOWN } from '../systems/intro.js';
 import { isHouse as _isHouse, isGrange as _isGrange, buildingAt as _bAt, setFarmLot } from '../world/map.js';
 const ROOF_TILES = 'MUJRAHBEXCGNKOVZLPY';
 // 18/11 : tuile de bâtiment (le toit déborde au-dessus) : le héros derrière passe sous le toit, en transparence
@@ -517,7 +517,7 @@ let swing = null;
         for (let x = xa; x < xb; x++) for (const k of [0, 8]) tie(x * T + k, y - 7, 4, 14);
         ctx.fillStyle = '#b8bcc4'; ctx.fillRect(xa * T, y - 5, (xb - xa) * T, 2); ctx.fillRect(xa * T, y + 3, (xb - xa) * T, 2);
         if (tx != null) {
-          const cx = tx * T, cy = y + 16, bot = (VOY_H + 4) * T; ctx.lineWidth = 14; ctx.strokeStyle = '#8a7a66'; ctx.beginPath(); ctx.arc(cx, cy, 16, -Math.PI / 2, 0); ctx.stroke();
+          const cx = tx * T, cy = y + 16, bot = (VOY_RAIL + VOY_DOWN + 6) * T; ctx.lineWidth = 14; ctx.strokeStyle = '#8a7a66'; ctx.beginPath(); ctx.arc(cx, cy, 16, -Math.PI / 2, 0); ctx.stroke();
           ctx.lineWidth = 2; ctx.strokeStyle = '#b8bcc4'; for (const r of [12, 20]) { ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, 0); ctx.stroke(); }
           const vx = cx + 16; ctx.fillStyle = '#8a7a66'; ctx.fillRect(vx - 7, cy, 14, bot - cy);
           for (let yy = cy; yy < bot; yy += 8) tie(vx - 7, yy, 14, 4);
