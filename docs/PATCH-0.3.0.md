@@ -95,7 +95,7 @@ Règles pour chaque lot :
 - Monstres : 6 à 9 (+1 toutes les 2 profondeurs, 4 au plus) ; slimes au début, cochons dès la 3e salle, marmottes dès la 6e. Boss : **Roi des slimes** 💡 (520 PV, rubis / émeraude, argent).
 - Pierre : 26 cailloux ; arbres : 22 (dont chênes). Arbre géant / rocher géant : 40 coups, 30 bois + 8 chêne ou 25 pierres + 2 pierres précieuses. Labyrinthe : coffre 200-400 $ + 1 pierre précieuse ; maudit : 700-1 000 $ + 3.
 
-## Lot 11 — Farm Ball : personnages et pouvoirs (gros) ☐
+## Lot 11 — Farm Ball : personnages et pouvoirs (gros) ☑
 - [2] Chrono de 3 min, puis prolongation d'1 min en **mort subite** (le premier but gagne), puis fin du match (égalité possible).
 - [2][3] Au début du match, on choisit son personnage parmi les habitants **qu'on connaît déjà**. Chacun a un rôle (tank, soigneur, corps à corps, contrôle, tireur…), une attaque à lui et un super puissant, décrits en une ligne à l'écran de choix. Inspiration : Brawl Stars et World of Warcraft (idées de pouvoirs, pas de noms ni de dessins repris).
 - [2] ✅ 3 cartes de plus : canyon étroit, ville fantôme (beaucoup de caisses), prairie ouverte avec un ruisseau qui ralentit.
@@ -115,6 +115,13 @@ Règles pour chaque lot :
   | Suzie | Tireuse | Tir longue portée | Tir perçant |
   | Manu | Tireur | Rafale de 3 | Pluie de tirs sur une zone |
   | Franck, Rouky, Golgolas | plus tard | | |
+
+### Fait (lot 11, v0.2.49) — valeurs 💡 à valider
+- Écran de choix : mode (⚽ match 3 contre 3 ou ⚔️ duel) puis personnage parmi « Toi » et les habitants à qui on a déjà parlé ; une ligne par personnage (rôle, attaque, super). Les bots prennent des habitants au hasard.
+- PV : Igor 260, Harry 250, Remy 190, Jade 180, Ed 170, Toi / Myst 160, Hailey / Luna / Manu 150, Suzie 140. Super après 4 touches.
+- Chrono 3:00 ; à égalité, 1:00 de mort subite (premier but, ou premier KO en duel) ; sinon match nul, partie remboursée. Duel : 3 KO, sans ballon.
+- Cartes : canyon étroit, ville fantôme (caisses), prairie au ruisseau (l'eau ralentit à 55 %). 6 cartes en tout.
+- À deux : le mode de l'attente doit être le même ; le personnage du 2e joueur part avec « join », ceux de tous avec « start » ; l'hôte calcule les pouvoirs et envoie zones, murs et effets.
 
 ## Lot 12 — Village, maire et décor ☐
 - [12] Ranch du maire : la maison paraît beaucoup plus grande. Dedans : cuisine américaine, salon avec bibliothèque, escalier, à l'étage 2 chambres, une salle de bain avec spa, un mini-musée.
