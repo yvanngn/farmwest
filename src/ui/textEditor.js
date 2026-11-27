@@ -2,12 +2,13 @@
 // jeu et en direct). À gauche les personnages (et les autres textes), à droite leurs répliques ; « 📊 Résumé » compte les
 // répliques de chacun pour voir ceux qui n'en ont pas assez. Enregistrer envoie au serveur : tous les joueurs voient le
 // changement tout de suite. Téléphone : une colonne à la fois (liste → textes → retour).
-import { registry, summary, label, applyText, PERSOS, ENOUGH } from '../systems/texts.js';
+import { registry, summary, label, applyText, PERSOS, ENOUGH, isNewText, checkable, newLines, newCount, markMine, validatedList, VALID_KEY } from '../systems/texts.js';
+import { textHash } from '../core/hash.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function createTextEditor(g, { save, toast }) {
   const ov = document.createElement('div'); ov.id = 'ovTexts'; ov.className = 'overlay';
-  ov.innerHTML = `<div class="te"><div class="te-top"><b>✏️ Textes du jeu</b><input id="teFind" type="search" placeholder="🔎 Chercher un mot…"><button id="teSum">📊 Résumé</button><button id="teClose" aria-label="Fermer">✕</button></div>
+  ov.innerHTML = `<div class="te"><div class="te-top"><b>✏️ Textes du jeu</b><input id="teFind" type="search" placeholder="🔎 Chercher un mot…"><button id="teNew">🆕 À valider</button><button id="teSum">📊 Résumé</button><button id="teClose" aria-label="Fermer">✕</button></div>
     <div class="te-body"><nav id="teList"></nav><section id="teMain"></section></div></div>`;
   document.body.appendChild(ov);
   const $ = s => ov.querySelector(s), list = $('#teList'), main = $('#teMain');
@@ -17,7 +18,9 @@ export function createTextEditor(g, { save, toast }) {
   function renderList() {
     const S = sum();
     list.innerHTML = groups().map(G => { const s = S.get(G.name);
-      return `<button data-g="${esc(G.name)}" class="${G.name === group ? 'on' : ''}">${G.npc ? '🧑' : '📄'} ${esc(G.name)}${s ? ` <small>${s.chat + s.story} répl.${s.low ? ' ⚠️' : ''}</small>` : ''}</button>`; }).join('');
+      const nw = newCount(e => e.group === G.name);
+      return `<button data-g="${esc(G.name)}" class="${G.name === group ? 'on' : ''}">${G.npc ? '🧑' : '📄'} ${esc(G.name)}${s ? ` <small>${s.chat + s.story} répl.${s.low ? ' ⚠️' : ''}</small>` : ''}${nw ? ` <em class="te-nw">🆕 ${nw}</em>` : ''}</button>`; }).join('');
+    $('#teNew').textContent = `🆕 À valider (${newCount()})`;
   }
   const val = e => dirty.has(e.key) ? dirty.get(e.key) : e.get();
   const changed = e => JSON.stringify(e.get()) !== e.base;
@@ -25,12 +28,17 @@ export function createTextEditor(g, { save, toast }) {
     const v = val(e), mod = changed(e) ? ' <i title="Modifié depuis la version du jeu">✳️ modifié</i>' : '', pend = dirty.has(e.key);
     const head = `<div class="te-lab">${esc(label(e))}${mod}</div>`;
     const btns = `<div class="te-btns"><button data-save="${esc(e.key)}" class="primaire" ${pend ? '' : 'disabled'}>💾 Enregistrer</button>${changed(e) ? `<button data-reset="${esc(e.key)}">↩️ Texte d’origine</button>` : ''}</div>`;
-    if (e.kind === 'str') return `<div class="te-f${pend ? ' pend' : ''}">${head}<textarea data-k="${esc(e.key)}" rows="${Math.min(6, 1 + Math.ceil(v.length / 60))}">${esc(v)}</textarea>${btns}</div>`;
-    return `<div class="te-f${pend ? ' pend' : ''}">${head}${v.map((t, i) => `<div class="te-line"><span>${i + 1}</span><textarea data-k="${esc(e.key)}" data-i="${i}" rows="${Math.min(6, 1 + Math.ceil(t.length / 60))}">${esc(t)}</textarea><button data-del="${esc(e.key)}" data-i="${i}" title="Supprimer">🗑️</button></div>`).join('')}
-      <button data-add="${esc(e.key)}">＋ Ajouter une ligne</button>${btns}</div>`;
+    const nw = t => checkable(e) && isNewText(t), okb = (t, i) => nw(t) ? `<button class="te-ok" data-ok="${esc(e.key)}" data-i="${i}" title="Je valide ce texte">✅</button>` : '';
+    const all = newLines(e).length > 1 ? `<button class="te-okall" data-okall="${esc(e.key)}">✅ Tout valider (${newLines(e).length})</button>` : '';
+    if (e.kind === 'str') return `<div class="te-f${pend ? ' pend' : ''}${nw(v) ? ' nouveau' : ''}">${head}<div class="te-line one">${nw(v) ? '<b class="te-new">🆕</b>' : '<span></span>'}<textarea data-k="${esc(e.key)}" rows="${Math.min(6, 1 + Math.ceil(v.length / 60))}">${esc(v)}</textarea>${okb(v, -1)}</div>${btns}</div>`;
+    return `<div class="te-f${pend ? ' pend' : ''}${newLines(e).length ? ' nouveau' : ''}">${head}${v.map((t, i) => `<div class="te-line${nw(t) ? ' new' : ''}"><span>${nw(t) ? '<b class="te-new">🆕</b>' : i + 1}</span><textarea data-k="${esc(e.key)}" data-i="${i}" rows="${Math.min(6, 1 + Math.ceil(t.length / 60))}">${esc(t)}</textarea>${okb(t, i)}<button data-del="${esc(e.key)}" data-i="${i}" title="Supprimer">🗑️</button></div>`).join('')}
+      <button data-add="${esc(e.key)}">＋ Ajouter une ligne</button>${all}${btns}</div>`;
   }
   function renderMain() {
     if (group === '📊') return renderSummary();
+    if (group === '🆕') { const items = registry().filter(e => newLines(e).length);
+      main.innerHTML = `<button class="te-back" data-back="1">◀ Liste</button><h3>🆕 Textes à valider (${newCount()})</h3><p class="info">Écrits par Claude, pas encore relus. Corrige si besoin et enregistre, puis ✅ pour valider (ou ✅ Tout valider).</p>`
+        + (items.length ? items.map(e => `<small class="te-grp">${esc(e.group)}</small>` + field(e)).join('') : '<p class="info">🎉 Tout est validé.</p>'); return; }
     const f = find.trim().toLowerCase();
     const items = registry().filter(e => f ? JSON.stringify(val(e)).toLowerCase().includes(f) || e.group.toLowerCase().includes(f) : e.group === group);
     const PRIO = ['presentation', 'chat', 'attente', 'chatAway', 'story', 'topics', 'questions', 'react', 'traits', 'taste', 'name', 'title'], rk = e => { const i = e.path[0] === 'bio' ? 8.5 : PRIO.indexOf(e.path[2]); return i < 0 ? 50 : i; };
@@ -57,6 +65,9 @@ export function createTextEditor(g, { save, toast }) {
   ov.addEventListener('click', async e => {
     const b = e.target.closest('button, tr[data-g]'); if (!b) return; const d = b.dataset;
     if (b.id === 'teClose') { if (dirty.size && !confirm('Des textes ne sont pas enregistrés. Fermer quand même ?')) return; dirty.clear(); ov.classList.remove('on'); return; }
+    if (b.id === 'teNew') { group = '🆕'; find = ''; $('#teFind').value = ''; render(); return; }
+    if (d.ok != null || d.okall) { const E = entry(d.ok || d.okall), lines = d.okall ? newLines(E) : [d.i === '-1' ? E.get() : E.get()[+d.i]];
+      markMine(lines); try { await save(VALID_KEY, validatedList()); toast(`✅ ${lines.length > 1 ? lines.length + ' textes validés' : 'Texte validé'}`); } catch (err) { toast('⚠️ ' + (err.message || 'Échec')); } render(); return; }
     if (b.id === 'teSum') { group = '📊'; find = ''; $('#teFind').value = ''; render(); return; }
     if (d.back) { group = null; find = ''; $('#teFind').value = ''; render(); return; }
     if (d.g) { group = d.g; find = ''; $('#teFind').value = ''; render(); main.scrollTop = 0; return; }
@@ -66,7 +77,7 @@ export function createTextEditor(g, { save, toast }) {
       const k = d.save || d.reset, E = entry(k), v = d.reset ? null : E.kind === 'list' ? val(E).map(x => x.trim()).filter(Boolean) : val(E);
       if (d.reset && !confirm('Revenir au texte d’origine ?')) return;
       b.disabled = true;
-      try { await save(k, v); applyText(k, v, g.npcs); dirty.delete(k); toast(d.reset ? '↩️ Texte d’origine remis' : '💾 Enregistré : tout le monde le voit déjà'); }
+      try { await save(k, v); applyText(k, v, g.npcs); if (!d.reset) markMine(v); dirty.delete(k); toast(d.reset ? '↩️ Texte d’origine remis' : '💾 Enregistré : tout le monde le voit déjà'); }
       catch (err) { toast('⚠️ ' + (err.message || 'Échec de l’enregistrement')); b.disabled = false; return; }
       render();
     }

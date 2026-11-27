@@ -22,3 +22,15 @@ test('textes : registre (habitants, bio, goûts, hors habitants), modification e
   const S = summary(); assert.ok(S.find(s => s.id === 'luna').story > 5 && S.some(s => s.low));
   assert.match(label(R.find(e => e.key === 'npc.luna.chat')), /Conversations/);
 });
+
+test('27/11 (soir) : textes nouveaux 🆕 — validés par la liste du dépôt, ou à la main en jeu, ou écrits par l’utilisateur', async () => {
+  const { isNewText, markMine, setValidated, validatedList, newCount, applyAll, VALID_KEY } = await import('../src/systems/texts.js');
+  const { WISHES } = await import('../src/systems/wishes.js');
+  setValidated([]);
+  const n0 = newCount(); assert.ok(n0 > 0, 'il y a des textes à valider');
+  const { INTRO_LINES } = await import('../src/data/npcs.js'); assert.equal(isNewText(INTRO_LINES[0]), false, 'un texte déjà relu (liste du dépôt) n’est pas 🆕');
+  const t = WISHES.find(isNewText); assert.ok(t, 'les prédictions de Claude sont 🆕');
+  markMine(t); assert.equal(isNewText(t), false); assert.equal(newCount(), n0 - 1);
+  const saved = validatedList(); setValidated([]); assert.ok(isNewText(t)); applyAll({ [VALID_KEY]: saved }); assert.equal(isNewText(t), false, 'validation gardée en base et rechargée');
+  setValidated([]);
+});

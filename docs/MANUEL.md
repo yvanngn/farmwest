@@ -1,6 +1,6 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **27/11/2026 (v0.3.0)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **27/11/2026 (v0.3.4)**.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
@@ -124,6 +124,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
   - ⏳ 8 le musée · 9 l'alchimie (Luna) (voir le plan des niveaux).
 
 ## 12. Habitants et amitié
+- **Liens** (menu → 📓 Carnet) : les portraits des habitants, triés par amitié ; toucher un portrait ouvre sa fiche (cœurs, goûts découverts, ce qu'on sait de sa vie, bio).
 - On gagne de l'amitié en **parlant** (une discussion par jour, sauf quête) et en **offrant** (une fois par jour). 10 cœurs ; chaque palier dévoile un peu de leur vie. Les goûts se découvrent en offrant (📜 → Liens).
 - **Myst** : grand, long manteau noir, renfermé et timide, peu sûr de lui ; on l'entend dire qu'il a été abandonné petit. Il cherche du travail mais son allure effraie les patrons. Il aime les animaux. **À 5 cœurs**, il parle de son rêve : la quête « Le cabinet vétérinaire de Myst » demande de bâtir le **cabinet vétérinaire** sur le terrain réservé du centre-ville.
 - Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
@@ -174,6 +175,7 @@ Le musée compte maintenant **5 collections de 8 pièces** (40 objets) : T-rex, 
 Au sud du musée. Fermé avant le niveau 12 ; une lettre du Maire annonce l’ouverture. Sept enclos : lion (viande de marmotte), girafe (carottes), éléphant (foin), singe (maïs), zèbre (blé), ours (baies), manchots (poisson). Touche la clôture avec la bonne nourriture dans le sac : une fois par jour et par animal, un peu d’XP et ❤️ d’affection.
 
 ## Duel entre joueurs (multijoueur)
+La roue 😊 (près d'un autre joueur) : 👋 😂 😮 😢 ❤️ 👍 🐰, un chat gris, un chat blanc, ⚔️ (duel de combat), 🕹️ (défi au Farm Ball : l'autre accepte, puis chacun choisit son personnage) et 💬 (message).
 Près d’un autre joueur, la roue 😊 a un bouton ⚔️ : il propose un duel. Si l’autre accepte, le combat de la caverne s’ouvre, l’un contre l’autre. Les deux commencent avec leurs PV au max ; à la fin, chacun retrouve ses vrais PV (pas de clinique, pas de butin). Fuir = abandonner.
 
 ⚠️ Serveur : redéployer server/ (nouvel évènement « duel »).
@@ -204,7 +206,7 @@ Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’
 
 ## Mode god et éditeur des textes (pour Yvan)
 - **Réglages ⚙ → Mode god** : taper « yvan » (sur n'importe quel compte) l'active ; « Désactiver » l'enlève. Outils et passages ouverts, vitesse ×3, menu 🧭 (téléportation, argent, niveau, heure).
-- **✏️ Éditer les textes du jeu** (menu 🧭 ou Réglages) : chaque personnage (présentation, conversations, phrase d'attente, histoire, sujets, questions, réactions aux cadeaux, goûts, traits, bio) et les autres textes (courriers, quêtes, intro, fontaine, décor…). « 💾 Enregistrer » envoie en base : tous les joueurs ont le nouveau texte tout de suite, sans nouvelle version. « ↩️ Texte d'origine » annule. « 📊 Résumé » compte les répliques de chacun (⚠️ = pas assez).
+- **✏️ Éditer les textes du jeu** (menu 🧭 ou Réglages) : chaque personnage (présentation, conversations, phrase d'attente, histoire, sujets, questions, réactions aux cadeaux, goûts, traits, bio) et les autres textes (courriers, quêtes, intro, fontaine, décor…). « 💾 Enregistrer » envoie en base : tous les joueurs ont le nouveau texte tout de suite, sans nouvelle version. « ↩️ Texte d'origine » annule. « 📊 Résumé » compte les répliques de chacun (⚠️ = pas assez). **« 🆕 À valider »** (bouton jaune) : tout ce que Claude a écrit et que tu n'as pas encore relu, surligné ; ✅ par ligne ou « ✅ Tout valider » (gardé en base).
 - **Répliques** : chaque habitant commence par sa présentation, puis ne dit chaque réplique qu'une fois ; quand il a tout dit, il répète sa phrase d'attente.
 
 ## L'arrivée

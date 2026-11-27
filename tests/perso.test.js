@@ -6,8 +6,8 @@ import { EMOTES } from '../src/ui/emotes.js';
 import { HERO_SKIN, HERO_EYE } from '../src/data/look.js';
 
 // 26/11 (demande de l'utilisateur).
-test('27/11 (soir) : moins de smileys (6) dans la roue', () => {
-  assert.equal(EMOTES.length, 6);
+test('27/11 (soir) : moins de smileys, avec le lapin, un chat gris et un chat blanc', () => {
+  assert.ok(EMOTES.length <= 9 && EMOTES.includes('🐰') && EMOTES.includes('catG') && EMOTES.includes('catW'));
 });
 test('26/11 : la bulle d’un smiley n’a plus de fond (seul le chat garde sa bulle)', () => {
   const r = readFileSync(new URL('../src/render/renderer.js', import.meta.url), 'utf8');

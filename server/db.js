@@ -14,7 +14,7 @@ export class GameError extends Error {}
 export function checkText(k, v, magic) {
   if (nameKey(magic) !== 'yvan') throw new GameError('Réservé au mode god');
   k = String(k || '').slice(0, 200); if (!/^[\w.\-’'À-ÿ ]+$/.test(k)) throw new GameError('Clé invalide');
-  const ok = v === null || (typeof v === 'string' ? v.length <= 600 : Array.isArray(v) && v.length <= 300 && v.every(x => typeof x === 'string' && x.length <= 600));
+  const meta = k.startsWith('meta.'), ok = v === null || (typeof v === 'string' ? v.length <= 600 : Array.isArray(v) && v.length <= (meta ? 20000 : 300) && v.every(x => typeof x === 'string' && x.length <= (meta ? 24 : 600)));   // 27/11 (soir) : meta.valides = empreintes des textes validés
   if (!ok) throw new GameError('Texte trop long');
   return k;
 }

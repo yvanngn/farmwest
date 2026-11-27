@@ -1,20 +1,21 @@
 // 25/11 (demande de l'utilisateur) : en partie à plusieurs, quand un autre joueur est tout près, un bouton 😊 apparaît
 // près du bouton d'action. Il ouvre une roue d'émojis classiques ; le dernier, 💬, ouvre le chat pour écrire un message.
 // L'émoji ou le message s'affiche quelques secondes dans une bulle au-dessus de la tête (chez tout le monde).
-export const EMOTES = ['👋', '😂', '😮', '😢', '❤️', '👍'];   // 27/11 (soir) : moins d'émojis (il y en avait trop)
+export const EMOTES = ['👋', '😂', '😮', '😢', '❤️', '👍', '🐰', 'catG', 'catW'];   // 27/11 (soir) : moins d'émojis ; le lapin revient, et un chat gris et un chat blanc (dessinés)
 export const BUBBLE_MS = 5000, CHAT_MAX = 80, NEAR = 8;
 export const cleanChat = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, CHAT_MAX);
 export const nearPlayer = g => g.S.game && g.S.game.mode === 'multi' && Object.values(g.others || {}).some(o => (o.scene || 'farm') === (g.S.scene || 'farm') && Math.hypot(o.x - g.S.x, o.y - g.S.y) < NEAR);
 export const setBubble = (o, t, now = Date.now()) => { o.bubble = { t, until: now + BUBBLE_MS }; };
 
 import { askDuel, nearestPlayer } from '../systems/duel.js';
+import { EMO_CATS, emoCatUrl } from '../render/emocats.js';
 export function createEmotes({ g, send }) {
   if (typeof document === 'undefined') return { update() {} };
   const host = document.getElementById('droite'), btn = document.createElement('button');
   btn.id = 'bEmote'; btn.className = 'rond'; btn.textContent = '😊'; btn.setAttribute('aria-label', 'Émojis et chat'); btn.hidden = true;
   host.appendChild(btn);
   const ov = document.createElement('div'); ov.id = 'ovEmote'; ov.className = 'overlay';
-  ov.innerHTML = `<div class="emo-roue">${[...EMOTES, '⚔️', '🕹️', '💬'].map((e, i, a) => `<button data-e="${e}" style="--a:${(i / a.length) * 360}deg">${e}</button>`).join('')}</div>
+  ov.innerHTML = `<div class="emo-roue">${[...EMOTES, '⚔️', '🕹️', '💬'].map((e, i, a) => `<button data-e="${e}" style="--a:${(i / a.length) * 360}deg">${EMO_CATS[e] ? `<img src="${emoCatUrl(e)}" alt="chat" width="34" height="34" style="image-rendering:pixelated;pointer-events:none">` : e}</button>`).join('')}</div>
     <form class="emo-chat" hidden><input maxlength="${CHAT_MAX}" placeholder="Ton message…" enterkeyhint="send" autocomplete="off"><button>Envoyer</button></form>`;
   document.body.appendChild(ov);
   const form = ov.querySelector('form'), input = form.querySelector('input');

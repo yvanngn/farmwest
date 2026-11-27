@@ -3,6 +3,9 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.4 (27/11/2026)
+- Le lapin revient dans la roue des émojis, avec un chat gris et un chat blanc.
+
 ## 0.3.3 (27/11/2026)
 - Les fermes sont bien plus boisées et fleuries (3 fois plus d'arbres et de fleurs), sans jamais bloquer la hache ni la pioche.
 - Chez un voisin, les baies, le bois et les pierres tombent par terre : le premier qui passe les ramasse.

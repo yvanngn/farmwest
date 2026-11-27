@@ -15,6 +15,8 @@ import * as MAIL from './mail.js';
 import { JOJO_KEY } from './wild.js';
 import { IGOR_FORGE, IGOR_FOUR } from './forge.js';
 import { LETTER } from './golgolas.js';
+import { VALIDES } from '../data/valides.js';
+import { textHash } from '../core/hash.js';
 
 // Ce qui n'est pas du texte (apparence, lieux, horaires…)
 const SKIP = new Set(['look', 'color', 'voice', 'id', 'home', 'scene', 'inside', 'day', 'outScene', 'walks', 'route', 'worker', 'sched', 'at', 'x', 'y', 'h', 'pts', 'every', 'from', 'to', 'de', 'open', 'craft', 'away0']);
@@ -78,7 +80,7 @@ export function applyText(key, v, npcs = null) {
   return true;
 }
 const valueAt = e => { let o = e.path[0] === 'npc' ? PERSOS.find(n => n.id === e.npc) : null; for (const k of e.path.slice(2)) o = o && o[k]; return o; };
-export function applyAll(map, npcs) { let n = 0; for (const [k, v] of Object.entries(map || {})) if (applyText(k, v, npcs)) n++; return n; }
+export function applyAll(map, npcs) { let n = 0; for (const [k, v] of Object.entries(map || {})) { if (k === VALID_KEY) { setValidated(v); continue; } if (applyText(k, v, npcs)) { markMine(v); n++; } } return n; }
 
 // Résumé par habitant : combien de répliques de chaque sorte (pour voir ceux qui n'en ont pas assez).
 export const ENOUGH = 8;   // 💡 en dessous, l'éditeur le signale
@@ -93,3 +95,17 @@ export function summary() {
 // Libellé lisible d'un chemin (pour l'éditeur)
 const WORDS = { presentation: 'Présentation', chat: 'Conversations (chacune dite une fois)', chatAway: 'Conversations hors du travail', story: 'Histoire (débloquée par les cœurs)', topics: 'Sujets', questions: 'Questions', traits: 'Traits (fiche)', taste: 'Goûts', adore: 'adore', aime: 'aime', naime: 'n’aime pas', deteste: 'déteste', react: 'Réaction aux cadeaux', name: 'Nom', title: 'Titre / métier', lines: 'répliques', t: 'texte', q: 'question', r: 'réaction', a: 'réponses', attente: 'Phrase d’attente (plus rien à dire)', bio: 'Bio (un texte par cœur)', steps: 'étapes', n: 'titre' };
 export const label = e => (e.path[0] === 'bio' ? [WORDS.bio] : e.path.slice(e.path[0] === 'npc' || e.path[0] === 'txt' ? 2 : 1).map(k => WORDS[k] || (/^\d+$/.test(k) ? '#' + (+k + 1) : k))).join(' › ') || e.path.join('.');
+
+// 27/11 (soir, règle de l'utilisateur) : tout texte nouveau (écrit par Claude) est marqué 🆕 tant que l'utilisateur ne l'a pas
+// validé à la main dans l'éditeur. Validés = la liste du dépôt (tools/dialogues_valides.txt → data/valides.js), plus ce que
+// l'utilisateur valide en jeu (en base, clé « meta.valides »), plus ce qu'il a écrit lui-même dans l'éditeur.
+export const VALID_KEY = 'meta.valides';
+const MINE = new Set();   // empreintes validées en jeu ou écrites par l'utilisateur
+export function setValidated(list) { MINE.clear(); for (const h of list || []) MINE.add(h); }
+export const validatedList = () => [...MINE];
+export function markMine(v) { for (const t of [].concat(v ?? [])) if (typeof t === 'string' && t.trim()) MINE.add(textHash(t)); }
+export const isNewText = t => typeof t === 'string' && t.trim() !== '' && !VALIDES.has(textHash(t)) && !MINE.has(textHash(t));
+const NOT_DIALOGUE = /(^|\.)(name|title|taste|traits|adore|aime|naime|deteste)(\.|$)/;
+export const checkable = e => !NOT_DIALOGUE.test(e.key);   // noms, titres, goûts et traits : pas des répliques à relire
+export const newLines = e => checkable(e) ? [].concat(e.get()).filter(isNewText) : [];
+export const newCount = (filter = () => true) => registry().filter(filter).reduce((n, e) => n + newLines(e).length, 0);

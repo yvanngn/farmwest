@@ -35,6 +35,13 @@
 - Mémoire du projet : `docs/CARNET.md` (le lire en début de séance, le compléter à la fin).
 - `index.html` (GitHub Pages) est **généré** depuis `play.html` (claude.ai) : après toute modification de `play.html`, lancer `node tools/build-index.mjs` (un test vérifie qu'ils sont synchronisés).
 
+## Textes nouveaux 🆕 et éditeur en jeu (règle de l'utilisateur, 27/11 soir)
+- **Tout texte ou dialogue écrit par Claude est « nouveau » (🆕)** tant que l'utilisateur ne l'a pas validé **à la main**. Ne jamais l'ajouter soi-même à `tools/dialogues_valides.txt` ni lancer `--valider` sans que l'utilisateur ait relu ; ne jamais le présenter comme validé.
+- L'utilisateur relit et valide **dans le jeu** : mode god (Réglages → « yvan ») → ✏️ Textes → **🆕 À valider** (tout ce qui est nouveau, surligné en jaune, bouton ✅ par ligne ou « ✅ Tout valider »). Ses validations et ses corrections sont en base (`ferme_texts`, clé `meta.valides`) et valent pour tout le monde, sans pousser de version.
+- `node tools/export-dialogues.mjs` régénère aussi `src/data/valides.js` (empreintes des textes validés du dépôt) : le relancer après chaque `--valider`.
+- Tout nouveau texte du jeu doit passer par le registre (`src/systems/texts.js`) : le mettre dans les données (habitants, listes exportées) plutôt qu'en dur dans le code, pour qu'il soit modifiable et repéré 🆕 dans l'éditeur.
+- Signaler à la fin de chaque lot combien de textes 🆕 ont été ajoutés.
+
 ## Versions (règle de l'utilisateur)
 - Semver horodaté dans `src/version.js`, affiché sur l'écran titre et dans ⚙ Réglages ; historique dans `docs/VERSIONS.md`.
 - **À chaque publication** : `node tools/version.mjs "courte note"` (patch +1, date et heure de Paris), puis `node tools/build-index.mjs`, publier, committer.

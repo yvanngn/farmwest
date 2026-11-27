@@ -872,58 +872,59 @@
 635. *(zonetrees.js)* 🥥 Une noix de coco est tombée du palmier !
 636. *(arcade.js)* 🕹️ La partie a été interrompue. 🆕
 637. *(arcade.js)* 🕹️ Plus de nouvelles de l’autre joueur : partie interrompue. 🆕
-638. *(inventoryGrid.js)* 📍 Touche une case libre juste à côté de toi pour le poser.
+638. *(arcade.js)* 🕹️ Défi envoyé : choisis ton personnage, ton adversaire arrive… 🆕
+639. *(inventoryGrid.js)* 📍 Touche une case libre juste à côté de toi pour le poser.
 
 ## Décor (le héros commente)
 
-639. *(house)* Un jour cette cabane sera plus belle.
-640. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
-641. *(fence)* Une solide clôture en bois.
-642. *(water)* L'eau est claire. Je crois voir des têtards.
-643. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
-644. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
-645. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
-646. *(gate)* J'entends des bruits visqueux.
-647. *(coop)* Le poulailler. On entend glousser là-dedans.
-648. *(pigsty)* La porcherie. Ça sent… la porcherie.
-649. *(barn)* La bergerie. Une bêle bergerie !
-650. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
-651. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
-652. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
-653. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
-654. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
-655. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
-656. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
-657. *(station)* La petite gare. Le train ne repassera pas avant un moment.
-658. *(rails)* La voie ferrée. Elle file vers le sud.
-659. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-660. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-661. *(T)* Une table en bois, avec une tasse oubliée dessus.
-662. *(P)* Une plante verte. Elle a l'air de bien se porter.
-663. *(C)* Un coffre. Vide, pour l'instant.
-664. *(N)* Un nid douillet, plein de paille.
-665. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-666. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-667. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-668. *(B)* Un lit fait au carré.
-669. *(F)* La fontaine du village. L'eau chante doucement.
-670. *(L)* Un lampadaire en fer forgé.
-671. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-672. *(b)* Un simple banc.
-673. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-674. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-675. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-676. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-677. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-678. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-679. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-680. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-681. *(sea)* La mer. Des voiliers attendent la marée.
-682. *(O)* Le four du restaurant.
-683. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-684. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-685. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-686. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-687. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-688. *(rockGrange)* De la roche dure.
-689. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+640. *(house)* Un jour cette cabane sera plus belle.
+641. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
+642. *(fence)* Une solide clôture en bois.
+643. *(water)* L'eau est claire. Je crois voir des têtards.
+644. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
+645. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
+646. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
+647. *(gate)* J'entends des bruits visqueux.
+648. *(coop)* Le poulailler. On entend glousser là-dedans.
+649. *(pigsty)* La porcherie. Ça sent… la porcherie.
+650. *(barn)* La bergerie. Une bêle bergerie !
+651. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
+652. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
+653. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
+654. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+655. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
+656. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
+657. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
+658. *(station)* La petite gare. Le train ne repassera pas avant un moment.
+659. *(rails)* La voie ferrée. Elle file vers le sud.
+660. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+661. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+662. *(T)* Une table en bois, avec une tasse oubliée dessus.
+663. *(P)* Une plante verte. Elle a l'air de bien se porter.
+664. *(C)* Un coffre. Vide, pour l'instant.
+665. *(N)* Un nid douillet, plein de paille.
+666. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+667. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+668. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+669. *(B)* Un lit fait au carré.
+670. *(F)* La fontaine du village. L'eau chante doucement.
+671. *(L)* Un lampadaire en fer forgé.
+672. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+673. *(b)* Un simple banc.
+674. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+675. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+676. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+677. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+678. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+679. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+680. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+681. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+682. *(sea)* La mer. Des voiliers attendent la marée.
+683. *(O)* Le four du restaurant.
+684. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+685. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+686. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+687. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+688. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+689. *(rockGrange)* De la roche dure.
+690. *(wallGrange)* Des planches couvertes de toiles d'araignée.

@@ -238,3 +238,4 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 634. *(wishes.js)* 🪙 Il faut au moins 1 $ pour faire un vœu.
 636. *(arcade.js)* 🕹️ La partie a été interrompue.
 637. *(arcade.js)* 🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.
+638. *(arcade.js)* 🕹️ Défi envoyé : choisis ton personnage, ton adversaire arrive…
