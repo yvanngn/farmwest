@@ -73,5 +73,12 @@ await A.ev(`(()=>{window.__g.bus.emit('arcade','multi'); document.querySelector(
 check(await A.ev(`window.__arcade.st().mode`) === 'host', 'un 2e match se lance');
 await B.ev(`document.querySelector('#arcQuit').click()`); await sleep(1500);
 { const s = await A.ev(`(()=>{const s=window.__arcade.st(); return {G:!!s.G, bot:s.G && !s.G.bs[3].human2, t:s.G && s.G.t}})()`); await sleep(800); const t2 = await A.ev(`window.__arcade.st().G && window.__arcade.st().G.t`); check(s.G && s.bot && t2 > s.t, 'le 2e joueur quitte : un bot le remplace, le match continue'); }
+// 27/11 (soir) : défi au Farm Ball depuis les émojis : A défie B, B accepte, duel à deux
+await A.ev(`document.querySelector('#arcQuit').click()`); await sleep(1500);
+await A.ev(`(()=>{window.__g.bus.emit('ballDuel','uB'); document.querySelector('#apList [data-ch=igor]')?.click() || document.querySelector('#apList [data-ch=toi]').click()})()`); await sleep(1500);
+await B.ev(`(()=>{const b=[...document.querySelectorAll('#dlgChoices [data-c]')].find(b=>/Accepter/.test(b.textContent)); b && b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))})()`); await sleep(800);
+await B.ev(`document.querySelector('#apList [data-ch=toi]').click()`); await sleep(3500);
+{ const a = await A.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, duel:!!(s.G&&s.G.duel), n:s.G&&s.G.bs.length}})()`), b = await B.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, duel:!!(s.G&&s.G.duel)}})()`);
+  check(a.duel && b.duel && a.n === 2 && ((a.mode === 'host' && b.mode === 'guest') || (a.mode === 'guest' && b.mode === 'host')), 'défi depuis les émojis : duel à deux lancé'); }
 check(!(await A.ev(`localStorage.getItem('ferme_erreurs')`)) && !(await B.ev(`localStorage.getItem('ferme_erreurs')`)) && !A.errs.length && !B.errs.length, 'aucune erreur chez les deux joueurs');
 relay = false; A.ch.kill(); B.ch.kill(); srv.close(); process.exit(fails.length ? 1 : 0);

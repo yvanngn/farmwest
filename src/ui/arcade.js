@@ -79,6 +79,9 @@ export function createArcade(g) {
     if (p.act === 'wait' && (p.mode || 'match') !== pickMode) return;   // 27/11 : on ne se retrouve qu'entre joueurs du même mode
     if (p.act === 'wait') { const w = lobby[p.id] || (lobby[p.id] = { since: now }); w.t = now; w.name = p.name; w.since = Math.min(w.since, now - (+p.age || 0)); /* chacun son horloge : on compare des durées d'attente */ if (waiting && !peer && pickHost(lobby, g.uid || 'moi', now) === p.id && (waiting.since > w.since || ((waiting.since === w.since) && (g.uid || 'moi') > p.id))) joinHost(p.id); return; }
     if (p.act === 'cancel') { delete lobby[p.id]; return; }
+    if (p.act === 'invite' && p.to === (g.uid || 'moi') && !G && !waiting) {   // 27/11 (soir) : défi au Farm Ball lancé depuis les émojis
+      g.bus.emit('say', { name: '🕹️ Farm Ball', color: '#ffd24a', lines: [`${String(p.name || 'Un joueur').slice(0, 14)} te défie en duel au Farm Ball ! (${ARCADE_PRICE} $)`], choices: ['⚔️ Accepter', 'Non merci'], onChoose: i => { if (i === 0) { pickMode = 'duel'; api.open('multi'); } else send({ act: 'decline', to: p.id }); } }); return; }
+    if (p.act === 'decline' && p.to === (g.uid || 'moi')) { g.bus.emit('toast', '🕹️ Défi refusé.'); return; }
     if (p.to !== (g.uid || 'moi')) return;
     if (p.act === 'join' && waiting && !peer) { startHost(p.id, p.name, p.look, p.ch); return; }
     if (p.act === 'start' && mode === 'guest' && peer === p.id && !G) { startGuest(p.map, p.duel, p.chars); return; }
@@ -176,6 +179,7 @@ export function createArcade(g) {
     if (G || waiting || (mode === 'guest' && peer)) raf = requestAnimationFrame(loop);
   }
   let pickMode = 'match', myCh = 'toi';
+  const challenge = peerId => { if (G || waiting) return; send({ act: 'invite', to: peerId, name: g.S.name }); pickMode = 'duel'; api.open('multi'); g.bus.emit('toast', '🕹️ Défi envoyé : choisis ton personnage, ton adversaire arrive…'); };
   function launch(kind) {
       if (kind === 'multi') {
         mode = 'solo'; peer = null; G = null; waiting = { since: performance.now() }; netT = 0;
@@ -190,7 +194,8 @@ export function createArcade(g) {
       begin();
       g.bus.emit('toast', duel ? `🕹️ Duel : ${DUEL_KOS} KO pour gagner ! (−${ARCADE_PRICE} $)` : `🕹️ Farm Ball : marque ${GOALS_TO_WIN} buts en haut ! (−${ARCADE_PRICE} $)`);
   }
-  return {
+  const api = {
+    challenge,
     // 26/11 : open('solo') joue tout de suite ; open('multi') attend n'importe quel autre joueur de la partie.
     // 27/11 (lot 11) : d'abord le choix du mode (match ou duel) et du personnage, puis la partie (ou l'attente d'un joueur).
     open(kind = 'solo') {
@@ -203,4 +208,5 @@ export function createArcade(g) {
     },
     isOpen: () => ov.classList.contains('on')
   };
+  return api;
 }

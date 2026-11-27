@@ -79,7 +79,7 @@ export const dropsAt = (S, x, y) => (S.drops || []).filter(d => d.scene === (S.s
 export const SCATTER_MS = 450;
 const AROUND = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
 export function scatter(g, id, n, x, y) {
-  if (g.inView) { add(g, id, n); return n; }   // 25/11 : chez un voisin, ce qu'on récolte va directement dans notre sac
+  if (g.inView) { (g.viewDrops ||= []).push({ id, n, x, y }); return n; }   // 27/11 (soir) : chez un voisin aussi, ça tombe par terre (posé dans ma zone à la fin de l'action, partagé avec tous)
   const S = g.S, sc = S.scene || 'farm', W = (SCENES[sc] || {}).W || CFG.W, H = (SCENES[sc] || {}).H || CFG.H;
   let spots = AROUND.map(([a, b]) => [x + a, y + b]).filter(([a, b]) => a >= 0 && b >= 0 && a < W && b < H && !isSolid(S, a, b));
   if (!spots.length) { add(g, id, n); return 0; }

@@ -52,7 +52,7 @@ test('25/11 : chez un voisin, je coupe son arbre : il disparaît chez lui, le bo
   const sent = []; g.bus.on('net', m => sent.push(m));
   receiveFarm(g, { lot: 2, data: farmSnapshot(owner.S) });
   const xp0 = g.S.pxp, r = act(g, 12, 20);
-  assert.equal(r, 'hit'); assert.ok((g.S.inv.stone || 0) > 0, 'les pierres dans MON sac'); assert.ok(g.S.pxp > xp0, 'mon XP');
+  assert.equal(r, 'hit'); assert.ok((g.S.drops || []).some(d => d.id === 'stone' && d.scene === 'farm:2'), '27/11 (soir) : les pierres tombent par terre chez lui (à ramasser, partagées)'); assert.ok(g.S.pxp > xp0, 'mon XP');
   assert.equal(g.S.objs['12,20'].hp, 9, 'mon arbre au même endroit n’est pas touché'); assert.equal(g.S.scene, 'farm:2');
   assert.equal(sent.at(-1).event, 'farmEdit'); assert.deepEqual(sent.at(-1).payload.patch.objs.del, ['12,20']);
   assert.ok(receiveFarmEdit(owner, sent.at(-1).payload)); assert.equal(owner.S.objs['12,20'], undefined, 'chez le propriétaire, le caillou a disparu');
