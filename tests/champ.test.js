@@ -7,7 +7,7 @@ import { ITEMS } from '../src/data/items.js';
 import { QUESTS } from '../src/systems/quests.js';
 
 test('25/11 : courrier des graines au niveau 3 (quête « Le premier champ »), puis graines ; la quête dit où trouver les outils', () => {
-  const { g, S } = makeGame({ state: { tools: { pick: 1 }, inv: {}, mail: { tisane: true, tisaneRead: true } } });
+  const { g, S } = makeGame({ state: { tools: { pick: 1 }, inv: {}, mail: { cadeau2: true, cadeau2Read: true, cadeau3: true, cadeau3Read: true, cadeau4: true, cadeau4Read: true,  tisane: true, tisaneRead: true } } });
   assert.equal(mailNewDay(g, 2), 0, 'pas avant le niveau 3');
   assert.equal(mailNewDay(g, 3), 1); assert.ok(hasUnread(S));
   assert.equal(QUESTS.champ.unlock(S), false);

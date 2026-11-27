@@ -414,12 +414,12 @@ Réponses de l'utilisateur (18/11) — le lot est prêt à lancer :
 
 ## Patch 0.3.x ✅ (27/11/2026)
 Lots 0 à 13 du patch 0.3.0 (voir `docs/PATCH-0.3.0.md`), puis :
-- v0.3.1 : hache de la Mécano. v0.3.2 : mode god sur demande, éditeur des textes en base (en direct), répliques uniques, intro en train. v0.3.3 : fermes plus boisées, récoltes au sol chez un voisin, défi Farm Ball, « Liens » en portraits, sprites nettoyés. v0.3.4 : textes 🆕 à valider dans l'éditeur, émojis lapin et chats.
+- v0.3.1 : hache de la Mécano. v0.3.2 : mode god sur demande, éditeur des textes en base (en direct), répliques uniques, intro en train. v0.3.3 : fermes plus boisées, récoltes au sol chez un voisin, défi Farm Ball, « Liens » en portraits, sprites nettoyés. v0.3.4 : textes 🆕 à valider dans l'éditeur, émojis lapin et chats. v0.3.5 : semaine du Maire (7 lettres, objectifs, récompenses), cadeaux et meubles des niveaux 2-4, meubles à fabriquer et poser, extérieur de la maison et maison du voisin.
 
 ## Prochains gros chantiers (💡 proposés par Claude le 27/11 soir, à choisir par l'utilisateur)
-1. **Le début du jeu, première semaine** : un vrai fil (jour 1 → 7) avec un objectif clair par jour, des tutos qui s'enchaînent (tente, cabane, outils, champ, étal), des récompenses à chaque palier, et les niveaux 2 à 4 qui débloquent quelque chose.
+1. ✅ (v0.3.5, en partie) **Le début du jeu, première semaine** : un vrai fil (jour 1 → 7) avec un objectif clair par jour, des tutos qui s'enchaînent (tente, cabane, outils, champ, étal), des récompenses à chaque palier, et les niveaux 2 à 4 qui débloquent quelque chose.
 2. **Habitants vivants** : routines de tous les PNJ (heures, lieux, week-end), 10 conversations + histoire par habitant (à valider), événements de cœurs (scènes à 3, 5, 8 cœurs), cadeaux d'anniversaire (le calendrier les connaît).
-3. **La maison** : meubles à acheter / fabriquer et à poser dans les pièces, maison du voisin à jour en multi, extérieur qui change avec les niveaux.
+3. ✅ (v0.3.5) **La maison** : meubles à acheter / fabriquer et à poser dans les pièces, maison du voisin à jour en multi, extérieur qui change avec les niveaux.
 4. **Économie et métiers** : usages des composants (sangliers, caverne, Raoul), recettes de forge et de couture, débouchés de l'étal, flux de pierres.
 5. **Quêtes de l'histoire** : Ghostbuster (parler à l'esprit), enquête sur Manu, le magasin d'Ed, « L'argent qui disparaît ».
 6. **Saisons et météo** : froid (manteau), pluie (arrosage), événements de saison (fêtes jouables).

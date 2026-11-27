@@ -1,6 +1,6 @@
 # Liste de complétion de Farmwest
 
-Tout ce qu'un joueur peut accomplir, à cocher. À jour au **27/11/2026 (v0.3.0)**. ⏳ = décidé, pas encore dans le jeu.
+Tout ce qu'un joueur peut accomplir, à cocher. À jour au **27/11/2026 (v0.3.5)**. ⏳ = décidé, pas encore dans le jeu.
 Le détail de chaque point est dans `docs/MANUEL.md`.
 
 ## Quêtes principales
@@ -13,6 +13,8 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Le centre de Golgolas** : lire la lettre · casser la météorite · centre niveau 1 (piles de 15)
 - [ ] **Des monstres à la caverne** (niveau 5) : lettre du shérif · épée et clé de Jojo · entrer dans la caverne
 - [ ] **La forge d’Igor** (niveau 7) : lettre · voir Igor · bâtir le gros four · patron du pantalon · forger le pantalon de forgeron
+
+- [ ] **La semaine du Maire** : les 7 lettres et tous leurs objectifs
 
 ## Quêtes secondaires
 - [ ] **Agrandir la cabane** (80 bois + 30 pierres)
@@ -31,6 +33,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 ## Ferme et élevage
 - [ ] Consulter le grand panneau de la place (calendrier, météo) · noter un rendez-vous dans l'année
 - [ ] Placer le poulailler, la porcherie, la niche et la grange
+- [ ] Fabriquer et poser chaque meuble (10) · une pièce de chaque forme · maison niveau 10
 - [ ] Cabane retapée · Cabane agrandie · Lit installé · Grange rafistolée · Premier coffre · Chaudron posé
 - [ ] Récolter du blé · du maïs · des carottes · du foin
 - [ ] Un animal de chaque espèce (poule, lapin, cochon, mouton, chien, chat) · un produit de chacun (œuf, laine de lapin, truffe, laine)

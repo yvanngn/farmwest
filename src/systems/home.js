@@ -75,3 +75,12 @@ export function applyHome(S) {
   }
 }
 export const resetHomeCache = () => { applied = null; };
+
+// 27/11 (soir) : chez un voisin (« maison@N »), son rez-de-chaussée avec ses pièces (l'étage et la cave restent chez lui).
+const seenFor = {};
+export function homeFor(lot, home) {
+  BASE ||= LAYOUTS.maison.slice();
+  const sc = 'maison@' + lot, k = (home.lvl || 1) + ':' + (home.rooms || []).join(','); if (seenFor[sc] === k || !SCENES[sc]) return false; seenFor[sc] = k;
+  const L = homeLayouts(home, BASE).maison; LAYOUTS[sc] = L; SCENES[sc] = { ...SCENES[sc], W: L[0].length, H: L.length };
+  return true;
+}

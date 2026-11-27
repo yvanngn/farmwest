@@ -7,7 +7,7 @@
 //   l'action se joue sur la vue (withView), ce qui a changé sur la ferme part chez le propriétaire (« farmEdit »), qui
 //   l'applique (applyFarmPatch) ; ce qu'on récolte va dans notre sac, l'XP et l'énergie sont les nôtres.
 import { setFarmLot } from '../world/map.js';
-export const FARM_KEYS = ['objs', 'plots', 'animals', 'built', 'repair', 'tent', 'fires', 'chests', 'pots', 'tilled', 'coopJob', 'flags', 'tools', 'bed', 'workbench', 'rainbow', 'grange'];
+export const FARM_KEYS = ['objs', 'plots', 'animals', 'built', 'repair', 'tent', 'fires', 'chests', 'pots', 'tilled', 'coopJob', 'flags', 'tools', 'bed', 'workbench', 'rainbow', 'grange', 'home', 'furni'];   // 27/11 (soir) : + la maison (niveaux, pièces) et ses meubles
 export const SNAP_MS = 2000;
 // 25/11 : chez un voisin, sa ferme est « farm:N » et ses bâtiments « house@N », « grange@N »… (on y entre librement).
 export const OWNER_INSIDE = new Set(['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']);
@@ -47,9 +47,12 @@ export function farmView(g) {
 }
 
 // Reçu d'un autre joueur : on garde l'état de sa ferme (jamais la mienne).
+import { homeFor } from './home.js';
 export function receiveFarm(g, p) {
   if (!p || !p.data || typeof p.lot !== 'number' || p.lot === (g.S.farmLot ?? -1)) return false;
-  (g.farmViews ||= {})[p.lot] = p.data; return true;
+  (g.farmViews ||= {})[p.lot] = p.data;
+  if (p.data.home) homeFor(p.lot, p.data.home);   // 27/11 (soir) : sa maison avec ses pièces
+  return true;
 }
 
 // Côté propriétaire : faut-il envoyer l'état de ma ferme ? (quelqu'un est dessus, et il a changé ou un visiteur arrive)
@@ -80,7 +83,7 @@ export function othersInView(others, lot, myLot) {
 
 // ---------------------------------------------------------------- aider chez les autres
 const MAPS = ['objs', 'plots', 'tilled', 'repair', 'built', 'flags'];            // envoyés case par case
-const WHOLE = ['animals', 'tent', 'fires', 'chests', 'pots', 'coopJob', 'bed', 'workbench', 'rainbow', 'grange'];   // envoyés en entier
+const WHOLE = ['animals', 'tent', 'fires', 'chests', 'pots', 'coopJob', 'bed', 'workbench', 'rainbow', 'grange', 'home', 'furni'];   // 27/11 (soir) : + la maison (niveaux, pièces) et ses meubles   // envoyés en entier
 const SKIP = new Set([...FARM_KEYS, 'drops', 'nature', 'mounds', 'scene', 'farmLot', 'x', 'y', 'dir', '_snap']);
 const J = v => JSON.stringify(v ?? null);
 // Ce qui a changé sur la ferme entre l'état reçu (base) et la vue (après mon action).

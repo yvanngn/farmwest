@@ -3,6 +3,11 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.5 (27/11/2026)
+- **La semaine du Maire** : chaque matin de ta première semaine, une lettre du Maire te propose les objectifs du jour, avec une récompense à la clé.
+- **Les niveaux 2, 3 et 4** t'offrent un cadeau et de nouveaux meubles à fabriquer.
+- **Les meubles** : fabrique-les à l'établi et pose-les où tu veux dans ta maison (et sur un tapis !). Ta maison change aussi de l'extérieur en grandissant, et tes voisins voient tes pièces et ta déco.
+
 ## 0.3.4 (27/11/2026)
 - Le lapin revient dans la roue des émojis, avec un chat gris et un chat blanc.
 

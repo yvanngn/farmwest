@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.5** — 2026-11-27 20:46 — Semaine du Maire, cadeaux des niveaux 2-4, meubles à fabriquer et poser, maison dehors et chez le voisin
 - **0.3.4** — 2026-11-27 20:22 — Textes 🆕 à valider dans l'éditeur, émojis lapin et chats, docs et audit
 - **0.3.3** — 2026-11-27 20:08 — Fermes plus boisées, récoltes chez un voisin au sol, défi Farm Ball par les émojis, Liens en portraits, sprites nettoyés
 - **0.3.2** — 2026-11-27 19:48 — Mode god à la demande, éditeur des textes en base, répliques uniques, voyage en train, profil de la Mécano

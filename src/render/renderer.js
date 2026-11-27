@@ -176,6 +176,8 @@ import { netDropsIn } from '../systems/netdrops.js';
 import { ghostRect, canPlace } from '../systems/placement.js';
 import { freeToBuild, FOREST_BLOCK, GFORET_BLOCK } from '../world/map.js';
 import { EMO_CATS, drawEmoCat } from './emocats.js';
+import { drawFurni, drawGhostF, drawHouseLevel } from './furniture.js';
+import { HOMES as HOMES_F, furniIn, ghostAt, canPlaceF, FURN } from '../systems/furniture.js';
 import { gforetOpen } from '../systems/blockers.js';
 import { facingTile } from '../systems/movement.js';
 import { swingP } from '../net/multiplayer.js';
@@ -419,14 +421,14 @@ let swing = null;
     const scene = S.scene || 'farm', outside = scene === 'farm', sky = outside || !!SCENES[scene].outdoor, SC = SCENES[scene];
     { const sh = sky ? sunShadow(S.minute) : { dx: 0, sx: 1 }; SHADOW.dx = sh.dx; SHADOW.sx = sh.sx; }   // 7g : ombres selon l'heure
     if (/^maison/.test(scene)) applyHome(S);   // 27/11 (lot 8) : plan de la maison (aussi au chargement d'une partie)
-    if ((scene === 'house' || /^maison/.test(scene)) && cacheScene === scene && cache !== interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)]) cacheScene = ''; // établi réparé
+    if ((scene === 'house' || /^maison/.test(scene)) && cacheScene === scene && cache !== interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S) + (LAYOUTS[scene] ? LAYOUTS[scene][0].length : '')]) cacheScene = ''; // établi réparé
     if (scene === 'foret') syncForest(S);
     if (scene === 'town' && cacheScene === 'town' && cache !== interiors['town' + S.season + !!(S.veto && S.veto.built)]) cacheScene = '';   // 25/11 : cabinet vétérinaire bâti
     if (scene === 'musee_int' && cacheScene === 'musee_int' && cache !== interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)]) cacheScene = '';   // niveau 8 : nouvel objet en vitrine
     if (cacheSeason !== S.season || cacheScene !== scene || (scene === 'foret' && cacheForest !== forestKey)) {   // lot 11 : nouveau labyrinthe
       cacheForest = forestKey;
       SIGN_SINK.list = [];
-      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || scene === 'voyage' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
+      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || scene === 'voyage' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S) + (LAYOUTS[scene] ? LAYOUTS[scene][0].length : '')] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
       if (!cache.__signs) cache.__signs = SIGN_SINK.list; SIGN_SINK.list = null;   // enseignes de ce décor
       if (cacheSeason !== S.season) initWeather();
       cacheSeason = S.season; cacheScene = scene;
@@ -497,6 +499,12 @@ let swing = null;
       list.push({ z: FOREST_CHEST.y + .8, d: () => { drawChest(ctx, FOREST_CHEST.x, FOREST_CHEST.y); if (forestChestFull(S)) { ctx.fillStyle = 'rgba(255,240,170,' + (.2 + .15 * Math.sin(now / 300)) + ')'; ctx.fillRect(FOREST_CHEST.x * T, FOREST_CHEST.y * T + 2, 16, 12); } } });   // lot 8 : coffre au bout du labyrinthe
       const cols = {}; for (const ss of MUSHROOMS) for (const m of ss) cols[m.id] = m.c;
       for (const k in (S.foret && S.foret.shrooms) || {}) { const [x, y] = k.split(',').map(Number), m = S.foret.shrooms[k]; list.push({ z: y + .6, d: () => drawShroom(ctx, x, y, m, cols[m.sp]) }); }
+    }
+    if (scene === 'farm' && S.home && S.home.lvl >= 2) list.push({ z: 4.95, d: () => drawHouseLevel(ctx, S.home.lvl, now) });   // 27/11 (soir) : la maison grandit aussi dehors
+    if (HOMES_F.has(scene) || /^maison/.test(scene)) {   // 27/11 (soir) : meubles posés, et celui qu'on tient (cadre vert / rouge)
+      const nb = /@(\d)$/.exec(scene), fl = nb ? (((g.farmViews || {})[+nb[1]] || {}).furni || {})[scene.split('@')[0]] || [] : furniIn(S, scene);   // chez un voisin : ses meubles
+      for (const p of fl) { const f = FURN[p.id], hh = f ? ((p.r || 0) % 2 ? f.w : f.h) : 1; list.push({ z: f && f.walk ? -0.5 : p.y + hh - .05, d: () => drawFurni(ctx, p, now) }); }
+      if (S.placingF && !g.inView) { const ft = facingTile(S), G = ghostAt(S, ft.tx, ft.ty, S.placingF.id, S.placingF.r), ok = canPlaceF(S, scene, G, S.placingF.id); list.push({ z: 999, d: () => drawGhostF(ctx, G, ok) }); }
     }
     if (scene === 'voyage') {   // 27/11 (soir) : le train traverse la campagne (vu du dessus), la voie horizontale
       list.push({ z: -1, d: () => { const y = VOY_RAIL * T + 8, xa = Math.floor(cam.x / T) - 2, xb = xa + Math.ceil(cv.width / scale / T) + 6;

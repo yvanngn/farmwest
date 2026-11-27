@@ -76,6 +76,8 @@ export const FOREST_BLOCK = { x0: CFG.W - 4, x1: CFG.W - 1, y0: FARM_MID[0], y1:
 export const inForestBlock = (S, x, y) => (S.scene || 'farm') === 'farm' && (S.farmLot || 0) === 0 && !(S.flags && S.flags.foretTree) && x >= FOREST_BLOCK.x0 && x <= FOREST_BLOCK.x1 && y >= FOREST_BLOCK.y0 && y <= FOREST_BLOCK.y1;
 export const GFORET_BLOCK = { x0: 26, x1: 27, y0: 0, y1: 2 };   // 27/11 (lot 9) : le gros arbre en haut de la forêt
 export const inGforetBlock = (S, x, y) => S.scene === 'foret' && !(S.flags && S.flags.gforetTree) && x >= GFORET_BLOCK.x0 && x <= GFORET_BLOCK.x1 && y >= GFORET_BLOCK.y0 && y <= GFORET_BLOCK.y1;
+import { FURN } from '../data/furniture_data.js';
+const cellsOf = p => { const f = FURN[p.id], [w, h] = (p.r || 0) % 2 ? [f.h, f.w] : [f.w, f.h], out = []; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) out.push([p.x + i, p.y + j]); return out; };
 export function isSolid(S, x, y) {
   if (inForestBlock(S, x, y) || inGforetBlock(S, x, y)) return true;
   if (S.scene === 'gforet' && S.gforet && ((S.gforet.trees && S.gforet.trees[x + ',' + y]) || (S.gforet.troll && x === S.gforet.troll.x && y === S.gforet.troll.y))) return true;   // arbres et troll de la grande forêt
@@ -85,6 +87,7 @@ export function isSolid(S, x, y) {
   if (S.tent && (S.scene || 'farm') === 'farm' && S.tent.x === x && S.tent.y === y) return true;   // tente
   if ((S.scene || 'farm') === 'farm' && (BUSH_SET.has(x + ',' + y) || (S.fires || []).some(f => f.x === x && f.y === y) || (S.chests || []).some(c => c.x === x && c.y === y))) return true;   // buissons, feux, coffres
   if (S.scene === 'manu_cache' && x === 3 && y === 3 && !(S.cachette && S.cachette.taken)) return true;   // 25/11 : le coffre en or
+  if (S.furni && S.furni[S.scene] && S.furni[S.scene].some(p => !FURN[p.id].walk && cellsOf(p).some(([a, b]) => a === x && b === y))) return true;   // 27/11 (soir) : meubles posés dans la maison
   if (S.scene === 'wild' && S.wild && S.wild.rocks && S.wild.rocks[x + ',' + y]) return true;
   if (S.scene === 'wild' && S.wild && ((S.wild.trees && S.wild.trees[x + ',' + y]) || (S.wild.chest && S.wild.chest.x === x && S.wild.chest.y === y) || (S.wild.big && S.wild.big.hp > 0 && x >= S.wild.big.x && x <= S.wild.big.x + 1 && y >= S.wild.big.y && y <= S.wild.big.y + 1))) return true;   // 27/11 (lot 10)
   if (S.scene === 'dedale' && S.dedale && S.dedale.trees && S.dedale.trees[x + ',' + y]) return true;   // lot 30b : arbres du dédale profond

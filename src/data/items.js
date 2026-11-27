@@ -1,5 +1,6 @@
 import { VEGGIES } from './veggies.js';
 // Registre des objets. p = prix de vente, buy = prix boutique, seed = culture produite, eat = effets.
+import { FURN } from './furniture_data.js';
 export const ITEMS = {
   wood: { n: 'Bois', p: 2, i: '🪵' },
   stone: { n: 'Pierre', p: 2, i: '🪨' },
@@ -146,3 +147,6 @@ for (const it of Object.values(ITEMS)) if (it.eat && !it.keep) {
   if (!it.eat.h && it.eat.e) it.eat.h = Math.max(1, Math.round(it.eat.e * FOOD_HP_SHARE));
   if (!it.eat.e && it.eat.h) it.eat.e = Math.max(1, Math.round(it.eat.h * FOOD_HP_SHARE));
 }
+
+// 27/11 (soir) : les meubles (src/systems/furniture.js) sont des objets du sac (keep : ne se mangent pas, se posent)
+for (const [id, f] of Object.entries(FURN)) ITEMS[id] ||= { n: f.n, i: f.i, p: Math.round(Object.values(f.in).reduce((a, n) => a + n, 0) * 1.5), keep: true, furni: true };

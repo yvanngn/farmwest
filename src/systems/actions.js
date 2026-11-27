@@ -17,6 +17,7 @@ import { isBin, key, isPlot } from '../world/map.js';
 import { seaOpen } from './admin.js';
 import { applyHome } from './home.js';
 import { throwCoin, WISH_PRICE } from './wishes.js';
+import { HOMES, placeF, pickF, furniAt } from './furniture.js';
 import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES } from '../world/scenes.js';
@@ -88,6 +89,7 @@ export function smartTool(g, tx, ty) {
 
 export function enterScene(g, to, spawn) {
   const S = g.S, from = S.scene;
+  if (S.placingF && !/^maison|^house/.test(to)) S.placingF = null;   // 27/11 (soir) : on sort : plus de meuble en main
   if (/^maison/.test(to)) applyHome(S);   // 27/11 (lot 8) : le plan de la maison suit ses niveaux
   S.scene = to; S.x = spawn.x; S.y = spawn.y;
   g.player.target = null;
@@ -204,6 +206,8 @@ function act0(g, tx, ty) {
   if (digTreasure(g, tx, ty)) return 'treasure';
   { const f = pickFlower(g, tx, ty); if (f === false) return 'noknife'; if (f === 'progress') return 'progress'; if (f) return 'pick'; }
   { const N = natureAt(S, sc); if (N && N.rocks[key(tx, ty)]) return hitNature(g, tx, ty) ? 'hit' : 'none'; }
+  if (HOMES.has(sc) && S.placingF) return placeF(g, tx, ty) || 'none';   // 27/11 (soir) : poser un meuble
+  if (HOMES.has(sc) && furniAt(S, sc, tx, ty)) return pickF(g, tx, ty) ? 'pick' : 'none';   // reprendre un meuble posé
   if (inForestBlock(S, tx, ty)) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? 'hit' : r === 'hit' ? 'hit' : 'locked'; }   // 27/11 (lot 9, [22])
   if (inGforetBlock(S, tx, ty) || (sc === 'foret' && !gforetOpen(S) && doorAt(sc, tx, ty)?.to === 'gforet')) { const r = chopGforetBlocker(g, tx, ty); return r === 'open' || r === 'hit' ? 'hit' : 'locked'; }   // 27/11 (lot 9, [25])
   if (sc === 'gforet' && gforetTree(S, tx, ty)) return chopG(g, tx, ty) ? 'hit' : 'none';
