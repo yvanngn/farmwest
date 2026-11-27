@@ -89,7 +89,7 @@ import { spawnEnemies, updateEnemies } from './systems/combat.js';
 import { registerNPC, talk, gift } from './systems/social.js';
 import { add } from './systems/inventory.js';
 import { initServer, upsertProfile, rememberName } from './net/server.js';
-import { registry, applyAll, applyText } from './systems/texts.js';
+import { registry, applyAll, applyText, VALID_KEY, setValidated, markMine } from './systems/texts.js';
 // 27/11 (soir) : textes modifiés depuis l'éditeur du mode god (en base) : ceux gardés sur l'appareil d'abord, puis ceux du serveur
 const TXT_KEY = 'ferme_textes', txtCache = () => { try { return JSON.parse(localStorage.getItem(TXT_KEY)) || {}; } catch { return {}; } };
 registry(); applyAll(txtCache());
@@ -477,7 +477,7 @@ function frame(now) {
   net = await initServer();
   if (net.sb) {   // 27/11 (soir) : textes du jeu (éditeur du mode god), à jour en direct
     net.sb.req('texts_get').then(map => { applyAll(map, g.npcs); try { localStorage.setItem(TXT_KEY, JSON.stringify(map)); } catch {} g.bus.emit('texts'); }).catch(() => {});
-    net.sb.on('texts', m => { applyText(m.k, m.v, g.npcs); const c = txtCache(); if (m.v == null) delete c[m.k]; else c[m.k] = m.v; try { localStorage.setItem(TXT_KEY, JSON.stringify(c)); } catch {} g.bus.emit('texts', m.k); });
+    net.sb.on('texts', m => { if (m.k === VALID_KEY) setValidated(m.v); else { applyText(m.k, m.v, g.npcs); markMine(m.v); } const c = txtCache(); if (m.v == null) delete c[m.k]; else c[m.k] = m.v; try { localStorage.setItem(TXT_KEY, JSON.stringify(c)); } catch {} g.bus.emit('texts', m.k); });
   }
   custom.status(net.status);
   setInterval(() => doSave(false), CFG.AUTOSAVE_MS);

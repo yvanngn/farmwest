@@ -1,30 +1,30 @@
-# Audit de Farmwest — 27/11/2026 (patch 0.3.0 terminé, v0.3.0)
+# Audit de Farmwest — 27/11/2026 (soir, v0.3.4)
 
-Tests : 450 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, **81 zones**, 0 erreur JavaScript : seul le WebSocket local manque, sans serveur). Simulation : `node tools/simulate.mjs 120 12345` → joueur moyen **niveau 10 au jour 84**, niveau 11 à la fin, 28 567 $ (docs/SIMULATION.md).
+Tests : 453 (tous verts) + serveur 2 (+ 2 avec PostgreSQL). Navigateur (`tools/audit.cjs`) : **83 zones**, 0 erreur JavaScript (seul le WebSocket local manque, sans serveur). Robot (paysage + portrait) : 0 erreur. Farm Ball à deux (`tools/arcade-duo.mjs`) : 15/15. Simulation : joueur moyen niveau 10 au jour 84.
 
-## 1. Corrigé pendant cet audit (27/11)
-- **Toutes les boutiques plantaient** (marché, Michou, saloon, boulangerie… : « x is not defined ») depuis la v0.2.44 : un commentaire avalait `const x = it(k)` dans `shopGrid` (et le `if` de `patternGrid`). Corrigé.
-- **Pastilles « nouveau » figées** depuis la v0.2.46 (lot 7) : le même genre de commentaire avalait la mise à jour des pastilles dans `syncDots`. Corrigé.
-- `tools/audit.cjs` ouvrait encore le magasin d'amélioration (supprimé) et s'arrêtait : remplacé par magasin général, troll et saloon.
-- ⚠️ **Règle** : ne jamais écrire de code après un commentaire `//` sur la même ligne (3 fois en 2 jours). Un scan simple (commentaire suivi de code) est à lancer avant chaque commit.
+## 1. Fait depuis le dernier audit (v0.3.1 → v0.3.4)
+- **Mode god** sur demande (Réglages → « yvan »), **éditeur des textes en base**, en direct pour tous ; **🆕 à valider** : 137 textes du jeu écrits par Claude attendent la relecture de l'utilisateur (bouton jaune dans l'éditeur).
+- **Répliques** : présentation d'abord, chacune une fois, puis phrase d'attente. **Intro** en train dans la campagne.
+- Fermes ×3 arbres et fleurs ; récoltes au sol chez un voisin ; défi Farm Ball par les émojis ; « Liens » en portraits ; émojis : lapin, chat gris, chat blanc.
+- Sprites : profils vérifiés (22 marches, 7 outils : tous dans le bon sens), sac à dos supprimé partout, 35 anciennes images et 4 outils retirés.
 
 ## 2. Bugs et défauts restants
-- **Carte de la région** (image) : la fête foraine y est encore au sud du ranch ; la **grande forêt** y est placée à la main (💡 au-dessus de la forêt).
-- **Chez un voisin**, sa maison s'affiche avec le plan de départ (sans ses pièces ajoutées) : les niveaux de maison ne sont pas encore envoyés aux autres joueurs.
-- **Pièces de la maison vides** : pas encore de meubles à poser (étage et cave compris).
-- **Caverne** (lot 10) : les salles changent à chaque passage ; ce qu'on y laisse (cailloux, coffre) est perdu en sortant. Le Roi des slimes est dessiné par le code.
+- **Hache d'un autre joueur** (signalé, non reproduit) : le code n'autorise que les outils de sa propre ferme. À revoir si ça recommence (où, qui sur quelle ferme).
+- **Peu de répliques** : la plupart des habitants ont moins de 8 conversations + histoires (Golgolas 2, Suzie 2, Gérald, Ivan, Jade, Mary 3…). Avec « chaque réplique une fois », ils passent vite à leur phrase d'attente. → à remplir dans l'éditeur (ou chantier « dialogues »).
+- **Scène `shop_upgrades`** et `UPGRADABLE` (data/tools.js) : restes du magasin d'amélioration supprimé.
+- **Carte de la région** (image) : fête foraine au mauvais endroit, grande forêt placée à la main.
+- **Chez un voisin**, sa maison s'affiche avec le plan de départ (niveaux de maison pas envoyés). Pièces de la maison vides (pas de meubles).
+- **Caverne** : une salle quittée est perdue. Roi des slimes, sangliers, troll, cocher : dessinés par le code (prompts Gemini prêts : `PROMPT_GEMINI_27-11-soir.md`).
+- Un message (« Brr… il fait glacial ») reste affiché quand on se téléporte de la montagne vers une autre zone.
 
 ## 3. Incohérences restantes
-- `UPGRADABLE` (data/tools.js) existe encore alors que le magasin d'amélioration a disparu.
 - `src/systems/etal.js` parle encore de la décharge (supprimée).
-- Le grand arbre de la forêt et celui de la grande forêt demandent la même hache : le second pourrait demander plus (💡).
+- `docs/DIALOGUES_NOUVELLES.md` et l'éditeur peuvent différer : l'éditeur (en base) fait foi ; le fichier ne connaît que les validations du dépôt.
 
-## 4. Trous dans le jeu (❓ du carnet)
-- Ghostbuster : objet pour parler à l'esprit. Diligence au niveau 10. Quête du magasin d'Ed. Enquête sur Manu.
-- **Niveaux 2, 4, 6-9 ne débloquent rien** ; longs paliers entre 8 et 10.
-- Froid (manteau d'hiver) et météo sans effet ; cuisine du saloon fermée ; histoires d'Ed, Suzie, Jade, Jojo, du cocher.
-- Cabinet vétérinaire : pas de service ni d'intérieur.
-- Grande forêt : les composants des sangliers (cuir, défenses) ne servent encore à rien chez Igor (patrons à créer ?).
+## 4. Trous dans le jeu
+- Ghostbuster : objet pour parler à l'esprit. Diligence au niveau 10. Quête du magasin d'Ed. Enquête sur Manu. « L'argent qui disparaît » (an 2).
+- **Niveaux 2, 4, 6-9** ne débloquent presque rien ; longs paliers entre 8 et 10.
+- Froid et météo sans effet ; cuisine du saloon fermée ; cabinet vétérinaire sans service ; composants des sangliers sans usage.
 
 ## 5. Équilibrage (simulation, 120 jours)
 | Profil | Niveau 10 | Argent final | Remarque |
@@ -58,7 +58,7 @@ Tests : 450 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, *
 | **Carte de la région** | fête foraine au mauvais endroit | haute |
 
 ## 7. Priorités proposées
-0. Meubles des pièces de la maison et maison des voisins.
+0. Relire les 137 textes 🆕 dans l'éditeur ; puis meubles des pièces de la maison et maison des voisins.
 1. Franck, Rouky, Jojo, troll et sangliers (prompts dans `docs/PROMPTS_GEMINI.md`).
 2. Trancher l'épée (la donner plus tôt ?) et l'énergie ; récompenses des niveaux.
 3. Flux de pierres (carrière) et débouchés de l'étal (plus de caisses à débloquer ?).

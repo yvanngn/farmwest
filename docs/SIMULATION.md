@@ -1,6 +1,6 @@
 # Simulation de Farmwest
 
-Générée par `node tools/simulate.mjs 120 12345 --profil=moyen` (version 0.2.46). Un joueur-type joue 120 jours de jeu en accéléré ;
+Générée par `node tools/simulate.mjs 120 12345 --profil=moyen` (version 0.3.3). Un joueur-type joue 120 jours de jeu en accéléré ;
 les valeurs viennent du jeu lui-même : changer un réglage puis relancer la simulation suffit.
 
 ## Hypothèses du joueur-type
@@ -28,7 +28,7 @@ les valeurs viennent du jeu lui-même : changer un réglage puis relancer la sim
 - `grind` = true
 - forêt : 60 arbres adultes une fois ouverte (💡 estimation)
 - Une journée jouée = 12.5 min réelles au plus (6 h → 22 h), 9.4 min au moins (on ne dort pas avant 18 h). Énergie : 100 par jour.
-- Ferme : 456 arbres. Carrière : 90 cailloux (+12/jour), 5 filons au plus, 92 gros cailloux de bordure. Étal : 10 objets à la fois.
+- Ferme : 1266 arbres. Carrière : 90 cailloux (+12/jour), 5 filons au plus, 92 gros cailloux de bordure. Étal : 10 objets à la fois.
 
 ## Étapes
 

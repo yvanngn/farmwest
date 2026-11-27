@@ -19,6 +19,7 @@ import { IGOR_FORGE, IGOR_FOUR } from '../src/systems/forge.js';
 import { LETTER } from '../src/systems/golgolas.js';
 import { SELL_TIP } from '../src/systems/inventory.js';
 import { readdirSync } from 'node:fs';
+import { textHash } from '../src/core/hash.js';
 
 const VALID = new URL('./dialogues_valides.txt', import.meta.url), OUT = new URL('../docs/DIALOGUES.md', import.meta.url), NEW_OUT = new URL('../docs/DIALOGUES_NOUVELLES.md', import.meta.url);
 const valid = new Set(existsSync(VALID) ? readFileSync(VALID, 'utf8').split('\n').filter(Boolean) : []);
@@ -108,3 +109,8 @@ if (process.argv.includes('--valider')) {
   writeFileSync(NEW_OUT, nm);
   console.log(`${num} répliques, dont ${nouv} 🆕 à valider → docs/DIALOGUES.md (et docs/DIALOGUES_NOUVELLES.md, les 🆕 seules)`);
 }
+
+// 27/11 (soir) : les empreintes des répliques validées vont dans le jeu (src/data/valides.js) : l'éditeur du mode god montre
+// en évidence 🆕 tout ce qui n'est pas validé, et l'utilisateur valide à la main (sa validation est gardée en base).
+{ const V = new Set(existsSync(VALID) ? readFileSync(VALID, 'utf8').split('\n').filter(Boolean) : []);
+  writeFileSync(new URL('../src/data/valides.js', import.meta.url), '// Généré par tools/export-dialogues.mjs : empreintes (src/core/hash.js) des textes validés par l’utilisateur. Ne pas modifier à la main.\nexport const VALIDES = new Set(' + JSON.stringify([...V].map(textHash).sort()) + ');\n'); }

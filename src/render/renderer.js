@@ -175,6 +175,7 @@ import { HORSES, horseAt } from '../systems/horses.js';
 import { netDropsIn } from '../systems/netdrops.js';
 import { ghostRect, canPlace } from '../systems/placement.js';
 import { freeToBuild, FOREST_BLOCK, GFORET_BLOCK } from '../world/map.js';
+import { EMO_CATS, drawEmoCat } from './emocats.js';
 import { gforetOpen } from '../systems/blockers.js';
 import { facingTile } from '../systems/movement.js';
 import { swingP } from '../net/multiplayer.js';
@@ -774,6 +775,7 @@ let swing = null;
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     { const M = MOUND_ZONES.includes(scene) && S.mounds && S.mounds[scene]; if (M && M.day === dayNumQ(S)) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
     { const nowMs = Date.now(), bub = (b, x, y) => { if (!b || nowMs > b.until) return; list.push({ z: 1e6, d: () => {   // 25/11 : bulle d'émoji ou de chat au-dessus de la tête
+        if (EMO_CATS[b.t]) { drawEmoCat(ctx, b.t, Math.round(x), Math.round(y - 10 + Math.sin(nowMs / 400) * 1.5), 1.5); return; }   // 27/11 (soir) : chat gris / chat blanc
         const emo = [...b.t].length <= 2;   // 26/11 (demande de l'utilisateur) : un smiley flotte sans fond blanc ; seul le chat garde sa bulle
         if (emo) { ctx.font = '15px sans-serif'; ctx.textAlign = 'center'; const ey = Math.round(y - 3 + Math.sin(nowMs / 400) * 1.5);
           ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillText(b.t, Math.round(x) + 1, ey + 1); ctx.fillStyle = '#fff'; ctx.fillText(b.t, Math.round(x), ey); ctx.textAlign = 'left'; return; }
