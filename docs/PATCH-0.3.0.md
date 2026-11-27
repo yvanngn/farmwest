@@ -12,9 +12,13 @@ Règles pour chaque lot :
 
 ---
 
-## Lot 0 — Structure des patchs (petit) ☐
+## Lot 0 — Structure des patchs (petit) ☑
 - [33] Créer `docs/PATCHS.md` : une section par patch (0.3.0, puis les suivants) qui résume les nouveautés pour les joueurs. Une ligne dans CLAUDE.md : « chaque patch a son plan `docs/PATCH-x.y.z.md` et son résumé dans `docs/PATCHS.md` ».
 - [6] **Inventaire à remettre à l'utilisateur** (sans coder) : les comptoirs encore vides et les habitants sans travail (src/data/npcs.js, les comptoirs et les boutiques). Lui envoyer la liste, il décide.
+- ☑ 27/11 (v0.2.38) : `docs/PATCHS.md` créé, règle dans CLAUDE.md. Inventaire remis (❓ ci-dessous, réponses attendues avant le lot 4) :
+  - **Comptoirs sans personne derrière** : la halle du marché (seulement Raoul, 2 soirs par semaine), le magasin d'amélioration, la boulangerie, la boucherie, la poissonnerie. Le musée a un comptoir mais personne derrière.
+  - **Comptoirs tenus** : forge (Igor), atelier (Harry), animalerie (Sara), saloon (Ed), restaurant (Remy), clinique (Hailey). Igor et Harry sont dessinés derrière leur comptoir toute la journée **et** ailleurs en ville en même temps (à régler au lot 4).
+  - **Habitants sans travail en ville** : Luna (ancienne informaticienne, retape sa maison), Myst (cherche du travail), Golgolas (ermite), Jade (enfant), Suzie (son étal, mais aucun comptoir). Jojo (shérif) attend devant son bureau, qui n'a pas d'intérieur. Franck travaille la nuit (coursier).
 
 ## Lot 1 — Bugs rapides (solo) ☐
 - [5] Bug quand on achète un patron à Harry : reproduire avec un test, corriger.

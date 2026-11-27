@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.38** — 2026-11-27 12:52 — Lot 0 du patch 0.3.0 ; profil du vagabond et de la mécano
 - **0.2.37** — 2026-11-27 12:24 — Héroïne 2 « la mécano » au choix ; hache et pioche du vagabond
 - **0.2.36** — 2026-11-27 10:06 — Sprites de Raoul (à la halle, ses soirs) et de Sara ; héros 2 « le vagabond » au choix (marche)
 - **0.2.35** — 2026-11-26 21:19 — Cheveux entièrement recolorés, bottes d'Yvan retirées, Farm Ball : gros bouton, tirs visibles, PV 160

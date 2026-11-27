@@ -9,11 +9,12 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, 'tools/hero-sheets.py')).read().split('\nlines = []')[0]
 ns = {'__file__': os.path.join(ROOT, 'tools/hero-sheets.py')}; exec(src, ns)
-grid, pad, head_x, hair_mask, to_url = ns['grid'], ns['pad'], ns['head_x'], ns['hair_mask'], ns['to_url']
+grid, pad, head_x, hair_mask, to_url, compose = ns['grid'], ns['pad'], ns['head_x'], ns['hair_mask'], ns['to_url'], ns['compose']
+HEADFIX = {'hero_hv_n': {1: 0, 3: 2}}   # 27/11 : case de profil → case dont on reprend la tête (haut du corps), coupée au cou
 HS = {'hero_hv': 44, 'hero_fm': 40}   # 💡 vagabond un peu plus grand que le héros (42, grand et mince) ; mécano plus petite (décrite petite)
 SHEETS = [   # nom, image, cases de profil dessinées vers la droite (→ retournées)
-    ('hero_hv_n', 'docs/sprites/heros-vagabond.jpg', (1, 3)),   # profil : cases 2 et 4 tournées vers la droite → retournées
-    ('hero_fm_n', 'docs/sprites/heroine-mecano.jpg', (0, 2)),   # profil : cases 1 et 3 tournées vers la droite → retournées
+    ('hero_hv_n', 'docs/sprites/heros-vagabond.jpg', ()),   # profil : cases 2 et 4 ont la tête tournée vers la droite sur un corps tourné vers la gauche → tête reprise (HEADFIX)
+    ('hero_fm_n', 'docs/sprites/heroine-mecano.jpg', (0, 1, 2, 3)),   # profil dessiné vers la droite → retourné
 ]
 TOOLS = [   # outils (3 × 3 : lever, frapper, après) : nom, image, cases de profil vers la droite. Les éclats de Gemini sont gardés (choix de l'utilisateur).
     ('hero_hv_axe', 'docs/sprites/heros-vagabond-hache.jpg', ()),
@@ -36,6 +37,7 @@ lines = []; REF = {}
 for name, path, pflip in SHEETS:
     F, B, L = grid(os.path.join(ROOT, path), 4, 3)[:3]
     L = [c[:, ::-1].copy() if i in pflip else c for i, c in enumerate(L)]
+    L = [compose(L[HEADFIX[name][i]], c, .42) if i in HEADFIX.get(name, {}) else c for i, c in enumerate(L)]
     rows = [[demag(c) for c in r] for r in (F, B, L)]
     W = int(np.ceil(2 * max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r))) + 2; Hh = max(c.shape[0] for r in rows for c in r)
     sh = np.zeros((Hh * 3, W * 4, 4), 'uint8')
