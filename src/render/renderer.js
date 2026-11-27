@@ -4,7 +4,7 @@ import { signBoard } from './pixfont.js';
 import { STOPS } from '../systems/coach.js';
 import { FOUR_POS } from '../systems/forge.js';
 import { drawDecor, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY } from './decors.js';
-import { folkSprite, CAST } from './folk.js';
+import { folkSprite, CAST, drawFolk } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
@@ -626,7 +626,8 @@ let swing = null;
     // (bijou d'Igor retiré le 17/11 : quête supprimée)
     if (scene === 'gare' && S.intro && S.intro.step !== 'done' && !(g.ride && g.ride.scene === 'gare' && g.ride.t > 6)) list.push({ z: 0.5, d: () => drawLoco(ctx, S.intro.step === 'train' ? (g.introT || 0) / 1000 : 99, now, g.introHidden ? S.look : null, g.ride && g.ride.scene === 'gare' ? g.ride.t : 0) });   // lot 8 : elle repart une fois le héros dans la diligence   // Farmwest : la locomotive à quai
     if (g.cueille && g.cueille.scene === scene) { const q = g.cueille; list.push({ z: 9990, d: () => { const x = q.x * T, y = q.y * T - 6; ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x - 1, y - 1, 18, 5); ctx.fillStyle = '#7ad04a'; ctx.fillRect(x, y, Math.round(16 * q.n / CUEILLE_HITS), 3); } }); }   // jauge de cueillette
-    if (!g.ride && g.parkedCoach && g.parkedCoach.scene === scene) { const P = g.parkedCoach; list.push({ z: P.y + .2, d: () => drawCoach(ctx, P.x, P.y, now, false) }); }
+    if (!g.ride && g.parkedCoach && g.parkedCoach.scene === scene) { const P = g.parkedCoach; list.push({ z: P.y + .2, d: () => drawCoach(ctx, P.x, P.y, now, false) });
+      list.push({ z: P.y + .6, d: () => drawFolk(ctx, Math.round((P.x - 1.6) * T - 6), Math.round((P.y + .5) * T - 19), { folk: 'cocher' }, (now / 4000 | 0) % 3 === 1 ? 3 : 0, 0) }); }   // 27/11 (lot 12, [30]) : le cocher attend à côté de sa diligence
     if (g.ride && g.ride.scene === scene) { const R = g.ride, mv = R._px == null || Math.abs(R.x - R._px) + Math.abs(R.y - R._py) > 1e-4; if (R._px != null && mv) { const dx = R.x - R._px, dy = R.y - R._py; R._dir = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 'gauche' : 'droite') : (dy < 0 ? 'dos' : 'face'); } R._px = R.x; R._py = R.y; if (mv) R._mt = now; list.push({ z: R.y + .2, d: () => drawCoach(ctx, R.x, R.y, now, now - (R._mt || 0) < 150, R._dir) }); }   // la diligence
     if (scene === 'farm' && testSwordHere(S)) list.push({ z: TEST_SWORD.y + .4, d: () => {
       const b = Math.round(Math.sin(now / 250) * 1.5), x = TEST_SWORD.x * T, y = TEST_SWORD.y * T;

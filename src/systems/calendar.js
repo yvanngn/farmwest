@@ -2,6 +2,7 @@
 import { CFG } from '../config.js';
 import { rollWeather } from './weather.js';
 import { FESTIVALS } from '../data/requests.js';
+import { BIRTHDAYS, NAMES } from '../data/birthdays.js';
 export const FORECAST_DAYS = 3;
 const DE = ['du printemps', "de l'été", "de l'automne", "de l'hiver"];
 const M = () => CFG.MONTH_DAYS;
@@ -30,6 +31,25 @@ export function upcoming(S, span = 14) {
     if (d.day === 1 && n > 0) out.push({ n, d, ic: '🍂', t: 'Début ' + DE[d.season] });
     if (d.day === M()) out.push({ n, d, ic: '🎉', t: `${FESTIVALS[d.season]} : dernier jour pour les commandes de la fête` });   // 💡
     if (d.wd === 5) out.push({ n, d, ic: '🛌', t: 'Week-end : les habitants ne travaillent pas' });
+    for (const e of dayEvents(S, d.season, d.day, d.year)) if (e.ic === '🎂' || e.mine) out.push({ n, d, ...e });   // 27/11 (lot 12) : anniversaires et rendez-vous
   }
   return out;
 }
+
+// 27/11 (lot 12, [29]) : le calendrier de l'année — anniversaires, événements, rendez-vous qu'on se note soi-même (S.agenda).
+export const AGENDA_MAX = 60, AGENDA_LEN = 60;
+export function dayEvents(S, season, day, year = S.year || 1) {
+  const out = [];
+  for (const [id, [s0, d0]] of Object.entries(BIRTHDAYS)) if (s0 === season && d0 === day) out.push({ ic: '🎂', t: 'Anniversaire de ' + NAMES[id] });
+  if (day === 1) out.push({ ic: '🍂', t: 'Début ' + DE[season] });
+  if (day === M()) out.push({ ic: '🎉', t: FESTIVALS[season] });
+  (S.agenda || []).forEach((a, i) => { if (a.season === season && a.day === day && (!a.year || a.year === year)) out.push({ ic: '📌', t: a.t, mine: true, i }); });
+  return out;
+}
+export function addAgenda(S, season, day, text, year = null) {
+  const t = String(text || '').trim().slice(0, AGENDA_LEN);
+  if (!t || season < 0 || season > 3 || day < 1 || day > M()) return false;
+  S.agenda ||= []; if (S.agenda.length >= AGENDA_MAX) return false;
+  S.agenda.push({ season, day, t, ...(year ? { year } : {}) }); return true;
+}
+export function removeAgenda(S, i) { if (!S.agenda || !S.agenda[i]) return false; S.agenda.splice(i, 1); return true; }
