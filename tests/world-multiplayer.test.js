@@ -10,7 +10,7 @@ test('carte déterministe et zones réservées vides', () => {
   const a = genObjects(), b = genObjects();
   assert.deepEqual(a, b);
   for (const k in a) { const [x, y] = k.split(',').map(Number); assert.ok(!isPlot(x, y)); }
-  assert.ok(isFence(18, 6) && !isFence(18, 9), 'portail ouvert');
+  assert.ok(!isFence(18, 6) && !isFence(18, 9), '27/11 (lot 7) : plus d’enclos imposé');
 });
 
 test('collisions : bords, maison, obstacles', () => {

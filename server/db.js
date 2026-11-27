@@ -13,7 +13,7 @@ export class GameError extends Error {}
 // 25/11 (demande de l'utilisateur) : tous les joueurs recommencent leur partie (solo et multi). Au démarrage, si ce
 // repère n'a pas encore été appliqué, les parties, fermes, sauvegardes et annonces du marché sont effacées (les noms des
 // joueurs restent). Changer ce repère = une nouvelle remise à zéro au prochain déploiement.
-export const RESET_EPOCH = '2026-11-26-b';   // 26/11 : nouvelle remise à zéro (parties propres)
+export const RESET_EPOCH = '2026-11-27-ferme';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
 
 export function createDb(url) {
   const pool = new pg.Pool({ connectionString: url, max: 10 });

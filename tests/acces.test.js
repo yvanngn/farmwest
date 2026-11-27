@@ -85,7 +85,7 @@ test('21/11 : aucun arbre à moins de 3 cases d’une sortie (la route se voit j
 test('21/11 : ferme — aucun arbre ni caillou à moins de 3 cases d’une sortie', async () => {
   const { genObjects, nearFarmExit } = await import('../src/world/map.js');
   const o = genObjects(12345); for (const k in o) { const [x, y] = k.split(',').map(Number); if (o[k].t !== 'bigtree') assert.ok(!nearFarmExit(x, y), `objet en ${k}`); }
-  assert.ok(nearFarmExit(46, 18) && !nearFarmExit(20, 25));
+  assert.ok(nearFarmExit(70, 27) && !nearFarmExit(20, 25));   // 27/11 : ferme 72 × 54, sortie est au milieu (y 27)
 });
 
 // 24/11 (bug signalé : coincé dans la clinique, la case devant la porte était un mur) : depuis chaque point d'arrivée,

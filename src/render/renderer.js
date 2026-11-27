@@ -172,6 +172,9 @@ import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
 import { raoulHere } from '../systems/raoul.js';
 import { HORSES, horseAt } from '../systems/horses.js';
 import { netDropsIn } from '../systems/netdrops.js';
+import { ghostRect, canPlace } from '../systems/placement.js';
+import { freeToBuild } from '../world/map.js';
+import { facingTile } from '../systems/movement.js';
 import { swingP } from '../net/multiplayer.js';
 // 27/11 (lot 5, [1]) : en courant, le corps rebondit d'un pixel aux temps forts du pas (course plus marquée)
 const runBob = (run, f) => run && f && (f % 4 === 2 || f % 4 === 3) ? 1 : 0;
@@ -671,6 +674,9 @@ let swing = null;
       } }); }
     }
     // 27/11 (lot 4, [4]) : plus de vendeur dessiné à part derrière le comptoir : Igor, Harry et Sara y sont placés aux heures d'ouverture (counters.js) et dessinés comme les autres habitants
+    if (scene === 'farm' && S.toPlace && !g.inView) { const ft = facingTile(S), r = ghostRect(S.toPlace, ft.tx, ft.ty), ok = canPlace(r, (x, y) => freeToBuild(S, x, y));   // 27/11 (lot 7) : où le bâtiment va se poser
+      list.push({ z: 999, d: () => { ctx.fillStyle = ok ? 'rgba(90,220,110,.35)' : 'rgba(230,70,60,.35)'; ctx.fillRect(r.x0 * T, r.y0 * T, (r.x1 - r.x0 + 1) * T, 2 * T); ctx.strokeStyle = ok ? '#7aff8a' : '#ff6a5a'; ctx.lineWidth = 1; ctx.strokeRect(r.x0 * T + .5, r.y0 * T + .5, (r.x1 - r.x0 + 1) * T - 1, 2 * T - 1);
+        ctx.fillStyle = ok ? 'rgba(90,220,110,.18)' : 'rgba(230,70,60,.18)'; ctx.fillRect(r.x0 * T, (r.y1 + 1) * T, (r.x1 - r.x0 + 1) * T, T); } }); }
     if (scene === 'ranch') HORSES.forEach((h, i) => { const p = horseAt(i, now / 1000); list.push({ z: p.y, d: () => drawHorse((x, y, w, hh, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, hh); }, Math.round(p.x * T - 12), Math.round(p.y * T - 16), h.col, { left: p.left, step: p.moving ? (now / 220 | 0) : 0, grazing: p.grazing }) }); });   // 27/11 (lot 4, [13]) : chevaux qui bougent
     if (scene === 'ranch' && feteOn(S)) drawFete(ctx, list, S, now);   // 22/11 : la fête d'accueil chez le Maire
     if (scene === 'farm' && harryOnSite(S)) { const c = coopSite(), J = S.coopJob, hx = (c.x0 + 1.5) * T, hy = (c.y1 + 1.1) * T;   // 25/11 : chantier du poulailler, Harry au marteau

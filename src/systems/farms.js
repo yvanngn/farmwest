@@ -1,3 +1,4 @@
+import { CFG } from '../config.js';
 import { QUARRY_DOOR_S, QUARRY_DOOR_W, QUARRY_H } from '../world/scenes.js';
 // 19/11 (demande de l'utilisateur) : les 4 fermes et leurs sorties. Disposition (voir FARM_LINKS dans world/map.js) :
 //   Ferme du Nord-Ouest (3) | Carrière
@@ -16,7 +17,8 @@ export const sceneOfLot = (S, lot) => lot === (S.farmLot || 0) ? 'farm' : 'farm:
 // 26/11 : la même arrivée pour sa ferme et pour celle d'un voisin (elles ont maintenant la même forme : on se retrouve aux
 // mêmes coordonnées que le joueur qui y habite).
 export function arrival(S, lot, dir) {
-  return { E: { x: 1.6, y: 18.5 }, W: { x: 46.2, y: 18.5 }, S: { x: 16.5, y: 1.4 }, N: { x: 16.5, y: 33.8 } }[dir];
+  const mid = Math.floor(CFG.H / 2) + .5;   // 27/11 (lot 7) : ferme agrandie
+  return { E: { x: 1.6, y: mid }, W: { x: CFG.W - 1.8, y: mid }, S: { x: 16.5, y: 1.4 }, N: { x: 16.5, y: CFG.H - 2.2 } }[dir];
 }
 // Arrivée dans une zone voisine d'une ferme (sens du déplacement).
 const ZONE_IN = { carriere: { N: { x: QUARRY_DOOR_S + .5, y: QUARRY_H - 2.6 }, E: { x: 1.6, y: QUARRY_DOOR_W + .5 } }, place: { S: { x: 13, y: 1.8 }, E: { x: 1.6, y: 8.9 } }, foret: { E: { x: 1.6, y: 9.6 } } };

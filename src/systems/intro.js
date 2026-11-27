@@ -18,7 +18,7 @@ export const RIDE = {
   rondpoint: { y: 9, from: -.5, to: 8.5 },
   place: { y: 8.9, from: -.5, to: 24.6 }
 };
-export const FARM_DROP = { x: 16.5, y: 33.6 };   // devant l'entrée sud de la ferme
+export const FARM_DROP = { x: 16.5, y: 51.6 };   // devant l'entrée sud de la ferme (27/11 : ferme 72 × 54)
 
 export const introActive = S => !!(S.intro && S.intro.step && S.intro.step !== 'done');
 // 26/11 : une bulle encore ouverte quand on passe l'intro ne doit plus relancer la suite (diligence…) : jeton g.introTok.

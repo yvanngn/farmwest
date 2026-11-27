@@ -8,16 +8,16 @@ import { setFarmLot, isSolid } from '../src/world/map.js';
 
 test('19/11 : nouvelle disposition des fermes (principale au nord de la place, 3 fermes à l’ouest)', () => {
   assert.equal(neighborLot(0, 'W'), 2); assert.equal(neighborLot(2, 'N'), 3); assert.equal(neighborLot(2, 'S'), 1); assert.equal(neighborLot(1, 'E'), null, 'à l’est de la ferme du Sud-Ouest : la place');
-  const { g, S } = makeGame({ state: { farmLot: 0, scene: 'farm', x: 1.6, y: 18.5 } }); setFarmLot(0);
-  assert.equal(isSolid(S, 0, 18), false, 'passage dans la falaise à l’ouest (au milieu)');
-  assert.equal(act(g, 0, 18), 'door'); assert.equal(S.scene, 'farm:2');
+  const { g, S } = makeGame({ state: { farmLot: 0, scene: 'farm', x: 1.6, y: 27.5 } }); setFarmLot(0);
+  assert.equal(isSolid(S, 0, 27), false, 'passage dans la falaise à l’ouest (au milieu)');
+  assert.equal(act(g, 0, 27), 'door'); assert.equal(S.scene, 'farm:2');
   assert.equal(act(g, 15, 0), 'door'); assert.equal(S.scene, 'farm:3');
-  assert.equal(act(g, 47, 18), 'door'); assert.equal(S.scene, 'carriere', 'à l’est de la ferme du Nord-Ouest : la carrière (26/11 : ferme voisine en 48 × 36)');
+  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'carriere', 'à l’est de la ferme du Nord-Ouest : la carrière (26/11 : ferme voisine en 48 × 36)');
   assert.equal(act(g, QUARRY_DOOR_S, QUARRY_H - 1), 'door'); assert.equal(S.scene, 'farm', 'au sud de la carrière : ma ferme');
-  S.scene = 'farm:2'; assert.equal(act(g, 16, 35), 'door'); assert.equal(S.scene, 'farm:1');
-  assert.equal(act(g, 47, 18), 'door'); assert.equal(S.scene, 'place');
+  S.scene = 'farm:2'; assert.equal(act(g, 16, 53), 'door'); assert.equal(S.scene, 'farm:1');
+  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'place');
   assert.equal(act(g, 0, 8), 'door'); assert.equal(S.scene, 'farm:1');
-  S.scene = 'farm:1'; act(g, 0, 18); assert.equal(S.scene, 'farm:1', 'pas de sortie à l’ouest');
+  S.scene = 'farm:1'; act(g, 0, 27); assert.equal(S.scene, 'farm:1', 'pas de sortie à l’ouest');
   setFarmLot(1); S.farmLot = 1; S.scene = 'farm'; assert.equal(isSolid(S, 0, 18), true, 'ferme du Sud-Ouest : falaise à l’ouest');
   setFarmLot(0);
 });
@@ -60,7 +60,7 @@ test('26/11 : ferme d’un voisin = même forme que chez lui (48 × 36, mêmes s
   for (const l of [0, 1, 2, 3]) { assert.equal(SCENES['farm:' + l].W, CFG.W); assert.equal(SCENES['farm:' + l].H, CFG.H); assert.equal(LAYOUTS['farm:' + l].length, CFG.H); }
   const own = { farmLot: 2 }, visitor = { farmLot: 0 };
   for (const d of ['N', 'S', 'E', 'W']) assert.deepEqual(arrival(own, 2, d), arrival(visitor, 2, d), 'même point d’arrivée ' + d);
-  assert.equal(LAYOUTS['farm:2'][24][11], 'w', 'l’étang au même endroit');
+  assert.equal(LAYOUTS['farm:2'][37][11], 'w', 'l’étang au même endroit (27/11 : ferme 72 × 54)');
 });
 
 // 25/11 (demande de l'utilisateur) : à plusieurs, on choisit sa ferme ; une fois prise, elle est à soi, les autres ne

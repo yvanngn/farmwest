@@ -7,6 +7,7 @@ import { moundAt } from './mounds.js';
 import { add, has } from './inventory.js';
 import { isWet } from './weather.js';
 import { useEnergy } from './player.js';
+import { hasTool } from './skills.js';
 
 export const cropProgress = (p, now) => Math.min(1, (now - p.t0) / 1000 / CROPS[p.crop].grow);
 export const isRipe = (p, now) => cropProgress(p, now) >= 1;
@@ -24,10 +25,11 @@ export function till(g, x, y) {
   const S = g.S, k = key(x, y);
   if (isTilled(S, x, y)) return false;
   if (!canTill(S, x, y)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Impossible de bêcher ici : il faut de l’herbe libre sur la ferme.'); return false; }
+  if (!hasTool(S, 'shovel')) { g.bus.emit('toast', 'Il te faut la pelle (dans la grange) pour labourer.'); return false; }
   if (!useEnergy(g, 1)) return false;
   (S.tilled ||= {})[k] = 1;
   g.bus.emit('swing', 'shovel'); g.bus.emit('sfx', 'plant');
-  tip(g, 'till', '🟫 Carré bêché ! Ouvre le sac 🎒, choisis les graines de blé, puis glisse le doigt sur tes carrés pour tout planter d’un coup.');
+  tip(g, 'till', '🟫 Carré labouré ! Continue de glisser le doigt pour tracer ton champ. Ensuite, quitte le mode labour (🟫), prends tes graines dans le sac 🎒 et glisse le doigt sur tes carrés pour tout planter.');
   return true;
 }
 // Tuto du premier champ : une bulle d'aide, une seule fois chacune.
@@ -35,7 +37,7 @@ export function tip(g, id, t) { const T = (g.S.tips ||= {}); if (T['farm_' + id]
 
 export function plant(g, x, y, seedId) {
   const S = g.S, k = key(x, y), it = ITEMS[seedId];
-  if (!isTilled(S, x, y) && it && it.seed && canTill(S, x, y)) { g.bus.emit('toast', 'Il faut d\'abord bêcher la terre avec la pelle 🪏'); return false; }
+  if (!isTilled(S, x, y) && it && it.seed && canTill(S, x, y)) { g.bus.emit('toast', 'Il faut d\'abord labourer : bouton 🟫, puis glisse le doigt sur l’herbe.'); return false; }
   if ((S.scene || 'farm') !== 'farm' || !isTilled(S, x, y) || S.plots[k] || !it || !it.seed || !has(S, seedId)) return false;
   add(g, seedId, -1);
   S.plots[k] = { crop: it.seed, t0: g.now() };
@@ -71,7 +73,7 @@ export function cropsNewDay(S) { for (const k in S.plots || {}) { const C = CROP
 // Action contextuelle selon l'objet sélectionné. Renvoie true si quelque chose s'est passé.
 export function farmAction(g, x, y) {
   const sel = g.S.sel;
-  if (sel === 'shovel') return till(g, x, y);
+  if (g.tillMode) return till(g, x, y);   // 27/11 (lot 7, [17]) : le labour se fait en mode « labour » (on glisse le doigt), plus à la pelle
   if (ITEMS[sel] && ITEMS[sel].seed) return plant(g, x, y, sel);
   if (sel === 'sickle' || sel === 'hand') return harvest(g, x, y);
   return false;

@@ -286,6 +286,7 @@ function doAction0(first = true) {
   const S = g.S;
   const ft = facingTile(S);
   if (findNPCAt(g, ft.tx, ft.ty)) { act(g, ft.tx, ft.ty); return; } // parler / offrir avant de manger
+  if (S.toPlace && (S.scene || 'farm') === 'farm') { act(g, ft.tx, ft.ty); return; }   // 27/11 (lot 7) : poser le bâtiment devant soi
   const it = ITEMS[S.sel];
   // 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul (actions.js, autoTool). Si rien n'est juste devant,
   // on vise l'arbre ou le caillou le plus proche à portée.
@@ -325,6 +326,7 @@ g.bus.on('refreshView', () => renderer.invalidate());   // 20/11   // 20/11 : bo
   $('#bIntroSkip').onclick = () => { if (!introActive(g.S)) return; audio.play('ui'); on(false); dialog.reset(); skipIntro(g); }; }
 $('#bBag').onclick = () => { audio.play('ui'); menu.open(); };
 $('#bRecipes').onclick = () => { audio.play('ui'); menu.open('recettes', true); };
+$('#bTill').onclick = () => { audio.play('ui'); g.tillMode = !g.tillMode; $('#bTill').classList.toggle('on', g.tillMode); g.bus.emit('toast', g.tillMode ? '🟫 Mode labour : glisse le doigt sur l’herbe pour tracer tes carrés. Touche encore 🟫 pour arrêter.' : '🟫 Fin du labour.'); };   // 27/11 (lot 7, [17])
 $('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests'); };   // 26/11 : ouvre le menu sur Carnet → Quêtes   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
 // Revenir au menu principal : on sauvegarde, puis on recharge le jeu sur l'écran titre (tout repart proprement, multijoueur compris).
 g.bus.on('toTitle', () => {
@@ -343,7 +345,8 @@ g.bus.on('battle', w => { if (w === 'close' && mp && mp.resendPos) mp.resendPos(
 // 26/11 : pastilles rouges sur ⭐ et ☰
 const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {
-  if (!g.inGame) return; initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
+  if (!g.inGame) return;
+  { const b = document.getElementById('bTill'), on = (g.S.scene || 'farm') === 'farm' && !g.inView && hasTool(g.S, 'shovel'); if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
   // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : 📜 ; menu : l'icône de la tuile concernée)
   const tileIcon = k => (GROUPS.flatMap(G => G.items).find(t => t[0] === k) || [])[1] || '✨';
   for (const [id, ic] of [['bQuests', d.quests ? '📜' : ''], ['bBag', d.menu ? tileIcon(d.tiles[0]) : '']]) { const b = document.getElementById(id); if (b) { b.classList.toggle('dot', !!ic); if (ic) b.dataset.dot = ic; else delete b.dataset.dot; } }

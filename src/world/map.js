@@ -6,16 +6,17 @@ export const SPAWN = { x: 5.5, y: 6.8 };
 export const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
 export const isHouse = (x, y) => inRect(x, y, 2, 1, 6, 4);
 export const isBin = () => false;   // 19/11 : plus de bac de vente (l'étal du centre-ville le remplace)
-export const isPlot = (x, y) => inRect(x, y, 4, 8, 13, 13);
-export const isPen = (x, y) => inRect(x, y, 19, 7, 32, 12);
+export const isPlot = () => false;   // 27/11 (lot 7) : plus de champ imposé : on trace ses carrés au doigt (mode labour)
+export const isPen = () => false;   // 27/11 (lot 7) : plus d'enclos imposés : on place soi-même ses bâtiments (avec le menuisier)
 export const PEN_BOUNDS = { x0: 19.5, y0: 8.5, w: 13, h: 4 };
 export const ROAM_BOUNDS = { x0: 3, y0: 5.6, w: 12, h: 1.6 };
 import { BUILDINGS, BUILD_Y0, BUILD_Y1, FARM_LINKS } from '../data/buildings.js';
+import { bpos } from '../systems/placement.js';
 export { FARM_LINKS };
 // Bâtiment construit sur cette case (null sinon). built = S.built.
-export function buildingAt(built, x, y) {
-  if (!built || y < BUILD_Y0 || y > BUILD_Y1) return null;
-  for (const id in BUILDINGS) if (built[id] && x >= BUILDINGS[id].x0 && x <= BUILDINGS[id].x1) return id;
+export function buildingAt(built, x, y) {   // 27/11 (lot 7) : là où le joueur a placé le bâtiment
+  if (!built) return null;
+  for (const id in BUILDINGS) { const p = bpos(built, id); if (p && x >= p.x0 && x <= p.x1 && y >= p.y0 && y <= p.y1) return id; }
   return null;
 }
 export const isCoop = (x, y, built = { coop: true }) => buildingAt(built, x, y) === 'coop';
@@ -26,14 +27,15 @@ export const isLunaLot = () => false;
 export const isFranckHouse = () => false;
 // Grange de la maison (x10-13, y1-4), porte en 12,4 : l'entrée des tunnels.
 export const isGrange = (x, y) => inRect(x, y, 10, 1, 13, 4);
-export const isGate = (x, y) => x === 16 && y === 35; // portail vers le village (22/11 : on passe dessous, il n'est plus un obstacle au milieu de la sortie)
-export const isFence = (x, y, built) => inRect(x, y, 18, 6, 33, 13) && !isPen(x, y) && !(x === 18 && y === 9) && !buildingAt(built, x, y);
-export const isPond = (x, y) => ((x - 11.5) ** 2) / 20.25 + ((y - 24) ** 2) / 9 < 1;   // 22/11 : l'étang ne mord plus sur le chemin nord-sud (colonne 16)
-const isPath1 = (x, y) => (y === 5 && x >= 2 && x <= 42) || (y === 20 && x >= 3 && x <= 15) || (x === 42 && y === 4) || (x === 16 && y >= 0 && y <= 35) || (y === 9 && x === 17)
-  || (y >= 33 && x >= 15 && x <= 17) || (y === 18 && x >= 1 && x <= 46) || (x >= 45 && y >= 17 && y <= 19) || (x <= 2 && y >= 17 && y <= 19);   // 20/11 : sorties est (forêt) et ouest (ferme de l'Ouest) au milieu
+export const isGate = (x, y) => x === 16 && y === CFG.H - 1; // portail vers le village (22/11 : on passe dessous, il n'est plus un obstacle au milieu de la sortie)
+export const isFence = () => false;   // 27/11 (lot 7) : plus de clôture d'enclos imposée
+export const isPond = (x, y) => ((x - 11.5) ** 2) / 20.25 + ((y - 37) ** 2) / 9 < 1;   // 27/11 (lot 7) : descendu (ferme agrandie, chemin est-ouest au milieu)   // 22/11 : l'étang ne mord plus sur le chemin nord-sud (colonne 16)
+const W1 = CFG.W - 1, H1 = CFG.H - 1, MID = Math.floor(CFG.H / 2);   // 27/11 (lot 7) : tout se règle sur la taille de la ferme
+const isPath1 = (x, y) => (y === 5 && x >= 2 && x <= 42) || (y === 33 && x >= 5 && x <= 15) || (x === 42 && y === 4) || (x === 16 && y >= 0 && y <= H1)
+  || (y >= H1 - 2 && x >= 15 && x <= 17) || (y === MID && x >= 1 && x <= W1 - 1) || (x >= W1 - 2 && y >= MID - 1 && y <= MID + 1) || (x <= 2 && y >= MID - 1 && y <= MID + 1);   // 20/11 : sorties est (forêt) et ouest (ferme de l'Ouest) au milieu
 // 21/11 (lot 31) : chemins de la ferme élargis d'une case de chaque côté (on voit mieux les passages)
 export const isPath = (x, y) => isPath1(x, y) || isPath1(x - 1, y) || isPath1(x + 1, y) || isPath1(x, y - 1) || isPath1(x, y + 1);
-export const isForest = (x) => x >= 34;
+export const isForest = (x) => x >= FOREST.x0;   // 27/11 : le bois de l'est (data/forest.js)
 // Haies sur les bords de la ferme qui ne mènent nulle part (bas et droite), pour voir où sont les sorties.
 // 19/11 : les 4 fermes (2 × 2). La ferme du joueur s'ouvre vers ses voisines : à l'est (colonne de gauche) ou à l'ouest
 // (colonne de droite), au sud (rangée du haut) ou au nord (rangée du bas), par un portail en x 30-31.
@@ -43,13 +45,13 @@ export const farmLotNow = () => FARM_LOT;
 export const lotCR = l => ({ c: l % 2, r: l >> 1 });
 // 19/11 : sorties de chaque ferme (N, S, E, O) : n° de ferme voisine ou zone ; absent = fermé (haie, barrière, falaise)
 const linkOf = dir => (FARM_LINKS[FARM_LOT] || {})[dir] != null;
-export const FARM_MID = [17, 19];   // 20/11 : rangées des sorties est / ouest (au milieu)
+export const FARM_MID = [MID - 1, MID + 1];   // 20/11 : rangées des sorties est / ouest (au milieu)
 export const isFarmGap = (x, y) => linkOf('W') && x === 0 && y >= FARM_MID[0] && y <= FARM_MID[1];
-const closedEdge = (x, y) => (!linkOf('S') && y === 35 && x >= 15 && x <= 17) || (!linkOf('E') && x === 47 && y >= FARM_MID[0] && y <= FARM_MID[1]);
-export const isHedge0 = (x, y) => (y === 35 && (x < 15 || x > 17)) || (x === 47 && y < 35 && (y < 17 || y > 19));
+const closedEdge = (x, y) => (!linkOf('S') && y === H1 && x >= 15 && x <= 17) || (!linkOf('E') && x === W1 && y >= FARM_MID[0] && y <= FARM_MID[1]);
+export const isHedge0 = (x, y) => (y === H1 && (x < 15 || x > 17)) || (x === W1 && y < H1 && (y < FARM_MID[0] || y > FARM_MID[1]));
 // Bord nord de la ferme : une barrière en bois ; bord ouest (au-dessus de la gare) : une falaise rocheuse.
 export const isHedge = (x, y) => (isHedge0(x, y) && !isFarmGap(x, y)) || closedEdge(x, y);
-export const isFarmFence = (x, y) => y === 0 && x > 0 && x < 47 && (x < 15 || x > 17 || !linkOf('N'));   // 21/11 : passage de 3 cases (route élargie, plus de poteau dans le chemin)   // 19/11 : passage vers la carrière
+export const isFarmFence = (x, y) => y === 0 && x > 0 && x < W1 && (x < 15 || x > 17 || !linkOf('N'));   // 21/11 : passage de 3 cases (route élargie, plus de poteau dans le chemin)   // 19/11 : passage vers la carrière
 export const isCliff = (x, y) => x === 0 && !isFarmGap(x, y);   // lot 8 : plus de gare dans la ferme, la falaise court sur tout le bord ouest
 // Lot 8 : plus de gare dans la ferme (la gare est une zone à part, à l'ouest du centre-ville).
 export const isStation = () => false;
@@ -89,6 +91,9 @@ export function isSolid(S, x, y) {
   return isPond(x, y) || isHouse(x, y) || isGrange(x, y) || isCliff(x, y) || isMystHouse(x, y) || isFranckHouse(x, y) || isLunaHouse(x, y) || !!buildingAt(S.built, x, y) || isFence(x, y, S.built) || isBin(x, y) || !!(S.objs && S.objs[key(x, y)]);
 }
 
+// 27/11 (lot 7) : case où l'on peut bâtir : herbe libre de la ferme (ni chemin, ni carré cultivé, ni obstacle, ni objet).
+export const freeToBuild = (S, x, y) => !isPath(x, y) && !isSolid({ ...S, scene: 'farm' }, x, y) && !(S.tilled && S.tilled[key(x, y)]) && !(S.plots && S.plots[key(x, y)]) && !(S.objs && S.objs[key(x, y)]) && !(S.tent && S.tent.x === x && S.tent.y === y);
+
 // Générateur pseudo-aléatoire déterministe (même carte pour une même graine).
 export function rng(seed) {
   let s = seed >>> 0;
@@ -98,8 +103,8 @@ export function rng(seed) {
 // 21/11 : rien à moins de 3 cases d'une sortie de la ferme (chemin qui touche le bord) : la route se voit jusqu'au bout.
 export const nearFarmExit = (x, y) => { for (let b = y - 3; b <= y + 3; b++) for (let a = x - 3; a <= x + 3; a++) if ((a === 0 || b === 0 || a === CFG.W - 1 || b === CFG.H - 1) && a >= 0 && b >= 0 && a < CFG.W && b < CFG.H && isPath(a, b)) return true; return false; };
 export function freeForObj(x, y) {
-  return !nearFarmExit(x, y) && !isHouse(x, y) && !isPlot(x, y) && !isPond(x, y) && !isPath(x, y) && !inRect(x, y, 17, 5, 33, 14)
-    && !isBin(x, y) && !isLunaLot(x, y) && !inRect(x, y, 9, 0, 14, 5) && !inRect(x, y, 44, 16, 47, 20) && !inRect(x, y, 4, 5, 9, 7) && !inRect(x, y, 39, 0, 47, 6) && !AXE_SPOT(x, y) && !BUSH_SET.has(x + ',' + y) && x > 0 && y > 0 && x < CFG.W - 1 && y < CFG.H - 1;
+  return !nearFarmExit(x, y) && !isHouse(x, y) && !isPlot(x, y) && !isPond(x, y) && !isPath(x, y)
+    && !isBin(x, y) && !isLunaLot(x, y) && !inRect(x, y, 9, 0, 14, 5) && !inRect(x, y, W1 - 3, MID - 2, W1, MID + 2) && !inRect(x, y, 4, 5, 9, 7) && !inRect(x, y, 39, 0, W1, 6) && !AXE_SPOT(x, y) && !BUSH_SET.has(x + ',' + y) && x > 0 && y > 0 && x < CFG.W - 1 && y < CFG.H - 1;
 }
 
 const KINDS = ['oak', 'pine', 'birch'];
@@ -128,7 +133,7 @@ export function genObjects(seed = 12345) {
 // 20/11 (demande de l'utilisateur) : la hache doit toujours être accessible depuis l'entrée sud de la ferme : on retire les
 // arbres sur le chemin le moins boisé (le joueur n'a pas encore de hache pour les couper).
 export const AXE_GOALS = [[8, 31], [7, 32], [6, 31], [7, 30]];   // cases d'où l'on prend la hache (en 7,31)
-export function clearAxeAccess(o, from = [16, 33]) {
+export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
   const S0 = { scene: 'farm', objs: {}, built: {} }, W = CFG.W, H = CFG.H, cost = new Map(), prev = new Map(), K = (x, y) => x + ',' + y;
   const dq = [[from[0], from[1]]]; cost.set(K(...from), 0);
   while (dq.length) {   // 0-1 BFS : une case avec un arbre coûte 1, sinon 0

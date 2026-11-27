@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.46** — 2026-11-27 14:46 — Lot 7 du patch 0.3.0 : fermes 1,5×, bâtiments à placer, mode labour, reset
 - **0.2.45** — 2026-11-27 14:23 — Lot 6 du patch 0.3.0
 - **0.2.44** — 2026-11-27 14:18 — Comptoirs : nouveaux habitants, magasin général, bibliothèque, bureau du shérif
 - **0.2.43** — 2026-11-27 13:51 — Lot 5 du patch 0.3.0

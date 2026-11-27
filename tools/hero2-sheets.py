@@ -33,6 +33,13 @@ def tool_hair(sh, ref, Hh, tol=40, minpx=12):   # cheveux des coups d'outils : c
     for i, sl in enumerate(ndimage.find_objects(lab)):   # une mèche commence en haut de la case (les mains, les brassards et le manche, plus bas, sont exclus)
         if sl is not None and (lab[sl] == i + 1).sum() >= minpx and sl[0].start % Hh < Hh * .45: keep.append(i + 1)
     return np.isin(lab, keep)
+def goggles(sh):   # lunettes d'aviateur : laiton (jaune-brun clair), verres gris-bleu, monture grise — pas des cheveux
+    rgb = sh[..., :3].astype(float) / 255; mx, mn = rgb.max(2), rgb.min(2); l = (mx + mn) / 2; sat = (mx - mn) / np.maximum(1e-6, 1 - np.abs(2 * l - 1))
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]; hue = np.degrees(np.arctan2(np.sqrt(3) * (g - b), 2 * r - g - b)) % 360
+    from scipy import ndimage
+    m = (sat < .28) | ((hue > 36) & (hue < 70) & (l > .42)) | (b > r)
+    return ndimage.binary_dilation(m, iterations=0) if False else m
+NOT_HAIR = {'hero_fm_n': goggles}
 lines = []; REF = {}
 for name, path, pflip in SHEETS:
     F, B, L = grid(os.path.join(ROOT, path), 4, 3)[:3]
@@ -43,7 +50,9 @@ for name, path, pflip in SHEETS:
     sh = np.zeros((Hh * 3, W * 4, 4), 'uint8')
     for ri, r in enumerate(rows):
         for ci, c in enumerate(r): sh[ri * Hh:(ri + 1) * Hh, ci * W:(ci + 1) * W] = pad(c, W, Hh)
-    hair, _ = hair_mask(sh, W, Hh, 4); mk = np.zeros_like(sh); mk[..., 0] = hair * 255; mk[..., 3] = 255
+    hair, _ = hair_mask(sh, W, Hh, 4)
+    if name in NOT_HAIR: hair &= ~NOT_HAIR[name](sh)   # 27/11 : objets dans les cheveux (lunettes de la mécano) : hors du masque
+    mk = np.zeros_like(sh); mk[..., 0] = hair * 255; mk[..., 3] = 255
     Image.fromarray(sh).save(os.path.join(ROOT, f'assets/sprites/{name}.png'))
     H = HS[name.rsplit('_', 1)[0]]; REF[name.rsplit('_', 1)[0]] = _
     lines.append(f"  {name}: {{ fw: {round(W * H / Hh)}, fh: {H}, sw: {W}, sh: {Hh}, n: 4, url: '{to_url(sh)}', mask: '{to_url(mk)}' }}")

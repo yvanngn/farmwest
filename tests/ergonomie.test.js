@@ -57,7 +57,7 @@ test('interagir avec le décor : un petit texte du héros', () => {
   const said = []; g.bus.on('say', d => said.push(d.lines[0]));
   assert.equal(act2(g, 3, 2), 'look');
   assert.equal(said.at(-1), EXAMINE.farm.house);
-  assert.equal(act2(g, 12, 24), 'look', 'la mare');
+  assert.equal(act2(g, 12, 37), 'look', 'la mare (27/11 : ferme agrandie)');
   S.scene = 'rondpoint'; S.x = 12.5; S.y = 10.6; act2(g, 12, 9);   // 21/11 : la fontaine du centre-ville est retirée ; celle du rond-point reste
   assert.equal(said.at(-1), EXAMINE.tiles.F);
   S.scene = 'house'; assert.equal(act2(g, 4, 4), 'journal', '19/11 : la table de la cabane porte le journal');

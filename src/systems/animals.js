@@ -1,6 +1,7 @@
 // Gestion d'animaux façon Stardew (poules, lapins, moutons, chats).
 import { ANIMALS } from '../data/animals.js';
 import { PEN_BOUNDS, ROAM_BOUNDS } from '../world/map.js';
+import { roamOf } from './placement.js';
 import { add, has, canAdd } from './inventory.js';
 
 export function findAnimalAt(S, x, y) {
@@ -56,7 +57,7 @@ export function animalsNewDay(S) {
 
 export function wander(g, dt) {
   for (const a of g.S.animals) {
-    const def = ANIMALS[a.type] || {}, B = def.roam ? ROAM_BOUNDS : PEN_BOUNDS;
+    const def = ANIMALS[a.type] || {}, B = def.roam ? ROAM_BOUNDS : (roamOf(g.S.built, def.home) || PEN_BOUNDS);   // 27/11 (lot 7) : devant leur bâtiment
     if (a.heart > 0) a.heart -= dt;
     if (a.wait > 0) { a.wait -= dt; a.moving = false; continue; }
     if (!a.goal || g.rnd() < 0.004) a.goal = { x: B.x0 + g.rnd() * B.w, y: B.y0 + g.rnd() * B.h };

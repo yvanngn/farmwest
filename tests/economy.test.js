@@ -67,63 +67,27 @@ test('marchand d’animaux : il faut le bâtiment, puis de la place', () => {
   assert.equal(canBuyAnimal(S, 'pig').why, 'home');
 });
 
-test('charpentier : construire coûte argent, bois et pierre ; une seule fois', () => {
-  const { g, S } = makeGame({ state: { money: 3500, inv: { wood: 40, stone: 5 }, built: { coop: false, pigsty: false, barn: false } } });
-  assert.equal(canBuild(S, 'coop').why, 'stone');
-  S.inv.stone = 10;
-  assert.equal(build(g, 'coop'), true);
-  assert.equal(S.money, 500);
-  assert.equal(S.inv.wood, undefined);
-  assert.equal(canBuild(S, 'coop').why, 'built');
-});
-
-test('poulailler non construit : pas de porte, l’emplacement reste dans l’enclos', () => {
-  const { g, S } = makeGame({ state: { built: { coop: false, pigsty: false, barn: false } } });
-  assert.notEqual(act(g, 24, 7), 'door');
-  assert.equal(isSolid(S, 24, 7), false);
-  assert.equal(isSolid(S, 24, 6), true, 'la clôture ferme l’enclos');
-  S.built.coop = true;
-  assert.equal(isSolid(S, 24, 6), true);
-  assert.equal(act(g, 24, 7), 'door');
-});
-
-test('vieille sauvegarde : le poulailler (et la bergerie si moutons) restent construits', () => {
-  const s = migrate({ name: 'x', animals: [{ type: 'sheep' }] });
-  assert.deepEqual(s.built, { coop: true, pigsty: false, barn: true });
-});
-
-test('village : charpentier et marchand d’animaux', async () => {
-  const { UI_TILES, tileAt } = await import('../src/world/scenes.js');
-  assert.equal(UI_TILES[tileAt('town', 5, 18)], 'carpenter');
-  assert.equal(UI_TILES[tileAt('town', 42, 18)], 'animals');
-});
-
-// ---- Lot 5 : commerces du village ----
 import { SHOPS } from '../src/data/shops.js';
 import { ITEMS } from '../src/data/items.js';
 import { BUILDINGS } from '../src/data/buildings.js';
 
-test('commerces : boulangerie, boucherie, poissonnerie, chacun avec ses produits à vendre', async () => {
-  const { UI_TILES, tileAt } = await import('../src/world/scenes.js');
-  for (const [id, x] of [['bakery', 5], ['butcher', 20], ['fishmonger', 39]]) {
-    assert.equal(UI_TILES[tileAt('town', x, 29)], id);
-    for (const k of SHOPS[id].sells) assert.ok(ITEMS[k] && ITEMS[k].buy > 0, k);
-  }
-  const { g, S } = makeGame({ state: { money: 200, inv: {} } });
-  assert.equal(buy(g, 'bread', 5), true);
-  assert.equal(S.inv.bread, 5);
-  assert.equal(S.money, 0);
-});
-
-test('graines à l’étal du marché, foin chez le marchand d’animaux', () => {
-  assert.ok(SHOPS.stall.sells.includes('wheat_seed'));
-  assert.ok(SHOPS.feed.sells.includes('hay'));
+test('27/11 (lot 7, [19]) : le menuisier construit contre du bois et de la pierre ; on place soi-même le bâtiment sur sa ferme', () => {
+  const { g, S } = makeGame({ state: { money: 0, inv: { wood: 80, stone: 30 }, built: { coop: false, pigsty: false, barn: false }, scene: 'farm', x: 30.5, y: 14.8, dir: 1 } });
+  assert.equal(canBuild(S, 'coop').why, 'stone'); S.inv.stone = 40;
+  assert.equal(build(g, 'coop'), true, 'sans argent'); assert.equal(S.inv.wood, undefined); assert.equal(S.toPlace, 'coop');
+  assert.equal(canBuild(S, 'pigsty').why, 'placing', 'un seul bâtiment en attente à la fois');
+  assert.equal(act(g, 30, 13), 'placed'); assert.deepEqual(S.built.coop, { x: 29, y: 12 }); assert.equal(S.toPlace, null);
+  assert.equal(isSolid(S, 30, 12), true, 'le bâtiment occupe sa place'); assert.equal(canBuild(S, 'coop').why, 'built');
+  S.x = 30.5; S.y = 14.8; assert.equal(act(g, 30, 13), 'door'); assert.equal(S.scene, 'coop');
+  act(g, 4, 6); assert.equal(S.scene, 'farm'); assert.ok(Math.abs(S.x - 30.5) < .01 && S.y > 14, 'on ressort devant la porte');
+  // pas sur un chemin
+  S.toPlace = 'pigsty'; S.x = 16.5; S.y = 12.8; assert.equal(act(g, 16, 11), 'blocked');
 });
 
 test('bâtiments : prix doublés et un intérieur avec mangeoire pour chacun', () => {
-  const { g, S } = makeGame({ state: { inv: { hay: 3 }, animals: [
+  const { g, S } = makeGame({ state: { inv: { hay: 3 }, built: { coop: true, pigsty: true, kennel: true, barn: true }, animals: [
     { id: 'p', type: 'pig', x: 20, y: 9, love: 0 }, { id: 's', type: 'sheep', x: 28, y: 9, love: 0 }, { id: 'c', type: 'chicken', x: 24, y: 9, love: 0 }] } });
-  assert.deepEqual(Object.values(BUILDINGS).map(b => b.cost.money), [3000, 5000, 2000, 8000]);
+  assert.deepEqual(Object.values(BUILDINGS).map(b => b.cost.money), [0, 0, 0, 0], '27/11 (lot 7) : bois et pierre seulement');
   assert.equal(act(g, 20, 7), 'door');
   assert.equal(S.scene, 'pigsty');
   assert.equal(act(g, 2, 2), 'feedAll');

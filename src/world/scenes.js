@@ -615,19 +615,20 @@ LAYOUTS.ranch = (() => {
 // chez lui : maison, grange, étang, champ, enclos, chemins et sorties aux mêmes places. Avant, le visiteur voyait une petite
 // ferme de 30 × 22 : les deux joueurs n'étaient pas aux mêmes coordonnées et ne se voyaient plus.
 // (Copie des formes de world/map.js, qu'on ne peut pas importer ici sans boucle d'imports.)
-export const VISIT_FARM = { W: CFG.W, H: CFG.H, exits: { N: [[15, 0], [16, 0], [17, 0]], S: [[15, CFG.H - 1], [16, CFG.H - 1], [17, CFG.H - 1]], E: [[CFG.W - 1, 17], [CFG.W - 1, 18], [CFG.W - 1, 19]], W: [[0, 17], [0, 18], [0, 19]] } };
-const vfPath1 = (x, y) => (y === 5 && x >= 2 && x <= 42) || (y === 20 && x >= 3 && x <= 15) || (x === 42 && y === 4) || (x === 16 && y >= 0 && y <= 35) || (y === 9 && x === 17)
-  || (y >= 33 && x >= 15 && x <= 17) || (y === 18 && x >= 1 && x <= 46) || (x >= 45 && y >= 17 && y <= 19) || (x <= 2 && y >= 17 && y <= 19);
+// 27/11 (lot 7) : même forme que world/map.js, à la taille de la ferme agrandie (72 × 54)
+const VW1 = CFG.W - 1, VH1 = CFG.H - 1, VMID = Math.floor(CFG.H / 2);
+export const VISIT_FARM = { W: CFG.W, H: CFG.H, exits: { N: [[15, 0], [16, 0], [17, 0]], S: [[15, VH1], [16, VH1], [17, VH1]], E: [[VW1, VMID - 1], [VW1, VMID], [VW1, VMID + 1]], W: [[0, VMID - 1], [0, VMID], [0, VMID + 1]] } };
+const vfPath1 = (x, y) => (y === 5 && x >= 2 && x <= 42) || (y === 33 && x >= 5 && x <= 15) || (x === 42 && y === 4) || (x === 16 && y >= 0 && y <= VH1)
+  || (y >= VH1 - 2 && x >= 15 && x <= 17) || (y === VMID && x >= 1 && x <= VW1 - 1) || (x >= VW1 - 2 && y >= VMID - 1 && y <= VMID + 1) || (x <= 2 && y >= VMID - 1 && y <= VMID + 1);
 const vfPath = (x, y) => vfPath1(x, y) || vfPath1(x - 1, y) || vfPath1(x + 1, y) || vfPath1(x, y - 1) || vfPath1(x, y + 1);
 const vfIn = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
 for (let lot = 0; lot < 4; lot++) {
   const { W, H } = VISIT_FARM, m = grid(W, H, 'g'), L = FARM_LINKS[lot];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    if (((x - 11.5) ** 2) / 20.25 + ((y - 24) ** 2) / 9 < 1) m[y][x] = 'w';   // étang
+    if (((x - 11.5) ** 2) / 20.25 + ((y - 37) ** 2) / 9 < 1) m[y][x] = 'w';   // étang
     else if (vfPath(x, y)) m[y][x] = '.';
     if (vfIn(x, y, 2, 1, 6, 4)) m[y][x] = lot === 0 ? 'H' : 'K';      // maison (tas de planches ailleurs que sur la ferme principale)
     if (vfIn(x, y, 10, 1, 13, 4)) m[y][x] = lot === 0 ? 'B' : 'K';    // grange
-    if (vfIn(x, y, 18, 6, 33, 13) && !vfIn(x, y, 19, 7, 32, 12) && !(x === 18 && y === 9)) m[y][x] = 'f';   // enclos
   }
   const ex = []; for (const d of ['N', 'S', 'E', 'W']) if (L[d] != null) ex.push(...VISIT_FARM.exits[d]);
   border(m, ex);
@@ -669,15 +670,12 @@ export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A
 
 export const SCENES = {
   farm: { W: CFG.W, H: CFG.H, doors: [
-    { x: 5, y: 4, to: 'house', spawn: { x: 5.5, y: 7.4 } },
-    { x: 24, y: 7, to: 'coop', spawn: { x: 4.5, y: 5.4 } },
-    { x: 20, y: 7, to: 'pigsty', spawn: { x: 5.5, y: 5.4 } },
-    { x: 28, y: 7, to: 'barn', spawn: { x: 5.5, y: 6.4 } },
+    { x: 5, y: 4, to: 'house', spawn: { x: 5.5, y: 7.4 } },   // 27/11 (lot 7) : les portes des bâtiments placés par le joueur sont gérées dans actions.js (farmBuildingDoor)
     { x: 12, y: 4, to: 'grange', spawn: { x: 5.5, y: 5.2 } },
     { x: 16, y: 0, to: 'edge:N' }, { x: 15, y: 0, to: 'edge:N' }, { x: 17, y: 0, to: 'edge:N' },   // 19/11 : au nord (carrière pour la ferme principale)
-    { x: 16, y: 35, to: 'edge:S' }, { x: 15, y: 35, to: 'edge:S' }, { x: 17, y: 35, to: 'edge:S' },   // Farmwest : au sud des fermes, le rond-point
-    { x: 0, y: 17, to: 'edge:W' }, { x: 0, y: 18, to: 'edge:W' }, { x: 0, y: 19, to: 'edge:W' },   // 19/11 : sorties selon l'emplacement de la ferme (FARM_LINKS)
-    { x: 47, y: 18, to: 'edge:E' }, { x: 47, y: 17, to: 'edge:E' }, { x: 47, y: 19, to: 'edge:E' }   // Farmwest : à l'est des fermes, la forêt
+    ...[15, 16, 17].map(x => ({ x, y: CFG.H - 1, to: 'edge:S' })),   // 27/11 (lot 7) : bords selon la taille de la ferme   // Farmwest : au sud des fermes, le rond-point
+    ...[-1, 0, 1].map(k => ({ x: 0, y: Math.floor(CFG.H / 2) + k, to: 'edge:W' })),   // 19/11 : sorties selon l'emplacement de la ferme (FARM_LINKS)
+    ...[-1, 0, 1].map(k => ({ x: CFG.W - 1, y: Math.floor(CFG.H / 2) + k, to: 'edge:E' }))   // Farmwest : à l'est des fermes, la forêt
   ] },
   // Farmwest (lot 3) : la gare, à l'ouest du centre-ville
   golgolas: { W: 30, H: 20, outdoor: true, doors: [{ x: 14, y: 0, to: 'gare', spawn: { x: 11, y: 11.8 } }, { x: 15, y: 0, to: 'gare', spawn: { x: 11, y: 11.8 } }] },   // lot 13
