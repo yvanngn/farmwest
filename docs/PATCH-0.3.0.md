@@ -135,6 +135,6 @@ Règles pour chaque lot :
 - Grand panneau : onglet « L'année » (4 saisons × 30 jours) : anniversaires (💡 dates), débuts de saison, fêtes, et rendez-vous à soi (S.agenda, 60 au plus) qu'on note et efface ; ils apparaissent aussi dans « À venir ».
 - Diligence : à l'arrêt, le cocher attend à côté (dessin du code) et les chevaux piaffent de temps en temps.
 
-## Lot 13 — Clôture du patch 0.3.0 ☐
+## Lot 13 — Clôture du patch 0.3.0 ☑ (robot : 2 orientations, 24 zones, 960 touchers, 0 erreur ; MANUEL et COMPLETION à jour)
 - Robot (`node tools/robot.mjs`), tests complets, relecture de `docs/MANUEL.md` et `docs/COMPLETION.md`.
 - `node tools/version.mjs minor` → **v0.3.0**, `docs/PATCHS.md` rempli, carnet, push.

@@ -1,6 +1,6 @@
-# Audit de Farmwest — 27/11/2026 (lots 7 à 10 du patch 0.3.0, v0.2.48)
+# Audit de Farmwest — 27/11/2026 (patch 0.3.0 terminé, v0.3.0)
 
-Tests : 444 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, **81 zones**, 0 erreur JavaScript : seul le WebSocket local manque, sans serveur). Simulation : `node tools/simulate.mjs 120 12345` → joueur moyen **niveau 10 au jour 84**, niveau 11 à la fin, 28 567 $ (docs/SIMULATION.md).
+Tests : 450 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, **81 zones**, 0 erreur JavaScript : seul le WebSocket local manque, sans serveur). Simulation : `node tools/simulate.mjs 120 12345` → joueur moyen **niveau 10 au jour 84**, niveau 11 à la fin, 28 567 $ (docs/SIMULATION.md).
 
 ## 1. Corrigé pendant cet audit (27/11)
 - **Toutes les boutiques plantaient** (marché, Michou, saloon, boulangerie… : « x is not defined ») depuis la v0.2.44 : un commentaire avalait `const x = it(k)` dans `shopGrid` (et le `if` de `patternGrid`). Corrigé.
@@ -58,7 +58,7 @@ Tests : 444 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, *
 | **Carte de la région** | fête foraine au mauvais endroit | haute |
 
 ## 7. Priorités proposées
-0. Lot 11 (Farm Ball), puis meubles des pièces de la maison et maison des voisins.
+0. Meubles des pièces de la maison et maison des voisins.
 1. Franck, Rouky, Jojo, troll et sangliers (prompts dans `docs/PROMPTS_GEMINI.md`).
 2. Trancher l'épée (la donner plus tôt ?) et l'énergie ; récompenses des niveaux.
 3. Flux de pierres (carrière) et débouchés de l'étal (plus de caisses à débloquer ?).
