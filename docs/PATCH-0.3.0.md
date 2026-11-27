@@ -84,10 +84,16 @@ Règles pour chaque lot :
 - Troll des bois : un jour pair sur deux au plus, 35 % de chances ; cuir 45 $, défense 70 $, tissu 40 $, chapeau de fourrure 160 $ (+1), manteau de fourrure 240 $ (+2), massue 650 $ (+6), potion de force 120 $ (+8 dégâts, 5 min), coca.
 - Virages arrondis dans la forêt, la carrière et le dédale ; la caverne attend le lot 10.
 
-## Lot 10 — Caverne sombre (gros) ☐
+## Lot 10 — Caverne sombre (gros) ☑
 - [9] Chaque salle est 20 fois plus grande, on s'y promène, on voit les monstres.
 - [9] Chaque salle est tirée au hasard (`g.rnd()`) avec un type : monstres seuls ; monstres + pierre ; pierre + arbres ; monstres + arbres ; monstres + arbres + pierre ; monstres + boss ; boss ; *rare* : gros arbre à casser, gros rocher à casser, labyrinthe avec trésor au bout ; *très rare* : labyrinthe avec monstres et gros trésor.
 - ✅ Probabilités 💡 : monstres 20 % ; monstres + pierre 15 % ; pierre + arbres 12 % ; monstres + arbres 12 % ; monstres + arbres + pierre 12 % ; monstres + boss 8 % ; boss 5 % ; gros arbre 4 % ; gros rocher 4 % ; labyrinthe + trésor 6 % ; labyrinthe + monstres + gros trésor 2 %.
+
+### Fait (lot 10, v0.2.48) — valeurs 💡 à valider
+- Salle 44 × 36 (≈ 20 fois 10 × 8), caméra qui suit ; grand passage sinueux et large de l'ouest à l'est, galeries, culs-de-sac, piliers.
+- Sortie est : nouvelle salle tirée au hasard (profondeur + 1) ; sortie ouest : nouvelle salle moins profonde, la forêt depuis la 1re. L'ancien escalier vers l'étage 2 disparaît.
+- Monstres : 6 à 9 (+1 toutes les 2 profondeurs, 4 au plus) ; slimes au début, cochons dès la 3e salle, marmottes dès la 6e. Boss : **Roi des slimes** 💡 (520 PV, rubis / émeraude, argent).
+- Pierre : 26 cailloux ; arbres : 22 (dont chênes). Arbre géant / rocher géant : 40 coups, 30 bois + 8 chêne ou 25 pierres + 2 pierres précieuses. Labyrinthe : coffre 200-400 $ + 1 pierre précieuse ; maudit : 700-1 000 $ + 3.
 
 ## Lot 11 — Farm Ball : personnages et pouvoirs (gros) ☐
 - [2] Chrono de 3 min, puis prolongation d'1 min en **mort subite** (le premier but gagne), puis fin du match (égalité possible).

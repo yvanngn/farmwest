@@ -117,6 +117,11 @@ export function drawMob(c, e, now) {
     R(-9, -9 + bob, 3, 1, '#5b3a22'); R(-10, -11 + bob, 1, 3, '#5b3a22'); R(-8, -11 + bob, 1, 3, '#5b3a22'); // lance-pierre
     return;
   }
+  if (e.type === 'roi_slime') {   // 27/11 (lot 10) : boss de la caverne, gros slime violet couronné
+    c.save(); c.translate(px, py + 3); c.scale(2.2, 2.2); drawJelly(c, 0, 0, '#9a5ad0', now, e.x, e.hit > 0, 220); c.restore();
+    c.fillStyle = '#f2c832'; c.fillRect(px - 8, py - 30, 16, 5); for (const k of [-8, -2, 4]) c.fillRect(px + k, py - 35, 4, 5); c.fillStyle = '#e04a4a'; c.fillRect(px - 1, py - 29, 2, 2);
+    return;
+  }
   drawJelly(c, px, py + 3, e.type === 'slime_b' ? '#4a8ae0' : '#56c45a', now, e.x, e.hit > 0, e.type === 'slime_b' ? 120 : 180);
 }
 
@@ -180,4 +185,14 @@ export function drawTroll(c, x, y, now) {
   R(-13, -20 + b, 4, 12, '#6f8a52'); R(9, -20 + b, 4, 12, '#6f8a52');                                     // bras
   R(12, -26 + b, 3, 18, '#6a4426'); R(11, -30 + b, 6, 6, '#7a5030');                                     // massue
   R(-16, -6, 10, 5, '#8a5a32'); R(-15, -8, 3, 2, '#d0b070'); R(-11, -8, 2, 2, '#c84a4a');                // étal sur une souche
+}
+
+// 27/11 (lot 10) : arbre géant ou rocher géant (2 × 2 cases) au centre d'une salle rare de la caverne.
+export function drawBigCave(c, b, now) {
+  const x = b.x * T, y = b.y * T, R = (a, bb, w, h, col) => { c.fillStyle = col; c.fillRect(x + a, y + bb, w, h); };
+  c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x - 4, y + 28, 40, 5);
+  if (b.kind === 'rock') { disc(c, x + 16, y + 18, 16, '#3c3843'); disc(c, x + 14, y + 15, 14, '#6a6672'); disc(c, x + 9, y + 9, 5, '#9a96a2'); R(18, 14, 3, 2, '#e05a8a'); R(10, 22, 2, 2, '#7ad0e8'); R(22, 8, 1, 6, '#2e2934'); return; }
+  R(11, 6, 10, 26, '#4a3a30'); R(11, 6, 3, 26, '#6a5444'); R(6, 28, 20, 4, '#3a2c24');   // tronc pâle, racines
+  for (const [a, bb, r] of [[16, -6, 16], [4, 4, 11], [28, 4, 11], [16, -14, 10]]) { disc(c, x + a, y + bb, r, '#2e4a3a'); disc(c, x + a - 2, y + bb - 2, r * .6 | 0, '#4a7a5a'); }
+  if ((now / 500 | 0) % 2) { R(8, -2, 2, 2, '#b8f0c8'); R(24, -8, 2, 2, '#b8f0c8'); }   // lueurs
 }

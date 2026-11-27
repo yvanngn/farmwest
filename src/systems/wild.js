@@ -7,11 +7,14 @@ import { LAYOUTS } from '../world/scenes.js';
 import { add, scatter } from './inventory.js';
 import { damage, useEnergy } from './player.js';
 import { gainXp, toolTier, hasTool } from './skills.js';
-import { ROOMS_X, ROOM_W, ROOM_H, MOBS, ROOM_MOBS, ZROCKS, ZROCK_COUNT, ZROCK_P3, ZROCK_P2, ORES, GATE } from '../data/wild.js';
+import { MOBS, ZROCKS, ORES, GATE } from '../data/wild.js';
+import { newRoom, applyCave, caveMobs, bigAt, chestAt, caveTree, CHEST, BIG_HP, TYPE_NAMES, CW, CH } from './cave.js';
+import { gainPxp, XP } from './level.js';
+import { energyCost as eCost, WOOD_GAIN, hitReady as hr } from '../data/tools.js';
+import { lacks } from './skills.js';
 import { CFG } from '../config.js';
 import { MINING_GAIN, energyCost, hitReady } from '../data/tools.js';
 
-export const roomOf = (x, y) => (Math.floor(y / ROOM_H) * ROOMS_X + Math.floor(x / ROOM_W));
 export const isOpen = S => ADMIN.on || (CFG.CAVE_OPEN && (!!S.wildOpen || CFG.ACCES_TEST));
 
 // TEST : une épée posée devant le portail, à ramasser dès le début.
@@ -53,22 +56,8 @@ export function openWild(g) {
   return true;
 }
 
-// Cailloux de la zone : renouvelés chaque jour, sur des cases libres.
-export function ensureRocks(g) {
-  const S = g.S, day = S.year + '-' + S.season + '-' + S.day;
-  S.wild ||= { day: null, rocks: {} };
-  if (S.wild.day === day) return S.wild.rocks;
-  const L = LAYOUTS.wild, rocks = {};
-  for (let tries = 0, n = 0; n < ZROCK_COUNT && tries < 1500; tries++) {
-    const x = 1 + (g.rnd() * (L[0].length - 2) | 0), y = 1 + (g.rnd() * (L.length - 2) | 0), k = key(x, y);
-    if (L[y][x] !== '.' || rocks[k] || (x < 4 && y < 7)) continue;
-    const v = g.rnd(), t = v < ZROCK_P3 ? 'zrock3' : v < ZROCK_P2 ? 'zrock2' : 'zrock1';
-    rocks[k] = { t, hp: ZROCKS[t].hp }; n++;
-  }
-  S.wild.day = day; S.wild.rocks = rocks;
-  return rocks;
-}
-
+// 27/11 (lot 10) : les cailloux sont posés avec la salle (systems/cave.js, salles « pierre »).
+export const ensureRocks = g => { const S = g.S; if (!S.wild || !S.wild.seed) newRoom(g, 0); return S.wild.rocks; };
 export function hitZRock(g, x, y) {
   const S = g.S, k = key(x, y), o = S.wild && S.wild.rocks[k];
   if (!o) return false;
@@ -93,45 +82,80 @@ export function hitZRock(g, x, y) {
 }
 
 // Entrer dans une salle : ses monstres apparaissent (comme dans Zelda, ils reviennent si on repasse).
-export function spawnRoom(g, room) {
-  g.enemies.length = 0; (g.shots ||= []).length = 0;
-  const rx = room % ROOMS_X, ry = Math.floor(room / ROOMS_X), L = LAYOUTS.wild;
-  for (const type of ROOM_MOBS[room] || []) {
-    for (let tries = 0; tries < 120; tries++) {
-      const x = rx * ROOM_W + 2 + g.rnd() * (ROOM_W - 4), y = ry * ROOM_H + 2 + g.rnd() * (ROOM_H - 4);
-      if (L[y | 0][x | 0] === '.' && !(g.S.wild && g.S.wild.rocks[key(x | 0, y | 0)]) && Math.hypot(x - g.S.x, y - g.S.y) > 3) {
-        g.enemies.push({ type, x, y, hp: MOBS[type].hp, cd: 1, hit: 0, room, t: g.rnd() * 3 }); break;
-      }
-    }
-  }
+// 27/11 (lot 10) : changer de salle (ouest : celle d'avant ou la forêt ; est : une nouvelle, plus profonde).
+export function caveDoor(g, dir) {
+  const S = g.S, n = (S.wild && S.wild.n) || 0;
+  if (dir === 'prev' && n === 0) return 'foret';
+  newRoom(g, dir === 'next' ? n + 1 : n - 1, dir === 'next' ? 'W' : 'E');
+  g.enemies.length = 0; g.caveSeed = null;
+  g.bus.emit('sfx', 'door'); g.bus.emit('toast', `🕳️ ${TYPE_NAMES[S.wild.type]} — profondeur ${S.wild.n + 1}`); g.bus.emit('scene', 'wild');
+  return 'room';
 }
 
-function tryMove(S, e, nx, ny) {
-  if (roomOf(nx, ny) !== e.room) return;
-  if (!isSolid(S, nx | 0, ny | 0)) { e.x = nx; e.y = ny; }
-}
-
-// Boucle de la zone : changement de salle, monstres, tirs, invincibilité du joueur.
+// Boucle de la zone : monstres de la salle (apparus à l'entrée), ils viennent vers le joueur ; au contact, combat.
 export function updateWild(g, dt) {
   const S = g.S, P = g.player;
   P.iframe = Math.max(0, (P.iframe || 0) - dt);   // le clignotement s'arrête partout (même ramené à la ferme)
-  if (S.scene !== 'wild') { if (g.wildRoom != null) { g.wildRoom = null; g.enemies.length = 0; if (g.shots) g.shots.length = 0; } return; }
-  ensureRocks(g);
-  const room = roomOf(S.x, S.y);
-  if (room !== g.wildRoom) { g.wildRoom = room; spawnRoom(g, room); }
+  if (S.scene !== 'wild') { if (g.caveSeed != null) { g.caveSeed = null; g.enemies.length = 0; if (g.shots) g.shots.length = 0; } return; }
+  if (!S.wild || !S.wild.seed) newRoom(g, 0);
+  applyCave(S);
+  if (g.caveSeed !== S.wild.seed) { g.caveSeed = S.wild.seed; g.enemies.length = 0; g.enemies.push(...caveMobs(g)); }
+  for (const o of Object.values(S.wild.trees || {})) if (o.shake > 0) o.shake -= dt;
   if (g.battle) return;   // lot 30a : pendant un combat, la zone est figée
   for (const e of [...g.enemies]) {
     const M = MOBS[e.type]; e.cd -= dt; e.hit -= dt; e.t += dt;
     const dx = S.x - e.x, dy = S.y - e.y, d = Math.hypot(dx, dy) || 1;
-    // 21/11 (lot 30a) : les monstres viennent vers le joueur (les slimes par petits bonds) ; au contact, le combat commence
-    const hop = e.type === 'pig' || Math.sin(e.t * (e.type === 'slime_b' ? 9 : 6)) > 0;
-    if (hop && d > 0.4 && d < 7) tryMove(S, e, e.x + dx / d * dt * M.speed * 1.6, e.y + dy / d * dt * M.speed * 1.6);
-    if (d < 0.6 && !(P.iframe > 0)) {
-      startBattle(g, e, g.enemies.filter(o => o !== e && o.room === e.room && Math.hypot(o.x - S.x, o.y - S.y) < JOIN_R));
+    // les monstres viennent vers le joueur (les slimes par petits bonds) ; le boss garde le centre de son antre
+    const hop = e.type === 'pig' || e.type === 'marmotte' || Math.sin(e.t * (e.type === 'slime_b' ? 9 : 6)) > 0;
+    let vx = 0, vy = 0;
+    if (e.home) { const hd = Math.hypot(e.home.x - e.x, e.home.y - e.y); if (d < 6 && hd < 7) { vx = dx / d; vy = dy / d; } else if (hd > .5) { vx = (e.home.x - e.x) / hd * .5; vy = (e.home.y - e.y) / hd * .5; } }
+    else if (hop && d > 0.4 && d < 7) { vx = dx / d * 1.6; vy = dy / d * 1.6; }
+    const nx = e.x + vx * dt * M.speed, ny = e.y + vy * dt * M.speed;
+    if ((vx || vy) && !isSolid(S, nx | 0, ny | 0)) { e.x = nx; e.y = ny; }
+    if (d < (e.home ? 1 : 0.6) && !(P.iframe > 0)) {
+      startBattle(g, e, g.enemies.filter(o => o !== e && Math.hypot(o.x - S.x, o.y - S.y) < JOIN_R));
       return;
     }
   }
   if (g.shots) g.shots.length = 0;   // plus de tirs dans la zone : le cochon tire pendant le combat
+}
+
+// Arbres de la caverne (salles « arbres ») : comme ceux du dédale.
+export function chopCave(g, x, y) {
+  const S = g.S, o = caveTree(S, x, y); if (!o) return false;
+  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', hasTool(S, 'axe') ? 'Il faut la hache 🪓' : 'Il me faudrait une hache.'); return false; }
+  if (o.t === 'oak') { const w = lacks(S, ['wood', 3]); if (w) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🌳 Un chêne, dur comme la pierre… ' + w); return false; } }
+  if (!hr(g)) return 'wait';
+  const tier = toolTier(S, 'axe'); if (!useEnergy(g, eCost(tier))) return false;
+  o.hp -= tier; o.shake = 0.25; g.bus.emit('swing', 'axe'); gainXp(g, 'wood', WOOD_GAIN.hit); g.bus.emit('objHit', { x, y, t: 'tree', broken: o.hp <= 0 });
+  if (o.hp > 0) { g.bus.emit('sfx', 'chop'); return true; }
+  delete S.wild.trees[key(x, y)]; gainPxp(g, XP.small, 'tree'); gainXp(g, 'wood', WOOD_GAIN.tree); g.bus.emit('sfx', 'break');
+  if (o.t === 'oak') { scatter(g, 'oak_wood', 2 + (g.rnd() * 2 | 0), x, y); } else scatter(g, 'wood', 3 + (g.rnd() * 3 | 0), x, y);
+  return true;
+}
+// Gros arbre ou gros rocher (salles rares) : 40 coups 💡, gros butin.
+export function hitBig(g, x, y) {
+  const S = g.S, b = S.wild && S.wild.big; if (!b || !bigAt(S, x, y)) return false;
+  const tool = b.kind === 'tree' ? 'axe' : 'pick';
+  if (S.sel !== tool) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', b.kind === 'tree' ? '🌳 Un arbre géant… il faut la hache 🪓' : '🪨 Un rocher géant… il faut la pioche ⛏️'); return false; }
+  if (!hr(g)) return 'wait';
+  const tier = toolTier(S, tool); if (!useEnergy(g, eCost(tier))) return false;
+  b.hp -= tier; g.bus.emit('swing', tool); g.bus.emit('sfx', tool === 'axe' ? 'chop' : 'hit'); gainXp(g, tool === 'axe' ? 'wood' : 'mining', 1);
+  if (b.hp > 0) { g.bus.emit('pop', { t: `${Math.max(0, b.hp)}/${BIG_HP}`, x: b.x + 1, y: b.y }); return true; }
+  g.bus.emit('sfx', 'break'); gainPxp(g, XP.small * 4, b.kind);
+  if (b.kind === 'tree') { scatter(g, 'wood', 30, b.x + 1, b.y + 2); scatter(g, 'oak_wood', 8, b.x + 1, b.y + 2); }
+  else { scatter(g, 'stone', 25, b.x + 1, b.y + 2); scatter(g, ORES[g.rnd() * ORES.length | 0], 2, b.x + 1, b.y + 2); }
+  g.bus.emit('toast', b.kind === 'tree' ? '🌳 L’arbre géant s’abat dans un fracas !' : '🪨 Le rocher géant vole en éclats !');
+  S.wild.big = null; return true;
+}
+// Coffre au bout du labyrinthe.
+export function openCaveChest(g, x, y) {
+  const S = g.S, c = S.wild && S.wild.chest; if (!c || !chestAt(S, x, y)) return false;
+  if (c.open) { g.bus.emit('toast', '📦 Le coffre est vide.'); return true; }
+  const R = CHEST[S.wild.type], money = R.money[0] + (g.rnd() * (R.money[1] - R.money[0] + 1) | 0);
+  c.open = true; S.money += money; for (let k = 0; k < R.ore; k++) add(g, ORES[g.rnd() * ORES.length | 0], 1);
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `💰 Trésor : ${money} $ et ${R.ore} pierre${R.ore > 1 ? 's' : ''} précieuse${R.ore > 1 ? 's' : ''} !`); g.bus.emit('inv');
+  return true;
 }
 
 // Récompense d'un monstre vaincu.

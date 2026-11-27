@@ -4,9 +4,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeGame, seq, ramasse } from './helpers.js';
 import { act } from '../src/systems/actions.js';
-import { updateWild, ensureRocks, hitZRock, roomOf, openWild, spawnRoom } from '../src/systems/wild.js';
+import { updateWild, hitZRock, openWild, caveDoor, hitBig, openCaveChest } from '../src/systems/wild.js';
+import { ROOM_TYPES, rollType, caveLayout, newRoom, CW, CH, CMID, has, CHEST } from '../src/systems/cave.js';
+import { LAYOUTS } from '../src/world/scenes.js';
 import { attack } from '../src/systems/combat.js';
-import { ROOM_MOBS, ZROCKS, ZROCK_COUNT, GATE } from '../src/data/wild.js';
+import { ZROCKS, GATE } from '../src/data/wild.js';
 import { fulfillOrder, village } from '../src/systems/market.js';
 import { PROJECTS } from '../src/data/requests.js';
 import { defaultState } from '../src/core/state.js';
@@ -35,20 +37,42 @@ test('25/11 : niveau 5 — lettre du shérif, Jojo donne l’épée et la clé, 
   assert.equal(questProgress(S, 'monstres').cur, 3, 'quête finie en entrant');
 });
 
-test('chaque salle a ses monstres ; ils apparaissent en entrant dans la salle', () => {
+test('lot 10 : salles 20 fois plus grandes, tirées au hasard avec les probabilités choisies, toujours traversables', () => {
+  assert.ok(CW * CH >= 20 * 10 * 8 * 0.95);
+  assert.equal(Math.round(ROOM_TYPES.reduce((a, [, p]) => a + p, 0) * 100), 100);
+  const n = {}, r = rand(3); for (let k = 0; k < 20000; k++) { const t = rollType(r); n[t] = (n[t] || 0) + 1; }
+  for (const [t, p] of ROOM_TYPES) assert.ok(Math.abs(n[t] / 20000 - p) < 0.015, t + ' ' + n[t]);
+  for (const [t] of ROOM_TYPES) for (let seed = 1; seed < 40; seed++) {
+    const { rows, chest } = caveLayout(seed * 7919, t), seen = new Set(['0,' + CMID]), q = ['0,' + CMID];
+    while (q.length) { const [x, y] = q.shift().split(',').map(Number); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + a) + ',' + (y + b); if (!seen.has(k) && rows[y + b] && '.D'.includes(rows[y + b][x + a] || 'T')) { seen.add(k); q.push(k); } } }
+    assert.ok(seen.has((CW - 1) + ',' + CMID), `${t} ${seed} : de l'entrée à la sortie`);
+    if (chest) assert.ok(seen.has(chest.x + ',' + chest.y), `${t} : coffre accessible`);
+  }
+});
+
+test('lot 10 : on voit les monstres de la salle ; sortie est = nouvelle salle plus profonde, ouest de la 1re = forêt', () => {
   const { g, S } = makeGame({ rnd: rand(), state: { wildOpen: true, scene: 'wild', x: 1.6, y: 4.5 } });
   updateWild(g, 0.016);
-  assert.equal(roomOf(S.x, S.y), 0);
-  assert.equal(g.enemies.length, ROOM_MOBS[0].length);
-  S.x = 15; S.y = 4.5; updateWild(g, 0.016);
-  assert.deepEqual(g.enemies.map(e => e.type).sort(), [...ROOM_MOBS[1]].sort());
-  assert.ok(g.enemies.every(e => e.room === 1));
+  assert.equal(S.wild.n, 0); assert.ok(LAYOUTS.wild[0].length === CW);
+  if (has(S.wild.type, 'monstres')) assert.ok(g.enemies.length >= 6);
+  assert.equal(caveDoor(g, 'next'), 'room'); assert.equal(S.wild.n, 1); updateWild(g, 0.016);
+  assert.equal(caveDoor(g, 'prev'), 'room'); assert.equal(S.wild.n, 0); assert.ok(S.x > CW - 3);
+  assert.equal(caveDoor(g, 'prev'), 'foret');
+});
+
+test('lot 10 : rocher géant, coffre du labyrinthe', () => {
+  const { g, S } = makeGame({ rnd: rand(), state: { wildOpen: true, scene: 'wild', sel: 'pick', tools: { pick: 5 }, inv: {}, money: 0 } });
+  newRoom(g, 0); S.wild.type = 'gros_rocher'; S.wild.big = { kind: 'rock', x: 20, y: 15, hp: 10 };
+  for (let k = 0; k < 10 && S.wild.big; k++) { g.lastHit = -1e9; g.hitT = 0; hitBig(g, 20, 15); }
+  assert.equal(S.wild.big, null);
+  S.wild.type = 'labyrinthe'; S.wild.chest = { x: 5, y: 5, open: false };
+  assert.ok(openCaveChest(g, 5, 5)); assert.ok(S.money >= CHEST.labyrinthe.money[0]); assert.ok(S.wild.chest.open);
 });
 
 test('lot 30a : toucher un monstre de la caverne lance le combat (avec ses voisins de salle)', () => {
   const { g, S } = makeGame({ rnd: rand(), state: { wildOpen: true, scene: 'wild', x: 25, y: 4.5, hp: 100 } });
-  g.wildRoom = 2; g.enemies.length = 0; g.player.iframe = 0;
-  g.enemies.push({ type: 'pig', x: 25.3, y: 4.5, hp: 90, cd: 0, hit: 0, room: 2, t: 0 }, { type: 'slime_v', x: 27, y: 4.5, hp: 60, cd: 0, hit: 0, room: 2, t: 0 });
+  updateWild(g, 0.016); S.x = 25; S.y = 4.5; g.enemies.length = 0; g.player.iframe = 0;
+  g.enemies.push({ type: 'pig', x: 25.3, y: 4.5, hp: 90, cd: 0, hit: 0, t: 0 }, { type: 'slime_v', x: 27, y: 4.5, hp: 60, cd: 0, hit: 0, t: 0 });
   updateWild(g, 0.016);
   assert.ok(g.battle); assert.equal(g.battle.foes.length, 2); assert.equal(S.hp, 100, 'pas de dégâts hors combat');
 });
@@ -61,14 +85,6 @@ test('lot 30a : vaincre un slime bleu donne de la gelée, un cochon de l’argen
   g.battle.turn = true; heroAct(g, { act: 'attack', target: 0 });
   g.battle.turn = true; heroAct(g, { act: 'attack', target: 0 });
   assert.equal(g.battle.over, 'win'); assert.equal(S.inv.slime, 1); assert.equal(S.money, 10); assert.equal(g.enemies.length, 0);
-});
-
-test('cailloux : 3 types (le 2 rare, le 3 plus rare), renouvelés chaque jour', () => {
-  const { g, S } = makeGame({ rnd: rand(9) });
-  let n = { zrock1: 0, zrock2: 0, zrock3: 0 };
-  for (let d = 1; d <= 40; d++) { S.day = d; for (const o of Object.values(ensureRocks(g))) n[o.t]++; }
-  assert.equal(Object.values(ensureRocks(g)).length, ZROCK_COUNT);
-  assert.ok(n.zrock1 > n.zrock2 && n.zrock2 > n.zrock3 && n.zrock3 > 0, JSON.stringify(n));
 });
 
 test('minerais : rubis ou émeraude, plus souvent sur les gros cailloux', () => {
@@ -111,22 +127,10 @@ test('lot 30a : après une fuite, un court répit (on ne retombe pas tout de sui
   assert.ok(g.player.iframe > 0); updateWild(g, 0.016); assert.equal(g.battle, null);
 });
 
-test('caverne sombre : 15 salles, sortie dès l’arrivée, escalier vers l’étage 2 (bloqué)', async () => {
-  const { LAYOUTS, SCENES } = await import('../src/world/scenes.js');
-  const { ROOMS_X, ROOMS_Y } = await import('../src/data/wild.js');
-  const L = LAYOUTS.wild;
-  assert.equal(ROOMS_X * ROOMS_Y, 15); assert.equal(ROOM_MOBS.length, 15);
-  assert.equal(L[0].length, 50); assert.equal(L.length, 24);
-  assert.equal(SCENES.wild.dark, true, 'il fait sombre');
-  assert.equal(L[4][0], 'D', 'la sortie est juste à côté de l’arrivée');
-  const { g, S } = makeGame({ state: { wildOpen: true, scene: 'wild', x: 44.5, y: 21 } });
-  let sx, sy; L.forEach((r, y) => { const x = r.indexOf('S'); if (x >= 0) { sx = x; sy = y; } });
-  assert.equal(act(g, sx, sy), 'stairs');
-  // toutes les salles sont reliées (on peut se balader partout)
-  const seen = new Set(['1,4']), q = [[1, 4]];
-  while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + a, ny = y + b, k = nx + ',' + ny; if (!seen.has(k) && L[ny] && '.S'.includes(L[ny][nx] || 'T')) { seen.add(k); q.push([nx, ny]); } } }
-  const rooms = new Set([...seen].map(k => { const [x, y] = k.split(',').map(Number); return roomOf(x, y); }));
-  assert.equal(rooms.size, 15);
+test('caverne sombre : il fait sombre, sortie juste à l’arrivée', async () => {
+  const { SCENES } = await import('../src/world/scenes.js');
+  assert.equal(SCENES.wild.dark, true);
+  assert.ok(SCENES.wild.doors.some(d => d.x === 0 && d.y === CMID && d.to === 'wild:prev'));
 });
 
 test('pour l’instant : caverne fermée, pas d’épée', async () => {

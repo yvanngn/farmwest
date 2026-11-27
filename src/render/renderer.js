@@ -17,7 +17,7 @@ import { disc } from './pixel.js';
 import { getZoom, zoomScale, getEco } from '../ui/settingsPanel.js';
 import { QUARTIER, PARC_B } from '../world/scenes.js';
 // Caverne : la lumière du jour entre par la sortie ; quelques cristaux luisent.
-const CAVE_LIGHTS = [{ x: 8, y: 72, r: 60 }, { x: 25 * 16, y: 12 * 16, r: 18 }, { x: 44 * 16, y: 20 * 16, r: 18 }];
+const CAVE_LIGHTS = [{ x: 8, y: 18 * 16, r: 60 }, { x: 43 * 16 + 8, y: 18 * 16, r: 60 }, { x: 22 * 16, y: 18 * 16, r: 26 }];   // 27/11 (lot 10) : les deux sorties et le centre de la salle
 import { toolTier, lacks } from '../systems/skills.js';
 import { MIN_PICK, NEED } from '../data/tools.js';
 // Rendu : caméra, culling, tri en profondeur, eau animée, lumière dynamique,
@@ -188,7 +188,8 @@ import { bynouPos } from '../systems/bynou.js';
 import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
-import { buildWild, drawMob, drawZRock, drawShroom, drawForestTree, drawCritter, drawTroll } from './wild.js';
+import { applyCave, caveKey } from '../systems/cave.js';
+import { buildWild, drawBigCave, drawMob, drawZRock, drawShroom, drawForestTree, drawCritter, drawTroll } from './wild.js';
 import { MUSHROOMS } from '../data/items.js';
 import { LAYOUTS, FOREST_CHEST, syncForest, forestKey } from '../world/scenes.js';
 import { toolIcon, drawToolPix, heroSheetName } from './sprites.js';
@@ -424,7 +425,7 @@ let swing = null;
     if (cacheSeason !== S.season || cacheScene !== scene || (scene === 'foret' && cacheForest !== forestKey)) {   // lot 11 : nouveau labyrinthe
       cacheForest = forestKey;
       SIGN_SINK.list = [];
-      cache = outside ? farmGround() : scene === 'wild' ? (interiors['wild' + S.season] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
+      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
       if (!cache.__signs) cache.__signs = SIGN_SINK.list; SIGN_SINK.list = null;   // enseignes de ce décor
       if (cacheSeason !== S.season) initWeather();
       cacheSeason = S.season; cacheScene = scene;
@@ -513,6 +514,9 @@ let swing = null;
     }
     if (scene === 'wild') {
       for (const e of g.enemies) list.push({ z: e.y, d: () => drawMob(ctx, e, now) });
+      for (const k in (S.wild && S.wild.trees) || {}) { const [x, y] = k.split(',').map(Number), o = S.wild.trees[k]; list.push({ z: y + .9, d: () => drawTree(ctx, x, y, { k: o.k, g: 3, shake: o.shake }, 3, now) }); }   // 27/11 (lot 10) : arbres pâles de la caverne
+      if (S.wild && S.wild.chest) { const c = S.wild.chest; list.push({ z: c.y + .8, d: () => { drawChest(ctx, c.x, c.y); if (!c.open) { ctx.fillStyle = 'rgba(255,230,140,' + (.25 + .15 * Math.sin(now / 300)) + ')'; ctx.fillRect(c.x * T, c.y * T + 2, 16, 12); } } }); }
+      if (S.wild && S.wild.big && S.wild.big.hp > 0) { const b = S.wild.big; list.push({ z: b.y + 1.9, d: () => drawBigCave(ctx, b, now) }); }
       for (const k in (S.wild && S.wild.rocks) || {}) { const [x, y] = k.split(',').map(Number), o = S.wild.rocks[k]; list.push({ z: y + .9, d: () => drawZRock(ctx, x, y, o) }); }
       for (const s2 of g.shots || []) list.push({ z: s2.y, d: () => { ctx.fillStyle = '#3a2020'; ctx.fillRect(Math.round(s2.x * T) - 2, Math.round(s2.y * T) - 2, 4, 4); ctx.fillStyle = '#e0a060'; ctx.fillRect(Math.round(s2.x * T) - 1, Math.round(s2.y * T) - 1, 2, 2); } });
     }

@@ -86,6 +86,7 @@ export function isSolid(S, x, y) {
   if ((S.scene || 'farm') === 'farm' && (BUSH_SET.has(x + ',' + y) || (S.fires || []).some(f => f.x === x && f.y === y) || (S.chests || []).some(c => c.x === x && c.y === y))) return true;   // buissons, feux, coffres
   if (S.scene === 'manu_cache' && x === 3 && y === 3 && !(S.cachette && S.cachette.taken)) return true;   // 25/11 : le coffre en or
   if (S.scene === 'wild' && S.wild && S.wild.rocks && S.wild.rocks[x + ',' + y]) return true;
+  if (S.scene === 'wild' && S.wild && ((S.wild.trees && S.wild.trees[x + ',' + y]) || (S.wild.chest && S.wild.chest.x === x && S.wild.chest.y === y) || (S.wild.big && S.wild.big.hp > 0 && x >= S.wild.big.x && x <= S.wild.big.x + 1 && y >= S.wild.big.y && y <= S.wild.big.y + 1))) return true;   // 27/11 (lot 10)
   if (S.scene === 'dedale' && S.dedale && S.dedale.trees && S.dedale.trees[x + ',' + y]) return true;   // lot 30b : arbres du dédale profond
   if (S.scene === 'foret') syncForest(S);   // lot 11 : labyrinthe de la saison
   if (S.scene === 'foret' && x === FOREST_CHEST.x && y === FOREST_CHEST.y) return true;   // lot 8 : le coffre du labyrinthe

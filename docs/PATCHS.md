@@ -40,6 +40,9 @@ Plan : `docs/PATCH-0.3.0.md`.
 - Harry tape vraiment au marteau sur le chantier du poulailler.
 - Les pastilles montrent ce qui est nouveau (❗ pour une quête, l'icône de la rubrique pour le menu) ; dans le menu, ce qui est nouveau brille jusqu'à ce qu'on l'ouvre.
 
+### Lot 10
+- **La caverne sombre change à chaque visite** : des salles immenses, tirées au hasard, où l'on voit les monstres de loin. Certaines cachent des arbres ou des cailloux, un arbre ou un rocher géant, un boss — le Roi des slimes — ou un labyrinthe avec un trésor au bout. Plus on va vers l'est, plus c'est profond… et dangereux.
+
 ### Lots 8 et 9
 - **Ta maison grandit** : au marteau devant la maison, agrandis-la niveau par niveau et choisis la forme de chaque nouvelle pièce. Un étage au niveau 5, une cave au niveau 10.
 - **Le gros arbre** qui barre la forêt est bien plus grand : plus moyen de passer à côté.

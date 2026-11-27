@@ -39,7 +39,7 @@ export function createHud(g, controls) {
         for (const id of ['hud', 'vitals', 'topbtns']) { const el = document.getElementById(id); if (!el) continue; const r = el.getBoundingClientRect(), m = 18;
           el.classList.toggle('voile', !!h && r.width > 0 && h.x + h.w > r.left - m && h.x - h.w < r.right + m && h.top < r.bottom + m && h.y > r.top - m); } }
       $('#hName').textContent = S.name; $('#hMoney').textContent = S.money;
-      const where = { house: ' · 🏠', coop: ' · 🐔', pigsty: ' · 🐷', barn: ' · 🐑', luna: ' · 🏡', franck: ' · 🏚️', grange: ' · 🕳️', wild: ' · 🕳️ Caverne (étage 1)', foret: ' · 🌲', town: ' · 🏙️', quartier: ' · 🏘️', montagne: ' · 🏔️', plage: ' · 🎣', parc: ' · 🎡' }[S.scene] || '';
+      const where = { house: ' · 🏠', coop: ' · 🐔', pigsty: ' · 🐷', barn: ' · 🐑', luna: ' · 🏡', franck: ' · 🏚️', grange: ' · 🕳️', wild: ' · 🕳️ Caverne (salle ' + (((S.wild && S.wild.n) || 0) + 1) + ')', gforet: ' · 🌳', foret: ' · 🌲', town: ' · 🏙️', quartier: ' · 🏘️', montagne: ' · 🏔️', plage: ' · 🎣', parc: ' · 🎡' }[S.scene] || '';
       $('#hTime').textContent = `${weekdayName(S)} ${S.day} · ${SEASONS[S.season]}, an ${S.year || 1} · ${fmtTime(S.minute)} · ${WEATHER_LABELS[S.weather].split(' ')[0]}${where}`;
       { const b = xpBar(S); $('#hLvl').textContent = 'Niv. ' + b.level; $('#hXp').style.width = Math.round(b.p * 100) + '%'; $('#hXpRow').title = b.need ? `Expérience : ${b.cur} / ${b.need} vers le niveau ${b.level + 1}` : 'Niveau maximum';
         $('#vLvl').textContent = b.level; $('#vXp').style.width = Math.round(b.p * 100) + '%'; $('#vXpRow').title = $('#hXpRow').title; }   // lot 8 : barre d'XP fine + niveau

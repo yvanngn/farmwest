@@ -378,30 +378,10 @@ LAYOUTS.quartier = (() => {
   for (const [x, y] of [[3, 11], [15, 11], [31, 6], [38, 11], [36, 20], [24, 22], [30, 25], [20, 26]]) if (m[y][x] === 'g') m[y][x] = 'T';
   return m.map(r => r.join(''));
 })();
-// Caverne sombre, étage 1 : 5 × 3 salles de 10 × 8 séparées par des parois (T), passages de 2 cases,
-// piliers rocheux (#), sortie D juste à l'arrivée, escalier S vers l'étage suivant (bloqué pour l'instant).
-export const CAVE = { RX: 5, RY: 3, RW: 10, RH: 8 };
-function buildWild() {
-  const { RX, RY, RW, RH } = CAVE, W = RW * RX, H = RH * RY;
-  const m = Array.from({ length: H }, () => Array(W).fill('.'));
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const lx = x % RW, ly = y % RH;
-    if (lx === 0 || lx === RW - 1 || ly === 0 || ly === RH - 1) m[y][x] = 'T';
-  }
-  // passages entre salles voisines (certains fermés, pour faire un vrai labyrinthe)
-  const shut = new Set(['h1,0', 'h3,1', 'v2,0', 'h0,2', 'v4,1']);
-  for (let ry = 0; ry < RY; ry++) for (let rx = 0; rx < RX - 1; rx++) if (!shut.has(`h${rx},${ry}`)) for (const dy of [3, 4]) { m[ry * RH + dy][rx * RW + RW - 1] = '.'; m[ry * RH + dy][(rx + 1) * RW] = '.'; }
-  for (let ry = 0; ry < RY - 1; ry++) for (let rx = 0; rx < RX; rx++) if (!shut.has(`v${rx},${ry}`)) for (const dx of [4, 5]) { m[ry * RH + RH - 1][rx * RW + dx] = '.'; m[(ry + 1) * RH][rx * RW + dx] = '.'; }
-  m[4][0] = 'D'; // sortie, juste à l'arrivée
-  // piliers rocheux : quelques-uns par salle, à des places fixes (jamais devant un passage)
-  for (let ry = 0; ry < RY; ry++) for (let rx = 0; rx < RX; rx++) {
-    const k = rx * 7 + ry * 11;
-    for (const [lx, ly] of [[2 + k % 3, 2], [6 + (k >> 1) % 2, 5], [3, 5 + k % 2]]) if ((k + lx) % 3 && !(rx === 0 && ry === 0 && lx < 4)) m[ry * RH + ly][rx * RW + lx] = '#';
-  }
-  m[(RY - 1) * RH + 4][(RX - 1) * RW + 5] = 'S'; // escalier vers l'étage 2 (plus tard)
-  return m.map(r => r.join(''));
-}
-LAYOUTS.wild = buildWild();
+// 27/11 (lot 10) : caverne sombre — chaque salle (44 × 36) est tirée au hasard à l'entrée (systems/cave.js) ; ici, une salle
+// vide en attendant. Sorties : ouest (salle d'avant, ou la forêt) et est (salle suivante), rangées 17 et 18.
+export const CAVE = { W: 44, H: 36, MID: 18 };
+LAYOUTS.wild = Array.from({ length: CAVE.H }, (_, y) => Array.from({ length: CAVE.W }, (_, x) => (y === CAVE.MID - 1 || y === CAVE.MID) && (x === 0 || x === CAVE.W - 1) ? 'D' : ((x < 2 || x > CAVE.W - 3) && y !== CAVE.MID - 1 && y !== CAVE.MID) || y < 2 || y > CAVE.H - 3 ? 'T' : '.').join(''));
 // Forêt à côté de la ferme (ouest) : grands arbres (T), clairières, sortie D vers la ferme.
 // Lot 8 : la forêt devient un labyrinthe (murs d'arbres T et de gros cailloux #), entrée à l'ouest (0,9),
 // sortie vers la caverne à l'est (29,9), trouée secrète en haut (27,0) et un coffre au bout du labyrinthe.
@@ -719,8 +699,8 @@ export const SCENES = {
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 8.9 } }] },
   // Forêt : à l'est du centre-ville ; au-delà (est), la zone de la Caverne sombre (fermée pour l'instant).
   parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
-  foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'lot', lot: 0, dir: 'W' }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.6, y: 4.5 } }] },
-  wild: { W: 50, H: 24, dark: true, cave: true, rooms: { w: 10, h: 8 }, doors: [{ x: 0, y: 4, to: 'foret', spawn: { x: 28.2, y: 9.6 } }] },
+  foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'lot', lot: 0, dir: 'W' }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },
+  wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]) },   // 27/11 (lot 10) : salles tirées au hasard
   grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 12.5, y: 5.6 } }] },
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
