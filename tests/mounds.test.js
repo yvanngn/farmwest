@@ -28,6 +28,6 @@ test('lot 12 : creuser un tas à la pelle (pas sans pelle) ; il disparaît jusqu
   const [x, y] = first(ensureMounds(S, 'foret'));
   assert.equal(act(g, x, y), 'noshovel'); assert.ok(toasts().some(t => t.includes('pelle')));
   S.tools.shovel = 1; S.sel = 'shovel';
-  assert.equal(act(g, x, y), 'dig'); assert.equal(S.inv.bone, 1, 'un os (tirage à 0,9)'); assert.equal(moundAt(S, 'foret', x, y), false);
+  assert.equal(act(g, x, y), 'dig'); assert.equal((S.drops || []).filter(d => d.id === 'bone').reduce((a, d) => a + d.n, 0), 1, 'un os (tirage à 0,9), sorti du trou en sautant (27/11)'); assert.equal(S.inv.bone, undefined, 'pas directement dans le sac'); assert.equal(moundAt(S, 'foret', x, y), false);
   assert.equal(digMound(g, x, y), null, 'plus rien à creuser ici aujourd’hui');
 });

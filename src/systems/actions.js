@@ -131,9 +131,11 @@ export function autoTool(g, tx, ty) {
     if (isPlot(tx, ty) && !isTilled(S, tx, ty) && !p) return 'shovel';
   }
   if (hasTool(S, 'rod') && zoneAt(S, tx, ty)) return 'rod';
+  { const N = natureAt(S, sc); if (N && N.flowers && N.flowers[k]) return 'knife'; }   // 27/11 (lot 2, [23] [31]) : fleur ou champignon → le couteau
+  if (sc === 'foret' && S.foret && S.foret.shrooms && S.foret.shrooms[k]) return 'knife';
   return null;
 }
-export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'hand'];
+export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'knife', 'hand'];
 // 25/11 : chez un voisin, l'action se joue sur SA ferme (farmview.js : withView)
 export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
 function actHere(g, tx, ty) {

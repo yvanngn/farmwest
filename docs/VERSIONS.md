@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.40** — 2026-11-27 13:17 — Lot 2 du patch 0.3.0
 - **0.2.39** — 2026-11-27 13:10 — Lot 1 du patch 0.3.0
 - **0.2.38** — 2026-11-27 12:52 — Lot 0 du patch 0.3.0 ; profil du vagabond et de la mécano
 - **0.2.37** — 2026-11-27 12:24 — Héroïne 2 « la mécano » au choix ; hache et pioche du vagabond

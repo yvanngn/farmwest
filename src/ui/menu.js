@@ -266,8 +266,10 @@ export function createMenu(g, opts) {
   };
   function render() {
     const gid = groupOf(tab), dots = opts.dots ? opts.dots() : {};
-    $('#tabs').innerHTML = `<div class="m-seg">${GROUPS.filter(G => tilesOf(g.S, G.id).length).map(G => `<button data-g="${G.id}" class="${G.id === gid ? 'on' : ''}">${G.n}</button>`).join('')}</div>`
-      + `<div class="m-tiles">${tilesOf(g.S, gid).map(([k, i, n]) => `<button data-t="${k}" class="m-tile${k === tab ? ' on' : ''}"><big>${i}</big>${n}${k === 'quests' && dots.quests ? '<i class="m-dot"></i>' : ''}</button>`).join('')}</div>`;
+    $('#tabs').innerHTML = `<div class="m-seg">${GROUPS.filter(G => tilesOf(g.S, G.id).length).map(G => { const nw = tilesOf(g.S, G.id).some(([k]) => (k === 'quests' && dots.quests) || (dots.tiles || []).includes(k));
+      return `<button data-g="${G.id}" class="${G.id === gid ? 'on' : ''}${nw ? ' m-new' : ''}">${G.n}${nw ? '<i class="m-dot">✨</i>' : ''}</button>`; }).join('')}</div>`
+      + `<div class="m-tiles">${tilesOf(g.S, gid).map(([k, i, n]) => { const nw = (k === 'quests' && dots.quests) || (dots.tiles || []).includes(k);   // 27/11 (lot 2, [14]) : ce qui est nouveau est mis en évidence
+        return `<button data-t="${k}" class="m-tile${k === tab ? ' on' : ''}${nw ? ' m-new' : ''}"><big>${i}</big>${n}${nw ? '<i class="m-dot">✨</i>' : ''}</button>`; }).join('')}</div>`;
     const G = g.S.game, code = G && G.mode === 'multi' && G.code && !$('#tabs').hidden && gid === 'partie' ? `<p class="info code-partie">👥 Code pour rejoindre la partie : <b>${esc(G.code)}</b></p>` : '';
     const xb = xpBar(g.S), prof = !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
     $('#tabBody').innerHTML = prof + code + views[tab](g.S);
@@ -283,7 +285,7 @@ export function createMenu(g, opts) {
     if (t === 'reglages') { close(); g.bus.emit('open', 'settings'); return; }
     if (t === 'carte') { close(); g.bus.emit('openMap'); return; }
     tab = t; if (['journal', 'quests', 'social', 'histoire'].includes(t)) setJournalTab(g.S, t);
-    if (t === 'quests' && opts.seenQuests) opts.seenQuests();
+    if (opts.seenTile) opts.seenTile(t);   // 27/11 (lot 2, [14]) : la tuile ouverte n'est plus « nouvelle »
     render();
   }
   $('#tabBody').addEventListener('click', e => {
@@ -301,7 +303,7 @@ export function createMenu(g, opts) {
   function open(t, seul) {
     jmode = false; if (t) tab = t; else if (tab in TITLES || tab === 'carte' || tab === 'reglages') tab = 'sac';
     $('#tabs').hidden = !!seul; $('#ovBag').classList.toggle('seul', !!seul); $('#menuTitle').textContent = seul ? (TITLES[t] || '🏪') : '☰ Menu';
-    if (tab === 'quests' && opts.seenQuests) opts.seenQuests(); if (!seul && opts.seenMenu) opts.seenMenu();
+    if (opts.seenTile && (!seul || tab === 'quests')) opts.seenTile(tab);
     $('#ovBag').classList.add('on'); render();
   }
   return { openJournal, open };
