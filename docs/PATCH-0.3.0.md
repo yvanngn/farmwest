@@ -1,0 +1,98 @@
+# Patch 0.3.0 — plan par lots
+
+Liste de l'utilisateur du 27/11 (n° entre crochets = ligne de sa liste). **Un lot par séance, dans l'ordre.**
+Pour lancer un lot : « Farmwest : fais le lot N du patch 0.3.0 (docs/PATCH-0.3.0.md) ».
+
+Règles pour chaque lot :
+- Lire CLAUDE.md, la dernière séance de `docs/CARNET.md`, puis **seulement** la section du lot ci-dessous.
+- Poser d'abord les questions ❓ du lot (s'il y en a), puis coder. Un test par correction (test du système concerné uniquement).
+- Fin de lot : cocher ici (☐ → ☑), une ligne dans le carnet, `node tools/version.mjs "Lot N du patch 0.3.0"` (**patch +1**, pas de mineure), `node tools/build-index.mjs`, commit, push.
+- **Dernier lot uniquement** : `node tools/version.mjs minor` → **v0.3.0**, puis remplir `docs/PATCHS.md`.
+- Économie (docs/OPTIMISATION-MODELES.md) : un agent `Explore`/`haiku` pour les recherches larges (lot 0, inventaires).
+
+---
+
+## Lot 0 — Structure des patchs (petit) ☐
+- [33] Créer `docs/PATCHS.md` : une section par patch (0.3.0, puis les suivants) qui résume les nouveautés pour les joueurs. Une ligne dans CLAUDE.md : « chaque patch a son plan `docs/PATCH-x.y.z.md` et son résumé dans `docs/PATCHS.md` ».
+- [6] **Inventaire à remettre à l'utilisateur** (sans coder) : les comptoirs encore vides et les habitants sans travail (src/data/npcs.js, les comptoirs et les boutiques). Lui envoyer la liste, il décide.
+
+## Lot 1 — Bugs rapides (solo) ☐
+- [5] Bug quand on achète un patron à Harry : reproduire avec un test, corriger.
+- [10] Sprite de Simplet cassé.
+- [11] Luna, Jojo et Igor de profil : la jambe paraît levée sur l'image « debout » → corriger la colonne debout (`tools/stand-frames.py`), vérifier à l'écran.
+- [24] En coupant un arbre de la forêt, on voit le message « un grand arbre de la forêt, je pourrai la couper » : ce message ne doit venir que du gros arbre qui bloque.
+- [16] Déployer la tente depuis l'icône de la barre du bas ne marche pas en solo (test). Rappel : seulement près de la cabane, sinon un message le dit.
+- [26] Cacher le menu poisson tant qu'on n'a pas la canne à pêche.
+- [15] Les premiers objets ramassés se rangent d'office dans la barre du bas jusqu'à la remplir.
+- [21] Une nuit de sommeil normale rend toute la vie et toute l'énergie (test). Penser à `tools/simulate.mjs`.
+
+## Lot 2 — Ciblage, outils et gestes (structurant) ☐
+- [23] On cible **l'élément devant le personnage** (dans sa direction), pas celui autour de lui. L'icône et l'outil affichés sont ceux de cet élément ; le bon geste est joué. Tests : deux éléments proches (trou et rocher, arbre et fleur), le bon outil à chaque fois. Le bug actuel : en forêt, face à un trou, on voit la pioche et on pioche.
+- [23] Les trous : les objets en sortent en sautant, comme le bois et la pierre.
+- [31] Couteau : animation pour cueillir fleurs et champignons.
+- [20] Refaire entièrement l'animation des PNJ au marteau (on voit un marteau bouger derrière le PNJ).
+- [14] Bouton d'action : quand il porte une pastille de notification, il faut savoir quoi regarder → la pastille montre l'icône de la chose concernée (ou une flèche vers elle), sinon pas de pastille.
+- ❓ Liste des pastilles actuelles à revoir avec l'utilisateur.
+
+## Lot 3 — Interface et menus (solo) ☐
+- [7] La fenêtre d'achat aux comptoirs est simple : pas le menu du jeu par-dessus.
+- [8] Menu → 📊 Statistiques : temps de jeu, récoltes (par culture), objets du musée trouvés, bois, pierre, nombre de fois que chaque objet a été fabriqué, poissons pêchés (par espèce), kilomètres parcourus, plus : monstres battus, argent gagné et dépensé, jours passés, cadeaux offerts, matchs de Farm Ball gagnés / perdus, nuits dormies. Tout dans `S.stats` (valeur par défaut dans `defaultState()`), compté par des événements du bus.
+- [32] Recettes : icône **grimoire**, qu'on feuillette comme un livre. Une catégorie par marque-page (cuisine, forge, menuiserie…), qui apparaît seulement quand on a appris une première recette du métier. Vide au début, sans marque-page.
+- [27] Chaque cœur gagné avec un habitant débloque un bout de sa bio (fiche de l'habitant). ❓ Bios à écrire : Claude propose, l'utilisateur valide (passent par `DIALOGUES_NOUVELLES.md`).
+
+## Lot 4 — Comptoirs, horaires et emplois du temps ☐
+- [4] Un habitant à son comptoir ne peut être nulle part ailleurs (test sur toute la journée).
+- [4] On n'achète à un comptoir que si l'employé est derrière, aux heures d'ouverture (en général 9 h – 18 h). Sinon : « Fermé, reviens entre 9 h et 18 h » (ou « X n'est pas là »).
+- [6] Appliquer les choix de l'utilisateur sur les comptoirs vides et les habitants sans travail (inventaire du lot 0).
+- [13] Les chevaux des ranchs se déplacent naturellement (marche, arrêt pour brouter, demi-tour, jamais dans une clôture).
+
+## Lot 5 — Multijoueur : voir les autres comme soi ☐
+- [1] Ne plus afficher le nom de l'autre joueur au-dessus de sa tête.
+- [1] Animation de course (pour soi et pour les autres) : cycle de marche plus rapide et plus marqué quand on court.
+- [1] L'autre joueur qui entre dans une zone apparaît à sa place (pas de glissade depuis son ancienne position) : quand la zone change, on place directement, sans lissage.
+- [1] On voit les gestes des autres (pioche, hache, arrosoir, couteau…) : le geste part avec la position (Broadcast), pas de base.
+- [1] Objets par terre visibles par tous ; le premier qui ramasse l'a (le serveur tranche, l'objet disparaît chez tout le monde). Test avec un faux serveur, et test serveur dans `server/test/`.
+- [1] Chantiers (planches, bâtiments à réparer, comme la cabane) : afficher ce qu'il faut en tout, ce qu'il reste à mettre et ce qu'on a sur soi, pour chaque matériau, en solo comme en multi.
+
+## Lot 6 — Personnalisation ☐
+- [1] La couleur des yeux est indépendante de la couleur des cheveux (masque des yeux à part, ou yeux exclus du masque des cheveux) ; test : changer les cheveux ne change pas un pixel des yeux, et inversement.
+
+## Lot 7 — Fermes plus grandes (structurant, ❓ d'abord) ☐
+- [19] Doubler la taille des fermes. Plus d'enclos imposés au départ : on place soi-même poulailler, porcherie, écurie, etc. (mode placement, comme les meubles).
+- [1] Toutes les fermes ont de l'herbe (sol pré-rendu).
+- [17] Labourer : un mode « labour » où l'on glisse le doigt sur la ferme pour tracer ses carrés de terre (comme dans Hay Day), à la place du bouton d'action automatique.
+- ❓ Que deviennent les fermes existantes (migration de `S`, ou remise à zéro de toutes les parties) ? Taille exacte ? Prix des bâtiments à placer ?
+
+## Lot 8 — Maison qui grandit ☐
+- [18] Une fois la cabane agrandie : on choisit la forme de ses pièces (plan au sol simple, cases). Une fois fini : un étage, puis au niveau suivant une cave.
+- ❓ Coûts et niveaux de chaque étape.
+
+## Lot 9 — Forêt et chemins (gros) ☐
+- [22] L'arbre qui bloque la forêt est bien plus grand et ferme vraiment le passage.
+- [25] Première salle de la forêt : à droite la caverne, en haut un gros arbre à abattre → la grande forêt.
+- [25] Grande forêt : plusieurs bois avec clairières, animaux à voir, plusieurs sortes d'arbres, sangliers qui attaquent (et donnent des composants), un boss qui laisse des équipements.
+- [25] Troll des bois (rare, au plus une fois tous les 2 jours de jeu) : vend composants, vêtements, une arme, une potion de force, du coca.
+- [23] Chemins plus larges et moins anguleux : virages, culs-de-sac, variations, en forêt, à la carrière et dans la caverne.
+
+## Lot 10 — Caverne sombre (gros) ☐
+- [9] Chaque salle est 20 fois plus grande, on s'y promène, on voit les monstres.
+- [9] Chaque salle est tirée au hasard (`g.rnd()`) avec un type : monstres seuls ; monstres + pierre ; pierre + arbres ; monstres + arbres ; monstres + arbres + pierre ; monstres + boss ; boss ; *rare* : gros arbre à casser, gros rocher à casser, labyrinthe avec trésor au bout ; *très rare* : labyrinthe avec monstres et gros trésor.
+- ❓ Probabilités de chaque type 💡.
+
+## Lot 11 — Farm Ball : personnages et pouvoirs (gros, ❓ d'abord) ☐
+- [2] Chrono de 3 min, puis prolongation d'1 min en **mort subite** (le premier but gagne), puis fin du match (égalité possible).
+- [2][3] Au début du match, on choisit son personnage parmi les habitants **qu'on connaît déjà**. Chacun a un rôle (tank, soigneur, corps à corps, contrôle, tireur…), une attaque à lui et un super puissant, décrits en une ligne à l'écran de choix. Inspiration : Brawl Stars et World of Warcraft (idées de pouvoirs, pas de noms ni de dessins repris).
+- [2] Plusieurs types de cartes (en plus des actuelles).
+- [2] Duel en mode pouvoirs : chacun choisit aussi un habitant.
+- Multi (à deux) : le choix du personnage part avec le lancement ; l'hôte fait tourner les pouvoirs.
+- ❓ Claude propose la liste habitant → rôle → attaque → super ; l'utilisateur valide avant le code.
+
+## Lot 12 — Village, maire et décor ☐
+- [12] Ranch du maire : la maison paraît beaucoup plus grande. Dedans : cuisine américaine, salon avec bibliothèque, escalier, à l'étage 2 chambres, une salle de bain avec spa, un mini-musée.
+- [28] Fontaine : on y jette 1 $ → une prédiction au hasard (« il existerait un zoo », « un jour tu sauras fabriquer des armes », « il paraît qu'il y a une licorne boss », « un fantôme rôde »…). Textes via `DIALOGUES_NOUVELLES.md`.
+- [29] Panneau d'affichage : calendrier de l'année avec anniversaires, événements, rendez-vous, et des événements qu'on se planifie soi-même (`S.agenda`).
+- [30] Dessiner le cocher et animer les chevaux de la diligence.
+
+## Lot 13 — Clôture du patch 0.3.0 ☐
+- Robot (`node tools/robot.mjs`), tests complets, relecture de `docs/MANUEL.md` et `docs/COMPLETION.md`.
+- `node tools/version.mjs minor` → **v0.3.0**, `docs/PATCHS.md` rempli, carnet, push.
