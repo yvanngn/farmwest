@@ -769,3 +769,7 @@ body:has(#ovTexts.on) #tourne { display: none }   /* 27/11 (soir) : l'éditeur d
 #ovTexts .te-nw { font-style: normal; color: #1a1a1a; background: #ffcf3a; border-radius: 8px; padding: 0 5px; font-size: 11px }
 #teNew { background: #ffcf3a; color: #1a1a1a; font-weight: bold }
 .te-line.one { grid-template-columns: 2em 1fr auto }
+/* 27/11 (soir) : meuble en main — tourner / annuler */
+#bRotF { position: absolute; right: calc(var(--act) * 1.95); bottom: calc(var(--act) * 1.2) }
+#bCancelF { position: absolute; right: calc(var(--act) * 1.95); bottom: calc(var(--act) * .25) }
+#bRotF[hidden], #bCancelF[hidden] { display: none }

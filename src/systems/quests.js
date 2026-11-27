@@ -1,4 +1,5 @@
 // Quêtes principales. Les étapes se déduisent de l'état de la partie (rien de plus à sauvegarder).
+import { WEEK1 } from './week1.js';
 import { hearts } from './social.js';
 import { isRepaired } from './repair.js';
 import { XP } from './level.js';
@@ -173,3 +174,10 @@ export function questProgress(S, id) {
   const cur = done.indexOf(false);
   return { q, done, cur: cur < 0 ? q.steps.length : cur };
 }
+
+// 27/11 (soir, chantier « début du jeu ») : la semaine du Maire — une quête par lettre (jour 1 à 7), objectifs du jour.
+for (const [i, L] of WEEK1.entries()) QUESTS['semaine' + (i + 1)] = {
+  n: `La semaine du Maire — jour ${i + 1}`, i: '✉️', main: true, order: 1, xp: 20,
+  unlock: S => !!S.week1 && S.week1.read > i,
+  steps: L.goals.map((x, k) => ({ id: 'g' + k, t: x.t, done: S => !!S.week1 && S.week1.read > i && x.done(S, S.week1.base[i]) }))
+};

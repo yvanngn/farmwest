@@ -1,6 +1,6 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **27/11/2026 (v0.3.4)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **27/11/2026 (v0.3.5)**.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
@@ -11,6 +11,10 @@ Le héros arrive en train à Farmwest pour reprendre une cabane abandonnée que 
 
 ## 1 quater. À plusieurs
 Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des boutons d'action : il ouvre une roue d'émojis (👋 😀 😂 😮 😢 😡 ❤️ 👍) ; le dernier, **💬**, permet d'écrire un message (80 caractères). L'émoji ou le message s'affiche 5 secondes dans une bulle au-dessus de ta tête, chez tout le monde.
+
+## 1 ter bis. La première semaine
+Chaque matin, du jour 1 au jour 7, une **lettre du Maire** arrive dans la boîte aux lettres de la ferme : 2 ou 3 objectifs du jour (tente et outils, bois et pierres, voisins, cabane, étal, cuisine, grange, cadeau, champ, établi, récolte…), suivis dans ⭐ Quêtes (« La semaine du Maire — jour N »). Tout fait : de l'argent et un petit cadeau (💡 30 à 150 $). Les objectifs « ramasser », « discuter », « vendre »… comptent ce qu'on fait après avoir lu la lettre.
+Aux **niveaux 2, 3 et 4**, une lettre du Maire apporte un cadeau (💡 graines de carotte, 30 bois, une lanterne) et de nouveaux meubles s'ouvrent à l'établi.
 
 ## 1 bis. Le personnage
 Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). **Ta partie est liée à ton nom** (sur zedtk.com) : sur un nouveau téléphone, « Nouvelle partie » → « Partie solo » avec le même nom, et ta ferme revient. Deux joueurs ne doivent donc pas prendre le même nom. Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
@@ -88,7 +92,8 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - **Tente** (dans le sac au départ) : à déployer à côté de la cabane pour les premières nuits.
 - **Journal** : menu ☰ → 📓 Carnet (ou la table de la cabane) : quêtes, activités, liens, histoire.
 - **Ferme** : 72 × 54 cases, de l'herbe partout. Aucun enclos imposé : on **place** soi-même le poulailler, la porcherie, la niche et la grange (achat chez Harry en bois et pierres, puis un cadre vert ou rouge montre où il se pose).
-- **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres). Ensuite la **maison grandit** au marteau devant elle, niveau par niveau (💡 bois 60 + 30 × niveau, pierres 25 + 15 × niveau) : chaque niveau ajoute une pièce dont on choisit la forme (carrée, en L, en T, couloir). Étage au niveau 5, cave au niveau 10. ⏳ meubles des pièces.
+- **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres). Ensuite la **maison grandit** au marteau devant elle, niveau par niveau (💡 bois 60 + 30 × niveau, pierres 25 + 15 × niveau) : chaque niveau ajoute une pièce dont on choisit la forme (carrée, en L, en T, couloir). Étage au niveau 5, cave au niveau 10 ; dehors, la maison change aussi (paillasson et jardinière, lanterne, lucarne de l'étage, deuxième cheminée, trappe de la cave).
+- **Meubles** : ils se **fabriquent à l'établi** (bois, pierres, paille) — tabouret, caisse, plante (niveau 1), table, chaise (2), armoire, étagère, tapis de paille (3), lanterne, cheminée (4). Dans le sac : « 🪑 Poser », puis face à l'endroit voulu : ✋ pose (cadre vert = possible), ↻ tourne, ✕ annule. ✋ sur un meuble posé le reprend. Un meuble peut aller sur un tapis. Chez un voisin, on voit ses pièces et ses meubles.
 - **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
 - **Grange** : rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.
 - **Champ** : au **niveau 3**, un **courrier** apporte **20 graines de blé**. Avec la pelle, on active le **mode labour 🟫** et on glisse sur l'herbe pour bêcher (1 ⚡ par carré), puis on choisit les graines et on glisse pour semer.

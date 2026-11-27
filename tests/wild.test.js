@@ -25,7 +25,7 @@ test('l’entrée de la caverne (au bout de la forêt) est fermée au début', (
 test('25/11 : niveau 5 — lettre du shérif, Jojo donne l’épée et la clé, la caverne s’ouvre', async () => {
   const { levelMails, openMailbox } = await import('../src/systems/mail.js'), { jojoTalk } = await import('../src/systems/wild.js');
   const { questVisible, questProgress } = await import('../src/systems/quests.js');
-  const { g, S } = makeGame({ state: { wildOpen: false, tools: { axe: 1 }, inv: {}, mail: { tisane: true, tisaneRead: true, seeds: true, seedsRead: true, rouky: true, roukyRead: true } } });
+  const { g, S } = makeGame({ state: { wildOpen: false, tools: { axe: 1 }, inv: {}, mail: { cadeau2: true, cadeau2Read: true, cadeau3: true, cadeau3Read: true, cadeau4: true, cadeau4Read: true,  tisane: true, tisaneRead: true, seeds: true, seedsRead: true, rouky: true, roukyRead: true } } });
   const n = { name: 'Jojo', color: '#d8b04a' };
   assert.equal(jojoTalk(g, n), false, 'avant sa lettre : rien');
   S.scene = 'foret'; assert.equal(act(g, GATE.x, GATE.y), 'locked', 'grille fermée à clé');

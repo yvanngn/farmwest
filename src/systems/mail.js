@@ -6,6 +6,7 @@ import { ALCHEMY_LEVEL, LUNA_MAIL } from './alchemy.js';
 import { ZOO_MAIL } from './zoo.js';
 import { readLetter, golgo } from './golgolas.js';
 import { bigRock, readRockLetter } from './bigrock.js';
+import { week1Unread, readWeek1 } from './week1.js';
 
 export const SEED_GIFT = 20;   // 💡 graines de blé jointes au courrier
 export const SEED_MAIL = [
@@ -47,9 +48,16 @@ export const BOTTES_MAIL = [
   "Toute la ville parle de toi : tu es partout à la fois ! Pour t'aider, je t'offre mes vieilles bottes de course, ressemelées à neuf.",
   "Tu verras : avec elles, tu iras bien plus vite. — Le Maire »"
 ];
+// 27/11 (soir, choix de l'utilisateur) : les niveaux 2, 3 et 4 offrent un objet (lettre du Maire, objet en pièce jointe) et
+// ouvrent de nouveaux meubles à l'établi (recettes : data/furniture_data.js). Textes 🆕, cadeaux 💡.
+export const LEVEL_GIFTS = {
+  2: { items: { carrot_seed: 10 }, lines: ['« Niveau 2 ! Bravo, tu prends tes marques.', 'Voici des graines de carotte pour ton potager. Et regarde ton établi : tu sais maintenant fabriquer une table et des chaises. — Manu »'] },
+  3: { items: { wood: 30 }, lines: ['« Niveau 3 ! La ville entière est fière de toi.', 'Je t’envoie du bois. Ton établi sait maintenant faire une armoire, une étagère et un tapis de paille : à toi de décorer ! — Manu »'] },
+  4: { items: { lanterne: 1 }, lines: ['« Niveau 4 ! Une vraie fermière, un vrai fermier de Farmwest.', 'Voici une lanterne pour égayer tes soirées. Tu peux aussi fabriquer une cheminée, pour l’hiver. — Manu »'] }
+};
 const M = S => (S.mail ||= {});
 export const seedMail = S => S.mail || {};
-export const hasUnread = S => !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
+export const hasUnread = S => week1Unread(S) || Object.keys(LEVEL_GIFTS).some(L => seedMail(S)['cadeau' + L] && !seedMail(S)['cadeau' + L + 'Read']) || !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
 
 // Au lever du jour : si l'on avait la pelle la veille, le courrier arrive.
 // Le courrier de la tisane arrive dès qu'on atteint le niveau 3 (main.js, sur l'événement levelUp).
@@ -57,6 +65,7 @@ export const hasUnread = S => !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(
 export function levelMails(g, lvl) {
   const m = M(g.S); let n = 0;
   for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL], ['luna', ALCHEMY_LEVEL], ['bottes', 11], ['zoo', 12]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
+  for (const L of Object.keys(LEVEL_GIFTS)) if (lvl >= +L && !m['cadeau' + L]) { m['cadeau' + L] = true; n++; }   // 27/11 (soir)
   if (n) g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !');
   return n;
 }
@@ -65,6 +74,8 @@ export function mailNewDay(g, lvl = 0) { return levelMails(g, lvl); }
 // Toucher la boîte : d'abord le courrier des graines s'il n'est pas lu, sinon la lettre de Golgolas.
 export function openMailbox(g) {
   const S = g.S, m = M(S);
+  if (week1Unread(S)) { readWeek1(g); return 'semaine'; }
+  // 27/11 (soir) : la lettre du Maire du jour (semaine 1)
   if (m.seeds && !m.seedsRead) {
     m.seedsRead = true;
     add(g, 'wheat_seed', SEED_GIFT);
@@ -79,7 +90,9 @@ export function openMailbox(g) {
   if (m.zoo && !m.zooRead) { m.zooRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: ZOO_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '🦁 Le zoo est ouvert, au sud du musée !'); return 'zoo'; }   // niveau 12
   if (m.bottes && !m.bottesRead) { m.bottesRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: BOTTES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '👢 Tu marches 5 % plus vite !'); return 'bottes'; }   // niveau 11
   if (m.luna && !m.lunaRead) { m.lunaRead = true; g.bus.emit('say', { name: 'Lettre de Luna', color: '#c9a0ff', lines: LUNA_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête : L’alchimie de Luna'); return 'luna'; }   // niveau 9
-  const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
+  for (const L of Object.keys(LEVEL_GIFTS)) if (m['cadeau' + L] && !m['cadeau' + L + 'Read']) { m['cadeau' + L + 'Read'] = true; const G = LEVEL_GIFTS[L];   // 27/11 (soir) : cadeau du niveau
+    for (const [k, q] of Object.entries(G.items)) add(g, k, q);
+    g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: [...G.lines, '📎 Pièce jointe : ' + Object.entries(G.items).map(([k, q]) => q + ' × ' + k).join(', ')] }); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return 'cadeau'; }   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
   if (B.letter && !B.read && !(G.letter && !G.read)) return readRockLetter(g);
   if (!G.letter && B.letter) return readRockLetter(g);
   return readLetter(g);

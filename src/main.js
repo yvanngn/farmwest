@@ -17,6 +17,8 @@ import { preloadDecors } from './render/decors.js';
 import { autoLandscape } from './ui/screen.js';
 import { setupInstall } from './ui/install.js';
 import { levelMails } from './systems/mail.js';
+import { week1Tick, week1Rewards } from './systems/week1.js';
+import { rotatePlace, cancelPlace } from './systems/furniture.js';
 import { levelOf } from './systems/level.js';
 import { hasTool } from './systems/skills.js';
 autoLandscape();   // 20/11 : paysage automatique sur téléphone
@@ -302,6 +304,7 @@ function doAction0(first = true) {
   const ft = facingTile(S);
   if (findNPCAt(g, ft.tx, ft.ty)) { act(g, ft.tx, ft.ty); return; } // parler / offrir avant de manger
   if (S.toPlace && (S.scene || 'farm') === 'farm') { act(g, ft.tx, ft.ty); return; }   // 27/11 (lot 7) : poser le bâtiment devant soi
+  if (S.placingF) { act(g, ft.tx, ft.ty); return; }   // 27/11 (soir) : poser le meuble devant soi
   const it = ITEMS[S.sel];
   // 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul (actions.js, autoTool). Si rien n'est juste devant,
   // on vise l'arbre ou le caillou le plus proche à portée.
@@ -341,6 +344,8 @@ g.bus.on('refreshView', () => renderer.invalidate());   // 20/11   // 20/11 : bo
   $('#bIntroSkip').onclick = () => { if (!introActive(g.S)) return; audio.play('ui'); on(false); dialog.reset(); skipIntro(g); }; }
 $('#bBag').onclick = () => { audio.play('ui'); menu.open(); };
 $('#bRecipes').onclick = () => { audio.play('ui'); menu.open('recettes', true); };
+$('#bRotF').onclick = () => { audio.play('ui'); rotatePlace(g.S); };   // 27/11 (soir) : tourner le meuble
+$('#bCancelF').onclick = () => { audio.play('ui'); cancelPlace(g.S); syncDots(); g.bus.emit('toast', '🪑 Meuble gardé dans le sac.'); };
 $('#bTill').onclick = () => { audio.play('ui'); g.tillMode = !g.tillMode; $('#bTill').classList.toggle('on', g.tillMode); g.bus.emit('toast', g.tillMode ? '🟫 Mode labour : glisse le doigt sur l’herbe pour tracer tes carrés. Touche encore 🟫 pour arrêter.' : '🟫 Fin du labour.'); };   // 27/11 (lot 7, [17])
 $('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests'); };   // 26/11 : ouvre le menu sur Carnet → Quêtes   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
 // Revenir au menu principal : on sauvegarde, puis on recharge le jeu sur l'écran titre (tout repart proprement, multijoueur compris).
@@ -361,6 +366,7 @@ g.bus.on('battle', w => { if (w === 'close' && mp && mp.resendPos) mp.resendPos(
 const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {
   if (!g.inGame) return;
+  { const on = !!g.S.placingF; for (const id of ['bRotF', 'bCancelF']) { const b = document.getElementById(id); if (b) b.hidden = !on; } }   // 27/11 (soir) : meuble en main
   { const b = document.getElementById('bTill'), on = (g.S.scene || 'farm') === 'farm' && !g.inView && hasTool(g.S, 'shovel'); if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour
   initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
   // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : 📜 ; menu : l'icône de la tuile concernée)
@@ -465,7 +471,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

@@ -21,8 +21,10 @@ export const BUSHES = [[8, 16], [12, 17], [4, 27], [11, 34], [13, 29], [21, 22],
   [14, 32, 'mure'], [27, 32, 'mure'], [20, 30, 'mure'], [33, 27, 'mure'], [6, 22, 'mure']];
 export const BERRY_DAYS = 2, BERRY_PICK = [2, 4];
 export const MAX_FIRES = 3;
+import { FURN } from './furniture_data.js';
 export const RECIPES = [
   { out: 'hay', q: 3, in: { wheat: 1 }, lvl: 1 },
   { out: 'fence', q: 1, in: { wood: 2 }, lvl: 1 },
-  { out: 'potion', q: 1, in: { carrot: 2, egg: 1 }, lvl: 2 }
+  { out: 'potion', q: 1, in: { carrot: 2, egg: 1 }, lvl: 2 },
+  ...Object.entries(FURN).map(([id, f]) => ({ out: id, q: 1, in: f.in, lvl: f.lvl, furni: true }))   // 27/11 (soir) : les meubles, à l'établi (niveaux 1 à 4)
 ];

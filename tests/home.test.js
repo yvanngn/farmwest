@@ -20,3 +20,11 @@ test('maison : coût croissant, pièces, étage au niveau 5 et cave au niveau 10
   assert.equal(SCENES.maison.W, 40); assert.ok(SCENES.maison.doors.some(d => d.to === 'maison_etage')); assert.ok(SCENES.maison_cave.dark);
   assert.equal(LAYOUTS.maison[9][14], 'e');
 });
+
+test('27/11 (soir) : chez un voisin, sa maison a ses pièces (reçues avec sa ferme), et ses meubles avec', async () => {
+  const { receiveFarm, FARM_KEYS } = await import('../src/systems/farmview.js');
+  assert.ok(FARM_KEYS.includes('home') && FARM_KEYS.includes('furni'));
+  const g = { S: { farmLot: 0 } };
+  assert.ok(receiveFarm(g, { lot: 2, data: { home: { lvl: 4, rooms: ['L', 'T', 'carre'] }, furni: { maison: [{ id: 'table', x: 3, y: 3, r: 0 }] } } }));
+  assert.equal(LAYOUTS['maison@2'][0].length, 16 + 3 * 8); assert.equal(SCENES['maison@2'].W, 40);
+});

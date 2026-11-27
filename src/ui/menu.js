@@ -36,6 +36,7 @@ import { consume, toggleQuick } from '../systems/player.js';
 import { SHEETS } from '../render/sheets.js';
 import { dollPortrait } from '../render/paperdoll.js';
 import { folkPortrait } from '../render/folk.js';
+import { startPlace } from '../systems/furniture.js';
 import { planchePortrait } from '../render/sprites.js';
 import { hearts, POINTS_PER_HEART, DEGREES, DEGREE_NAMES, tasteOf } from '../systems/social.js';
 import { ITEMS as ALL_ITEMS } from '../data/items.js';
@@ -126,11 +127,11 @@ export function createMenu(g, opts) {
     },
     sac(S) {
       const ids = Object.keys(S.inv);
-      return `<p class="info">${usedSlots(S)}/${slots(S)} cases utilisées · ${stackSize(S)} objets max par case</p>` + (ids.length ? '<div class="grid">' + ids.map(id => card(`<div class="t">${iconHTML(id)} <b>${it(id).n}</b></div><div>×${S.inv[id]} · ${Math.ceil(S.inv[id] / stackSize(S))} case(s) · ${it(id).p}$/u</div>${it(id).eat ? `<button data-use="${id}">Utiliser</button>` : it(id).tent ? `<button data-deploy="${id}" class="primaire">⛺ Déployer</button>` : ''}<button data-quick="${id}" class="mini">${(S.quick || []).includes(id) ? '★ Retirer de la barre' : '☆ Barre rapide'}</button>`)).join('') + '</div>' : 'Sac vide.');
+      return `<p class="info">${usedSlots(S)}/${slots(S)} cases utilisées · ${stackSize(S)} objets max par case</p>` + (ids.length ? '<div class="grid">' + ids.map(id => card(`<div class="t">${iconHTML(id)} <b>${it(id).n}</b></div><div>×${S.inv[id]} · ${Math.ceil(S.inv[id] / stackSize(S))} case(s) · ${it(id).p}$/u</div>${it(id).eat ? `<button data-use="${id}">Utiliser</button>` : it(id).tent ? `<button data-deploy="${id}" class="primaire">⛺ Déployer</button>` : it(id).furni ? `<button data-furni="${id}" class="primaire">🪑 Poser</button>` : ''}<button data-quick="${id}" class="mini">${(S.quick || []).includes(id) ? '★ Retirer de la barre' : '☆ Barre rapide'}</button>`)).join('') + '</div>' : 'Sac vide.');
     },
     workshop(S) { return '<p class="info">Ton établi, à la maison. D\'autres plans viendront plus tard.</p>' + views.craft(S); },
     craft(S) {
-      return '<div class="grid">' + RECIPES.map((r, i) => card(`<div class="t">${iconHTML(r.out)} <b>${it(r.out).n}</b> ×${r.q}</div><div>${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n} <small>(${S.inv[k] || 0})</small>`).join(' ')}</div><button data-craft="${i}" ${canCraft(S, r) ? '' : 'disabled'}>Fabriquer</button>`)).join('') + '</div>';
+      return '<div class="grid">' + RECIPES.map((r, i) => card(`<div class="t">${iconHTML(r.out)} <b>${it(r.out).n}</b> ×${r.q}</div><div>${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n} <small>(${S.inv[k] || 0})</small>`).join(' ')}</div>${recipeOpen(S, r) ? `<button data-craft="${i}" ${canCraft(S, r) ? '' : 'disabled'}>Fabriquer</button>` : `<button disabled>🔒 Niveau ${r.lvl}</button>`}${r.furni ? '<small>🪑 meuble à poser chez toi</small>' : ''}`)).join('') + '</div>';   // 27/11 (soir) : recettes verrouillées par le niveau (meubles)
     },
     forge(S) {   // 20/11 : plus d'amélioration d'outils : les compétences (minage, bûcheron) débloquent les passages et les gros obstacles
       const bar = sk => { const xp = ((S.skills || {})[sk] || { xp: 0 }).xp, lv = skillLevel(S, sk), nx = nextXp(xp), pct = nx ? Math.round(xp / nx * 100) : 100;
@@ -274,6 +275,7 @@ export function createMenu(g, opts) {
   let socialSel = null;   // 27/11 (soir) : fiche ouverte dans « Liens »
   const handlers = {
     pnj: id => { socialSel = id || null; },
+    furni: id => { if (startPlace(g, id)) close(); },   // 27/11 (soir) : poser un meuble chez soi
     use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide
     // 27/11 (lot 1 du patch 0.3.0) : le commentaire ci-dessus avalait la suite de la ligne : acheter un patron (Harry), fabriquer,
     // déployer la tente, acheter au magasin… ne faisaient plus rien. Une poignée par ligne désormais.
