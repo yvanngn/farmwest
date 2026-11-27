@@ -61,7 +61,7 @@ export function installBed(g) {
 }
 
 // Outils posés par terre au début (une seule fois chacun).
-export const fieldToolAt = (S, x, y) => onFarm(S) ? FIELD_TOOLS.find(t => t.x === x && t.y === y && !(S.tools && S.tools[t.tool])) || null : null;
+export const fieldToolAt = (S, x, y) => onFarm(S) && !S.visit ? FIELD_TOOLS.find(t => t.x === x && t.y === y && !(S.tools && S.tools[t.tool])) || null : null;
 export function pickFieldTool(g, x, y) {
   const S = g.S, t = fieldToolAt(S, x, y);
   if (!t || (S.tools && S.tools[t.tool])) return null;   // jamais deux fois le même outil

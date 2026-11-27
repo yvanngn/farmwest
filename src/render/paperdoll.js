@@ -231,7 +231,7 @@ function legsFront(D, L, B, f, back) {
 function torsoFront(D, L, B, y, back) {
   const sh = L.coat ? L.shirt : L.shirt || '#b8302a', T = B.T + y, cyT = T + B.torsoH / 2 + 1.5, ry = B.torsoH / 2 + 1.8;
   const top = L.vest ? L.vest : sh;
-  if (L.backpack && !back) { D.rect(7, T + 2, 3, 9, L.backpack, { flat: 2 }); D.rect(26, T + 2, 3, 9, L.backpack, { flat: 2 }); }
+  if (false && L.backpack && !back) { D.rect(7, T + 2, 3, 9, L.backpack, { flat: 2 }); D.rect(26, T + 2, 3, 9, L.backpack, { flat: 2 }); }
   D.ell(18, cyT, B.rx, ry, top, { edge: 1, pat: L.vest ? null : shirtPat(L) });
   if (L.coat) D.rect(18 - B.rx + .5, B.belt, B.rx * 2 - 1, B.legLen - 2, sh, { edge: 1 });   // pans du long manteau
   if (back) {
@@ -239,7 +239,7 @@ function torsoFront(D, L, B, y, back) {
     if (L.overalls) { D.line(14, T + 1, 21, B.belt - 3, L.overalls, 1); D.line(22, T + 1, 15, B.belt - 3, L.overalls, 1); }
     if (L.suspenders) { D.line(15, T + 1, 18, B.belt - 3, L.suspenders, 1); D.line(21, T + 1, 18, B.belt - 3, L.suspenders, 1); }
     if (L.apron) { D.rect(14, B.belt - 1, 8, 1, L.apron, { flat: 2 }); D.dot(17, B.belt, L.apron, 1); D.dot(19, B.belt, L.apron, 1); }
-    if (L.backpack) { D.rect(12, T + 2, 12, 10, L.backpack, { edge: 1, round: 1 }); D.rect(13, T + 6, 10, 1, darker(L.backpack, .3), { flat: 2 }); D.dot(18, T + 7, '#e0a040', 0); }
+    if (false && L.backpack) { D.rect(12, T + 2, 12, 10, L.backpack, { edge: 1, round: 1 }); D.rect(13, T + 6, 10, 1, darker(L.backpack, .3), { flat: 2 }); D.dot(18, T + 7, '#e0a040', 0); }
     if (L.bandana) D.rows(T, [[16, 20], [17, 19]], L.bandana, 1);
     return;
   }
@@ -313,7 +313,7 @@ function side(L, f) {
     D.rect(bx, byy, 8, B.boot, bc, { round: 1, edge: 1 }); D.rect(bx, byy + B.boot, 8, 1, bc, { flat: 3 });
     if (L.spurs) D.dot(bx - 1, byy + B.boot - 1, '#e8c26a', 0);
   };
-  if (L.backpack) D.rect(9, T + 2, 5, 10, L.backpack, { edge: 1, round: 1 });
+  if (false && L.backpack) D.rect(9, T + 2, 5, 10, L.backpack, { edge: 1, round: 1 });
   arm(1, true); leg(ph + Math.PI, true); leg(ph, false);
   if (L.bottom === 'skirt') D.rows(B.belt + bob, [[12, 23], [11, 24], [11, 24], [10, 25], [10, 25]], PC, 1, { edge: 1 });
   if (L.bottom === 'robe') { const sp = []; for (let k = 0; k < B.legLen; k++) sp.push([Math.round(12 - k * .4), Math.round(23 + k * .4)]); D.rows(B.belt + bob, sp, PC, 1, { edge: 1 }); }

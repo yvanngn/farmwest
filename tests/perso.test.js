@@ -6,8 +6,8 @@ import { EMOTES } from '../src/ui/emotes.js';
 import { HERO_SKIN, HERO_EYE } from '../src/data/look.js';
 
 // 26/11 (demande de l'utilisateur).
-test('26/11 : smileys lapin et chat ajoutés', () => {
-  assert.ok(EMOTES.includes('🐰') && EMOTES.includes('🐱'));
+test('27/11 (soir) : moins de smileys (6) dans la roue', () => {
+  assert.equal(EMOTES.length, 6);
 });
 test('26/11 : la bulle d’un smiley n’a plus de fond (seul le chat garde sa bulle)', () => {
   const r = readFileSync(new URL('../src/render/renderer.js', import.meta.url), 'utf8');

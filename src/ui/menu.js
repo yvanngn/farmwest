@@ -72,7 +72,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -228,7 +228,12 @@ export function createMenu(g, opts) {
           ${life ? `<h4>Ce que je sais ${n.de || 'de lui'}</h4><ul class="vie">${life}</ul>` : ''}
           ${(b => b.length ? `<h4>📖 Sa bio</h4><ul class="vie">${b.map(t => `<li>${esc(genre(t, S))}</li>`).join('')}</ul>` : '')(bioParts(id, h))}</div>`);   // 27/11 (lot 3, [27]) : un morceau de bio par cœur
       };
-      return '<h3>Habitants</h3>' + (ids.length ? ids.map(fiche).join('') : "<p class=\"info\">Aucun habitant pour l'instant.</p>")
+      // 27/11 (soir, demande de l'utilisateur) : une grille de portraits (bien visible sur téléphone) ; toucher un portrait ouvre sa fiche
+      if (socialSel && ids.includes(socialSel)) return `<button data-pnj="" class="pnj-back">◀ Tous les habitants</button>` + fiche(socialSel);
+      const met = ids.filter(id => g.npcs[id]).sort((a, b) => S.social[b].points - S.social[a].points);
+      const tile = id => { const n = g.npcs[id], r = S.social[id], h = hearts(r), pp = n.look && (planchePortrait(n.look) || folkPortrait(n.look) || dollPortrait(n.look));
+        return `<button class="pnj-tile" data-pnj="${id}">${pp ? `<span class="pnj-pic" style="background-image:url(${pp.url});aspect-ratio:${pp.w}/${pp.h}"></span>` : '<span class="pnj-pic vide">?</span>'}<b style="color:${n.color}">${esc(n.name)}</b><span class="pnj-coeurs"><i style="width:${h * 10}%"></i></span><small>❤️ ${h}/10${r.talked ? ' · 💬' : ''}${r.gifted ? ' · 🎁' : ''}</small></button>`; };
+      return '<h3>Habitants</h3>' + (met.length ? `<div class="pnj-grid">${met.map(tile).join('')}</div>` : "<p class=\"info\">Aucun habitant pour l'instant.</p>")
         + '<h3>Joueurs en ligne</h3>' + (Object.values(g.others).map(o => esc(o.name)).join('<br>') || `<p class="info">${online() ? "Personne d'autre." : 'Hors ligne.'}</p>`)
         + '<h3>Animaux</h3>' + (S.animals.map(a => `${ANIMALS[a.type].i} ${ANIMALS[a.type].n} : ${'❤️'.repeat(Math.round(a.love / 20)) || '🤍'} (${a.love}/100)`).join('<br>') || '<p class="info">Aucun animal.</p>');
     }
@@ -266,7 +271,9 @@ export function createMenu(g, opts) {
     box.innerHTML = L.map(p => card(`<div class="pl-row"><b>${p.online ? '🟢' : '⚪'} ${esc(p.name)}${p.self ? ' (toi)' : ''}</b><small>${esc(p.farm)}</small>
       <div class="pl-stats"><span>💰 ${p.money == null ? '—' : p.money + ' $'}</span><span>⭐ Niv. ${p.level == null ? '—' : p.level}</span><span>✨ ${p.pxp == null ? '—' : p.pxp + ' XP'}</span><span>🕒 ${esc(p.seen)}</span></div></div>`)).join('');
   }
+  let socialSel = null;   // 27/11 (soir) : fiche ouverte dans « Liens »
   const handlers = {
+    pnj: id => { socialSel = id || null; },
     use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide
     // 27/11 (lot 1 du patch 0.3.0) : le commentaire ci-dessus avalait la suite de la ligne : acheter un patron (Harry), fabriquer,
     // déployer la tente, acheter au magasin… ne faisaient plus rien. Une poignée par ligne désormais.

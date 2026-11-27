@@ -133,7 +133,7 @@ function rawChar(c, L, d, f, blink, noArm = false) {
     if (L.hood) { const Hc = shade(Sh, .8); if (front) { u(4, 12, 8, 2, Hc); u(7, 14, 1, 3, '#f4f4f0'); u(8, 14, 1, 3, '#f4f4f0'); u(5, 18, 6, 3, Hc); } else if (d === 1) { u(4, 11, 8, 4, Hc); u(5, 11, 6, 1, shade(Sh, 1.1)); } else u(4, 12, 4, 3, Hc); }   // sweat à capuche, poche
     if (L.gloves) { const G = L.gloves; if (!side) { u(1, 20, 2, 2, G); u(13, 20, 2, 2, G); } else u(7, 20, 2, 2, G); }
     if (L.apronFlowers && L.apron && front) for (const [x, y, c2] of [[5, 17, '#e07ab0'], [8, 19, '#6aa84a'], [10, 16, '#e8c04a'], [6, 22, '#e07ab0'], [9, 23, '#6aa84a']]) u(x, y, 1, 1, c2);
-    if (L.backpack) { const Bp = L.backpack, Bd = shade(Bp, .72);   // sac à dos du héros
+    if (false && L.backpack) { const Bp = L.backpack, Bd = shade(Bp, .72);   // 27/11 (soir) : plus de sac à dos (il en restait un bout sur certains dessins)
       if (d === 1) { u(4, 13, 8, 8, Bp); u(4, 13, 8, 1, shade(Bp, 1.2)); u(5, 16, 6, 3, Bd); u(7, 17, 2, 1, '#e8c26a'); }
       else if (side) { u(2, 13, 3, 8, Bp); u(2, 13, 1, 8, Bd); }
       else { u(3, 13, 1, 6, Bd); u(12, 13, 1, 6, Bd); } }
@@ -302,50 +302,7 @@ function drawSheet(c, ox, oy, L, d, f) {
   else c.drawImage(img, col * sw, row * sh, sw, sh, x, y, S.fw, S.fh);
   return true;
 }
-// Héros personnalisable dessiné depuis la planche de sprites (même style que les habitants) : la planche de base
-// (heros pour la silhouette homme, luna pour la silhouette femme) est recolorée zone par zone (peau, cheveux, haut, bas)
-// selon les choix du joueur, et le chapeau éventuel est posé par-dessus. Les options qu'une planche ne sait pas montrer
-// (autres coiffures, jupe, gilet, bandana…) repassent au dessin par code.
-export const HERO_BASE = { h: 'heros', f: 'luna' };
-export const HERO_DEFAULT = {   // couleurs d'origine des planches (pas de recoloration si le joueur les garde)
-  heros: { skin: '#f6d2b0', hairC: '#7a4a22', shirt: '#a8432f', pants: '#3a5a9a' },
-  luna: { skin: '#f1c7a5', hairC: '#7a4a22', shirt: '#2a6ad0', pants: '#5a7aa8' }
-};
-export const heroCanUseSheet = L => !!HERO_BASE[L.body] && !L.vest && !L.bandana && !L.chaps && !L.spurs && !L.coat && L.bottom !== 'skirt' && L.bottom !== 'robe' && (L.hair === 0 || L.hair === undefined || (L.body === 'f' && L.hair === 3));
-const RECOLORED = makeCache(40);
-function zoneOf(r, g, b, y, fy, FH) {   // zone d'un pixel de la planche du héros
-  const lum = .3 * r + .59 * g + .11 * b, rel = fy / FH;
-  if (lum < 42) return null;                                   // contour
-  if (r > 170 && g > 110 && r > b + 45 && r - g < 90) return 'skin';
-  if (rel < .36) return 'hairC';
-  if (rel > .86) return null;                                  // bottes
-  if (b > r + 8 && rel > .55) return 'pants';
-  if (rel < .62) return 'shirt';
-  return b > r + 8 ? 'pants' : null;
-}
-function recoloredSheet(base, L) {
-  const img = sheetImage(base); if (!img) return null;
-  const D = HERO_DEFAULT[base], col = L.overalls || L.pants, want = { skin: L.skin, hairC: L.hairC, shirt: L.shirt, pants: col }, key = base + JSON.stringify(want);
-  return RECOLORED(key, () => {
-    const S = SHEETS[base], cv = canvas(img.width, img.height), x = cv.getContext('2d'); x.drawImage(img, 0, 0);
-    const id = x.getImageData(0, 0, cv.width, cv.height), d = id.data, sums = {}, zones = new Int8Array(cv.width * cv.height).fill(-1), Z = ['skin', 'hairC', 'shirt', 'pants'];
-    for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const p = i / 4, y = p / cv.width | 0, z = zoneOf(d[i], d[i + 1], d[i + 2], y, y % S.fh, S.fh); if (!z) continue; zones[p] = Z.indexOf(z); const s = sums[z] ||= [0, 0]; s[0] += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; s[1]++; }
-    for (let i = 0; i < d.length; i += 4) {
-      const zi = zones[i / 4]; if (zi < 0) continue; const z = Z[zi], target = want[z]; if (!target || target.toLowerCase() === (D[z] || '').toLowerCase()) continue;
-      const T6 = hex6(target), tr = parseInt(T6.slice(1, 3), 16), tg = parseInt(T6.slice(3, 5), 16), tb = parseInt(T6.slice(5, 7), 16), mean = sums[z][0] / sums[z][1], k = (.3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]) / mean;
-      d[i] = Math.min(255, tr * k); d[i + 1] = Math.min(255, tg * k); d[i + 2] = Math.min(255, tb * k);
-    }
-    x.putImageData(id, 0, 0); return cv;
-  });
-}
-function drawHeroSheet(c, ox, oy, L, d, f) {
-  const base = HERO_BASE[L.body], im = recoloredSheet(base, L); if (!im) return false;
-  const S = SHEETS[base], n = S.n || 4, col = f ? ((f - 1) * n / WALK_N | 0) % n : 0, row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 19 - S.fh;
-  if (d === 3) { c.save(); c.translate(x + S.fw, y); c.scale(-1, 1); c.drawImage(im, col * S.fw, row * S.fh, S.fw, S.fh, 0, 0, S.fw, S.fh); c.restore(); }
-  else c.drawImage(im, col * S.fw, row * S.fh, S.fw, S.fh, x, y, S.fw, S.fh);
-  if (L.hat) { const h = cache('hat' + L.hat + d + (f || 0), () => { const s = canvas(18, 33), k = s.getContext('2d'); if (d === 2) { k.translate(18, 0); k.scale(-1, 1); } drawHat(k, L, d === 2 ? 3 : d, f || 0); return outline(s, '#2a1a10'); }); c.drawImage(h, x + Math.round((S.fw - 18) / 2), y); }
-  return true;
-}
+// 27/11 (soir) : l'ancien héros recoloré depuis la planche « heros » (avec sac à dos) est retiré : le héros vient de ses planches (hero_h / hero_f, modèles 2).
 export function drawChar(c, ox, oy, L, d, f, t = 0, noArm = false) {
   groundShadow(c, ox + 6, oy + 19, L.stout || L.muscle ? 9 : L.kid ? 6 : 7, 2);
   if ((L.hero || L.doll) && drawHeroPlanche(c, ox, oy, L, d, f, t)) return;
@@ -354,7 +311,7 @@ export function drawChar(c, ox, oy, L, d, f, t = 0, noArm = false) {
   if (!L.oldDraw && drawPaperDoll(c, ox, oy, L, d, f)) return;   // 18/11 : tout le monde en poupée dessinée par le code (src/render/paperdoll.js)
   if (L.sheet && drawSheet(c, ox, oy, L, d, f)) return;
   if (L.doll) { drawDoll(c, ox, oy, L, d, f); return; }   // héros : poupée de sprites (calques)
-  if (L.hero && heroCanUseSheet(L) && drawHeroSheet(c, ox, oy, L, d, f)) return;   // héros : planche recolorée   // planche de sprites si elle existe
+     // héros : planche recolorée   // planche de sprites si elle existe
   const blink = (t % 4200) < 130, spr = charSprite(L, d, f || 0, blink, noArm), x = ox - 3, y = oy - 12;
   if (L.kid) {   // enfant : tête entière, buste et jambes raccourcis
     c.drawImage(spr, 0, 0, 18, 15, x, y + 6, 18, 15);

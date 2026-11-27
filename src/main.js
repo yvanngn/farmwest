@@ -162,7 +162,7 @@ const chestPanel = createChestPanel(g, audio);
 createFishPanel(g, audio);
 createParcPanel(g, audio);
 const mapView = createMapView(g, renderer, audio);
-const arcade = createArcade(g); g.bus.on('arcade', kind => arcade.open(kind));
+const arcade = createArcade(g); g.bus.on('arcade', kind => arcade.open(kind)); g.bus.on('ballDuel', peer => arcade.challenge(peer));   // 27/11 (soir) : défi depuis les émojis
 const board = createBoard(g, audio);
 const dialog = createDialog(g, audio);
 const night = createNight({ audio, save: () => doSave(false) });

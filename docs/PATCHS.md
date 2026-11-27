@@ -3,6 +3,13 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.3 (27/11/2026)
+- Les fermes sont bien plus boisées et fleuries (3 fois plus d'arbres et de fleurs), sans jamais bloquer la hache ni la pioche.
+- Chez un voisin, les baies, le bois et les pierres tombent par terre : le premier qui passe les ramasse.
+- La roue des émojis est plus claire (moins d'émojis, bien rangés dans le cercle) et permet de défier un joueur au Farm Ball.
+- La page « Liens » montre les portraits des habitants, en grand, même sur téléphone.
+- Plus aucun bout de sac à dos sur le héros.
+
 ## 0.3.2 (27/11/2026)
 - **Nouvelle arrivée** : le train traverse la campagne pendant que tu repenses à ta vie d'avant, puis le Maire t'accueille en gare.
 - Les habitants se présentent la première fois, puis ne répètent plus les mêmes phrases.

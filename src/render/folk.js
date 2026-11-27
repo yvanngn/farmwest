@@ -354,7 +354,7 @@ function buildSide(c, s) {
 // ---------- la distribution ----------
 const skin = '#f4c8a0';
 const CAST_LIST = [
-  { id: 'heros', n: 'Le héros', hair: 'messy', eye: '#3a6aa8', blush: 1, garments: ['overalls', 'backpack'], mats: { skin, hair: '#8a4f28', top: '#c0342e', over: '#3f62a8', overD: '#33508a', pant: '#4a6aaa', shoe: '#6a3e22', pack: '#7a5232' }, pattern: { top: { type: 'plaid' } } },
+  { id: 'heros', n: 'Le héros', hair: 'messy', eye: '#3a6aa8', blush: 1, garments: ['overalls'], mats: { skin, hair: '#8a4f28', top: '#c0342e', over: '#3f62a8', overD: '#33508a', pant: '#4a6aaa', shoe: '#6a3e22', pack: '#7a5232' }, pattern: { top: { type: 'plaid' } } },
   { id: 'myst', n: 'Myst', hair: 'spiky', eye: '#7ab4d8', sleepy: 1, serious: 1, tall: 1, thin: 1, garments: ['coat', 'lapels'], mats: { skin: '#eedcd0', hair: '#24202c', top: '#22202a', coat: '#2e2a38', lapel: '#3e3a4c', pant: '#3a3844', shoe: '#4a3426' } },
   { id: 'luna', n: 'Luna', f: 1, hair: 'bun', pencil: 1, eye: '#5a7a4a', blush: 1, garments: ['hoodie'], mats: { skin, hair: '#7a4a2a', top: '#2a6ad0', topD: '#2256b0', pant: '#7a9ac8', shoe: '#f0f0f4' } },
   { id: 'franck', n: 'Franck', hair: 'short', eye: '#5a4a3a', garments: [], mats: { skin, hair: '#7a4a2a', top: '#c8b48a', pant: '#6a4a2a', shoe: '#4a3020' }, pattern: { top: { type: 'knit' } } },

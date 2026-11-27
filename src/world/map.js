@@ -128,10 +128,10 @@ export function genObjects(seed = 12345) {
     if (!freeForObj(x, y)) continue;
     const v = r(), kind = KINDS[r() * 3 | 0];
     if (isForest(x)) {
-      if (v < 0.30) { if (trees++ < FOREST.MAX_TREES) o[key(x, y)] = newTree(kind); }
+      if (v < 0.80) { if (trees++ < FOREST.MAX_TREES) o[key(x, y)] = newTree(kind); }   // 27/11 (soir) : 3 fois plus d'arbres (demande de l'utilisateur)
       // 19/11 : plus de cailloux ni de gros rochers à la ferme : tout est à la carrière, au nord
     }
-    else if (v < 0.10) o[key(x, y)] = newTree(kind);
+    else if (v < 0.30) o[key(x, y)] = newTree(kind);   // 27/11 (soir) : × 3
   }
   for (const [x, y] of AXE_GROVE) o[key(x, y)] = newTree(KINDS[(x + y) % 3]);   // petit bois du sud
   for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [1, 2], [0, 2], [-1, 2]]) delete o[key(BIG_TREE.x + dx, BIG_TREE.y + dy)];
@@ -141,6 +141,8 @@ export function genObjects(seed = 12345) {
 // 20/11 (demande de l'utilisateur) : la hache doit toujours être accessible depuis l'entrée sud de la ferme : on retire les
 // arbres sur le chemin le moins boisé (le joueur n'a pas encore de hache pour les couper).
 export const AXE_GOALS = [[8, 31], [7, 32], [6, 31], [7, 30]];   // cases d'où l'on prend la hache (en 7,31)
+export const PICK_GOALS = [[15, 3], [14, 4], [15, 4]];   // 27/11 (soir) : cases d'où l'on prend la pioche (en 14,3)
+const ACCESS_GOALS = [AXE_GOALS, PICK_GOALS];
 export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
   const S0 = { scene: 'farm', objs: {}, built: {} }, W = CFG.W, H = CFG.H, cost = new Map(), prev = new Map(), K = (x, y) => x + ',' + y;
   const dq = [[from[0], from[1]]]; cost.set(K(...from), 0);
@@ -152,7 +154,9 @@ export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
       if (nc < (cost.get(k) ?? Infinity)) { cost.set(k, nc); prev.set(k, K(x, y)); w ? dq.push([nx, ny]) : dq.unshift([nx, ny]); }
     }
   }
-  const goal = AXE_GOALS.map(([x, y]) => K(x, y)).filter(k => cost.has(k)).sort((a, b) => cost.get(a) - cost.get(b))[0];
-  for (let k = goal; k; k = prev.get(k)) if (o[k] && (o[k].t === 'tree' || o[k].t === 'stump')) delete o[k];
+  for (const G of ACCESS_GOALS) {   // 27/11 (soir) : la hache, et aussi la pioche (contre la grange)
+    const goal = G.map(([x, y]) => K(x, y)).filter(k => cost.has(k)).sort((a, b) => cost.get(a) - cost.get(b))[0];
+    for (let k = goal; k; k = prev.get(k)) if (o[k] && (o[k].t === 'tree' || o[k].t === 'stump')) delete o[k];
+  }
   return o;
 }

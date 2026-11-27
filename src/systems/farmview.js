@@ -119,6 +119,9 @@ export function withView(g, fn) {
   g.S = V; g.inView = true; setFarmLot(V.farmLot);
   const from = V.scene;
   try { r = fn(); } finally { g.S = real; g.inView = false; setFarmLot(myLot); }
+  for (const d of g.viewDrops || []) for (let i = 0; i < d.n; i++) { const a = d.x + [0, 1, -1, 0, 1, -1][i % 6], b = d.y + 1 + (i >= 3 ? 1 : 0);   // 27/11 (soir) : baies, bois… tombés chez le voisin
+    (real.drops ||= []).push({ scene: 'farm:' + V.farmLot, x: a, y: b, id: d.id, n: 1, fx: d.x, fy: d.y, born: g.now() }); }
+  g.viewDrops = null;
   for (const k in V) if (!SKIP.has(k) && V[k] !== real[k]) real[k] = V[k];
   if (V.scene !== from) {   // une porte : dans ses bâtiments, on reste chez lui ; ailleurs, on part
     const N = V.farmLot, sc = V.scene === 'farm' ? 'farm:' + N : OWNER_INSIDE.has(V.scene) ? V.scene + '@' + N : V.scene === 'farm:' + (myLot || 0) ? 'farm' : V.scene;
