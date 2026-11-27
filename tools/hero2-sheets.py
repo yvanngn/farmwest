@@ -19,6 +19,7 @@ SHEETS = [   # nom, image, cases de profil dessinées vers la droite (→ retour
 TOOLS = [   # outils (3 × 3 : lever, frapper, après) : nom, image, cases de profil vers la droite. Les éclats de Gemini sont gardés (choix de l'utilisateur).
     ('hero_hv_axe', 'docs/sprites/heros-vagabond-hache.jpg', ()),
     ('hero_hv_pick', 'docs/sprites/heros-vagabond-pioche.jpg', (0, 1, 2)),
+    ('hero_fm_axe', 'docs/sprites/heroine-mecano-hache.jpg', (), (4, [[0, 1, 2], [0, 1, 2], [0, 1, 3]])),   # 27/11 : planche 3 × 4 (une case « debout » en trop par rangée) → on garde lever, frapper, après
 ]
 def demag(c):   # fond magenta enfermé (entre les jambes) → transparent
     c = c.copy(); rgb = c[..., :3].astype(int); m = (rgb[..., 0] > 150) & (rgb[..., 2] > 150) & (rgb[..., 1] < 110)
@@ -57,9 +58,11 @@ for name, path, pflip in SHEETS:
     H = HS[name.rsplit('_', 1)[0]]; REF[name.rsplit('_', 1)[0]] = _
     lines.append(f"  {name}: {{ fw: {round(W * H / Hh)}, fh: {H}, sw: {W}, sh: {Hh}, n: 4, url: '{to_url(sh)}', mask: '{to_url(mk)}' }}")
     print(name, W, Hh, 'cheveux', int(hair.sum()))
-for name, path, pflip in TOOLS:   # comme les coups d'outils de tools/hero-sheets.py (tête alignée, échelle prise sur le dos en frappe)
+for name, path, pflip, *pk in TOOLS:   # comme les coups d'outils de tools/hero-sheets.py (tête alignée, échelle prise sur le dos en frappe)
     if not os.path.exists(os.path.join(ROOT, path)): continue
-    G = grid(os.path.join(ROOT, path), 3, 3); rows = [G[0], G[1], [c[:, ::-1].copy() if i in pflip else c for i, c in enumerate(G[2])]]
+    G = grid(os.path.join(ROOT, path), pk[0][0] if pk else 3, 3)
+    if pk: G = [[G[ri][ci] for ci in cs] for ri, cs in enumerate(pk[0][1])]
+    rows = [G[0], G[1], [c[:, ::-1].copy() if i in pflip else c for i, c in enumerate(G[2])]]
     rows = [[demag(c) for c in r] for r in rows]
     Hh = max(c.shape[0] for r in rows for c in r); half = max(max(head_x(c), c.shape[1] - head_x(c)) for r in rows for c in r); W = int(np.ceil(half * 2)) + 2
     sh = np.zeros((Hh * 3, W * 3, 4), 'uint8')
@@ -67,11 +70,12 @@ for name, path, pflip in TOOLS:   # comme les coups d'outils de tools/hero-sheet
         for ci, c in enumerate(r):
             h, w = c.shape[:2]; x = int(round(W / 2 - head_x(c))); x = max(0, min(W - w, x)); sh[ri * Hh + Hh - h:ri * Hh + Hh, ci * W + x:ci * W + x + w] = c[:, :W - x] if w > W - x else c
     base = name.rsplit('_', 1)[0]; hair = tool_hair(sh, REF[base], Hh)
+    if base == 'hero_fm': hair &= ~goggles(sh)   # les lunettes de la mécano ne prennent pas la couleur des cheveux
     mk = np.zeros_like(sh); mk[..., 0] = hair * 255; mk[..., 3] = 255
     H = HS[base]; ref = rows[1][2].shape[0]
     Image.fromarray(sh).save(os.path.join(ROOT, f'assets/sprites/{name}.png'))
     lines.append(f"  {name}: {{ fw: {round(W * H / ref)}, fh: {round(Hh * H / ref)}, sw: {W}, sh: {Hh}, n: 3, url: '{to_url(sh)}', mask: '{to_url(mk)}' }}")
     print(name, W, Hh, 'cheveux', int(hair.sum()))
 p = os.path.join(ROOT, 'src/render/sheets.js'); js = open(p).read()
-js = re.sub(r"\n  (" + '|'.join(n for n, _, _ in SHEETS + TOOLS) + r"): \{[^\n]*", '', js)
+js = re.sub(r"\n  (" + '|'.join(t[0] for t in SHEETS + TOOLS) + r"): \{[^\n]*", '', js)
 head, tail = js.rsplit('};', 1); open(p, 'w').write(head.rstrip().rstrip(',') + ',\n' + ',\n'.join(lines) + '\n};' + tail)

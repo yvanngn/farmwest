@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.1** — 2026-11-27 17:30 — Mécano : planche hache ; test Farm Ball à deux réparé
 - **0.3.0** — 2026-11-27 16:59 — Patch 0.3.0 : clôture (robot, manuel, liste de complétion, résumé des nouveautés)
 - **0.2.50** — 2026-11-27 16:45 — Lot 12 du patch 0.3.0 : maison du Maire, fontaine, calendrier, cocher
 - **0.2.49** — 2026-11-27 16:34 — Lot 11 du patch 0.3.0 : Farm Ball, personnages et pouvoirs
