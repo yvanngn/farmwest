@@ -113,7 +113,8 @@ test('héros (18/11 soir) : sexe et plus de choix, anciens looks convertis', asy
   const { defaultState, migrate } = await import('../src/core/state.js');
   const L = defaultState().look;
   assert.equal(L.doll, true);
-  for (const k of ['skin', 'eye', 'hairC', 'shirt', 'pants', 'shoes']) assert.ok(HERO_OPTS[k].includes(L[k]), k);
+  for (const k of ['skin', 'hairC', 'shirt', 'pants', 'shoes']) assert.ok(HERO_OPTS[k].includes(L[k]), k);
+  assert.equal(L.eye, '', '27/11 (lot 6) : yeux de la planche par défaut (« Naturels »)');
   for (const k of ['body', 'hair', 'hat', 'top', 'extra', 'bottom', 'beard']) assert.ok(L[k] in HERO_OPTS[k], k);
   const m = migrate({ name: 'x', look: { body: 'h', hair: 2, shirt: '#123456', hat: 'melon', overalls: '#5a3a2a' } }).look;
   assert.equal(m.hair, 'messy', 'coiffure inconnue → en bataille'); assert.equal(m.hat, '', 'chapeau inconnu → aucun'); assert.equal(m.shirt, '#123456'); assert.equal(m.extra, 'overalls'); assert.equal(m.extraC, '#5a3a2a');

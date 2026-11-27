@@ -7,6 +7,9 @@ Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot
 
 Plan : `docs/PATCH-0.3.0.md`.
 
+### Personnalisation (lot 6)
+- La couleur des yeux se choisit à part (« Naturels » par défaut) : changer les cheveux ne touche plus aux yeux, et inversement.
+
 ### Nouveaux habitants et commerces
 - **Michou** tient le magasin général (bois, pierres, fleurs, graines, et cinq légumes de saison) ; certains jours il joue du ukulélé devant sa boutique.
 - **Gérald** le boucher, **Mikou** la poissonnière, **Ivan** au musée, **Mary** à la nouvelle **bibliothèque** (ouverte de 12 h à 23 h).

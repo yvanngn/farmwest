@@ -31,7 +31,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
       + sec('Couleur de peau', 'skin', HERO_SKIN, 1)
       + (L.model ? '' : sec('Chemise', 'shirt', HERO_SHIRT, 1))
       + (L.model === 'm' ? '' : sec(L.model === 'v' ? 'Poncho' : 'Salopette', 'extraC', HERO_OVERALLS, 1))
-      + sec('Couleur des yeux', 'eye', HERO_EYE, 1);
+      + `<div style="margin-top:8px"><b>Couleur des yeux</b><div class="row"><button class="${L.eye ? '' : 'on'}" data-k="eye" data-v="">Naturels</button>` + HERO_EYE.map(v => `<div class="chip ${L.eye === v ? 'sel' : ''}" style="background:${v}" data-k="eye" data-v="${v}"></div>`).join('') + '</div></div>';   // 27/11 (lot 6) : yeux de la planche par défaut
   }
   // couleur facultative : « Aucun » puis le nuancier
   function opt(title, k, vals = WEST_OPTS[k]) {

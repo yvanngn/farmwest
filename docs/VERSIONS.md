@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.45** — 2026-11-27 14:23 — Lot 6 du patch 0.3.0
 - **0.2.44** — 2026-11-27 14:18 — Comptoirs : nouveaux habitants, magasin général, bibliothèque, bureau du shérif
 - **0.2.43** — 2026-11-27 13:51 — Lot 5 du patch 0.3.0
 - **0.2.42** — 2026-11-27 13:45 — Lot 4 du patch 0.3.0
