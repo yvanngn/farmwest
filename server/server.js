@@ -5,14 +5,17 @@
 //   → { t: 'meta', meta }             mettre à jour sa présence
 //   → { t: 'bc', ev, p }              diffuser un évènement aux autres joueurs du salon (positions, combats, rocher)
 //   ← { t: 'bc', ev, p }   ← { t: 'presence', state: { uid: [meta] } }
+//   → { t: 'claim', id }              27/11 : ramasser un objet au sol ; le premier gagne : ← { t: 'claimed', id, ok }, et les autres
+//                                     reçoivent ← { t: 'bc', ev: 'dropTaken', p: { id, by } }
 import { WebSocketServer } from 'ws';
 import { createDb, GameError } from './db.js';
 
 const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
-const BC_EVENTS = new Set(['pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
+const BC_EVENTS = new Set(['drop', 'pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
 
 export function createServer({ db, port = PORT, host = HOST, log = console.log }) {
   const rooms = new Map();   // id de partie → Set de connexions
+  const claims = new Map();  // 27/11 : id de partie → objets au sol déjà ramassés (le premier qui réclame l'a)
   const wss = new WebSocketServer({ port, host, maxPayload: 4 * 1024 * 1024 });
   const send = (ws, m) => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
   function presence(room) {
@@ -22,7 +25,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
   }
   function leave(ws) {
     const r = ws.room; if (!r) return; const set = rooms.get(r); ws.room = null;
-    if (set) { set.delete(ws); if (!set.size) rooms.delete(r); else presence(r); }
+    if (set) { set.delete(ws); if (!set.size) { rooms.delete(r); claims.delete(r); } else presence(r); }
   }
   const FN = {
     hello: async (ws, a) => { ws.uid = await db.hello(a.name); return { uid: ws.uid }; },   // 25/11 : par le nom du joueur
@@ -61,6 +64,11 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
         if (!rooms.has(ws.room)) rooms.set(ws.room, new Set());
         rooms.get(ws.room).add(ws); presence(ws.room);
       } else if (m.t === 'meta' && ws.room) { ws.meta = m.meta || {}; presence(ws.room); }
+      else if (m.t === 'claim' && ws.room && m.id) {   // 27/11 (lot 5) : objet au sol, le premier qui le réclame l'a
+        const id = String(m.id).slice(0, 80), got = claims.get(ws.room) || claims.set(ws.room, new Set()).get(ws.room), ok = !got.has(id);
+        if (ok) { got.add(id); if (got.size > 20000) got.delete(got.values().next().value); const msg = JSON.stringify({ t: 'bc', ev: 'dropTaken', p: { id, by: ws.uid } }); for (const c of rooms.get(ws.room) || []) if (c !== ws && c.readyState === 1) c.send(msg); }
+        send(ws, { t: 'claimed', id, ok });
+      }
       else if (m.t === 'bc' && ws.room && BC_EVENTS.has(m.ev)) {
         if (m.ev === 'chat' && m.p) m.p.t = String(m.p.t || '').slice(0, 80);   // messages courts
         const msg = JSON.stringify({ t: 'bc', ev: m.ev, p: m.p });

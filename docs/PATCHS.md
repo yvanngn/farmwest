@@ -7,6 +7,13 @@ Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot
 
 Plan : `docs/PATCH-0.3.0.md`.
 
+### À plusieurs (lot 5)
+- Plus de nom au-dessus de la tête des autres joueurs ; on les voit courir, et faire leurs gestes (hache, pioche, couteau, marteau…).
+- Quelqu'un qui entre dans la zone apparaît directement à sa place.
+- Les objets par terre se voient chez tout le monde ; le premier qui passe dessus les ramasse.
+- Sur un chantier (cabane, grange, poulailler), on voit pour chaque matériau ce qu'il faut, ce qu'il reste à mettre et ce qu'on a sur soi.
+- En courant, l'animation est plus rapide et le personnage rebondit.
+
 ### Comptoirs et ranch (lot 4)
 - Les boutiques ouvrent de **9 h à 18 h**, fermées le dimanche. Igor, Harry et Sara sont derrière leur comptoir à ces heures-là, et nulle part ailleurs ; en dehors, on ne peut pas acheter (un message le dit).
 - Les chevaux du ranch marchent, broutent et changent de direction dans leur enclos.
