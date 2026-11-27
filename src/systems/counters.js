@@ -3,6 +3,7 @@
 // (la halle, ses deux soirs) et Franck (coursier de nuit) ; la bibliothèque de Mary ouvre de 12 h à 23 h.
 // Le magasin d'amélioration est supprimé. Logique pure.
 import { SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
+import { ROUTINES } from '../data/routines.js';
 export const COUNTER_FROM = 9 * 60, COUNTER_TO = 18 * 60;
 export const HOURS = { library: [12 * 60, 23 * 60] };   // les autres : 9 h – 18 h
 const dayN = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
@@ -27,7 +28,7 @@ export function placeAtCounter(n, S, door) {
   const shop = shopOfVendor(n.id);
   const put = (scene, p, dir = 0) => { n.scene = scene; n.x = p.x; n.y = p.y; n.dir = dir; n.walking = false; n.sleeping = false; return true; };
   if (n.id === 'ivan' && !isSunday(S) && S.minute >= COUNTER_TO && S.minute < hoursOf('library')[1]) return put('shop_library', IVAN_READ, 1);   // le soir, il lit à la bibliothèque (pour Mary)
-  if (!shop || !counterOpen(S, shop)) return n.offDuty === 'none' ? put('none', { x: 0, y: 0 }) : false;
+  if (!shop || !counterOpen(S, shop)) return n.offDuty === 'none' && !ROUTINES[n.id] ? put('none', { x: 0, y: 0 }) : false;   // 27/11 (nuit) : avec une routine, il vit sa vie hors des heures d'ouverture
   if (n.id === 'harry' && S.coopJob && !S.coopJob.done) return false;   // Harry est sur le chantier du poulailler (dessiné là-bas)
   if (n.id === 'michou' && michouOutside(S, door)) { n.ukulele = true; return put('town', door); }
   n.ukulele = false;

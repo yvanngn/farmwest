@@ -20,7 +20,18 @@ export const ROUTINES = {
   jojo: { travail: [[480, 'travail'], [720, 'place'], [780, 'travail'], [1200, 'saloon?'], [1290, 'absent']],
     repos: [[540, 'travail'], [900, 'dimanche'], [1140, 'absent']] },
   luna: { travail: [[360, 'maison'], [420, 'travail'], [960, 'balade'], [1020, 'travail'], [1140, 'maison']],
-    repos: [[360, 'maison'], [600, 'dimanche'], [960, 'balade'], [1080, 'maison']] }
+    repos: [[360, 'maison'], [600, 'dimanche'], [960, 'balade'], [1080, 'maison']] },
+  // 27/11 (nuit, lot 3) : les commerçants, en dehors des heures de leur comptoir (le comptoir passe avant : counters.js)
+  gerald: { travail: [[1080, 'saloon?'], [1230, 'absent']],
+    repos: [[600, 'dimanche'], [900, 'place?'], [1080, 'saloon?'], [1230, 'absent']] },
+  mary: { travail: [[540, 'place?'], [700, 'absent']],
+    repos: [[600, 'dimanche'], [1020, 'place'], [1200, 'absent']] },
+  mikou: { travail: [[1080, 'place?'], [1200, 'absent']],
+    repos: [[660, 'dimanche'], [1080, 'saloon?'], [1260, 'absent']] },
+  ivan: { travail: [[0, 'absent']],
+    repos: [[600, 'place'], [840, 'dimanche'], [1080, 'absent']] },
+  michou: { travail: [[0, 'absent']],
+    repos: [[540, 'dimanche'], [960, 'place?'], [1140, 'absent']] }
 };
 // Places au saloon (scène « bar ») : une par habitant qui a une routine (dans l'ordre de ROUTINES), jamais deux sur la même.
-export const SALOON_SEATS = [{ x: 4.5, y: 6.6 }, { x: 9.5, y: 6.6 }, { x: 4.5, y: 8.6 }, { x: 9.5, y: 8.6 }, { x: 6.5, y: 4.6 }, { x: 1.5, y: 7.6 }, { x: 10.5, y: 5.6 }, { x: 1.5, y: 5.6 }];
+export const SALOON_SEATS = [{ x: 4.5, y: 6.6 }, { x: 9.5, y: 6.6 }, { x: 4.5, y: 8.6 }, { x: 9.5, y: 8.6 }, { x: 6.5, y: 4.6 }, { x: 1.5, y: 7.6 }, { x: 10.5, y: 5.6 }, { x: 1.5, y: 5.6 }, { x: 6.5, y: 7.6 }, { x: 8.5, y: 4.6 }, { x: 2.5, y: 9.6 }, { x: 5.5, y: 9.6 }, { x: 10.5, y: 9.6 }];
