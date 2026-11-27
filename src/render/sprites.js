@@ -205,7 +205,7 @@ export const HERO_SHEET_MS = 150;
 // Les planches n'ont que des pas : tools/stand-frames.py ajoute une 5e colonne « debout » (champ stand de la planche).
 export const standCol = S => S.stand ?? 0;
 export const HERO_HAIR = ['', '#2a2026', '#4a2c1a', '#d8a850', '#b8482a', '#e8e0d0', '#6a6a72', '#3a5a9a'];   // '' = naturel
-export const heroSheetName = L => 'hero_' + (L.body === 'f' ? 'f' : 'h') + '_n';   // 21/11 (décision de l'utilisateur) : plus de sac à dos sur les héros, une seule planche par personnage
+export const heroSheetName = L => { const sx = L.body === 'f' ? 'f' : 'h', m = 'hero_' + sx + (L.model || '') + '_n'; return L.model && SHEETS[m] ? m : 'hero_' + sx + '_n'; };   // 27/11 : modèle de héros au choix (L.model : '' classique, 'v' vagabond)   // 21/11 (décision de l'utilisateur) : plus de sac à dos sur les héros, une seule planche par personnage
 const HERO_RECOLOR = new Map();
 const hexHsl = hex => { const c = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255), mx = Math.max(...c), mn = Math.min(...c), l = (mx + mn) / 2, dd = mx - mn;
   if (!dd) return [0, 0, l]; const s = dd / (1 - Math.abs(2 * l - 1)); let h = mx === c[0] ? ((c[1] - c[2]) / dd) % 6 : mx === c[1] ? (c[2] - c[0]) / dd + 2 : (c[0] - c[1]) / dd + 4; return [h * 60, s, l]; };
@@ -257,7 +257,7 @@ function heroSheetImage(name, L = {}) {
 }
 const heroKey = (name, L) => { const C = heroColors(L); return name + C.hairC + C.skin + C.shirt + C.overalls; };
 // 19/11 : coup de pioche dessiné d'après la planche fournie (héroïne pour l'instant) : levée haute, levée, frappe.
-export const heroToolSheet = (L, tool = 'pick') => { const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 19/11 : pioche, hache
+export const heroToolSheet = (L, tool = 'pick') => { const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + (L.model || '') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 27/11 : un autre modèle sans sa planche d'outil → outil dessiné par le code (jamais le geste de l'autre personnage)   // 19/11 : pioche, hache
 export const heroPickSheet = L => heroToolSheet(L, 'pick');
 export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   const name = heroToolSheet(L, tool), S = SHEETS[name], img = name && heroSheetImage(name, L); if (!img) return false;

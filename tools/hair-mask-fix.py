@@ -6,7 +6,7 @@ F = 'src/render/sheets.js'; s = open(F).read(); bad = 0
 def dec(u): return Image.open(io.BytesIO(base64.b64decode(u.split(',', 1)[1]))).convert('RGBA')
 def skin(r, g, b): return r > 150 and g > 95 and r >= b and r - b > 22 and r - g < 95 and r - g > 4   # = isSkinPx (sprites.js)
 def near(c, pal): return any(abs(c[0]-p[0]) + abs(c[1]-p[1]) + abs(c[2]-p[2]) <= 10 for p in pal)
-for name in re.findall(r"\n  (hero_[hf]_\w+): \{", s):
+for name in re.findall(r"\n  (hero_[hf]v?_\w+): \{", s):
     m = re.search(r"\n  " + name + r": \{[^\n]*", s); line = m.group(0)
     d = dict(re.findall(r"(url|mask): '(data:image/png;base64,[^']+)'", line))
     if 'mask' not in d: continue

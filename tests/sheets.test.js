@@ -2,10 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SHEETS } from '../src/render/sheets.js';
 import * as N from '../src/data/npcs.js';
+import { RAOUL_LOOK } from '../src/data/raoul.js';
 
 test('20/11 : chaque planche demandée existe, et sheets.js ne garde que les planches utilisées', () => {
   const used = new Set(['esprit2']);   // le fantôme (renderer.js, 21/11 : planche générée par l'utilisateur)
   for (const n of Object.values(N)) if (n && n.look && n.look.planche) { assert.ok(SHEETS[n.look.planche], `${n.name} : planche ${n.look.planche} absente`); used.add(n.look.planche); }
+  assert.ok(SHEETS[RAOUL_LOOK.planche], 'Raoul : planche absente'); used.add(RAOUL_LOOK.planche);   // 27/11 : Raoul (src/data/raoul.js, pas dans NPCS)
   for (const k of Object.keys(SHEETS)) assert.ok(used.has(k) || k.startsWith('hero_'), `planche inutilisée dans sheets.js : ${k}`);
   for (const k of Object.keys(SHEETS)) { const S = SHEETS[k]; assert.ok(S.sw && S.sh && S.fw && S.fh, `${k} : tailles sw/sh/fw/fh`); }
 });
@@ -34,4 +36,20 @@ test('24/11 : chaque planche de marche a sa colonne « debout », utilisée à l
 test('26/11 : couleur des cheveux — conversion de couleurs fidèle (teinte gardée pour la gamme ombre → lumière)', async () => {
   const { hexHsl, hslRgb } = await import('../src/render/sprites.js'), { HERO_HAIR } = await import('../src/render/sprites.js');
   for (const c of HERO_HAIR.filter(Boolean)) { const back = hslRgb(...hexHsl(c)), want = [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)); back.forEach((v, i) => assert.ok(Math.abs(v - want[i]) <= 1, c)); }
+});
+
+test('27/11 : héros 2 « le vagabond » : planche de marche choisie, gardée à la sauvegarde, outil dessiné par le code sans sa planche', async () => {
+  const { heroSheetName, heroToolSheet } = await import('../src/render/sprites.js'), { toDoll } = await import('../src/core/state.js');
+  assert.equal(heroSheetName({ body: 'h', model: 'v' }), 'hero_hv_n');
+  assert.equal(heroSheetName({ body: 'h' }), 'hero_h_n');
+  assert.equal(heroSheetName({ body: 'f', model: 'v' }), 'hero_f_n');
+  assert.ok(SHEETS.hero_hv_n.mask && SHEETS.hero_hv_n.stand === 4, 'masque des cheveux et colonne debout');
+  assert.equal(heroToolSheet({ doll: true, body: 'h', model: 'v' }, 'pick'), 'hero_hv_pick', 'sa pioche, jamais celle du héros classique');
+  assert.equal(heroToolSheet({ doll: true, body: 'f', model: 'm' }, 'axe'), SHEETS.hero_fm_axe ? 'hero_fm_axe' : null, 'mécano sans planche de hache : outil dessiné par le code');
+  assert.equal(toDoll({ body: 'h', model: 'v' }).model, 'v');
+  assert.equal(toDoll({ body: 'f', model: 'v' }).model, undefined);
+  assert.equal(heroSheetName({ body: 'f', model: 'm' }), 'hero_fm_n', 'héroïne 2 : la mécano');
+  assert.equal(toDoll({ body: 'f', model: 'm' }).model, 'm');
+  assert.equal(heroToolSheet({ doll: true, body: 'h', model: 'v' }, 'axe'), 'hero_hv_axe');
+  assert.ok(SHEETS.hero_hv_axe.mask && SHEETS.hero_hv_pick.mask && SHEETS.hero_fm_n.stand === 4);
 });
