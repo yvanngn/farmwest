@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.16** — 2026-11-27 23:57 — intro : train wagon par wagon dans le virage, bulle compacte ; vagabond de profil retourné
 - **0.3.15** — 2026-11-27 23:41 — intro : la caméra suit tout le train dans le virage, pause en gare
 - **0.3.14** — 2026-11-27 23:35 — diligence : trot du cheval de profil en 8 images par squelette (Trotteur)
 - **0.3.13** — 2026-11-27 23:24 — Test Farm Ball à deux : clic sur « Jouer » après le choix du personnage
