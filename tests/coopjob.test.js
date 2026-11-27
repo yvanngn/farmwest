@@ -12,6 +12,6 @@ test('25/11 : le poulailler avec Harry — 300 bois et 200 pierres, en plusieurs
   g.S.inv.wood = 250; assert.equal(coopDeposit(g, c.x0, c.y0), 'coopDone'); assert.ok(g.S.built.coop); assert.ok(!harryOnSite(g.S));
 });
 test('25/11 : Sara tient l’animalerie et a sa maison dans la zone résidentielle', () => {
-  assert.ok(NPCS.sara); assert.equal(NPCS.sara.outScene, 'shop_animals');
+  assert.ok(NPCS.sara); assert.equal(NPCS.sara.home, 'sara');   // 27/11 (lot 4) : à l'animalerie aux heures d'ouverture (counters.js)
   assert.ok(SCENES.quartier.doors.some(d => d.to === 'sara')); assert.ok(SCENES.sara.doors.some(d => d.to === 'quartier'));
 });

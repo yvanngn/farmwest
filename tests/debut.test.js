@@ -324,7 +324,7 @@ test('Farmwest lot 6 (revu le 18/11) : Harry vend le plan du coffre ; métier de
   const { craftHand } = await import('../src/systems/cooking.js');
   const { contribute } = await import('../src/systems/repair.js');
   const { g, S } = start({ minute: 600, repair: { house: { wood: 30, stone: 15 }, grange: { wood: 0, stone: 0 } }, inv: { wood: 120, stone: 40 }, sel: 'hammer' });
-  registerNPC(g, HARRY); placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(g.npcs.harry.scene, 'town');
+  registerNPC(g, HARRY); placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(g.npcs.harry.scene, 'shop_carpenter', '27/11 : à 10 h, à son comptoir');
   talk(g, 'harry'); assert.ok(!S.recipes.includes('chest'), 'pas avant la cabane');
   for (let i = 0; i < 20 && !isRepaired(S, 'house'); i++) contribute(g, 'house');
   assert.ok(jobXp(S, 'charpentier') > 0, 'les coups de marteau comptent pour le métier');
