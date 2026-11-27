@@ -31,7 +31,7 @@ export function farmSnapshot(S) {
 // Je visite la ferme N et j'ai reçu son état : la vue à dessiner. Mes propres champs (position, apparence, vie, énergie,
 // heure, objet en main) restent les miens ; la ferme est celle du propriétaire. La même vue est réutilisée d'une image à
 // l'autre (les secousses d'objets y vivent) ; elle est refaite quand un nouvel état arrive.
-const MINE = ['x', 'y', 'dir', 'look', 'name', 'sel', 'hp', 'maxHp', 'energy', 'maxE', 'minute', 'day', 'season', 'year', 'weather', 'inv', 'money', 'intro', 'game'];
+const MINE = ['x', 'y', 'dir', 'look', 'name', 'sel', 'hp', 'maxHp', 'energy', 'maxE', 'minute', 'day', 'season', 'year', 'weather', 'inv', 'money', 'intro', 'game', 'tools', 'equip', 'pxp', 'skills', 'recipes'];   // 27/11 (nuit) : mes outils restent les miens chez un voisin (avant : on avait les siens)
 // 27/11 (soir, demande de l'utilisateur) : une ferme sans propriétaire en ligne a le même modèle que la ferme principale
 // (herbe, arbres, baies, fleurs, quelques cailloux) : un état de départ tiré de son numéro (toujours le même).
 const DEFAULTS = {};
@@ -101,7 +101,7 @@ export function othersInView(others, lot, myLot) {
 // ---------------------------------------------------------------- aider chez les autres
 const MAPS = ['objs', 'plots', 'tilled', 'repair', 'built', 'flags'];            // envoyés case par case
 const WHOLE = ['animals', 'tent', 'fires', 'chests', 'pots', 'coopJob', 'bed', 'workbench', 'rainbow', 'grange', 'home', 'furni'];   // 27/11 (soir) : + la maison (niveaux, pièces) et ses meubles   // envoyés en entier
-const SKIP = new Set([...FARM_KEYS, 'drops', 'nature', 'mounds', 'scene', 'farmLot', 'x', 'y', 'dir', '_snap']);
+const SKIP = new Set([...FARM_KEYS.filter(k => k !== 'tools'), 'drops', 'nature', 'mounds', 'scene', 'farmLot', 'x', 'y', 'dir', '_snap']);
 const J = v => JSON.stringify(v ?? null);
 // Ce qui a changé sur la ferme entre l'état reçu (base) et la vue (après mon action).
 export function diffFarm(base, V) {

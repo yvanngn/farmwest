@@ -58,6 +58,7 @@ import { ghostTick } from './systems/ghost.js';
 import { BUSHES } from './data/recipes.js';
 import { createRepairPanel } from './ui/repairPanel.js';
 import { createHomePanel } from './ui/homePanel.js';
+import { createTradePanel } from './ui/tradePanel.js';
 import { autoPickup } from './systems/grange.js';
 import { pickTestSword } from './systems/wild.js';
 import { ensureNature, rainbowTick, pickFlower, digTreasure } from './systems/nature.js';
@@ -278,6 +279,7 @@ const title = createTitle({
   onSettings() { settingsPanel.open(); }
 });
 const repairPanel = createRepairPanel(g);
+createTradePanel(g);   // 27/11 (nuit) : échange entre joueurs
 const homePanel = createHomePanel(g);   // 27/11 (lot 8)
 const input = createInput(cv, g, renderer, { isActive: () => started && !custom.isOpen() && !title.isOpen() && !dialog.isOpen && !introActive(g.S) && !g.cutscene, onMenu: () => menu.open() });
 
@@ -367,7 +369,8 @@ const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {
   if (!g.inGame) return;
   { const on = !!g.S.placingF; for (const id of ['bRotF', 'bCancelF']) { const b = document.getElementById(id); if (b) b.hidden = !on; } }   // 27/11 (soir) : meuble en main
-  { const b = document.getElementById('bTill'), on = (g.S.scene || 'farm') === 'farm' && !g.inView && hasTool(g.S, 'shovel'); if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; document.body.classList.remove('labour'); if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour
+  { const b = document.getElementById('bTill'), on = /^farm(:\d)?$/.test(g.S.scene || 'farm') && hasTool(g.S, 'shovel');   // 27/11 (nuit) : aussi chez un voisin
+  if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; document.body.classList.remove('labour'); if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour
   initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
   // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : 📜 ; menu : l'icône de la tuile concernée)
   const tileIcon = k => (GROUPS.flatMap(G => G.items).find(t => t[0] === k) || [])[1] || '✨';

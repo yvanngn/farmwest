@@ -776,3 +776,11 @@ body:has(#ovTexts.on) #tourne { display: none }   /* 27/11 (soir) : l'éditeur d
 #bRotF { position: absolute; right: calc(var(--act) * 1.95); bottom: calc(var(--act) * 1.2) }
 #bCancelF { position: absolute; right: calc(var(--act) * 1.95); bottom: calc(var(--act) * .25) }
 #bRotF[hidden], #bCancelF[hidden] { display: none }
+/* 27/11 (nuit) : fenêtre d'échange entre joueurs */
+#ovTrade .tr-box { max-width: 560px; width: 94vw; max-height: 88vh; overflow: auto }
+#ovTrade .tr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+#ovTrade .tr-cols ul { margin: 4px 0; padding-left: 18px }
+#ovTrade .tr-bag { display: flex; flex-wrap: wrap; gap: 4px }
+#ovTrade .tr-bag button small { opacity: .7 }
+#ovTrade .tr-act { display: flex; gap: 8px; margin-top: 8px }
+#ovTrade input[type=number] { width: 80px }

@@ -6,6 +6,9 @@ import { repairAt } from '../systems/repair.js';
 import { act } from '../systems/actions.js';
 import { ITEMS } from '../data/items.js';
 import { dirFrom } from '../systems/movement.js';
+import { withView, baseScene } from '../systems/farmview.js';
+// 27/11 (nuit, demande de l'utilisateur) : chez un voisin, on laboure, sème et récolte comme chez soi (l'action se joue sur sa ferme)
+const farmHere = (g, x, y) => withView(g, () => farmAction(g, x, y));
 
 const MAP = { z: 'up', w: 'up', arrowup: 'up', s: 'down', arrowdown: 'down', q: 'left', a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right' };
 
@@ -28,7 +31,7 @@ export function createInput(cv, g, renderer, { isActive, onMenu }) {
       clearInterval(hold);
       hold = setInterval(() => { if (repairAt(g.S, tx, ty) && Math.hypot(tx + .5 - g.S.x, ty + .5 - g.S.y) < 3.2) act(g, tx, ty); }, 420);   // un coup de marteau toutes les 0,4 s
     }
-    dragMode = farmAction(g, tx, ty) || (S.scene || 'farm') === 'farm' && (!!g.tillMode || !!(ITEMS[S.sel] && ITEMS[S.sel].seed));   // 27/11 (lot 7) : mode labour : on glisse le doigt   // 18/11 : graines en main → on glisse sur tous les carrés (façon Hay Day)
+    dragMode = farmHere(g, tx, ty) || baseScene(S.scene) === 'farm' && (!!g.tillMode || !!(ITEMS[S.sel] && ITEMS[S.sel].seed));   // 27/11 (lot 7) : mode labour : on glisse le doigt   // 18/11 : graines en main → on glisse sur tous les carrés (façon Hay Day)
     const reach = isHouse(tx, ty) || isGrange(tx, ty) ? 2.5 : 1.4;
     // 19/11 : au joystick (téléphone), toucher l'écran ne fait plus marcher le héros : on agit seulement sur ce qui est à portée
     if (!dragMode && g.joyMode && e.pointerType !== 'mouse') { if (Math.hypot(tx + .5 - S.x, ty + .5 - S.y) <= reach + .4) g.player.target = { tx, ty, reach }; return; }
@@ -37,7 +40,7 @@ export function createInput(cv, g, renderer, { isActive, onMenu }) {
   cv.addEventListener('pointermove', e => {
     if (!dragging || !dragMode) return;
     const { tx, ty } = renderer.screenToTile(e), k = tx + ',' + ty;
-    if (k !== lastTile) { lastTile = k; farmAction(g, tx, ty); }
+    if (k !== lastTile) { lastTile = k; farmHere(g, tx, ty); }
   });
   addEventListener('pointerup', () => { dragging = dragMode = false; clearInterval(hold); });
   addEventListener('pointercancel', () => clearInterval(hold));

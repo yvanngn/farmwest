@@ -36,3 +36,10 @@ test('27/11 (nuit) : en mode labour, la zone du joystick laisse passer le doigt 
   assert.match(css, /body\.labour #joyZone \{ pointer-events: none \}/); assert.match(css, /body\.labour #stick \{ pointer-events: auto/);
   assert.match(m, /classList\.toggle\('labour', g\.tillMode\)/);
 });
+test('27/11 (nuit) : chez un voisin, mes outils restent les miens (pas les siens)', async () => {
+  const { farmView } = await import('../src/systems/farmview.js');
+  const { g } = makeGame({ state: { farmLot: 0, tools: { shovel: 1 } } });
+  receiveFarm(g, { lot: 1, data: { tools: { axe: 1 }, objs: {} } });
+  g.S.scene = 'farm:1';
+  const V = farmView(g); assert.equal(V.tools.shovel, 1); assert.ok(!V.tools.axe);
+});
