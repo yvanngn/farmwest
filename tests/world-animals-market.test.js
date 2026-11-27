@@ -101,7 +101,7 @@ test('ancienne sauvegarde (commandes du jour) migrée vers le panneau', () => {
 });
 
 test('village : portail, halle du marché et panneau d’affichage', () => {
-  const { g, S } = makeGame();
+  const { g, S } = makeGame({ state: { minute: 600 } });   // 27/11 : comptoirs ouverts de 9 h à 18 h
   const opened = []; g.bus.on('open', w => opened.push(w));
   S.scene = 'town'; S.x = 19.5; S.y = 7.5;
   assert.equal(act(g, 19, 6), 'board');

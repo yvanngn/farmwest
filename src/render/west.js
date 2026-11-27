@@ -157,7 +157,7 @@ export function buildWest(name, season) {
   // 7. décor : chevaux dans l'enclos, abreuvoir, voiliers au port
   if (name === 'ranch') {
     R(20 * T, 22 * T + 4, 3 * T, 8, '#6a4426'); R(20 * T + 2, 22 * T + 5, 3 * T - 4, 4, '#4a92d0');   // abreuvoir (24/11 : enclos agrandi)
-    for (const [hx, hy, col] of [[10, 18, '#7a4a2a'], [17, 21, '#3a2a20'], [26, 17, '#c8a070'], [29, 22, '#7a4a2a']]) drawHorse(R, hx * T, hy * T, col);
+    // 27/11 (lot 4, [13]) : les chevaux bougent : dessinés à chaque image (renderer.js, systems/horses.js)
   }
   if (name === 'port') for (const [bx, by] of [[3, 15], [12, 16], [22, 14], [31, 16]]) drawBoat(R, bx * T, by * T);
   // lot 11f : décor dense
@@ -170,13 +170,17 @@ export function buildWest(name, season) {
   return c;
 }
 
-function drawHorse(R, x, y, col) {
-  const dk = shade(col, .7);
+// 27/11 (lot 4, [13]) : cheval de l'enclos, dessiné à chaque image : tourné à gauche ou à droite, pattes qui bougent au pas,
+// tête baissée quand il broute. (x, y) : coin haut-gauche du corps, comme avant.
+export function drawHorse(R, x, y, col, { left = false, step = 0, grazing = false } = {}) {
+  const dk = shade(col, .7), X = (dx, w) => left ? x + 24 - dx - w : x + dx, F = (dx, dy, w, h, c) => R(X(dx, w), y + dy, w, h, c);
   R(x, y + 14, 22, 3, 'rgba(30,15,5,.25)');
-  R(x + 2, y + 4, 16, 8, col); R(x + 15, y - 2, 5, 8, col); R(x + 17, y - 4, 6, 5, col); R(x + 22, y - 2, 2, 2, dk);   // corps, cou, tête
-  R(x + 14, y - 3, 3, 9, dk); R(x, y + 4, 3, 7, dk);   // crinière, queue
-  for (const lx of [3, 6, 13, 16]) R(x + lx, y + 12, 2, 4, dk);
-  R(x + 20, y - 3, 1, 1, '#1a1010');
+  F(2, 4, 16, 8, col);   // corps
+  if (grazing) { F(15, 2, 5, 9, col); F(18, 9, 6, 5, col); F(22, 12, 2, 2, dk); F(14, 1, 3, 8, dk); F(20, 10, 1, 1, '#1a1010'); }   // cou et tête baissés vers l'herbe
+  else { F(15, -2, 5, 8, col); F(17, -4, 6, 5, col); F(22, -2, 2, 2, dk); F(14, -3, 3, 9, dk); F(20, -3, 1, 1, '#1a1010'); }   // cou, tête, crinière, œil
+  F(0, 4, 3, 7, dk);   // queue
+  const lift = [[0, 1, 0, 1], [1, 0, 1, 0]][step & 1];
+  [3, 6, 13, 16].forEach((lx, j) => F(lx, 12 - (lift[j] || 0), 2, 4, dk));
 }
 function drawBoat(R, x, y) {
   R(x - 2, y + 10, 36, 3, 'rgba(10,30,60,.35)');

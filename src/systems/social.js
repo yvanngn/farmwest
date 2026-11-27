@@ -1,4 +1,5 @@
 import { manuCacheTalk } from './cachette.js';
+import { placeAtCounter } from './counters.js';
 import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
@@ -148,6 +149,7 @@ export function orbitNPC(n, t) {
 const LEISURE_SAT = [[13.5, 9.6], [22.5, 9.6], [18.5, 5.6], [12.6, 6.6]].map(([x, y]) => ({ scene: 'town', x: x * TOWN_SX, y: y * TOWN_SY }));   // (25/11 : ville agrandie)
 const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 14.5 * TOWN_SX, y: 9.6 * TOWN_SY }];
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
+  if (placeAtCounter(n, S)) return;   // 27/11 (lot 4, [4]) : 9 h – 18 h derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
   if (n.id === 'suzie' && S.minute >= 420 && S.minute < 1140) { n.scene = 'none'; return; }   // 25/11 : le jour, Suzie est à son étal (dessinée sur la place)

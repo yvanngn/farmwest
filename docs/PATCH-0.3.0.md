@@ -44,10 +44,10 @@ Règles pour chaque lot :
 - [32] Recettes : icône **grimoire**, qu'on feuillette comme un livre. Une catégorie par marque-page (cuisine, forge, menuiserie…), qui apparaît seulement quand on a appris une première recette du métier. Vide au début, sans marque-page.
 - [27] Chaque cœur gagné avec un habitant débloque un morceau de sa bio (fiche de l'habitant) : **un morceau par cœur**. ✅ 27/11 : textes **laissés vides** pour ce patch (structure et fichier seulement : `src/data/bios.js`, un tableau par habitant, une case par cœur) ; l'utilisateur les remplira au patch suivant. Un cœur sans texte n'affiche rien.
 
-## Lot 4 — Comptoirs, horaires et emplois du temps ☐
+## Lot 4 — Comptoirs, horaires et emplois du temps ☑ (27/11, v0.2.42 ; [6] en attente des choix de l'utilisateur)
 - [4] Un habitant à son comptoir ne peut être nulle part ailleurs (test sur toute la journée).
 - [4] On n'achète à un comptoir que si l'employé est derrière, aux heures d'ouverture : ✅ **9 h – 18 h pour tous, fermé le dimanche, aucune exception pour l'instant**. Sinon : « Fermé, reviens entre 9 h et 18 h » (ou « X n'est pas là »).
-- [6] Appliquer les choix de l'utilisateur sur les comptoirs vides et les habitants sans travail (inventaire du lot 0).
+- [6] ⏳ Appliquer les choix de l'utilisateur sur les comptoirs vides et les habitants sans travail (inventaire du lot 0) — reporté, l'utilisateur répondra plus tard. En attendant, les comptoirs sans vendeur suivent les mêmes horaires et restent utilisables.
 - [13] Les chevaux des ranchs se déplacent naturellement (marche, arrêt pour brouter, demi-tour, jamais dans une clôture).
 
 ## Lot 5 — Multijoueur : voir les autres comme soi ☐

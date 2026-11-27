@@ -346,7 +346,7 @@ export const JADE_BYNOU = {
 export const SARA = {
   id: 'sara', name: 'Sara', title: 'animalerie', de: "d'elle", color: '#e0a060', voice: 'voiceLuna',
   look: { planche: 'sara_v3', folk: 'sara', body: 'f', bottom: 'pant', skin: '#e8b890', hair: 2, hairC: '#c0602a', shirt: '#6aa86a', pants: '#5a6a8a', apron: '#e8d8a8', shoes: '#5a3a22' },
-  home: 'sara', outScene: 'shop_animals', day: { x: 4.5, y: 2.8 }, inside: { x: 5.5, y: 4.6 },
+  home: 'sara', stay: true, inside: { x: 5.5, y: 4.6 },   // 27/11 (lot 4) : à l'animalerie de 9 h à 18 h (counters.js), chez elle le reste du temps
   traits: ['Passionnée d’animaux', 'Végétarienne', 'Quatre chats'], taste: { adore: ['carrot'], aime: ['berry', 'tisane'], naime: ['fish'], deteste: ['viande_marmotte'] },   // 💡
   chat: ["Bienvenue à l'animalerie ! Toutes mes bêtes sont choyées, tu sais.", "Moi ? Je ne mange pas de viande. Je ne pourrais pas, en les regardant dans les yeux.", "J'ai quatre chats à la maison : Moka, Biscotte, Pirate et Duchesse. Ils règnent sur tout.", "Une poule bien soignée pond tous les jours. Pense à leur donner du foin !"],
   questions: []

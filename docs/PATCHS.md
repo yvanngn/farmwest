@@ -7,6 +7,10 @@ Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot
 
 Plan : `docs/PATCH-0.3.0.md`.
 
+### Comptoirs et ranch (lot 4)
+- Les boutiques ouvrent de **9 h à 18 h**, fermées le dimanche. Igor, Harry et Sara sont derrière leur comptoir à ces heures-là, et nulle part ailleurs ; en dehors, on ne peut pas acheter (un message le dit).
+- Les chevaux du ranch marchent, broutent et changent de direction dans leur enclos.
+
 ### Menus (lot 3)
 - Au comptoir d'une boutique, la fenêtre d'achat s'ouvre seule, sans le menu du jeu par-dessus.
 - Menu → Carnet → **📊 Statistiques** : temps de jeu, récoltes, musée, bois, pierre, objets fabriqués, poissons, distance, monstres, argent gagné et dépensé, jours, cadeaux, Farm Ball, nuits.

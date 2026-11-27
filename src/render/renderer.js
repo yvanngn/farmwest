@@ -170,6 +170,8 @@ import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js
 import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
 import { raoulHere } from '../systems/raoul.js';
+import { HORSES, horseAt } from '../systems/horses.js';
+import { drawHorse } from './west.js';
 import { RAOUL_LOOK, RAOUL_AT } from '../data/raoul.js';
 import { harryOnSite, coopSite } from '../systems/coopjob.js';
 import { npcPose, shownDir } from '../systems/social.js';
@@ -663,7 +665,8 @@ let swing = null;
         R2(-6, 20, 12, 3, '#5a3820'); R2(16, 32, 12, 3, '#5a3820');   // branches cassées
       } }); }
     }
-    if (SC.shop && SHOP_VENDOR[SC.shop]) { const v = { igor: IGOR, harry: HARRY }[SHOP_VENDOR[SC.shop]]; if (v) list.push({ z: VENDOR_POS.y, d: () => { drawChar(ctx, Math.round(VENDOR_POS.x * T - 6), Math.round(VENDOR_POS.y * T - 19), v.look, 0, 0, now); } }); }   // 20/11 : le vendeur derrière son comptoir
+    // 27/11 (lot 4, [4]) : plus de vendeur dessiné à part derrière le comptoir : Igor, Harry et Sara y sont placés aux heures d'ouverture (counters.js) et dessinés comme les autres habitants
+    if (scene === 'ranch') HORSES.forEach((h, i) => { const p = horseAt(i, now / 1000); list.push({ z: p.y, d: () => drawHorse((x, y, w, hh, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, hh); }, Math.round(p.x * T - 12), Math.round(p.y * T - 16), h.col, { left: p.left, step: p.moving ? (now / 220 | 0) : 0, grazing: p.grazing }) }); });   // 27/11 (lot 4, [13]) : chevaux qui bougent
     if (scene === 'ranch' && feteOn(S)) drawFete(ctx, list, S, now);   // 22/11 : la fête d'accueil chez le Maire
     if (scene === 'farm' && harryOnSite(S)) { const c = coopSite(), J = S.coopJob, hx = (c.x0 + 1.5) * T, hy = (c.y1 + 1.1) * T;   // 25/11 : chantier du poulailler, Harry au marteau
       list.push({ z: c.y1 + .2, d: () => { const p = Math.min(1, (J.wood / 300 + J.stone / 200) / 2); ctx.fillStyle = '#7a5030'; for (let k = 0; k < 6; k++) ctx.fillRect(c.x0 * T + 4 + k * 7, (c.y0 + 1) * T + 10 - (k % 2) * 3, 5, 14); ctx.fillStyle = '#b07a48'; ctx.fillRect(c.x0 * T + 2, (c.y0 + 1) * T + 2, Math.round((c.x1 - c.x0 + 1) * T * p) - 4, 6); ctx.fillStyle = '#9a9a9a'; ctx.fillRect(c.x1 * T + 4, (c.y0 + 1) * T + 14, 10, 8); } });
