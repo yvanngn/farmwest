@@ -1,4 +1,5 @@
 import { letterTick } from './systems/golgolas.js';
+import { statsTick } from './systems/stats.js';
 import { rockLetterTick } from './systems/bigrock.js';
 // Point d'entrée : assemble les modules et fait tourner la boucle.
 import { ensureMounds } from './systems/mounds.js';
@@ -343,9 +344,9 @@ g.bus.on('battle', w => { if (w === 'close' && mp && mp.resendPos) mp.resendPos(
 const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {
   if (!g.inGame) return; initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
-  // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : ❗ ; menu : l'icône de la tuile concernée)
+  // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : 📜 ; menu : l'icône de la tuile concernée)
   const tileIcon = k => (GROUPS.flatMap(G => G.items).find(t => t[0] === k) || [])[1] || '✨';
-  for (const [id, ic] of [['bQuests', d.quests ? '❗' : ''], ['bBag', d.menu ? tileIcon(d.tiles[0]) : '']]) { const b = document.getElementById(id); if (b) { b.classList.toggle('dot', !!ic); if (ic) b.dataset.dot = ic; else delete b.dataset.dot; } }
+  for (const [id, ic] of [['bQuests', d.quests ? '📜' : ''], ['bBag', d.menu ? tileIcon(d.tiles[0]) : '']]) { const b = document.getElementById(id); if (b) { b.classList.toggle('dot', !!ic); if (ic) b.dataset.dot = ic; else delete b.dataset.dot; } }
 }
 setInterval(() => { try { syncDots(); } catch (e) { reportError(e, 'pastilles'); } }, 1000);
 
@@ -406,6 +407,7 @@ function frame(now) {
       if (g.battle) tickBattle(g, dt); }   // lot 30a : pendant un combat, seules les jauges avancent   // pendant un dialogue ou l'arrivée, on ne bouge pas
     else updatePlayer(g, dt, input.keys, (tx, ty) => act(g, tx, ty));
     boostTick(g, dt * 1000);   // 25/11 : le coca
+    statsTick(g, dt * 1000);   // 27/11 (lot 3) : temps de jeu, argent gagné et dépensé
     const wf = g.player.walkFrame; if (wf !== lastFrame && (wf === 1 || wf === 3)) audio.play('step'); lastFrame = wf;
     if (!timePaused(g.S)) tickTime(g, dt * 1000);   // 22/11 : le temps est en pause pendant la fête d'accueil
     wander(g, dt);

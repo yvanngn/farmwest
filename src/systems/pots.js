@@ -1,6 +1,7 @@
 // Patrons (achetés en magasin → recette apprise) et chaudron : on le pose sur la ferme, on y met des ingrédients,
 // ça cuit, on récupère le plat (20/11 : façon Breath of the Wild). Logique pure.
 import { PATTERNS, POT_RECIPES, POT_STIR, MAX_POTS } from '../data/patterns.js';
+import { bump } from './stats.js';
 import { isSolid, isPath, key } from '../world/map.js';
 import { add, has, canAdd } from './inventory.js';
 import { ITEMS } from '../data/items.js';
@@ -66,7 +67,7 @@ export function usePot(g, pot) {
   const r = POT_RECIPES[pot.cook.r];
   if (!canAdd(S, r.out, r.q)) { g.bus.emit('toast', 'Sac plein ! Le plat attend dans le chaudron.'); return 'full'; }
   const fresh = !(S.recipes || []).includes(pot.cook.r);
-  add(g, r.out, r.q); S.recipes = [...new Set([...(S.recipes || []), pot.cook.r])]; pot.cook = null;
+  add(g, r.out, r.q); bump(g, 'crafted', 1, r.out); S.recipes = [...new Set([...(S.recipes || []), pot.cook.r])]; pot.cook = null;
   g.bus.emit('sfx', fresh ? 'levelup' : 'collect'); g.bus.emit('pop', { t: `+${r.q} ${ITEMS[r.out].i}`, x: pot.x, y: pot.y });
   if (fresh) g.bus.emit('toast', `📜 Nouvelle recette découverte : ${ITEMS[r.out].n} (menu → Recettes)`);
   gainJob(g, r.job); ((S.quests ||= {}).debut ||= {}).cuisine = true;

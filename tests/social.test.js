@@ -268,3 +268,12 @@ test('25/11 : Jojo, le shérif, devant son bureau au centre-ville, et invité à
   assert.equal(g.npcs.jojo.scene, 'town'); assert.ok(!isSolid(S, Math.floor(JOJO.day.x), Math.floor(JOJO.day.y)));
   assert.ok(SPOTS.jojo, 'il vient à la fête');
 });
+
+test('27/11 (lot 3, [27]) : bios — un morceau par cœur, un fichier, une case par cœur pour chaque habitant ; vide = rien', async () => {
+  const { BIOS, bioParts } = await import('../src/data/bios.js'), { NPCS } = await import('../src/data/npcs.js');
+  for (const id in NPCS) { assert.ok(Array.isArray(BIOS[id]), id); assert.equal(BIOS[id].length, 10, id); }
+  assert.deepEqual(bioParts('luna', 10), [], 'textes vides pour ce patch : rien n’est affiché');
+  BIOS.luna[0] = 'Un'; BIOS.luna[2] = 'Trois';
+  assert.deepEqual(bioParts('luna', 1), ['Un']); assert.deepEqual(bioParts('luna', 3), ['Un', 'Trois']); assert.deepEqual(bioParts('luna', 0), []);
+  BIOS.luna[0] = ''; BIOS.luna[2] = '';
+});

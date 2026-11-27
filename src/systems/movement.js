@@ -52,6 +52,7 @@ export function updatePlayer(g, dt, keys, onArrive) {
     const V = farmView(g), body = ADMIN.on || g.cutscene ? [] : bodiesNear(g);
     if (V) { setFarmLot(V.farmLot); tryMove(V, dx / l * sp, dy / l * sp, body); S.x = V.x; S.y = V.y; setFarmLot(S.farmLot); }   // 25/11 : chez un voisin, on se cogne à SA ferme
     else tryMove(S, dx / l * sp, dy / l * sp, body);
+    { const T = (S.stats ||= {}); T.dist = (T.dist || 0) + Math.hypot(S.x - bx, S.y - by); }   // 27/11 : statistiques (💡 une case = 1 m)
     if (P.target && Math.hypot(S.x - bx, S.y - by) < sp * 0.1) P.target = null; // bloqué
     S.dir = dirFrom(dx, dy);
     P.walkT += dt * (g.running || keys.run ? RUN_MULT : 1); P.walkFrame = 1 + ((P.walkT * 1000 / 105 | 0) % 8);   // 7e : cycle de 8 images ; 19/11 : une pose toutes les 105 ms (foulée de 420 ms, façon Stardew)

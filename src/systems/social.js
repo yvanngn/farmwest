@@ -1,4 +1,5 @@
 import { manuCacheTalk } from './cachette.js';
+import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
 import { TOWN_SX, TOWN_SY } from '../world/scenes.js';
@@ -97,7 +98,7 @@ export function gift(g, id, item, add) {
   if (!r || !n || !(g.S.inv[item] > 0)) return false;
   if (r.gifted) { g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: [n.already || '…'] }); return false; }
   add(g, item, -1);
-  r.gifted = true;
+  r.gifted = true; bump(g, 'gifts');   // 27/11 : statistiques
   const deg = tasteOf(n, item);
   r.points += GIFT_PTS[deg];
   (r.known ||= {})[item] = deg; // le goût est découvert (fiche du menu)

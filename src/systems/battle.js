@@ -8,6 +8,7 @@
 // actions partent vers l'hôte. Les monstres frappent au hasard un des héros. Chacun reçoit son XP et son butin.
 // Tout passe par g.bus.emit('net', { event, payload }) : le réseau est branché dans main.js.
 import { equipAtk } from './forge.js';
+import { bump } from './stats.js';
 import { MOBS } from '../data/wild.js';
 import { ITEMS } from '../data/items.js';
 import { add } from './inventory.js';
@@ -127,7 +128,7 @@ function win(g) {
     if (M.money) { const m = M.money[0] + (g.rnd() * (M.money[1] - M.money[0] + 1) | 0); S.money += m; got.push(m + ' $'); }
     const i = g.enemies.indexOf(f.ref); if (i >= 0) g.enemies.splice(i, 1);
   }
-  gainPxp(g, xp, 'battle');
+  gainPxp(g, xp, 'battle'); bump(g, 'monsters', B.foes.length);   // 27/11 : statistiques
   B.reward = { xp, got, types: B.foes.map(f => f.type) }; say(B, `🏆 Victoire ! +${xp} XP${got.length ? ' · ' + got.join(', ') : ''}`);
   g.bus.emit('sfx', 'levelup'); end(g, 'win');
 }

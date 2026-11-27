@@ -10,3 +10,8 @@ test('diligence : 4 directions, bandes de 4 cases, roues dans la case du profil'
   const [w, h] = size('assets/decors/diligence_gauche.png'); assert.equal(w / 4, COACH_CELL);
   for (const [x, y, r] of COACH_WHEELS) assert.ok(x - r >= 0 && x + r <= COACH_CELL && y + r <= h);
 });
+
+test('27/11 : chez un voisin (house@1, grange@2…), l’intérieur se dessine avec le thème de la pièce d’origine', () => {
+  const src = readFileSync(new URL('../src/render/interiors.js', import.meta.url), 'utf8');
+  assert.ok(src.includes("THEME[name] || THEME[name.split('@')[0]] || THEME.house"));
+});

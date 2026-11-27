@@ -33,7 +33,7 @@ const THEME = {
 };
 
 export function buildInterior(name, S = {}) {
-  const L = LAYOUTS[name], { W, H } = SCENES[name], th = THEME[name];
+  const L = LAYOUTS[name], { W, H } = SCENES[name], th = THEME[name] || THEME[name.split('@')[0]] || THEME.house;   // 27/11 : chez un voisin (house@1…), le thème de la pièce d'origine (l'erreur « beam » cassait le dessin)
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d'), r = rng(7);
   const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
