@@ -20,6 +20,8 @@ PL = [
   dict(name='rouky_v3', path='docs/sprites/rouky-v3.jpg', H=42, flip=False, backfix={}, pflip=(3,)),   # 25/11 : Rouky, le vieux pêcheur (petit, trapu) ; profil case 4 tournée vers la droite → retournée
   dict(name='jojo_v3', path='docs/sprites/jojo-v3.jpg', H=44, flip=False, backfix={}, pflip=(2, 3)),   # 25/11 : Jojo, le shérif ; profil cases 3 et 4 tournées vers la droite → retournées
   dict(name='golgolas_v3', path='docs/sprites/golgolas-v3.jpg', H=42, flip=False, backfix={}, pflip=(2, 3), union=[(0, 2, 0), (0, 3, 0), (2, 1, 0)]),   # 25/11 : Golgolas ; profil 3-4 retournés ; bâton absent de face (cases 3-4) et de profil (case 2) → repris de la case 1
+  dict(name='raoul_v3', path='docs/sprites/raoul-v3.jpg', H=46, flip=False, backfix={}, demag=True),   # 27/11 : Raoul le voyageur ; profil déjà vers la gauche ; demag : fond magenta enfermé entre les jambes
+  dict(name='sara_v3', path='docs/sprites/sara-v3.jpg', H=44, flip=True, backfix={}, pflip=(0,), demag=True),   # 27/11 : Sara, l'animalerie ; profil dessiné vers la droite (sauf case 1) → retourné
   dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21, pfix={3: 1}),   # 22/11 : le forgeron ; profil case 4 : corps à l'envers → pfix
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
@@ -55,6 +57,8 @@ for d in PL:
         m = (S0[..., 3] > 0) & (D0[..., 3] == 0); m[:, W // 2 - 3:] = False; D0[m] = S0[m]
     if d.get('speck'):   # 22/11 : pixels blancs enfermés (entre cheveux et épaule) sous la ligne des yeux → transparents
         yy = np.arange(sh.shape[0]) % Hh; sh[(sh[..., :3].min(2) > 235) & (sh[..., 3] > 0) & (yy[:, None] >= d['speck']), 3] = 0
+    if d.get('demag'):   # 27/11 : fond magenta (#FF00FF) resté enfermé (entre les jambes, sous le manteau) → transparent
+        rgb = sh[..., :3].astype(int); sh[(rgb[..., 0] > 150) & (rgb[..., 2] > 150) & (rgb[..., 1] < 110), 3] = 0
     Image.fromarray(sh).save(os.path.join(ROOT, f"assets/sprites/{d['name']}.png"))
     lines.append(f"  {d['name']}: {{ fw: {round(W * d['H'] / Hh)}, fh: {d['H']}, sw: {W}, sh: {Hh}, n: 4, url: '{to_url(sh)}' }}"); print(d['name'], W, Hh)
 p = os.path.join(ROOT, 'src/render/sheets.js'); js = open(p).read()

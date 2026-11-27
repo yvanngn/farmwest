@@ -23,3 +23,6 @@ export const RAOUL_UNIQUES = {
   lanterne_sable: { n: 'Lanterne des sables', i: '🏮', buy: 450, p: 0, unique: true },
   graine_baobab: { n: 'Graine de baobab', i: '🌰', buy: 350, p: 0, unique: true }
 };
+// 27/11 : Raoul a sa planche (Gemini, tools/planches-v3.py) : il se tient derrière le comptoir de la halle les soirs où il est là.
+export const RAOUL_LOOK = { planche: 'raoul_v3', folk: 'harry', body: 'h', bottom: 'pant', skin: '#b8825a', hair: 0, hairC: '#2a2026', hat: 'plat', shirt: '#d8a830', pants: '#5a4030', shoes: '#5a3a22', tall: true };
+export const RAOUL_AT = { x: 4.5, y: 2.8 };   // même place que l'employé derrière le comptoir des boutiques (comme Sara à l'animalerie)

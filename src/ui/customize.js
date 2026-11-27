@@ -6,6 +6,7 @@ import { HERO_OPTS } from '../render/folk.js';
 import { GRASS } from '../render/ground.js';
 
 const ROT_L = [2, 3, 1, 0], ROT_R = [3, 2, 0, 1];
+export const HERO_MODELS = { h: { '': 'Classique', v: 'Vagabond' }, f: { '': 'Classique', m: 'Mécano' } };   // 27/11 : modèles du héros et de l'héroïne (planches hero_<h|f><modèle>_n)
 
 // 25/11 (demande de l'utilisateur) : Cloud Jimny pour l'homme, Cloudy Jimny pour la femme.
 export const DEFAULT_NAMES = ['Cloud Jimny', 'Cloudy Jimny'];
@@ -23,11 +24,13 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
     // 18/11 (soir) : héros en « pixel moderne » — sexe et plus de choix (src/render/folk.js, HERO_OPTS)
     // 19/11 : personnalisation simplifiée (planches fournies) : homme ou femme, sac à dos, couleur des cheveux
     const O = HERO_OPTS, bt = (title, k) => sec(title, k, Object.keys(O[k]), O[k]);
+    const MD = HERO_MODELS[L.body === 'f' ? 'f' : 'h'];   // 27/11 (demande de l'utilisateur) : le héros 2 (le vagabond) et l'héroïne 2 (la mécano) se choisissent ici
     $('#lookOpts').innerHTML = bt('Sexe', 'body')
+      + sec('Personnage', 'model', Object.keys(MD), MD)
       + `<div style="margin-top:8px"><b>Couleur des cheveux</b><div class="row">` + HERO_HAIR.map(v => v ? `<div class="chip ${L.hairC === v ? 'sel' : ''}" style="background:${v}" data-k="hairC" data-v="${v}"></div>` : `<button class="${!HERO_HAIR.includes(L.hairC) || !L.hairC ? 'on' : ''}" data-k="hairC" data-v="">Naturelle</button>`).join('') + '</div></div>'
       + sec('Couleur de peau', 'skin', HERO_SKIN, 1)
-      + sec('Chemise', 'shirt', HERO_SHIRT, 1)
-      + sec('Salopette', 'extraC', HERO_OVERALLS, 1)
+      + (L.model ? '' : sec('Chemise', 'shirt', HERO_SHIRT, 1))
+      + (L.model === 'm' ? '' : sec(L.model === 'v' ? 'Poncho' : 'Salopette', 'extraC', HERO_OVERALLS, 1))
       + sec('Couleur des yeux', 'eye', HERO_EYE, 1);
   }
   // couleur facultative : « Aucun » puis le nuancier
@@ -43,7 +46,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   $('#lookOpts').onclick = e => {
     const { k, v, b } = e.target.dataset; if (!k) return;
     const L = getLook(); delete L.sheet; L.doll = true;
-    L[k] = b != null ? b === '1' : k === 'backpack' ? +v : v; if (k === 'body' && DEFAULT_NAMES.includes($('#iName').value.trim())) $('#iName').value = defaultName(L); buildOpts();   // 25/11 : nom par défaut selon le sexe
+    L[k] = b != null ? b === '1' : k === 'backpack' ? +v : v; if (k === 'body') delete L.model; if (k === 'model' && !v) delete L.model; if (k === 'body' && DEFAULT_NAMES.includes($('#iName').value.trim())) $('#iName').value = defaultName(L); buildOpts();   // 25/11 : nom par défaut selon le sexe
   };
   $('#rotL').onclick = () => { dir = ROT_L[dir]; };
   $('#rotR').onclick = () => { dir = ROT_R[dir]; };

@@ -49,7 +49,8 @@ export function toDoll(L) {   // 18/11 (soir) : héros en « pixel moderne » (s
     hat: ['cowboy', 'paille', 'cap', 'flat', 'bowler'].includes(L.hat) ? L.hat : '', hatC: L.hatC || '#8a4a26',
     top: ['plaid', 'plain', 'knit', 'hoodie'].includes(L.top) ? L.top : (L.plaid === false ? 'plain' : 'plaid'), shirt: L.shirt || '#c0342e',
     extra: L.extra !== undefined ? L.extra : (L.overalls ? 'overalls' : ''), extraC: L.extraC || L.overalls || '#3f62a8', scarf: L.scarf || '',
-    bottom: L.bottom === 'skirt' || L.bottom === 'robe' ? 'skirt' : 'pant', pants: L.pants || '#4a6aaa', shoes: L.shoes || '#6a3e22', backpack: L.backpack === 0 ? 0 : 1 };
+    bottom: L.bottom === 'skirt' || L.bottom === 'robe' ? 'skirt' : 'pant', pants: L.pants || '#4a6aaa', shoes: L.shoes || '#6a3e22', backpack: L.backpack === 0 ? 0 : 1,
+    ...((L.body === 'f' ? L.model === 'm' : L.model === 'v') ? { model: L.model } : {}) };   // 27/11 : modèle du héros (v : le vagabond) ou de l'héroïne (m : la mécano), gardé à la sauvegarde
 }
 export function migrate(raw) {
   if (!raw || typeof raw !== 'object') return null;
