@@ -3,6 +3,13 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.7 (27/11/2026)
+- Chez un voisin, on ne traverse plus ses meubles, et on peut monter à son étage ou descendre dans sa cave.
+- On commence avec 200 $.
+- En creusant les petits tas, on trouve parfois une pépite d'or, qui se vend 100 $.
+- Le bouton Réglages est de retour (Menu → Partie).
+- Le cocher est assis sur sa diligence, et les chevaux trottent plus souplement.
+
 ## 0.3.6 (27/11/2026)
 - Le voyage en train du début se fait de nuit, comme l'arrivée en gare, et on voit le train tourner vers le bas avant d'arriver en gare par le haut.
 - Les fermes des autres joueurs ont le même décor que la tienne : herbe, arbres, baies, fleurs, et quelques cailloux à casser.

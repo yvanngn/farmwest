@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.7** — 2026-11-27 21:06 — voisin : meubles pleins, étage et cave ; départ 200 $ ; pépite d'or ; Réglages de retour ; cocher sur la diligence ; trot plus souple
 - **0.3.6** — 2026-11-27 21:00 — god mode seulement via « yvan » ; train de l'intro : nuit + virage vers le bas ; toutes les fermes au gabarit de la ferme principale (+ cailloux)
 - **0.3.5** — 2026-11-27 20:46 — Semaine du Maire, cadeaux des niveaux 2-4, meubles à fabriquer et poser, maison dehors et chez le voisin
 - **0.3.4** — 2026-11-27 20:22 — Textes 🆕 à valider dans l'éditeur, émojis lapin et chats, docs et audit

@@ -13,8 +13,8 @@ import { rollRelic } from './museum.js';
 export const MOUND_ZONES = ['farm', 'foret', 'carriere', 'dedale'];   // 25/11 (l'utilisateur) : la ferme, la forêt, la carrière et la caverne profonde (dédale) ; plus ailleurs
 export const MOUNDS_PER_ZONE = 20;
 // Butin (décision du 18/11) : rien 10 %, pierres 30 %, bois 25 %, champignons 20 %, os 15 %.
-export const MOUND_LOOT = [['rien', .10], ['stone', .30], ['wood', .25], ['champignon', .20], ['bone', .15]];
-export const MOUND_QTY = { stone: [1, 3], wood: [1, 3], champignon: [1, 1], bone: [1, 1] };   // 💡 quantités
+export const MOUND_LOOT = [['rien', .07], ['stone', .30], ['wood', .25], ['champignon', .20], ['bone', .15], ['pepite', .03]];   // 27/11 (nuit) : pépite rare 💡 3 %
+export const MOUND_QTY = { stone: [1, 3], wood: [1, 3], champignon: [1, 1], bone: [1, 1], pepite: [1, 1] };   // 💡 quantités
 
 const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 const size = sc => sc === 'farm' ? [CFG.W, CFG.H] : [LAYOUTS[sc][0].length, LAYOUTS[sc].length];
@@ -69,6 +69,7 @@ export function digMound(g, x, y) {
   const item = id === 'champignon' ? `${MUSHROOMS[S.season || 0][0].id}_s` : id;
   scatter(g, item, n, x, y); gainPxp(g, XP.small, 'dig');   // 27/11 (lot 2, [23]) : les objets sortent du trou en sautant, comme le bois et la pierre
   if (id === 'bone') g.bus.emit('toast', '🦴 Un os ! Un chien serait ravi…');
+  if (id === 'pepite') { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '✨ Une pépite d’or ! Ça se vend 100 $.'); }
   g.bus.emit('pop', { t: `+${n}`, x, y });
   return item;
 }

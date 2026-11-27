@@ -10,7 +10,7 @@ import { setFarmLot, genObjects, freeForObj } from '../world/map.js';
 export const FARM_KEYS = ['objs', 'plots', 'animals', 'built', 'repair', 'tent', 'fires', 'chests', 'pots', 'tilled', 'coopJob', 'flags', 'tools', 'bed', 'workbench', 'rainbow', 'grange', 'home', 'furni'];   // 27/11 (soir) : + la maison (niveaux, pièces) et ses meubles
 export const SNAP_MS = 2000;
 // 25/11 : chez un voisin, sa ferme est « farm:N » et ses bâtiments « house@N », « grange@N »… (on y entre librement).
-export const OWNER_INSIDE = new Set(['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']);
+export const OWNER_INSIDE = new Set(['house', 'maison', 'maison_etage', 'maison_cave', 'grange', 'coop', 'barn', 'pigsty']);
 export const lotOfScene = sc => { const m = /^farm:(\d)$/.exec(sc || '') || /^[a-z_]+@(\d)$/.exec(sc || ''); return m ? +m[1] : null; };
 export const baseScene = sc => /^farm:\d$/.test(sc || '') ? 'farm' : String(sc || 'farm').replace(/@\d$/, '');
 // Scène vue d'un autre joueur → chez moi : 'farm:L' / 'house@L' deviennent 'farm' / 'house' si L est ma ferme.
@@ -59,6 +59,7 @@ export function farmView(g) {
 
 // Reçu d'un autre joueur : on garde l'état de sa ferme (jamais la mienne).
 import { homeFor } from './home.js';
+import { VIEW_FURNI } from '../world/map.js';
 import { FLOWERS } from '../data/items.js';
 import { NATURE } from '../data/nature.js';
 import { CFG } from '../config.js';
@@ -66,6 +67,8 @@ export function receiveFarm(g, p) {
   if (!p || !p.data || typeof p.lot !== 'number' || p.lot === (g.S.farmLot ?? -1)) return false;
   (g.farmViews ||= {})[p.lot] = p.data;
   if (p.data.home) homeFor(p.lot, p.data.home);   // 27/11 (soir) : sa maison avec ses pièces
+  for (const k in VIEW_FURNI) if (k.endsWith('@' + p.lot)) delete VIEW_FURNI[k];
+  for (const k in p.data.furni || {}) VIEW_FURNI[k + '@' + p.lot] = p.data.furni[k];   // 27/11 (nuit) : on ne traverse pas ses meubles
   return true;
 }
 

@@ -55,6 +55,7 @@ export const ITEMS = {
   chest: { n: 'Coffre', p: 0, i: '📦', keep: true },
   chest_gold: { n: 'Coffre en or', p: 1500, i: '🧰', keep: true },   // 25/11 : la cachette de Manu ; se pose comme un coffre, se vend cher (💡 1500 $)             // appris auprès d'Igor ; à poser plus tard
   bed: { n: 'Lit', p: 0, i: '🛏️', keep: true },                 // 18/11 : plan acheté chez Harry, s'installe dans la cabane
+  pepite: { n: 'Pépite d’or', p: 100, i: '✨' },                // 27/11 (nuit) : rare, en creusant un tas (3 % 💡)
   bone: { n: 'Os', p: 2, i: '🦴' },                              // lot 12 : trouvé en creusant les petits tas ; Rox en raffole
   manteau: { n: 'Manteau d’hiver', p: 150, i: '🧥', keep: true, buy: 400, equip: 'corps' },
   bottes_vent: { n: 'Bottes de vent', p: 0, i: '👢', keep: true, equip: 'pieds', speed: 3, f: 1 },   // 20/11 : ×3 (avant ×4) en marchant (offertes à Yvan ; objet à gagner plus tard)   // protège du froid de la montagne (💡 vendu à l'étal du marché)

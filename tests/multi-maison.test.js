@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { makeGame } from './helpers.js';
+import { receiveFarm } from '../src/systems/farmview.js';
+import { isSolid } from '../src/world/map.js';
+import { SCENES } from '../src/world/scenes.js';
+import { MOUND_LOOT, pickLoot } from '../src/systems/mounds.js';
+import { ITEMS } from '../src/data/items.js';
+import { defaultState as newState } from '../src/core/state.js';
+
+// 27/11 (nuit, demande de l'utilisateur) : ce qui marche en solo marche chez un voisin.
+test('27/11 (nuit) : chez un voisin, ses meubles bloquent le passage et on accède à son étage et à sa cave', () => {
+  const { g } = makeGame({ state: { farmLot: 0 } });
+  receiveFarm(g, { lot: 2, data: { home: { lvl: 10, rooms: [] }, furni: { maison: [{ id: 'x', x: 3, y: 5, r: 0 }] } } });
+  const d = SCENES['maison@2'].doors.map(o => o.to);
+  assert.ok(d.includes('maison_etage@2') && d.includes('maison_cave@2'), 'escaliers vers son étage et sa cave');
+  assert.ok(SCENES['maison_etage@2'].doors[0].to === 'maison@2' && SCENES['maison_cave@2'].dark);
+});
+test('27/11 (nuit) : meuble d’un voisin = case pleine', async () => {
+  const { FURN } = await import('../src/data/furniture_data.js');
+  const id = Object.keys(FURN).find(k => !FURN[k].walk);
+  const { g } = makeGame({ state: { farmLot: 0 } });
+  receiveFarm(g, { lot: 3, data: { home: { lvl: 1, rooms: [] }, furni: { maison: [{ id, x: 4, y: 5, r: 0 }] } } });
+  assert.equal(isSolid({ ...g.S, scene: 'maison@3' }, 4, 5), true);
+});
+test('27/11 (nuit) : pépite d’or rare (3 %) dans les tas, vendue 100 $ ; départ à 200 $', () => {
+  assert.equal(ITEMS.pepite.p, 100);
+  assert.ok(MOUND_LOOT.some(([id, p]) => id === 'pepite' && p <= .05));
+  assert.equal(Math.round(MOUND_LOOT.reduce((a, [, p]) => a + p, 0) * 100), 100);
+  assert.equal(pickLoot(.999), 'pepite');
+  assert.equal(newState().money, 200);
+});
