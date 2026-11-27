@@ -3,9 +3,38 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
-## 0.3.0 (en cours)
+## 0.3.0 (27/11/2026)
 
 Plan : `docs/PATCH-0.3.0.md`.
+
+⚠️ **Toutes les parties ont été remises à zéro** (nouvelles fermes).
+
+### Lot 12
+- **La maison du Maire** est enfin à sa mesure : cuisine américaine, salon et bibliothèque, et à l'étage deux chambres, une salle de bain avec spa et un petit musée.
+- **La fontaine du rond-point** : jette 1 $ et écoute sa prédiction…
+- **Le grand panneau** montre toute l'année : anniversaires des habitants, fêtes, et tes propres rendez-vous.
+- Le cocher attend près de sa diligence, et ses chevaux piaffent.
+
+### Lot 11
+- **Farm Ball fait peau neuve** : choisis ton personnage parmi les habitants que tu connais — Igor le tank, Hailey la soigneuse, Suzie la tireuse… — chacun avec son attaque et son super.
+- Chrono de 3 minutes, puis mort subite ; le match nul est possible (et remboursé).
+- **Duel** à un contre un, contre un bot ou contre un autre joueur.
+- 3 nouvelles cartes : le canyon étroit, la ville fantôme et la prairie au ruisseau.
+
+### Lot 10
+- **La caverne sombre change à chaque visite** : des salles immenses, tirées au hasard, où l'on voit les monstres de loin. Certaines cachent des arbres ou des cailloux, un arbre ou un rocher géant, un boss — le Roi des slimes — ou un labyrinthe avec un trésor au bout. Plus on va vers l'est, plus c'est profond… et dangereux.
+
+### Lots 8 et 9
+- **Ta maison grandit** : au marteau devant la maison, agrandis-la niveau par niveau et choisis la forme de chaque nouvelle pièce. Un étage au niveau 5, une cave au niveau 10.
+- **Le gros arbre** qui barre la forêt est bien plus grand : plus moyen de passer à côté.
+- **La grande forêt** s'ouvre au nord de la forêt, derrière un autre gros arbre : clairières, sentiers, cerfs et lapins, sangliers qui chargent, un Grand Sanglier qui garde sa clairière… et, certains jours, un troll qui vend ses trouvailles.
+- Les virages de la forêt, de la carrière et du dédale sont plus doux.
+- Les boutiques s'ouvrent de nouveau correctement.
+
+### Les fermes (lot 7)
+- **Fermes une fois et demie plus grandes**, de l'herbe partout, et plus aucun enclos imposé : tu places toi-même ton poulailler, ta porcherie, ta niche et ta grange (achetés chez Harry en bois et en pierres).
+- **Mode labour 🟫** : avec la pelle, touche le bouton puis glisse le doigt sur l'herbe pour bêcher.
+- Nouveaux personnages à la création : le **Vagabond** et la **Mécano** (ses lunettes ne prennent plus la couleur des cheveux).
 
 ### Personnalisation (lot 6)
 - La couleur des yeux se choisit à part (« Naturels » par défaut) : changer les cheveux ne touche plus aux yeux, et inversement.
@@ -39,28 +68,6 @@ Plan : `docs/PATCH-0.3.0.md`.
 - Les objets sortent des trous en sautant, comme le bois et la pierre.
 - Harry tape vraiment au marteau sur le chantier du poulailler.
 - Les pastilles montrent ce qui est nouveau (❗ pour une quête, l'icône de la rubrique pour le menu) ; dans le menu, ce qui est nouveau brille jusqu'à ce qu'on l'ouvre.
-
-### Lot 12
-- **La maison du Maire** est enfin à sa mesure : cuisine américaine, salon et bibliothèque, et à l'étage deux chambres, une salle de bain avec spa et un petit musée.
-- **La fontaine du rond-point** : jette 1 $ et écoute sa prédiction…
-- **Le grand panneau** montre toute l'année : anniversaires des habitants, fêtes, et tes propres rendez-vous.
-- Le cocher attend près de sa diligence, et ses chevaux piaffent.
-
-### Lot 11
-- **Farm Ball fait peau neuve** : choisis ton personnage parmi les habitants que tu connais — Igor le tank, Hailey la soigneuse, Suzie la tireuse… — chacun avec son attaque et son super.
-- Chrono de 3 minutes, puis mort subite ; le match nul est possible (et remboursé).
-- **Duel** à un contre un, contre un bot ou contre un autre joueur.
-- 3 nouvelles cartes : le canyon étroit, la ville fantôme et la prairie au ruisseau.
-
-### Lot 10
-- **La caverne sombre change à chaque visite** : des salles immenses, tirées au hasard, où l'on voit les monstres de loin. Certaines cachent des arbres ou des cailloux, un arbre ou un rocher géant, un boss — le Roi des slimes — ou un labyrinthe avec un trésor au bout. Plus on va vers l'est, plus c'est profond… et dangereux.
-
-### Lots 8 et 9
-- **Ta maison grandit** : au marteau devant la maison, agrandis-la niveau par niveau et choisis la forme de chaque nouvelle pièce. Un étage au niveau 5, une cave au niveau 10.
-- **Le gros arbre** qui barre la forêt est bien plus grand : plus moyen de passer à côté.
-- **La grande forêt** s'ouvre au nord de la forêt, derrière un autre gros arbre : clairières, sentiers, cerfs et lapins, sangliers qui chargent, un Grand Sanglier qui garde sa clairière… et, certains jours, un troll qui vend ses trouvailles.
-- Les virages de la forêt, de la carrière et du dédale sont plus doux.
-- Les boutiques s'ouvrent de nouveau correctement.
 
 ### Corrections (lot 1)
 - Acheter un patron chez Harry, fabriquer, acheter au magasin, déployer la tente depuis le sac : ces boutons ne faisaient plus rien, ils remarchent.

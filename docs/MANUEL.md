@@ -1,6 +1,6 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **25/11/2026 (v0.2.0)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **27/11/2026 (v0.3.0)**.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
@@ -65,6 +65,14 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - Par le trou de l'énorme rocher : premier sous-sol, plus grand. L'échelle au centre remonte.
 - Arbres, **chênes** (bois de chêne), cailloux, filons plus fréquents, fleurs… et **marmottes à grandes griffes** (griffes rares, viande).
 
+## 5 bis bis. La forêt et la grande forêt
+- Un **énorme arbre** barre la sortie est de la ferme : il faut une hache en cuivre.
+- **La forêt** (labyrinthe qui change à chaque saison) : à droite la caverne ; en haut, un autre gros arbre ouvre la **grande forêt**.
+- **La grande forêt** : clairières, sentiers, plusieurs essences d'arbres (qui repoussent), cerfs et lapins qui fuient, **sangliers** qui chargent (cuir, défenses), le **Grand Sanglier** dans sa clairière (cuirasse +5, revient 7 jours après) et parfois le **troll des bois** (un jour pair sur deux au plus) qui vend composants, fourrures, massue, potion de force et coca.
+
+## 5 ter bis. La caverne sombre
+- Chaque salle (44 × 36) est **tirée au hasard** : monstres, pierre, arbres, boss (Roi des slimes), arbre ou rocher géant, labyrinthe au trésor (rare : maudit, avec monstres et gros trésor). À l'est, une salle plus profonde ; à l'ouest, celle d'avant (la forêt depuis la 1re). Une salle quittée est perdue.
+
 ## 5 quater. Combat
 - On voit les monstres ; les **toucher** ouvre le combat (3 monstres au plus).
 - **Tour par tour avec jauge** : chacun agit quand sa jauge est pleine ; le temps s'arrête pendant ton choix.
@@ -79,10 +87,11 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 ## 7. La ferme
 - **Tente** (dans le sac au départ) : à déployer à côté de la cabane pour les premières nuits.
 - **Journal** : menu ☰ → 📓 Carnet (ou la table de la cabane) : quêtes, activités, liens, histoire.
-- **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres) : l'intérieur devient plus grand ⏳ (l'extérieur ne change pas encore).
+- **Ferme** : 72 × 54 cases, de l'herbe partout. Aucun enclos imposé : on **place** soi-même le poulailler, la porcherie, la niche et la grange (achat chez Harry en bois et pierres, puis un cadre vert ou rouge montre où il se pose).
+- **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres). Ensuite la **maison grandit** au marteau devant elle, niveau par niveau (💡 bois 60 + 30 × niveau, pierres 25 + 15 × niveau) : chaque niveau ajoute une pièce dont on choisit la forme (carrée, en L, en T, couloir). Étage au niveau 5, cave au niveau 10. ⏳ meubles des pièces.
 - **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
 - **Grange** : rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.
-- **Champ** : au **niveau 3**, un **courrier** apporte **20 graines de blé**. On bêche des carrés à la pelle, on choisit les graines et on glisse pour semer.
+- **Champ** : au **niveau 3**, un **courrier** apporte **20 graines de blé**. Avec la pelle, on active le **mode labour 🟫** et on glisse sur l'herbe pour bêcher (1 ⚡ par carré), puis on choisit les graines et on glisse pour semer.
   - **Blé** : pousse en 1 jour ; 2 blés et 3 pailles par carré ; la faucille récolte tout le champ d'un coup.
   - **Maïs, carotte, foin** : graines au magasin général ; ils poussent en quelques minutes.
 - **Animaux** (marchand d'animaux) : poule (œufs), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
@@ -177,7 +186,7 @@ Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques 
 Deux soirs de suite par semaine (tirés au hasard, affichés sur le panneau d’affichage), de 18 h à 23 h, Raoul tient la halle du marché. Il vend 4 articles par soir : fruits exotiques (mangue, ananas, noix de coco, banane) et composants rares (vanille, cacao, soie, cuir fin, perle, pierre de lune, poudre d’étoile, mandragore) qui serviront à des fabrications plus tard. Une visite sur 4, il apporte aussi un objet unique (jamais deux fois). Hors de ses soirs, la halle s’ouvre comme avant. Pas encore de sprite.
 
 ## Borne d’arcade « Farm Ball » (saloon)
-La borne est à droite du saloon. 2 $ la partie, +4 $ si on gagne. **À deux** (partie à plusieurs) : choisis « 👥 Jouer à deux » ; dès qu'un autre joueur de la partie fait de même, le match commence, chacun avec 2 bots (chacun voit son équipe en bas et marque en haut). Foot à 3 contre 3 façon Brawl Ball : on joue en bas (bleus), on marque en haut ; 2 buts pour gagner. 3 cartes (prairie, canyon, ranch) avec caisses et hautes herbes pour se cacher. Glisser pour bouger ; 🔫 tire (ou ⚽ frappe le ballon quand on l’a : on ne tire plus) ; 💥 grosse attaque quand la jauge est pleine (4 touches). Le ballon frappé avance puis ralentit. Après un but, tout le monde revient à sa place. Clavier : flèches/ZQSD, Espace, E, Échap.
+La borne est à droite du saloon. 2 $ la partie, +4 $ si on gagne, remboursée en cas de match nul. **Avant la partie** : on choisit le mode (⚽ match 3 contre 3 ou ⚔️ duel, 3 KO) puis son personnage parmi « Toi » et les habitants qu'on connaît (Igor, Harry, Hailey, Luna, Remy, Jade, Myst, Ed, Suzie, Manu), chacun avec son rôle, son attaque et son super. Chrono de 3 min, puis 1 min de mort subite. 6 cartes (dont le canyon étroit, la ville fantôme et la prairie au ruisseau, où l'eau ralentit). **À deux** (partie à plusieurs) : choisis « 👥 Jouer à deux » ; dès qu'un autre joueur de la partie fait de même, le match commence, chacun avec 2 bots (chacun voit son équipe en bas et marque en haut). Foot à 3 contre 3 façon Brawl Ball : on joue en bas (bleus), on marque en haut ; 2 buts pour gagner. Caisses et hautes herbes pour se cacher. Glisser pour bouger ; 🔫 tire (ou ⚽ frappe le ballon quand on l’a : on ne tire plus) ; 💥 grosse attaque quand la jauge est pleine (4 touches). Le ballon frappé avance puis ralentit. Après un but, tout le monde revient à sa place. Clavier : flèches/ZQSD, Espace, E, Échap.
 
 ## Le poulailler avec Harry
 Une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper le poulailler. Il reste sur le chantier, marteau en main, jusqu’à la fin : apporte 300 bois et 200 pierres en touchant le chantier (en plusieurs fois). Ensuite, achète une poule à Sara.
@@ -185,4 +194,10 @@ Une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper
 ## Sara et l’animalerie
 Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’animaux, végétarienne, elle vit dans la zone résidentielle (en bas à droite) avec ses 4 chats.
 
-Farm Ball : les joueurs ont les sprites des habitants (bleus : toi, Luna, Franck ; rouges : Jojo, Igor, Hailey).
+
+## Le village (patch 0.3.0)
+- **Maison du Maire** : cuisine américaine, salon et bibliothèque (la cachette est derrière), et à l'étage deux chambres, une salle de bain avec spa et un mini-musée.
+- **Fontaine du rond-point** : 1 $ → une prédiction au hasard.
+- **Grand panneau** : onglet « L'année » : anniversaires des habitants, fêtes, et ses propres rendez-vous (on touche un jour pour noter ou effacer).
+- **Commerces** : ouverts de 9 h à 18 h (fermés le dimanche), le vendeur derrière son comptoir ; bibliothèque de Mary 12 h – 23 h ; Raoul à la halle ses soirs ; Michou (magasin général) joue du ukulélé 3 jours sur 7.
+- Multijoueur : les objets tombés au sol sont partagés (le premier qui les ramasse les garde) ; on voit les autres courir et utiliser leurs outils.

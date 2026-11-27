@@ -1,6 +1,6 @@
 # Liste de complétion de Farmwest
 
-Tout ce qu'un joueur peut accomplir, à cocher. À jour au **25/11/2026 (v0.2.0)**. ⏳ = décidé, pas encore dans le jeu.
+Tout ce qu'un joueur peut accomplir, à cocher. À jour au **27/11/2026 (v0.3.0)**. ⏳ = décidé, pas encore dans le jeu.
 Le détail de chaque point est dans `docs/MANUEL.md`.
 
 ## Quêtes principales
@@ -16,6 +16,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 
 ## Quêtes secondaires
 - [ ] **Agrandir la cabane** (80 bois + 30 pierres)
+- [ ] **La maison qui grandit** : niveau 5 (étage) · niveau 10 (cave) · une pièce de chaque forme
 - [ ] **Un vrai lit** : plan chez Harry · fabriquer · installer
 - [ ] **Un coffre pour ranger** : plan chez Harry · fabriquer
 - [ ] **Le rocher du centre** : lire la lettre de Simplet · casser l'énorme rocher (10 000 coups)
@@ -28,7 +29,8 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] Minage niveau 10 · Bûcheron niveau 10
 
 ## Ferme et élevage
-- [ ] Consulter le grand panneau de la place (calendrier, météo)
+- [ ] Consulter le grand panneau de la place (calendrier, météo) · noter un rendez-vous dans l'année
+- [ ] Placer le poulailler, la porcherie, la niche et la grange
 - [ ] Cabane retapée · Cabane agrandie · Lit installé · Grange rafistolée · Premier coffre · Chaudron posé
 - [ ] Récolter du blé · du maïs · des carottes · du foin
 - [ ] Un animal de chaque espèce (poule, lapin, cochon, mouton, chien, chat) · un produit de chacun (œuf, laine de lapin, truffe, laine)
@@ -42,9 +44,14 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] Descendre dans le dédale profond · abattre un chêne · vaincre une marmotte à grandes griffes · obtenir une griffe
 - [ ] Gagner un combat à plusieurs
 
+## Forêt et caverne
+- [ ] Abattre l'énorme arbre de la ferme · celui de la grande forêt
+- [ ] Vaincre un sanglier · le Grand Sanglier (cuirasse) · acheter au troll des bois
+- [ ] Caverne : atteindre la salle 10 · vaincre le Roi des slimes · abattre un arbre géant · briser un rocher géant · ouvrir un coffre de labyrinthe (et celui d'un labyrinthe maudit)
+
 ## Ventes et commerce
 - [ ] Vendre à l'étal · vendre au prix fort (× 3,5) · revendre à un marchand
-- [ ] Boire chaque boisson du saloon Baloon · gagner une partie de black jack contre Franck
+- [ ] Boire chaque boisson du saloon Baloon · jeter une pièce dans la fontaine · gagner au Farm Ball avec chaque personnage · gagner un duel · gagner une partie de black jack contre Franck
 
 ## Pêche
 - [ ] Premier poisson · Les 12 poissons
