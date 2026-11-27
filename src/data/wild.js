@@ -11,6 +11,7 @@ export const MOBS = {
   // 27/11 (lot 9) : grande forêt — sangliers (ils foncent sur le joueur) et le Grand Sanglier, boss des bois 💡 valeurs
   sanglier: { n: 'Sanglier', hp: 130, speed: 2.1, atk: 12, spd: 1.0, xp: 8, loot: [['cuir_sanglier', 0.7, 1], ['defense_sanglier', 0.3, 1], ['tissu', 0.08, 1]] },
   grand_sanglier: { n: 'Grand Sanglier', boss: true, hp: 700, speed: 1.2, atk: 22, spd: 0.9, xp: 80, money: [80, 150], loot: [['cuirasse_sanglier', 1, 1], ['defense_sanglier', 1, 3], ['cuir_sanglier', 1, 4]] },
+  roi_slime: { n: 'Roi des slimes', boss: true, hp: 520, speed: 1.0, atk: 18, spd: 0.85, xp: 60, money: [100, 180], loot: [['ruby', .5, 1], ['emerald', .5, 1], ['slime', 1, 5], ['tissu', .6, 2]] },   // 27/11 (lot 10) : boss de la caverne 💡
   marmotte: { n: 'Marmotte à grandes griffes', hp: 140, speed: 1.3, atk: 13, spd: 1.05, xp: 9, loot: [['griffe_marmotte', 0.35, 1], ['viande_marmotte', 0.8, 1], ['tissu', 0.12, 1]] }   // 25/11 : tissu rare (forge)
 };
 // Monstres de chaque salle (index = y * 3 + x), réapparaissent quand on revient dans la salle.

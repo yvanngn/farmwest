@@ -16,6 +16,8 @@ import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openFo
 import { isBin, key, isPlot } from '../world/map.js';
 import { seaOpen } from './admin.js';
 import { applyHome } from './home.js';
+import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
+import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES } from '../world/scenes.js';
 import { SARA, IGOR, HARRY } from '../data/npcs.js';
 const NPCS_ALL = { igor: IGOR, harry: HARRY, sara: SARA };
@@ -125,6 +127,8 @@ export function autoTool(g, tx, ty) {
   if (sc === 'resto' && tileAt('resto', tx, ty) === 'O') return 'hammer';
   { const N = natureAt(S, sc); if (N && N.rocks[k]) return 'pick'; }
   if (sc === 'wild' && S.wild && S.wild.rocks[k]) return 'pick';
+  if (sc === 'wild' && caveTree(S, tx, ty)) return 'axe';
+  if (sc === 'wild' && bigAt(S, tx, ty)) return S.wild.big.kind === 'tree' ? 'axe' : 'pick';   // 27/11 (lot 10)
   if (sc === 'dedale' && dedaleTree(S, tx, ty)) return 'axe';
   if (sc === 'foret' && (forestTreeAt(S, tx, ty) || forestStump(S, tx, ty))) return 'axe';
   if (zoneTreeAlive(S, sc, tx, ty)) return 'axe';   // 25/11 : arbres du centre-ville, du ranch, palmiers
@@ -212,7 +216,8 @@ function act0(g, tx, ty) {
   if (d && d.to === 'foret' && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
   if (d && d.to !== 'foret' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
   if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…'); return 'locked'; }
-  if (d && d.to === 'wild') enterWild(S);   // 25/11 : quête « Des monstres à la caverne »
+  if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', `🕳️ ${TYPE_NAMES[S.wild.type]} — profondeur 1`); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
+  if (d && d.to === 'wild:next' || d && d.to === 'wild:prev') { if (caveDoor(g, d.to.slice(5)) === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)
   if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…'); return 'locked'; }   // lot 13
   if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Le chemin de la plage est barré pour l’instant.'); return 'locked'; }
   if (d && HOME_OWNER[d.to] && !canEnterHome(S, HOME_OWNER[d.to])) return knock(g, HOME_OWNER[d.to]);
@@ -231,7 +236,9 @@ function act0(g, tx, ty) {
   if (sc === 'foret') { const r = pickShroom(g, tx, ty); return r === 'progress' ? 'progress' : r ? 'pick' : r === false ? 'noknife' : 'none'; }
   if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }
   if (tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', '🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.'); return 'locked'; }
-  if (sc === 'wild' && tileAt(sc, tx, ty) === 'S') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⬇️ Un escalier s’enfonce vers l’étage 2… bloqué par des éboulis pour l’instant.'); return 'stairs'; }
+  if (sc === 'wild' && caveChestAt(S, tx, ty)) return openCaveChest(g, tx, ty) ? 'chest' : 'none';   // 27/11 (lot 10)
+  if (sc === 'wild' && bigAt(S, tx, ty)) { const r = hitBig(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }
+  if (sc === 'wild' && caveTree(S, tx, ty)) { const r = chopCave(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }
   if (sc === 'wild') return S.wild && S.wild.rocks[key(tx, ty)] ? (hitZRock(g, tx, ty) ? 'hit' : 'none') : 'none';
   if (sc === 'bar' && tileAt(sc, tx, ty) === 'A') { g.bus.emit('sfx', 'ui'); g.bus.emit('say', { name: '🕹️ Farm Ball', color: '#ffd24a', lines: ['Une borne d’arcade ! Foot à 3 contre 3 : marque 2 buts dans le but du haut. Une partie : 2 $, la victoire en rapporte 4.'], ...(S.game && S.game.mode === 'multi' ? { choices: ['🕹️ Jouer seul (2 $)', '👥 Jouer à deux (2 $)', 'Non merci.'], onChoose: i => { if (i === 0) g.bus.emit('arcade', 'solo'); else if (i === 1) g.bus.emit('arcade', 'multi'); } }
     : { choices: ['🕹️ Jouer (2 $)', 'Non merci.'], onChoose: i => { if (i === 0) g.bus.emit('arcade', 'solo'); } }) }); return 'arcade'; }   // 25/11 : borne d'arcade (26/11 : à deux en multi)
