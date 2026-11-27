@@ -99,122 +99,142 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 
 349. *(assez)* Cinq parties, ça suffit pour aujourd'hui. Reviens demain soir.
 
+## La fontaine du rond-point
+
+356. *(prédiction (1 $))* Il existerait un zoo, quelque part au-delà du musée…
+357. *(prédiction (1 $))* Un jour, tu sauras fabriquer des armes.
+358. *(prédiction (1 $))* Il paraît qu’il y a une licorne boss…
+359. *(prédiction (1 $))* Un fantôme rôde…
+360. *(prédiction (1 $))* Au fond de la caverne, plus tu descends, plus les trésors brillent.
+361. *(prédiction (1 $))* Un troll passe parfois dans la grande forêt. Garde quelques pièces sur toi.
+362. *(prédiction (1 $))* Quelqu’un dans ce village cache un coffre en or.
+363. *(prédiction (1 $))* Les champignons les plus rares poussent quand les saisons changent.
+364. *(prédiction (1 $))* Un poisson légendaire n’attend que ta canne.
+365. *(prédiction (1 $))* Ta maison sera bientôt trop petite pour tous tes rêves.
+
+## Le troll des bois
+
+366. *(grande forêt)* Hrrm… Un{|e} petit{|e} humain{|e}. Le troll passe, le troll vend, le troll repart.
+367. *(grande forêt)* Cuir, défenses, fourrures, une bonne massue… et une potion qui rend fort. Regarde, mais ne traîne pas.
+
 ## Myst (quête du cabinet vétérinaire)
 
-359. *(il en parle (5 ♥))* … Je peux te dire un truc ?
-360. *(il en parle (5 ♥))* Les patrons ne veulent pas de moi. Je leur fais peur, je crois.
-361. *(il en parle (5 ♥))* Avec les bêtes, c'est différent. Elles ne me jugent pas.
-362. *(il en parle (5 ♥))* Il y a un terrain vide au centre-ville, près du restaurant. Si quelqu'un y bâtissait un cabinet… je pourrais soigner les animaux.
-363. *(le cabinet est bâti)* Tu… tu l'as construit ? Pour moi ?
-364. *(le cabinet est bâti)* Je ne sais pas quoi dire. Personne n'avait jamais fait ça.
-365. *(le cabinet est bâti)* Je vais m'occuper des animaux du village. Merci.
+371. *(il en parle (5 ♥))* … Je peux te dire un truc ?
+372. *(il en parle (5 ♥))* Les patrons ne veulent pas de moi. Je leur fais peur, je crois.
+373. *(il en parle (5 ♥))* Avec les bêtes, c'est différent. Elles ne me jugent pas.
+374. *(il en parle (5 ♥))* Il y a un terrain vide au centre-ville, près du restaurant. Si quelqu'un y bâtissait un cabinet… je pourrais soigner les animaux.
+375. *(le cabinet est bâti)* Tu… tu l'as construit ? Pour moi ?
+376. *(le cabinet est bâti)* Je ne sais pas quoi dire. Personne n'avait jamais fait ça.
+377. *(le cabinet est bâti)* Je vais m'occuper des animaux du village. Merci.
 
 ## Manu, le Maire (accueil à la gare et en diligence : choix)
 
-390. *(intro)* Il y a 4 fermes par ici, toutes abandonnées. Choisis la tienne : une fois prise, elle est à toi, personne d'autre ne pourra la prendre.
+402. *(intro)* Il y a 4 fermes par ici, toutes abandonnées. Choisis la tienne : une fois prise, elle est à toi, personne d'autre ne pourra la prendre.
 
 ## Manu, le Maire (accueil à la gare et en diligence : prise)
 
-391. *(intro)* Celle-là vient d'être prise par quelqu'un d'autre. Choisis-en une autre.
+403. *(intro)* Celle-là vient d'être prise par quelqu'un d'autre. Choisis-en une autre.
 
 ## Le héros (rêves de la nuit, lot 8)
 
-408. *(nuit)* Un train siffle dans la nuit. C'est celui qui m'a emmené(e).
+420. *(nuit)* Un train siffle dans la nuit. C'est celui qui m'a emmené(e).
 
 ## Quêtes (journal)
 
-423. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)
-435. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres)
-455. *(principale « La forge d’Igor » : titre)* La forge d’Igor
-456. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme)
-457. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville
-458. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois)
-459. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge
-460. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
-461. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne
-462. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme)
-463. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville
-464. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
-469. *(secondaire « Le poulailler » : titre)* Le poulailler
-470. *(« Le poulailler » : étape)* Apporter 300 bûches de bois au chantier du poulailler (Harry y est)
-471. *(« Le poulailler » : étape)* Apporter 200 pierres au chantier
-472. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville
-475. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit
-476. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !
-477. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
+435. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)
+447. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres)
+467. *(principale « La forge d’Igor » : titre)* La forge d’Igor
+468. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme)
+469. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville
+470. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois)
+471. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge
+472. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
+473. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne
+474. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme)
+475. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville
+476. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
+481. *(secondaire « Le poulailler » : titre)* Le poulailler
+482. *(« Le poulailler » : étape)* Apporter 300 bûches de bois au chantier du poulailler (Harry y est)
+483. *(« Le poulailler » : étape)* Apporter 200 pierres au chantier
+484. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville
+487. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit
+488. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !
+489. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
 
 ## Courrier (graines de blé et tuto du champ)
 
-490. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver.
-494. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡.
+502. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver.
+506. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡.
 
 ## Courrier du niveau 2 (tisane)
 
-498. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie.
-499. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général »
+510. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie.
+511. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général »
 
 ## Courrier du niveau 4 (Rouky)
 
-500. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.
-501. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »
+512. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.
+513. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »
 
 ## Courrier du niveau 5 (le shérif)
 
-502. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest.
-503. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne.
-504. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo »
+514. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest.
+515. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne.
+516. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo »
 
 ## Courrier du niveau 7 (Igor)
 
-505. *(courrier)* « Salut ! C'est Igor, le forgeron.
-506. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor »
+517. *(courrier)* « Salut ! C'est Igor, le forgeron.
+518. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor »
 
 ## Igor (la forge)
 
-507. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement.
-508. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau.
-509. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres.
-510. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger.
+519. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement.
+520. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau.
+521. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres.
+522. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger.
 
 ## Jojo (épée et clé de la caverne)
 
-511. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille.
-512. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière.
-513. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied.
+523. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille.
+524. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière.
+525. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied.
 
 ## Courrier (lettre de Golgolas)
 
-514. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.
+526. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.
 
 ## Tuto (conseils à l’écran)
 
-520. *(farming.js : till)* 🟫 Carré labouré ! Continue de glisser le doigt pour tracer ton champ. Ensuite, quitte le mode labour (🟫), prends tes graines dans le sac 🎒 et glisse le doigt sur tes carrés pour tout planter.
+532. *(farming.js : till)* 🟫 Carré labouré ! Continue de glisser le doigt pour tracer ton champ. Ensuite, quitte le mode labour (🟫), prends tes graines dans le sac 🎒 et glisse le doigt sur tes carrés pour tout planter.
 
 ## Messages à l’écran
 
-526. *(actions.js)* La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…
-535. *(alchemy.js)* 📜 Nouvelle recette : Potion de vie 🧪 — à préparer au chaudron 🍲
-536. *(alchemy.js)* 🧪 L’effet d’une potion est passé.
-544. *(blockers.js)* 🌳 Un gros arbre ferme la trouée vers la grande forêt. Il faudrait le couper…
-545. *(blockers.js)* 🌲 Le gros arbre est tombé : la grande forêt s’ouvre au nord !
-546. *(brawl.js)* 🕹️ Perdu… Retente ta chance !
-555. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires.
-557. *(chests.js)* 🧰 Tu emportes le coffre en or. Garde-le, pose-le chez toi… ou vends-le cher.
-560. *(coopjob.js)* 📜 Nouvelle quête : Le poulailler (300 🪵, 200 🪨)
-562. *(economy.js)* 🌱 Ce n’est pas la saison de ces graines.
-565. *(farming.js)* Il te faut la pelle (dans la grange) pour labourer.
-566. *(farming.js)* Il faut d'abord labourer : bouton 🟫, puis glisse le doigt sur l’herbe.
-575. *(forge.js)* 🧱 Un tas de vieilles briques au fond de la forge.
-576. *(forge.js)* 🔥 Le gros four est bâti ! Tu peux forger.
-577. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.
-582. *(intro.js)* Toutes les fermes sont prises.
-586. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
-587. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
-588. *(mail.js)* 🦁 Le zoo est ouvert, au sud du musée !
-589. *(mail.js)* 👢 Tu marches 5 % plus vite !
-590. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
-597. *(player.js)* 💪 L’effet de la potion de force est passé.
-604. *(repair.js)* 📜 Nouvelles quêtes : agrandir la cabane, fabriquer un lit et un coffre.
-621. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !
-623. *(arcade.js)* 🕹️ La partie a été interrompue.
-624. *(arcade.js)* 🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.
+538. *(actions.js)* La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…
+546. *(alchemy.js)* 📜 Nouvelle recette : Potion de vie 🧪 — à préparer au chaudron 🍲
+547. *(alchemy.js)* 🧪 L’effet d’une potion est passé.
+555. *(blockers.js)* 🌳 Un gros arbre ferme la trouée vers la grande forêt. Il faudrait le couper…
+556. *(blockers.js)* 🌲 Le gros arbre est tombé : la grande forêt s’ouvre au nord !
+557. *(brawl.js)* 🕹️ Perdu… Retente ta chance !
+566. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires.
+568. *(chests.js)* 🧰 Tu emportes le coffre en or. Garde-le, pose-le chez toi… ou vends-le cher.
+571. *(coopjob.js)* 📜 Nouvelle quête : Le poulailler (300 🪵, 200 🪨)
+573. *(economy.js)* 🌱 Ce n’est pas la saison de ces graines.
+576. *(farming.js)* Il te faut la pelle (dans la grange) pour labourer.
+577. *(farming.js)* Il faut d'abord labourer : bouton 🟫, puis glisse le doigt sur l’herbe.
+586. *(forge.js)* 🧱 Un tas de vieilles briques au fond de la forge.
+587. *(forge.js)* 🔥 Le gros four est bâti ! Tu peux forger.
+588. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.
+593. *(intro.js)* Toutes les fermes sont prises.
+597. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
+598. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
+599. *(mail.js)* 🦁 Le zoo est ouvert, au sud du musée !
+600. *(mail.js)* 👢 Tu marches 5 % plus vite !
+601. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
+608. *(player.js)* 💪 L’effet de la potion de force est passé.
+615. *(repair.js)* 📜 Nouvelles quêtes : agrandir la cabane, fabriquer un lit et un coffre.
+632. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !
+633. *(wild.js)* 📦 Le coffre est vide.
+634. *(wishes.js)* 🪙 Il faut au moins 1 $ pour faire un vœu.
+636. *(arcade.js)* 🕹️ La partie a été interrompue.
+637. *(arcade.js)* 🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.

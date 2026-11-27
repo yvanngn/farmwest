@@ -129,14 +129,36 @@ export const LAYOUTS = {
     '####D####'
   ],
   // Maison du Maire au ranch : bureau (K), fauteuil (A), lit (B), plante (P), table (T)
+  // 27/11 (lot 12, [12]) : la maison du Maire, bien plus grande dedans : cuisine américaine (plans K, îlot q, table T),
+  // salon (bibliothèque L — la cachette est derrière —, canapé A), escalier e vers l'étage, plantes P.
   ranch_maison: [
-    '#########',
-    '#WWWWWWW#',
-    '#KK..A.B#',
-    '#......B#',
-    '#P.TT...#',
-    '#.......#',
-    '####D####'
+    '########################',
+    '#WWWWWWWWWWWWWWWWWWWWWW#',
+    '#KKKKKK...LLLLLLLL...ee#',
+    '#...................P..#',
+    '#..qqqq.......AAAA.....#',
+    '#.............A..A.....#',
+    '#..TTTT................#',
+    '#..TTTT...............P#',
+    '#......................#',
+    '#P.....................#',
+    '#......................#',
+    '#......................#',
+    '#P....................P#',
+    '###########D############'
+  ],
+  // à l'étage : deux chambres (lits B, coffres C, plantes P), la salle de bain avec spa (U), le couloir du mini-musée (vitrines M)
+  ranch_etage: [
+    '########################',
+    '#WWWWWW#WWWWWW#WWWWWWWW#',
+    '#BB...P#BB...P#UUU....P#',
+    '#BB....#BB....#UUU.....#',
+    '#..C...#..C...#........#',
+    '###.#######.#######.####',
+    '#......................#',
+    '#.MM..MM..MM..MM...ee..#',
+    '#......................#',
+    '########################'
   ],
   // 25/11 : la cachette de Manu, derrière sa bibliothèque (le coffre en or est dessiné à part, en (3, 3))
   manu_cache: [
@@ -679,12 +701,13 @@ export const SCENES = {
     { x: 15, y: 0, to: 'rondpoint', spawn: { x: 23.4, y: 8.5 } }, { x: 16, y: 0, to: 'rondpoint', spawn: { x: 23.4, y: 8.5 } },
     { x: 43, y: 21, to: 'port', spawn: { x: 1.6, y: 7 } }, { x: 43, y: 22, to: 'port', spawn: { x: 1.6, y: 7 } },
     { x: 15, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // (fermée plus bas : la fête foraine est à l'est du ranch)
-    { x: 6, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }, { x: 7, y: 5, to: 'ranch_maison', spawn: { x: 4.5, y: 5.4 } }] },
+    { x: 6, y: 5, to: 'ranch_maison', spawn: { x: 11.5, y: 12.4 } }, { x: 7, y: 5, to: 'ranch_maison', spawn: { x: 11.5, y: 12.4 } }] },
   remy: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 20.5, y: 25.8 } }] },
   resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: TOWN_B.Y.x + 2.5, y: TOWN_B.Y.y + TOWN_B.Y.h + .8 } }] },
   rouky: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'plage', spawn: { x: 12.5, y: 5.6 } }] },   // lot 12
-  ranch_maison: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'ranch', spawn: { x: 7, y: 6.8 } }] },
-  manu_cache: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'ranch_maison', spawn: { x: 2.5, y: 3.6 } }] },   // 25/11 : on y entre par la bibliothèque
+  ranch_maison: { W: 24, H: 14, doors: [{ x: 11, y: 13, to: 'ranch', spawn: { x: 7, y: 6.8 } }, { x: 21, y: 2, to: 'ranch_etage', spawn: { x: 19.5, y: 8.4 } }, { x: 22, y: 2, to: 'ranch_etage', spawn: { x: 19.5, y: 8.4 } }] },   // 27/11 (lot 12)
+  ranch_etage: { W: 24, H: 10, doors: [{ x: 19, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }, { x: 20, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }] },
+  manu_cache: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'ranch_maison', spawn: { x: 12.5, y: 3.6 } }] },   // 25/11 : on y entre par la bibliothèque
   port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 41.4, y: 21.9 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 41.4, y: 21.9 } },
     { x: 0, y: 10, to: 'plage', spawn: { x: 37.4, y: 10 } }, { x: 0, y: 11, to: 'plage', spawn: { x: 37.4, y: 10 } },   // lot 2e : le long de la plage
     { x: 23, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }, { x: 24, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }] },   // lot 2e : route de l'est

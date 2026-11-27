@@ -123,11 +123,17 @@ Règles pour chaque lot :
 - Cartes : canyon étroit, ville fantôme (caisses), prairie au ruisseau (l'eau ralentit à 55 %). 6 cartes en tout.
 - À deux : le mode de l'attente doit être le même ; le personnage du 2e joueur part avec « join », ceux de tous avec « start » ; l'hôte calcule les pouvoirs et envoie zones, murs et effets.
 
-## Lot 12 — Village, maire et décor ☐
+## Lot 12 — Village, maire et décor ☑
 - [12] Ranch du maire : la maison paraît beaucoup plus grande. Dedans : cuisine américaine, salon avec bibliothèque, escalier, à l'étage 2 chambres, une salle de bain avec spa, un mini-musée.
 - [28] Fontaine : on y jette 1 $ → une prédiction au hasard (« il existerait un zoo », « un jour tu sauras fabriquer des armes », « il paraît qu'il y a une licorne boss », « un fantôme rôde »…). Textes via `DIALOGUES_NOUVELLES.md`.
 - [29] Panneau d'affichage : calendrier de l'année avec anniversaires, événements, rendez-vous, et des événements qu'on se planifie soi-même (`S.agenda`).
 - [30] Dessiner le cocher et animer les chevaux de la diligence.
+
+### Fait (lot 12, v0.2.50) — valeurs 💡 à valider
+- Maison du Maire 24 × 14 (avant 9 × 7) : cuisine américaine (plans, îlot, table), salon (bibliothèque — la cachette est toujours derrière —, canapé), escalier ; étage 24 × 10 : 2 chambres, salle de bain avec spa, couloir du mini-musée (4 vitrines).
+- Fontaine du rond-point : 1 $ → une prédiction parmi 10 (4 de l'utilisateur, 6 💡 🆕). Sans argent, on la regarde seulement.
+- Grand panneau : onglet « L'année » (4 saisons × 30 jours) : anniversaires (💡 dates), débuts de saison, fêtes, et rendez-vous à soi (S.agenda, 60 au plus) qu'on note et efface ; ils apparaissent aussi dans « À venir ».
+- Diligence : à l'arrêt, le cocher attend à côté (dessin du code) et les chevaux piaffent de temps en temps.
 
 ## Lot 13 — Clôture du patch 0.3.0 ☐
 - Robot (`node tools/robot.mjs`), tests complets, relecture de `docs/MANUEL.md` et `docs/COMPLETION.md`.

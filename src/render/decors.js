@@ -52,7 +52,7 @@ export function drawCoachDecor(c, dir, cx, by, now, moving = true) {
   const n = COACH_VIEW[dir], src = decor(n); if (!src || !decor('roue')) return false;
   const w = COACH_W[dir], cw = src.naturalWidth / 4, h = w * src.naturalHeight / cw, flip = dir === 'droite';
   const s = Math.abs(c.getTransform().a) || 1, im = scaled(n, Math.max(4, Math.round(4 * w * s)), Math.max(1, Math.round(h * s))); if (!im) return false;
-  const f = moving ? (now / 120 | 0) % 4 : 0, fw = im.width / 4;
+  const f = moving ? (now / 120 | 0) % 4 : ((now / 650 | 0) % 7 === 0 ? 1 : (now / 650 | 0) % 11 === 3 ? 2 : 0), fw = im.width / 4;   // 27/11 (lot 12, [30]) : à l'arrêt, les chevaux piaffent de temps en temps
   c.save(); c.translate(cx, by - h); if (flip) c.scale(-1, 1);
   c.drawImage(im, f * fw, 0, fw, im.height, -w / 2, 0, w, h);
   if (dir === 'droite' || dir === 'gauche') {

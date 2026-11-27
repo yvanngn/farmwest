@@ -16,6 +16,7 @@ import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openFo
 import { isBin, key, isPlot } from '../world/map.js';
 import { seaOpen } from './admin.js';
 import { applyHome } from './home.js';
+import { throwCoin, WISH_PRICE } from './wishes.js';
 import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES } from '../world/scenes.js';
@@ -189,7 +190,8 @@ function act0(g, tx, ty) {
   if (tentAt(S, tx, ty)) return useTent(g) && 'tent';
   { const c = chestAt(S, tx, ty); if (c) { g.bus.emit('openChest', c); return 'chest'; } }
   if ((S.sel === 'chest' || S.sel === 'chest_gold') && sc === 'farm') return placeChest(g, tx, ty, S.sel) ? 'chestPlaced' : 'missing';
-  if (sc === 'ranch_maison' && tileAt(sc, tx, ty) === 'K') return bookshelf(g, enterScene);   // 25/11 : la bibliothèque de Manu (cachette)
+  if (sc === 'rondpoint' && tileAt(sc, tx, ty) === 'F' && S.money >= WISH_PRICE) return throwCoin(g) ? 'wish' : 'none';   // 27/11 (lot 12, [28]) : 1 $ dans la fontaine
+  if (sc === 'ranch_maison' && tileAt(sc, tx, ty) === 'L') return bookshelf(g, enterScene);   // 27/11 (lot 12) : la bibliothèque du salon   // 25/11 : la bibliothèque de Manu (cachette)
   { const gc = goldChestAt(S, tx, ty); if (gc) { g.bus.emit('openChest', gc); return 'chest'; } }
   { const p = potAt(S, tx, ty); if (p) return usePot(g, p); }
   if (S.sel === 'chaudron' && sc === 'farm') return placePot(g, tx, ty) ? 'pot' : 'missing';

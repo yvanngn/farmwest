@@ -7,6 +7,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { NPCS, INTRO_LINES, GHOST_LINES, INTRO_MYST, DREAMS, CRAFT_LINES, FETE, FRANCK_JEU, JADE_BYNOU } from '../src/data/npcs.js';
 import { BYNOU_LINES } from '../src/systems/bynou.js';
 import { VETO_LINES } from '../src/systems/veto.js';
+import { WISHES } from '../src/systems/wishes.js';
+import { TROLL_LINES } from '../src/systems/gforet.js';
 import { NIGHT_TIP } from '../src/systems/camp.js';
 import { EXAMINE } from '../src/data/examine.js';
 // 20/11 : aussi les textes de quêtes et de tuto (courrier, conseils, messages à l'écran)
@@ -56,6 +58,8 @@ for (const n of Object.values(NPCS)) {
   for (const [id, t] of Object.entries(FETE.avant)) all.push({ npc: nm(id), where: 'avant la fête', t });
   for (const [id, t] of Object.entries(FETE.lines)) all.push({ npc: nm(id), where: 'à la fête', t }); }
 for (const [k, t] of Object.entries(FRANCK_JEU)) all.push({ npc: 'Franck (black jack au saloon)', where: k, t });   // 23/11
+for (const t of WISHES) all.push({ npc: 'La fontaine du rond-point', where: 'prédiction (1 $)', t });
+for (const t of TROLL_LINES) all.push({ npc: 'Le troll des bois', where: 'grande forêt', t });
 for (const t of BYNOU_LINES) all.push({ npc: 'Bynou, le chat de la famille d’Ed', where: 'caresse', t });
 // 25/11 : la quête du cabinet vétérinaire de Myst
 for (const [k, w] of [['ask', 'il en parle (5 ♥)'], ['thanks', 'le cabinet est bâti']]) for (const t of VETO_LINES[k]) all.push({ npc: 'Myst (quête du cabinet vétérinaire)', where: w, t });

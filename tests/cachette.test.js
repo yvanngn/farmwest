@@ -9,18 +9,18 @@ import { pickUpChest, takeOut, placeChest } from '../src/systems/chests.js';
 import { ITEMS } from '../src/data/items.js';
 
 // 25/11 (demande de l'utilisateur) : la cachette de Manu, derrière sa bibliothèque, au maximum d'amitié.
-const inHouse = pts => { const r = makeGame({ state: { scene: 'ranch_maison', x: 1.5, y: 3.6, dir: 1 } }); registerNPC(r.g, { ...CHEF, scene: 'ranch' }); r.S.social.chef.points = pts; return r; };
+const inHouse = pts => { const r = makeGame({ state: { scene: 'ranch_maison', x: 12.5, y: 3.6, dir: 1 } }); registerNPC(r.g, { ...CHEF, scene: 'ranch' }); r.S.social.chef.points = pts; return r; };
 test('25/11 : impossible d’entrer dans la cachette de Manu avant le maximum d’amitié (10 cœurs)', () => {
   const { g, S } = inHouse((MANU_CACHE_HEARTS - 1) * POINTS_PER_HEART + 249);
-  assert.equal(act(g, 1, 2), 'shelf'); assert.equal(S.scene, 'ranch_maison', 'à 9 cœurs : la bibliothèque reste fermée');
+  assert.equal(act(g, 12, 2), 'shelf'); assert.equal(S.scene, 'ranch_maison', 'à 9 cœurs : la bibliothèque reste fermée');
   assert.equal(talk(g, 'chef') === true && S.cachette.told, false, 'il ne parle pas du livre');
   S.social.chef.points = MANU_CACHE_HEARTS * POINTS_PER_HEART;
-  assert.equal(act(g, 1, 2), 'shelf'); assert.equal(S.scene, 'ranch_maison', 'au max, mais Manu ne l’a pas encore dit : toujours fermé');
+  assert.equal(act(g, 12, 2), 'shelf'); assert.equal(S.scene, 'ranch_maison', 'au max, mais Manu ne l’a pas encore dit : toujours fermé');
 });
 test('25/11 : au max, Manu parle du livre ; la bibliothèque ouvre la cachette et son coffre en or', () => {
   const { g, S } = inHouse(MANU_CACHE_HEARTS * POINTS_PER_HEART), said = []; g.bus.on('say', m => said.push(m));
   assert.equal(talk(g, 'chef'), true); assert.ok(S.cachette.told && said.at(-1).lines.join(' ').includes('livre'));
-  assert.equal(act(g, 1, 2), 'cache'); assert.equal(S.scene, CACHE_SCENE);
+  assert.equal(act(g, 12, 2), 'cache'); assert.equal(S.scene, CACHE_SCENE);
   const c = S.cachette.chest; assert.ok(c.gold); assert.deepEqual(c.items, GOLD_LOOT, 'des ingrédients rares');
   assert.ok(Object.keys(GOLD_LOOT).every(id => ITEMS[id]), 'des objets qui existent');
   S.x = 3.5; S.y = 4.6; S.dir = 1; assert.equal(act(g, 3, 3), 'chest');

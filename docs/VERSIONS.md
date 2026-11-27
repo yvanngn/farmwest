@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.2.50** — 2026-11-27 16:45 — Lot 12 du patch 0.3.0 : maison du Maire, fontaine, calendrier, cocher
 - **0.2.49** — 2026-11-27 16:34 — Lot 11 du patch 0.3.0 : Farm Ball, personnages et pouvoirs
 - **0.2.48** — 2026-11-27 15:45 — Lot 10 du patch 0.3.0 : caverne sombre
 - **0.2.47** — 2026-11-27 15:11 — Lots 8 et 9 du patch 0.3.0 : maison qui grandit, grande forêt, audit

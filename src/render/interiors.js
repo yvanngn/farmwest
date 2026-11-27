@@ -27,6 +27,7 @@ const THEME = {
   manu_cache: { floor: '#5a3a22', seam: '#4a2e1a', wall: '#6a4a3a', wallD: '#4e3428', trim: '#e8c26a', beam: '#2a1a10' },   // 25/11
   maison_etage: { floor: '#c49a6a', seam: '#a07850', wall: '#d8c49a', wallD: '#bca878', trim: '#6b4226', beam: '#4a2c18' },   // 27/11 (lot 8)
   maison_cave: { floor: '#6a6058', seam: '#544a42', wall: '#7a7068', wallD: '#5e554e', trim: '#4a3a2a', beam: '#2a2420' },
+  ranch_etage: { floor: '#9a6a3e', seam: '#7a4e2a', wall: '#e0c8a0', wallD: '#c8ae84', trim: '#a8432f', beam: '#3a2a20' },   // 27/11 (lot 12)
   ranch_maison: { floor: '#8a5a32', seam: '#6a4426', wall: '#c49060', wallD: '#a8774a', trim: '#a8432f', beam: '#3a2a20' },
   bar: { floor: '#6a4428', seam: '#4e3018', wall: '#7a3a4a', wallD: '#5a2a3a', trim: '#e8c26a', beam: '#2a1a14' },
   ed: { floor: '#b07a48', seam: '#8a5a32', wall: '#e8d8b8', wallD: '#d4c09c', trim: '#6a4a7a', beam: '#3a2a20' },
@@ -113,6 +114,8 @@ export function buildInterior(name, S = {}) {
     G: ([x, y, w, h]) => { R(x + 2, y + 2, w - 4, h - 4, '#6e4a2e'); R(x + 4, y + 4, w - 8, h - 8, '#7d5636'); for (const [a, b] of [[6, 6], [w - 14, 9], [12, h - 10]]) { R(x + a, y + b, 6, 2, '#8f6642'); R(x + a + 1, y + b, 3, 1, '#a07650'); } },
     Y: ([x, y, w, h]) => { R(x + 1, y + 3, w - 2, h - 4, '#c9a330'); R(x + 1, y + 3, w - 2, 3, '#f5dd7a'); for (let k = x + 2; k < x + w - 2; k += 3) R(k, y + 6, 1, h - 8, '#a8862a'); R(x + 1, y + h - 2, w - 2, 1, '#7a5f1e'); },
     m: bedC, n: bedC,
+    U: ([x, y, w, h]) => { R(x + 1, y + 2, w - 2, h - 3, '#d8dcd8'); R(x + 3, y + 4, w - 6, h - 7, '#4ab0c8'); R(x + 3, y + 4, w - 6, 2, '#8ad8e8'); for (let k = 6; k < w - 6; k += 7) { R(x + k, y + 9 + (k % 3), 2, 2, '#e8f8ff'); R(x + k + 3, y + 14, 1, 1, '#e8f8ff'); } R(x + w - 8, y + 2, 4, 3, '#b8b0a0'); },   // 27/11 (lot 12) : le spa
+    M: ([x, y, w, h]) => { R(x + 1, y + 8, w - 2, h - 8, '#6a4a32'); R(x + 1, y + 8, w - 2, 2, '#8a6a4a'); R(x + 2, y - 2, w - 4, 11, 'rgba(190,225,240,.5)'); R(x + 2, y - 2, w - 4, 1, '#fff'); R(x + w / 2 - 3, y + 2, 6, 6, ['#e8c26a', '#c84a4a', '#7aa6c8', '#6bb33f'][(x / T) % 4 | 0]); },   // vitrine du mini-musée
     // 27/11 (lot 4, [6]) : rayonnages de la bibliothèque (L) et cellule de prison du shérif (j)
     L: ([x, y, w, h]) => { R(x, y, w, h, '#5a3a22'); for (let r2 = 0; r2 < 3; r2++) { R(x, y + 1 + r2 * 5, w, 1, '#3a2414'); for (let k = x + 1; k < x + w - 1; k += 3) R(k, y + 2 + r2 * 5, 2, 4, ['#c0392b', '#2a6ab0', '#e8c26a', '#3a8a4a', '#8a4a9a', '#e08a3a'][(k + r2) % 6]); } },
     j: ([x, y, w, h]) => { R(x, y, w, h, 'rgba(40,30,30,.25)'); R(x + 2, y + 4, w - 8, 5, '#8a7a6a'); R(x + 2, y + 4, w - 8, 1, '#a89a8a');   // banc de la cellule
@@ -131,13 +134,20 @@ export function buildInterior(name, S = {}) {
     c: ([x, y, w, h]) => { R(x, y + 4, w, h - 6, '#e6ece9'); R(x, y + 4, w, 2, '#ffffff'); R(x, y + h - 3, w, 2, '#9aa8a4'); R(x + 4, y - 2, 10, 8, '#3a4a48'); R(x + 5, y - 1, 8, 5, '#8fd0e8'); R(x + 18, y + 2, 7, 4, '#ffffff'); R(x + 19, y + 3, 5, 1, '#9aa8a4'); },
     N: ([x, y, w, h]) => { R(x + 1, y + 2, w - 2, h - 4, '#5a3a22'); for (let k = 0; k < h - 6; k += 8) { disc(g, x + 8, y + 8 + k, 5, '#c9a64e'); disc(g, x + 8, y + 8 + k, 3, '#8a6a2e'); } }
   };
+  // 27/11 (lot 12) : chez le Maire, chaque meuble est dessiné à part (plusieurs lits, plantes, vitrines du même type)
+  const comps = ch => { const pts = block(ch), left = new Set(pts.map(p => p.join(','))), out = [];
+    for (const p of pts) { const k0 = p.join(','); if (!left.has(k0)) continue; left.delete(k0); const c0 = [p], q = [p];
+      while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + a) + ',' + (y + b); if (left.has(k)) { left.delete(k); c0.push([x + a, y + b]); q.push([x + a, y + b]); } } }
+      out.push(c0); } return out; };
+  const groups = ch => name.startsWith('ranch_') ? comps(ch) : [block(ch)];
   for (const ch of Object.keys(draw)) {
     if (seen.has(ch)) continue; seen.add(ch);
-    const pts = block(ch);
+    for (const pts of groups(ch)) {
     if (!pts.length) continue;
     const bb = bbox(pts);
     if (!'XRD'.includes(ch)) { g.fillStyle = 'rgba(30,15,5,.22)'; g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3); }   // 7f : ombre des meubles au sol
     draw[ch](bb);
+    }
   }
   if (name === 'sara') for (const [cx, cy, col, dk] of [[2.2, 3.4, '#f0a040', '#c07020'], [6.6, 4.2, '#3a3a3a', '#1a1a1a'], [3.6, 5.3, '#f4f0e8', '#b8b0a0'], [7.4, 2.1, '#8a8a90', '#5a5a60']]) {   // 25/11 : les 4 chats de Sara
     const x = cx * T, y = cy * T; R(x, y + 4, 10, 6, col); R(x + 7, y + 1, 6, 6, col); R(x + 7, y, 2, 2, dk); R(x + 11, y, 2, 2, dk); R(x - 3, y + 3, 4, 2, col); R(x + 8, y + 3, 1, 1, '#2a5a2a'); R(x + 11, y + 3, 1, 1, '#2a5a2a'); R(x, y + 9, 10, 1, 'rgba(0,0,0,.2)');
