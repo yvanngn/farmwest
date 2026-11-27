@@ -53,3 +53,9 @@ test('27/11 : héros 2 « le vagabond » : planche de marche choisie, gardée à
   assert.equal(heroToolSheet({ doll: true, body: 'h', model: 'v' }, 'axe'), 'hero_hv_axe');
   assert.ok(SHEETS.hero_hv_axe.mask && SHEETS.hero_hv_pick.mask && SHEETS.hero_fm_n.stand === 4);
 });
+
+test('27/11 (lot 1, [10] [11]) : debout, Simplet garde ses bras ; Luna, Jojo et Igor de profil ont les deux pieds au sol', async () => {
+  const fs = await import('node:fs'), src = fs.readFileSync(new URL('../tools/stand-fix.py', import.meta.url), 'utf8');
+  for (const n of ['simplet_v2', 'luna_v3', 'jojo_v3', 'igor_v3']) assert.ok(src.includes(`'${n}'`), `${n} retouché par tools/stand-fix.py`);
+  for (const n of ['simplet_v2', 'luna_v3', 'jojo_v3', 'igor_v3']) assert.equal(SHEETS[n].stand, 4);
+});

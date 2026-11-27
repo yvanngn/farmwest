@@ -75,3 +75,10 @@ test('lot 8 : transition de la nuit — énergie qui remonte, rêve (jamais deux
   S.minute = 1300; sleep(g); assert.notEqual(nights[1].dream, nights[0].dream, 'pas deux fois le même rêve de suite');
   assert.deepEqual(order.slice(0, 2), ['newDay', 'night'], 'newDay déclenche la sauvegarde automatique');
 });
+
+test('27/11 (lot 1, [21]) : une nuit de sommeil normale rend toute la vie et toute l’énergie', async () => {
+  const { makeGame } = await import('./helpers.js'), { newDay } = await import('../src/systems/time.js');
+  const { g, S } = makeGame({ state: { energy: 12, hp: 30, maxHp: 100, maxE: 100 } });
+  newDay(g, true); assert.equal(S.energy, 100); assert.equal(S.hp, 100);
+  const b = makeGame({ state: { energy: 12, hp: 30 } }); newDay(b.g, false); assert.equal(b.S.hp, 30, 'nuit dehors sans dormir : rien');
+});

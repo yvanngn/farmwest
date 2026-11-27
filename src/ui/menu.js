@@ -257,7 +257,10 @@ export function createMenu(g, opts) {
       <div class="pl-stats"><span>💰 ${p.money == null ? '—' : p.money + ' $'}</span><span>⭐ Niv. ${p.level == null ? '—' : p.level}</span><span>✨ ${p.pxp == null ? '—' : p.pxp + ' XP'}</span><span>🕒 ${esc(p.seen)}</span></div></div>`)).join('');
   }
   const handlers = {
-    use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
+    use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide
+    // 27/11 (lot 1 du patch 0.3.0) : le commentaire ci-dessus avalait la suite de la ligne : acheter un patron (Harry), fabriquer,
+    // déployer la tente, acheter au magasin… ne faisaient plus rien. Une poignée par ligne désormais.
+    deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
     sellto: s => { document.getElementById('ovBag').classList.remove('on'); g.bus.emit('open', 'sellTo:' + s); }, equip: id => equip(g, id), unequip: k => unequip(g, k),
     bag: () => buyBag(g), bench: () => repairBench(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };

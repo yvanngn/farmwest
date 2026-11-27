@@ -7,6 +7,14 @@ Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot
 
 Plan : `docs/PATCH-0.3.0.md`.
 
+### Corrections (lot 1)
+- Acheter un patron chez Harry, fabriquer, acheter au magasin, déployer la tente depuis le sac : ces boutons ne faisaient plus rien, ils remarchent.
+- La tente se déploie d'un toucher dans la barre du bas (près de la cabane).
+- Les premiers objets ramassés se rangent tout seuls dans la barre du bas, jusqu'à la remplir.
+- Une nuit de sommeil rend toute la vie et toute l'énergie.
+- Simplet, Luna, Jojo et Igor se tiennent bien droits à l'arrêt.
+- Couper un arbre de la forêt ne fait plus dire au héros « un grand arbre de la forêt… ».
+
 ### Déjà disponible (avant le lot 1)
 - **Deux nouveaux personnages à la création** : le héros « Vagabond » (poncho, frange sur l'œil) et l'héroïne « Mécano » (lunettes d'aviateur, veste moutarde). La couleur des cheveux se choisit comme pour les autres.
 - **Raoul le voyageur** se montre enfin : derrière le comptoir de la halle du marché, ses deux soirs de la semaine.

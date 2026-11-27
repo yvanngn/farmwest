@@ -5,7 +5,7 @@ import { TOOLS, ITEMS } from '../data/items.js';
 import { TIER_NAMES } from '../data/tools.js';
 import { toolTier, hasTool } from '../systems/skills.js';
 import { iconHTML } from './icons.js';
-import { useQuick } from '../systems/player.js';
+import { useQuickItem as useQuick } from '../systems/camp.js';   // 27/11 : la tente se déploie depuis la barre
 
 export function createHotbar(g, audio) {
   const bar = $('#hotbar');

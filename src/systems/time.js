@@ -34,7 +34,7 @@ export function newDay(g, slept) {
   if (S.day > CFG.MONTH_DAYS) { S.day = 1; S.season = (S.season + 1) % 4; if (S.season === 0) S.year++; newSeason = true; }   // 19/11 : un mois (une saison) = 30 jours
   S.minute = CFG.DAY_START;
   g.timeAcc = 0;
-  if (slept) S.energy = S.maxE;
+  if (slept) { S.energy = S.maxE; S.hp = S.maxHp; }   // 27/11 (lot 1, [21]) : une nuit de sommeil rend toute la vie et toute l'énergie
   else g.bus.emit('toast', "🌙 Nuit passée dehors sans dormir : aucune énergie récupérée. Dors sous ta tente !");   // l'énergie reste comme elle était
   S.weather = rollWeather(S.season, g.rnd()); forecastNewDay(g);   // 19/11 : la météo prévue sur le panneau de la place
   rollRainbow(g);
