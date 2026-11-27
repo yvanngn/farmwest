@@ -346,7 +346,7 @@ $('#bBag').onclick = () => { audio.play('ui'); menu.open(); };
 $('#bRecipes').onclick = () => { audio.play('ui'); menu.open('recettes', true); };
 $('#bRotF').onclick = () => { audio.play('ui'); rotatePlace(g.S); };   // 27/11 (soir) : tourner le meuble
 $('#bCancelF').onclick = () => { audio.play('ui'); cancelPlace(g.S); syncDots(); g.bus.emit('toast', '🪑 Meuble gardé dans le sac.'); };
-$('#bTill').onclick = () => { audio.play('ui'); g.tillMode = !g.tillMode; $('#bTill').classList.toggle('on', g.tillMode); g.bus.emit('toast', g.tillMode ? '🟫 Mode labour : glisse le doigt sur l’herbe pour tracer tes carrés. Touche encore 🟫 pour arrêter.' : '🟫 Fin du labour.'); };   // 27/11 (lot 7, [17])
+$('#bTill').onclick = () => { audio.play('ui'); g.tillMode = !g.tillMode; $('#bTill').classList.toggle('on', g.tillMode); document.body.classList.toggle('labour', g.tillMode); g.bus.emit('toast', g.tillMode ? '🟫 Mode labour : glisse le doigt sur l’herbe pour tracer tes carrés. Touche encore 🟫 pour arrêter.' : '🟫 Fin du labour.'); };   // 27/11 (lot 7, [17])
 $('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests'); };   // 26/11 : ouvre le menu sur Carnet → Quêtes   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
 // Revenir au menu principal : on sauvegarde, puis on recharge le jeu sur l'écran titre (tout repart proprement, multijoueur compris).
 g.bus.on('toTitle', () => {
@@ -367,7 +367,7 @@ const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {
   if (!g.inGame) return;
   { const on = !!g.S.placingF; for (const id of ['bRotF', 'bCancelF']) { const b = document.getElementById(id); if (b) b.hidden = !on; } }   // 27/11 (soir) : meuble en main
-  { const b = document.getElementById('bTill'), on = (g.S.scene || 'farm') === 'farm' && !g.inView && hasTool(g.S, 'shovel'); if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour
+  { const b = document.getElementById('bTill'), on = (g.S.scene || 'farm') === 'farm' && !g.inView && hasTool(g.S, 'shovel'); if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; document.body.classList.remove('labour'); if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour
   initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
   // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : 📜 ; menu : l'icône de la tuile concernée)
   const tileIcon = k => (GROUPS.flatMap(G => G.items).find(t => t[0] === k) || [])[1] || '✨';

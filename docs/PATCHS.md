@@ -3,6 +3,9 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.8 (27/11/2026)
+- En mode labour, le joystick ne gêne plus : on peut labourer partout à gauche de l'écran ; le joystick répond seulement sur son cercle.
+
 ## 0.3.7 (27/11/2026)
 - Chez un voisin, on ne traverse plus ses meubles, et on peut monter à son étage ou descendre dans sa cave.
 - On commence avec 200 $.

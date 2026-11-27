@@ -119,6 +119,9 @@ label { font-size: .85em; color: var(--doux) }
 /* 21/11 : zone du joystick flottant (moitié gauche, sous les boutons du haut et au-dessus de la barre d'outils) */
 #joyZone { pointer-events: auto; position: fixed; left: 0; width: 50vw; top: 120px; bottom: calc(var(--sa-b) + 70px); touch-action: none; z-index: 0 }
 @media (hover: hover) and (pointer: fine) { #joyZone { display: none } }
+/* 27/11 (nuit) : en mode labour, la moitié gauche de l'écran sert à labourer ; le joystick ne répond que sur son cercle */
+body.labour #joyZone { pointer-events: none }
+body.labour #stick { pointer-events: auto; touch-action: none }
 #knob { position: absolute; left: 50%; top: 50%; width: 42%; height: 42%; margin: -21% 0 0 -21%; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ffe7a6, #c99a3a); box-shadow: 0 3px 8px rgba(0,0,0,.5) }   /* 21/11 : plus de retard d'animation */
 #droite { pointer-events: none; position: fixed; right: calc(var(--sa-r) + var(--pad) * 2); bottom: calc(var(--sa-b) + var(--pad) * 2);

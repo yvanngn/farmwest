@@ -30,3 +30,9 @@ test('27/11 (nuit) : pépite d’or rare (3 %) dans les tas, vendue 100 $ ; dép
   assert.equal(pickLoot(.999), 'pepite');
   assert.equal(newState().money, 200);
 });
+test('27/11 (nuit) : en mode labour, la zone du joystick laisse passer le doigt (seul le cercle reste un joystick)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8'), m = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.match(css, /body\.labour #joyZone \{ pointer-events: none \}/); assert.match(css, /body\.labour #stick \{ pointer-events: auto/);
+  assert.match(m, /classList\.toggle\('labour', g\.tillMode\)/);
+});
