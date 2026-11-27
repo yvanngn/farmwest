@@ -23,6 +23,7 @@ export const FARM_DROP = { x: 16.5, y: 51.6 };   // devant l'entrée sud de la f
 
 // 27/11 (soir, demande de l'utilisateur) : d'abord le voyage — le train traverse la campagne (vu du dessus) pendant les pensées
 // du héros ; quand elles sont finies, il arrive en gare et le Maire l'accueille.
+export const TRAIN_CARS = [3, 148, 290, 430, 536, 648];   // 27/11 (nuit) : bords des wagons dans train_est.png (pixels de l'image, 650 de large)
 export const VOY_SPEED = 5, VOY_END = 1.5, VOY_DOWN = 15, TRAIN_W = 230;   // TRAIN_W : longueur du train dessiné (pixels du monde)   // VOY_DOWN : cases parcourues vers le bas avant d'arriver en gare
 // Une colonne sans arbre ni rivière sous la voie, pour y faire descendre le train.
 export const turnColumn = x0 => { const L = LAYOUTS.voyage; for (let x = x0; x < x0 + 60; x++) { let ok = true; for (let y = VOY_RAIL + 1; y < L.length; y++) for (const d of [-1, 0, 1]) if ('Tw='.includes((L[y] || '')[x + d] || 'T')) ok = false; if (ok) return x; } return x0; };   // cases par seconde ; secondes de trajet après la dernière pensée (💡)
