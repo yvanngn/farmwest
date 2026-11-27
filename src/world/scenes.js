@@ -236,6 +236,7 @@ const TOWN_B0 = {
   E: { x: 3, y: 26, w: 4, h: 3 },   // Farmwest (7c) : bureau du shérif (décor)
   G: { x: 23, y: 17, w: 4, h: 3 },   // 20/11 : la forge d'Igor
   Y: { x: 13, y: 26, w: 5, h: 3 },   // Farmwest (lot 5) : le restaurant (porte x15), à la place de l'ancienne villa
+  I: { x: 8, y: 20, w: 4, h: 3 },   // 27/11 (lot 4, [6]) : la bibliothèque de Mary (le magasin d'amélioration est supprimé ; à sa place, U, le magasin général de Michou)
   P: { x: 25, y: 26, w: 4, h: 3 }   // 25/11 (lettre P) : terrain réservé au cabinet vétérinaire de Myst (quête à 5 cœurs, src/systems/veto.js)
 };
 export const TOWN_B = Object.fromEntries(Object.entries(TOWN_B0).map(([k, b]) => [k, { ...b, x: tX(b.x), y: tY(b.y) }]));
@@ -254,7 +255,8 @@ function buildTown() {
   pave(18, 29, 19, 29);   // trottoir du restaurant jusqu'à l'avenue
   pave(22, 29, 23, 29);   // 25/11 : trottoir du cabinet vétérinaire jusqu'à l'avenue
   pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue jusqu'à la sortie sud (pont → station balnéaire) ; la villa du Maire est effacée (il vit au ranch)
-  for (const k of 'MUJAOVZRYEP') { const b = TOWN_B[k]; pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }   // trottoir devant chaque porte
+  for (const k of 'MUJAOVZRYEPI') { const b = TOWN_B[k]; pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }
+  { const b = TOWN_B.I; pave0(b.x + 1, b.y + b.h, b.x + 2, TOWN_SHOPS_ROW[0] + 9); }   // 27/11 : allée de la bibliothèque jusqu'à la rue   // trottoir devant chaque porte
   pave(6, 5, 6, 9); pave(26, 5, 26, 9);   // halle et magasin → grande rue
   pave(7, 12, 7, 16); pave(30, 12, 30, 16); pave(4, 17, 4, 19); pave(28, 17, 28, 19); pave(15, 12, 15, 19);   // ruelles
   for (const [k, b] of Object.entries(TOWN_B)) put(k, b.x, b.y, b.w, b.h);
@@ -663,7 +665,7 @@ LAYOUTS.port = (() => {
 
 export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@';   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
-export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', U: 'upgrades', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
+export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 
 export const SCENES = {
   farm: { W: CFG.W, H: CFG.H, doors: [
@@ -846,15 +848,19 @@ retarget('town', 'plage', 'route_plage', { x: 4.9, y: 1.8 });
 retarget('plage', 'town', 'route_plage', { x: 4.9, y: 42.2 });
 // 20/11 (demande de l'utilisateur) : on entre dans les magasins du centre-ville et on parle au vendeur, derrière son comptoir
 // (personne derrière tant que le personnage n'existe pas). Comptoir (K) : ouvre le magasin.
-export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara' };   // 25/11 : Sara à l'animalerie
-export const SHOP_OF = { G: 'forge', M: 'market', U: 'upgrades', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
-export const SHOP_NAMES = { market: 'La halle du marché', forge: 'La forge d’Igor', upgrades: 'Le magasin d’amélioration', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
+export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara', bakery: 'suzie', butcher: 'gerald', fishmonger: 'mikou', general: 'michou', library: 'mary', sheriff: 'jojo' };   // 25/11 : Sara à l'animalerie ; 27/11 (lot 4, [6]) : choix de l'utilisateur
+export const SHOP_OF = { G: 'forge', M: 'market', U: 'general', I: 'library', E: 'sheriff', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
+export const SHOP_NAMES = { market: 'La halle du marché', forge: 'La forge d’Igor', general: 'Le magasin général de Michou', library: 'La bibliothèque', sheriff: 'Le bureau du shérif', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
 for (const [ch, ui] of Object.entries(SHOP_OF)) {
   const B = TOWN_B[ch], sc = 'shop_' + ui;
   LAYOUTS[sc] = ['##########', '#WWWWWWWW#', '#C......C#', '#.KKKKKK.#', '#........#', '#P......P#', '####DD####'];
   if (ui === 'forge') LAYOUTS[sc][4] = '#......O.#';   // 25/11 : le gros four d'Igor (niveau 7), au fond à droite
   SCENES[sc] = { W: 10, H: 7, shop: ui, doors: [4, 5].map(x => ({ x, y: 6, to: 'town', spawn: { x: B.x + B.w / 2, y: B.y + B.h + .8 } })) };
 }
+// 27/11 (lot 4, [6]) : la bibliothèque (rayonnages L, comptoir de Mary, tables de lecture) et le bureau du shérif (cellule de prison j, bureau q).
+LAYOUTS.shop_library = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#TT....TT#', '####DD####'];
+LAYOUTS.shop_sheriff = ['##########', '#WWWWWWWW#', '#jjj..qq.#', '#jjj.....#', '#........#', '#P......P#', '####DD####'];
+SCENES.shop_sheriff.shop = null; SCENES.shop_sheriff.sheriff = true;   // pas un magasin : on y voit Jojo (et la cellule)
 export const SHOP_SPAWN = { x: 5, y: 5.2 };
 export const VENDOR_POS = { x: 4.5, y: 2.8 };
 // 20/11 (demande de l'utilisateur) : plus de chemins qui ne mènent à rien. Un chemin qui touche un bord sans sortie est

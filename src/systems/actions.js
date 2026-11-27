@@ -227,10 +227,11 @@ function act0(g, tx, ty) {
     if (shop) { enterScene(g, 'shop_' + shop, SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 20/11 : on entre dans le magasin
     const ui = UI_TILES[t]; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } return 'none'; }
   if (SCENES[sc] && SCENES[sc].shop && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) {   // le comptoir (ou le vendeur derrière)
-    const ui = SCENES[sc].shop, v = SHOP_VENDOR[ui] && NPCS_ALL[SHOP_VENDOR[ui]];
+    const ui = SCENES[sc].shop, v = SHOP_VENDOR[ui] && (g.npcs[SHOP_VENDOR[ui]] || NPCS_ALL[SHOP_VENDOR[ui]]);
     if (ui === 'market') { const r = raoulTalk(g); if (r) return r; }   // 25/11 : Raoul le voyageur (2 soirs par semaine)
     { const shut = counterClosed(g.S, ui, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } }   // 27/11 (lot 4, [4]) : 9 h – 18 h, fermé le dimanche, vendeur derrière
     if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)
+    if (ui === 'library') { talk(g, 'mary'); return 'talk'; }   // 27/11 : à la bibliothèque, on parle à Mary (livres à venir)
     if (v) g.bus.emit('toast', `${v.name} : « Bonjour ! Qu'est-ce qu'il te faut ? »`);
     g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; }
   if (isHome(sc)) {

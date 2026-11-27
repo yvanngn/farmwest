@@ -8,7 +8,7 @@ import { shade, disc } from './pixel.js';
 const T = CFG.T;
 
 const THEME = {
-  ...Object.fromEntries(['forge', 'market', 'upgrades', 'carpenter', 'animals', 'bakery', 'butcher', 'fishmonger'].map(id => ['shop_' + id, { floor: '#b8946a', seam: '#9a7650', wall: id === 'forge' ? '#6a5a52' : id === 'upgrades' ? '#a89a82' : id === 'bakery' ? '#f0dcc0' : '#d8c4a0', wallD: '#c0a880', trim: '#8a4a2a', beam: '#3a2a20' }])),   // 20/11 : magasins
+  ...Object.fromEntries(['forge', 'market', 'general', 'library', 'sheriff', 'carpenter', 'animals', 'bakery', 'butcher', 'fishmonger'].map(id => ['shop_' + id, { floor: '#b8946a', seam: '#9a7650', wall: id === 'forge' ? '#6a5a52' : id === 'general' ? '#a89a82' : id === 'library' ? '#c8b0a0' : id === 'sheriff' ? '#b8a080' : id === 'bakery' ? '#f0dcc0' : '#d8c4a0', wallD: '#c0a880', trim: '#8a4a2a', beam: '#3a2a20' }])),   // 20/11 : magasins
   maison: { floor: '#b07a48', seam: '#8a5a32', wall: '#7fa36a', wallD: '#5f8450', trim: '#6b4226', beam: '#4a2c18' },   // la cabane agrandie
   house: { floor: '#b07a48', seam: '#8a5a32', wall: '#7fa36a', wallD: '#5f8450', trim: '#6b4226', beam: '#4a2c18' },
   coop: { floor: '#d9c27a', seam: '#b49a52', wall: '#b8452f', wallD: '#93321f', trim: '#f0e6d0', beam: '#5a3a2a' },
@@ -111,6 +111,10 @@ export function buildInterior(name, S = {}) {
     G: ([x, y, w, h]) => { R(x + 2, y + 2, w - 4, h - 4, '#6e4a2e'); R(x + 4, y + 4, w - 8, h - 8, '#7d5636'); for (const [a, b] of [[6, 6], [w - 14, 9], [12, h - 10]]) { R(x + a, y + b, 6, 2, '#8f6642'); R(x + a + 1, y + b, 3, 1, '#a07650'); } },
     Y: ([x, y, w, h]) => { R(x + 1, y + 3, w - 2, h - 4, '#c9a330'); R(x + 1, y + 3, w - 2, 3, '#f5dd7a'); for (let k = x + 2; k < x + w - 2; k += 3) R(k, y + 6, 1, h - 8, '#a8862a'); R(x + 1, y + h - 2, w - 2, 1, '#7a5f1e'); },
     m: bedC, n: bedC,
+    // 27/11 (lot 4, [6]) : rayonnages de la bibliothèque (L) et cellule de prison du shérif (j)
+    L: ([x, y, w, h]) => { R(x, y, w, h, '#5a3a22'); for (let r2 = 0; r2 < 3; r2++) { R(x, y + 1 + r2 * 5, w, 1, '#3a2414'); for (let k = x + 1; k < x + w - 1; k += 3) R(k, y + 2 + r2 * 5, 2, 4, ['#c0392b', '#2a6ab0', '#e8c26a', '#3a8a4a', '#8a4a9a', '#e08a3a'][(k + r2) % 6]); } },
+    j: ([x, y, w, h]) => { R(x, y, w, h, 'rgba(40,30,30,.25)'); R(x + 2, y + 4, w - 8, 5, '#8a7a6a'); R(x + 2, y + 4, w - 8, 1, '#a89a8a');   // banc de la cellule
+      for (let k = x + 1; k < x + w; k += 4) R(k, y, 1, h, '#4a4a52'); R(x, y, w, 2, '#4a4a52'); R(x + w - 1, y, 1, h, '#4a4a52'); R(x, y + h - 2, w, 2, '#4a4a52'); },
     // 23/11 : clinique — chaises de la salle d'attente (u) et bureau de Hailey (q : plateau, dossiers, lampe)
     u: ([x, y, w, h]) => { for (let k = 0; k < w; k += T) { R(x + k + 2, y + 3, T - 4, 7, '#5aa8a0'); R(x + k + 2, y + 3, T - 4, 2, '#7cc8c0'); R(x + k + 2, y + 10, T - 4, 2, '#3a6a64'); R(x + k + 3, y + 12, 2, h - 13, '#6a7472'); R(x + k + T - 5, y + 12, 2, h - 13, '#6a7472'); } },
     q: ([x, y, w, h]) => { R(x, y + 3, w, h - 5, '#8a5a32'); R(x, y + 3, w, 3, '#b07a48'); R(x + 3, y + 1, 7, 5, '#f4efe4'); R(x + 4, y + 2, 5, 1, '#9aa8a4'); R(x + w - 9, y, 2, 6, '#3a4a48'); R(x + w - 11, y - 1, 6, 3, '#e8c26a'); R(x + 2, y + h - 2, 3, 2, '#5a3a22'); R(x + w - 5, y + h - 2, 3, 2, '#5a3a22'); },

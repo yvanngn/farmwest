@@ -642,6 +642,7 @@ let swing = null;
       }));
     }
     for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; list.push({ z: n.y, d: () => { drawChar(ctx, Math.round(n.x * T - 6), Math.round(n.y * T - 19), n.look, shownDir(g, id, n) || 0, npcPose(n, now, g.talking ? g.talkWith : null), now);   // lot 8 : plus de nom au-dessus des PNJ
+        if (n.ukulele) { ctx.fillStyle = '#ffe08a'; ctx.font = 'bold 9px serif'; const k = (now / 400) % 1; ctx.globalAlpha = 1 - k; ctx.fillText(k < .5 ? '♪' : '♫', Math.round(n.x * T + 4 + k * 6), Math.round(n.y * T - 26 - k * 10)); ctx.globalAlpha = 1; }   // 27/11 : Michou joue du ukulélé devant sa boutique
       if (n.sleeping) { const t = now / 600; ctx.fillStyle = '#e8f0ff'; ctx.font = 'bold 7px Nunito, sans-serif'; ctx.fillText('z', n.x * T + 6 + (t % 1) * 3, n.y * T - 30 - (t % 1) * 6); ctx.font = 'bold 9px Nunito, sans-serif'; ctx.fillText('Z', n.x * T + 10 + ((t + .5) % 1) * 3, n.y * T - 34 - ((t + .5) % 1) * 7); } } }); }
     if (scene === 'golgolas') {   // lot 13 : le centre de Golgolas (en ruine puis réparé) et la météorite qui rétrécit
       const C = GOLGO_CENTER, st = S.golgo || {}, fixed = (st.lvl || 0) >= 1, F = houseSprite({ w: C.w * T, h: C.h * T - 24, wall: fixed ? '#b8a8c8' : '#7a7280', trim: fixed ? '#5a4a7a' : '#4a4450', roof: fixed ? '#4a6a8a' : '#3a3640', roofH: 30, windows: [[14, 14], [C.w * T - 26, 14]], lit: fixed, porch: true, door: { x: C.w * T / 2 - 9, w: 18, h: 26 }, gableWin: true });

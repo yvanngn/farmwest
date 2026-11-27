@@ -26,3 +26,27 @@ test('27/11 (lot 4, [4]) : on n’achète qu’aux heures d’ouverture (9 h –
   S.minute = 600; S.day = 7; assert.ok(isSunday(S)); assert.equal(act(g, 4, 3), 'closed'); assert.match(toasts().at(-1), /dimanche/);
   S.day = 1; S.coopJob = { wood: 0, stone: 0 }; placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(counterClosed(S, 'carpenter', g.npcs), '🔒 Harry Fordson n’est pas là.', 'sur le chantier du poulailler');
 });
+
+test('27/11 (lot 4, [6]) : chaque comptoir a son habitant, à ses heures (bibliothèque 12 h – 23 h ; Ivan lit le soir près de Mary)', async () => {
+  const { placeAtCounter, michouSees, ukuleleDay } = await import('../src/systems/counters.js');
+  const { SUZIE, GERALD, MIKOU, MICHOU, IVAN, MARY } = await import('../src/data/npcs.js');
+  const at = (n, S, door) => { const c = { ...n }; placeAtCounter(c, S, door); return c.scene; };
+  const S = { day: 1, season: 0, year: 1, minute: 600, quests: {} }, door = { x: 40, y: 7 };
+  assert.equal(at(GERALD, S), 'shop_butcher'); assert.equal(at(MIKOU, S), 'shop_fishmonger'); assert.equal(at(SUZIE, S), 'shop_bakery');
+  assert.equal(at(IVAN, S), 'musee_int'); assert.equal(at(MARY, S), 'none', 'la bibliothèque ouvre à midi');
+  S.minute = 20 * 60; assert.equal(at(MARY, S), 'shop_library'); assert.equal(at(IVAN, S), 'shop_library', 'le soir, Ivan lit à la bibliothèque'); assert.equal(at(GERALD, S), 'none');
+  S.minute = 23 * 60 + 10; assert.equal(at(MARY, S), 'none');
+  // Michou : 3 jours par semaine devant sa boutique ; il rentre dès qu’il nous voit
+  const days = [1, 2, 3, 4, 5, 6].filter(d => ukuleleDay({ ...S, day: d })); assert.equal(days.length, 3);
+  const T = { ...S, day: days[0], minute: 600, scene: 'town', x: 0, y: 0 };
+  assert.equal(at(MICHOU, T, door), 'town', 'il joue du ukulélé dehors');
+  T.x = 40; T.y = 9; assert.equal(michouSees(T, door), true); assert.equal(at(MICHOU, T, door), 'shop_general', 'il rentre');
+});
+
+test('27/11 (lot 4, [6]) : magasin général — bois, pierres, fleurs communes, blé, maïs et 5 graines de légumes par saison', async () => {
+  const { SHOPS } = await import('../src/data/shops.js'), { VEGGIES, seasonSeeds } = await import('../src/data/veggies.js'), { ITEMS } = await import('../src/data/items.js'), { CROPS } = await import('../src/data/crops.js');
+  for (const id of ['wood', 'stone', 'paquerette', 'coquelicot', 'bleuet', 'wheat_seed', 'corn_seed']) { assert.ok(SHOPS.stall.sells.includes(id), id); assert.ok(ITEMS[id].buy > 0, id); }
+  for (let s = 0; s < 4; s++) { const L = seasonSeeds(s); assert.equal(L.length, 5, 'saison ' + s); for (const id of L) { assert.ok(ITEMS[id] && ITEMS[id].seed && CROPS[ITEMS[id].seed], id); } }
+  const { g, S } = makeGame({ state: { money: 500, season: 1, inv: {} } }); const { buy } = await import('../src/systems/economy.js');
+  assert.equal(buy(g, 'radis_seed'), false, 'pas de radis en été'); assert.ok(buy(g, 'tomate_seed') !== false);
+});

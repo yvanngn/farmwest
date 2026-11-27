@@ -106,8 +106,8 @@ test('village : portail, halle du marché et panneau d’affichage', () => {
   S.scene = 'town'; S.x = 19.5; S.y = 7.5;
   assert.equal(act(g, 19, 6), 'board');
   assert.equal(act(g, 5, 4), 'door', '20/11 : on entre dans la halle'); assert.equal(S.scene, 'shop_market');
-  assert.equal(act(g, 4, 3), 'market', 'le comptoir ouvre le magasin');
-  assert.deepEqual(opened, ['board', 'market']);
+  assert.equal(act(g, 4, 3), 'closed', '27/11 : la halle est à Raoul (ses soirs)');
+  assert.deepEqual(opened, ['board']);
   assert.equal(act(g, 4, 6), 'door'); assert.equal(S.scene, 'town'); S.x = 16.5; S.y = 10.5;
   assert.ok(!isSolid(S, 20, 8), 'la place est praticable');
   assert.equal(act(g, 50, 14), 'door');
@@ -120,10 +120,10 @@ test('multijoueur : la scène voyage avec la position', () => {
   assert.equal(others.b.scene, 'house');
 });
 
-test('village : le magasin d’amélioration ouvre son interface', async () => {
-  const { UI_TILES, tileAt } = await import('../src/world/scenes.js');
-  assert.equal(tileAt('town', 39, 3), 'U');
-  assert.equal(UI_TILES.U, 'upgrades');
+test('27/11 (lot 4, [6]) : plus de magasin d’amélioration ; à sa place, le magasin général de Michou ; une bibliothèque', async () => {
+  const { UI_TILES, SHOP_OF, SHOP_VENDOR, tileAt, LAYOUTS } = await import('../src/world/scenes.js');
+  assert.equal(tileAt('town', 39, 3), 'U'); assert.equal(UI_TILES.U, undefined); assert.equal(SHOP_OF.U, 'general'); assert.equal(SHOP_VENDOR.general, 'michou');
+  assert.equal(SHOP_OF.I, 'library'); assert.ok(LAYOUTS.town.some(r => r.includes('IIII'))); assert.equal(SHOP_OF.E, 'sheriff'); assert.ok(LAYOUTS.shop_sheriff.some(r => r.includes('j')), 'la cellule du shérif');
 });
 
 // ---- Lot 7 : demandes à code couleur ----

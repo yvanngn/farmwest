@@ -1,3 +1,4 @@
+import { counterClosed } from './counters.js';
 // 25/11 (demande de l'utilisateur) — niveau 8 : le musée, à l'est du ranch. On rapporte les objets volés trouvés
 // dans les petits tas ; chaque vitrine montre sa collection. Logique pure.
 import { COLLECTIONS, RELICS } from '../data/relics.js';
@@ -41,7 +42,7 @@ export function showCase(g, tx) {
 export function museumAct(g, tx, ty) {
   if (g.S.scene !== 'musee_int') return null;
   if (ty === 2) return showCase(g, tx);
-  if (ty === 5 && tx >= 9 && tx <= 12) return giveRelics(g);
+  if (ty === 5 && tx >= 9 && tx <= 12) { const shut = counterClosed(g.S, 'museum', g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } return giveRelics(g); }   // 27/11 : Ivan, 9 h – 18 h
   return null;
 }
 // Compteur affiché dans le menu des quêtes.

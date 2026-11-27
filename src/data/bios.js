@@ -18,6 +18,11 @@ export const BIOS = {
   rouky: ['', '', '', '', '', '', '', '', '', ''],   // Rouky
   golgolas: ['', '', '', '', '', '', '', '', '', ''],   // Golgolas
   mineur: ['', '', '', '', '', '', '', '', '', ''],   // Simplet
+  gerald: ['', '', '', '', '', '', '', '', '', ''],   // Gérald
+  mikou: ['', '', '', '', '', '', '', '', '', ''],   // Mikou
+  michou: ['', '', '', '', '', '', '', '', '', ''],   // Michou
+  ivan: ['', '', '', '', '', '', '', '', '', ''],   // Ivan
+  mary: ['', '', '', '', '', '', '', '', '', ''],   // Mary
 };
 // Morceaux de bio débloqués (non vides) pour un nombre de cœurs donné.
 export const bioParts = (id, hearts) => (BIOS[id] || []).slice(0, Math.max(0, hearts)).filter(t => t && t.trim());

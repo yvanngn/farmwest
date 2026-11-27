@@ -2,7 +2,7 @@ import test from 'node:test'; import assert from 'node:assert';
 import { rollRelic, giveRelics, museumAct, museum } from '../src/systems/museum.js';
 import { RELICS } from '../src/data/relics.js';
 import { SCENES } from '../src/world/scenes.js';
-const mk = (xp, rolls) => { let i = 0; return { S: { inv: {}, xp, pxp: xp, scene: 'musee_int' }, rnd: () => rolls[i++ % rolls.length], bus: { emit() {} } }; };
+const mk = (xp, rolls) => { let i = 0; return { S: { inv: {}, xp, pxp: xp, scene: 'musee_int', minute: 600, day: 1 }, npcs: { ivan: { name: 'Ivan', scene: 'musee_int' } }, rnd: () => rolls[i++ % rolls.length], bus: { emit() {} } }; };   // 27/11 : Ivan au comptoir, 10 h
 test('musée : existe dès le début, relié au ranch, à la fête et à la montagne', () => {
   const to = SCENES.musee.doors.map(d => d.to);
   for (const z of ['ranch', 'parc', 'montagne', 'musee_int']) assert.ok(to.includes(z), z);

@@ -311,7 +311,7 @@ export const SUZIE = {
   id: 'suzie', name: 'Suzie', de: "d'elle", color: '#d88ab0', voice: 'voiceLuna',
   look: { planche: 'suzie_v3', folk: 'suzie', body: 'f', bottom: 'robe', skin: '#f1c7a5', hair: 4, braid: true, hairC: '#8a4a2a', shirt: '#8aa0d8', pants: '#8aa0d8', apron: '#f4eee0', apronFlowers: true, shoes: '#6a3a1e' },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'ed', stay: true, inside: { x: 2.5, y: 3.6 },
-  traits: ['Femme d’Ed', 'Maman de Jade'], taste: {},
+  traits: ['Femme d’Ed', 'Maman de Jade', 'Tient la boulangerie (27/11)', 'Très amie avec Mikou'], taste: {},
   chat: ["Bonjour toi ! N'hésite pas à passer au saloon.", "Jade joue en haut. Je pense qu'elle prépare des bêtises."],
   // 20/11 : quête « Le premier étal » — elle tient l'étal voisin et apprend à vendre
   // 22/11 : scène de l'étal — elle vend un pot à Hailey en commentant, puis nous voit et nous montre comment faire
@@ -537,8 +537,8 @@ export const MINEUR = {
 export const JOJO = {
   id: 'jojo', name: 'Jojo', title: 'shérif', de: 'de lui', color: '#d8b04a', voice: 'voiceChef',
   look: { planche: 'jojo_v3', folk: 'jojo', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#d8d4cc', hat: 'cowboy', shirt: '#c8b48a', vest: '#6a4426', pants: '#4a4a5a', shoes: '#4a3020' },
-  home: null, dayScene: 'town', day: { x: 7.5, y: 39.4 },   // devant le bureau du shérif 💡 (25/11 : ville agrandie)
-  traits: ['Shérif de Farmwest', 'Vieux mais juste et sage', 'Très bon tireur', 'Très malin', 'Veuf, il aimait sa femme'],
+  home: null, dayScene: 'town', day: { x: 7.5, y: 39.4 },   // devant le bureau du shérif 💡 (25/11 : ville agrandie) ; 27/11 : DANS son bureau aux heures d'ouverture (counters.js)
+  traits: ['Shérif de Farmwest', 'Vieux mais juste et sage', 'Très bon tireur', 'Très malin', 'Veuf, il aimait sa femme', 'Papa de Mary, la bibliothécaire'],
   taste: { adore: [], aime: ['tisane', 'bread'], naime: ['slime'], deteste: [] },   // 💡
   story: [
     { h: 0, t: "Jojo, shérif de Farmwest. Tant que je porte cette étoile, personne ne fera la loi à ma place." },
@@ -618,3 +618,59 @@ export const FRANCK_JEU = {
   perdu: "J'ai gagné. … Désolé. C'est plus fort que moi, ce jeu.",
   nul: "Match nul. Je te rends tes 5 $."
 };
+
+// ---------------------------------------------------------------------------------------------------------------------
+// 27/11 (lot 4 du patch 0.3.0, [6], décisions de l'utilisateur) : les comptoirs du centre-ville ont chacun leur habitant.
+// Descriptions de l'utilisateur ; goûts 💡 (proposés par Claude) ; répliques 🆕 (à relire).
+export const GERALD = {
+  id: 'gerald', name: 'Gérald', title: 'boucher', de: 'de lui', color: '#c86a5a', voice: 'voiceChef',
+  look: { folk: 'gerald', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#5a3a22', shirt: '#e8e4dc', apron: '#e8d8d0', pants: '#4a4a5a', shoes: '#3a2a20', tall: true },
+  home: null, offDuty: 'none',   // à la boucherie de 9 h à 18 h (counters.js), chez lui le reste du temps
+  traits: ['Boucher', 'Grand gaillard au tablier taché', 'Végétarien', 'N’aime pas son métier : il le fait pour vivre', 'Essaie de convaincre les gens d’arrêter la viande… pour pouvoir fermer sa boutique'],
+  taste: { adore: ['carrot'], aime: ['bread', 'berry'], naime: [], deteste: ['viande_marmotte'] },   // 💡
+  chat: ["Bienvenue à la boucherie… Tu sais, les légumes, c'est très bon aussi.", "Je vends de la viande, mais je n'en mange pas. Si tout le monde arrêtait, je pourrais enfin fermer boutique.", "Tu as déjà goûté une bonne soupe de carottes ? Rien à envier à un steak, crois-moi."],
+  react: { adore: 'Des carottes ! Enfin quelqu’un qui me comprend.', aime: 'Merci, c’est gentil.', neutre: 'Merci.', naime: 'Hm… merci quand même.', deteste: 'Ah non, pas ça. Pas à moi.' },
+  questions: []
+};
+export const MIKOU = {
+  id: 'mikou', name: 'Mikou', title: 'poissonnière', de: "d'elle", color: '#6aa8d8', voice: 'voiceLuna',
+  look: { folk: 'mikou', body: 'f', bottom: 'pant', skin: '#f4c8a8', hair: 1, hairC: '#f0d070', shirt: '#6a9ad0', apron: '#e8f0f4', pants: '#3a4a6a', shoes: '#5a3a22', stout: true },
+  home: null, offDuty: 'none',   // à la poissonnerie de 9 h à 18 h
+  traits: ['Poissonnière', 'Grosse blonde qui aime rire', 'Parle fort', 'Très amie avec Suzie', 'Aimerait avoir des enfants', 'Cherche un mari, mais personne en ville n’est à son goût'],
+  taste: { adore: ['confiture_baies'], aime: ['bread', 'paquerette'], naime: ['slime'], deteste: [] },   // 💡
+  chat: ["HA ! Bonjour toi ! Du poisson frais, pêché ce matin, approche !", "Suzie et moi, on se connaît depuis toujours. Si tu la vois, dis-lui que je passe ce soir !", "Un mari ? Ha ! Encore faudrait-il trouver quelqu'un à mon goût dans ce village !", "Des enfants, j'en voudrais une ribambelle. Une maison qui rit, voilà mon rêve."],
+  react: { adore: 'HA ! Tu me gâtes ! Viens là que je t’embrasse !', aime: 'Oh, merci, c’est adorable !', neutre: 'Merci, mon chou !', naime: 'Hé… bon, merci quand même !', deteste: 'Beurk ! Remballe-moi ça !' },
+  questions: []
+};
+export const MICHOU = {
+  id: 'michou', name: 'Michou', title: 'magasin général', de: 'de lui', color: '#d8a84a', voice: 'voiceChef',
+  look: { folk: 'michou', body: 'h', bottom: 'pant', skin: '#e8b898', hair: 0, hairC: '#d8d4cc', shirt: '#3a3a40', apron: '#8a6a44', pants: '#4a4036', shoes: '#2a2220' },
+  home: null, offDuty: 'none',   // au magasin général de 9 h à 18 h ; 3 jours par semaine, il joue du ukulélé devant sa boutique et rentre quand il nous voit
+  traits: ['Tient le magasin général', 'Petit vieux au tablier', 'Très aimable', 'Fan de rock', 'Joue du ukulélé devant sa boutique quand il s’ennuie'],
+  taste: { adore: [], aime: ['tisane', 'jus'], naime: [], deteste: [] },   // 💡
+  chat: ["Bonjour, bonjour ! Entre donc, fais comme chez toi !", "Le rock'n'roll, mon petit, ça conserve. Regarde-moi !", "Le ukulélé, c'est une guitare qui a pris le soleil. J'en joue quand les clients se font rares.", "Graines, bois, pierres, fleurs… Si ça pousse ou si ça se bâtit, Michou l'a !"],
+  ukulele: ["Oh ! Un client ! J'arrive, j'arrive !"],
+  react: { aime: 'Oh, merci, c’est trop gentil !', neutre: 'Merci beaucoup !', naime: 'Ah… merci quand même, hein !', deteste: 'Oh non, ça je ne peux pas…' },
+  questions: []
+};
+export const IVAN = {
+  id: 'ivan', name: 'Ivan', title: 'musée', de: 'de lui', color: '#8a7ac8', voice: 'voiceFranck',
+  look: { folk: 'ivan', body: 'h', bottom: 'pant', skin: '#f0d0b0', hair: 0, hairC: '#4a3a2a', shirt: '#5a6a8a', vest: '#3a3a4a', pants: '#3a3a44', shoes: '#2a2220' },
+  home: null, offDuty: 'none',   // au musée de 9 h à 18 h ; le soir à la bibliothèque, il lit (pour voir Mary)
+  traits: ['Dit « le sage »', 'Gère le musée', 'Connaît tout, sait beaucoup de choses', 'Aime lire', 'Une vingtaine d’années', 'Amoureux de Mary'],
+  taste: { adore: [], aime: ['tisane'], naime: [], deteste: ['slime'] },   // 💡
+  chat: ["Bienvenue au musée. Chaque objet ici raconte une histoire… quand on sait l'écouter.", "On m'appelle « le sage ». Je crois surtout que j'ai beaucoup lu.", "Le soir, je vais lire à la bibliothèque. Pour les livres, bien sûr. Surtout pour les livres."],
+  react: { aime: 'Merci. C’est une attention précieuse.', neutre: 'Merci beaucoup.', naime: 'Hm. Intéressant… merci.', deteste: 'Je crains de ne pas pouvoir accepter ceci.' },
+  questions: []
+};
+export const MARY = {
+  id: 'mary', name: 'Mary', title: 'bibliothèque', de: "d'elle", color: '#c88ab0', voice: 'voiceLuna',
+  look: { folk: 'mary', body: 'f', bottom: 'robe', skin: '#f4d0b8', hair: 1, hairC: '#4a2e1e', shirt: '#b88aa8', pants: '#b88aa8', shoes: '#4a3020' },
+  home: null, offDuty: 'none',   // à la bibliothèque de 12 h à 23 h
+  traits: ['Bibliothécaire', 'Fille du shérif', 'Timide', 'Jolie petite brune', 'Une vingtaine d’années'],
+  taste: { adore: [], aime: ['paquerette', 'tisane'], naime: [], deteste: ['slime'] },   // 💡
+  chat: ["Oh… bonjour. Chut, on parle doucement ici.", "Mon père ? C'est le shérif. Il veille sur tout le monde, moi je veille sur les livres.", "Ivan vient lire presque tous les soirs. Il… il lit beaucoup."],
+  react: { aime: 'Oh… merci. C’est très gentil.', neutre: 'Merci…', naime: 'Ah… merci quand même.', deteste: 'Je… non, merci.' },
+  questions: []
+};
+Object.assign(NPCS, { gerald: GERALD, mikou: MIKOU, michou: MICHOU, ivan: IVAN, mary: MARY });

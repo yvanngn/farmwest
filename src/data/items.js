@@ -1,3 +1,4 @@
+import { VEGGIES } from './veggies.js';
 // Registre des objets. p = prix de vente, buy = prix boutique, seed = culture produite, eat = effets.
 export const ITEMS = {
   wood: { n: 'Bois', p: 2, i: '🪵' },
@@ -109,6 +110,11 @@ import { RAOUL_GOODS, RAOUL_UNIQUES } from './raoul.js';
 for (const [id, r] of Object.entries({ ...RAOUL_GOODS, ...RAOUL_UNIQUES })) ITEMS[id] = { n: r.n, p: r.p, i: r.i, ...(r.eat ? { eat: r.eat } : {}), ...(r.unique ? { keep: true } : {}) };   // 25/11 : Raoul le voyageur
 for (const [id, r] of Object.entries(RELICS)) ITEMS[id] = { n: r.n, p: 0, i: r.i, relic: true };   // 25/11 : objets volés du musée (niveau 8)
 for (const season of FLOWERS) for (const f of season) ITEMS[f.id] = { n: f.n, p: f.p, i: '🌸', flower: true };
+// 27/11 (lot 4, [6]) : légumes de saison et leurs graines (magasin général de Michou) ; bois, pierre et fleurs communes en vente
+for (const v of VEGGIES) if (v.n) { ITEMS[v.id] = { n: v.n, p: v.p, i: v.i, eat: { e: Math.round(v.p * 1.2) }, veg: true }; ITEMS[v.id + '_seed'] = { n: 'Graine : ' + v.n.toLowerCase(), p: Math.max(1, Math.round(v.buy / 3)), i: '🌱', seed: v.id, buy: v.buy, season: v.s }; }
+ITEMS.carrot_seed.season = 0;
+Object.assign(ITEMS.wood, { buy: 6 }); Object.assign(ITEMS.stone, { buy: 6 });   // 💡 prix d'achat chez Michou
+for (const f of ['paquerette', 'coquelicot', 'bleuet']) if (ITEMS[f]) ITEMS[f].buy = ITEMS[f].p * 3;   // 💡 fleurs communes
 
 // Minerais des filons (💡 prix) : du cuivre (courant) à l'or (rare).
 Object.assign(ITEMS, {
