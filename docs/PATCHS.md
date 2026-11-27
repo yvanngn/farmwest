@@ -3,6 +3,13 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.12 (27/11/2026)
+- **Farm Ball** : avant le match, tu choisis ton personnage et tu vois sa fiche (vie, vitesse, dégâts, portée, attaque et super), puis tu appuies sur « Jouer ».
+- Correction : au quartier, toucher l'herbe ne demande plus la hache.
+- On court un peu plus vite.
+- Le Sac n'est plus dans le menu : il est dans le bouton 🎒.
+- Le journal de la cabane affiche une astuce du jeu au hasard.
+
 ## 0.3.11 (27/11/2026)
 - Les habitants **marchent** d'un lieu à l'autre : ils sortent par la porte, traversent la zone et vont à leur place.
 - Gérald, Mary, Mikou, Ivan et Michou vivent leur vie quand leur boutique est fermée : place, parc, plage, saloon.

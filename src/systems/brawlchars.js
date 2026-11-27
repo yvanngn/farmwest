@@ -29,4 +29,11 @@ export const CHARS = {
 export const CHAR_IDS = Object.keys(CHARS);
 // Habitants « connus » : on leur a déjà parlé (fiche des liens). « Toi » est toujours là.
 export const knownChars = S => CHAR_IDS.filter(id => id === 'toi' || !!(S && S.social && S.social[CHARS[id].npc] && (S.social[CHARS[id].npc].talks > 0 || S.social[CHARS[id].npc].talked)));
+// 27/11 (nuit) : caractéristiques pour la fiche du choix (0 → 1, comparées au meilleur de chaque colonne).
+const dps = C => C.atk.dmg * (C.atk.hits || C.atk.n || 1) / C.atk.cd;
+export function charStats(id) {
+  const all = Object.values(CHARS), C = CHARS[id]; if (!C) return null;
+  const mx = f => Math.max(...all.map(f));
+  return { vie: C.hp / mx(c => c.hp), vitesse: C.sp / mx(c => c.sp), degats: dps(C) / mx(dps), portee: C.atk.range / mx(c => c.atk.range), hp: C.hp };
+}
 export const SUP_GAIN = 0.25;   // 💡 jauge pleine après 4 touches

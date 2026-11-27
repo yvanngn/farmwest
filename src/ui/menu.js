@@ -4,6 +4,7 @@ import { statLines } from '../systems/stats.js';
 import { seasonSeeds } from '../data/veggies.js';
 import { bioParts } from '../data/bios.js';
 import { genre } from '../core/genre.js';
+import { TIPS } from '../data/tips.js';
 import { FISH, ZONE_NAMES } from '../data/fish.js';
 import { deployTent } from '../systems/camp.js';
 // Menu : sac, fabrication, boutique, forge, marché, liens.
@@ -60,7 +61,7 @@ export function tabShown(S, k) {
 // 26/11 (refonte validée par l'utilisateur) : un seul menu, en 4 rubriques, chacune en tuiles. Le journal y est fondu
 // (« Carnet ») : plus de menu dans le menu. Les écrans eux-mêmes (views) ne changent pas.
 export const GROUPS = [
-  { id: 'sac', n: '🎒 Sac', items: [['sac', '🎒', 'Sac'], ['equip', '🎽', 'Équipement']] },
+  { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
   { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
   { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['reglages', '⚙', 'Réglages']] }
@@ -292,7 +293,8 @@ export function createMenu(g, opts) {
         return `<button data-t="${k}" class="m-tile${k === tab ? ' on' : ''}${nw ? ' m-new' : ''}"><big>${i}</big>${n}${nw ? '<i class="m-dot">✨</i>' : ''}</button>`; }).join('')}</div>`;
     const G = g.S.game, code = G && G.mode === 'multi' && G.code && !$('#tabs').hidden && gid === 'partie' ? `<p class="info code-partie">👥 Code pour rejoindre la partie : <b>${esc(G.code)}</b></p>` : '';
     const xb = xpBar(g.S), prof = !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
-    $('#tabBody').innerHTML = prof + code + (selG && selG !== groupOf(tab) ? '' : views[tab](g.S));
+    const tip = tipNow && ['journal', 'quests', 'social', 'histoire'].includes(tab) ? `<p class="info astuce">💡 ${esc(genre(tipNow, g.S))}</p>` : '';
+    $('#tabBody').innerHTML = prof + code + tip + (selG && selG !== groupOf(tab) ? '' : views[tab](g.S));
     if (tab === 'market' || tab === 'general') renderPlayers();
     if (tab === 'joueurs') renderGamePlayers();
   }
@@ -321,9 +323,12 @@ export function createMenu(g, opts) {
     head.addEventListener('pointerup', e => { if (y0 != null && e.clientY - y0 > 60) close(); y0 = null; });
     head.addEventListener('pointercancel', () => { y0 = null; }); }
   // seul = ouvert depuis un lieu (halle du marché) : pas d'onglets
-  function openJournal() { open(journal(g.S).tab || 'journal'); }   // 26/11 : la table de la cabane ouvre le Carnet
-  function open(t, seul) {
+  let tipNow = null;   // 27/11 (nuit) : l'astuce du journal de la cabane
+  function openJournal() { const L = TIPS.filter(Boolean); tipNow = L.length ? L[Math.floor(Math.random() * L.length)] : null; open(journal(g.S).tab || 'journal', false, true); }   // 26/11 : la table de la cabane ouvre le Carnet
+  function open(t, seul, keepTip = false) {
+    if (!keepTip) tipNow = null;
     selG = null; jmode = false; if (t) tab = t; else if (tab in TITLES || tab === 'carte' || tab === 'reglages') tab = 'sac';
+    if (!seul && tab === 'sac') { const G = GROUPS.find(G => tilesOf(g.S, G.id).length && !['carte', 'reglages'].includes(tilesOf(g.S, G.id)[0][0])); tab = G ? tilesOf(g.S, G.id)[0][0] : 'quests'; }
     $('#tabs').hidden = !!seul; $('#ovBag').classList.toggle('seul', !!seul); $('#menuTitle').textContent = seul ? (TITLES[t] || '🏪') : '☰ Menu';
     if (opts.seenTile && (!seul || tab === 'quests')) opts.seenTile(tab);
     $('#ovBag').classList.add('on'); render();

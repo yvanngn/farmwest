@@ -5,6 +5,7 @@
 import { add } from './inventory.js';
 import { nearestPlayer } from './duel.js';
 import { ITEMS } from '../data/items.js';
+import { tt } from '../data/tradetexts.js';
 
 const send = (g, payload) => g.bus.emit('net', { event: 'trade', payload: { ...payload, from: g.uid || 'moi' } });
 const empty = () => ({ items: {}, money: 0, rev: 0 });
@@ -19,7 +20,7 @@ export const canOffer = (S, id, n) => !!ITEMS[id] && !ITEMS[id].tool && n >= 0 &
 export function askTrade(g, to = nearestPlayer(g)) {
   if (!to || g.trade || g.battle) return false;
   g.tradeAsked = to; send(g, { act: 'ask', to, name: g.S.name });
-  g.bus.emit('toast', `🤝 Tu proposes un échange à ${(g.others && g.others[to] && g.others[to].name) || 'ce joueur'}…`);
+  g.bus.emit('toast', tt('propose', (g.others && g.others[to] && g.others[to].name) || 'ce joueur'));
   return true;
 }
 export function openTrade(g, peer, name) {
@@ -58,13 +59,13 @@ function tryFinish(g) {
   const S = g.S;
   // dernière vérification : j'ai toujours ce que j'ai mis (sinon on annule, sans rien perdre)
   if ((S.money || 0) < T.mine.money || Object.entries(T.mine.items).some(([id, n]) => (S.inv[id] || 0) < n)) {
-    send(g, { act: 'cancel', to: T.peer }); g.bus.emit('toast', '🤝 Échange annulé : il te manque ce que tu proposais.'); g.trade = null; g.bus.emit('trade', 'close'); return false;
+    send(g, { act: 'cancel', to: T.peer }); g.bus.emit('toast', tt('manque')); g.trade = null; g.bus.emit('trade', 'close'); return false;
   }
   for (const [id, n] of Object.entries(T.mine.items)) add(g, id, -n);
   S.money -= T.mine.money;
   for (const [id, n] of Object.entries(T.theirs.items)) add(g, id, n);
   S.money += T.theirs.money;
-  T.done = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🤝 Échange conclu avec ${T.name} !`);
+  T.done = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', tt('conclu', T.name));
   g.trade = null; g.bus.emit('trade', 'close');
   return true;
 }
@@ -73,15 +74,15 @@ export function onTrade(g, p) {
   if (!p || p.to !== (g.uid || 'moi')) return false;
   if (p.act === 'ask') {
     if (g.trade || g.battle) { send(g, { act: 'no', to: p.from }); return true; }
-    g.bus.emit('say', { name: '🤝 Échange', color: '#d8b04a', lines: [`${String(p.name || 'Un joueur').slice(0, 20)} te propose un échange.`], choices: ['🤝 Voyons ça', 'Non merci.'],
+    g.bus.emit('say', { name: '🤝 Échange', color: '#d8b04a', lines: [tt('demande', String(p.name || 'Un joueur').slice(0, 20))], choices: [tt('oui'), tt('non')],
       onChoose: i => { if (i === 0 && !g.trade) { send(g, { act: 'go', to: p.from, name: g.S.name }); openTrade(g, p.from, p.name); } else send(g, { act: 'no', to: p.from }); } });
     return true;
   }
   if (p.act === 'go' && g.tradeAsked === p.from && !g.trade) { g.tradeAsked = null; openTrade(g, p.from, p.name); return true; }
-  if (p.act === 'no') { g.tradeAsked = null; g.bus.emit('toast', '🤝 Échange refusé.'); return true; }
+  if (p.act === 'no') { g.tradeAsked = null; g.bus.emit('toast', tt('refuse')); return true; }
   const T = g.trade; if (!T || T.peer !== p.from) return false;
   if (p.act === 'offer') { T.theirs = clean(g.S, p.offer); T.okMe = T.okThem = null; g.bus.emit('trade', 'change'); return true; }
   if (p.act === 'ok') { T.okThem = { mine: Math.floor(+p.mine), theirs: Math.floor(+p.theirs) }; g.bus.emit('trade', 'change'); tryFinish(g); return true; }
-  if (p.act === 'cancel') { g.trade = null; g.bus.emit('trade', 'close'); g.bus.emit('toast', `🤝 ${T.name} a annulé l'échange.`); return true; }
+  if (p.act === 'cancel') { g.trade = null; g.bus.emit('trade', 'close'); g.bus.emit('toast', tt('annule', T.name)); return true; }
   return false;
 }

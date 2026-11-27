@@ -7,7 +7,9 @@ import { dots, initDots, seeQuests, seeMenu } from '../src/systems/uidots.js';
 // 26/11 (refonte validée par l'utilisateur) : un menu en 4 rubriques ; 3 boutons à l'écran ; pastilles.
 test('26/11 : menu en 4 rubriques — rien de perdu (tous les anciens onglets et le journal y sont)', () => {
   const all = GROUPS.flatMap(G => G.items.map(i => i[0]));
-  for (const k of ['sac', 'equip', 'recettes', 'forge', 'metiers', 'quests', 'journal', 'social', 'histoire', 'poissons', 'joueurs', 'carte', 'reglages']) assert.ok(all.includes(k), k);
+  // 27/11 (nuit, demande de l'utilisateur) : « Sac » quitte le menu (il est dans le bouton 🎒)
+  assert.ok(!all.includes('sac'));
+  for (const k of ['equip', 'recettes', 'forge', 'metiers', 'quests', 'journal', 'social', 'histoire', 'poissons', 'joueurs', 'carte', 'reglages']) assert.ok(all.includes(k), k);
   assert.equal(new Set(all).size, all.length, 'pas de doublon'); assert.deepEqual(GROUPS.map(G => G.id), ['sac', 'fab', 'carnet', 'partie']);
   assert.equal(groupOf('histoire'), 'carnet'); assert.equal(groupOf('forge'), 'fab');
   const S = { game: { mode: 'solo' }, pxp: 0, inv: {}, tools: {} };
