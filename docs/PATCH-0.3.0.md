@@ -1,6 +1,6 @@
 # Patch 0.3.0 — plan par lots
 
-Liste de l'utilisateur du 27/11 (n° entre crochets = ligne de sa liste). **Un lot par séance, dans l'ordre.**
+Liste de l'utilisateur du 27/11 ; réponses aux questions du 27/11 intégrées (✅). Les valeurs 💡 restent réglables (n° entre crochets = ligne de sa liste). **Un lot par séance, dans l'ordre.**
 Pour lancer un lot : « Farmwest : fais le lot N du patch 0.3.0 (docs/PATCH-0.3.0.md) ».
 
 Règles pour chaque lot :
@@ -38,11 +38,11 @@ Règles pour chaque lot :
 - [7] La fenêtre d'achat aux comptoirs est simple : pas le menu du jeu par-dessus.
 - [8] Menu → 📊 Statistiques : temps de jeu, récoltes (par culture), objets du musée trouvés, bois, pierre, nombre de fois que chaque objet a été fabriqué, poissons pêchés (par espèce), kilomètres parcourus, plus : monstres battus, argent gagné et dépensé, jours passés, cadeaux offerts, matchs de Farm Ball gagnés / perdus, nuits dormies. Tout dans `S.stats` (valeur par défaut dans `defaultState()`), compté par des événements du bus.
 - [32] Recettes : icône **grimoire**, qu'on feuillette comme un livre. Une catégorie par marque-page (cuisine, forge, menuiserie…), qui apparaît seulement quand on a appris une première recette du métier. Vide au début, sans marque-page.
-- [27] Chaque cœur gagné avec un habitant débloque un bout de sa bio (fiche de l'habitant). ❓ Bios à écrire : Claude propose, l'utilisateur valide (passent par `DIALOGUES_NOUVELLES.md`).
+- [27] Chaque cœur gagné avec un habitant débloque un morceau de sa bio (fiche de l'habitant) : **un morceau par cœur**. ✅ 27/11 : textes **laissés vides** pour ce patch (structure et fichier seulement : `src/data/bios.js`, un tableau par habitant, une case par cœur) ; l'utilisateur les remplira au patch suivant. Un cœur sans texte n'affiche rien.
 
 ## Lot 4 — Comptoirs, horaires et emplois du temps ☐
 - [4] Un habitant à son comptoir ne peut être nulle part ailleurs (test sur toute la journée).
-- [4] On n'achète à un comptoir que si l'employé est derrière, aux heures d'ouverture (en général 9 h – 18 h). Sinon : « Fermé, reviens entre 9 h et 18 h » (ou « X n'est pas là »).
+- [4] On n'achète à un comptoir que si l'employé est derrière, aux heures d'ouverture : ✅ **9 h – 18 h pour tous, fermé le dimanche, aucune exception pour l'instant**. Sinon : « Fermé, reviens entre 9 h et 18 h » (ou « X n'est pas là »).
 - [6] Appliquer les choix de l'utilisateur sur les comptoirs vides et les habitants sans travail (inventaire du lot 0).
 - [13] Les chevaux des ranchs se déplacent naturellement (marche, arrêt pour brouter, demi-tour, jamais dans une clôture).
 
@@ -57,15 +57,14 @@ Règles pour chaque lot :
 ## Lot 6 — Personnalisation ☐
 - [1] La couleur des yeux est indépendante de la couleur des cheveux (masque des yeux à part, ou yeux exclus du masque des cheveux) ; test : changer les cheveux ne change pas un pixel des yeux, et inversement.
 
-## Lot 7 — Fermes plus grandes (structurant, ❓ d'abord) ☐
-- [19] Doubler la taille des fermes. Plus d'enclos imposés au départ : on place soi-même poulailler, porcherie, écurie, etc. (mode placement, comme les meubles).
+## Lot 7 — Fermes plus grandes (structurant) ☐
+- [19] Agrandir les fermes : ✅ **1,5 × en largeur et 1,5 × en hauteur**. Plus d'enclos imposés au départ : on place soi-même poulailler, porcherie, écurie, etc. (mode placement, comme les meubles). ✅ Construits **avec l'aide du menuisier**, contre du bois et de la pierre (quantités 💡).
 - [1] Toutes les fermes ont de l'herbe (sol pré-rendu).
-- [17] Labourer : un mode « labour » où l'on glisse le doigt sur la ferme pour tracer ses carrés de terre (comme dans Hay Day), à la place du bouton d'action automatique.
-- ❓ Que deviennent les fermes existantes (migration de `S`, ou remise à zéro de toutes les parties) ? Taille exacte ? Prix des bâtiments à placer ?
+- [17] Labourer : un mode « labour » où l'on glisse le doigt sur la ferme pour tracer ses carrés de terre (comme dans Hay Day), ✅ **Remplace** l'ancien labour (houe / bouton d'action automatique).
+- ✅ 27/11 : **remise à zéro de toutes les parties** (`RESET_EPOCH` et `LOCAL_RESET`), pas de migration des anciennes fermes.
 
 ## Lot 8 — Maison qui grandit ☐
-- [18] Une fois la cabane agrandie : on choisit la forme de ses pièces (plan au sol simple, cases). Une fois fini : un étage, puis au niveau suivant une cave.
-- ❓ Coûts et niveaux de chaque étape.
+- [18] Une fois la cabane agrandie : on choisit la forme de ses pièces sur une **grille simple** (3 à 4 formes par pièce). ✅ **Étage au niveau 5 de la cabane, cave au niveau 10** ; le coût augmente à chaque niveau 💡.
 
 ## Lot 9 — Forêt et chemins (gros) ☐
 - [22] L'arbre qui bloque la forêt est bien plus grand et ferme vraiment le passage.
@@ -77,15 +76,28 @@ Règles pour chaque lot :
 ## Lot 10 — Caverne sombre (gros) ☐
 - [9] Chaque salle est 20 fois plus grande, on s'y promène, on voit les monstres.
 - [9] Chaque salle est tirée au hasard (`g.rnd()`) avec un type : monstres seuls ; monstres + pierre ; pierre + arbres ; monstres + arbres ; monstres + arbres + pierre ; monstres + boss ; boss ; *rare* : gros arbre à casser, gros rocher à casser, labyrinthe avec trésor au bout ; *très rare* : labyrinthe avec monstres et gros trésor.
-- ❓ Probabilités de chaque type 💡.
+- ✅ Probabilités 💡 : monstres 20 % ; monstres + pierre 15 % ; pierre + arbres 12 % ; monstres + arbres 12 % ; monstres + arbres + pierre 12 % ; monstres + boss 8 % ; boss 5 % ; gros arbre 4 % ; gros rocher 4 % ; labyrinthe + trésor 6 % ; labyrinthe + monstres + gros trésor 2 %.
 
-## Lot 11 — Farm Ball : personnages et pouvoirs (gros, ❓ d'abord) ☐
+## Lot 11 — Farm Ball : personnages et pouvoirs (gros) ☐
 - [2] Chrono de 3 min, puis prolongation d'1 min en **mort subite** (le premier but gagne), puis fin du match (égalité possible).
 - [2][3] Au début du match, on choisit son personnage parmi les habitants **qu'on connaît déjà**. Chacun a un rôle (tank, soigneur, corps à corps, contrôle, tireur…), une attaque à lui et un super puissant, décrits en une ligne à l'écran de choix. Inspiration : Brawl Stars et World of Warcraft (idées de pouvoirs, pas de noms ni de dessins repris).
-- [2] Plusieurs types de cartes (en plus des actuelles).
-- [2] Duel en mode pouvoirs : chacun choisit aussi un habitant.
+- [2] ✅ 3 cartes de plus : canyon étroit, ville fantôme (beaucoup de caisses), prairie ouverte avec un ruisseau qui ralentit.
+- [2] Duel en mode pouvoirs, chacun choisit un habitant : ✅ **en solo contre un bot et en multi contre un joueur**.
 - Multi (à deux) : le choix du personnage part avec le lancement ; l'hôte fait tourner les pouvoirs.
-- ❓ Claude propose la liste habitant → rôle → attaque → super ; l'utilisateur valide avant le code.
+- ✅ Rôles validés le 27/11 (valeurs 💡) :
+  | Habitant | Rôle | Attaque | Super |
+  |---|---|---|---|
+  | Igor | Tank | Coup de marteau en arc | Charge qui renverse |
+  | Harry | Tank | Coup d'épaule | Bouclier pour l'équipe (3 s) |
+  | Hailey | Soigneuse | Tir qui soigne les alliés | Zone de soin |
+  | Luna | Soigneuse / contrôle | Fiole | Nuage qui ralentit |
+  | Remy | Corps à corps | Louche rapide | Tourbillon |
+  | Jade | Corps à corps | Double coup | Bond sur une cible |
+  | Myst | Contrôle | Orbe lent | Piège qui immobilise 2 s |
+  | Ed | Contrôle | Tir qui repousse | Mur temporaire |
+  | Suzie | Tireuse | Tir longue portée | Tir perçant |
+  | Manu | Tireur | Rafale de 3 | Pluie de tirs sur une zone |
+  | Franck, Rouky, Golgolas | plus tard | | |
 
 ## Lot 12 — Village, maire et décor ☐
 - [12] Ranch du maire : la maison paraît beaucoup plus grande. Dedans : cuisine américaine, salon avec bibliothèque, escalier, à l'étage 2 chambres, une salle de bain avec spa, un mini-musée.
