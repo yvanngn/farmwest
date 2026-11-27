@@ -53,9 +53,9 @@ export function createSettingsPanel(audio, g) {
         <div class="row"><span>🔋 Économie d'énergie</span><button data-eco="1" class="${getEco() ? 'on' : ''}">Oui</button><button data-eco="0" class="${getEco() ? '' : 'on'}">Non</button></div>
         <div class="row"><span>🔍 Zoom</span>${Object.entries(ZOOMS).map(([k, v]) => `<button data-zoom="${k}" class="${getZoom() === +k ? 'on' : ''}">${v}</button>`).join('')}</div>
         <small>Le verrouillage de l'orientation marche en plein écran sur Android. Sur iPhone : Partager → « Sur l'écran d'accueil ».</small></div>
-      ${isTester(g.S) ? `<div class="ecran"><b>🛠️ Mode test</b>
-        <div class="row">${ADMIN.on ? '<span>Activé : tous les outils et passages, vitesse ×3, un appui passe une discussion.</span><button data-admin="0">Désactiver</button>'
-          : '<input id="admCode" type="password" placeholder="Code" autocomplete="off" style="width:7em"><button data-admin="1">Activer</button>'}</div><small>Réservé à Yvan. Le menu 🧭 (à gauche de l’écran) permet de se téléporter partout.</small></div>` : ''}`;
+      <div class="ecran"><b>🛠️ Mode god</b>
+        <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-admin="0">Désactiver</button>'
+          : '<input id="admCode" type="password" placeholder="Mot magique" autocomplete="off" style="width:9em"><button data-admin="1">Activer</button>'}</div></div>`;
   }
   body.addEventListener('input', e => {
     const k = e.target.dataset.vol; if (!k) return;
@@ -76,11 +76,13 @@ export function createSettingsPanel(audio, g) {
     if (d.eco != null) { setEco(d.eco === '1'); audio.play('ui'); render(); return; }
     if (d.fs === '1') { toast(await goFullscreen()); render(); return; }
     if (d.fs === '0') { exitFullscreen(); setTimeout(render, 200); return; }
+    if (d.texts) { $('#ovSet').classList.remove('on'); g.bus.emit('open', 'texts'); return; }   // 27/11 (soir)
     if (d.admin) {
       const on = d.admin === '1';
-      if (on && (!isTester(g.S) || !checkCode($('#admCode').value))) { toast('Code incorrect.'); return; }
+      if (on && !checkCode($('#admCode').value)) { toast('Ce n’est pas le bon mot.'); return; }
+      if (on) try { localStorage.setItem('ferme_mot', $('#admCode').value.trim()); } catch {}   // 27/11 (soir) : le mot sert aussi à enregistrer les textes
       setAdmin(g, on); try { localStorage.setItem('ferme_admin', on ? '1' : '0'); } catch {}
-      document.body.classList.toggle('admin', on); toast(on ? '🛠️ Mode test activé' : 'Mode test désactivé'); render(); return;
+      document.body.classList.toggle('admin', on); toast(on ? '🛠️ Mode god activé' : 'Mode god désactivé'); render(); return;
     }
     const k = d.mute; if (!k) return;
     audio.update(s => toggle(s, k)); render(); audio.play('ui');

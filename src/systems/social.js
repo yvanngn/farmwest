@@ -43,14 +43,19 @@ export function registerNPC(g, npc) {
 const atWork = n => !n.worker || n.scene === n.worker.scene;
 export function nextLine(g, id) {
   const r = g.S.social[id], n = g.npcs[id];
+  // 27/11 (soir, demande de l'utilisateur) : chacun commence par sa phrase de présentation ; ensuite chaque réplique n'est dite
+  // qu'une fois (histoire débloquée par les cœurs, puis conversations) ; quand il a tout dit : sa phrase d'attente.
+  const said = (r.said ||= []), key = t => String(t).slice(0, 60), fresh = t => t && !said.includes(key(t)), mark = t => { said.push(key(t)); if (said.length > 400) said.shift(); return t; };
+  if (!r.presented && n.presentation) { r.presented = true; const i = (n.story || []).findIndex(l => l.t === n.presentation); if (i >= 0 && !r.seen.includes(i)) r.seen.push(i); return mark(n.presentation); }
   if (n.story) {
     if (!r.talked) {
       const i = n.story.findIndex((l, k) => !r.seen.includes(k) && l.h <= hearts(r));
-      if (i >= 0) { r.seen.push(i); return atWork(n) || !n.story[i].away ? n.story[i].t : n.story[i].away; }
+      if (i >= 0) { r.seen.push(i); return mark(atWork(n) || !n.story[i].away ? n.story[i].t : n.story[i].away); }
     } else if (r.seen.length) return n.story[r.seen[r.seen.length - 1]].t; // elle répète ce qu'elle vient de dire
   }
-  const lines = (!atWork(n) && n.chatAway) || n.chat || n.dialog || ['…'];
-  return lines[g.rnd() * lines.length | 0];
+  const lines = ((!atWork(n) && n.chatAway) || n.chat || n.dialog || []).filter(fresh);
+  if (lines.length) return mark(lines[g.rnd() * lines.length | 0]);
+  return n.attente || 'Rien de neuf aujourd’hui !';
 }
 
 export function talk(g, id) {

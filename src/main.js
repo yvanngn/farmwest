@@ -81,6 +81,7 @@ import { franckAtSaloon } from './systems/saloon.js';
 import { jadeChase } from './systems/bynou.js';
 import { ADMIN, setAdmin, isTester } from './systems/admin.js';
 import { createCheatPanel } from './ui/cheatPanel.js';
+import { createTextEditor } from './ui/textEditor.js';
 import { tickTime } from './systems/time.js';
 import { wander } from './systems/animals.js';
 import { rainBoost } from './systems/farming.js';
@@ -88,6 +89,10 @@ import { spawnEnemies, updateEnemies } from './systems/combat.js';
 import { registerNPC, talk, gift } from './systems/social.js';
 import { add } from './systems/inventory.js';
 import { initServer, upsertProfile, rememberName } from './net/server.js';
+import { registry, applyAll, applyText } from './systems/texts.js';
+// 27/11 (soir) : textes modifiés depuis l'éditeur du mode god (en base) : ceux gardés sur l'appareil d'abord, puis ceux du serveur
+const TXT_KEY = 'ferme_textes', txtCache = () => { try { return JSON.parse(localStorage.getItem(TXT_KEY)) || {}; } catch { return {}; } };
+registry(); applyAll(txtCache());
 import { watchUpdates } from './ui/update.js';
 import { createEmotes } from './ui/emotes.js';
 import { createArcade } from './ui/arcade.js';   // 25/11 : borne d'arcade du saloon   // 25/11 : émojis et chat en multijoueur   // v0.2.0 : « nouvelle version disponible »   // 25/11 : serveur de jeu (VPS) à la place de Supabase
@@ -136,7 +141,14 @@ let store = null; try { store = localStorage; } catch { /* stockage bloqué */ }
 resetLocal(store);   // 25/11 : tout le monde recommence sa partie (une fois)
 const audio = createAudio(g, store);
 const settingsPanel = createSettingsPanel(audio, g);
-createCheatPanel(g, audio, t => g.bus.emit('toast', t));   // 25/11 : menu de test d'Yvan
+createCheatPanel(g, audio, t => g.bus.emit('toast', t));
+// 27/11 (soir) : éditeur des textes (mode god) : enregistré en base, appliqué chez tous les joueurs
+const textEditor = createTextEditor(g, { toast: t => g.bus.emit('toast', t), save: async (k, v) => {
+  if (!net || !net.sb) throw new Error('Il faut être connecté au serveur pour enregistrer.');
+  let magic = ''; try { magic = localStorage.getItem('ferme_mot') || ''; } catch {}
+  await net.sb.req('texts_set', { k, v, magic });
+  const c = txtCache(); if (v == null) delete c[k]; else c[k] = v; try { localStorage.setItem(TXT_KEY, JSON.stringify(c)); } catch {}
+} });   // 25/11 : menu de test d'Yvan
 if (adminSaved()) { ADMIN.on = true; document.body.classList.add('admin'); }
 const wheel = createWheel(g, audio);
 const invGrid = createInventoryGrid(g, audio);
@@ -166,7 +178,7 @@ function wireBus() {
   g.bus.on('openChest', c => chestPanel.open(c));
   g.bus.on('showMap', () => { mapView.open(); toast('🗺️ Le plan est toujours là : bouton 🗺️ en haut à droite (ou touche M).'); });
   g.bus.on('clinic', e => { const h = NPCS.hailey, lines = e && e.off === 'repos' ? h.clinicRepos : e && e.off === 'nuit' ? h.clinicNuit : h.clinic; setTimeout(() => g.bus.emit('say', { name: h.name, color: h.color, voice: h.voice, lines }), 600); });
-  g.bus.on('open', what => what === 'pot' ? potPanel.open() : what === 'settings' ? settingsPanel.open() : what === 'journal' ? menu.openJournal() : what === 'board' ? board.open() : what === 'sell' ? sellPanel.open() : what === 'dump' ? sellPanel.open('dump') : String(what).startsWith('sellTo:') ? sellPanel.open('shop:' + what.slice(7)) : what === 'stand' ? standPanel.open() : what === 'calendar' ? calendarPanel.open() : what === 'quests' ? menu.open('quests', true) : menu.open(what, true));
+  g.bus.on('open', what => what === 'texts' ? (ADMIN.on && textEditor.open()) : what === 'pot' ? potPanel.open() : what === 'settings' ? settingsPanel.open() : what === 'journal' ? menu.openJournal() : what === 'board' ? board.open() : what === 'sell' ? sellPanel.open() : what === 'dump' ? sellPanel.open('dump') : String(what).startsWith('sellTo:') ? sellPanel.open('shop:' + what.slice(7)) : what === 'stand' ? standPanel.open() : what === 'calendar' ? calendarPanel.open() : what === 'quests' ? menu.open('quests', true) : menu.open(what, true));
 }
 wireBus();
 
@@ -359,7 +371,6 @@ setInterval(() => { try { syncDots(); } catch (e) { reportError(e, 'pastilles');
 
 async function begin() {
   if (!ADMIN.on && g.S.tools.rod && !g.S.rodFound) { const t = { ...g.S.tools }; delete t.rod; g.S.tools = t; }   // plus de canne de test
-  if (ADMIN.on && !isTester(g.S)) { ADMIN.on = false; document.body.classList.remove('admin'); }   // 25/11 : mode test réservé à Yvan
   if (ADMIN.on) setAdmin(g, true);
   // le chemin vers le village doit rester libre (anciennes sauvegardes)
   for (const k in g.S.objs) { const [x, y] = k.split(',').map(Number); if (isPath(x, y) || isGate(x, y) || isLunaLot(x, y)) delete g.S.objs[k]; }
@@ -464,6 +475,10 @@ function frame(now) {
   title.open(false);
   requestAnimationFrame(loop);
   net = await initServer();
+  if (net.sb) {   // 27/11 (soir) : textes du jeu (éditeur du mode god), à jour en direct
+    net.sb.req('texts_get').then(map => { applyAll(map, g.npcs); try { localStorage.setItem(TXT_KEY, JSON.stringify(map)); } catch {} g.bus.emit('texts'); }).catch(() => {});
+    net.sb.on('texts', m => { applyText(m.k, m.v, g.npcs); const c = txtCache(); if (m.v == null) delete c[m.k]; else c[m.k] = m.v; try { localStorage.setItem(TXT_KEY, JSON.stringify(c)); } catch {} g.bus.emit('texts', m.k); });
+  }
   custom.status(net.status);
   setInterval(() => doSave(false), CFG.AUTOSAVE_MS);
   watchUpdates({ save: () => doSave(false) });

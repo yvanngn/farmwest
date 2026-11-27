@@ -52,3 +52,11 @@ create index if not exists ferme_market_open_idx on ferme_market_listings(status
 alter table ferme_players alter column farm_lot drop not null;
 -- 25/11 : petites valeurs du serveur (ex. remise à zéro des parties déjà faite).
 create table if not exists ferme_meta (k text primary key, v text not null);
+
+-- 27/11 (soir) : textes du jeu modifiés depuis l'éditeur (mode god) : clé du registre (src/systems/texts.js) → texte ou liste.
+create table if not exists ferme_texts (
+  k   text primary key,
+  v   jsonb not null,
+  by_name text,
+  at  timestamptz not null default now()
+);

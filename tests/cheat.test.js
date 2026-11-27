@@ -7,11 +7,9 @@ import { SCENES } from '../src/world/scenes.js';
 import { isSolid } from '../src/world/map.js';
 
 // 25/11 (demande de l'utilisateur) : menu de test réservé au joueur Yvan (en mode test).
-test('25/11 : menu de test — seulement pour Yvan en mode test ; téléportation partout sur une case libre', () => {
-  assert.ok(isTester({ name: 'Yvan' }) && isTester({ name: ' yvan ' }) && !isTester({ name: 'Lou' }));
-  const lou = makeGame({ state: { name: 'Lou' } }).g; ADMIN.on = true;
+test('27/11 : mode god — sur n’importe quel compte une fois le mot « yvan » tapé ; téléportation partout sur une case libre', () => {
+  ADMIN.on = true;
   try {
-    assert.equal(teleport(lou, 'wild', enterScene), false, 'Lou : non'); assert.equal(cheat(lou, 'money'), null);
     const { g } = makeGame({ state: { name: 'Yvan', money: 0 } });
     for (const sc of Object.keys(SCENES)) { const p = spawnIn(g.S, sc); assert.equal(isSolid({ ...g.S, scene: sc }, Math.floor(p.x), Math.floor(p.y)), false, sc); }
     assert.ok(teleport(g, 'wild', enterScene)); assert.equal(g.S.scene, 'wild');

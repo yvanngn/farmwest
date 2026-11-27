@@ -225,7 +225,7 @@ test('mode test : outils, caverne, vitesse ; plage ouverte, pas de canne sinon',
   const { g } = makeGame({ state: { scene: 'town', x: 20.5, y: 30.5 } });
   assert.ok(!g.S.tools.rod);
   assert.equal(act(g, 30, 44), 'door', 'la plage est ouverte (au sud du centre-ville)'); g.S.scene = 'town';
-  assert.ok(!checkCode('x') && checkCode(' gemini '));
+  assert.ok(!checkCode('x') && checkCode(' Yvan ') && checkCode('YVAN'));   // 27/11 : le mot magique
   setAdmin(g, true);
   try {
     assert.ok(g.S.tools.rod && g.S.tools.sword && g.S.tools.axe);
@@ -265,10 +265,13 @@ test('Farmwest lot 3 : train → le Maire → diligence (arrêts le temps des ex
   const g = createGame({ state: defaultState(), rnd: () => .5, now: () => 0 });
   const said = [], sfx = []; g.bus.on('say', d => said.push(d)); g.bus.on('sfx', s => sfx.push(s));
   const end = () => { const d = said.at(-1); d.onEnd && d.onEnd(); };
-  assert.ok(introActive(g.S)); assert.equal(g.S.scene, 'gare');
-  introTick(g, TRAIN_MS / 1000 + .1); assert.ok(sfx.includes('whistle'), 'sifflet du train');
-  assert.ok(g.introHidden, 'le héros est dans le train'); assert.ok(g.S.x < 3.5, 'à la porte du wagon, pas sur le quai');
-  introTick(g, .1); assert.equal(said.length, 1, 'pensées du héros (encore dans le train)'); end();
+  assert.ok(introActive(g.S)); assert.equal(g.S.intro.step, 'voyage');
+  // 27/11 (soir) : le voyage — le train roule dans la campagne pendant les pensées du héros, puis arrive en gare
+  introTick(g, .1); assert.equal(g.S.scene, 'voyage'); assert.ok(sfx.includes('whistle'), 'sifflet du train'); assert.equal(said.length, 1, 'pensées du héros dans le train');
+  const x0 = g.voyX; introTick(g, 1); assert.ok(g.voyX > x0 + 3, 'le train roule pendant les pensées'); end();
+  introTick(g, 2); assert.equal(g.S.intro.step, 'train');
+  introTick(g, TRAIN_MS / 1000 + .1); assert.equal(g.S.scene, 'gare');
+  assert.ok(g.S.intro.step === 'descente' || g.introHidden, 'il arrive en gare dans le train'); assert.equal(said.length, 1, 'pas deux fois les pensées');
   let n = 0; while (g.S.intro.step === 'descente' && n++ < 100) introTick(g, .1);
   assert.equal(g.introHidden, false); assert.equal(g.S.x, 4.5, 'descendu sur le quai');
   introTick(g, .1); assert.equal(said.at(-1).name, 'Manuel', '23/11 : le Maire accueille'); end();

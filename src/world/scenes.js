@@ -514,6 +514,19 @@ LAYOUTS.gare = (() => {
   return m.map(r => r.join(''));
 })();
 // Rond-point (26 × 18) : chemins en croix, anneau autour de la fontaine (lot 8 : plus de panneaux indicateurs)
+// 27/11 (soir, demande de l'utilisateur) : l'intro commence dans le train qui traverse la campagne, vu du dessus.
+// Paysage qui se répète tous les VOY_P cases (on peut boucler sans couture) : prés, bosquets, champs, une rivière et son pont.
+export const VOY_P = 60, VOY_W = VOY_P * 4, VOY_H = 18, VOY_RAIL = 9;
+LAYOUTS.voyage = (() => {
+  const m = grid(VOY_W, VOY_H, 'g'); let seed = 777; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const pat = Array.from({ length: VOY_H }, () => Array(VOY_P).fill('g'));
+  for (let k = 0; k < 26; k++) { const x = rnd() * VOY_P | 0, y = rnd() * VOY_H | 0; if (Math.abs(y - VOY_RAIL) < 3) continue; for (const [a, b] of [[0, 0], [1, 0], [0, 1], [-1, 0]]) { const X = (x + a + VOY_P) % VOY_P, Y = y + b; if (Y >= 0 && Y < VOY_H && Math.abs(Y - VOY_RAIL) >= 3 && rnd() < .8) pat[Y][X] = 'T'; } }   // bosquets
+  for (let y = 0; y < 5; y++) for (let x = 34; x < 46; x++) if (pat[y][x] === 'g') pat[y][x] = 's';   // un champ labouré (terre)
+  for (let y = 13; y < VOY_H; y++) for (let x = 6; x < 15; x++) if (pat[y][x] === 'g') pat[y][x] = 's';
+  for (let y = 0; y < VOY_H; y++) { const x = 22 + Math.round(Math.sin(y / 3) * 1.5); for (const d of [0, 1, 2]) pat[y][x + d] = Math.abs(y - VOY_RAIL) <= 1 ? '=' : 'w'; }   // la rivière et le pont
+  for (let y = 0; y < VOY_H; y++) for (let x = 0; x < VOY_W; x++) m[y][x] = pat[y][x % VOY_P];
+  return m.map(r => r.join(''));
+})();
 LAYOUTS.gare = (() => { const m = LAYOUTS.gare.map(r => r.split('')), H = m.length; for (let y = 10; y < H - 1; y++) { m[y][10] = '.'; m[y][11] = '.'; } m[H - 1][10] = 'D'; m[H - 1][11] = 'D'; return m.map(r => r.join('')); })();
 // 19/11 : l'étal de vente (façon Hay Day), à côté de la fontaine du centre-ville.
 
@@ -829,6 +842,7 @@ openDoors('musee', [[29, 11], [29, 12]], 'parc', { x: 1.6, y: 9.5 });
 openDoors('musee', [[22, 0], [23, 0]], 'montagne', { x: 29, y: 21.8 });
 openDoors('musee', [[7, 8], [8, 8]], 'musee_int', { x: 11, y: 6.2 });
 LAYOUTS.musee_int = ['######################', '#WWWWWWWWWWWWWWWWWWWW#', '#.xx..xx..xx..xx..xx.#', '#....................#', '#....................#', '#........KKKK........#', '#....................#', '##########DD##########'];
+SCENES.voyage = { W: VOY_W, H: VOY_H, doors: [] };   // 27/11 (soir) : le voyage en train de l'intro (pas une zone où l'on marche)
 SCENES.musee_int = { W: 22, H: 8, doors: [10, 11].map(x => ({ x, y: 7, to: 'musee', spawn: { x: 8, y: 9.8 } })) };
 retarget('ranch', 'parc', 'musee', { x: 1.6, y: 11.9 });
 retarget('parc', 'ranch', 'musee', { x: 28.2, y: 11.9 });

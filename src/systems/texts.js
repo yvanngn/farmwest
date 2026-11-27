@@ -1,0 +1,95 @@
+// 27/11 (soir, demande de l'utilisateur) : tous les textes du jeu modifiables depuis le jeu (mode god), enregistrés en base et
+// appliqués en direct chez tous les joueurs (plus besoin de pousser une version pour changer une réplique).
+// Le registre liste chaque texte (une phrase ou une liste de phrases) avec une clé stable (chemin dans les données) ; une
+// modification = { clé : valeur } ; on la recopie dans les données vivantes (en place, les autres modules les lisent).
+// Logique pure : pas de DOM, pas de réseau (main.js branche le serveur).
+import * as N from '../data/npcs.js';
+import { BIOS } from '../data/bios.js';
+import { WISHES } from './wishes.js';
+import { TROLL_LINES } from './gforet.js';
+import { BYNOU_LINES } from './bynou.js';
+import { VETO_LINES } from './veto.js';
+import { EXAMINE } from '../data/examine.js';
+import { QUESTS } from './quests.js';
+import * as MAIL from './mail.js';
+import { JOJO_KEY } from './wild.js';
+import { IGOR_FORGE, IGOR_FOUR } from './forge.js';
+import { LETTER } from './golgolas.js';
+
+// Ce qui n'est pas du texte (apparence, lieux, horaires…)
+const SKIP = new Set(['look', 'color', 'voice', 'id', 'home', 'scene', 'inside', 'day', 'outScene', 'walks', 'route', 'worker', 'sched', 'at', 'x', 'y', 'h', 'pts', 'every', 'from', 'to', 'de', 'open', 'craft', 'away0']);
+const NAMEISH = new Set(['name', 'title', 'n', 't', 'q', 'r']);
+const isText = (k, v) => typeof v === 'string' && v.trim() !== '' && (NAMEISH.has(k) || (/\s/.test(v) && /[a-zà-ÿ]/i.test(v)));
+export const PERSOS = Object.values(N).filter(o => o && typeof o === 'object' && !Array.isArray(o) && o.id && o.name && o.look);
+const AUTRES = {   // textes hors des habitants : groupe → racine
+  'Fontaine': { WISHES }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
+  'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
+  'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
+  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
+  'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY }
+};
+// Le registre : [{ key, group, npc, path, kind: 'str' | 'list', get(), set(v) }]
+export function buildRegistry() {
+  const out = [];
+  const walk = (o, path, group, npc, depth = 0) => {
+    if (!o || typeof o !== 'object' || depth > 6) return;
+    for (const [k, v] of Object.entries(o)) {
+      if (SKIP.has(k) || typeof v === 'function') continue;
+      const p = path.concat(Array.isArray(o) ? String(k) : k), key = p.join('.');
+      if (Array.isArray(v) && v.length && v.every(x => typeof x === 'string')) { if (v.some(x => /\s/.test(x)) || k === 'adore' || k === 'aime' || k === 'naime' || k === 'deteste') out.push({ key, group, npc, path: p, kind: 'list', get: () => v.slice(), set: a => v.splice(0, v.length, ...a) }); }
+      else if (Array.isArray(v) && !v.length && (k === 'adore' || k === 'aime' || k === 'naime' || k === 'deteste' || k === 'chat')) out.push({ key, group, npc, path: p, kind: 'list', get: () => v.slice(), set: a => v.splice(0, v.length, ...a) });
+      else if (isText(k, v)) out.push({ key, group, npc, path: p, kind: 'str', get: () => o[k], set: s => { o[k] = s; } });
+      else if (v && typeof v === 'object') walk(v, p, group, npc, depth + 1);
+    }
+  };
+  for (const n of PERSOS) {
+    n.presentation ??= defaultPresentation(n);   // 27/11 : chacun commence par sa phrase de présentation
+    n.chat ||= [];
+    n.attente ??= ATTENTE;   // 27/11 : quand il a tout dit
+    walk(n, ['npc', n.id], n.name, n.id);
+    if (BIOS[n.id]) out.push({ key: `bio.${n.id}`, group: n.name, npc: n.id, path: ['bio', n.id], kind: 'list', get: () => BIOS[n.id].slice(), set: a => BIOS[n.id].splice(0, BIOS[n.id].length, ...a) });
+  }
+  for (const [group, roots] of Object.entries(AUTRES)) for (const [name, r] of Object.entries(roots)) {
+    if (Array.isArray(r) && r.every(x => typeof x === 'string')) out.push({ key: `txt.${name}`, group, npc: null, path: [name], kind: 'list', get: () => r.slice(), set: a => r.splice(0, r.length, ...a) });
+    else walk(r, ['txt', name], group, null);
+  }
+  for (const e of out) e.base = JSON.stringify(e.get());   // valeur d'origine (pour « revenir au texte d'origine »)
+  return out;
+}
+export const ATTENTE = 'Rien de neuf aujourd’hui !';   // 💡 🆕 (choix de l'utilisateur : une phrase d'attente)
+export const defaultPresentation = n => (n.story && n.story[0] && n.story[0].h === 0 && n.story[0].t) || (n.intro && n.intro[0]) || (n.chat && n.chat[0]) || `Bonjour ! Moi, c’est ${n.name}.`;
+
+// Une valeur envoyée par l'éditeur ou le serveur : texte court, ou liste de textes (bornés).
+export const MAX_LEN = 600, MAX_LINES = 300;
+export function cleanValue(kind, v) {
+  if (v == null) return null;
+  if (kind === 'str') return typeof v === 'string' ? v.slice(0, MAX_LEN) : null;
+  return Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, MAX_LINES).map(x => x.slice(0, MAX_LEN)) : null;
+}
+let REG = null, INDEX = null;
+export const registry = () => (REG ||= buildRegistry());
+const index = () => (INDEX ||= new Map(registry().map(e => [e.key, e])));
+// Appliquer une modification (null = revenir à l'origine). npcs : g.npcs (copies des habitants), recopiées aussi.
+export function applyText(key, v, npcs = null) {
+  const e = index().get(key); if (!e) return false;
+  const val = v == null ? JSON.parse(e.base) : cleanValue(e.kind, v); if (val == null) return false;
+  e.set(val);
+  if (npcs && e.npc && e.path[0] === 'npc' && e.path.length === 3 && npcs[e.npc]) npcs[e.npc][e.path[2]] = valueAt(e);   // champ du haut (nom, titre, présentation…) : g.npcs en a une copie
+  return true;
+}
+const valueAt = e => { let o = e.path[0] === 'npc' ? PERSOS.find(n => n.id === e.npc) : null; for (const k of e.path.slice(2)) o = o && o[k]; return o; };
+export function applyAll(map, npcs) { let n = 0; for (const [k, v] of Object.entries(map || {})) if (applyText(k, v, npcs)) n++; return n; }
+
+// Résumé par habitant : combien de répliques de chaque sorte (pour voir ceux qui n'en ont pas assez).
+export const ENOUGH = 8;   // 💡 en dessous, l'éditeur le signale
+export function summary() {
+  return PERSOS.map(n => {
+    const chat = (n.chat || []).length, story = (n.story || []).length, quest = (n.questions || []).length, topics = (n.topics || []).length;
+    const total = registry().filter(e => e.npc === n.id && !/\.(taste|traits)\./.test(e.key + '.') && !e.key.startsWith('bio.')).reduce((a, e) => a + (e.kind === 'list' ? e.get().filter(x => x.trim()).length : 1), 0);
+    const bio = (BIOS[n.id] || []).filter(x => x && x.trim()).length;
+    return { id: n.id, name: n.name, presentation: !!(n.presentation && n.presentation.trim()), chat, story, quest, topics, bio, total, low: chat + story < ENOUGH };
+  });
+}
+// Libellé lisible d'un chemin (pour l'éditeur)
+const WORDS = { presentation: 'Présentation', chat: 'Conversations (chacune dite une fois)', chatAway: 'Conversations hors du travail', story: 'Histoire (débloquée par les cœurs)', topics: 'Sujets', questions: 'Questions', traits: 'Traits (fiche)', taste: 'Goûts', adore: 'adore', aime: 'aime', naime: 'n’aime pas', deteste: 'déteste', react: 'Réaction aux cadeaux', name: 'Nom', title: 'Titre / métier', lines: 'répliques', t: 'texte', q: 'question', r: 'réaction', a: 'réponses', attente: 'Phrase d’attente (plus rien à dire)', bio: 'Bio (un texte par cœur)', steps: 'étapes', n: 'titre' };
+export const label = e => (e.path[0] === 'bio' ? [WORDS.bio] : e.path.slice(e.path[0] === 'npc' || e.path[0] === 'txt' ? 2 : 1).map(k => WORDS[k] || (/^\d+$/.test(k) ? '#' + (+k + 1) : k))).join(' › ') || e.path.join('.');

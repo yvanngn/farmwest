@@ -14,7 +14,7 @@ HEADFIX = {'hero_hv_n': {1: 0, 3: 2}}   # 27/11 : case de profil → case dont o
 HS = {'hero_hv': 44, 'hero_fm': 40}   # 💡 vagabond un peu plus grand que le héros (42, grand et mince) ; mécano plus petite (décrite petite)
 SHEETS = [   # nom, image, cases de profil dessinées vers la droite (→ retournées)
     ('hero_hv_n', 'docs/sprites/heros-vagabond.jpg', ()),   # profil : cases 2 et 4 ont la tête tournée vers la droite sur un corps tourné vers la gauche → tête reprise (HEADFIX)
-    ('hero_fm_n', 'docs/sprites/heroine-mecano.jpg', (0, 1, 2, 3)),   # profil dessiné vers la droite → retourné
+    ('hero_fm_n', 'docs/sprites/heroine-mecano.jpg', (1, 3)),   # 27/11 (soir) : cases 1 et 3 tournées vers la gauche, 2 et 4 vers la droite → on ne retourne que 2 et 4 (avant : tout, d'où une tête à l'envers une image sur deux)
 ]
 TOOLS = [   # outils (3 × 3 : lever, frapper, après) : nom, image, cases de profil vers la droite. Les éclats de Gemini sont gardés (choix de l'utilisateur).
     ('hero_hv_axe', 'docs/sprites/heros-vagabond-hache.jpg', ()),

@@ -52,7 +52,8 @@ test('Luna : sa vie se dévoile une réplique par jour, et seulement avec assez 
   assert.equal(talk(g, 'luna'), 'already', '19/11 : une seule discussion par jour'); assert.equal(said.length, 1);
   for (let d = 0; d < 5; d++) { socialNewDay(S); talk(g, 'luna'); }
   assert.deepEqual(S.social.luna.seen, [0, 1, 2], 'sans cœur, seulement les 3 premières');
-  assert.ok(LUNA.chat.includes(said.at(-1)));
+  assert.ok(LUNA.chat.every(t => said.includes(t)), 'ses conversations, chacune une fois');
+  assert.equal(said.at(-1), LUNA.attente || 'Rien de neuf aujourd’hui !', '27/11 : plus rien à dire → phrase d’attente');
   S.social.luna.points = 2 * POINTS_PER_HEART; socialNewDay(S); talk(g, 'luna');
   assert.equal(said.at(-1), LUNA.story[3].t, 'au premier cœur : son ancien métier');
 });
@@ -277,4 +278,13 @@ test('27/11 (lot 3, [27]) : bios — un morceau par cœur, un fichier, une case 
   BIOS.luna[0] = 'Un'; BIOS.luna[2] = 'Trois';
   assert.deepEqual(bioParts('luna', 1), ['Un']); assert.deepEqual(bioParts('luna', 3), ['Un', 'Trois']); assert.deepEqual(bioParts('luna', 0), []);
   BIOS.luna[0] = ''; BIOS.luna[2] = '';
+});
+
+test('27/11 (soir) : chacun commence par sa présentation, chaque réplique une seule fois, puis sa phrase d’attente', async () => {
+  const { registry } = await import('../src/systems/texts.js'); registry();
+  const { g, S, said } = withLuna(); S.social.luna.asked = LUNA.questions.map(q => q.id);
+  talk(g, 'luna'); assert.equal(said[0], LUNA.presentation);
+  const seen = new Set([said[0]]);
+  for (let d = 0; d < 30; d++) { socialNewDay(S); talk(g, 'luna'); const t = said.at(-1); if (t !== LUNA.attente) { assert.ok(!seen.has(t), 'jamais deux fois : ' + t); seen.add(t); } }
+  assert.equal(said.at(-1), LUNA.attente);
 });
