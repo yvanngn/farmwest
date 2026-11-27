@@ -695,3 +695,8 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 /* 27/11 (lot 5) : chantiers : reste à mettre */
 #repairPanel .rp-rest { font-size: 11px; color: #ffb070; min-width: 52px; text-align: right }
 #repairPanel .rp-leg { opacity: .75 }
+
+/* 27/11 (lot 7, [17]) : bouton du mode labour (sur la ferme, avec la pelle) ; allumé quand le mode est actif */
+#bTill { position: absolute; right: calc(var(--act) * 1.95); bottom: calc(var(--act) * .25) }
+#bTill[hidden] { display: none }
+#bTill.on { background: #c98a3a; box-shadow: 0 0 0 3px #ffe08a, 0 0 12px rgba(255, 224, 138, .8) }

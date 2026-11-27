@@ -10,7 +10,8 @@ export const ROCK_DAYS = 3;             // une pierre met 3 jours à réapparaî
 // Pierres : petite = 1 pierre, plus grosse = 2 pierres. Le gros rocher (pioche Cuivre) reste à part.
 export const STONE_YIELD = { rock: 1, rock_big: 2 };
 // lot 8 : beaucoup plus d'arbres et de cailloux au départ (💡 quantités)
-export const FOREST = { x0: 34, MAX_TREES: 150, MAX_ROCKS: 70, TREES_PER_DAY: 4, ROCKS_PER_DAY: 3 };
+export const FOREST = { x0: 51, MAX_TREES: 340, MAX_ROCKS: 70,   // 27/11 (lot 7) : ferme 1,5 × : le bois de l'est commence en x 51 (avant 34) ; 💡 plus d'arbres (surface × 2,25)
+  TREES_PER_DAY: 4, ROCKS_PER_DAY: 3 };
 
 // 19/11 : souches. Un arbre abattu laisse sa souche : coupée, elle donne encore un peu de bois (puis l'arbre ne revient qu'à la
 // saison suivante) ; laissée, elle repousse au bout de 4 jours, petit à petit (jeune pousse → arbre en 3 jours).

@@ -2,6 +2,8 @@ import { houseSprite , blit } from './props.js';
 // Couche statique pré-rendue (sol texturé, rivages, clôtures, bâtiments).
 // Reconstruite uniquement au changement de saison. L'eau animée est dessinée à part.
 import { CFG } from '../config.js';
+import { bpos } from '../systems/placement.js';
+import { BUILD_Y0 } from '../data/buildings.js';
 import { ground, isFence, isPond, rng, isHedge, isFarmGap, isFarmFence, FARM_LOT } from '../world/map.js';
 import { drawPlankPile } from './west.js';
 import { shade, disc } from './pixel.js';
@@ -93,18 +95,20 @@ export function buildGround(season, built = {}, fixed = { house: true, grange: t
   for (let y = 0; y < CFG.H; y++) { const py = y * T; if (isFarmGap(0, y)) continue; R(0, py, T, T, '#7a7480'); R(0, py, 3, T, '#5a5560'); R(T - 3, py, 3, T, '#a8a2ae'); R(4, py + 3 + (y % 3) * 3, 8, 4, '#8f8a96'); R(4, py + 3 + (y % 3) * 3, 8, 1, '#c4bfca'); R(2, py + T - 2, T - 2, 2, '#4a4650'); }
   for (let y = 0; y < CFG.H; y++) for (let x = 0; x < CFG.W; x++) if (isFarmGap(x, y)) { R(x * T, y * T, T, T, '#d8b878'); R(x * T + 2, y * T + 5, 3, 2, '#c49a5c'); R(x * T + 9, y * T + 10, 3, 2, '#c49a5c'); }   // 19/11 : passages vers les fermes voisines
   // bordures de pierre le long des sorties élargies
-  for (const [x0, y0, x1, y1] of [[15, 33, 17, 35], [45, 17, 47, 19]]) { R(x0 * T - 2, y0 * T, 2, (y1 - y0 + 1) * T, '#8f887f'); R((x1 + 1) * T, y0 * T, 2, (y1 - y0 + 1) * T, '#8f887f'); if (y1 - y0 < 3) { R(x0 * T, y0 * T - 2, (x1 - x0 + 1) * T, 2, '#8f887f'); R(x0 * T, (y1 + 1) * T, (x1 - x0 + 1) * T, 2, '#8f887f'); } }
-  drawFieldStakes(R);
-  if (built.coop) drawCoop(R); else drawLot(g, R, 'coop');
-  if (built.pigsty) drawPigsty(R); else drawLot(g, R, 'pigsty');
-  if (built.barn) drawBarn(R); else drawLot(g, R, 'barn');
-  if (built.kennel) drawKennel(R); else drawLot(g, R, 'kennel');
+  for (const [x0, y0, x1, y1] of [[15, CFG.H - 3, 17, CFG.H - 1], [CFG.W - 3, Math.floor(CFG.H / 2) - 1, CFG.W - 1, Math.floor(CFG.H / 2) + 1]]) {   // 27/11 (lot 7) : ferme agrandie
+    R(x0 * T - 2, y0 * T, 2, (y1 - y0 + 1) * T, '#8f887f'); R((x1 + 1) * T, y0 * T, 2, (y1 - y0 + 1) * T, '#8f887f'); if (y1 - y0 < 3) { R(x0 * T, y0 * T - 2, (x1 - x0 + 1) * T, 2, '#8f887f'); R(x0 * T, (y1 + 1) * T, (x1 - x0 + 1) * T, 2, '#8f887f'); } }
+  // 27/11 (lot 7) : plus de champ ni d'emplacements imposés ; chaque bâtiment est dessiné là où le joueur l'a placé
+  // (les dessins gardent leurs coordonnées d'origine : on les décale)
+  for (const [id, draw] of [['coop', drawCoop], ['pigsty', drawPigsty], ['barn', drawBarn], ['kennel', drawKennel]]) {
+    const p = bpos(built, id); if (!p) continue; const dx = (p.x0 - BUILDINGS[id].x0) * T, dy = (p.y0 - BUILD_Y0) * T;
+    draw((x, y, w, h, c) => R(x + dx, y + dy, w, h, c));
+  }
   return c;
 }
 
 // Portail vers le quartier, en bas du chemin (tuile 16,35). La route du village part à l'est (47,5).
 function drawGate(R) {
-  const x = 16 * T, y = 35 * T;
+  const x = 16 * T, y = (CFG.H - 1) * T;   // 27/11 (lot 7) : en bas de la ferme agrandie
   R(x - 6, y - 14, 3, 30, '#5b3a22'); R(x + T + 3, y - 14, 3, 30, '#5b3a22');
   R(x - 8, y - 18, T + 16, 4, '#7a4f2e'); R(x - 8, y - 18, T + 16, 1, '#a8774a');
   R(x - 2, y - 13, T + 4, 9, '#e8c26a'); R(x - 2, y - 13, T + 4, 1, '#fff0b0'); R(x - 2, y - 5, T + 4, 1, '#a8781e');

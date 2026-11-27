@@ -29,7 +29,7 @@ test('25/11 : au max, Manu parle du livre ; la bibliothèque ouvre la cachette e
   assert.equal(S.inv.emerald, GOLD_LOOT.emerald); assert.ok(pickUpChest(g, c)); assert.equal(S.inv.chest_gold, 1); assert.ok(S.cachette.taken);
   assert.ok(ITEMS.chest_gold.p >= 1000, 'il se vend cher');
   // on peut aussi le garder : il se pose chez soi
-  S.scene = 'farm'; S.x = 10.5; S.y = 28.5; assert.ok(placeChest(g, 11, 28, 'chest_gold')); assert.ok(S.chests.at(-1).gold && S.chests.at(-1).color === 'or');
+  S.scene = 'farm'; S.x = 10.5; S.y = 30.5; assert.ok(placeChest(g, 11, 30, 'chest_gold')); assert.ok(S.chests.at(-1).gold && S.chests.at(-1).color === 'or');
 });
 test('25/11 : Manu a de nouvelles discussions au maximum d’amitié', async () => {
   assert.ok(CHEF.topics.filter(t => t.h === MANU_CACHE_HEARTS).length >= 2);

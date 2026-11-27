@@ -50,13 +50,14 @@ import { till, isTilled } from '../src/systems/farming.js';
 import { defaultState, migrate } from '../src/core/state.js';
 import { SHOPS } from '../src/data/shops.js';
 
-test('le champ n’est pas prêt au départ : il faut le bêcher à la pelle', () => {
+test('27/11 (lot 7, [17]) : on trace ses carrés en mode « labour » (glisser le doigt) ; plus de labour à la pelle', () => {
   assert.deepEqual(defaultState().tilled, {});
-  const { g, S, toasts } = makeGame({ state: { tilled: {}, inv: { hay_seed: 2 }, sel: 'hay_seed' } });
+  const { g, S, toasts } = makeGame({ state: { tilled: {}, inv: { hay_seed: 2 }, sel: 'hay_seed', tools: { hammer: 1, shovel: 1 } } });
   assert.equal(plant(g, 5, 9, 'hay_seed'), false);
-  assert.match(toasts().at(-1), /bêcher/);
-  S.sel = 'shovel';
-  assert.equal(farmAction(g, 5, 9), true);
+  assert.match(toasts().at(-1), /labourer/);
+  S.sel = 'shovel'; assert.equal(farmAction(g, 5, 9), false, 'la pelle seule ne laboure plus');
+  g.tillMode = true; for (const x of [5, 6, 7]) assert.equal(farmAction(g, x, 9), true, 'on glisse : plusieurs carrés');
+  assert.ok(isTilled(S, 6, 9) && isTilled(S, 7, 9)); g.tillMode = false;
   assert.equal(isTilled(S, 5, 9), true);
   assert.equal(till(g, 5, 0), false, 'pas sur la haie');
   assert.equal(plant(g, 5, 9, 'hay_seed'), true);

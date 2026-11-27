@@ -1,3 +1,4 @@
+import { bpos } from './placement.js';
 // Argent : vente, boutique, fabrication.
 import { ITEMS } from '../data/items.js';
 import { bump } from './stats.js';
@@ -89,6 +90,7 @@ export function canBuild(S, id) {
   const b = BUILDINGS[id];
   if (!b) return { ok: false, why: 'unknown' };
   if (S.built && S.built[id]) return { ok: false, why: 'built' };
+  if (S.toPlace) return { ok: false, why: 'placing' };   // 27/11 (lot 7) : un bâtiment attend déjà sa place
   if (S.money < b.cost.money) return { ok: false, why: 'money' };
   if (!has(S, 'wood', b.cost.wood)) return { ok: false, why: 'wood' };
   if (!has(S, 'stone', b.cost.stone)) return { ok: false, why: 'stone' };
@@ -99,8 +101,8 @@ export function build(g, id) {
   if (!r.ok) { g.bus.emit('sfx', 'denied'); return false; }
   const b = BUILDINGS[id];
   S.money -= b.cost.money; add(g, 'wood', -b.cost.wood); add(g, 'stone', -b.cost.stone);
-  S.built = { ...S.built, [id]: true };
-  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', `${b.n} construit ! ${b.i}`); g.bus.emit('built', id);
+  S.toPlace = id;   // 27/11 (lot 7) : on choisit ensuite sa place sur la ferme (placement.js)
+  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', `${b.i} Harry prépare ${b.un}. Va sur ta ferme et regarde l'endroit voulu (la porte devant toi), puis appuie sur ✋.`);
   return true;
 }
 export const homeCount = (S, home) => S.animals.filter(a => ANIMALS[a.type] && ANIMALS[a.type].home === home).length;
@@ -139,8 +141,8 @@ export function buyAnimal(g, type) {
   if (!canBuyAnimal(g.S, type).ok) { g.bus.emit('sfx', 'denied'); return false; }
   g.S.money -= def.buy;
   g.bus.emit('sfx', 'buy');
-  const bx = def.home ? (BUILDINGS[def.home].x0 + BUILDINGS[def.home].x1) / 2 + .5 : 8;
-  g.S.animals.push({ id: 'a' + g.now() + (g.rnd() * 1e6 | 0), type, x: bx, y: def.home ? 9.5 : 6.5, fed: false, petted: false, love: 0, produced: false });
+  const hp = def.home && bpos(g.S.built, def.home), bx = hp ? (hp.x0 + hp.x1) / 2 + .5 : 8;   // 27/11 (lot 7) : devant son bâtiment, là où il a été placé
+  g.S.animals.push({ id: 'a' + g.now() + (g.rnd() * 1e6 | 0), type, x: bx, y: hp ? hp.y1 + 2 : 6.5, fed: false, petted: false, love: 0, produced: false });
   return true;
 }
 

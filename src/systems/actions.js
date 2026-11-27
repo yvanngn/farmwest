@@ -1,6 +1,8 @@
 import { coopDeposit } from './coopjob.js';
 import { raoulTalk } from './raoul.js';
 import { counterClosed } from './counters.js';
+import { bpos, placeBuilding } from './placement.js';
+import { freeToBuild } from '../world/map.js';
 import { museumAct } from './museum.js';
 import { feedAnimal, zooOpen, ZOO_LEVEL } from './zoo.js';
 import { repairOven } from './resto.js';
@@ -75,7 +77,7 @@ export function smartTool(g, tx, ty) {
   if (holdsItem) return S.sel;
   const p = S.plots[key(tx, ty)];
   if (p && isRipe(p, g.now())) return own(S, 'sickle');
-  if (canTill(S, tx, ty) && !isTilled(S, tx, ty) && hasTool(S, 'shovel') && S.sel === 'shovel' || isPlot(tx, ty) && !isTilled(S, tx, ty) && hasTool(S, 'shovel') && (holdsItem && ITEMS[S.sel] && ITEMS[S.sel].seed || S.sel === 'shovel' || S.sel === 'hand')) return 'shovel';
+  // 27/11 (lot 7, [17]) : plus de labour à la pelle (mode « labour » au doigt)
   return S.sel === 'sword' || S.sel === 'axe' || S.sel === 'pick' || S.sel === 'shovel' ? 'hand' : S.sel;
 }
 
@@ -140,6 +142,7 @@ export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', '
 // 25/11 : chez un voisin, l'action se joue sur SA ferme (farmview.js : withView)
 export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
 function actHere(g, tx, ty) {
+  if (g.S.toPlace && (g.S.scene || 'farm') === 'farm' && !g.inView) return placeBuilding(g, tx, ty, (x, y) => freeToBuild(g.S, x, y)) ? 'placed' : 'blocked';   // 27/11 (lot 7) : mode placement
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
   { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty) || coopDeposit(g, tx, ty); if (m) return m; }   // 25/11 : chantier du poulailler   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
@@ -157,6 +160,9 @@ function actHere(g, tx, ty) {
 }
 function act0(g, tx, ty) {
   const S = g.S, sc = S.scene || 'farm';
+  if (sc === 'farm' && !g.inView) {   // 27/11 (lot 7) : bâtiments placés par le joueur : leur porte
+    for (const id in BUILDINGS) { const p = bpos(S.built, id); if (p && p.door && p.door.x === tx && p.door.y === ty) { enterScene(g, id, BUILDINGS[id].inSpawn || { x: 4.5, y: 5.4 }); g.bus.emit('sfx', 'door'); return 'door'; } }
+  }
   // un habitant : objet en main = cadeau, sinon discussion
   const npc = findNPCAt(g, tx, ty);
   if (npc) {
@@ -203,6 +209,7 @@ function act0(g, tx, ty) {
   if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Le chemin de la plage est barré pour l’instant.'); return 'locked'; }
   if (d && HOME_OWNER[d.to] && !canEnterHome(S, HOME_OWNER[d.to])) return knock(g, HOME_OWNER[d.to]);
   if (d && d.to === 'house' && isRepaired(S, 'house2')) { enterScene(g, 'maison', { x: 7.5, y: 9.4 }); return 'door'; }   // 18/11 : la cabane agrandie
+  if (d && d.to === 'farm' && BUILDINGS[sc] && bpos(S.built, sc)) { const p = bpos(S.built, sc); enterScene(g, 'farm', { x: p.door.x + .5, y: p.door.y + 1.9 }); return 'door'; }   // 27/11 (lot 7) : on ressort devant le bâtiment, là où il a été placé
   if (d && !(sc === 'farm' && BUILDINGS[d.to] && !(S.built && S.built[d.to]))) { enterScene(g, d.to, d.spawn); return 'door'; }
   if (sc === 'grange') { const r = grangeAction(g, tx, ty); if (r !== 'none') return r; }
   if (sc === 'town' && tileAt('town', tx, ty) === 'P') return buildVeto(g);   // 25/11 : terrain du cabinet vétérinaire

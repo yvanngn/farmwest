@@ -72,7 +72,7 @@ import { LAYOUTS } from '../src/world/scenes.js';
 test('chiens : il faut un chenil, puis ils vivent en liberté', () => {
   const { g, S } = makeGame({ state: { money: 1e5, inv: { wood: 99, stone: 99 }, animals: [], built: { coop: false, pigsty: false, kennel: false, barn: false } } });
   assert.equal(canBuyAnimal(S, 'dog').why, 'home');
-  assert.equal(build(g, 'kennel'), true);
+  assert.equal(build(g, 'kennel'), true); S.built.kennel = { x: 30, y: 10 };   // 27/11 (lot 7) : placé sur la ferme
   assert.equal(buyAnimal(g, 'dog'), true);
   assert.equal(S.animals[0].type, 'dog');
 });
@@ -158,10 +158,10 @@ test('23/11 : plus d’accueil de Myst devant la cabane (le Maire accueille à l
   assert.equal(MYST.look.tall && MYST.look.coat, true, 'grand, long manteau');
 });
 test('lot 8 : plus de gare dans la ferme (falaise sur tout le bord ouest) ; plus de villa en ville (le Maire vit au ranch)', () => {
-  for (let y = 0; y < 36; y++) assert.ok(!isStation(2, y) && !isPlatform(1, y));
+  for (let y = 0; y < 54; y++) assert.ok(!isStation(2, y) && !isPlatform(1, y));   // 27/11 (lot 7) : ferme 72 × 54
   assert.equal(isSolid({ scene: 'farm' }, 0, 20), true, 'la falaise');
-  for (let y = 0; y < 36; y++) assert.equal(isCliff(0, y), y < 17 || y > 19, '20/11 : passage vers la ferme de l’Ouest, au milieu');
-  for (let x = 3; x <= 16; x++) assert.equal(ground(x, 20), 'path');
+  for (let y = 0; y < 54; y++) assert.equal(isCliff(0, y), y < 26 || y > 28, '20/11 : passage vers la ferme de l’Ouest, au milieu');
+  for (let x = 5; x <= 16; x++) assert.equal(ground(x, 33), 'path');
   assert.ok(!LAY.town.some(r => r.includes('W')), 'villa effacée');
 });
 
@@ -178,7 +178,7 @@ import { LUNA, FRANCK } from '../src/data/npcs.js';
 
 test('Farmwest : ferme → rond-point → zone résidentielle, où habitent Luna et Franck', () => {
   const { g, S } = start({ minute: 600 });
-  assert.equal(act(g, 16, 35), 'door'); assert.equal(S.scene, 'place', '19/11 : la place du panneau, au sud de la ferme');
+  assert.equal(act(g, 16, 53), 'door'); assert.equal(S.scene, 'place', '19/11 : la place du panneau, au sud de la ferme');
   assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'rondpoint');
   assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'quartier', 'la zone résidentielle, au sud de la fontaine');
   assert.equal(act(g, 22, 0), 'door'); assert.equal(S.scene, 'rondpoint'); S.scene = 'quartier';
@@ -193,14 +193,14 @@ test('Farmwest : ferme → rond-point → zone résidentielle, où habitent Luna
 
 test('Farmwest 2d : la route de l’est mène à la forêt ; le centre-ville est à l’ouest du rond-point', () => {
   const { g, S } = start({ flags: { foretTree: true } });   // 19/11 : la forêt est à l'est de la ferme principale
-  for (let x = 2; x <= 46; x++) assert.equal(ground(x, 18), 'path', '20/11 : au milieu');
-  assert.equal(act(g, 47, 18), 'door'); assert.equal(S.scene, 'foret');
+  for (let x = 2; x <= 70; x++) assert.equal(ground(x, 27), 'path', '20/11 : au milieu');
+  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'foret');
   assert.ok(SCENES.town.doors.some(d => d.x === SCENES.town.W - 1 && d.to === 'route_ville'), 'à l’est du centre-ville : la route vers le rond-point');
   assert.ok(SCENES.rondpoint.doors.some(d => d.x === 0 && d.to === 'route_ville') && SCENES.route_ville.doors.some(d => d.to === 'town'));
 });
 
 test('20/11 : la route de l’est (vers la forêt) va jusqu’au bord, au milieu ; plus de chemin qui ne mène à rien en haut', () => {
-  assert.equal(ground(47, 18), 'path'); assert.notEqual(ground(46, 5), 'path');
+  assert.equal(ground(71, 27), 'path'); assert.notEqual(ground(70, 5), 'path');   // 27/11 : ferme 72 × 54
 });
 
 test('champignons : sans couteau, le héros préfère ne pas les cueillir à la main', async () => {
@@ -236,7 +236,7 @@ test('mode test : outils, caverne, vitesse ; plage ouverte, pas de canne sinon',
 
 test('Farmwest lot 2 : rond-point, ranch du Maire et port reliés', () => {
   const { g, S } = start({ minute: 600 });
-  act(g, 16, 35); act(g, 12, 17); assert.equal(S.scene, 'rondpoint');
+  act(g, 16, 53); act(g, 12, 17); assert.equal(S.scene, 'rondpoint');
   assert.ok(isSolid(S, 12, 8), 'la fontaine au centre');
   assert.equal(act(g, 0, 8), 'door'); assert.equal(S.scene, 'route_ville');
   S.scene = 'rondpoint'; assert.ok(!SCENES.rondpoint.doors.some(d => d.to === 'ranch'), '20/11 : plus de ranch à l’est du rond-point');

@@ -148,7 +148,7 @@ export const MYST = {
   look: { planche: 'myst_v3', folk: 'myst', body: 'h', bottom: 'pant', skin: '#dcdcd6', hair: 2, hairC: '#1c1a20', shirt: '#1d1b22', pants: '#141218', shoes: '#2a2228', tall: true, coat: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: null, mystic: true,
   // trajet du quartier jusqu'à la cabane : du portail sud de la ferme, on remonte le grand chemin
-  route: [{ x: 16.5, y: 34.4 }, { x: 16.5, y: 20.6 }, { x: 3.6, y: 20.6 }],   // de la gare au quartier par le grand chemin
+  route: [{ x: 16.5, y: 52.4 }, { x: 16.5, y: 27.6 }, { x: 3.6, y: 27.6 }],   // 27/11 : ferme 72 × 54   // de la gare au quartier par le grand chemin
   outScene: 'quartier', night: { from: 1140, to: 1380, at: { x: 6.5, y: 28.4 } },   // sort le soir devant chez lui (💡 19h-23h)
   // 25/11 (décrit par l'utilisateur) : renfermé, timide, peu sûr de lui ; semble avoir été abandonné petit (on l'entend en parler) ;
   // cherche du travail mais son comportement effraie les patrons ; aime les animaux ; finira par ouvrir le vétérinaire (src/systems/veto.js).

@@ -4,7 +4,7 @@ export const CFG = {
   TABLE: 'ferme_',           // préfixe des tables (base du serveur de jeu)
   WORLD: 'monde-principal',  // salon multijoueur par défaut (sinon : l'id de la partie)
   T: 16,                     // taille d'une tuile (px)
-  W: 48, H: 36,              // taille de la carte (tuiles)
+  W: 72, H: 54,              // taille de la carte (tuiles) — 27/11 (lot 7 du patch 0.3.0) : fermes 1,5 × plus larges et plus hautes (avant 48 × 36)
   AUTOSAVE_MS: 30000,        // sauvegarde auto
   NET_MS: 100,               // 10 envois réseau / s max
   MS_PER_MIN: 780,           // 19/11 : un peu plus rapide (1 min de jeu = 0,78 s ; une journée ≈ 15 min)

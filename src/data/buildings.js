@@ -1,10 +1,12 @@
-// Bâtiments vendus par le charpentier. Ils se construisent sur leur emplacement, au nord de l'enclos.
+// Bâtiments vendus par le charpentier. 27/11 (lot 7 du patch 0.3.0, choix de l'utilisateur) : plus d'emplacement imposé : on les
+// place soi-même sur sa ferme (mode placement), construits avec le menuisier contre du bois et de la pierre (💡 quantités).
+// x0..x1 = largeur (et emplacement d'origine, pour les anciennes parties) ; 2 rangées de haut ; la porte au milieu du bas.
 // x0..x1 = colonnes occupées (lignes 6 et 7). Chaque bâtiment a un intérieur avec sa mangeoire.
 export const BUILDINGS = {
-  coop: { n: 'Poulailler', un: 'un poulailler', plein: 'Poulailler complet', i: '🐔', x0: 23, x1: 25, cost: { money: 3000, wood: 40, stone: 10 }, cap: 8, for: 'poules et lapins', door: true },
-  pigsty: { n: 'Porcherie', un: 'une porcherie', plein: 'Porcherie complète', i: '🐷', x0: 19, x1: 21, cost: { money: 5000, wood: 60, stone: 20 }, cap: 6, for: 'cochons', door: true },
-  kennel: { n: 'Chenil', un: 'un chenil', plein: 'Chenil complet', i: '🐕', x0: 31, x1: 32, cost: { money: 2000, wood: 30, stone: 10 }, cap: 3, for: 'chiens' },
-  barn: { n: 'Bergerie', un: 'une bergerie', plein: 'Bergerie complète', i: '🐑', x0: 27, x1: 30, cost: { money: 8000, wood: 80, stone: 30 }, cap: 6, for: 'moutons', door: true }
+  coop: { n: 'Poulailler', un: 'un poulailler', plein: 'Poulailler complet', i: '🐔', x0: 23, x1: 25, cost: { money: 0, wood: 80, stone: 40 }, inSpawn: { x: 4.5, y: 5.4 }, cap: 8, for: 'poules et lapins', door: true },
+  pigsty: { n: 'Porcherie', un: 'une porcherie', plein: 'Porcherie complète', i: '🐷', x0: 19, x1: 21, cost: { money: 0, wood: 120, stone: 60 }, inSpawn: { x: 5.5, y: 5.4 }, cap: 6, for: 'cochons', door: true },
+  kennel: { n: 'Chenil', un: 'un chenil', plein: 'Chenil complet', i: '🐕', x0: 31, x1: 32, cost: { money: 0, wood: 60, stone: 30 }, cap: 3, for: 'chiens' },
+  barn: { n: 'Bergerie', un: 'une bergerie', plein: 'Bergerie complète', i: '🐑', x0: 27, x1: 30, cost: { money: 0, wood: 160, stone: 80 }, inSpawn: { x: 5.5, y: 6.4 }, cap: 6, for: 'moutons', door: true }
 };
 export const BUILD_Y0 = 6, BUILD_Y1 = 7;
 
