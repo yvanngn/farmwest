@@ -87,7 +87,7 @@ export function scatter(g, id, n, x, y) {
   const born = g.now();
   for (let i = 0; i < n; i++) {
     const [a, b] = spots[Math.floor(g.rnd() * spots.length) % spots.length];
-    const same = S.drops.find(d => d.scene === sc && d.x === a && d.y === b && d.id === id);
+    const same = S.drops.find(d => d.scene === sc && d.x === a && d.y === b && d.id === id && !d.nid);   // (déjà annoncé aux autres joueurs : on n'y touche plus)
     if (same) { same.n++; same.born = born; same.fx = x; same.fy = y; }
     else S.drops.push({ scene: sc, x: a, y: b, id, n: 1, fx: x, fy: y, born });
   }
@@ -106,6 +106,7 @@ export function pickSound(id) {
 export function pickDrops(g, x, y) {
   const S = g.S, left = [];
   for (const d of dropsAt(S, x, y)) {
+    if (d.nid && g.netOn) continue;   // 27/11 (lot 5) : à plusieurs, un objet partagé se réclame au serveur (netdrops.js)
     if (d.born && g.now() - d.born < SCATTER_MS) continue;   // encore en l'air
     const k = Math.min(d.n, room(S, d.id));
     if (k > 0) { add(g, d.id, k); d.n -= k; g.bus.emit('sfx', pickSound(d.id)); g.bus.emit('pop', { t: `+${k} ${ITEMS[d.id] ? ITEMS[d.id].i : ''}`, x, y }); }

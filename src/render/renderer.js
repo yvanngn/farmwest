@@ -171,6 +171,10 @@ import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
 import { raoulHere } from '../systems/raoul.js';
 import { HORSES, horseAt } from '../systems/horses.js';
+import { netDropsIn } from '../systems/netdrops.js';
+import { swingP } from '../net/multiplayer.js';
+// 27/11 (lot 5, [1]) : en courant, le corps rebondit d'un pixel aux temps forts du pas (course plus marquée)
+const runBob = (run, f) => run && f && (f % 4 === 2 || f % 4 === 3) ? 1 : 0;
 import { drawHorse } from './west.js';
 import { RAOUL_LOOK, RAOUL_AT } from '../data/raoul.js';
 import { harryOnSite, coopSite } from '../systems/coopjob.js';
@@ -608,7 +612,7 @@ let swing = null;
       ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x + 3, y + 12, 10, 2);
       ctx.save(); ctx.translate(x + 8, y + 10 + b); ctx.rotate(-.6); ctx.fillStyle = '#5a3a22'; ctx.fillRect(-1, 2, 2, 4); ctx.fillStyle = '#e8c26a'; ctx.fillRect(-3, 1, 6, 1); ctx.fillStyle = '#d6dbe0'; ctx.fillRect(-1, -11, 2, 12); ctx.fillStyle = '#fff'; ctx.fillRect(-1, -11, 1, 11); ctx.restore();
     } });
-    for (const d of S.drops || []) if (d.scene === scene) list.push({ z: d.y + .4, d: () => {
+    for (const d of [...(S.drops || []).filter(d => d.scene === scene && !d.pending), ...netDropsIn(g, scene).filter(d => !d.pending)]) list.push({ z: d.y + .4, d: () => {   // 27/11 (lot 5) : avec les objets posés par les autres joueurs
       const it = ITEMS[d.id], age = d.born ? g.now() - d.born : 1e9;
       // vol en cloche depuis l'objet cassé, puis petit rebond au sol
       const k = Math.min(1, age / SCATTER_MS), fly = k < 1, ox = fly ? (d.fx + (d.x - d.fx) * k) : d.x, oy = fly ? (d.fy + (d.y - d.fy) * k) : d.y;
@@ -743,12 +747,19 @@ let swing = null;
         ctx.fillStyle = '#2a1a0a'; ctx.fillText(b.t, bx + 4, by + 8, 112); } }); };
       for (const id in g.others) { const o = g.others[id]; if ((o.scene || 'farm') === scene) bub(o.bubble, o.x * T, o.y * T - 30); }
       bub(g.selfBubble, S.x * T, S.y * T - 30); }
-    for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => { drawChar(ctx, Math.round(o.x * T - 6), Math.round(o.y * T - 19), o.look, o.dir, o.f, now + 777); label(o.name, o.x * T, o.y * T - 25); } }); }
+    // 27/11 (lot 5, [1]) : les autres joueurs comme soi : plus de nom au-dessus de la tête ; course (rebond) ; leurs gestes
+    for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => {
+      const P = { x: o.x, y: o.y, dir: o.dir || 0, look: o.look }, sp = swingP(o, Date.now()), ox = Math.round(o.x * T - 6), oy = Math.round(o.y * T - 19) - runBob(o.run, o.f);
+      const art = sp != null && (o.swing.tool === 'pick' || o.swing.tool === 'axe') && heroToolSheet(o.look, o.swing.tool);
+      if (art) { drawHeroPick(ctx, ox, oy, o.look, P.dir, sp, o.swing.tool); return; }
+      if (sp != null && P.dir === 1) drawSwing(ctx, P, o.swing.tool, sp);
+      drawChar(ctx, ox, oy, o.look, o.dir, o.f, now + 777, sp != null);
+      if (sp != null && P.dir !== 1) drawSwing(ctx, P, o.swing.tool, sp); } }); }
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {   // pendant la diligence (et l'arrivée en train), le héros est dedans
       const pickArt = swing && (swing.tool === 'pick' || swing.tool === 'axe') && heroToolSheet(S.look, swing.tool);   // 19/11 : coup de pioche dessiné (planche fournie)
       if (pickArt) { if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawHeroPick(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19), S.look, S.dir, swing.p, swing.tool); } else {
       if (swing && S.dir === 1) drawSwing(ctx, S, swing.tool, swing.p);
-      if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19), S.look, S.dir, g.player.walkFrame, now, !!swing); }
+      if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - runBob(g.player.running, g.player.walkFrame), S.look, S.dir, g.player.walkFrame, now, !!swing); }
       { // 20/11 : énergie et vie au-dessus du héros dès qu'elles passent à l'orange (≤ 50 %), à hauteur de la tête (selon la planche)
         const re = Math.max(0, S.energy / S.maxE), rh = Math.max(0, S.hp) / S.maxHp, showE = document.body.dataset.nrj === 'tete' || re <= .5, showH = rh <= .5;
         if (showE || showH) {

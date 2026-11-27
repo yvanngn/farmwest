@@ -7,6 +7,7 @@ import { setBubble, cleanChat } from '../ui/emotes.js';
 import { onDuel } from '../systems/duel.js';
 import { receiveFarm, receiveFarmEdit, snapshotDue, versionWarnings, sceneTag, sceneHome } from '../systems/farmview.js';
 import { VERSION } from '../version.js';
+import { shareDrops, onNetDrop, onDropTaken, onClaimed, netPickAt } from '../systems/netdrops.js';
 export const VERSION_TAG = `${VERSION.major}.${VERSION.minor}.${VERSION.patch}`;
 
 export const STALE_MS = 15000;
@@ -23,9 +24,14 @@ export const sceneOut = (scene, lot) => sceneTag(scene, lot);
 export const sceneIn = (s, myLot) => sceneHome(s || 'farm', myLot || 0);
 export function applyPos(others, p, now, myLot = 0) {
   const o = others[p.id] || (others[p.id] = { x: p.x, y: p.y, look: null, name: '…' });
-  o.tx = p.x; o.ty = p.y; o.dir = p.d; o.f = p.f; o.ts = now; o.scene = sceneIn(p.s, myLot);
+  const sc = sceneIn(p.s, myLot);
+  if (o.scene !== sc) { o.x = p.x; o.y = p.y; }   // 27/11 (lot 5, [1]) : il entre dans une zone : on le place directement, sans glissade depuis son ancienne place
+  o.tx = p.x; o.ty = p.y; o.dir = p.d; o.f = p.f; o.ts = now; o.scene = sc; o.run = !!p.r;   // 27/11 : il court
+  if (p.w) o.swing = { tool: String(p.w), t0: now };   // 27/11 (lot 5, [1]) : son geste (pioche, hache, arrosoir, couteau…)
   return o;
 }
+// Avancement (0 → 1) du geste d'un autre joueur, ou null quand il est fini. 27/11 (lot 5).
+export const SWING_MS = { axe: 585, pick: 585 }, swingP = (o, now) => { if (!o.swing) return null; const p = (now - o.swing.t0) / (SWING_MS[o.swing.tool] || 360); if (p >= 1) { o.swing = null; return null; } return Math.max(0, p); };
 
 export function applyPresence(others, state, selfId, now) {
   for (const id in state) {
@@ -46,19 +52,24 @@ export function lerpOthers(others, dt) {
   for (const id in others) { const o = others[id]; if (o.tx == null) continue; o.x += (o.tx - o.x) * k; o.y += (o.ty - o.y) * k; }
 }
 
-export const posMessage = (S, frame) => [S.x.toFixed(2), S.y.toFixed(2), S.dir, frame, sceneOut(S.scene, S.farmLot)].join();
+export const posMessage = (S, frame, run = 0) => [S.x.toFixed(2), S.y.toFixed(2), S.dir, frame, sceneOut(S.scene, S.farmLot), run ? 1 : 0].join();
 
 // --- Connexion (25/11 : salon de la partie sur le serveur de jeu ; avant : Supabase Realtime) ---
 export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
+  let pendingSwing = null;   // 27/11 (lot 5) : geste à envoyer avec la prochaine position
   let on = false, snapSt = {}, seenV = {}, last = 0, lastSent = '', lastPosT = 0, lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
   const meta = () => ({ name: g.S.name, look: g.S.look, farmLot: g.S.farmLot ?? null, v: VERSION_TAG, rock: bigRock(g.S).hits });   // 25/11 : ferme pas encore choisie = null ; version du jeu   // chaque joueur annonce son emplacement de ferme
   return {
     join() {
       if (!api || on) return;
       on = true;
+      g.netOn = true; g.bus.on('swing', t => { pendingSwing = t; });   // 27/11 (lot 5) : mes gestes partent avec ma position
+      if (api.on) api.on('claimed', m => onClaimed(g, m.id, !!m.ok));   // 27/11 (lot 5) : objets au sol : réponse du serveur
       api.on('bc', ({ ev, p }) => {
         if (!p) return;
         if (ev === 'pos') applyPos(g.others, p, Date.now(), g.S.farmLot || 0);
+        else if (ev === 'drop') onNetDrop(g, p, sceneIn(p.s, g.S.farmLot || 0));   // 27/11 (lot 5) : un objet posé au sol par un autre joueur
+        else if (ev === 'dropTaken') onDropTaken(g, p.id);
         else if (ev === 'battle') noteBattle(g, p.id, p.st);   // lot 30c : combats des autres joueurs
         else if (ev === 'battleJoin') { if (p.host === uid) onJoin(g, p); }
         else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
@@ -80,8 +91,9 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
     tick(now) {
       if (!on || now - last < CFG.NET_MS) return;
       last = now;
-      const S = g.S, msg = posMessage(S, g.player.walkFrame);
-      if (posDue(msg, lastSent, now, lastPosT)) { lastSent = msg; lastPosT = now; api.bc('pos', { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot) }); }
+      const S = g.S, run = g.player.running ? 1 : 0, msg = posMessage(S, g.player.walkFrame, run);
+      if (pendingSwing || posDue(msg, lastSent, now, lastPosT)) { lastSent = msg; lastPosT = now; api.bc('pos', { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot), r: run, ...(pendingSwing ? { w: pendingSwing } : {}) }); pendingSwing = null; }
+      shareDrops(g, uid, (ev, p) => api.bc(ev, p), sc => sceneOut(sc, S.farmLot));   // 27/11 (lot 5) : mes objets au sol, visibles par tous
       const h = bigRock(S).hits; if (h !== lastRock && now - lastRockT > 2000) { lastRock = h; lastRockT = now; api.bc('rock', { id: uid, h }); }   // ≤ 1 envoi / 2 s, seulement si ça change
       const st = battleState(g);   // lot 30c : l'hôte d'un combat le diffuse (4 fois par seconde au plus), et encore 2 s après la fin
       if (st) btTail = { st, until: now + 2000 }; else if (btTail && now > btTail.until) btTail = null;
@@ -90,6 +102,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
       pruneStale(g.others, Date.now());
     },
     send(event, payload) { if (on) api.bc(event, payload); },   // lot 30c
+    pick(tx, ty) { if (on && api.claim) return netPickAt(g, tx, ty, id => api.claim(id)); return 0; },   // 27/11 (lot 5) : ramasser un objet partagé (le serveur tranche)
     get online() { return on && api.connected; }
   };
 }

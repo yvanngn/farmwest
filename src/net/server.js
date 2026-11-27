@@ -48,6 +48,7 @@ export function createApi(url, { WS = globalThis.WebSocket, timeout = 8000 } = {
     joinRoom(game, meta) { room = game; lastMeta = meta; send({ t: 'room', game, meta }); },
     meta(meta) { lastMeta = meta; send({ t: 'meta', meta }); },
     bc(ev, p) { send({ t: 'bc', ev, p }); },
+    claim(id) { send({ t: 'claim', id }); },   // 27/11 (lot 5) : ramasser un objet au sol partagé (réponse : « claimed »)
     on(t, f) { (handlers[t] ||= []).push(f); },
     close() { room = null; const s = ws; ws = null; ready = null; if (s) { s.onclose = null; s.close(); } },
     get connected() { return !!ws; }

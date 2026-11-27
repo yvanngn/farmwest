@@ -425,6 +425,7 @@ function frame(now) {
     // objets au sol : ramassés en passant ; sac plein → proposer un échange (une fois par case)
     { const S = g.S, tx = Math.floor(S.x), ty = Math.floor(S.y - .2), here = tx + ',' + ty;
       if (dropsAt(S, tx, ty).length && g.dropAsked !== here && !dialog.isOpen) {
+        if (mp && mp.pick) mp.pick(tx, ty);   // 27/11 (lot 5) : objets partagés : le premier qui les ramasse les a (le serveur tranche)
         const left = pickDrops(g, tx, ty);
         if (left.length) {
           g.dropAsked = here; const d = left[0], st = stackSize(S), ids = Object.keys(S.inv).filter(k => k !== d.id && ITEMS[k]);

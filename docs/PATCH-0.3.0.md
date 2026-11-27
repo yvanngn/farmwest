@@ -50,7 +50,7 @@ Règles pour chaque lot :
 - [6] ⏳ Appliquer les choix de l'utilisateur sur les comptoirs vides et les habitants sans travail (inventaire du lot 0) — reporté, l'utilisateur répondra plus tard. En attendant, les comptoirs sans vendeur suivent les mêmes horaires et restent utilisables.
 - [13] Les chevaux des ranchs se déplacent naturellement (marche, arrêt pour brouter, demi-tour, jamais dans une clôture).
 
-## Lot 5 — Multijoueur : voir les autres comme soi ☐
+## Lot 5 — Multijoueur : voir les autres comme soi ☑ (27/11, v0.2.43 — ⚠️ serveur à redémarrer)
 - [1] Ne plus afficher le nom de l'autre joueur au-dessus de sa tête.
 - [1] Animation de course (pour soi et pour les autres) : cycle de marche plus rapide et plus marqué quand on court.
 - [1] L'autre joueur qui entre dans une zone apparaît à sa place (pas de glissade depuis son ancienne position) : quand la zone change, on place directement, sans lissage.
