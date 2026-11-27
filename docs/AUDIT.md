@@ -1,35 +1,30 @@
-# Audit de Farmwest — 25/11/2026 (après les corrections, v0.1.149)
+# Audit de Farmwest — 27/11/2026 (lots 7 à 9 du patch 0.3.0, v0.2.47)
 
-Tests : 339 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, 49 zones, 0 erreur JavaScript). Simulation : `node tools/simulate.mjs 120 12345` (3 profils).
+Tests : 443 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, **81 zones**, 0 erreur JavaScript : seul le WebSocket local manque, sans serveur). Simulation : `node tools/simulate.mjs 120 12345` → joueur moyen **niveau 10 au jour 84**, niveau 11 à la fin, 28 567 $ (docs/SIMULATION.md).
 
-## 1. Fait le 25/11
-- **Bug** : une scène inconnue (ancienne sauvegarde, essai) figeait le jeu (`SCENES[scene].outdoor`) → retour à la ferme (renderer.js).
-- `tools/audit.cjs` visite maintenant **toutes les zones du jeu** (liste tirée de `SCENES`), plus de zone supprimée.
-- **Simulation** : l'étal façon Hay Day est décrit tel qu'il est (le prix ne décide que du délai) ; ventes à l'étal et reventes aux marchands comptées à part.
-- **Courbe d'XP** : niveau 10 à 6 300 XP → atteint au **jour 101** (joueur moyen), contre le jour 33 avant.
-- **Multijoueur** : ferme tirée au hasard parmi les libres. **Nom** : Cloud Jimny / Cloudy Jimny.
-- **Myst** : traits et répliques 🆕 (timide, abandonné petit, cherche du travail, aime les animaux) ; **terrain réservé** au centre-ville et **quête « Le cabinet de Myst »** à 5 cœurs (construction au marteau, bâtiment « VÉTÉRINAIRE »).
-- **Saloon Baloon** refait (image Gemini, réduite à la taille du jeu, nom dans l'image).
-- MANUEL, COMPLETION, HANDOFF remis à jour.
-- **Fontaine** refaite (image Gemini) et jets d'eau animés recalés.
-- **Genre du héros** : accord aussi dans les choix de réponse, les étapes de quêtes et les rêves ; textes corrigés (ramené(e), reposé(e), emmené(e), visiteur/visiteuse, trésorier/trésorière, bâtisseur/bâtisseuse, Hailey « obligée »).
-- **Black jack** : 5 parties par jour avec Franck. **Sucre de Jade** : 1 par jour. **Cabinet vétérinaire** : 1 200 bois + 600 pierres.
-- Dialogues corrigés par l'utilisateur appliqués et validés ; `docs/DIALOGUES_NOUVELLES.md` ne contient que les 🆕.
+## 1. Corrigé pendant cet audit (27/11)
+- **Toutes les boutiques plantaient** (marché, Michou, saloon, boulangerie… : « x is not defined ») depuis la v0.2.44 : un commentaire avalait `const x = it(k)` dans `shopGrid` (et le `if` de `patternGrid`). Corrigé.
+- **Pastilles « nouveau » figées** depuis la v0.2.46 (lot 7) : le même genre de commentaire avalait la mise à jour des pastilles dans `syncDots`. Corrigé.
+- `tools/audit.cjs` ouvrait encore le magasin d'amélioration (supprimé) et s'arrêtait : remplacé par magasin général, troll et saloon.
+- ⚠️ **Règle** : ne jamais écrire de code après un commentaire `//` sur la même ligne (3 fois en 2 jours). Un scan simple (commentaire suivi de code) est à lancer avant chaque commit.
 
 ## 2. Bugs et défauts restants
-- **Épée introuvable** : elle n'est donnée qu'à l'ouverture de la caverne (`openWild`), qui est fermée (`CAVE_OPEN`). Dans le dédale profond, on se bat à mains nues.
-- **Carte de la région** (image) : la fête foraine y est encore dessinée **au sud** du ranch, alors que le jeu la relie à l'est. À redessiner (voir § 6) ; `regionPos.parc` à recaler ensuite.
+- **Carte de la région** (image) : la fête foraine y est encore au sud du ranch ; la **grande forêt** y est placée à la main (💡 au-dessus de la forêt).
+- **Chez un voisin**, sa maison s'affiche avec le plan de départ (sans ses pièces ajoutées) : les niveaux de maison ne sont pas encore envoyés aux autres joueurs.
+- **Pièces de la maison vides** : pas encore de meubles à poser (étage et cave compris).
+- La **caverne sombre** garde ses salles carrées : elle sera refaite au lot 10 (salles ×20).
 
 ## 3. Incohérences restantes
-- `UPGRADABLE` (data/tools.js) et le « magasin d'amélioration » existent encore alors que les paliers d'outils ont été remplacés par les compétences : à clarifier (que vend ce magasin ?).
+- `UPGRADABLE` (data/tools.js) existe encore alors que le magasin d'amélioration a disparu.
 - `src/systems/etal.js` parle encore de la décharge (supprimée).
-- Manuel : la cabane agrandie ne change que l'intérieur.
+- Le grand arbre de la forêt et celui de la grande forêt demandent la même hache : le second pourrait demander plus (💡).
 
 ## 4. Trous dans le jeu (❓ du carnet)
-- Ghostbuster : objet pour parler à l'esprit. Caverne : quête d'ouverture (et l'épée avec). Diligence au niveau 10. Quête du magasin d'Ed. Enquête sur Manu.
-- **Niveaux 2, 4, 6-9 ne débloquent rien** ; avec la nouvelle courbe, il y a de longs paliers (niveau 8 → 9 : 22 jours ; 9 → 10 : 31 jours) qu'il faudrait récompenser.
+- Ghostbuster : objet pour parler à l'esprit. Diligence au niveau 10. Quête du magasin d'Ed. Enquête sur Manu.
+- **Niveaux 2, 4, 6-9 ne débloquent rien** ; longs paliers entre 8 et 10.
 - Froid (manteau d'hiver) et météo sans effet ; cuisine du saloon fermée ; histoires d'Ed, Suzie, Jade, Jojo, du cocher.
-- Le cabinet vétérinaire, une fois bâti, n'a pas encore de service (soins des animaux, vente de remèdes ?) ni d'intérieur.
+- Cabinet vétérinaire : pas de service ni d'intérieur.
+- Grande forêt : les composants des sangliers (cuir, défenses) ne servent encore à rien chez Igor (patrons à créer ?).
 
 ## 5. Équilibrage (simulation, 120 jours)
 | Profil | Niveau 10 | Argent final | Remarque |
@@ -55,14 +50,16 @@ Tests : 339 (tous verts). Parcours dans un vrai navigateur (`tools/audit.cjs`, 4
 | **Chevaux** (ranch, diligence à l'arrêt) | dessinés par le code | moyenne |
 | **Animaux de ferme** (poule, lapin, cochon, mouton) | dessinés par le code | moyenne |
 | **Marmotte à grandes griffes**, monstres | dessinés par le code | moyenne |
+| **Sangliers, Grand Sanglier, troll des bois, cerfs, lapins** (grande forêt, lot 9) | dessinés par le code | moyenne |
 | **Palmier** | dessiné par le code | moyenne |
 | **Coup de pioche vertical** (face et dos) | le héros homme n'a pas de planche « pioche » (`hero_h_pick` absent ; seule l'héroïne en a une) | haute |
 | **Cabinet vétérinaire** | façade western du code | basse (ou image comme le saloon) |
-| **Cabane agrandie** (extérieur) | inchangée | basse |
+| **Maison** (extérieur) | ne change pas avec les niveaux (étage, cave) | moyenne |
 | **Carte de la région** | fête foraine au mauvais endroit | haute |
 
 ## 7. Priorités proposées
-1. Franck, Rouky, Jojo et la pioche verticale (prompts dans `docs/PROMPTS_GEMINI.md`).
+0. Lot 10 (caverne sombre), puis meubles des pièces de la maison et maison des voisins.
+1. Franck, Rouky, Jojo, troll et sangliers (prompts dans `docs/PROMPTS_GEMINI.md`).
 2. Trancher l'épée (la donner plus tôt ?) et l'énergie ; récompenses des niveaux.
 3. Flux de pierres (carrière) et débouchés de l'étal (plus de caisses à débloquer ?).
 4. Services du cabinet vétérinaire de Myst.

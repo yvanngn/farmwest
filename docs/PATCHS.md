@@ -40,6 +40,13 @@ Plan : `docs/PATCH-0.3.0.md`.
 - Harry tape vraiment au marteau sur le chantier du poulailler.
 - Les pastilles montrent ce qui est nouveau (❗ pour une quête, l'icône de la rubrique pour le menu) ; dans le menu, ce qui est nouveau brille jusqu'à ce qu'on l'ouvre.
 
+### Lots 8 et 9
+- **Ta maison grandit** : au marteau devant la maison, agrandis-la niveau par niveau et choisis la forme de chaque nouvelle pièce. Un étage au niveau 5, une cave au niveau 10.
+- **Le gros arbre** qui barre la forêt est bien plus grand : plus moyen de passer à côté.
+- **La grande forêt** s'ouvre au nord de la forêt, derrière un autre gros arbre : clairières, sentiers, cerfs et lapins, sangliers qui chargent, un Grand Sanglier qui garde sa clairière… et, certains jours, un troll qui vend ses trouvailles.
+- Les virages de la forêt, de la carrière et du dédale sont plus doux.
+- Les boutiques s'ouvrent de nouveau correctement.
+
 ### Corrections (lot 1)
 - Acheter un patron chez Harry, fabriquer, acheter au magasin, déployer la tente depuis le sac : ces boutons ne faisaient plus rien, ils remarchent.
 - La tente se déploie d'un toucher dans la barre du bas (près de la cabane).

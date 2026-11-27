@@ -2,7 +2,8 @@ import { coopDeposit } from './coopjob.js';
 import { raoulTalk } from './raoul.js';
 import { counterClosed } from './counters.js';
 import { bpos, placeBuilding } from './placement.js';
-import { freeToBuild } from '../world/map.js';
+import { freeToBuild, inForestBlock, inGforetBlock } from '../world/map.js';
+import { gforetTree, chopG, trollAt, trollTalk } from './gforet.js';
 import { museumAct } from './museum.js';
 import { feedAnimal, zooOpen, ZOO_LEVEL } from './zoo.js';
 import { repairOven } from './resto.js';
@@ -14,6 +15,7 @@ import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openFo
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
 import { isBin, key, isPlot } from '../world/map.js';
 import { seaOpen } from './admin.js';
+import { applyHome } from './home.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES } from '../world/scenes.js';
 import { SARA, IGOR, HARRY } from '../data/npcs.js';
 const NPCS_ALL = { igor: IGOR, harry: HARRY, sara: SARA };
@@ -48,7 +50,7 @@ import { digMound, moundAt, ensureMounds } from './mounds.js';
 import { roxAt, petRox } from './rouky.js';
 import { bynouAt, petBynou } from './bynou.js';
 import { openMailbox } from './mail.js';
-import { forestOpen, chopForestBlocker } from './blockers.js';
+import { forestOpen, chopForestBlocker, chopGforetBlocker, gforetOpen } from './blockers.js';
 import { farmDoor } from './farms.js';
 import { dayIndex } from './time.js';
 import { CFG as CFG_P } from '../config.js';
@@ -83,6 +85,7 @@ export function smartTool(g, tx, ty) {
 
 export function enterScene(g, to, spawn) {
   const S = g.S, from = S.scene;
+  if (/^maison/.test(to)) applyHome(S);   // 27/11 (lot 8) : le plan de la maison suit ses niveaux
   S.scene = to; S.x = spawn.x; S.y = spawn.y;
   g.player.target = null;
   g.bus.emit('sfx', to === 'bar' || from === 'bar' ? 'saloon' : 'door');   // Farmwest : portes battantes du saloon
@@ -125,7 +128,8 @@ export function autoTool(g, tx, ty) {
   if (sc === 'dedale' && dedaleTree(S, tx, ty)) return 'axe';
   if (sc === 'foret' && (forestTreeAt(S, tx, ty) || forestStump(S, tx, ty))) return 'axe';
   if (zoneTreeAlive(S, sc, tx, ty)) return 'axe';   // 25/11 : arbres du centre-ville, du ranch, palmiers
-  { const d = doorAt(sc, tx, ty); if (d && d.to === 'foret' && !forestOpen(S)) return 'axe'; }   // le gros arbre qui barre la forêt
+  { const d = doorAt(sc, tx, ty); if ((d && d.to === 'foret' && !forestOpen(S)) || inForestBlock(S, tx, ty) || inGforetBlock(S, tx, ty) || (d && d.to === 'gforet' && !gforetOpen(S))) return 'axe'; }
+  if (sc === 'gforet' && gforetTree(S, tx, ty)) return 'axe';   // 27/11 (lot 9) : + le tronc lui-même   // le gros arbre qui barre la forêt
   if (sc === 'grange') { const t = tileAt('grange', tx, ty); if (t === 'p') return 'axe'; if (t === 'r') return 'pick'; }
   if (sc === 'farm') {
     const o = S.objs && S.objs[k]; if (o && TOOL_FOR[o.t]) return TOOL_FOR[o.t];
@@ -194,6 +198,10 @@ function act0(g, tx, ty) {
   if (digTreasure(g, tx, ty)) return 'treasure';
   { const f = pickFlower(g, tx, ty); if (f === false) return 'noknife'; if (f === 'progress') return 'progress'; if (f) return 'pick'; }
   { const N = natureAt(S, sc); if (N && N.rocks[key(tx, ty)]) return hitNature(g, tx, ty) ? 'hit' : 'none'; }
+  if (inForestBlock(S, tx, ty)) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? 'hit' : r === 'hit' ? 'hit' : 'locked'; }   // 27/11 (lot 9, [22])
+  if (inGforetBlock(S, tx, ty) || (sc === 'foret' && !gforetOpen(S) && doorAt(sc, tx, ty)?.to === 'gforet')) { const r = chopGforetBlocker(g, tx, ty); return r === 'open' || r === 'hit' ? 'hit' : 'locked'; }   // 27/11 (lot 9, [25])
+  if (sc === 'gforet' && gforetTree(S, tx, ty)) return chopG(g, tx, ty) ? 'hit' : 'none';
+  if (sc === 'gforet' && trollAt(S, tx, ty)) return trollTalk(g) ? 'talk' : 'none';
   let d = doorAt(sc, tx, ty);
   { const fd0 = d && farmDoor(S, d), dest = fd0 ? fd0.to : d && d.to; if (dest && !feteAllows(S, sc, dest)) return feteRefuse(g); }   // 22/11 : invité chez le Maire → seulement vers le ranch
   { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Ce passage est fermé pour l’instant.'); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)

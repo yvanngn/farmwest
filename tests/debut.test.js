@@ -379,7 +379,7 @@ test('lot 8 : forêt-labyrinthe — cailloux, toujours un chemin (caverne, trou�
   const c = FOREST_CHEST; assert.equal(F[c.y][c.x], '.');
   assert.ok(forestPath('0,9', c.x + ',' + c.y).length > 25, 'le coffre est loin, au bout du labyrinthe');
   // même avec les cailloux de la nature et le coffre, le chemin reste libre, jour après jour
-  const { g, S } = makeGame({ rnd: (() => { let k = 7; return () => (k = (k * 9301 + 49297) % 233280) / 233280; })(), state: { scene: 'foret', x: 1.5, y: 9.5 } });
+  const { g, S } = makeGame({ rnd: (() => { let k = 7; return () => (k = (k * 9301 + 49297) % 233280) / 233280; })(), state: { scene: 'foret', x: 1.5, y: 9.5, flags: { gforetTree: true } } });
   for (let d = 1; d <= 20; d++) { S.day = d; ensureNature(g, 'foret'); }
   const N = S.nature.foret, blocked = (x, y) => F[y][x] !== 'D' && isSolid(S, x, y);
   assert.ok(Object.keys(N.rocks).length > 5, 'des cailloux à casser aussi');

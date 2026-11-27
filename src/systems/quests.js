@@ -131,6 +131,14 @@ export const QUESTS = {
       { id: 'agrandir', t: "L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres", done: S => isRepaired(S, 'house2') }
     ]
   },
+  // 27/11 (lot 8) : la maison qui grandit (🆕 textes)
+  maison: {
+    n: 'La maison qui grandit', i: '🏡', unlock: S => isRepaired(S, 'house2'),
+    steps: [
+      { id: 'etage', t: "Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !", done: S => ((S.home && S.home.lvl) || 0) >= 5 },
+      { id: 'cave', t: "Continuer jusqu'au niveau 10 : une cave sous la maison", done: S => ((S.home && S.home.lvl) || 0) >= 10 }
+    ]
+  },
   lit: {
     n: 'Un vrai lit', i: '🛏️',
     steps: [

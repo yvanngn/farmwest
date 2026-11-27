@@ -71,7 +71,14 @@ import { BUSHES } from '../data/recipes.js';
 import { TREE_GROW_DAYS, FOREST } from '../data/forest.js';
 const BUSH_SET = new Set(BUSHES.map(([x, y]) => x + ',' + y));
 
+// 27/11 (lot 9, [22]) : l'énorme arbre qui barre le chemin de la forêt ferme vraiment le passage (3 rangées de la sortie est).
+export const FOREST_BLOCK = { x0: CFG.W - 4, x1: CFG.W - 1, y0: FARM_MID[0], y1: FARM_MID[1] };
+export const inForestBlock = (S, x, y) => (S.scene || 'farm') === 'farm' && (S.farmLot || 0) === 0 && !(S.flags && S.flags.foretTree) && x >= FOREST_BLOCK.x0 && x <= FOREST_BLOCK.x1 && y >= FOREST_BLOCK.y0 && y <= FOREST_BLOCK.y1;
+export const GFORET_BLOCK = { x0: 26, x1: 27, y0: 0, y1: 2 };   // 27/11 (lot 9) : le gros arbre en haut de la forêt
+export const inGforetBlock = (S, x, y) => S.scene === 'foret' && !(S.flags && S.flags.gforetTree) && x >= GFORET_BLOCK.x0 && x <= GFORET_BLOCK.x1 && y >= GFORET_BLOCK.y0 && y <= GFORET_BLOCK.y1;
 export function isSolid(S, x, y) {
+  if (inForestBlock(S, x, y) || inGforetBlock(S, x, y)) return true;
+  if (S.scene === 'gforet' && S.gforet && ((S.gforet.trees && S.gforet.trees[x + ',' + y]) || (S.gforet.troll && x === S.gforet.troll.x && y === S.gforet.troll.y))) return true;   // arbres et troll de la grande forêt
   if ((S.scene || 'farm') === 'farm' && (isHedge(x, y) || isFarmFence(x, y) || isCliff(x, y))) return true;
   const N = S.nature && S.nature[S.scene || 'farm'];
   if (N && N.rocks && N.rocks[x + ',' + y]) return true;   // cailloux et filons

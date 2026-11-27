@@ -29,7 +29,7 @@ export const TECHS = {                 // 💡 techniques de base (la magie vien
   fort: { n: 'Coup puissant', i: '💥', e: 4, mult: 1.8, txt: 'Un coup lourd sur un ennemi.' },
   balayage: { n: 'Balayage', i: '🌀', e: 6, mult: 0.8, all: true, txt: 'Frappe tous les ennemis.' }
 };
-export const heroAtk = S => (hasTool(S, 'sword') ? 14 + 7 * (toolTier(S, 'sword') - 1) : 5) + equipAtk(S);   // à mains nues : 5 ; 25/11 : + équipement (pantalon +3)
+export const heroAtk = S => (hasTool(S, 'sword') ? 14 + 7 * (toolTier(S, 'sword') - 1) : 5) + equipAtk(S) + (S.force && S.force.left > 0 ? S.force.atk : 0);   // 27/11 (lot 9) : + potion de force   // à mains nues : 5 ; 25/11 : + équipement (pantalon +3)
 export const techReady = (B, id) => !((B.hero.cd || {})[id] > 0);
 const cdTurn = (B, used) => { const cd = (B.hero.cd ||= {}); for (const k in cd) if (cd[k] > 0) cd[k]--; if (used) cd[used] = TECH_CD; };
 export const foodIds = S => Object.keys(S.inv || {}).filter(id => S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat);
@@ -128,6 +128,7 @@ function win(g) {
     if (M.money) { const m = M.money[0] + (g.rnd() * (M.money[1] - M.money[0] + 1) | 0); S.money += m; got.push(m + ' $'); }
     const i = g.enemies.indexOf(f.ref); if (i >= 0) g.enemies.splice(i, 1);
   }
+  if (B.foes.some(f => MOBS[f.type] && MOBS[f.type].boss)) (S.gforet ||= {}).bossWon = (S.year - 1) * 120 + S.season * 30 + S.day;   // 27/11 (lot 9) : le boss revient dans 7 jours
   gainPxp(g, xp, 'battle'); bump(g, 'monsters', B.foes.length);   // 27/11 : statistiques
   B.reward = { xp, got, types: B.foes.map(f => f.type) }; say(B, `🏆 Victoire ! +${xp} XP${got.length ? ' · ' + got.join(', ') : ''}`);
   g.bus.emit('sfx', 'levelup'); end(g, 'win');

@@ -67,11 +67,19 @@ export const ITEMS = {
   slime: { n: 'Gelée', p: 5, i: '🟢' },
   oak_wood: { n: 'Bois de chêne', p: 8, i: '🪵' },                       // lot 30b : bois plus robuste (dédale profond) 💡 prix
   griffe_marmotte: { n: 'Griffe de marmotte', p: 30, i: '🦴' },
-  tissu: { n: 'Tissu', p: 15, i: '🧵' },   // 25/11 : butin rare des monstres (forge d'Igor)
+  tissu: { n: 'Tissu', p: 15, i: '🧵', buy: 40 },   // 27/11 (lot 9) : vendu par le troll 💡   // 25/11 : butin rare des monstres (forge d'Igor)
   pantalon_force: { n: 'Pantalon de forgeron', p: 120, i: '👖', keep: true, equip: 'jambes', atk: 3 },   // 25/11 : forgé chez Igor, +3 dégâts          // lot 30b : composant rare (fabrications à venir) 💡 prix
   viande_marmotte: { n: 'Viande de marmotte', p: 12, i: '🥩' },          // lot 30b : pour la cuisine (recettes à venir) 💡 prix
   fence: { n: 'Clôture', p: 4, i: '🚧' },
-  potion: { n: 'Potion', p: 30, i: '🧪', eat: { h: 40 }, keep: true }
+  potion: { n: 'Potion', p: 30, i: '🧪', eat: { h: 40 }, keep: true },
+  // 27/11 (lot 9) : grande forêt — composants des sangliers, équipement du boss, boutique du troll des bois (💡 noms, prix, effets)
+  cuir_sanglier: { n: 'Cuir de sanglier', p: 20, i: '🟫', buy: 45 },
+  defense_sanglier: { n: 'Défense de sanglier', p: 35, i: '🦷', buy: 70 },
+  cuirasse_sanglier: { n: 'Cuirasse du Grand Sanglier', p: 400, i: '🛡️', keep: true, equip: 'corps', atk: 5 },
+  chapeau_fourrure: { n: 'Chapeau de fourrure', p: 70, i: '🧢', buy: 160, keep: true, equip: 'tete', atk: 1 },
+  manteau_fourrure: { n: 'Manteau de fourrure', p: 100, i: '🧥', buy: 240, keep: true, equip: 'corps', atk: 2 },
+  massue_troll: { n: 'Massue du troll', p: 300, i: '🏏', buy: 650, keep: true, equip: 'accessoire', atk: 6 },
+  potion_force: { n: 'Potion de force', p: 60, i: '💪', buy: 120, eat: { e: 5 }, force: { atk: 8, ms: 5 * 60 * 1000 } }
 };
 
 // Champignons de saison (forêt) : une espèce courante et une rare par saison, en 3 tailles.

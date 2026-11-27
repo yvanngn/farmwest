@@ -4,12 +4,14 @@ import { gainJob } from './jobs.js';
 import { REPAIRS, REPAIR_STEP, FIELD_TOOLS } from '../data/repairs.js';
 import { inRect } from '../world/map.js';
 import { add } from './inventory.js';
+import { homeCost, homeLvl, HOME_MAX, levelUp, homeOf } from './home.js';
 
 export const repairState = (S, id) => ((S.repair ||= {})[id] ||= { wood: 0, stone: 0 });
 // 19/11 : sur les fermes autres que la principale, la cabane n'est qu'un tas de planches : le double de matériaux.
 export const isPlankPile = S => (S.farmLot || 0) !== 0;
-export const needOf = (S, id) => id === 'house' && isPlankPile(S) ? Object.fromEntries(Object.entries(REPAIRS[id].need).map(([k, v]) => [k, v * 2])) : REPAIRS[id].need;
+export const needOf = (S, id) => id === 'home' ? homeCost(homeLvl(S) + 1) : id === 'house' && isPlankPile(S) ? Object.fromEntries(Object.entries(REPAIRS[id].need).map(([k, v]) => [k, v * 2])) : REPAIRS[id].need;
 export function isRepaired(S, id) {
+  if (id === 'home') return homeLvl(S) >= HOME_MAX;   // 27/11 (lot 8)
   const r = S.repair && S.repair[id];
   return !!r && Object.entries(needOf(S, id)).every(([k, v]) => (r[k] || 0) >= v);
 }
@@ -35,7 +37,13 @@ export function contribute(g, id) {
   (S.tips ||= {}).hammer = true;
   gainJob(g, 'charpentier', 1);   // métier de charpentier : chaque coup de marteau compte   // l'explication « reste appuyé avec le marteau » n'est plus utile
   g.bus.emit('sfx', 'pick'); g.bus.emit('pop', { t: moved.trim(), x: (R.x0 + R.x1) / 2, y: R.y1 });
+  if (id === 'home' && Object.entries(needOf(S, id)).every(([k, v]) => (st[k] || 0) >= v)) {   // 27/11 (lot 8) : niveau suivant de la maison
+    homeOf(S); levelUp(S);
+    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏠 Ta maison passe au niveau ${S.home.lvl} : choisis la forme de la nouvelle pièce !`); g.bus.emit('homeLevel', S.home.lvl);
+    return true;
+  }
   if (isRepaired(S, id)) {
+    if (id === 'house2') homeOf(S);
     g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', id === 'house' && isPlankPile(S) ? '✅ Les planches sont devenues une cabane !' : `✅ ${R.n} est réparée !`); g.bus.emit('repaired', id);
     if (id === 'house') g.bus.emit('toast', '📜 Nouvelles quêtes : agrandir la cabane, fabriquer un lit et un coffre.');
     if (id === 'house2') g.bus.emit('toast', '🏠 Ta cabane est plus grande : il y a de la place pour s’installer !');

@@ -432,7 +432,16 @@ function buildForest(seed = 8086) {   // lot 11 : allées de 2 cases (plus lisib
   return m.map(row => row.join(''));
 }
 // sorties : à l'ouest (vers les fermes), à l'est (caverne), trouée secrète tout en haut à droite
-const forestLayout = seed => buildForest(seed).map((r, y) => y === 0 ? r.slice(0, 27) + '.' + r.slice(28) : y === 9 ? 'D' + r.slice(1, -1) + 'D' : r);
+// 27/11 (lot 9, [23]) : allées moins anguleuses : on arrondit les virages (le coin intérieur d'un tournant s'ouvre).
+export function chamfer(rows, wall, walk, seed, p = .7) {
+  const m = rows.map(r => r.split('')), H = m.length, W = m[0].length; let s = seed >>> 0 || 1; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const ok = (x, y) => m[y] && walk.includes(m[y][x]), cells = [];
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) if (wall.includes(m[y][x]))
+    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) if (ok(x + a, y) && ok(x, y + b) && ok(x + a, y + b) && !ok(x - a, y) && !ok(x, y - b)) { cells.push([x, y]); break; }
+  for (const [x, y] of cells) if (r() < p) m[y][x] = walk[0];
+  return m.map(row => row.join(''));
+}
+const forestLayout = seed => chamfer(buildForest(seed), 'T#', '.', seed + 5).map((r, y) => y === 0 ? r.slice(0, 27) + 'D' + r.slice(28) : y === 9 ? 'D' + r.slice(1, -1) + 'D' : r);
 LAYOUTS.foret = forestLayout(8086);
 // Chemin le plus court entre deux cases du labyrinthe (largeur d'abord) ; null si bloqué.
 export function forestPath(from, to, blocked = () => false) {
@@ -739,7 +748,7 @@ export const SCENES = {
 };
 
 // La cabane du joueur : petite au début, agrandie ensuite (scène « maison »).
-export const isHome = sc => sc === 'house' || sc === 'maison';
+export const isHome = sc => sc === 'house' || sc === 'maison' || sc === 'maison_etage' || sc === 'maison_cave';   // 27/11 (lot 8) : étage et cave
 export const tileAt = (scene, x, y) => (LAYOUTS[scene] && LAYOUTS[scene][y] && LAYOUTS[scene][y][x]) || '#';
 export const doorAt = (scene, x, y) => SCENES[scene].doors.find(d => d.x === x && d.y === y) || null;
 
@@ -892,7 +901,7 @@ for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && s
 // 21/11 (lot 31, demande de l'utilisateur) : routes plus larges partout, pour bien voir les passages. Chaque route (« . »)
 // déborde d'une case de chaque côté sur l'herbe / le sable (2 cases → 4) ; les passages entre zones s'élargissent avec
 // (les cases de bord voisines d'une porte deviennent la même porte). Pas dans la carrière, le dédale ni le labyrinthe.
-export const WIDE_SKIP = new Set(['foret', 'carriere', 'dedale', 'parc']);
+export const WIDE_SKIP = new Set(['foret', 'carriere', 'dedale', 'parc', 'gforet']);
 export const WIDE_GROUND = 'gsn';
 export function widenRoads(sc) {
   const L0 = LAYOUTS[sc], H = L0.length, W = L0[0].length, L = L0.map(r => r.split('')), D = SCENES[sc].doors || [];
@@ -927,6 +936,41 @@ export function widenRoads(sc) {
   LAYOUTS[sc] = L.map(r => r.join(''));
 }
 for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && !WIDE_SKIP.has(sc)) widenRoads(sc);
+LAYOUTS.carriere = chamfer(LAYOUTS.carriere, '^', '.', 911);   // 27/11 (lot 9, [23]) : virages arrondis
+LAYOUTS.dedale = chamfer(LAYOUTS.dedale, '^', '.', 913);
+
+// ---------------------------------------------------------------------------------------------------------------
+// 27/11 (lot 9 du patch 0.3.0, [25]) : la grande forêt, au nord de la première salle de la forêt (derrière un gros arbre).
+// Plusieurs bois séparés par des fourrés (T), des clairières, des chemins larges et courbes (« , ») avec des culs-de-sac.
+// Les arbres des bois (plusieurs essences) sont des objets qu'on coupe : systems/gforet.js. 💡 taille, clairières, densités.
+export const GF_W = 64, GF_H = 44;
+export const GF_CLEAR = { entree: { x: 32, y: 38, r: 4 }, centre: { x: 32, y: 21, r: 4 }, ouest: { x: 13, y: 30, r: 5 }, est: { x: 51, y: 31, r: 5 }, troll: { x: 17, y: 11, r: 5 }, boss: { x: 53, y: 9, r: 6 }, mare: { x: 40, y: 12, r: 3 } };
+export const GF_ROUTE = new Set();
+export const GF_DOOR = [31, 32, 33];
+LAYOUTS.gforet = (() => {
+  const W = GF_W, H = GF_H, m = grid(W, H, '.');
+  let seed = 4242; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const dot = (x, y, rad, ch) => { for (let b = Math.floor(y - rad); b <= Math.ceil(y + rad); b++) for (let a = Math.floor(x - rad); a <= Math.ceil(x + rad); a++) if (a > 0 && b > 0 && a < W - 1 && b < H - 1 && Math.hypot(a - x, b - y) <= rad) { m[b][a] = ch; if (ch === ',') GF_ROUTE.add(a + ',' + b); } };
+  const curve = (p, q, bend, w = 1.4) => {   // chemin courbe (courbe de Bézier) : virages doux
+    const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1, c = { x: mx - dy / L * bend, y: my + dx / L * bend };
+    for (let t = 0; t <= 1; t += .5 / L) { const u = 1 - t; dot(u * u * p.x + 2 * u * t * c.x + t * t * q.x, u * u * p.y + 2 * u * t * c.y + t * t * q.y, w, ','); }
+    return c;
+  };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (x === 0 || y === 0 || x === W - 1 || y === H - 1) m[y][x] = 'T';
+  for (let k = 0; k < 26; k++) { const x = 3 + rnd() * (W - 6), y = 3 + rnd() * (H - 6); dot(x, y, 1.5 + rnd() * 2.5, 'T'); }   // fourrés : séparent les bois
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if ((x < 3 || y < 3 || x > W - 4) && rnd() < .55) m[y][x] = 'T';   // lisière épaisse
+  const C = GF_CLEAR, link = [['entree', 'centre', 5], ['centre', 'ouest', -6], ['centre', 'est', 7], ['centre', 'troll', 6], ['centre', 'mare', -4], ['mare', 'boss', 5], ['ouest', 'troll', -5]];
+  for (const c of Object.values(C)) dot(c.x, c.y, c.r, '.');
+  for (const [a, b, bend] of link) curve(C[a], C[b], bend);
+  for (const [a, b] of [[C.ouest, { x: 6, y: 40 }], [C.est, { x: 60, y: 41 }], [C.centre, { x: 26, y: 4 }], [C.est, { x: 60, y: 20 }]]) curve(a, b, (rnd() - .5) * 10, 1);   // culs-de-sac
+  for (const c of Object.values(C)) dot(c.x, c.y, c.r - 1.2, '.');   // le cœur des clairières reste en herbe
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (x <= 1 || y <= 1 || x >= W - 2 || y >= H - 2) m[y][x] = 'T';   // bordure de deux arbres
+  for (const x of GF_DOOR) { for (let y = C.entree.y; y < H; y++) { m[y][x] = ','; GF_ROUTE.add(x + ',' + y); } m[H - 1][x] = 'D'; }
+  return m.map(r => r.join(''));
+})();
+SCENES.gforet = { W: GF_W, H: GF_H, outdoor: true, doors: GF_DOOR.map(x => ({ x, y: GF_H - 1, to: 'foret', spawn: { x: 27.5, y: 1.6 } })) };
+// La trouée du haut de la première salle mène à la grande forêt (barrée par un gros arbre : systems/blockers.js).
+SCENES.foret.doors.push({ x: 27, y: 0, to: 'gforet', spawn: { x: 32.5, y: GF_H - 2.2 } });
 // 24/11 (demande de l'utilisateur) : les sorties du centre-ville prennent 4 cases de large, comme les routes qu'elles
 // rejoignent (gare à l'ouest, route du rond-point à l'est, route de la plage au sud). Chaque case de sortie mène à la case
 // en face dans la zone voisine.

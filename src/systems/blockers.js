@@ -21,3 +21,19 @@ export function chopForestBlocker(g, x, y) {
   if (S.flags.foretHits >= FOREST_TREE_HP) { S.flags.foretTree = true; scatter(g, 'wood', 12, x, y); g.bus.emit('sfx', 'break'); g.bus.emit('toast', '🌲 Le gros arbre est tombé : le chemin de la forêt est ouvert !'); return 'open'; }
   return 'hit';
 }
+
+// 27/11 (lot 9, [25]) : en haut de la première salle de la forêt, un gros arbre barre la trouée vers la grande forêt.
+export const GFORET_TREE_HP = 20;   // 💡 plus robuste que celui de la ferme
+export const gforetOpen = S => !!(S.flags && S.flags.gforetTree);
+export function chopGforetBlocker(g, x, y) {
+  const S = g.S;
+  if (gforetOpen(S)) return 'open';
+  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🌳 Un gros arbre ferme la trouée vers la grande forêt. Il faudrait le couper…'); return 'blocked'; }
+  { const weak = lacks(S, NEED.forestTree); if (weak) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', weak); return 'weak'; } }
+  if (!hitReady(g)) return 'wait';
+  if (!useEnergy(g, energyCost(toolTier(S, 'axe')))) return 'tired';
+  (S.flags ||= {}).gforetHits = (S.flags.gforetHits || 0) + toolTier(S, 'axe');
+  g.bus.emit('swing', 'axe'); g.bus.emit('sfx', 'chop'); gainXp(g, 'wood', WOOD_GAIN.blocker);
+  if (S.flags.gforetHits >= GFORET_TREE_HP) { S.flags.gforetTree = true; scatter(g, 'wood', 15, x, y); g.bus.emit('sfx', 'break'); g.bus.emit('toast', '🌲 Le gros arbre est tombé : la grande forêt s’ouvre au nord !'); return 'open'; }
+  return 'hit';
+}
