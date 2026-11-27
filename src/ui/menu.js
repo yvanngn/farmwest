@@ -1,6 +1,7 @@
 import { playerRows } from '../systems/players.js';
 import { museumCount, museum } from '../systems/museum.js';
 import { statLines } from '../systems/stats.js';
+import { seasonSeeds } from '../data/veggies.js';
 import { bioParts } from '../data/bios.js';
 import { genre } from '../core/genre.js';
 import { FISH, ZONE_NAMES } from '../data/fish.js';
@@ -71,7 +72,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -80,7 +81,7 @@ export function createMenu(g, opts) {
   let tab = 'sac', recCat = 'feu', recPage = 0, jmode = false;
   const card = (h, cls = '') => `<div class="card ${cls}">${h}</div>`;
   // grille d'achat d'un commerce (×1 et ×5)
-  const shopGrid = (S, id) => '<div class="grid">' + SHOPS[id].sells.filter(k => isUnlocked(S, k)).map(k => { const x = it(k);
+  const shopGrid = (S, id) => '<div class="grid">' + [...SHOPS[id].sells, ...(SHOPS[id].seasonal ? seasonSeeds(S.season || 0) : [])].filter(k => isUnlocked(S, k)).map(k => {   // 27/11 : + graines de saison const x = it(k);
     return card(`<div class="t">${iconHTML(k)} <b>${x.n}</b></div><div>${x.buy} $${x.eat ? ' · se mange' : ''}</div><div class="row" style="margin:0"><button data-buy="${k}" ${S.money >= x.buy ? '' : 'disabled'}>Acheter</button><button data-buy5="${k}" ${S.money >= x.buy * 5 ? '' : 'disabled'}>×5</button></div>`); }).join('') + '</div>';
   const patternGrid = (S, shop) => { const ps = Object.entries(PATTERNS).filter(([, p]) => p.shop === shop && p.recipe !== 'chaudron');   // 20/11 : le chaudron vient de Remy if (!ps.length) return '';
     return '<h3>📜 Patrons</h3><div class="grid">' + ps.map(([id, p]) => { const r = p.pot ? POT_RECIPES[p.recipe] : HAND_RECIPES[p.recipe], o = it(r.out), own = hasPattern(S, id);
@@ -158,18 +159,7 @@ export function createMenu(g, opts) {
           + `<button data-animal="${id}" ${r.ok ? '' : 'disabled'}>Acheter</button>${r.ok ? '' : `<small>${why[r.why]}</small>`}`);
       }).join('') + '</div>' + (['rabbit', 'pig', 'sheep'].some(k => !isUnlocked(S, k)) ? '<p class="info">D\'autres animaux arriveront avec la caravane 🐪 (panneau d\'affichage).</p>' : '');
     },
-    upgrades(S) {
-      const bc = bagCost(S), sc = stackCost(S), lvl = S.stackLvl || 0;
-      const bag = slots(S) < CFG.INV_MAX
-        ? card(`<div class="t">🎒 <b>Sac plus grand</b></div><div>+6 cases (${slots(S)} → ${slots(S) + 6})</div><div>${bc} $</div><button data-bag="1" ${S.money >= bc ? '' : 'disabled'}>Acheter</button>`)
-        : card('<div class="t">🎒 <b>Sac plus grand</b></div><div>Taille maximale ✨</div>');
-      const pile = true   // lot 13 : les piles ne s'achètent plus, c'est le centre de Golgolas qui les agrandit
-        ? card(`<div class="t">📦 <b>Piles plus hautes</b></div><div>${stackSize(S)} objets par case</div><small>Elles s'agrandissent désormais au centre de Golgolas, au sud de la gare.</small>`)
-        : sc != null
-        ? card(`<div class="t">📦 <b>Piles plus hautes</b></div><div>${stackSize(S)} → ${STACKS[lvl + 1]} objets par case</div><div>${sc} $</div><button data-stack="1" ${S.money >= sc ? '' : 'disabled'}>Acheter</button>`)
-        : card('<div class="t">📦 <b>Piles plus hautes</b></div><div>Piles maximales ✨</div>');
-      return `<p class="info">Votre sac : ${slots(S)} cases, ${stackSize(S)} objets par case.</p><div class="grid">${bag}${pile}</div>`;
-    },
+    general(S) { return views.market(S); },   // 27/11 (lot 4, [6]) : le magasin général de Michou (avant : la halle)
     market(S) {
       const players = opts.market ? '<div id="pm"><p class="info">Chargement…</p></div>' : '<p class="info">Hors ligne : le marché entre joueurs a besoin de la connexion.</p>';
       return `<h3>${SHOPS.stall.i} ${SHOPS.stall.n}</h3>${sellBtn('stall')}${patternGrid(S, 'stall')}${shopGrid(S, 'stall')}<h3>👥 Entre joueurs</h3><p class="info">Vendez vos produits aux autres joueurs, ou achetez les leurs. Les demandes du village sont sur le panneau d'affichage, à côté.</p>${players}`;
@@ -244,7 +234,7 @@ export function createMenu(g, opts) {
   async function renderPlayers() {
     const box = $('#pm'); if (!box || !opts.market) return;
     const S = g.S, [list, mine] = await Promise.all([opts.market.list(), opts.market.mine()]);
-    if (tab !== 'market' || !$('#pm')) return;
+    if ((tab !== 'market' && tab !== 'general') || !$('#pm')) return;
     const own = Object.keys(S.inv).filter(id => ITEMS[id]);
     const form = own.length ? `<div class="vente"><select id="mkItem">${own.map(id => `<option value="${id}">${iconHTML(id)} ${it(id).n} (${S.inv[id]})</option>`).join('')}</select><input id="mkQty" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantité"><input id="mkPrice" type="number" min="1" value="10" inputmode="numeric" aria-label="Prix unitaire"><button data-mksell="1">Mettre en vente</button></div>` : '';
     const others = list.filter(l => l.seller_id !== opts.market.uid);
@@ -290,7 +280,7 @@ export function createMenu(g, opts) {
     const G = g.S.game, code = G && G.mode === 'multi' && G.code && !$('#tabs').hidden && gid === 'partie' ? `<p class="info code-partie">👥 Code pour rejoindre la partie : <b>${esc(G.code)}</b></p>` : '';
     const xb = xpBar(g.S), prof = !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
     $('#tabBody').innerHTML = prof + code + views[tab](g.S);
-    if (tab === 'market') renderPlayers();
+    if (tab === 'market' || tab === 'general') renderPlayers();
     if (tab === 'joueurs') renderGamePlayers();
   }
   $('#tabs').onclick = e => {

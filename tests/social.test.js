@@ -263,9 +263,10 @@ test('25/11 : Jojo, le shérif, devant son bureau au centre-ville, et invité à
   const { JOJO, NPCS } = await import('../src/data/npcs.js'), { SPOTS } = await import('../src/systems/fete.js'), { CAST } = await import('../src/render/folk.js');
   assert.equal(NPCS.jojo, JOJO); assert.ok((Array.isArray(CAST) ? CAST.some(c => c.id === 'jojo') : !!CAST.jojo), 'apparence « pixel moderne »');
   assert.ok(JOJO.traits.some(t => /veuf/i.test(t)) && JOJO.traits.some(t => /tireur/i.test(t)));
-  const { g, S } = makeGame({ state: { minute: 700, scene: 'town' } }); registerNPC(g, JOJO);
+  const { g, S } = makeGame({ state: { minute: 1110, scene: 'town' } }); registerNPC(g, JOJO);   // 27/11 : à 18 h 30, son bureau est fermé : il est devant
   placeNPC(g.npcs.jojo, S, OUT_FROM, OUT_TO);
-  assert.equal(g.npcs.jojo.scene, 'town'); assert.ok(!isSolid(S, Math.floor(JOJO.day.x), Math.floor(JOJO.day.y)));
+  assert.equal(g.npcs.jojo.scene, 'town');
+  S.minute = 700; placeNPC(g.npcs.jojo, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.jojo.scene, 'shop_sheriff', 'dans son bureau aux heures d’ouverture'); assert.ok(!isSolid(S, Math.floor(JOJO.day.x), Math.floor(JOJO.day.y)));
   assert.ok(SPOTS.jojo, 'il vient à la fête');
 });
 

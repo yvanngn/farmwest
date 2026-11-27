@@ -7,6 +7,12 @@ Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot
 
 Plan : `docs/PATCH-0.3.0.md`.
 
+### Nouveaux habitants et commerces
+- **Michou** tient le magasin général (bois, pierres, fleurs, graines, et cinq légumes de saison) ; certains jours il joue du ukulélé devant sa boutique.
+- **Gérald** le boucher, **Mikou** la poissonnière, **Ivan** au musée, **Mary** à la nouvelle **bibliothèque** (ouverte de 12 h à 23 h).
+- **Suzie** tient la boulangerie (elle nous présente l'étal le premier jour). **Jojo** est dans son bureau, avec sa cellule.
+- La halle du marché est réservée à Raoul ; le magasin d'amélioration a disparu.
+
 ### À plusieurs (lot 5)
 - Plus de nom au-dessus de la tête des autres joueurs ; on les voit courir, et faire leurs gestes (hache, pioche, couteau, marteau…).
 - Quelqu'un qui entre dans la zone apparaît directement à sa place.

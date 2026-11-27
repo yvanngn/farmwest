@@ -76,6 +76,7 @@ export function sellAll(g) {
 export function buy(g, id, n = 1) {
   const it = ITEMS[id];
   if (!it || !it.buy || !isUnlocked(g.S, id) || g.S.money < it.buy * n) return false;
+  if (it.season != null && it.season !== (g.S.season || 0)) { g.bus.emit('toast', '🌱 Ce n’est pas la saison de ces graines.'); return false; }   // 27/11 : légumes de saison
   if (!canAddItem(g.S, id, n)) { g.bus.emit('toast', 'Sac plein 🎒'); g.bus.emit('sfx', 'denied'); return false; }
   g.S.money -= it.buy * n;
   g.bus.emit('sfx', 'buy');

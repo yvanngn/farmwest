@@ -4,8 +4,8 @@ export const SHOPS = {
   bakery: { n: 'Boulangerie', i: '🥖', sells: ['flour'] },
   butcher: { n: 'Boucherie', i: '🥩', sells: ['beef', 'ham', 'sausage'] },
   fishmonger: { n: 'Poissonnerie', i: '🐟', sells: ['fish', 'shrimp', 'salmon'] },
-  stall: { n: 'Magasin général',   // 💡 nom western (avant : Étal du marché)
-    i: '🌱', sells: ['hay_seed', 'wheat_seed', 'carrot_seed', 'corn_seed', 'manteau'] },
+  stall: { n: 'Magasin général de Michou',   // 27/11 (lot 4, [6]) : tenu par Michou ; bois, pierres, fleurs communes, graines de blé et de maïs, légumes de saison
+    i: '🌱', sells: ['wood', 'stone', 'paquerette', 'coquelicot', 'bleuet', 'wheat_seed', 'corn_seed', 'hay_seed', 'manteau'], seasonal: true },
   forge: { n: 'Forge d’Igor', i: '⚒️', sells: [] },   // 20/11 : plus besoin de louche
   feed: { n: 'Marchand d\'animaux', i: '🐾', sells: ['hay'] },
   saloon: { n: 'Saloon Baloon', i: '🍹', sells: ['limonade', 'jus', 'coca'] }   // 25/11 : les boissons d'Ed
@@ -22,7 +22,7 @@ export const SHOP_BUYS = {
   bakery: id => ['wheat', 'flour', 'bread', 'croissant', 'corn'].includes(id),                                   // grains et pains
   butcher: id => ['beef', 'ham', 'sausage', 'bone', 'ragout'].includes(id),                                     // viandes
   fishmonger: (id, it) => !!it.fishItem || ['fish', 'shrimp', 'salmon', 'soupe_poisson'].includes(id),         // poissons
-  stall: (id, it) => !!it.seed || MUSH.test(id) || FLOWERS.includes(id) || ['carrot', 'corn', 'berry', 'berry_cooked', 'mure', 'mure_grillee', 'confiture_mures', 'confiture_baies', 'tisane', 'truffle', 'barbe_papa', 'bonnet'].includes(id),   // magasin général : graines et produits de la terre
+  stall: (id, it) => !!it.seed || !!it.veg || id === 'wood' || id === 'stone' || MUSH.test(id) || FLOWERS.includes(id) || ['carrot', 'corn', 'berry', 'berry_cooked', 'mure', 'mure_grillee', 'confiture_mures', 'confiture_baies', 'tisane', 'truffle', 'barbe_papa', 'bonnet'].includes(id),   // magasin général : graines et produits de la terre
   forge: id => id === 'stone' || /_ore$/.test(id) || ['ruby', 'emerald', 'bague_cuivre'].includes(id),         // pierre, minerais, pierres précieuses
   feed: id => ['straw', 'wool', 'rabbit_wool', 'egg', 'slime'].includes(id),                                    // marchand d'animaux : produits des bêtes
   carpenter: id => ['wood', 'fence'].includes(id),                                                              // charpentier : bois

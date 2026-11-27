@@ -1,23 +1,45 @@
-// 27/11 (lot 4 du patch 0.3.0, [4], réponses de l'utilisateur) : les comptoirs. Un habitant à son comptoir n'est nulle part
-// ailleurs ; on n'achète que s'il est derrière, aux heures d'ouverture : 9 h – 18 h pour tous, fermé le dimanche, aucune exception
-// (Raoul, à la halle le soir, reste à part : décision du 25/11). Logique pure.
+// 27/11 (lot 4 du patch 0.3.0, [4] et [6], décisions de l'utilisateur) : les comptoirs. Un habitant à son comptoir n'est nulle
+// part ailleurs ; on n'achète que s'il est derrière, aux heures d'ouverture : 9 h – 18 h, fermé le dimanche. Exceptions : Raoul
+// (la halle, ses deux soirs) et Franck (coursier de nuit) ; la bibliothèque de Mary ouvre de 12 h à 23 h.
+// Le magasin d'amélioration est supprimé. Logique pure.
 import { SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
 export const COUNTER_FROM = 9 * 60, COUNTER_TO = 18 * 60;
+export const HOURS = { library: [12 * 60, 23 * 60] };   // les autres : 9 h – 18 h
 const dayN = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 export const isSunday = S => (dayN(S) - 1) % 7 === 6;
-export const counterOpen = S => !isSunday(S) && S.minute >= COUNTER_FROM && S.minute < COUNTER_TO;
-export const shopOfVendor = id => Object.keys(SHOP_VENDOR).find(k => SHOP_VENDOR[k] === id) || null;
-// Placement : pendant les heures d'ouverture, le vendeur est derrière son comptoir (et seulement là). Renvoie true si placé.
-export function placeAtCounter(n, S) {
-  const shop = shopOfVendor(n.id); if (!shop || !counterOpen(S)) return false;
+export const hoursOf = shop => HOURS[shop] || [COUNTER_FROM, COUNTER_TO];
+export const counterOpen = (S, shop) => { const [a, b] = hoursOf(shop); return !isSunday(S) && S.minute >= a && S.minute < b; };
+export const shopOfVendor = id => id === 'ivan' ? 'museum' : Object.keys(SHOP_VENDOR).find(k => SHOP_VENDOR[k] === id) || null;
+const sceneOfShop = shop => shop === 'museum' ? 'musee_int' : 'shop_' + shop;
+const SPOT = { museum: { x: 10.5, y: 4.4 }, sheriff: { x: 6.5, y: 3.6 } };   // derrière le comptoir du musée ; Jojo devant son bureau
+export const IVAN_READ = { x: 2.5, y: 4.6 }, MARY_SPOT = { x: 4.5, y: 2.6 };   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
+// Michou : 3 jours par semaine, il joue du ukulélé devant sa boutique ; dès qu'il nous voit, il rentre (pour la journée).
+const hash = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return ((n ^ (n >>> 13)) >>> 0); };
+export const ukuleleDay = S => { const w = Math.floor((dayN(S) - 1) / 7), d = (dayN(S) - 1) % 7, days = new Set(); for (let k = 0; days.size < 3; k++) days.add(hash(w * 31 + k + 7) % 6); return days.has(d); };
+export const michouOutside = (S, door) => ukuleleDay(S) && counterOpen(S, 'general') && (S.michouIn || 0) !== dayN(S) && !!door;
+// Michou nous voit (en ville, à moins de 5 cases de sa porte) : il rentre. Renvoie true s'il vient de rentrer.
+export function michouSees(S, door) {
+  if (!michouOutside(S, door) || (S.scene || 'farm') !== 'town' || Math.hypot(S.x - door.x, S.y - door.y) > 5) return false;
+  S.michouIn = dayN(S); return true;
+}
+// Placement : aux heures d'ouverture, le vendeur est à son comptoir (et seulement là). Renvoie true si placé.
+export function placeAtCounter(n, S, door) {
+  const shop = shopOfVendor(n.id);
+  const put = (scene, p, dir = 0) => { n.scene = scene; n.x = p.x; n.y = p.y; n.dir = dir; n.walking = false; n.sleeping = false; return true; };
+  if (n.id === 'ivan' && !isSunday(S) && S.minute >= COUNTER_TO && S.minute < hoursOf('library')[1]) return put('shop_library', IVAN_READ, 1);   // le soir, il lit à la bibliothèque (pour Mary)
+  if (!shop || !counterOpen(S, shop)) return n.offDuty === 'none' ? put('none', { x: 0, y: 0 }) : false;
   if (n.id === 'harry' && S.coopJob && !S.coopJob.done) return false;   // Harry est sur le chantier du poulailler (dessiné là-bas)
-  n.scene = 'shop_' + shop; n.x = VENDOR_POS.x; n.y = VENDOR_POS.y; n.dir = 0; n.walking = false; n.sleeping = false; return true;
+  if (n.id === 'michou' && michouOutside(S, door)) { n.ukulele = true; return put('town', door); }
+  n.ukulele = false;
+  return put(sceneOfShop(shop), shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS);
 }
 // Peut-on acheter à ce comptoir ? null si oui, sinon le message à afficher.
 export function counterClosed(S, shop, npcs = {}) {
-  if (isSunday(S)) return '🔒 Fermé le dimanche. Reviens demain, entre 9 h et 18 h.';
-  if (!counterOpen(S)) return '🔒 Fermé, reviens entre 9 h et 18 h.';
-  const id = SHOP_VENDOR[shop], v = id && npcs[id];
-  if (v && v.scene !== 'shop_' + shop) return `🔒 ${v.name} n’est pas là.`;
+  if (shop === 'market') return '🔒 La halle est vide. Raoul le voyageur y vient deux soirs par semaine (voir le panneau d’affichage).';
+  const [a, b] = hoursOf(shop), h = m => `${m / 60} h`;
+  if (isSunday(S)) return `🔒 Fermé le dimanche. Reviens demain, entre ${h(a)} et ${h(b)}.`;
+  if (!counterOpen(S, shop)) return `🔒 Fermé, reviens entre ${h(a)} et ${h(b)}.`;
+  const id = shop === 'museum' ? 'ivan' : SHOP_VENDOR[shop], v = id && npcs[id];
+  if (v && v.scene !== sceneOfShop(shop)) return `🔒 ${v.name} n’est pas là.`;
   return null;
 }

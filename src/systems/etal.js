@@ -14,7 +14,8 @@ export const SUZIE_IDLE_DIR = 1;   // 24/11 : hors scène, Suzie est de dos, tou
 export const SUZIE_DAY = [420, 1140];   // 7 h – 19 h
 const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 // 26/11 : le jour où elle nous montre l'étal (souvent avant 7 h : on arrive à 6 h), elle reste à son étal (et Hailey avec elle).
-export const suzieAtStand = S => { const m = S.minute ?? 600, q = S.quests && S.quests.etal; return m < SUZIE_DAY[1] && (m >= SUZIE_DAY[0] || !!(q && q.met && q.day === dayNo(S))); };   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
+export const suzieAtStand = S => { const m = S.minute ?? 600, q = S.quests && S.quests.etal; if (q && q.met && q.day !== dayNo(S)) return false;   // 27/11 (l'utilisateur) : elle ne tient pas l'étal, elle nous le présente ; ensuite, elle est à la boulangerie
+  return m < SUZIE_DAY[1] && (m >= SUZIE_DAY[0] || !!(q && q.met && q.day === dayNo(S))); };   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
 const sayAs = (g, who, lines, onEnd) => g.bus.emit('say', { name: who.name, color: who.color, voice: who.voice, lines, onEnd });
 
 // Tourne Suzie vers le héros (0 bas, 1 haut, 2 gauche, 3 droite).

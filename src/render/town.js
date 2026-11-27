@@ -96,7 +96,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
   // sacs et caisses devant
   disc(g, ux + 8, uy + 38, 5, '#c9a66a'); R(ux + 6, uy + 32, 4, 2, '#8a6a3a'); disc(g, ux + 9, uy + 37, 2, '#dcc394');
   R(ux + 46, uy + 32, 12, 10, '#a8774a'); R(ux + 46, uy + 32, 12, 2, '#c99560'); R(ux + 51, uy + 32, 2, 10, '#7a4f2e');
-  signBoard(R, ux + uw / 2, uy - 3, 'AMÉLIORATIONS');
+  signBoard(R, ux + uw / 2, uy - 3, 'MAGASIN GÉNÉRAL');   // 27/11 (lot 4, [6]) : le magasin d'amélioration devient le magasin général de Michou
 
   // Farmwest (7c) : bâtiment western — fausse façade en planches verticales, corniche, auvent sur poteaux, contours sombres
   const OUT = '#2a1a10';
@@ -170,6 +170,11 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
     R(ux + uw / 2 - 3, uy + 10, 6, 1, '#9aa0a8'); R(ux + uw / 2 - 3, uy + 10, 1, 4, '#9aa0a8'); R(ux + uw / 2 + 2, uy + 10, 1, 4, '#9aa0a8');
   });
 
+  // 27/11 (lot 4, [6]) : la bibliothèque de Mary : livres en vitrine, auvent bordeaux
+  shop(TOWN_B.I.x, TOWN_B.I.y, 4, '#6a2a3a', '#8a3a4a', 'BIBLIOTHÈQUE', (ux, uy, uw) => {
+    R(ux + 4, uy + 20, 16, 10, '#5a3a22'); for (let k = 0; k < 5; k++) R(ux + 5 + k * 3, uy + 21 + (k % 2), 2, 8 - (k % 2), ['#c0392b', '#2a6ab0', '#e8c26a', '#3a8a4a', '#8a4a9a'][k]);
+    R(ux + uw - 14, uy + 34, 10, 6, '#7a4f2e'); R(ux + uw - 13, uy + 35, 8, 2, '#f4ead2');   // pile de livres
+  });
   // boulangerie (x4-7, y16-18) : pains en vitrine, auvent crème
   shop(TOWN_B.O.x, TOWN_B.O.y, 4, '#c98a4a', '#e0a560', 'BOULANGERIE', (ux, uy, uw) => {
     R(ux + 4, uy + 22, 14, 6, '#8a5a32'); for (let k = 0; k < 3; k++) { disc(g, ux + 7 + k * 4, uy + 22, 2, '#d9a050'); R(ux + 6 + k * 4, uy + 21, 3, 1, '#f2c88a'); }

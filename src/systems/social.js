@@ -1,9 +1,11 @@
 import { manuCacheTalk } from './cachette.js';
-import { placeAtCounter } from './counters.js';
+import { placeAtCounter, michouSees } from './counters.js';
+import { suzieAtStand } from './etal.js';
 import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
-import { TOWN_SX, TOWN_SY } from '../world/scenes.js';
+import { TOWN_SX, TOWN_SY, TOWN_B } from '../world/scenes.js';
+const MICHOU_DOOR = { x: TOWN_B.U.x + TOWN_B.U.w / 2, y: TOWN_B.U.y + TOWN_B.U.h + .9 };   // 27/11 : devant le magasin général
 import { minerTalk } from './bigrock.js';
 import { roukyTalk } from './rouky.js';
 import { golgolasTalk } from './golgolas.js';
@@ -149,10 +151,11 @@ export function orbitNPC(n, t) {
 const LEISURE_SAT = [[13.5, 9.6], [22.5, 9.6], [18.5, 5.6], [12.6, 6.6]].map(([x, y]) => ({ scene: 'town', x: x * TOWN_SX, y: y * TOWN_SY }));   // (25/11 : ville agrandie)
 const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 14.5 * TOWN_SX, y: 9.6 * TOWN_SY }];
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
-  if (placeAtCounter(n, S)) return;   // 27/11 (lot 4, [4]) : 9 h – 18 h derrière son comptoir, sauf le dimanche
+  if (n.id === 'suzie' && suzieAtStand(S)) { n.scene = 'none'; return; }   // elle nous présente l'étal (dessinée sur la place)
+  if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
+  if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
-  if (n.id === 'suzie' && S.minute >= 420 && S.minute < 1140) { n.scene = 'none'; return; }   // 25/11 : le jour, Suzie est à son étal (dessinée sur la place)
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable
     const w = n.worker, day = S.minute >= w.from && S.minute < w.to, off = !n.napping && (routineDay(S) - 1) % 7 >= 5;
