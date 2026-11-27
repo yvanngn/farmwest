@@ -6,7 +6,7 @@ import { farmView } from './farmview.js';
 import { setFarmLot } from '../world/map.js';
 
 export const SPEED = 4.5; // tuiles / s
-export const RUN_MULT = 1.6;   // 26/11 : course (bouton d'action maintenu en marchant, ou Maj au clavier) 💡
+export const RUN_MULT = 1.8;   // 27/11 (nuit) : +0,2 ; 26/11 : course (bouton d'action maintenu en marchant, ou Maj au clavier) 💡
 const R = 0.3;
 
 export function blocked(S, x, y) {

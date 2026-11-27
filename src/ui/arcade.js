@@ -3,7 +3,8 @@
 // Clavier : flèches / ZQSD, Espace = attaque, E = grosse attaque, Échap = quitter.
 import { newMatch, step, attack, shoot, SHOT, KICK, FRICTION, MAPS, MAP_IDS, FW, FH, R, BALL_R, visibleTo, inBush, payArcade, arcadeEnd, GOALS_TO_WIN, ARCADE_PRICE, snapshot, applySnapshot, pickHost, WAIT_MS } from '../systems/brawl.js';
 import { drawChar } from '../render/sprites.js';
-import { CHARS, knownChars } from '../systems/brawlchars.js';
+import { CHARS, knownChars, charStats } from '../systems/brawlchars.js';
+import { ARC_PICK } from '../data/arcadetexts.js';
 import { MATCH_T, SUDDEN_T, DUEL_KOS, human2 } from '../systems/brawl.js';
 const T = 16;
 // 25/11 : petits sprites des habitants pour reconnaître les joueurs (bleus : toi, Luna, Franck ; rouges : Jojo, Igor, Hailey)
@@ -16,7 +17,7 @@ export function createArcade(g) {
   ov.innerHTML = `<div class="arcade"><div class="arc-top"><b id="arcScore"></b><span id="arcMap"></span><button id="arcQuit">✕</button></div>
     <canvas id="arcCv" width="${FW * T}" height="${FH * T}"></canvas><div id="arcMsg"></div>
     <div class="arc-btns"><button id="arcSup" disabled>💥</button><button id="arcAtk">🔫</button></div>
-    <div id="arcPick" hidden><b>🕹️ Farm Ball</b><div class="ap-modes"><button data-mode="match" class="on">⚽ Match 3 contre 3</button><button data-mode="duel">⚔️ Duel</button></div><small>Choisis ton personnage (les habitants que tu connais) :</small><div id="apList"></div></div></div>`;
+    <div id="arcPick" hidden><b>🕹️ Farm Ball</b><div class="ap-modes"><button data-mode="match" class="on">⚽ Match 3 contre 3</button><button data-mode="duel">⚔️ Duel</button></div><small id="apHint"></small><div id="apList"></div><div id="apCard"></div></div></div>`;
   document.body.appendChild(ov);
   const st = document.createElement('style'); st.textContent = `#ovArcade{background:#111;z-index:60}.arcade{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;touch-action:none}
     .arc-top{display:flex;gap:12px;align-items:center;color:#fff;font:bold 18px sans-serif;padding:6px}.arc-top button{font-size:18px}
@@ -25,6 +26,7 @@ export function createArcade(g) {
     .arc-btns #arcSup{background:#f0b030}.arc-btns #arcSup:disabled{opacity:.35}
     #arcPick{position:absolute;inset:8px;overflow:auto;background:rgba(20,16,12,.96);color:#fff6e0;border-radius:12px;padding:10px;font:14px sans-serif;z-index:3}#arcPick b{font-size:20px;color:#ffd24a}
     .ap-modes{display:flex;gap:8px;margin:8px 0}.ap-modes button{flex:1;padding:8px;font:bold 15px sans-serif;border-radius:8px;border:2px solid #777;background:#333;color:#fff}.ap-modes button.on{border-color:#ffd24a;background:#5a4420}
+    #apList button.on{border-color:#ffd24a;background:#4a3a20}#apCard{margin-top:8px;padding:8px;border-radius:8px;background:#2a2420;color:#fff6e0;font:12px sans-serif}#apCard h3{margin:0 0 6px;font-size:16px;color:#ffd24a}#apCard h3 small{color:#d8c8a8;font-size:12px;margin-left:6px}.ap-st{display:flex;align-items:center;gap:6px;margin:3px 0}.ap-st span{width:62px}.ap-st i{flex:1;height:9px;background:#0006;border-radius:5px;overflow:hidden}.ap-st b{display:block;height:100%;background:linear-gradient(90deg,#7ac04a,#ffd24a)}#apCard button{margin-top:6px;padding:8px 16px;font-weight:bold}
     #apList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}#apList button{text-align:left;padding:8px;border-radius:8px;border:2px solid #555;background:#2a2420;color:#fff6e0;font:12px sans-serif}#apList button b{font-size:15px;color:#ffd24a;display:block}#apList button i{color:#9ad0ff;font-style:normal}
     #arcJoy{position:absolute;left:18px;bottom:24px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.5);touch-action:none}#arcKnob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none}`;   // 26/11 : joystick visible à gauche
   document.head.appendChild(st);
@@ -201,9 +203,17 @@ export function createArcade(g) {
     open(kind = 'solo') {
       if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🕹️ Une partie coûte ${ARCADE_PRICE} $.`); return; }
       const P = $('#arcPick'), list = $('#apList');
-      list.innerHTML = knownChars(g.S).map(id => { const C = CHARS[id]; return `<button data-ch="${id}"><b>${C.n}</b><i>${C.role}</i><br>${C.d}</button>`; }).join('');
+      // 27/11 (nuit, demande de l'utilisateur) : on choisit, on voit sa fiche (caractéristiques), puis « Jouer »
+      const T = ARC_PICK, ids = knownChars(g.S); if (!ids.includes(myCh)) myCh = ids[0];
+      $('#apHint').textContent = T.choisis;
+      const card = () => { const C = CHARS[myCh], st = charStats(myCh), bar = (k, v) => `<div class="ap-st"><span>${T[k]}</span><i><b style="width:${Math.round(v * 100)}%"></b></i></div>`;
+        $('#apCard').innerHTML = `<h3>${C.n} <small>${T.role} : ${C.role}</small></h3>${bar('vie', st.vie)}${bar('vitesse', st.vitesse)}${bar('degats', st.degats)}${bar('portee', st.portee)}<p>${C.d}</p><button class="primaire" data-go>${T.jouer}</button>`;
+        list.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.ch === myCh)); };
+      list.innerHTML = ids.map(id => { const C = CHARS[id]; return `<button data-ch="${id}"><b>${C.n}</b><i>${C.role}</i></button>`; }).join('');
+      card();
+      $('#apCard').onclick = e => { if (e.target.closest('[data-go]')) { P.hidden = true; launch(kind); } };
       P.querySelectorAll('.ap-modes button').forEach(b => { b.classList.toggle('on', b.dataset.mode === pickMode); b.onclick = () => { pickMode = b.dataset.mode; P.querySelectorAll('.ap-modes button').forEach(o => o.classList.toggle('on', o === b)); }; });
-      list.onclick = e => { const b = e.target.closest('button[data-ch]'); if (!b) return; myCh = b.dataset.ch; P.hidden = true; launch(kind); };
+      list.onclick = e => { const b = e.target.closest('button[data-ch]'); if (!b) return; myCh = b.dataset.ch; card(); };
       $('#arcScore').textContent = '🕹️ Farm Ball'; $('#arcMap').textContent = ''; P.hidden = false; ov.classList.add('on'); g.arcade = true;
     },
     isOpen: () => ov.classList.contains('on')

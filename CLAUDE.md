@@ -39,7 +39,7 @@
 - **Tout texte ou dialogue écrit par Claude est « nouveau » (🆕)** tant que l'utilisateur ne l'a pas validé **à la main**. Ne jamais l'ajouter soi-même à `tools/dialogues_valides.txt` ni lancer `--valider` sans que l'utilisateur ait relu ; ne jamais le présenter comme validé.
 - L'utilisateur relit et valide **dans le jeu** : mode god (Réglages → « yvan ») → ✏️ Textes → **🆕 À valider** (tout ce qui est nouveau, surligné en jaune, bouton ✅ par ligne ou « ✅ Tout valider »). Ses validations et ses corrections sont en base (`ferme_texts`, clé `meta.valides`) et valent pour tout le monde, sans pousser de version.
 - `node tools/export-dialogues.mjs` régénère aussi `src/data/valides.js` (empreintes des textes validés du dépôt) : le relancer après chaque `--valider`.
-- Tout nouveau texte du jeu doit passer par le registre (`src/systems/texts.js`) : le mettre dans les données (habitants, listes exportées) plutôt qu'en dur dans le code, pour qu'il soit modifiable et repéré 🆕 dans l'éditeur.
+- **Règle du 27/11 (nuit) : TOUS les futurs textes passent par le registre** (`src/systems/texts.js`) — donc en base et modifiables par l'utilisateur dans l'éditeur, repérés 🆕. Jamais de texte en dur dans le code : le mettre dans un fichier de données (objet ou liste exporté, avec `{nom}`… pour les variables) et ajouter ce fichier au registre (groupe `AUTRES`).
 - Signaler à la fin de chaque lot combien de textes 🆕 ont été ajoutés.
 
 ## Versions (règle de l'utilisateur)

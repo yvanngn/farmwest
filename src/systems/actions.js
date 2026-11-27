@@ -271,8 +271,8 @@ function act0(g, tx, ty) {
     return t === 'B' ? (sleep(g) ? 'sleep' : 'none') : 'none';
   }
   if (BUILDINGS[sc]) return tileAt(sc, tx, ty) === 'H' ? (feedAll(g, sc) ? 'feedAll' : 'none') : 'none';
-  if (isBin(tx, ty)) { g.bus.emit('open', 'sell'); return 'sell'; }
-  if (S.objs[key(tx, ty)]) return hitObject(g, tx, ty) ? 'hit' : 'none';
+  if ((S.scene || 'farm') === 'farm' && isBin(tx, ty)) { g.bus.emit('open', 'sell'); return 'sell'; }
+  if ((S.scene || 'farm') === 'farm' && S.objs[key(tx, ty)]) return hitObject(g, tx, ty) ? 'hit' : 'none';   // 27/11 (nuit, bug signalé au quartier) : les arbres de la ferme ne sont que sur la ferme
   const a = findAnimalAt(S, tx, ty);
   if (a) return interactAnimal(g, a);
   return farmAction(g, tx, ty) ? 'farm' : 'none';
