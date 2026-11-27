@@ -76,11 +76,19 @@ export function applyHome(S) {
 }
 export const resetHomeCache = () => { applied = null; };
 
-// 27/11 (soir) : chez un voisin (« maison@N »), son rez-de-chaussée avec ses pièces (l'étage et la cave restent chez lui).
+// 27/11 (soir) : chez un voisin (« maison@N »), son rez-de-chaussée avec ses pièces ; (nuit) et son étage, sa cave.
 const seenFor = {};
 export function homeFor(lot, home) {
   BASE ||= LAYOUTS.maison.slice();
   const sc = 'maison@' + lot, k = (home.lvl || 1) + ':' + (home.rooms || []).join(','); if (seenFor[sc] === k || !SCENES[sc]) return false; seenFor[sc] = k;
-  const L = homeLayouts(home, BASE).maison; LAYOUTS[sc] = L; SCENES[sc] = { ...SCENES[sc], W: L[0].length, H: L.length };
+  const P = homeLayouts(home, BASE), L = P.maison, out = SCENES[sc].doors.find(d => /^farm/.test(d.to)) || SCENES[sc].doors[0];
+  // 27/11 (nuit) : son étage et sa cave aussi (mêmes escaliers que chez soi, scènes « maison_etage@N », « maison_cave@N »)
+  const doors = [out];
+  if (P.maison_etage) doors.push({ ...STAIRS_UP, to: 'maison_etage@' + lot, spawn: { x: 6.5, y: 3.4 } });
+  if (P.maison_cave) doors.push({ ...STAIRS_DOWN, to: 'maison_cave@' + lot, spawn: { x: 6.5, y: 3.4 } });
+  LAYOUTS[sc] = L; SCENES[sc] = { ...SCENES[sc], W: L[0].length, H: L.length, doors };
+  for (const f of ['maison_etage', 'maison_cave']) { const F = P[f], s2 = f + '@' + lot; if (!F) { delete SCENES[s2]; continue; }
+    LAYOUTS[s2] = F; SCENES[s2] = { ...(SCENES[f] || {}), W: F[0].length, H: F.length, ...(f === 'maison_cave' ? { dark: true } : {}),
+      doors: [{ x: 7, y: 2, to: sc, spawn: f === 'maison_etage' ? { x: STAIRS_UP.x - .5, y: STAIRS_UP.y + .5 } : { x: STAIRS_DOWN.x + 1.5, y: STAIRS_DOWN.y + .5 } }] }; }
   return true;
 }

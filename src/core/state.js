@@ -9,7 +9,7 @@ export function defaultState() {
       bigRock: { hits: 0, letter: false, read: false, met: false },   // lot 29 : l'énorme rocher de la carrière
       // nom par défaut (modifiable à la création)
     look: { doll: true, body: 'h', skin: '#f4c8a0', eye: '', hair: 'messy', hairC: '#8a4f28', beard: '', hat: '', hatC: '#8a4a26', top: 'plaid', shirt: '#c0342e', extra: 'overalls', extraC: '#3f62a8', scarf: '', bottom: 'pant', pants: '#4a6aaa', shoes: '#6a3e22', backpack: 0 },   // héros en poupée de sprites (src/render/heroDoll.js)   // hero : dessiné depuis la planche de sprites, recolorée selon la personnalisation   // planche docs/personnages-reference.jpg : salopette bleue, chemise à carreaux, sac à dos
-    money: 500, energy: 100, maxE: 100, hp: 100, maxHp: 100,
+    money: 200, energy: 100, maxE: 100, hp: 100, maxHp: 100,
     stats: { playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, gifts: 0, ballWin: 0, ballLose: 0, nights: 0 },   // 27/11 (lot 3) : statistiques (src/systems/stats.js)
     day: 1, season: 0, year: 1, minute: CFG.DAY_START, weather: 'sun',
     inv: { tent: 1 },   // 17/11 : seulement la tente au départ (plus de graines, de foin ni de sac à dos)

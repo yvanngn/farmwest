@@ -283,27 +283,30 @@ export function createMenu(g, opts) {
     sellto: s => { document.getElementById('ovBag').classList.remove('on'); g.bus.emit('open', 'sellTo:' + s); }, equip: id => equip(g, id), unequip: k => unequip(g, k),
     bag: () => buyBag(g), bench: () => repairBench(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };
+  let selG = null;   // 27/11 (nuit) : rubrique ouverte sans écran (ex. « Partie » en solo : Carte et Réglages sont des boutons d'action)
   function render() {
-    const gid = groupOf(tab), dots = opts.dots ? opts.dots() : {};
+    const gid = selG || groupOf(tab), dots = opts.dots ? opts.dots() : {};
     $('#tabs').innerHTML = `<div class="m-seg">${GROUPS.filter(G => tilesOf(g.S, G.id).length).map(G => { const nw = tilesOf(g.S, G.id).some(([k]) => (k === 'quests' && dots.quests) || (dots.tiles || []).includes(k));
       return `<button data-g="${G.id}" class="${G.id === gid ? 'on' : ''}${nw ? ' m-new' : ''}">${G.n}${nw ? '<i class="m-dot">✨</i>' : ''}</button>`; }).join('')}</div>`
       + `<div class="m-tiles">${tilesOf(g.S, gid).map(([k, i, n]) => { const nw = (k === 'quests' && dots.quests) || (dots.tiles || []).includes(k);   // 27/11 (lot 2, [14]) : ce qui est nouveau est mis en évidence
         return `<button data-t="${k}" class="m-tile${k === tab ? ' on' : ''}${nw ? ' m-new' : ''}"><big>${i}</big>${n}${nw ? '<i class="m-dot">✨</i>' : ''}</button>`; }).join('')}</div>`;
     const G = g.S.game, code = G && G.mode === 'multi' && G.code && !$('#tabs').hidden && gid === 'partie' ? `<p class="info code-partie">👥 Code pour rejoindre la partie : <b>${esc(G.code)}</b></p>` : '';
     const xb = xpBar(g.S), prof = !$('#tabs').hidden ? `<div class="profil"><b>${esc(g.S.name)}</b><span>Niv. ${xb.level}</span><div class="bar xp" title="${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'Niveau maximum'}"><i style="width:${Math.round(xb.p * 100)}%"></i></div><small>${xb.need ? xb.cur + ' / ' + xb.need + ' XP' : 'max'}</small></div>` : '';   // 19/11 : nom et XP passent dans le menu
-    $('#tabBody').innerHTML = prof + code + views[tab](g.S);
+    $('#tabBody').innerHTML = prof + code + (selG && selG !== groupOf(tab) ? '' : views[tab](g.S));
     if (tab === 'market' || tab === 'general') renderPlayers();
     if (tab === 'joueurs') renderGamePlayers();
   }
   $('#tabs').onclick = e => {
     const b = e.target.closest('button'); if (!b) return; audio.play('ui');
-    if (b.dataset.g) { const first = tilesOf(g.S, b.dataset.g)[0]; if (first) go(first[0]); return; }
+    if (b.dataset.g) { const first = tilesOf(g.S, b.dataset.g)[0]; if (!first) return;
+      if (first[0] === 'carte' || first[0] === 'reglages') { selG = b.dataset.g; render(); return; }   // on montre les tuiles, sans ouvrir la carte d'office
+      selG = null; go(first[0]); return; }
     if (b.dataset.t) go(b.dataset.t);
   };
   function go(t) {
     if (t === 'reglages') { close(); g.bus.emit('open', 'settings'); return; }
     if (t === 'carte') { close(); g.bus.emit('openMap'); return; }
-    tab = t; if (['journal', 'quests', 'social', 'histoire'].includes(t)) setJournalTab(g.S, t);
+    selG = null; tab = t; if (['journal', 'quests', 'social', 'histoire'].includes(t)) setJournalTab(g.S, t);
     if (opts.seenTile) opts.seenTile(t);   // 27/11 (lot 2, [14]) : la tuile ouverte n'est plus « nouvelle »
     render();
   }
@@ -320,7 +323,7 @@ export function createMenu(g, opts) {
   // seul = ouvert depuis un lieu (halle du marché) : pas d'onglets
   function openJournal() { open(journal(g.S).tab || 'journal'); }   // 26/11 : la table de la cabane ouvre le Carnet
   function open(t, seul) {
-    jmode = false; if (t) tab = t; else if (tab in TITLES || tab === 'carte' || tab === 'reglages') tab = 'sac';
+    selG = null; jmode = false; if (t) tab = t; else if (tab in TITLES || tab === 'carte' || tab === 'reglages') tab = 'sac';
     $('#tabs').hidden = !!seul; $('#ovBag').classList.toggle('seul', !!seul); $('#menuTitle').textContent = seul ? (TITLES[t] || '🏪') : '☰ Menu';
     if (opts.seenTile && (!seul || tab === 'quests')) opts.seenTile(tab);
     $('#ovBag').classList.add('on'); render();
