@@ -38,7 +38,9 @@ export function add(g, id, n = 1) {
   if (n > 0) {
     const k = Math.min(n, room(S, id));
     if (k <= 0) { dropItem(g, id, n); g.bus.emit('toast', 'Sac plein 🎒 : posé au sol'); g.bus.emit('sfx', 'denied'); return 0; }
+    const fresh = !(S.inv[id] > 0);
     S.inv[id] = (S.inv[id] || 0) + k;
+    if (fresh && !S.quickAuto) { const q = (S.quick ||= []); if (!q.includes(id)) q.push(id); if (q.length >= 8) S.quickAuto = true; }   // 27/11 (lot 1, [15]) : les premiers objets ramassés vont d'office dans la barre du bas, jusqu'à la remplir (8 = QUICK_MAX)
     if ((id === 'wood' || id === 'stone') && !(S.tips ||= {}).sell) {   // tuto de la vente, la 1re fois
       S.tips.sell = true;
       g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: SELL_TIP });

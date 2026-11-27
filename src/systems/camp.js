@@ -5,6 +5,7 @@ import { FETE } from '../data/npcs.js';
 import { CFG } from '../config.js';
 import { inRect, isPath, isSolid, key } from '../world/map.js';
 import { add } from './inventory.js';
+import { useQuick } from './player.js';
 import { newDay, nightTransition } from './time.js';
 
 export const TENT_ZONE = { x0: 1, y0: 5, x1: 9, y1: 9 };   // « à côté de la maison »
@@ -40,7 +41,7 @@ export function sleepTent(g) {
   if (feteDue(S)) { g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: FETE.sleep }); return false; }   // 22/11 : d'abord se présenter au Maire
   const t = S.tent, from = S.energy;
   newDay(g, true);
-  S.energy = Math.round(S.maxE * TENT_ENERGY);
+  S.energy = Math.round(S.maxE * TENT_ENERGY); S.hp = S.maxHp;   // 27/11 (lot 1, [21]) : toute la vie aussi
   nightTransition(g, from);   // lot 8
   ((S.quests ||= {}).debut ||= {}).dormi = true;
   S.x = t.x + .5; S.y = t.y + 1.6; S.scene = 'farm';
@@ -57,6 +58,9 @@ export function useTent(g) {
 }
 
 // Déployer la tente depuis le sac (tuto de l'inventaire) : sur la case libre la plus proche, à côté de la cabane.
+// 27/11 (lot 1, [16]) : un objet touché dans la barre du bas ; la tente se déploie tout de suite (près de la cabane, sinon un message le dit).
+// Ici et pas dans player.js : player.js est chargé avant camp.js (import circulaire).
+export function useQuickItem(g, id) { if (id === 'tent' && g.S.inv.tent > 0) return deployTent(g) ? 'tent' : 'none'; return useQuick(g, id); }
 export function deployTent(g) {
   const S = g.S;
   if (!(S.inv.tent > 0)) return false;

@@ -20,7 +20,7 @@ Règles pour chaque lot :
   - **Comptoirs tenus** : forge (Igor), atelier (Harry), animalerie (Sara), saloon (Ed), restaurant (Remy), clinique (Hailey). Igor et Harry sont dessinés derrière leur comptoir toute la journée **et** ailleurs en ville en même temps (à régler au lot 4).
   - **Habitants sans travail en ville** : Luna (ancienne informaticienne, retape sa maison), Myst (cherche du travail), Golgolas (ermite), Jade (enfant), Suzie (son étal, mais aucun comptoir). Jojo (shérif) attend devant son bureau, qui n'a pas d'intérieur. Franck travaille la nuit (coursier).
 
-## Lot 1 — Bugs rapides (solo) ☐
+## Lot 1 — Bugs rapides (solo) ☑ (27/11, v0.2.39)
 - [5] Bug quand on achète un patron à Harry : reproduire avec un test, corriger.
 - [10] Sprite de Simplet cassé.
 - [11] Luna, Jojo et Igor de profil : la jambe paraît levée sur l'image « debout » → corriger la colonne debout (`tools/stand-frames.py`), vérifier à l'écran.

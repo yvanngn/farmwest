@@ -26,3 +26,18 @@ test('26/11 : pastilles — ⭐ quand une quête avance, ☰ quand le menu a du 
   S.recipes.push('pain'); assert.equal(dots(S, shown).menu, true); seeMenu(S, shown); assert.equal(dots(S, shown).menu, false);
   assert.equal(dots(S, [...shown, 'forge']).menu, true, 'une nouvelle rubrique');
 });
+
+test('27/11 (lot 1, bug [5]) : les boutons du menu (patron chez Harry, fabriquer, tente, acheter…) ont tous leur action', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../src/ui/menu.js', import.meta.url), 'utf8');
+  const block = src.slice(src.indexOf('const handlers = {'), src.indexOf('};', src.indexOf('const handlers = {'))).replace(/\/\/[^\n]*/g, '');   // sans les commentaires
+  for (const k of ['use', 'quick', 'deploy', 'craft', 'hcraft', 'rcat', 'buy', 'pattern', 'buy5', 'animal', 'sellto', 'equip', 'unequip', 'bag', 'bench', 'build', 'stack'])
+    assert.match(block, new RegExp('\\b' + k + ': '), `action « ${k} » absente (avalée par un commentaire ?)`);
+  const used = new Set([...src.matchAll(/data-([a-z0-9]+)="/g)].map(m => m[1]).filter(k => !['k', 'v', 'b', 't', 'g', 'id'].includes(k)));
+  for (const k of used) if (/^(use|quick|deploy|craft|hcraft|rcat|buy|pattern|buy5|animal|sellto|equip|unequip|bag|bench|build|stack|up)$/.test(k)) assert.match(block, new RegExp('\\b' + k + ': '), k);
+});
+
+test('27/11 (lot 1, [26]) : le carnet des poissons reste caché tant qu’on n’a pas la canne à pêche', async () => {
+  const { defaultState } = await import('../src/core/state.js');
+  const S = defaultState(); assert.equal(tabShown(S, 'poissons'), false); assert.equal(tilesOf(S, 'carnet').some(t => t[0] === 'poissons'), false);
+  S.tools = { ...S.tools, rod: 1 }; assert.equal(tabShown(S, 'poissons'), true);
+});

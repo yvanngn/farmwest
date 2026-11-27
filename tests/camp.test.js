@@ -35,3 +35,11 @@ test('maison réparée mais sans lit : on ne peut pas y dormir', () => {
   const bed = (() => { for (let y = 0; y < 10; y++) for (let x = 0; x < 12; x++) if (act(g, x, y) === 'nobed') return true; return false; })();
   assert.equal(bed, true); assert.equal(S.day, 1);
 });
+
+test('27/11 (lot 1, [16]) : la tente se déploie depuis la barre du bas, près de la cabane (sinon un message)', async () => {
+  const { useQuickItem: useQuick } = await import('../src/systems/camp.js');
+  const far = makeGame({ state: { inv: { tent: 1 }, bed: false, x: 30.5, y: 20.5 } }), toasts = []; far.g.bus.on('toast', t => toasts.push(t));
+  assert.equal(useQuick(far.g, 'tent'), 'none'); assert.match(toasts[0], /cabane/); assert.equal(far.S.inv.tent, 1);
+  const near = makeGame({ state: { inv: { tent: 1 }, bed: false, x: 5.5, y: 8.5 } });
+  assert.equal(useQuick(near.g, 'tent'), 'tent'); assert.ok(near.S.tent); assert.equal(near.S.inv.tent || 0, 0);
+});
