@@ -59,7 +59,8 @@ export function buildWild(season, name = 'wild') {
     const px = x * T, py = y * T;
     paintGrass(R, r, px, py, x, y, B, season);   // Farmwest (7a) : herbe en brins
     for (let k = 0; k < 0; k++) { const sx = px + 1 + (r() * 12 | 0), sy = py + 2 + (r() * 10 | 0), d = shade(B, .75); R(sx, sy + 1, 1, 2, d); R(sx + 2, sy + 1, 1, 2, d); R(sx + 1, sy, 1, 3, d); }
-    if (L[y][x] === 'D') { R(px, py, T, T, '#5a4a3a'); R(px + 2, py + 2, 10, 12, '#2a2220'); R(px, py, T, 2, '#8a7a68'); }
+    if (L[y][x] === ',' || (name === 'gforet' && L[y][x] === 'D')) { R(px, py, T, T, '#8a6a44'); R(px + (x * 5 % 11), py + (y * 7 % 13), 2, 1, '#a8865a'); R(px + (y * 3 % 13), py + (x * 11 % 12), 1, 1, '#6e5234'); }   // 27/11 (lot 9) : chemin de terre (grande forêt)
+    else if (L[y][x] === 'D') { R(px, py, T, T, '#5a4a3a'); R(px + 2, py + 2, 10, 12, '#2a2220'); R(px, py, T, 2, '#8a7a68'); }
   }
   // rochers (#) puis arbres (T), triés de haut en bas
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === '#') {
@@ -93,6 +94,18 @@ export function drawMob(c, e, now) {
     R(-10, -8 + bob, 4, 3, f); R(6, -8 + bob, 4, 3, f);                                            // bras
     for (let k = 0; k < 3; k++) { R(-11 + k, -5 + bob, 1, 4, '#ece4d4'); R(8 + k, -5 + bob, 1, 4, '#ece4d4'); }   // grandes griffes
     R(-5, 2, 4, 2, d); R(1, 2, 4, 2, d);
+    return;
+  }
+  if (e.type === 'sanglier' || e.type === 'grand_sanglier') {   // 27/11 (lot 9) : sanglier (poil brun-noir, défenses) ; le boss est plus gros, avec une crête rousse
+    const big = e.type === 'grand_sanglier', k = big ? 2 : 1, f = e.hit > 0 ? '#ffffff' : big ? '#3e2a22' : '#5a4034', d = big ? '#24160f' : '#3a2820', bob = Math.round(Math.sin(now / 150 + e.x) * 1);
+    const Q = (a, b, w, h, col) => R(a * k, (b + bob) * k, w * k, h * k, col);
+    c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(px - 8 * k, py + 3, 16 * k, 2 * k);
+    Q(-8, -9, 14, 9, f); Q(-8, -10, 12, 2, d); Q(-8, 0, 14, 1, d);                 // corps, échine
+    Q(5, -10, 7, 8, f); Q(11, -7, 2, 4, '#c49a8a'); Q(12, -6, 1, 1, '#2a1a1a');     // tête, groin
+    Q(7, -8, 1, 1, big ? '#ff4a2a' : '#1a1010'); Q(6, -12, 2, 2, d);               // œil, oreille
+    Q(10, -4, 1, 3, '#f4ece0'); Q(11, -5, 1, 1, '#f4ece0');                        // défense
+    if (big) { for (let j = -6; j < 4; j += 2) Q(j, -12, 1, 2, '#c0582a'); }       // crête rousse du boss
+    R(-6 * k, 1 * k, 2 * k, 3 * k, d); R(-1 * k, 1 * k, 2 * k, 3 * k, d); R(3 * k, 1 * k, 2 * k, 3 * k, d);
     return;
   }
   if (e.type === 'pig') {
@@ -145,4 +158,26 @@ function drawShroomPix(c, pat, k, color) {
     const ch = pat[r][q]; if (ch === ' ') continue;
     c.fillStyle = col[ch]; c.fillRect(Math.round(q * k), Math.round(r * k), Math.ceil(k), Math.ceil(k));
   }
+}
+
+// 27/11 (lot 9) : animaux de la grande forêt (on les regarde, ils fuient) et le troll des bois.
+export function drawCritter(c, a, now) {
+  const px = Math.round(a.x * T), py = Math.round(a.y * T), m = a.left ? -1 : 1, step = (a.vx || a.vy) ? ((now / 120 | 0) % 2) : 0;
+  const R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(m > 0 ? px + x : px - x - w, py + y, w, h); };
+  c.fillStyle = 'rgba(0,0,0,.22)'; c.fillRect(px - 6, py + 2, 12, 2);
+  if (a.k === 'lapin') { R(-4, -5, 7, 5, '#b8a08a'); R(2, -8, 4, 4, '#b8a08a'); R(3, -12, 1, 4, '#a08a74'); R(5, -12, 1, 4, '#a08a74'); R(5, -7, 1, 1, '#1a1010'); R(-5, -4, 2, 2, '#f4ece0'); R(-3, 0, 2, 1 + step, '#8a7460'); R(1, 0, 2, 2 - step, '#8a7460'); return; }
+  R(-7, -12, 12, 7, '#a0683a'); R(-7, -6, 12, 1, '#7a4e2a'); R(4, -17, 5, 6, '#a0683a'); R(8, -15, 2, 2, '#3a2418'); R(6, -16, 1, 1, '#1a1010');   // cerf : corps, tête
+  R(3, -22, 1, 5, '#e0cfa8'); R(1, -23, 3, 1, '#e0cfa8'); R(6, -22, 1, 5, '#e0cfa8'); R(6, -23, 3, 1, '#e0cfa8');   // bois
+  R(-4, -10, 2, 2, '#f0e0c0'); R(-6, -5, 2, 5 - step, '#6a4224'); R(-2, -5, 2, 5, '#6a4224'); R(1, -5, 2, 5 - (1 - step), '#6a4224'); R(3, -5, 2, 5, '#6a4224');
+}
+export function drawTroll(c, x, y, now) {
+  const px = x * T + 8, py = y * T + 14, b = Math.round(Math.sin(now / 400) * 1), R = (a, bb, w, h, col) => { c.fillStyle = col; c.fillRect(px + a, py + bb, w, h); };
+  c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 11, py + 1, 22, 3);
+  R(-9, -22 + b, 18, 18, '#6f8a52'); R(-9, -22 + b, 18, 3, '#86a464'); R(-7, -6, 5, 7, '#5a7040'); R(2, -6, 5, 7, '#5a7040');   // corps, jambes
+  R(-8, -14 + b, 16, 8, '#7a5a3a'); R(-8, -14 + b, 16, 1, '#5a3e26');                                     // pagne / sacoche
+  R(-6, -32 + b, 12, 11, '#7f9c5e'); R(-7, -29 + b, 2, 4, '#6f8a52'); R(5, -29 + b, 2, 4, '#6f8a52');       // tête, oreilles
+  R(-4, -28 + b, 2, 2, '#f4e08a'); R(2, -28 + b, 2, 2, '#f4e08a'); R(-2, -25 + b, 4, 3, '#5a7040'); R(-4, -22 + b, 1, 2, '#f4ece0'); R(3, -22 + b, 1, 2, '#f4ece0');   // yeux, nez, crocs
+  R(-13, -20 + b, 4, 12, '#6f8a52'); R(9, -20 + b, 4, 12, '#6f8a52');                                     // bras
+  R(12, -26 + b, 3, 18, '#6a4426'); R(11, -30 + b, 6, 6, '#7a5030');                                     // massue
+  R(-16, -6, 10, 5, '#8a5a32'); R(-15, -8, 3, 2, '#d0b070'); R(-11, -8, 2, 2, '#c84a4a');                // étal sur une souche
 }

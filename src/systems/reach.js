@@ -5,13 +5,14 @@ import { natureAt } from './nature.js';
 import { forestTreeAt } from './foret.js';
 import { forestOpen } from './blockers.js';
 import { doorAt } from '../world/scenes.js';
+import { inForestBlock, inGforetBlock } from '../world/map.js';
 const DIRS = [[0, 1], [0, -1], [-1, 0], [1, 0]];
 // Y a-t-il quelque chose à frapper avec cet outil sur cette case ?
 export function hittable(S, x, y, tool) {
   const sc = S.scene || 'farm', k = x + ',' + y;
   if (sc === 'farm' && S.objs && S.objs[k] && TOOL_FOR[S.objs[k].t] === tool) return true;
   if (tool === 'pick') { const N = natureAt(S, sc); if (N && N.rocks && N.rocks[k]) return true; if (sc === 'wild' && S.wild && S.wild.rocks && S.wild.rocks[k]) return true; }
-  if (tool === 'axe') { if (forestTreeAt(S, x, y)) return true; const d = doorAt(sc, x, y); if (d && !forestOpen(S) && (d.to === 'edge:E' || d.to === 'foret')) return true; }
+  if (tool === 'axe') { if (forestTreeAt(S, x, y)) return true; const d = doorAt(sc, x, y); if (d && !forestOpen(S) && (d.to === 'edge:E' || d.to === 'foret')) return true; if (inForestBlock(S, x, y) || inGforetBlock(S, x, y)) return true; if (sc === 'gforet' && S.gforet && S.gforet.trees && S.gforet.trees[k]) return true; }
   return false;
 }
 // 27/11 (lot 2, [23], demande de l'utilisateur) : on vise l'élément DEVANT le personnage, dans sa direction, plus celui d'à côté.

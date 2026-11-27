@@ -72,7 +72,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -81,14 +81,17 @@ export function createMenu(g, opts) {
   let tab = 'sac', recCat = 'feu', recPage = 0, jmode = false;
   const card = (h, cls = '') => `<div class="card ${cls}">${h}</div>`;
   // grille d'achat d'un commerce (×1 et ×5)
-  const shopGrid = (S, id) => '<div class="grid">' + [...SHOPS[id].sells, ...(SHOPS[id].seasonal ? seasonSeeds(S.season || 0) : [])].filter(k => isUnlocked(S, k)).map(k => {   // 27/11 : + graines de saison const x = it(k);
+  const shopGrid = (S, id) => '<div class="grid">' + [...SHOPS[id].sells, ...(SHOPS[id].seasonal ? seasonSeeds(S.season || 0) : [])].filter(k => isUnlocked(S, k)).map(k => {   // 27/11 : + graines de saison
+    const x = it(k);
     return card(`<div class="t">${iconHTML(k)} <b>${x.n}</b></div><div>${x.buy} $${x.eat ? ' · se mange' : ''}</div><div class="row" style="margin:0"><button data-buy="${k}" ${S.money >= x.buy ? '' : 'disabled'}>Acheter</button><button data-buy5="${k}" ${S.money >= x.buy * 5 ? '' : 'disabled'}>×5</button></div>`); }).join('') + '</div>';
-  const patternGrid = (S, shop) => { const ps = Object.entries(PATTERNS).filter(([, p]) => p.shop === shop && p.recipe !== 'chaudron');   // 20/11 : le chaudron vient de Remy if (!ps.length) return '';
+  const patternGrid = (S, shop) => { const ps = Object.entries(PATTERNS).filter(([, p]) => p.shop === shop && p.recipe !== 'chaudron');   // 20/11 : le chaudron vient de Remy
+    if (!ps.length) return '';
     return '<h3>📜 Patrons</h3><div class="grid">' + ps.map(([id, p]) => { const r = p.pot ? POT_RECIPES[p.recipe] : HAND_RECIPES[p.recipe], o = it(r.out), own = hasPattern(S, id);
       return card(`<div class="t">📜 <b>${p.n}</b></div><div>${o.i} ${o.n} : ${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}`).join(' ')}</div><div>${p.price} $ · ${JOBS[p.job].i} ${JOBS[p.job].n}${p.pot ? ' · chaudron 🍲' : ''}</div>${own ? '<small>✅ Déjà appris</small>' : p.soon ? '<button disabled>⏳ Bientôt</button>' : p.lvl && level(S) < p.lvl ? `<button disabled>🔒 Niveau ${p.lvl}</button>` : `<button data-pattern="${id}" ${S.money >= p.price ? '' : 'disabled'}>Acheter le patron</button>`}`); }).join('') + '</div>'; };
   const sellBtn = shop => `<p class="row" style="margin:4px 0"><button data-sellto="${shop}">💰 Vendre ici (${SELL_RATE.shop * 100} % du prix)</button></p>`;   // 20/11
   const views = {
     joueurs: S => `<p class="info">👥 Les joueurs de la partie${S.game && S.game.code ? ' (code ' + esc(S.game.code) + ')' : ''}. Dernière connexion : dernière sauvegarde.</p><div id="plList"><p class="info">⏳ Chargement…</p></div>`,
+    trollShop: S => `<p class="info">Le troll a étalé sa marchandise sur une souche. Il ne repassera pas avant un moment…</p>${shopGrid(S, 'troll')}`,   // 27/11 (lot 9)
     saloonShop: S => `<p class="info">Les boissons d’Ed : elles rendent de l’énergie. Le coca donne en plus un coup de vitesse (+50 %) pendant 5 minutes.</p>${shopGrid(S, 'saloon')}`,   // 25/11
     igorShop: S => `<p class="info">Patrons et outils du forgeron.</p>${sellBtn('forge')}${patternGrid(S, 'forge')}${shopGrid(S, 'forge')}`,
     bakery: S => `<p class="info">Farine et patrons : le pain se prépare au chaudron.</p>${sellBtn('bakery')}${patternGrid(S, 'bakery')}${shopGrid(S, 'bakery')}`,

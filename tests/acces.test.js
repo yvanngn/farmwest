@@ -10,10 +10,10 @@ import { CFG } from '../src/config.js';
 // Où mène réellement chaque porte (en tenant compte des sorties de fermes et des portes « lot »)
 const resolve = (S, sc, d) => { const fd = farmDoor({ ...S, scene: sc }, d); if (fd) return fd.to ? { to: fd.to, spawn: fd.spawn } : null; return { to: d.to, spawn: d.spawn }; };
 const sizeOf = sc => sc === 'farm' ? { W: CFG.W, H: CFG.H } : SCENES[sc];
-const walkable = (sc, x, y) => !isSolid({ scene: sc, objs: {}, built: {} }, Math.floor(x), Math.floor(y));
+const walkable = (sc, x, y) => !isSolid({ scene: sc, objs: {}, built: {}, flags: { foretTree: true, gforetTree: true } }, Math.floor(x), Math.floor(y));
 
 test('20/11 : chaque sortie extérieure dépose sur une case praticable, au bord par lequel on revient', () => {
-  setFarmLot(0); const S = { farmLot: 0 }, bad = [];
+  setFarmLot(0); const S = { farmLot: 0, flags: { foretTree: true, gforetTree: true } }, bad = [];
   for (const sc of Object.keys(SCENES)) {
     if (sc === 'farm:0') continue;   // c'est « farm » pour le joueur de la ferme principale
     for (const d of SCENES[sc].doors) {

@@ -1,3 +1,4 @@
+import { applyHome, homeKey } from '../systems/home.js';
 import { CHEST_COLORS } from '../systems/chests.js';
 import { signBoard } from './pixfont.js';
 import { STOPS } from '../systems/coach.js';
@@ -7,7 +8,7 @@ import { folkSprite, CAST } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
-import { GOLGO_CENTER, METEOR } from '../world/scenes.js';
+import { GOLGO_CENTER, METEOR, VISIT_FARM } from '../world/scenes.js';
 import { isHouse as _isHouse, isGrange as _isGrange, buildingAt as _bAt, setFarmLot } from '../world/map.js';
 const ROOF_TILES = 'MUJRAHBEXCGNKOVZLPY';
 // 18/11 : tuile de bâtiment (le toit déborde au-dessus) : le héros derrière passe sous le toit, en transparence
@@ -173,7 +174,8 @@ import { raoulHere } from '../systems/raoul.js';
 import { HORSES, horseAt } from '../systems/horses.js';
 import { netDropsIn } from '../systems/netdrops.js';
 import { ghostRect, canPlace } from '../systems/placement.js';
-import { freeToBuild } from '../world/map.js';
+import { freeToBuild, FOREST_BLOCK, GFORET_BLOCK } from '../world/map.js';
+import { gforetOpen } from '../systems/blockers.js';
 import { facingTile } from '../systems/movement.js';
 import { swingP } from '../net/multiplayer.js';
 // 27/11 (lot 5, [1]) : en courant, le corps rebondit d'un pixel aux temps forts du pas (course plus marquée)
@@ -186,7 +188,7 @@ import { bynouPos } from '../systems/bynou.js';
 import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
-import { buildWild, drawMob, drawZRock, drawShroom, drawForestTree } from './wild.js';
+import { buildWild, drawMob, drawZRock, drawShroom, drawForestTree, drawCritter, drawTroll } from './wild.js';
 import { MUSHROOMS } from '../data/items.js';
 import { LAYOUTS, FOREST_CHEST, syncForest, forestKey } from '../world/scenes.js';
 import { toolIcon, drawToolPix, heroSheetName } from './sprites.js';
@@ -414,14 +416,15 @@ let swing = null;
     if (S.scene && !SCENES[S.scene]) { S.scene = 'farm'; S.x = 16.5; S.y = 30; }   // 25/11 : scène inconnue (ancienne sauvegarde, essai) → retour à la ferme au lieu de figer le jeu
     const scene = S.scene || 'farm', outside = scene === 'farm', sky = outside || !!SCENES[scene].outdoor, SC = SCENES[scene];
     { const sh = sky ? sunShadow(S.minute) : { dx: 0, sx: 1 }; SHADOW.dx = sh.dx; SHADOW.sx = sh.sx; }   // 7g : ombres selon l'heure
-    if ((scene === 'house' || scene === 'maison') && cacheScene === scene && cache !== interiors[scene + !!S.workbench + (S.bed !== false)]) cacheScene = ''; // établi réparé
+    if (/^maison/.test(scene)) applyHome(S);   // 27/11 (lot 8) : plan de la maison (aussi au chargement d'une partie)
+    if ((scene === 'house' || /^maison/.test(scene)) && cacheScene === scene && cache !== interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)]) cacheScene = ''; // établi réparé
     if (scene === 'foret') syncForest(S);
     if (scene === 'town' && cacheScene === 'town' && cache !== interiors['town' + S.season + !!(S.veto && S.veto.built)]) cacheScene = '';   // 25/11 : cabinet vétérinaire bâti
     if (scene === 'musee_int' && cacheScene === 'musee_int' && cache !== interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)]) cacheScene = '';   // niveau 8 : nouvel objet en vitrine
     if (cacheSeason !== S.season || cacheScene !== scene || (scene === 'foret' && cacheForest !== forestKey)) {   // lot 11 : nouveau labyrinthe
       cacheForest = forestKey;
       SIGN_SINK.list = [];
-      cache = outside ? farmGround() : scene === 'wild' ? (interiors['wild' + S.season] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || scene === 'maison') ? (interiors[scene + !!S.workbench + (S.bed !== false)] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
+      cache = outside ? farmGround() : scene === 'wild' ? (interiors['wild' + S.season] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
       if (!cache.__signs) cache.__signs = SIGN_SINK.list; SIGN_SINK.list = null;   // enseignes de ce décor
       if (cacheSeason !== S.season) initWeather();
       cacheSeason = S.season; cacheScene = scene;
@@ -493,6 +496,17 @@ let swing = null;
       const cols = {}; for (const ss of MUSHROOMS) for (const m of ss) cols[m.id] = m.c;
       for (const k in (S.foret && S.foret.shrooms) || {}) { const [x, y] = k.split(',').map(Number), m = S.foret.shrooms[k]; list.push({ z: y + .6, d: () => drawShroom(ctx, x, y, m, cols[m.sp]) }); }
     }
+    if (scene === 'gforet') {   // 27/11 (lot 9) : grande forêt — arbres, sangliers, boss, animaux, troll
+      for (const k in (S.gforet && S.gforet.trees) || {}) { const [x, y] = k.split(',').map(Number), o = S.gforet.trees[k]; if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 2) list.push({ z: y + .9, d: () => drawTree(ctx, x, y, { k: o.k, g: 3, shake: o.shake }, S.season, now) }); }
+      for (const e of g.enemies) list.push({ z: e.y, d: () => drawMob(ctx, e, now) });
+      for (const a of g.critters || []) list.push({ z: a.y, d: () => drawCritter(ctx, a, now) });
+      if (S.gforet && S.gforet.troll) { const t = S.gforet.troll; list.push({ z: t.y + .9, d: () => drawTroll(ctx, t.x, t.y, now) }); }
+    }
+    if (scene === 'foret' && !gforetOpen(S)) { const B = GFORET_BLOCK; list.push({ z: B.y1 + 1, d: () => {   // 27/11 (lot 9) : le gros arbre qui ferme la trouée du nord
+      const x = B.x0 * T, y = B.y0 * T, R2 = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); };
+      R2(-2, 44, 36, 4, 'rgba(20,12,8,.35)'); R2(10, 14, 12, 32, '#5e3a20'); R2(10, 14, 4, 32, '#7a4e2a'); R2(19, 14, 3, 32, '#42281a');
+      for (const [a, b, r] of [[8, -2, 18], [-4, 8, 12], [22, 8, 12], [8, 14, 10]]) { ctx.fillStyle = '#2a5a26'; ctx.beginPath(); ctx.arc(x + a + 8, y + b + 4, r, 0, 7); ctx.fill(); ctx.fillStyle = '#3f8a34'; ctx.beginPath(); ctx.arc(x + a + 5, y + b + 1, r * .6, 0, 7); ctx.fill(); }
+    } }); }
     if (scene === 'dedale') {   // lot 30b : arbres (dont les chênes, plus gros) et marmottes
       for (const k in (S.dedale && S.dedale.trees) || {}) { const [x, y] = k.split(',').map(Number), o = S.dedale.trees[k]; if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 2) list.push({ z: y + .9, d: () => drawTree(ctx, x, y, { k: o.k, g: 3, shake: o.shake }, S.season, now) }); }
       for (const e of g.enemies) list.push({ z: e.y, d: () => drawMob(ctx, e, now) });
@@ -664,13 +678,13 @@ let swing = null;
     if (scene === 'gare' && !(S.golgo && S.golgo.read)) list.push({ z: 13, d: () => { const x = 10 * T, y = 12 * T + 8; ctx.fillStyle = '#6a4426'; ctx.fillRect(x - 2, y, 36, 4); ctx.fillRect(x - 2, y + 7, 36, 4); ctx.fillStyle = '#4a2e1a'; ctx.fillRect(x, y - 4, 3, 18); ctx.fillRect(x + 29, y - 4, 3, 18); } });   // planches qui barrent le chemin du sud
     if (!forestOpen(S) && (scene === 'farm' || scene === 'farm:0')) {   // 19/11 : énorme arbre tombé en travers du chemin de la forêt
       const lot = scene === 'farm' ? (S.farmLot || 0) : +scene.slice(5);
-      if (lot === 0) { const tx = scene === 'farm' ? 46 : 28, ty = scene === 'farm' ? 16 : 8; list.push({ z: ty + 3, d: () => {
+      if (lot === 0) { const B = FOREST_BLOCK, tx = scene === 'farm' ? B.x0 : VISIT_FARM.W - 4, ty = B.y0 - 1; list.push({ z: B.y1 + 1, d: () => {   // 27/11 (lot 9, [22]) : bien plus grand, en travers des 3 rangées de la sortie est
         const x = tx * T, y = ty * T, R2 = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); };
-        R2(-2, 50, 30, 4, 'rgba(20,12,8,.3)');
-        R2(4, 2, 14, 50, '#6e4426'); R2(4, 2, 4, 50, '#8a5a32'); R2(15, 2, 3, 50, '#4e2e18'); for (let k = 6; k < 50; k += 7) R2(6, k, 9, 1, '#5a3820');   // tronc couché
-        R2(3, 50, 16, 6, '#d9a870'); R2(7, 52, 8, 2, '#b07a48'); R2(10, 53, 2, 1, '#8a5a32');   // bout coupé (cernes)
-        for (const [a, b, r] of [[2, -10, 12], [16, -6, 11], [8, -16, 10], [-4, -2, 8], [22, 4, 8]]) { ctx.fillStyle = '#2f6a2a'; ctx.beginPath(); ctx.arc(x + a + 8, y + b + 8, r, 0, 7); ctx.fill(); ctx.fillStyle = '#4a9a3a'; ctx.beginPath(); ctx.arc(x + a + 6, y + b + 6, r * .6, 0, 7); ctx.fill(); }   // ramure
-        R2(-6, 20, 12, 3, '#5a3820'); R2(16, 32, 12, 3, '#5a3820');   // branches cassées
+        R2(-6, 68, 72, 6, 'rgba(20,12,8,.35)');
+        R2(14, 4, 26, 66, '#6e4426'); R2(14, 4, 7, 66, '#8a5a32'); R2(35, 4, 5, 66, '#4e2e18'); for (let k = 8; k < 66; k += 8) R2(18, k, 16, 1, '#5a3820');   // tronc couché (énorme)
+        R2(12, 64, 30, 10, '#d9a870'); R2(18, 66, 18, 5, '#b07a48'); R2(24, 68, 6, 2, '#8a5a32');   // bout coupé (cernes)
+        for (const [a, b, r] of [[4, -14, 20], [30, -8, 18], [16, -24, 17], [-8, 4, 14], [46, 6, 14], [-6, 30, 12], [50, 34, 12]]) { ctx.fillStyle = '#2f6a2a'; ctx.beginPath(); ctx.arc(x + a + 8, y + b + 8, r, 0, 7); ctx.fill(); ctx.fillStyle = '#4a9a3a'; ctx.beginPath(); ctx.arc(x + a + 4, y + b + 4, r * .6, 0, 7); ctx.fill(); }   // ramure
+        R2(-10, 26, 24, 5, '#5a3820'); R2(40, 44, 24, 5, '#5a3820');   // branches cassées
       } }); }
     }
     // 27/11 (lot 4, [4]) : plus de vendeur dessiné à part derrière le comptoir : Igor, Harry et Sara y sont placés aux heures d'ouverture (counters.js) et dessinés comme les autres habitants

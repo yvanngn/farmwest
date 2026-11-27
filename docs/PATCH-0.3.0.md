@@ -67,15 +67,22 @@ Règles pour chaque lot :
 - [17] Labourer : un mode « labour » où l'on glisse le doigt sur la ferme pour tracer ses carrés de terre (comme dans Hay Day), ✅ **Remplace** l'ancien labour (houe / bouton d'action automatique).
 - ✅ 27/11 : **remise à zéro de toutes les parties** (`RESET_EPOCH` et `LOCAL_RESET`), pas de migration des anciennes fermes.
 
-## Lot 8 — Maison qui grandit ☐
+## Lot 8 — Maison qui grandit ☑
 - [18] Une fois la cabane agrandie : on choisit la forme de ses pièces sur une **grille simple** (3 à 4 formes par pièce). ✅ **Étage au niveau 5 de la cabane, cave au niveau 10** ; le coût augmente à chaque niveau 💡.
 
-## Lot 9 — Forêt et chemins (gros) ☐
+## Lot 9 — Forêt et chemins (gros) ☑
 - [22] L'arbre qui bloque la forêt est bien plus grand et ferme vraiment le passage.
 - [25] Première salle de la forêt : à droite la caverne, en haut un gros arbre à abattre → la grande forêt.
 - [25] Grande forêt : plusieurs bois avec clairières, animaux à voir, plusieurs sortes d'arbres, sangliers qui attaquent (et donnent des composants), un boss qui laisse des équipements.
 - [25] Troll des bois (rare, au plus une fois tous les 2 jours de jeu) : vend composants, vêtements, une arme, une potion de force, du coca.
 - [23] Chemins plus larges et moins anguleux : virages, culs-de-sac, variations, en forêt, à la carrière et dans la caverne.
+
+### Fait (lots 8 et 9, v0.2.47) — valeurs 💡 à valider
+- Maison : niveau 1 = cabane agrandie ; on monte au marteau devant la maison (bois 60 + 30 × niveau, pierres 25 + 15 × niveau). Niveaux 2-4 : pièces au rez-de-chaussée ; 5 : étage (escalier) ; 6-9 : pièces de l'étage ; 10 : cave. 4 formes : carrée, en L, en T, couloir.
+- Grand arbre de la ferme : en travers des 3 rangées de la sortie est, plein (on ne passe plus à côté).
+- Trouée du nord de la forêt : gros arbre (20 coups) → grande forêt 64 × 44 : 7 clairières, fourrés, chemins courbes larges et culs-de-sac ; 260 arbres (chêne, sapin, bouleau, cyprès, arbre en fleurs) ; 6 sangliers (cuir 70 %, défense 30 %) ; Grand Sanglier (clairière du nord-est, 700 PV, cuirasse +5, revient 7 jours après) ; cerfs et lapins qui fuient.
+- Troll des bois : un jour pair sur deux au plus, 35 % de chances ; cuir 45 $, défense 70 $, tissu 40 $, chapeau de fourrure 160 $ (+1), manteau de fourrure 240 $ (+2), massue 650 $ (+6), potion de force 120 $ (+8 dégâts, 5 min), coca.
+- Virages arrondis dans la forêt, la carrière et le dédale ; la caverne attend le lot 10.
 
 ## Lot 10 — Caverne sombre (gros) ☐
 - [9] Chaque salle est 20 fois plus grande, on s'y promène, on voit les monstres.

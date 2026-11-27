@@ -1,3 +1,4 @@
+import { genre } from '../core/genre.js';
 import { drinkPotion, buffTick } from './alchemy.js';
 import { toClinic } from './clinic.js';
 import { ITEMS } from '../data/items.js';
@@ -46,6 +47,7 @@ export function consume(g, id) {
   g.S.energy = Math.min(g.S.maxE, g.S.energy + (e.e || 0));
   g.S.hp = Math.min(g.S.maxHp, g.S.hp + (e.h || 0));
   if (ITEMS[id].potion) drinkPotion(g, id);   // niveau 9
+  { const f = ITEMS[id].force; if (f) { g.S.force = { atk: f.atk, left: f.ms }; g.bus.emit('toast', genre(`💪 Tu te sens fort(e) : +${f.atk} dégâts pendant 5 minutes.`, g.S)); } }   // 27/11 (lot 9)
   const b = ITEMS[id].boost; if (b) { g.S.boost = { speed: b.speed, left: b.ms }; g.bus.emit('toast', '🥤 Coup de fouet ! Tu vas plus vite pendant 5 minutes.'); }   // 25/11 : le coca
   return true;
 }
@@ -66,4 +68,4 @@ export function useQuick(g, id) {
   S.sel = S.sel === id ? 'hand' : id; g.bus.emit('inv'); return 'hold';
 }
 // 25/11 : le coup de vitesse du coca s'use en temps réel de jeu (pas pendant les pauses : appelé par la boucle de jeu).
-export function boostTick(g, dtMs) { buffTick(g, dtMs); const B = g.S.boost; if (!B) return; B.left -= dtMs; if (B.left <= 0) { g.S.boost = null; g.bus.emit('toast', '🥤 L’effet du coca est passé.'); } }
+export function boostTick(g, dtMs) { buffTick(g, dtMs); { const F = g.S.force; if (F) { F.left -= dtMs; if (F.left <= 0) { g.S.force = null; g.bus.emit('toast', '💪 L’effet de la potion de force est passé.'); } } } const B = g.S.boost; if (!B) return; B.left -= dtMs; if (B.left <= 0) { g.S.boost = null; g.bus.emit('toast', '🥤 L’effet du coca est passé.'); } }

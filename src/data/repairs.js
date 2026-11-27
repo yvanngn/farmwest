@@ -2,6 +2,7 @@
 export const REPAIRS = {
   house: { n: 'La cabane', need: { wood: 40, stone: 15 }, x0: 2, y0: 1, x1: 6, y1: 4 },
   house2: { n: 'Agrandir la cabane', need: { wood: 80, stone: 30 }, x0: 2, y0: 1, x1: 6, y1: 3, after: 'house' },   // sans la rangée de la porte (on doit pouvoir entrer)   // 18/11 : quête secondaire, le double de la cabane ; 19/11 : coûts divisés par 2
+  home: { n: 'Agrandir la maison', need: {}, x0: 2, y0: 1, x1: 6, y1: 3, after: 'house2' },   // 27/11 (lot 8) : la maison qui grandit (coût par niveau : systems/home.js)
   grange: { n: 'La grange', need: { wood: 100, stone: 60 }, x0: 10, y0: 1, x1: 13, y1: 4 }   // 💡 quantités
 };
 export const REPAIR_STEP = 1;   // 1 bois et 1 pierre par coup de marteau : c'est long au début (demande de l'utilisateur)

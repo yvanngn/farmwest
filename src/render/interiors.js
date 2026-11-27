@@ -25,6 +25,8 @@ const THEME = {
   remy: { floor: '#a87a50', seam: '#8a5e38', wall: '#dce8f0', wallD: '#c4d4e0', trim: '#a8432f', beam: '#3a2a20' },
   resto: { floor: '#b8946a', seam: '#9a7650', wall: '#f0dcc0', wallD: '#e0c8a8', trim: '#a8432f', beam: '#3a2a20' },
   manu_cache: { floor: '#5a3a22', seam: '#4a2e1a', wall: '#6a4a3a', wallD: '#4e3428', trim: '#e8c26a', beam: '#2a1a10' },   // 25/11
+  maison_etage: { floor: '#c49a6a', seam: '#a07850', wall: '#d8c49a', wallD: '#bca878', trim: '#6b4226', beam: '#4a2c18' },   // 27/11 (lot 8)
+  maison_cave: { floor: '#6a6058', seam: '#544a42', wall: '#7a7068', wallD: '#5e554e', trim: '#4a3a2a', beam: '#2a2420' },
   ranch_maison: { floor: '#8a5a32', seam: '#6a4426', wall: '#c49060', wallD: '#a8774a', trim: '#a8432f', beam: '#3a2a20' },
   bar: { floor: '#6a4428', seam: '#4e3018', wall: '#7a3a4a', wallD: '#5a2a3a', trim: '#e8c26a', beam: '#2a1a14' },
   ed: { floor: '#b07a48', seam: '#8a5a32', wall: '#e8d8b8', wallD: '#d4c09c', trim: '#6a4a7a', beam: '#3a2a20' },

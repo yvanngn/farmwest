@@ -55,6 +55,7 @@ import { nightTip } from './systems/camp.js';
 import { ghostTick } from './systems/ghost.js';
 import { BUSHES } from './data/recipes.js';
 import { createRepairPanel } from './ui/repairPanel.js';
+import { createHomePanel } from './ui/homePanel.js';
 import { autoPickup } from './systems/grange.js';
 import { pickTestSword } from './systems/wild.js';
 import { ensureNature, rainbowTick, pickFlower, digTreasure } from './systems/nature.js';
@@ -62,6 +63,7 @@ import { doorAt } from './world/scenes.js';
 import { pickDrops, dropsAt, swapDrop, stackSize } from './systems/inventory.js';
 import { updateWild } from './systems/wild.js';
 import { updateDedale } from './systems/dedale.js';
+import { updateGF } from './systems/gforet.js';
 import { ensureShrooms, pickShroom } from './systems/foret.js';
 import { isLunaLot } from './world/map.js';
 import { isPath, isGate, nearFarmExit } from './world/map.js';
@@ -262,6 +264,7 @@ const title = createTitle({
   onSettings() { settingsPanel.open(); }
 });
 const repairPanel = createRepairPanel(g);
+const homePanel = createHomePanel(g);   // 27/11 (lot 8)
 const input = createInput(cv, g, renderer, { isActive: () => started && !custom.isOpen() && !title.isOpen() && !dialog.isOpen && !introActive(g.S) && !g.cutscene, onMenu: () => menu.open() });
 
 // Bouton d'action : agit sur la tuile en face (ou frappe l'ennemi le plus proche avec l'épée).
@@ -346,7 +349,8 @@ g.bus.on('battle', w => { if (w === 'close' && mp && mp.resendPos) mp.resendPos(
 const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {
   if (!g.inGame) return;
-  { const b = document.getElementById('bTill'), on = (g.S.scene || 'farm') === 'farm' && !g.inView && hasTool(g.S, 'shovel'); if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
+  { const b = document.getElementById('bTill'), on = (g.S.scene || 'farm') === 'farm' && !g.inView && hasTool(g.S, 'shovel'); if (b) b.hidden = !on; if (!on && g.tillMode) { g.tillMode = false; if (b) b.classList.remove('on'); } }   // 27/11 (lot 7) : bouton du labour
+  initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
   // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : 📜 ; menu : l'icône de la tuile concernée)
   const tileIcon = k => (GROUPS.flatMap(G => G.items).find(t => t[0] === k) || [])[1] || '✨';
   for (const [id, ic] of [['bQuests', d.quests ? '📜' : ''], ['bBag', d.menu ? tileIcon(d.tiles[0]) : '']]) { const b = document.getElementById(id); if (b) { b.classList.toggle('dot', !!ic); if (ic) b.dataset.dot = ic; else delete b.dataset.dot; } }
@@ -416,6 +420,7 @@ function frame(now) {
     wander(g, dt);
     updateWild(g, dt); // les monstres ne vivent que dans les Caverne sombre
     updateDedale(g, dt);   // lot 30b : dédale profond (arbres, marmottes)
+    updateGF(g, dt);   // 27/11 (lot 9) : grande forêt
     autoPickup(g);
     pickTestSword(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); pickFieldTool(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); mystTick(g); cookTick(g); nightTip(g); ghostTick(g); fishTick(g, dt); coldTick(g, dt);
     ensureNature(g, g.S.scene || 'farm'); ensureMounds(g.S, g.S.scene || 'farm'); rainbowTick(g);
@@ -449,7 +454,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);
