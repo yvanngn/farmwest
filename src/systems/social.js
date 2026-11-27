@@ -5,6 +5,7 @@ import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
 import { TOWN_SX, TOWN_SY, TOWN_B } from '../world/scenes.js';
+import { ROUTINES, SALOON_SEATS } from '../data/routines.js';
 const MICHOU_DOOR = { x: TOWN_B.U.x + TOWN_B.U.w / 2, y: TOWN_B.U.y + TOWN_B.U.h + .9 };   // 27/11 : devant le magasin général
 import { minerTalk } from './bigrock.js';
 import { roukyTalk } from './rouky.js';
@@ -155,12 +156,34 @@ export function orbitNPC(n, t) {
 // 19/11 : lieux de détente du week-end (samedi : la place du centre-ville ; dimanche : le parc et la plage)
 const LEISURE_SAT = [[13.5, 9.6], [22.5, 9.6], [18.5, 5.6], [12.6, 6.6]].map(([x, y]) => ({ scene: 'town', x: x * TOWN_SX, y: y * TOWN_SY }));   // (25/11 : ville agrandie)
 const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 14.5 * TOWN_SX, y: 9.6 * TOWN_SY }];
+// 27/11 (nuit) : routine d'un habitant (src/data/routines.js) → le lieu du moment, puis l'endroit exact.
+const nameHash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
+const rainy = S => S.weather === 'rain' || S.weather === 'storm';
+export function routineKey(id, S) {
+  const R = ROUTINES[id]; if (!R) return null;
+  let k = routinePlace({ routine: R }, S);
+  if (k === 'balade') { const N = NPC_WALKS[id]; if (N && N.every && S.day % N.every) k = 'travail'; }   // une promenade « tous les N jours »
+  if (rainy(S) && (k === 'place' || k === 'dimanche' || k === 'balade')) k = S.minute < 1260 ? 'saloon' : 'maison';
+  return k;
+}
+export const NPC_WALKS = {};   // id → sa promenade (rempli par routineSpot / placeNPC)
+export function routineSpot(n, k) {
+  const h = nameHash(n.id);
+  if (k === 'maison') return n.home ? { scene: n.home, ...(n.inside || { x: 3.5, y: 4.6 }) } : { scene: 'none' };
+  if (k === 'travail') return n.worker ? { scene: n.worker.scene, ...n.worker.at } : n.day ? { scene: n.outScene || n.dayScene || 'town', ...n.day } : { scene: 'none' };
+  if (k === 'balade') { const w = (n.walks || [])[0]; return w ? { scene: w.scene, ...w.at } : routineSpot(n, 'place'); }
+  if (k === 'place') return LEISURE_SAT[h % LEISURE_SAT.length];
+  if (k === 'dimanche') return LEISURE_SUN[h % LEISURE_SUN.length];
+  if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length] }; }
+  return { scene: 'none' };
+}
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.id === 'suzie' && suzieAtStand(S)) { n.scene = 'none'; return; }   // elle nous présente l'étal (dessinée sur la place)
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
   if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
+  if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0]; const k = routineKey(n.id, S), p = routineSpot(n, k); n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.sleeping = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); n.where = k; return; }
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable
     const w = n.worker, day = S.minute >= w.from && S.minute < w.to, off = !n.napping && (routineDay(S) - 1) % 7 >= 5;

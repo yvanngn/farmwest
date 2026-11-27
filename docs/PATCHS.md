@@ -3,6 +3,10 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.10 (27/11/2026)
+- **Les habitants vivent leur journée** : le Maire, le cuistot, Ed, Franck, Harry, Igor, Jojo et Luna ont chacun leurs horaires. Ils travaillent en semaine, flânent le week-end sur la place, au parc ou à la plage, et rentrent le soir.
+- Quand il pleut, ils se retrouvent au saloon, chacun à sa table.
+
 ## 0.3.9 (27/11/2026)
 - **Échanges entre joueurs** : dans la roue des émojis, 🤝 propose un échange au joueur le plus proche. Chacun pose des objets et de l'argent, et l'échange se fait quand les deux ont validé.
 - Chez un voisin, tu fais tout comme chez toi : labourer, semer, récolter, entrer dans ses bâtiments.
