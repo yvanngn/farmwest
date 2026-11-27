@@ -85,7 +85,7 @@ export function cueillir(g, x, y, needLine) {
     return false;
   }
   if (!g.cueille || g.cueille.k !== k) g.cueille = { k, scene: sc, x, y, n: 0 };
-  g.cueille.n++;
+  g.cueille.n++; g.bus.emit('swing', 'knife');   // 27/11 (lot 2, [31]) : on voit le geste du couteau à chaque coup
   if (g.cueille.n < CUEILLE_HITS) { g.bus.emit('sfx', 'ui'); return 'progress'; }
   g.cueille = null;
   return true;

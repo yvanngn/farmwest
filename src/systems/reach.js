@@ -14,14 +14,22 @@ export function hittable(S, x, y, tool) {
   if (tool === 'axe') { if (forestTreeAt(S, x, y)) return true; const d = doorAt(sc, x, y); if (d && !forestOpen(S) && (d.to === 'edge:E' || d.to === 'foret')) return true; }
   return false;
 }
-// Case visée : celle d'en face si elle convient, sinon la plus proche (≤ 1,9 case) du côté où l'on regarde.
-export function aimTile(S, tool, ft) {
-  if (hittable(S, ft.tx, ft.ty, tool)) return ft;
-  const [dx, dy] = DIRS[S.dir || 0], px = S.x + dx * .6, py = S.y - .2 + dy * .6; let best = null;
-  for (let y = Math.floor(S.y) - 2; y <= Math.floor(S.y) + 2; y++) for (let x = Math.floor(S.x) - 2; x <= Math.floor(S.x) + 2; x++) {
-    const cx = x + .5, cy = y + .5, d = Math.hypot(cx - px, cy - py);
-    if (d > 1.9 || (cx - S.x) * dx + (cy - S.y) * dy < -.3) continue;   // pas derrière soi
-    if (hittable(S, x, y, tool) && (!best || d < best.d)) best = { tx: x, ty: y, d };
+// 27/11 (lot 2, [23], demande de l'utilisateur) : on vise l'élément DEVANT le personnage, dans sa direction, plus celui d'à côté.
+// Cases devant soi, de la plus proche à la plus loin (≤ 2 cases devant, à moins de 0,75 case de l'axe du regard), puis la case
+// sous les pieds (un trou, une fleur qu'on enjambe).
+export function frontTiles(S) {
+  const [dx, dy] = DIRS[S.dir || 0], px = S.x, py = S.y - .2, out = [];
+  for (let y = Math.floor(py) - 2; y <= Math.floor(py) + 2; y++) for (let x = Math.floor(px) - 2; x <= Math.floor(px) + 2; x++) {
+    const cx = x + .5 - px, cy = y + .5 - py, fwd = cx * dx + cy * dy, lat = Math.abs(cx * dy - cy * dx);
+    if (fwd > .2 && fwd <= 2.1 && lat < .75) out.push({ tx: x, ty: y, d: fwd + lat * .5 });
   }
-  return best;
+  out.sort((a, b) => a.d - b.d); out.push({ tx: Math.floor(px), ty: Math.floor(py), d: 9 });
+  return out;
 }
+// Première case devant soi qui convient (ok(x, y)) : d'abord celle d'en face (ft), puis les autres.
+export function frontTarget(S, ft, ok) {
+  if (ok(ft.tx, ft.ty)) return ft;
+  return frontTiles(S).find(t => ok(t.tx, t.ty)) || null;
+}
+// Case visée par un outil : celle d'en face si elle convient, sinon la suivante devant soi (jamais sur le côté ni derrière).
+export function aimTile(S, tool, ft) { return frontTarget(S, ft, (x, y) => hittable(S, x, y, tool)); }

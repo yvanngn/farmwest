@@ -4,7 +4,7 @@ import { LAYOUTS, SOLID_TILES } from '../world/scenes.js';
 import { key, rng, freeForObj, isSolid, isPlot } from '../world/map.js';
 import { CFG } from '../config.js';
 import { MUSHROOMS } from '../data/items.js';
-import { add } from './inventory.js';
+import { add, scatter } from './inventory.js';
 import { useEnergy } from './player.js';
 import { hasTool } from './skills.js';
 import { gainPxp, XP } from './level.js';
@@ -67,7 +67,7 @@ export function digMound(g, x, y) {
   if (id === 'rien') { g.bus.emit('pop', { t: '…', x, y }); g.bus.emit('toast', 'Rien dans ce tas.'); return 'rien'; }
   const [a, b] = MOUND_QTY[id], n = a + (g.rnd() * (b - a + 1) | 0);
   const item = id === 'champignon' ? `${MUSHROOMS[S.season || 0][0].id}_s` : id;
-  add(g, item, n); gainPxp(g, XP.small, 'dig');
+  scatter(g, item, n, x, y); gainPxp(g, XP.small, 'dig');   // 27/11 (lot 2, [23]) : les objets sortent du trou en sautant, comme le bois et la pierre
   if (id === 'bone') g.bus.emit('toast', '🦴 Un os ! Un chien serait ravi…');
   g.bus.emit('pop', { t: `+${n}`, x, y });
   return item;

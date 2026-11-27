@@ -30,13 +30,13 @@ Règles pour chaque lot :
 - [15] Les premiers objets ramassés se rangent d'office dans la barre du bas jusqu'à la remplir.
 - [21] Une nuit de sommeil normale rend toute la vie et toute l'énergie (test). Penser à `tools/simulate.mjs`.
 
-## Lot 2 — Ciblage, outils et gestes (structurant) ☐
+## Lot 2 — Ciblage, outils et gestes (structurant) ☑ (27/11, v0.2.40)
 - [23] On cible **l'élément devant le personnage** (dans sa direction), pas celui autour de lui. L'icône et l'outil affichés sont ceux de cet élément ; le bon geste est joué. Tests : deux éléments proches (trou et rocher, arbre et fleur), le bon outil à chaque fois. Le bug actuel : en forêt, face à un trou, on voit la pioche et on pioche.
 - [23] Les trous : les objets en sortent en sautant, comme le bois et la pierre.
 - [31] Couteau : animation pour cueillir fleurs et champignons.
 - [20] Refaire entièrement l'animation des PNJ au marteau (on voit un marteau bouger derrière le PNJ).
 - [14] Bouton d'action : quand il porte une pastille de notification, il faut savoir quoi regarder → la pastille montre l'icône de la chose concernée (ou une flèche vers elle), sinon pas de pastille.
-- ❓ Liste des pastilles actuelles à revoir avec l'utilisateur.
+- ✅ 27/11 : pastilles (⭐ quête, ☰ menu) avec l'icône de ce qui est nouveau, et dans le menu la rubrique et la tuile nouvelles en évidence jusqu'à ce qu'on ouvre la tuile.
 
 ## Lot 3 — Interface et menus (solo) ☐
 - [7] La fenêtre d'achat aux comptoirs est simple : pas le menu du jeu par-dessus.

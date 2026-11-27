@@ -37,3 +37,23 @@ test('25/11 : barre rapide — on choisit ses objets ; toucher un plat le mange,
   for (let i = 0; i < QUICK_MAX + 2; i++) S.quick.length < QUICK_MAX && S.quick.push('x' + i);
   assert.equal(toggleQuick(g, 'stone'), false, 'barre pleine');
 });
+
+test('27/11 (lot 2, [23]) : deux éléments proches → l’outil de celui qui est DEVANT le personnage', async () => {
+  const { frontTarget } = await import('../src/systems/reach.js'), { ensureMounds } = await import('../src/systems/mounds.js');
+  // en forêt : un trou devant, un caillou sur le côté → la pelle (et pas la pioche)
+  const { g, S } = makeGame({ state: { scene: 'foret', tools: { hammer: 1, shovel: 1, pick: 1, axe: 1, knife: 1 }, sel: 'hand', inv: {}, dir: 3 } });
+  const M = ensureMounds(S, 'foret'), [mx, my] = Object.keys(M.at || M)[0].split(',').map(Number);
+  S.x = mx - 1 + .5; S.y = my + .8; S.nature = { ...(S.nature || {}), foret: { day: null, flowers: { [`${mx - 1},${my - 1}`]: 'paquerette' }, rocks: { [`${mx - 1},${my + 1}`]: { t: 'rock', hp: 3 } } } };
+  const ok = (x, y) => !!autoTool(g, x, y), ft = { tx: mx, ty: my };
+  const t = frontTarget(S, ft, ok); assert.deepEqual([t.tx, t.ty], [mx, my]); assert.equal(autoTool(g, t.tx, t.ty), 'shovel');
+  // à la carrière : une fleur devant, un caillou sur le côté → le couteau
+  const b = makeGame({ state: { scene: 'carriere', tools: { hammer: 1, pick: 1, knife: 1 }, sel: 'hand', inv: {}, dir: 1, x: 20.5, y: 20.8 } });
+  b.S.nature = { carriere: { day: 999999, flowers: { '20,19': 'paquerette' }, rocks: { '21,20': { t: 'rock', hp: 3 } } } };
+  const okb = (x, y) => !!autoTool(b.g, x, y), f = frontTarget(b.S, { tx: 20, ty: 19 }, okb); assert.deepEqual([f.tx, f.ty], [20, 19]); assert.equal(autoTool(b.g, f.tx, f.ty), 'knife');
+});
+
+test('27/11 (lot 2, [31]) : cueillir au couteau joue le geste du couteau', async () => {
+  const { cueillir } = await import('../src/systems/nature.js');
+  const { g } = makeGame({ state: { tools: { hammer: 1, knife: 1 } } }), sw = []; g.bus.on('swing', t => sw.push(t));
+  cueillir(g, 3, 3, ''); assert.deepEqual(sw, ['knife']);
+});

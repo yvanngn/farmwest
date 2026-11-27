@@ -40,10 +40,11 @@ test('20/11 : la hache est toujours accessible depuis l’entrée de la ferme, q
   }
 });
 
-test('20/11 : avec la hache, on vise l’arbre le plus proche même s’il n’est pas pile en face', () => {
-  const S = { scene: 'farm', x: 10.5, y: 10.8, dir: 3, objs: { '12,9': { t: 'tree', hp: 8 } } };
-  assert.deepEqual(aimTile(S, 'axe', { tx: 11, ty: 10 }) && [aimTile(S, 'axe', { tx: 11, ty: 10 }).tx, aimTile(S, 'axe', { tx: 11, ty: 10 }).ty], [12, 9]);
-  S.dir = 2; assert.equal(aimTile(S, 'axe', { tx: 9, ty: 10 }), null, 'pas derrière soi');
+test('27/11 (lot 2, [23]) : avec la hache, on vise l’arbre DEVANT soi (pas celui d’à côté ni derrière)', () => {
+  const S = { scene: 'farm', x: 10.5, y: 10.8, dir: 3, objs: { '12,10': { t: 'tree', hp: 8 }, '10,9': { t: 'tree', hp: 8 } } };
+  const a = aimTile(S, 'axe', { tx: 11, ty: 10 }); assert.deepEqual(a && [a.tx, a.ty], [12, 10], 'deux cases devant');
+  S.objs = { '11,9': { t: 'tree', hp: 8 } }; assert.equal(aimTile(S, 'axe', { tx: 11, ty: 10 }), null, 'en diagonale : pas devant');
+  S.dir = 2; S.objs = { '12,10': { t: 'tree', hp: 8 } }; assert.equal(aimTile(S, 'axe', { tx: 9, ty: 10 }), null, 'pas derrière soi');
 });
 
 test('20/11 : aucun chemin ne touche un bord sans sortie', () => {

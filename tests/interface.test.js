@@ -20,11 +20,24 @@ test('26/11 : à l’écran, seulement ☰, ⭐ et 🎒 (carte et recettes passe
   assert.ok(main.includes("menu.open('quests');") && main.includes("g.bus.on('openMap', () => mapView.open())"));
 });
 test('26/11 : pastilles — ⭐ quand une quête avance, ☰ quand le menu a du nouveau ; disparaissent une fois vues', () => {
-  const S = { quests: { a: { step: 1 } }, recipes: [] }, shown = ['sac', 'quests'];
-  initDots(S, shown); assert.deepEqual(dots(S, shown), { quests: false, menu: false }, 'au départ : rien de nouveau');
+  const S = { quests: { a: { step: 1 } }, recipes: [] }, shown = ['sac', 'quests', 'recettes'];
+  initDots(S, shown); assert.deepEqual(dots(S, shown), { quests: false, menu: false, tiles: [] }, 'au départ : rien de nouveau');
   S.quests.a.step = 2; assert.equal(dots(S, shown).quests, true); seeQuests(S); assert.equal(dots(S, shown).quests, false);
   S.recipes.push('pain'); assert.equal(dots(S, shown).menu, true); seeMenu(S, shown); assert.equal(dots(S, shown).menu, false);
   assert.equal(dots(S, [...shown, 'forge']).menu, true, 'une nouvelle rubrique');
+});
+
+test('27/11 (lot 2, [14]) : la pastille dit QUOI est nouveau ; la tuile reste en évidence jusqu’à ce qu’on l’ouvre', async () => {
+  const { seeTile, newTiles } = await import('../src/systems/uidots.js');
+  const S = { quests: {}, recipes: [], fishLog: {} }, shown = ['sac', 'recettes', 'quests'];
+  initDots(S, shown);
+  S.recipes.push('pain'); assert.deepEqual(dots(S, shown).tiles, ['recettes'], 'nouvelle recette → la tuile Recettes');
+  const more = [...shown, 'poissons']; assert.deepEqual(dots(S, more).tiles, ['recettes', 'poissons'], 'nouvelle rubrique');
+  seeTile(S, 'sac'); assert.deepEqual(dots(S, more).tiles, ['recettes', 'poissons'], 'ouvrir une autre tuile ne suffit pas');
+  seeTile(S, 'recettes'); assert.deepEqual(dots(S, more).tiles, ['poissons']);
+  S.fishLog.carpe = { n: 1 }; seeTile(S, 'poissons'); assert.equal(dots(S, more).menu, false);
+  S.fishLog.truite = { n: 1 }; assert.deepEqual(newTiles(S, more), ['poissons'], 'nouveau poisson');
+  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8'); assert.ok(main.includes("b.dataset.dot = ic"), 'l’icône va dans la pastille');
 });
 
 test('27/11 (lot 1, bug [5]) : les boutons du menu (patron chez Harry, fabriquer, tente, acheter…) ont tous leur action', async () => {

@@ -7,6 +7,13 @@ Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot
 
 Plan : `docs/PATCH-0.3.0.md`.
 
+### Outils et gestes (lot 2)
+- On agit sur ce qui est **devant** le personnage : l'icône du bouton d'action et l'outil sont ceux de cet élément (fini la pioche face à un trou).
+- Le couteau se prend tout seul pour cueillir fleurs et champignons, et on voit le geste.
+- Les objets sortent des trous en sautant, comme le bois et la pierre.
+- Harry tape vraiment au marteau sur le chantier du poulailler.
+- Les pastilles montrent ce qui est nouveau (❗ pour une quête, l'icône de la rubrique pour le menu) ; dans le menu, ce qui est nouveau brille jusqu'à ce qu'on l'ouvre.
+
 ### Corrections (lot 1)
 - Acheter un patron chez Harry, fabriquer, acheter au magasin, déployer la tente depuis le sac : ces boutons ne faisaient plus rien, ils remarchent.
 - La tente se déploie d'un toucher dans la barre du bas (près de la cabane).

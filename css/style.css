@@ -634,7 +634,7 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 #bMap, #bRecipes { display: none !important }
 #bQuests { right: calc(var(--act) * 1.08); bottom: calc(var(--act) * .78) }
 #bItems { right: calc(var(--act) * 1.08); bottom: calc(var(--act) * .12) }
-#bQuests.dot::after, #bBag.dot::after { content: ''; position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #e5383b; border: 2px solid #fff4d6 }
+#bQuests.dot::after, #bBag.dot::after { content: attr(data-dot); position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; line-height: 20px; text-align: center; font-size: 13px; border-radius: 11px; background: #e5383b; border: 2px solid #fff4d6; box-sizing: border-box; padding: 0 2px }   /* 27/11 : icône de ce qui est nouveau */
 #bBag { position: relative }
 /* Menu en tiroir qui monte du bas (les boutiques gardent leur fenêtre : .seul) */
 #ovBag:not(.seul) { align-items: flex-end }
@@ -649,7 +649,9 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .m-tiles { display: flex; gap: 6px; flex-wrap: wrap }
 .m-tile { position: relative; flex: 1 1 80px; max-width: 130px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 4px 5px; font-size: 12px; font-weight: 600; border-radius: 12px; background: #f3e2bf; color: #3a2414; border: 2px solid #c9a25a; min-height: 0 }
 .m-tile big { font-size: 22px; line-height: 26px } .m-tile.on { outline: 3px solid var(--or); background: #ffe9b8 }
-.m-dot { position: absolute; top: 3px; right: 6px; width: 11px; height: 11px; border-radius: 50%; background: #e5383b; border: 2px solid #fff4d6 }
+.m-dot { position: absolute; top: 2px; right: 4px; font-size: 11px; font-style: normal; line-height: 1 }
+.m-new { box-shadow: 0 0 0 2px #ffd34a inset, 0 0 8px rgba(255, 211, 74, .7) }   /* 27/11 (lot 2) : nouveau dans le menu */
+.m-seg button { position: relative }
 @media (orientation: landscape) and (max-height: 600px) { .m-tile { flex-direction: row; justify-content: center; gap: 6px; padding: 3px 6px } .m-tile big { font-size: 18px; line-height: 20px } .m-seg button { padding: 4px } }
 
 /* 26/11 : personnalisation — toutes les couleurs tiennent sans défiler (téléphone en paysage : 2 colonnes, pastilles plus petites) */

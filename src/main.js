@@ -66,7 +66,7 @@ import { isLunaLot } from './world/map.js';
 import { isPath, isGate, nearFarmExit } from './world/map.js';
 import { createPlayerMarket } from './net/market.js';
 import { facingTile } from './systems/movement.js';
-import { aimTile } from './systems/reach.js';
+import { aimTile, frontTarget } from './systems/reach.js';
 import { consume, boostTick } from './systems/player.js';
 import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
@@ -104,7 +104,7 @@ import { yvanGift } from './systems/equip.js';
 import { createChestPanel } from './ui/chestPanel.js';
 import { createMultiplayer, lerpOthers } from './net/multiplayer.js';
 import { farmView, othersInView, withView } from './systems/farmview.js';
-import { dots, initDots, seeQuests, seeMenu } from './systems/uidots.js';
+import { dots, initDots, seeQuests, seeMenu, seeTile } from './systems/uidots.js';
 import { GROUPS, tilesOf } from './ui/menu.js';
 
 const g = createGame();
@@ -177,7 +177,7 @@ async function doSave(manual) {
 }
 
 const menu = createMenu(g, { online: () => !!(mp && mp.online), audio, get market() { return playerMarket; },
-  dots: () => dots(g.S, shownTiles()), seenQuests: () => { seeQuests(g.S); syncDots(); }, seenMenu: () => { seeMenu(g.S, shownTiles()); syncDots(); },
+  dots: () => dots(g.S, shownTiles()), seenQuests: () => { seeQuests(g.S); syncDots(); }, seenMenu: () => { seeMenu(g.S, shownTiles()); syncDots(); }, seenTile: k => { seeTile(g.S, k); syncDots(); },
   gamePlayers: () => net.sb && g.S.game && g.S.game.id ? net.sb.req('game_players', { game: g.S.game.id }) : Promise.resolve(null) });   // 26/11 : onglet 👥 Joueurs
 const custom = createCustomizer({
   getLook: () => g.S.look,
@@ -270,8 +270,7 @@ let lastAct = -1e9;
 function previewTool() {
   const S = g.S; if (g.autoTools === false || !started) return null;
   const it = ITEMS[S.sel]; if (it && (it.eat || it.seed || it.keep)) return null;
-  const ft = facingTile(S); let t = autoTool(g, ft.tx, ft.ty);
-  if (!t) for (const tool of ['axe', 'pick']) { if (!hasTool(S, tool)) continue; const a = aimTile(S, tool, ft); if (a && autoTool(g, a.tx, a.ty) === tool) { t = tool; break; } }
+  const ft = facingTile(S), a = frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)); let t = a ? autoTool(g, a.tx, a.ty) : null;   // 27/11 (lot 2) : l'outil de l'élément devant soi
   return t && hasTool(S, t) ? t : 'hand';
 }
 let actHeldDlg = false;
@@ -289,8 +288,8 @@ function doAction0(first = true) {
   const it = ITEMS[S.sel];
   // 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul (actions.js, autoTool). Si rien n'est juste devant,
   // on vise l'arbre ou le caillou le plus proche à portée.
-  if (g.autoTools !== false && !(it && it.eat && !it.seed) && !autoTool(g, ft.tx, ft.ty))
-    for (const tool of ['axe', 'pick']) { if (!hasTool(S, tool)) continue; const a = aimTile(S, tool, ft); if (a && autoTool(g, a.tx, a.ty) === tool) { act(g, a.tx, a.ty); return; } }
+  if (g.autoTools !== false && !(it && it.eat && !it.seed) && !autoTool(g, ft.tx, ft.ty)) {   // 27/11 (lot 2, [23]) : l'élément devant soi (pas autour), avec son outil
+    const a = frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)); if (a) { act(g, a.tx, a.ty); return; } }
   const fireNear = (S.fires || []).some(f => Math.hypot(f.x + .5 - S.x, f.y + .5 - S.y) < 2.2);
   // 20/11 : plus de baies jetées sur le feu (la cuisine se fait au chaudron)
   if (it && it.eat && !it.seed) { if (consume(g, S.sel)) audio.play('feed'); return; }
@@ -344,7 +343,9 @@ g.bus.on('battle', w => { if (w === 'close' && mp && mp.resendPos) mp.resendPos(
 const shownTiles = () => GROUPS.flatMap(G => tilesOf(g.S, G.id).map(t => t[0]));
 function syncDots() {
   if (!g.inGame) return; initDots(g.S, shownTiles()); const d = dots(g.S, shownTiles());
-  for (const [id, on] of [['bQuests', d.quests], ['bBag', d.menu]]) { const b = document.getElementById(id); if (b) b.classList.toggle('dot', !!on); }
+  // 27/11 (lot 2, [14]) : la pastille montre l'icône de ce qui est nouveau (quête : ❗ ; menu : l'icône de la tuile concernée)
+  const tileIcon = k => (GROUPS.flatMap(G => G.items).find(t => t[0] === k) || [])[1] || '✨';
+  for (const [id, ic] of [['bQuests', d.quests ? '❗' : ''], ['bBag', d.menu ? tileIcon(d.tiles[0]) : '']]) { const b = document.getElementById(id); if (b) { b.classList.toggle('dot', !!ic); if (ic) b.dataset.dot = ic; else delete b.dataset.dot; } }
 }
 setInterval(() => { try { syncDots(); } catch (e) { reportError(e, 'pastilles'); } }, 1000);
 
