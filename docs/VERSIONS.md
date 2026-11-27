@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.10** — 2026-11-27 21:23 — habitants vivants, lot 1 : routines (semaine, week-end, pluie, saloon) pour 8 habitants
 - **0.3.9** — 2026-11-27 21:20 — multi : échanges entre joueurs (🤝), chez un voisin comme chez soi (labour, semis, récolte, ses bâtiments), mes outils restent les miens
 - **0.3.8** — 2026-11-27 21:08 — mode labour : le joystick ne gêne plus
 - **0.3.7** — 2026-11-27 21:06 — voisin : meubles pleins, étage et cave ; départ 200 $ ; pépite d'or ; Réglages de retour ; cocher sur la diligence ; trot plus souple
