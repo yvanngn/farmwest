@@ -30,7 +30,8 @@ test('27/11 (lot 4, [4]) : on n’achète qu’aux heures d’ouverture (9 h –
 test('27/11 (lot 4, [6]) : chaque comptoir a son habitant, à ses heures (bibliothèque 12 h – 23 h ; Ivan lit le soir près de Mary)', async () => {
   const { placeAtCounter, michouSees, ukuleleDay } = await import('../src/systems/counters.js');
   const { SUZIE, GERALD, MIKOU, MICHOU, IVAN, MARY } = await import('../src/data/npcs.js');
-  const at = (n, S, door) => { const c = { ...n }; placeAtCounter(c, S, door); return c.scene; };
+  // 27/11 (nuit) : hors des heures, un habitant qui a une routine n'est plus mis « nulle part » ici (sa routine le place) → « none »
+  const at = (n, S, door) => { const c = { ...n }; placeAtCounter(c, S, door); return c.scene ?? 'none'; };
   const S = { day: 1, season: 0, year: 1, minute: 600, quests: {} }, door = { x: 40, y: 7 };
   assert.equal(at(GERALD, S), 'shop_butcher'); assert.equal(at(MIKOU, S), 'shop_fishmonger'); assert.equal(at(SUZIE, S), 'shop_bakery');
   assert.equal(at(IVAN, S), 'musee_int'); assert.equal(at(MARY, S), 'none', 'la bibliothèque ouvre à midi');

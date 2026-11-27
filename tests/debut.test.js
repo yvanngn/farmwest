@@ -95,7 +95,8 @@ test('forêt : champignons de saison au pied des arbres, gros et rares plus cher
 });
 
 test('forêt : des habitants s’y promènent à certaines heures', () => {
-  const { g, S } = start({ minute: 970, day: 2 });
+  // 27/11 (nuit) : 990 et plus 970 : elle met maintenant 24 min à marcher jusqu'à la forêt
+  const { g, S } = start({ minute: 990, day: 2 });
   registerNPC(g, LUNA); registerNPC(g, FRANCK);
   placeNPC(g.npcs.luna, S, OUT_FROM, OUT_TO);
   assert.equal(g.npcs.luna.scene, 'foret');

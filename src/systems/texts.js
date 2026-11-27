@@ -16,6 +16,8 @@ import { JOJO_KEY } from './wild.js';
 import { IGOR_FORGE, IGOR_FOUR } from './forge.js';
 import { LETTER } from './golgolas.js';
 import { WEEK1 } from './week1.js';
+import { HEART_SCENES } from '../data/heartscenes.js';
+import { BIRTHDAY } from '../data/tastes.js';
 import { VALIDES } from '../data/valides.js';
 import { textHash } from '../core/hash.js';
 
@@ -29,7 +31,8 @@ const AUTRES = {   // textes hors des habitants : groupe → racine
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
   'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
   'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
-  'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 4': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY }
+  'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 4': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },
+  'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }   // 27/11 (nuit)
 };
 // Le registre : [{ key, group, npc, path, kind: 'str' | 'list', get(), set(v) }]
 export function buildRegistry() {

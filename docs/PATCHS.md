@@ -3,6 +3,13 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.11 (27/11/2026)
+- Les habitants **marchent** d'un lieu à l'autre : ils sortent par la porte, traversent la zone et vont à leur place.
+- Gérald, Mary, Mikou, Ivan et Michou vivent leur vie quand leur boutique est fermée : place, parc, plage, saloon.
+- **Anniversaires** : le matin, un message te prévient. Ce jour-là, un cadeau qui plaît compte triple.
+- Tous les habitants ont maintenant des goûts, et chacun un objet qu'il adore.
+- **Scènes de cœurs** à 3, 5 et 8 cœurs (Hailey, Luna et Jojo pour commencer), avec un petit cadeau à la fin.
+
 ## 0.3.10 (27/11/2026)
 - **Les habitants vivent leur journée** : le Maire, le cuistot, Ed, Franck, Harry, Igor, Jojo et Luna ont chacun leurs horaires. Ils travaillent en semaine, flânent le week-end sur la place, au parc ou à la plage, et rentrent le soir.
 - Quand il pleut, ils se retrouvent au saloon, chacun à sa table.

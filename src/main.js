@@ -59,6 +59,9 @@ import { BUSHES } from './data/recipes.js';
 import { createRepairPanel } from './ui/repairPanel.js';
 import { createHomePanel } from './ui/homePanel.js';
 import { createTradePanel } from './ui/tradePanel.js';
+import { BIRTHDAYS } from './data/birthdays.js';
+import { BIRTHDAY } from './data/tastes.js';
+import { isBirthday } from './systems/social.js';
 import { autoPickup } from './systems/grange.js';
 import { pickTestSword } from './systems/wild.js';
 import { ensureNature, rainbowTick, pickFlower, digTreasure } from './systems/nature.js';
@@ -175,7 +178,8 @@ let playerMarket = null;
 function wireBus() {
   g.bus.on('toast', t => toast(genre(t, g.S)));   // 23/11 : accord au genre du héros
   g.bus.on('pop', p => g.fx.push({ ...p, life: 1 }));
-  g.bus.on('newDay', () => { renderer.initWeather(); audio.play('day'); doSave(false); });
+  g.bus.on('newDay', () => { renderer.initWeather(); audio.play('day'); doSave(false);
+    for (const id in BIRTHDAYS) if (isBirthday(id, g.S) && g.npcs[id]) setTimeout(() => g.bus.emit('toast', BIRTHDAY.toast.replace('{nom}', g.npcs[id].name)), 2500); });   // 27/11 (nuit)
   g.bus.on('scene', () => { g.enemies.length = 0; g.haileyStay = null; });   // (Hailey, restée devant l'étal, repart quand on quitte la place)
   g.bus.on('night', n => night.show(n));   // lot 8 : transition de la nuit
   g.bus.on('openChest', c => chestPanel.open(c));

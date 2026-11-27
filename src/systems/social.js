@@ -6,6 +6,13 @@ import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
 import { TOWN_SX, TOWN_SY, TOWN_B } from '../world/scenes.js';
 import { ROUTINES, SALOON_SEATS } from '../data/routines.js';
+import { TASTES_PLUS, BIRTHDAY_MULT, BIRTHDAY } from '../data/tastes.js';
+import { HEART_SCENES } from '../data/heartscenes.js';
+import { add as addItem } from './inventory.js';
+import { ITEMS } from '../data/items.js';
+import { BIRTHDAYS } from '../data/birthdays.js';
+export const isBirthday = (id, S) => { const b = BIRTHDAYS[id]; return !!b && b[0] === (S.season || 0) && b[1] === (S.day || 1); };
+import { walkBetween, WALK_MIN } from './npcwalk.js';
 const MICHOU_DOOR = { x: TOWN_B.U.x + TOWN_B.U.w / 2, y: TOWN_B.U.y + TOWN_B.U.h + .9 };   // 27/11 : devant le magasin général
 import { minerTalk } from './bigrock.js';
 import { roukyTalk } from './rouky.js';
@@ -26,8 +33,9 @@ export const GIFT_PTS = { adore: 80, aime: 45, neutre: 20, naime: -20, deteste: 
 export const DEGREES = ['adore', 'aime', 'neutre', 'naime', 'deteste'];
 export const DEGREE_NAMES = { adore: 'Adore', aime: 'Aime', neutre: 'Neutre', naime: "N'aime pas", deteste: 'Déteste' };
 export function tasteOf(n, item) {
-  const t = n.taste || {};
+  const t = n.taste || {}, P = TASTES_PLUS[n.id] || {};
   for (const d of DEGREES) if ((t[d] || []).includes(item)) return d;
+  for (const d of DEGREES) if ((P[d] || []).includes(item)) return d;   // 27/11 (nuit) : goûts complétés
   if ((n.loves || []).includes(item)) return 'adore';
   if ((n.hates || []).includes(item)) return 'deteste';
   return 'neutre';
@@ -65,6 +73,8 @@ export function talk(g, id) {
   r.seen ||= []; r.asked ||= []; r.talks ||= 0; g.talkWith = id;   // 22/11 : le PNJ à qui l'on parle se tourne vers nous, en pose neutre
   n.talkDir = g.S.scene === n.scene ? (Math.abs(g.S.x - n.x) > Math.abs(g.S.y - n.y) ? (g.S.x < n.x ? 2 : 3) : (g.S.y < n.y ? 1 : 0)) : null;
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
+  { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
+    say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', `🎁 ${n.name} t’offre : ${ITEMS[sc.gift].i || ''} ${ITEMS[sc.gift].n}`); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
   if (id === 'chef' && manuCacheTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : au max d'amitié, le livre de la bibliothèque
   if (id === 'harry' && coopTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le poulailler
   if (id === 'harry' && harryTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // le coffre (lot 6)
@@ -108,15 +118,20 @@ export function gift(g, id, item, add) {
   if (r.gifted) { g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: [n.already || '…'] }); return false; }
   add(g, item, -1);
   r.gifted = true; bump(g, 'gifts');   // 27/11 : statistiques
-  const deg = tasteOf(n, item);
-  r.points += GIFT_PTS[deg];
+  const deg = tasteOf(n, item), bday = isBirthday(id, g.S) && GIFT_PTS[deg] > 0;
+  r.points += GIFT_PTS[deg] * (bday ? BIRTHDAY_MULT : 1);   // 27/11 (nuit) : le jour de son anniversaire, un cadeau qui plaît compte triple
   (r.known ||= {})[item] = deg; // le goût est découvert (fiche du menu)
   g.bus.emit('sfx', GIFT_PTS[deg] > 0 ? 'collect' : 'denied');
-  const line = (n.react && n.react[deg]) || n.thanks || (GIFT_PTS[deg] > 0 ? 'Merci !' : 'Ah… merci.');
+  const line = bday ? BIRTHDAY.line : (n.react && n.react[deg]) || n.thanks || (GIFT_PTS[deg] > 0 ? 'Merci !' : 'Ah… merci.');
   g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: [line] });
   return deg;
 }
 
+// 27/11 (nuit) : la prochaine scène de cœurs à jouer (null s'il n'y en a pas).
+export function heartSceneDue(S, id) {
+  const r = S.social && S.social[id]; if (!r) return null;
+  return (HEART_SCENES[id] || []).find(sc => hearts(r) >= sc.h && !(r.scenes || []).includes(sc.h)) || null;
+}
 export const hearts = r => Math.floor(Math.max(0, r.points) / POINTS_PER_HEART);
 
 // Position du PNJ selon l'heure (dehors le jour, chez lui le soir).
@@ -159,13 +174,27 @@ const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 2
 // 27/11 (nuit) : routine d'un habitant (src/data/routines.js) → le lieu du moment, puis l'endroit exact.
 const nameHash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const rainy = S => S.weather === 'rain' || S.weather === 'storm';
-export function routineKey(id, S) {
+// Les étapes du jour (variantes et « ? » résolues), avec la pluie : [{ from, k }].
+export function routineSteps(id, S) {
   const R = ROUTINES[id]; if (!R) return null;
-  let k = routinePlace({ routine: R }, S);
-  if (k === 'balade') { const N = NPC_WALKS[id]; if (N && N.every && S.day % N.every) k = 'travail'; }   // une promenade « tous les N jours »
-  if (rainy(S) && (k === 'place' || k === 'dimanche' || k === 'balade')) k = S.minute < 1260 ? 'saloon' : 'maison';
-  return k;
+  const d = routineDay(S), pick = (v, k) => Array.isArray(v) ? v[(d * 7 + k * 3) % v.length] : v, out = [];
+  ((d - 1) % 7 >= 5 ? R.repos : R.travail).forEach(([h, p], k) => {
+    const from = pick(h, k); let place = pick(p, k + 1);
+    if (place.endsWith('?')) { if ((d + k) % 2) return; place = place.slice(0, -1); }
+    if (place === 'balade') { const N = NPC_WALKS[id]; if (N && N.every && S.day % N.every) place = 'travail'; }   // une promenade « tous les N jours »
+    if (rainy(S) && (place === 'place' || place === 'dimanche' || place === 'balade')) place = from < 1260 ? 'saloon' : 'maison';
+    if (out.length && out[out.length - 1].k === place) return;
+    out.push({ from, k: place });
+  });
+  return out;
 }
+// Étape en cours et la précédente (null le matin, avant la première étape : il est chez lui).
+export function routineNow(id, S) {
+  const st = routineSteps(id, S); if (!st) return null;
+  let i = -1; st.forEach((e, j) => { if (S.minute >= e.from) i = j; });
+  return i < 0 ? { k: 'maison', from: 0, prev: null } : { k: st[i].k, from: st[i].from, prev: i > 0 ? st[i - 1].k : (st[i].from > 0 ? 'maison' : null) };
+}
+export function routineKey(id, S) { const r = routineNow(id, S); return r && r.k; }
 export const NPC_WALKS = {};   // id → sa promenade (rempli par routineSpot / placeNPC)
 export function routineSpot(n, k) {
   const h = nameHash(n.id);
@@ -183,7 +212,11 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
-  if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0]; const k = routineKey(n.id, S), p = routineSpot(n, k); n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.sleeping = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); n.where = k; return; }
+  if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0];
+    const R = routineNow(n.id, S), k = R.k, p = routineSpot(n, k); n.where = k; n.sleeping = false;
+    const w = R.prev && R.prev !== k ? walkBetween(routineSpot(n, R.prev), p, (S.minute - R.from) / WALK_MIN) : null;   // 27/11 (nuit) : il marche jusque-là
+    if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; return; }
+    n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); return; }
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable
     const w = n.worker, day = S.minute >= w.from && S.minute < w.to, off = !n.napping && (routineDay(S) - 1) % 7 >= 5;
