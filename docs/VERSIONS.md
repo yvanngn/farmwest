@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.15** — 2026-11-27 23:41 — intro : la caméra suit tout le train dans le virage, pause en gare
 - **0.3.14** — 2026-11-27 23:35 — diligence : trot du cheval de profil en 8 images par squelette (Trotteur)
 - **0.3.13** — 2026-11-27 23:24 — Test Farm Ball à deux : clic sur « Jouer » après le choix du personnage
 - **0.3.12** — 2026-11-27 22:53 — Farm Ball : fiche du personnage ; bug de la hache au quartier ; course +0,2 ; Sac hors du menu ; astuce dans le journal ; textes dans l'éditeur
