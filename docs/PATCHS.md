@@ -7,6 +7,12 @@ Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot
 
 Plan : `docs/PATCH-0.3.0.md`.
 
+### Menus (lot 3)
+- Au comptoir d'une boutique, la fenêtre d'achat s'ouvre seule, sans le menu du jeu par-dessus.
+- Menu → Carnet → **📊 Statistiques** : temps de jeu, récoltes, musée, bois, pierre, objets fabriqués, poissons, distance, monstres, argent gagné et dépensé, jours, cadeaux, Farm Ball, nuits.
+- Les recettes deviennent un **📕 grimoire** qu'on feuillette, avec un marque-page par métier dès la première recette apprise.
+- Chaque cœur gagné avec un habitant dévoilera un morceau de sa bio (textes au prochain patch).
+
 ### Outils et gestes (lot 2)
 - On agit sur ce qui est **devant** le personnage : l'icône du bouton d'action et l'outil sont ceux de cet élément (fini la pioche face à un trou).
 - Le couteau se prend tout seul pour cueillir fleurs et champignons, et on voit le geste.

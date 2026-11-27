@@ -1,5 +1,7 @@
 import { playerRows } from '../systems/players.js';
-import { museumCount } from '../systems/museum.js';
+import { museumCount, museum } from '../systems/museum.js';
+import { statLines } from '../systems/stats.js';
+import { bioParts } from '../data/bios.js';
 import { genre } from '../core/genre.js';
 import { FISH, ZONE_NAMES } from '../data/fish.js';
 import { deployTent } from '../systems/camp.js';
@@ -57,19 +59,25 @@ export function tabShown(S, k) {
 // (« Carnet ») : plus de menu dans le menu. Les écrans eux-mêmes (views) ne changent pas.
 export const GROUPS = [
   { id: 'sac', n: '🎒 Sac', items: [['sac', '🎒', 'Sac'], ['equip', '🎽', 'Équipement']] },
-  { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📜', 'Recettes'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
-  { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['poissons', '🐟', 'Poissons']] },
+  { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
+  { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
   { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['reglages', '⚙', 'Réglages']] }
 ];
+// 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
+export function grimoire(S) {
+  const jobOf = id => POT_RECIPES[id] && !HAND_RECIPES[id] ? 'cuisinier' : (HAND_RECIPES[id].job || 'cuisinier');
+  const known = (S.recipes || []).filter(id => (HAND_RECIPES[id] && id !== 'campfire') || POT_RECIPES[id]);   // 20/11 : plus de feu de camp
+  return { jobOf, known, jobs: Object.keys(JOBS).filter(j => known.some(id => jobOf(id) === j)) };
+}
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { saloonShop: '🍹 Saloon Baloon', recettes: '🛠️ Recettes', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', upgrades: '🧰 Magasin d\'amélioration', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
 export function createMenu(g, opts) {
   const { online, audio } = opts;
-  let tab = 'sac', recCat = 'feu', jmode = false;
+  let tab = 'sac', recCat = 'feu', recPage = 0, jmode = false;
   const card = (h, cls = '') => `<div class="card ${cls}">${h}</div>`;
   // grille d'achat d'un commerce (×1 et ×5)
   const shopGrid = (S, id) => '<div class="grid">' + SHOPS[id].sells.filter(k => isUnlocked(S, k)).map(k => { const x = it(k);
@@ -94,15 +102,23 @@ export function createMenu(g, opts) {
           <small>1re prise : ${when(e.first)}${e.last && e.n > 1 ? ` · dernière : ${when(e.last)}` : ''}</small></div></div>`
           : `<div class="fish-row inconnu"><span class="fi">❔</span><div><b>???</b> <small>On dit qu'il vit dans ${f.zones.map(z => ZONE_NAMES[z]).join(' ou ')}.</small></div></div>`; }).join('') + '</div>';
     },
-    recettes(S) {
-      const known = (S.recipes || []).filter(id => HAND_RECIPES[id] && id !== 'campfire');   // 20/11 : plus de feu de camp
-      const cats = Object.keys(RECIPE_CATS).filter(c => known.some(id => HAND_RECIPES[id].cat === c));
-      if (!cats.includes(recCat)) recCat = cats[0];
-      const tabsH = '<div class="rec-tabs">' + cats.map(c => `<button data-rcat="${c}" class="${c === recCat ? 'on' : ''}">${RECIPE_CATS[c]}</button>`).join('') + '</div>';
-      return '<p class="info">Les recettes que tu connais, rangées par type. On les fabrique n\'importe où, avec ce qu\'on a sur soi.</p>' + tabsH + '<div class="grid">' + known.filter(id => HAND_RECIPES[id].cat === recCat).map(id => { const r = HAND_RECIPES[id];
-        return card(`<div class="t">${iconHTML(r.out)} <b>${it(r.out).n}</b> ×${r.q}</div><div>${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n} <small>(${S.inv[k] || 0})</small>`).join(' ')}</div>${recipeOpen(S, r) ? `<button data-hcraft="${id}" ${canCraftHand(S, id) ? '' : 'disabled'}>Fabriquer</button>` : `<button disabled>🔒 Niveau ${r.lvl}</button>`}`); }).join('') + '</div>'
-      + (() => { const dishes = (S.recipes || []).filter(id => POT_RECIPES[id]);   // 20/11 : plats découverts au chaudron
-        return '<h3>🍲 Au chaudron</h3>' + (dishes.length ? '<div class="grid">' + dishes.map(id => { const r = POT_RECIPES[id]; return card(`<div class="t">${iconHTML(r.out)} <b>${it(r.out).n}</b> ×${r.q}</div><div>${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}`).join(' + ')}</div>`); }).join('') + '</div>' : '<p class="info">Aucun plat découvert pour l’instant : mets des ingrédients dans un chaudron pour voir ce que ça donne.</p>'); })();
+    stats(S) {   // 27/11 (lot 3, [8], demande de l'utilisateur) : statistiques
+      const FI = Object.fromEntries(FISH.map(f => [f.id, f])), rn = id => (ITEMS[id] ? ITEMS[id].i + ' ' + ITEMS[id].n : id);
+      return '<div class="stats">' + statLines(S, { ITEMS, FISH: FI, museumCount: museum(S).found.length, recipeName: rn }).map(([k, v]) => `<div class="stat-row"><b>${k}</b><span>${esc(String(v))}</span></div>`).join('') + '</div>';
+    },
+    recettes(S) {   // 27/11 (lot 3, [32], demande de l'utilisateur) : le grimoire — on le feuillette comme un livre ; un marque-page par
+      // métier, qui n'apparaît qu'avec la première recette apprise de ce métier ; vide au début, sans marque-page.
+      const { jobOf, known, jobs } = grimoire(S);
+      if (!jobs.length) return '<div class="grimoire vide"><div class="page"><p class="g-titre">📕 Grimoire</p><p class="info">Les pages sont blanches… Chaque recette apprise (patrons des boutiques, plats découverts au chaudron) viendra s’écrire ici.</p></div></div>';
+      if (!jobs.includes(recCat)) { recCat = jobs[0]; recPage = 0; }
+      const list = known.filter(id => jobOf(id) === recCat), PER = 4, pages = Math.max(1, Math.ceil(list.length / PER)); recPage = Math.min(recPage, pages - 1);
+      const entry = id => { const pot = !!POT_RECIPES[id] && !HAND_RECIPES[id], r = pot ? POT_RECIPES[id] : HAND_RECIPES[id];
+        const btn = pot ? '<small>🍲 au chaudron</small>' : recipeOpen(S, r) ? `<button data-hcraft="${id}" ${canCraftHand(S, id) ? '' : 'disabled'}>Fabriquer</button>` : `<button disabled>🔒 Niveau ${r.lvl}</button>`;
+        return `<div class="g-rec"><div class="t">${iconHTML(r.out)} <b>${it(r.out).n}</b> ×${r.q}</div><div>${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}${pot ? '' : ` <small>(${S.inv[k] || 0})</small>`}`).join(pot ? ' + ' : ' ')}</div>${btn}</div>`; };
+      const shown = list.slice(recPage * PER, recPage * PER + PER), half = Math.ceil(shown.length / 2);
+      const marks = '<div class="g-marks">' + jobs.map(j => `<button data-rcat="${j}" class="g-mark${j === recCat ? ' on' : ''}" title="${JOBS[j].n}">${JOBS[j].i}<span>${JOBS[j].n}</span></button>`).join('') + '</div>';
+      return `<div class="grimoire">${marks}<div class="g-livre"><div class="page">${shown.slice(0, half).map(entry).join('')}</div><div class="page">${shown.slice(half).map(entry).join('')}</div></div>`
+        + `<div class="g-nav"><button data-rpage="-1" ${recPage ? '' : 'disabled'}>◀</button><small>${JOBS[recCat].i} ${JOBS[recCat].n} · page ${recPage + 1} / ${pages}</small><button data-rpage="1" ${recPage < pages - 1 ? '' : 'disabled'}>▶</button></div></div>`;
     },
     sac(S) {
       const ids = Object.keys(S.inv);
@@ -216,7 +232,8 @@ export function createMenu(g, opts) {
           <small>${pts % POINTS_PER_HEART}/${POINTS_PER_HEART} vers le prochain cœur · aujourd'hui : ${r.talked ? '💬 ✔' : '💬 —'} ${r.gifted ? '🎁 ✔' : '🎁 —'}</small>
           <h4>Goûts découverts</h4>${rows ? `<div class="gouts">${rows}</div>` : '<p class="info">Offrez-lui des objets pour découvrir ses goûts.</p>'}
           ${unknown ? `<small>${unknown} goût(s) marqué(s) encore à découvrir.</small>` : ''}
-          ${life ? `<h4>Ce que je sais ${n.de || 'de lui'}</h4><ul class="vie">${life}</ul>` : ''}</div>`);
+          ${life ? `<h4>Ce que je sais ${n.de || 'de lui'}</h4><ul class="vie">${life}</ul>` : ''}
+          ${(b => b.length ? `<h4>📖 Sa bio</h4><ul class="vie">${b.map(t => `<li>${esc(genre(t, S))}</li>`).join('')}</ul>` : '')(bioParts(id, h))}</div>`);   // 27/11 (lot 3, [27]) : un morceau de bio par cœur
       };
       return '<h3>Habitants</h3>' + (ids.length ? ids.map(fiche).join('') : "<p class=\"info\">Aucun habitant pour l'instant.</p>")
         + '<h3>Joueurs en ligne</h3>' + (Object.values(g.others).map(o => esc(o.name)).join('<br>') || `<p class="info">${online() ? "Personne d'autre." : 'Hors ligne.'}</p>`)
@@ -260,7 +277,7 @@ export function createMenu(g, opts) {
     use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide
     // 27/11 (lot 1 du patch 0.3.0) : le commentaire ci-dessus avalait la suite de la ligne : acheter un patron (Harry), fabriquer,
     // déployer la tente, acheter au magasin… ne faisaient plus rien. Une poignée par ligne désormais.
-    deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
+    deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; recPage = 0; }, rpage: d => { recPage = Math.max(0, recPage + +d); }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
     sellto: s => { document.getElementById('ovBag').classList.remove('on'); g.bus.emit('open', 'sellTo:' + s); }, equip: id => equip(g, id), unequip: k => unequip(g, k),
     bag: () => buyBag(g), bench: () => repairBench(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };

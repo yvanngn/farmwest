@@ -1,5 +1,6 @@
 // Recettes connues (fabriquées n'importe où), feux de camp, cuisson et buissons à baies. Logique pure.
 import { HAND_RECIPES, COOK, COOK_MS, BUSHES, BERRY_DAYS, BERRY_PICK, MAX_FIRES } from '../data/recipes.js';
+import { bump } from './stats.js';
 import { isSolid, isPath, key } from '../world/map.js';
 import { add, has, canAdd, scatter } from './inventory.js';
 import { gainJob } from './jobs.js';
@@ -13,7 +14,7 @@ export function craftHand(g, id) {
   const S = g.S, r = HAND_RECIPES[id];
   if (!r || !canCraftHand(S, id)) { g.bus.emit('sfx', 'denied'); return false; }
   for (const [k, n] of Object.entries(r.in)) add(g, k, -n);
-  add(g, r.out, r.q);
+  add(g, r.out, r.q); bump(g, 'crafted', 1, r.out);   // 27/11 : statistiques
   if (r.job) gainJob(g, r.job);
   gainPxp(g, XP.craft, 'craft');   // lot 8 : 5 XP par objet fabriqué
   g.bus.emit('sfx', 'craft'); g.bus.emit('toast', `Fabriqué : ${r.out === 'campfire' ? 'un feu de camp 🔥 (prends-le en main et pose-le)' : r.out === 'chest' ? 'un coffre 📦' : r.out}`);

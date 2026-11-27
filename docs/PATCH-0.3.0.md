@@ -38,7 +38,7 @@ Règles pour chaque lot :
 - [14] Bouton d'action : quand il porte une pastille de notification, il faut savoir quoi regarder → la pastille montre l'icône de la chose concernée (ou une flèche vers elle), sinon pas de pastille.
 - ✅ 27/11 : pastilles (⭐ quête, ☰ menu) avec l'icône de ce qui est nouveau, et dans le menu la rubrique et la tuile nouvelles en évidence jusqu'à ce qu'on ouvre la tuile.
 
-## Lot 3 — Interface et menus (solo) ☐
+## Lot 3 — Interface et menus (solo) ☑ (27/11, v0.2.41)
 - [7] La fenêtre d'achat aux comptoirs est simple : pas le menu du jeu par-dessus.
 - [8] Menu → 📊 Statistiques : temps de jeu, récoltes (par culture), objets du musée trouvés, bois, pierre, nombre de fois que chaque objet a été fabriqué, poissons pêchés (par espèce), kilomètres parcourus, plus : monstres battus, argent gagné et dépensé, jours passés, cadeaux offerts, matchs de Farm Ball gagnés / perdus, nuits dormies. Tout dans `S.stats` (valeur par défaut dans `defaultState()`), compté par des événements du bus.
 - [32] Recettes : icône **grimoire**, qu'on feuillette comme un livre. Une catégorie par marque-page (cuisine, forge, menuiserie…), qui apparaît seulement quand on a appris une première recette du métier. Vide au début, sans marque-page.

@@ -3,6 +3,7 @@
 // selon la carte (3 cartes). Attaque normale et grosse attaque quand la jauge est pleine. Avec le ballon on ne tire pas :
 // le bouton d'attaque frappe le ballon, qui avance puis ralentit jusqu'à s'arrêter. Après un but, chacun revient à sa place.
 // La partie coûte 2 $ ; la victoire rapporte 4 $. Logique pure (le hasard vient de g.rnd ou de la fonction passée).
+import { bump } from './stats.js';
 export const ARCADE_PRICE = 2, ARCADE_PRIZE = 4, GOALS_TO_WIN = 2;
 export const FW = 15, FH = 25;
 export const HP = 160, SPEED = 3.3, BOT_SPEED = 2.9, R = 0.38, BALL_R = 0.3;
@@ -158,7 +159,7 @@ function goal(G, team) {
 }
 // Côté jeu : payer la partie, encaisser la victoire.
 export function payArcade(g) { if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🕹️ Une partie coûte ${ARCADE_PRICE} $.`); return false; } g.S.money -= ARCADE_PRICE; return true; }
-export function arcadeEnd(g, G) { if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏆 Victoire au Farm Ball ! +${ARCADE_PRIZE} $`); } else g.bus.emit('toast', '🕹️ Perdu… Retente ta chance !'); }
+export function arcadeEnd(g, G) { bump(g, G.over === 'win' ? 'ballWin' : 'ballLose'); if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏆 Victoire au Farm Ball ! +${ARCADE_PRIZE} $`); } else g.bus.emit('toast', '🕹️ Perdu… Retente ta chance !'); }
 
 // ---------------------------------------------------------------- 26/11 : à deux (logique pure)
 // L'état envoyé par l'hôte au 2e joueur (≤ 10 fois par seconde), arrondi pour rester léger.

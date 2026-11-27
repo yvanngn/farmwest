@@ -1,5 +1,6 @@
 // Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter.
 import { CROPS } from '../data/crops.js';
+import { bump } from './stats.js';
 import { ITEMS } from '../data/items.js';
 import { isPlot, key, isPath, isSolid } from '../world/map.js';
 import { moundAt } from './mounds.js';
@@ -45,7 +46,7 @@ export function plant(g, x, y, seedId) {
 
 function harvestOne(g, k) {
   const S = g.S, p = S.plots[k], C = CROPS[p.crop], [x, y] = k.split(',').map(Number);
-  add(g, p.crop, C.yield);
+  add(g, p.crop, C.yield); bump(g, 'harvest', 1, p.crop);   // 27/11 : statistiques
   if (C.extra) for (const id in C.extra) add(g, id, C.extra[id]);
   delete S.plots[k];
   g.bus.emit('pop', { t: '+' + C.yield + ' ' + ITEMS[p.crop].i, x, y });

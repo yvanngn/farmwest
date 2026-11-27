@@ -1,4 +1,5 @@
 import { COLLECTIONS } from '../data/relics.js';
+import { bump } from './stats.js';
 import { ITEMS } from '../data/items.js';
 // Sac à cases : chaque case contient au plus stackSize(S) unités d'un même objet.
 // 25 bois avec des piles de 10 = 3 cases. S.inv garde le total par objet.
@@ -38,7 +39,7 @@ export function add(g, id, n = 1) {
   if (n > 0) {
     const k = Math.min(n, room(S, id));
     if (k <= 0) { dropItem(g, id, n); g.bus.emit('toast', 'Sac plein 🎒 : posé au sol'); g.bus.emit('sfx', 'denied'); return 0; }
-    const fresh = !(S.inv[id] > 0);
+    const fresh = !(S.inv[id] > 0); if (id === 'wood' || id === 'stone') bump(g, id, k);   // 27/11 : statistiques (bois et pierre ramassés)
     S.inv[id] = (S.inv[id] || 0) + k;
     if (fresh && !S.quickAuto) { const q = (S.quick ||= []); if (!q.includes(id)) q.push(id); if (q.length >= 8) S.quickAuto = true; }   // 27/11 (lot 1, [15]) : les premiers objets ramassés vont d'office dans la barre du bas, jusqu'à la remplir (8 = QUICK_MAX)
     if ((id === 'wood' || id === 'stone') && !(S.tips ||= {}).sell) {   // tuto de la vente, la 1re fois

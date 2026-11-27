@@ -54,3 +54,15 @@ test('27/11 (lot 1, [26]) : le carnet des poissons reste caché tant qu’on n�
   const S = defaultState(); assert.equal(tabShown(S, 'poissons'), false); assert.equal(tilesOf(S, 'carnet').some(t => t[0] === 'poissons'), false);
   S.tools = { ...S.tools, rod: 1 }; assert.equal(tabShown(S, 'poissons'), true);
 });
+
+test('27/11 (lot 3, [7]) : au comptoir, la fenêtre d’achat est seule (les rubriques du menu sont cachées)', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /#tabs\[hidden\], #ovBag\.seul #tabs \{ display: none \}/);
+});
+
+test('27/11 (lot 3, [32]) : le grimoire — vide au début, un marque-page par métier dès sa première recette', async () => {
+  const { grimoire } = await import('../src/ui/menu.js');
+  assert.deepEqual(grimoire({ recipes: [] }).jobs, [], 'vide, sans marque-page');
+  assert.deepEqual(grimoire({ recipes: ['chest'] }).jobs, ['charpentier']);
+  const G = grimoire({ recipes: ['chest', 'tisane', 'campfire'] }); assert.deepEqual(G.jobs.sort(), ['alchimiste', 'charpentier']); assert.equal(G.known.includes('campfire'), false);
+});

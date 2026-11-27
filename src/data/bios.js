@@ -1,0 +1,23 @@
+// 27/11 (lot 3 du patch 0.3.0, [27], demande de l'utilisateur) : la bio de chaque habitant, dévoilée morceau par morceau :
+// un morceau par cœur gagné (case 0 = 1er cœur … case 9 = 10e cœur). Textes laissés vides pour ce patch : l'utilisateur les
+// écrira au patch suivant. Un cœur sans texte n'affiche rien. Accord au genre du héros possible (src/core/genre.js : {a|b}).
+export const BIOS = {
+  sara: ['', '', '', '', '', '', '', '', '', ''],   // Sara
+  luna: ['', '', '', '', '', '', '', '', '', ''],   // Luna
+  chef: ['', '', '', '', '', '', '', '', '', ''],   // Manu, le Maire
+  franck: ['', '', '', '', '', '', '', '', '', ''],   // Franck
+  myst: ['', '', '', '', '', '', '', '', '', ''],   // Myst
+  hailey: ['', '', '', '', '', '', '', '', '', ''],   // Hailey
+  igor: ['', '', '', '', '', '', '', '', '', ''],   // Igor
+  ed: ['', '', '', '', '', '', '', '', '', ''],   // Ed
+  suzie: ['', '', '', '', '', '', '', '', '', ''],   // Suzie
+  jade: ['', '', '', '', '', '', '', '', '', ''],   // Jade
+  cuistot: ['', '', '', '', '', '', '', '', '', ''],   // Remy
+  harry: ['', '', '', '', '', '', '', '', '', ''],   // Harry
+  jojo: ['', '', '', '', '', '', '', '', '', ''],   // Jojo
+  rouky: ['', '', '', '', '', '', '', '', '', ''],   // Rouky
+  golgolas: ['', '', '', '', '', '', '', '', '', ''],   // Golgolas
+  mineur: ['', '', '', '', '', '', '', '', '', ''],   // Simplet
+};
+// Morceaux de bio débloqués (non vides) pour un nombre de cœurs donné.
+export const bioParts = (id, hearts) => (BIOS[id] || []).slice(0, Math.max(0, hearts)).filter(t => t && t.trim());

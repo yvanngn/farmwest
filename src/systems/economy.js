@@ -1,5 +1,6 @@
 // Argent : vente, boutique, fabrication.
 import { ITEMS } from '../data/items.js';
+import { bump } from './stats.js';
 import { SELL_RATE, SHOP_BUYS, SHOP_NAMES } from '../data/shops.js';
 import { ANIMALS } from '../data/animals.js';
 import { RECIPES } from '../data/recipes.js';
@@ -150,7 +151,7 @@ export function craft(g, index) {
   const r = RECIPES[index];
   if (!g.S.workbench || !r || !canCraft(g.S, r) || !recipeOpen(g.S, r)) return false; // on fabrique seulement à l'établi réparé
   for (const [k, n] of Object.entries(r.in)) add(g, k, -n);
-  add(g, r.out, r.q);
+  add(g, r.out, r.q); bump(g, 'crafted', 1, r.out);   // 27/11 : statistiques
   gainPxp(g, XP.craft, 'craft');   // lot 8
   g.bus.emit('sfx', 'craft');
   return true;
