@@ -4,7 +4,7 @@
 // dessin par code sert de secours.
 export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', 'cypres', 'arbre_fleurs', 'rocher_grand', 'rocher_bas', 'cailloux', 'caillou', 'roche_plate', 'roche_pilier',
   'filon_cuivre', 'filon_etain', 'filon_argent', 'filon_fer', 'filon_or', 'filon_or2', 'filon_cobalt', 'filon_zinc', 'filon_nickel', 'saloon', 'fontaine',
-  'diligence_gauche', 'diligence_face', 'diligence_dos', 'roue',
+  'diligence_gauche', 'diligence_face', 'diligence_dos', 'roue', 'diligence_caisse', 'diligence_trot',
   'train_sud', 'train_nord', 'train_est', 'train_ouest'];   // 21/11 : train (vues nord, est, ouest gardées pour plus tard)
 export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud (fraction depuis le haut)
 export const VEIN_DECOR = { copper: 'filon_cuivre', tin: 'filon_etain', silver: 'filon_argent', iron: 'filon_fer', gold: 'filon_or', cobalt: 'filon_cobalt', zinc: 'filon_zinc', nickel: 'filon_nickel' };
@@ -46,6 +46,9 @@ export function drawDecorRot(c, n, cx, cy, w, ang) {
 // profil droit = miroir ; de profil, les roues tournent à part (retirées des images, dessinées par-dessus).
 export const COACH_CELL = 432;                                  // largeur d'une case du profil dans l'image d'origine
 export const COACH_WHEELS = [[222, 211, 40], [370, 201, 50]];   // profil gauche : centre x, centre y, rayon (dans une case)
+// 27/11 : de profil, le cheval trotte en 8 images calculées par squelette (outil Trotteur, `python3 -I tools/diligence-trot.py`) :
+// diligence_caisse = case 1 sans le cheval ; diligence_trot = 8 images du cheval, posées en COACH_HORSE (marge COACH_HPAD).
+export const COACH_HORSE = [1, 107], COACH_HPAD = 12, COACH_HFRAMES = 8;
 export const COACH_VIEW = { droite: 'diligence_gauche', gauche: 'diligence_gauche', face: 'diligence_face', dos: 'diligence_dos' };
 export const COACH_W = { droite: 126, gauche: 126, face: 60, dos: 60 };
 export const COACH_TROT = 380, COACH_SPLIT = 200, COACH_SEAT = [182, 96];   // 💡 durée d'un pas de trot (ms), séparation chevaux / caisse et siège du cocher (pixels de l'image d'origine)
@@ -56,7 +59,17 @@ export function drawCoachDecor(c, dir, cx, by, now, moving = true, rider = null)
   const f = moving ? (now / 120 | 0) % 4 : ((now / 650 | 0) % 7 === 0 ? 1 : (now / 650 | 0) % 11 === 3 ? 2 : 0), fw = im.width / 4;   // 27/11 (lot 12, [30]) : à l'arrêt, les chevaux piaffent de temps en temps
   c.save(); c.translate(cx, by - h); if (flip) c.scale(-1, 1);
   const side = dir === 'droite' || dir === 'gauche';
-  if (side && moving) {   // 27/11 (nuit) : l'image n'a que 2 poses de trot ; on les fait battre au rythme du trot et on fait monter / descendre les chevaux et la caisse pour que le mouvement soit souple
+  const cs = side && decor('diligence_caisse'), ts = side && decor('diligence_trot');
+  if (cs && ts) {   // 27/11 : caisse fixe + cheval au trot par squelette (un cycle = 2 pas de trot)
+    const k = w / COACH_CELL, n = COACH_HFRAMES, ph = (now % (2 * COACH_TROT)) / (2 * COACH_TROT);
+    const f = moving ? Math.floor(ph * n) % n : ((now / 650 | 0) % 7 === 0 ? 1 : 0), cb = moving ? Math.sin(ph * Math.PI * 4) * .5 : 0;
+    const ci = scaled('diligence_caisse', Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)));
+    const fw = ts.naturalWidth / n, dw = fw * k, dh = ts.naturalHeight * k;
+    const ti = scaled('diligence_trot', Math.max(n, Math.round(dw * n * s)), Math.max(1, Math.round(dh * s)));
+    if (ci) c.drawImage(ci, -w / 2, cb, w, h);
+    if (ti) { const sw = ti.width / n; c.drawImage(ti, f * sw, 0, sw, ti.height, -w / 2 + (COACH_HORSE[0] - COACH_HPAD) * k, (COACH_HORSE[1] - COACH_HPAD) * k, dw, dh); }
+    if (rider) rider(c, -w / 2 + COACH_SEAT[0] * k, COACH_SEAT[1] * k + cb);
+  } else if (side && moving) {   // 27/11 (nuit) : l'image n'a que 2 poses de trot ; on les fait battre au rythme du trot et on fait monter / descendre les chevaux et la caisse pour que le mouvement soit souple
     const ph = (now % COACH_TROT) / COACH_TROT, pose = ph < .5 ? 0 : 1, sx = Math.round(fw * COACH_SPLIT / COACH_CELL), dw = w * COACH_SPLIT / COACH_CELL;
     const hb = -Math.abs(Math.sin(ph * Math.PI * 2)) * 1.6, cb = Math.sin(ph * Math.PI * 4) * .5;
     c.drawImage(im, pose * fw + sx, 0, fw - sx, im.height, -w / 2 + dw, cb, w - dw, h);
