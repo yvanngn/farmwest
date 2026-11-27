@@ -5,6 +5,7 @@ import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js
 import { CFG } from '../config.js';
 import { setBubble, cleanChat } from '../ui/emotes.js';
 import { onDuel } from '../systems/duel.js';
+import { onTrade } from '../systems/trade.js';
 import { receiveFarm, receiveFarmEdit, snapshotDue, versionWarnings, sceneTag, sceneHome } from '../systems/farmview.js';
 import { VERSION } from '../version.js';
 import { shareDrops, onNetDrop, onDropTaken, onClaimed, netPickAt } from '../systems/netdrops.js';
@@ -74,6 +75,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'battleJoin') { if (p.host === uid) onJoin(g, p); }
         else if (ev === 'battleAct') { if (p.host === uid) onAllyAct(g, p); }
         else if (ev === 'duel') { if (p && g.others[p.from]) g.others[p.from].ts = Date.now(); onDuel(g, p); }   // 25/11 : duel entre joueurs (26/11 : un message de l'adversaire prouve qu'il est là)
+        else if (ev === 'trade') { if (g.others[p.from]) g.others[p.from].ts = Date.now(); onTrade(g, p); }   // 27/11 (nuit) : échange entre joueurs
         else if (ev === 'rock') mergeRockHits(g.S, p.h);
         else if (ev === 'farm') receiveFarm(g, p);
         else if (ev === 'farmEdit') receiveFarmEdit(g, p);

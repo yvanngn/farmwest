@@ -171,7 +171,7 @@ function actHere(g, tx, ty) {
 }
 function act0(g, tx, ty) {
   const S = g.S, sc = S.scene || 'farm';
-  if (sc === 'farm' && !g.inView) {   // 27/11 (lot 7) : bâtiments placés par le joueur : leur porte
+  if (sc === 'farm') {   // 27/11 (lot 7) : bâtiments placés par le joueur : leur porte (27/11 nuit : chez un voisin aussi, on entre dans les siens)
     for (const id in BUILDINGS) { const p = bpos(S.built, id); if (p && p.door && p.door.x === tx && p.door.y === ty) { enterScene(g, id, BUILDINGS[id].inSpawn || { x: 4.5, y: 5.4 }); g.bus.emit('sfx', 'door'); return 'door'; } }
   }
   // un habitant : objet en main = cadeau, sinon discussion

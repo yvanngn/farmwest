@@ -8,6 +8,7 @@ export const nearPlayer = g => g.S.game && g.S.game.mode === 'multi' && Object.v
 export const setBubble = (o, t, now = Date.now()) => { o.bubble = { t, until: now + BUBBLE_MS }; };
 
 import { askDuel, nearestPlayer } from '../systems/duel.js';
+import { askTrade } from '../systems/trade.js';
 import { EMO_CATS, emoCatUrl } from '../render/emocats.js';
 export function createEmotes({ g, send }) {
   if (typeof document === 'undefined') return { update() {} };
@@ -15,7 +16,7 @@ export function createEmotes({ g, send }) {
   btn.id = 'bEmote'; btn.className = 'rond'; btn.textContent = '😊'; btn.setAttribute('aria-label', 'Émojis et chat'); btn.hidden = true;
   host.appendChild(btn);
   const ov = document.createElement('div'); ov.id = 'ovEmote'; ov.className = 'overlay';
-  ov.innerHTML = `<div class="emo-roue">${[...EMOTES, '⚔️', '🕹️', '💬'].map((e, i, a) => `<button data-e="${e}" style="--a:${(i / a.length) * 360}deg">${EMO_CATS[e] ? `<img src="${emoCatUrl(e)}" alt="chat" width="34" height="34" style="image-rendering:pixelated;pointer-events:none">` : e}</button>`).join('')}</div>
+  ov.innerHTML = `<div class="emo-roue">${[...EMOTES, '⚔️', '🕹️', '🤝', '💬'].map((e, i, a) => `<button data-e="${e}" style="--a:${(i / a.length) * 360}deg">${EMO_CATS[e] ? `<img src="${emoCatUrl(e)}" alt="chat" width="34" height="34" style="image-rendering:pixelated;pointer-events:none">` : e}</button>`).join('')}</div>
     <form class="emo-chat" hidden><input maxlength="${CHAT_MAX}" placeholder="Ton message…" enterkeyhint="send" autocomplete="off"><button>Envoyer</button></form>`;
   document.body.appendChild(ov);
   const form = ov.querySelector('form'), input = form.querySelector('input');
@@ -24,7 +25,7 @@ export function createEmotes({ g, send }) {
   btn.addEventListener('pointerup', e => { e.stopPropagation(); ov.classList.add('on'); });
   ov.addEventListener('pointerup', e => {
     const b = e.target.closest('[data-e]');
-    if (b) { if (b.dataset.e === '⚔️') { askDuel(g); close(); } else if (b.dataset.e === '🕹️') { const p = nearestPlayer(g); if (p) g.bus.emit('ballDuel', p); close(); } else if (b.dataset.e === '💬') { form.hidden = false; setTimeout(() => input.focus(), 30); } else { post('emote', b.dataset.e); close(); } e.stopPropagation(); return; }
+    if (b) { if (b.dataset.e === '⚔️') { askDuel(g); close(); } else if (b.dataset.e === '🤝') { askTrade(g); close(); } else if (b.dataset.e === '🕹️') { const p = nearestPlayer(g); if (p) g.bus.emit('ballDuel', p); close(); } else if (b.dataset.e === '💬') { form.hidden = false; setTimeout(() => input.focus(), 30); } else { post('emote', b.dataset.e); close(); } e.stopPropagation(); return; }
     if (e.target === ov) close();
   });
   form.addEventListener('submit', e => { e.preventDefault(); const t = cleanChat(input.value); input.value = ''; if (t) post('chat', t); close(); });
