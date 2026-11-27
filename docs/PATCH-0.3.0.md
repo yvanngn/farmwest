@@ -58,7 +58,7 @@ Règles pour chaque lot :
 - [1] Objets par terre visibles par tous ; le premier qui ramasse l'a (le serveur tranche, l'objet disparaît chez tout le monde). Test avec un faux serveur, et test serveur dans `server/test/`.
 - [1] Chantiers (planches, bâtiments à réparer, comme la cabane) : afficher ce qu'il faut en tout, ce qu'il reste à mettre et ce qu'on a sur soi, pour chaque matériau, en solo comme en multi.
 
-## Lot 6 — Personnalisation ☐
+## Lot 6 — Personnalisation ☑ (27/11, v0.2.45)
 - [1] La couleur des yeux est indépendante de la couleur des cheveux (masque des yeux à part, ou yeux exclus du masque des cheveux) ; test : changer les cheveux ne change pas un pixel des yeux, et inversement.
 
 ## Lot 7 — Fermes plus grandes (structurant) ☐

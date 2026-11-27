@@ -8,7 +8,7 @@ export function defaultState() {
        // 25/11 : boost = coup de vitesse du coca { speed, left (ms) }
       bigRock: { hits: 0, letter: false, read: false, met: false },   // lot 29 : l'énorme rocher de la carrière
       // nom par défaut (modifiable à la création)
-    look: { doll: true, body: 'h', skin: '#f4c8a0', eye: '#3a6aa8', hair: 'messy', hairC: '#8a4f28', beard: '', hat: '', hatC: '#8a4a26', top: 'plaid', shirt: '#c0342e', extra: 'overalls', extraC: '#3f62a8', scarf: '', bottom: 'pant', pants: '#4a6aaa', shoes: '#6a3e22', backpack: 0 },   // héros en poupée de sprites (src/render/heroDoll.js)   // hero : dessiné depuis la planche de sprites, recolorée selon la personnalisation   // planche docs/personnages-reference.jpg : salopette bleue, chemise à carreaux, sac à dos
+    look: { doll: true, body: 'h', skin: '#f4c8a0', eye: '', hair: 'messy', hairC: '#8a4f28', beard: '', hat: '', hatC: '#8a4a26', top: 'plaid', shirt: '#c0342e', extra: 'overalls', extraC: '#3f62a8', scarf: '', bottom: 'pant', pants: '#4a6aaa', shoes: '#6a3e22', backpack: 0 },   // héros en poupée de sprites (src/render/heroDoll.js)   // hero : dessiné depuis la planche de sprites, recolorée selon la personnalisation   // planche docs/personnages-reference.jpg : salopette bleue, chemise à carreaux, sac à dos
     money: 500, energy: 100, maxE: 100, hp: 100, maxHp: 100,
     stats: { playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, gifts: 0, ballWin: 0, ballLose: 0, nights: 0 },   // 27/11 (lot 3) : statistiques (src/systems/stats.js)
     day: 1, season: 0, year: 1, minute: CFG.DAY_START, weather: 'sun',
@@ -46,7 +46,7 @@ export function defaultState() {
 // Ancien look (dessin par code) → poupée de sprites : on garde les couleurs proches et la coiffure si elle existe.
 export function toDoll(L) {   // 18/11 (soir) : héros en « pixel moderne » (src/render/folk.js, HERO_OPTS) ; les anciens looks sont convertis
   const OLD = { 0: 'messy', 1: 'long', 3: 'bun', 4: 'braid', 5: 'pigtails' }, hair = typeof L.hair === 'string' ? L.hair : OLD[L.hair] || 'messy';
-  return { doll: true, body: L.body === 'f' ? 'f' : 'h', skin: L.skin || '#f4c8a0', eye: L.eye || '#3a6aa8', hair, hairC: L.hairC || '#8a4f28', beard: L.beard || '',
+  return { doll: true, body: L.body === 'f' ? 'f' : 'h', skin: L.skin || '#f4c8a0', eye: L.eye ?? '', hair, hairC: L.hairC || '#8a4f28', beard: L.beard || '',
     hat: ['cowboy', 'paille', 'cap', 'flat', 'bowler'].includes(L.hat) ? L.hat : '', hatC: L.hatC || '#8a4a26',
     top: ['plaid', 'plain', 'knit', 'hoodie'].includes(L.top) ? L.top : (L.plaid === false ? 'plain' : 'plaid'), shirt: L.shirt || '#c0342e',
     extra: L.extra !== undefined ? L.extra : (L.overalls ? 'overalls' : ''), extraC: L.extraC || L.overalls || '#3f62a8', scarf: L.scarf || '',

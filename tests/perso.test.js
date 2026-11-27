@@ -80,6 +80,21 @@ test('26/11 : le masque couvre toutes les mèches (aucun pixel couleur cheveux c
 test('26/11 : couleurs des vêtements — la 1re est celle d’origine des planches ; les choix du joueur sont bien lus', async () => {
   const { HERO_SHIRT, HERO_OVERALLS } = await import('../src/data/look.js'), Sp = await import('../src/render/sprites.js');
   assert.equal(HERO_SHIRT[0], Sp.DEFAULT_SHIRT); assert.equal(HERO_OVERALLS[0], Sp.DEFAULT_OVERALLS);
-  assert.deepEqual(Sp.heroColors({ hairC: '#d8a850', skin: '#a9704a', shirt: '#3a7ad0', extraC: '#3a7a3a' }), { hairC: '#d8a850', skin: '#a9704a', shirt: '#3a7ad0', overalls: '#3a7a3a' });
+  assert.deepEqual(Sp.heroColors({ hairC: '#d8a850', skin: '#a9704a', shirt: '#3a7ad0', extraC: '#3a7a3a' }), { hairC: '#d8a850', skin: '#a9704a', shirt: '#3a7ad0', overalls: '#3a7a3a', eye: '' });
   assert.equal(Sp.heroColors({ hairC: '#123456' }).hairC, '', 'une couleur de cheveux inconnue est ignorée');
+});
+
+test('27/11 (lot 6, [1]) : la couleur des yeux est indépendante de celle des cheveux (pas un pixel de l’un ne bouge avec l’autre)', async () => {
+  const { recolorHero } = await import('../src/render/sprites.js');
+  // visage 5 × 5 de peau, un œil bleu au centre, une rangée de cheveux en haut ; le masque des cheveux déborde sur l’œil
+  const w = 5, h = 6, d = new Uint8ClampedArray(w * h * 4), m = new Uint8ClampedArray(w * h * 4), px = (x, y, c) => d.set([...c, 255], (y * w + x) * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) px(x, y, y === 0 ? [122, 74, 42] : [244, 200, 160]);
+  px(2, 3, [58, 106, 168]); px(3, 3, [250, 250, 250]);   // l’œil (iris) et son reflet blanc
+  for (let x = 0; x < w; x++) m[x * 4] = 255; m[(3 * w + 2) * 4] = 255;   // cheveux (et l’œil, par erreur, dans le masque)
+  const at = (o, x, y) => [...o.slice((y * w + x) * 4, (y * w + x) * 4 + 3)];
+  const base = recolorHero(d, w, h, m, {}), hair = recolorHero(d, w, h, m, { hairC: '#d8a850' }), eye = recolorHero(d, w, h, m, { eye: '#4a8a4a' });
+  assert.deepEqual(at(hair, 2, 3), at(base, 2, 3), 'changer les cheveux ne touche pas l’œil');
+  assert.notDeepEqual(at(hair, 1, 0), at(base, 1, 0), 'les cheveux changent');
+  assert.notDeepEqual(at(eye, 2, 3), at(base, 2, 3), 'l’œil change');
+  for (let x = 0; x < w; x++) assert.deepEqual(at(eye, x, 0), at(base, x, 0), 'changer les yeux ne touche pas les cheveux');
 });

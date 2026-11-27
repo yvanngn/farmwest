@@ -219,43 +219,58 @@ export const DEFAULT_SHIRT = '#c0342e', DEFAULT_OVERALLS = '#3f62a8';   // chemi
 const isSkinPx = (r, g, b) => r > 150 && g > 95 && r >= b && r - b > 22 && r - g < 95 && r - g > 4;
 const isShirtPx = (r, g, b) => r - g > 40 && r > 95 && r > b + 30;
 const isOverallPx = (r, g, b) => b > r + 8 && r * .3 + g * .59 + b * .11 >= 35;
-export const heroColors = L => ({ hairC: L.hairC && HERO_HAIR.includes(L.hairC) ? L.hairC : '', skin: L.skin || '', shirt: L.shirt || '', overalls: L.extraC || '' });
-function heroSheetImage(name, L = {}) {
-  const base = sheetImage(name); if (!base || !base.complete || !base.naturalWidth) return base && base.complete ? base : null;
-  const C = heroColors(L), want = c => c && c.toLowerCase();
-  const doHair = !!C.hairC, doSkin = !!C.skin && want(C.skin) !== DEFAULT_SKIN, doShirt = !!C.shirt && want(C.shirt) !== DEFAULT_SHIRT, doOver = !!C.overalls && want(C.overalls) !== DEFAULT_OVERALLS;
-  if (!doHair && !doSkin && !doShirt && !doOver) return base;
-  const key = [name, doHair ? C.hairC : '', doSkin ? C.skin : '', doShirt ? C.shirt : '', doOver ? C.overalls : ''].join('|'); if (HERO_RECOLOR.has(key)) return HERO_RECOLOR.get(key);
-  const S = SHEETS[name];
-  const w = base.naturalWidth, h = base.naturalHeight, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-  const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(base, 0, 0); const im = g.getImageData(0, 0, w, h);
-  let m = null;
-  if ((doHair || doShirt || doOver) && S.mask) { const mk = S._maskIm || (S._maskIm = Object.assign(new Image(), { src: S.mask }));
-    if (mk.complete && mk.naturalWidth) { const mc = document.createElement('canvas'); mc.width = w; mc.height = h; const mg = mc.getContext('2d'); mg.drawImage(mk, 0, 0); m = mg.getImageData(0, 0, w, h).data; }
-    else return base; }   // masque pas encore chargé : on réessaiera à l'image suivante (rien n'est gardé)
-  // L'ombrage d'origine devient une gamme autour de la couleur choisie (de l'ombre à la lumière, même teinte).
-  const d = im.data, lum = i => d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11, inHair = i => m && m[i] > 128;
+export const heroColors = L => ({ hairC: L.hairC && HERO_HAIR.includes(L.hairC) ? L.hairC : '', skin: L.skin || '', shirt: L.shirt || '', overalls: L.extraC || '', eye: L.eye || '' });   // 27/11 (lot 6) : yeux (vide = ceux de la planche)
+// 27/11 (lot 6 du patch 0.3.0, [1]) : la couleur des yeux est indépendante de celle des cheveux. Un œil = pixel coloré entouré
+// de peau, de couleur éloignée de celles des cheveux (un sourcil, brun comme les cheveux, n'en est pas un). Un œil n'est jamais
+// recoloré comme un cheveu (même s'il est dans le masque), et un cheveu jamais comme un œil.
+// Recoloration pure (sans canvas) : d = pixels RGBA, m = masque des cheveux (RGBA, rouge > 128) ou null. Renvoie les pixels.
+export function recolorHero(d, w, h, m, C) {
+  const want = c => c && c.toLowerCase();
+  const doHair = !!C.hairC && !!m, doSkin = !!C.skin && want(C.skin) !== DEFAULT_SKIN, doShirt = !!C.shirt && want(C.shirt) !== DEFAULT_SHIRT, doOver = !!C.overalls && want(C.overalls) !== DEFAULT_OVERALLS, doEye = !!C.eye;
+  const lum = i => d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11, inHair = i => m && m[i] > 128;
   const skinAt = (x, y) => { if (x < 0 || y < 0 || x >= w || y >= h) return false; const k = (y * w + x) * 4; return d[k + 3] && isSkinPx(d[k], d[k + 1], d[k + 2]) && !(m && m[k] > 128); };
   const inFace = i => { const p = i / 4, x = p % w, y = (p / w) | 0; let n = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if ((a || b) && skinAt(x + a, y + b)) n++; return n >= 4; };   // un œil, un sourcil : entouré de peau
   const nearHair = i => { if (!m) return false; const p = i / 4, x = p % w, y = (p / w) | 0; let n = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const X = x + a, Y = y + b; if (X >= 0 && Y >= 0 && X < w && Y < h && m[(Y * w + X) * 4] > 128) n++; } return n >= 3; };   // mèche hors du masque
-  const zoneOf = i => { if (inHair(i)) return doHair ? 0 : -1; const r = d[i], gg = d[i + 1], b = d[i + 2];
+  // un œil : pixel coloré (iris, pupille) collé au reflet blanc de l'œil, ce reflet étant dans le visage (de la peau tout près)
+  const white = k => d[k + 3] && Math.min(d[k], d[k + 1], d[k + 2]) > 195;
+  const skinNear = (x, y, r) => { let n = 0; for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (skinAt(x + a, y + b)) n++; return n; };
+  const isEye = i => { const r = d[i], gg = d[i + 1], b = d[i + 2]; if (isSkinPx(r, gg, b) || white(i) || lum(i) < 15) return false;
+    const p = i / 4, x = p % w, y = (p / w) | 0;
+    for (let bb = -1; bb <= 1; bb++) for (let aa = -1; aa <= 1; aa++) { const X = x + aa, Y = y + bb; if ((aa || bb) && X >= 0 && Y >= 0 && X < w && Y < h) { const k = (Y * w + X) * 4; if (white(k) && !(m && m[k] > 128) && skinNear(X, Y, 2) >= 3) return true; } }
+    return false; };
+  const zoneOf = i => { if (isEye(i)) return doEye ? 4 : -1; if (inHair(i)) return doHair ? 0 : -1; const r = d[i], gg = d[i + 1], b = d[i + 2];
     if (isSkinPx(r, gg, b)) return doSkin ? 1 : -1; if (lum(i) < 40) return -1; if (doShirt && isShirtPx(r, gg, b) && !inFace(i) && !nearHair(i)) return 2; if (doOver && isOverallPx(r, gg, b) && !inFace(i) && !nearHair(i)) return 3; return -1; };
-  const cols = [doHair && m ? C.hairC : null, doSkin ? C.skin : null, doShirt ? C.shirt : null, doOver ? C.overalls : null], lift = [null, .5, .55, .5];
-  const zone = new Int8Array(w * h).fill(-1), lo = [255, 255, 255, 255], hi = [0, 0, 0, 0];
+  const cols = [doHair ? C.hairC : null, doSkin ? C.skin : null, doShirt ? C.shirt : null, doOver ? C.overalls : null, doEye ? C.eye : null], lift = [null, .5, .55, .5, .5];
+  const zone = new Int8Array(w * h).fill(-1), lo = [255, 255, 255, 255, 255], hi = [0, 0, 0, 0, 0];
   for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const z = zoneOf(i); if (z < 0 || !cols[z]) continue; zone[i / 4] = z; const l = lum(i); if (l < lo[z]) lo[z] = l; if (l > hi[z]) hi[z] = l; }
   const HSL = cols.map(c => c ? hexHsl(c) : null), out = new Uint8ClampedArray(d);
   const band = (i, z) => { const [H, Sa, Li] = HSL[z], t = (lum(i) - lo[z]) / Math.max(1, hi[z] - lo[z]), lf = lift[z] ?? (Li > .8 ? .34 : .46), L2 = Math.max(.06, Math.min(.96, Li + (t - .55) * lf)), S2 = Math.min(1, Sa * (1.08 - t * .25)); return hslRgb(H - (1 - t) * 8, S2, L2); };
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue;
     const z = zone[i / 4]; if (z >= 0) { const [r, gg, b] = band(i, z); out[i] = r; out[i + 1] = gg; out[i + 2] = b; continue; }
-    if (doHair && m && lum(i) < 72) { const p = i / 4, x = p % w, y = (p / w) | 0;   // contour touchant les cheveux : teinte foncée de la couleur choisie
+    if (doHair && lum(i) < 72 && !inFace(i)) { const p = i / 4, x = p % w, y = (p / w) | 0;   // contour touchant les cheveux : teinte foncée de la couleur choisie (pas la pupille)
       if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => { const X = x + a, Y = y + c; return X >= 0 && Y >= 0 && X < w && Y < h && m[(Y * w + X) * 4] > 128; })) {
         const [hH, hSa, hLi] = HSL[0]; const [r, gg, b] = hslRgb(hH, Math.min(1, hSa * .7), Math.max(.08, Math.min(.24, hLi * .3))); out[i] = r; out[i + 1] = gg; out[i + 2] = b; } }
   }
-  d.set(out);
+  return out;
+}
+function heroSheetImage(name, L = {}) {
+  const base = sheetImage(name); if (!base || !base.complete || !base.naturalWidth) return base && base.complete ? base : null;
+  const C = heroColors(L), want = c => c && c.toLowerCase();
+  const doHair = !!C.hairC, doSkin = !!C.skin && want(C.skin) !== DEFAULT_SKIN, doShirt = !!C.shirt && want(C.shirt) !== DEFAULT_SHIRT, doOver = !!C.overalls && want(C.overalls) !== DEFAULT_OVERALLS, doEye = !!C.eye;
+  if (!doHair && !doSkin && !doShirt && !doOver && !doEye) return base;
+  const key = [name, doHair ? C.hairC : '', doSkin ? C.skin : '', doShirt ? C.shirt : '', doOver ? C.overalls : '', doEye ? C.eye : ''].join('|'); if (HERO_RECOLOR.has(key)) return HERO_RECOLOR.get(key);
+  const S = SHEETS[name];
+  const w = base.naturalWidth, h = base.naturalHeight, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(base, 0, 0); const im = g.getImageData(0, 0, w, h);
+  let m = null;
+  if (S.mask) { const mk = S._maskIm || (S._maskIm = Object.assign(new Image(), { src: S.mask }));
+    if (mk.complete && mk.naturalWidth) { const mc = document.createElement('canvas'); mc.width = w; mc.height = h; const mg = mc.getContext('2d'); mg.drawImage(mk, 0, 0); m = mg.getImageData(0, 0, w, h).data; }
+    else return base; }   // masque pas encore chargé : on réessaiera à l'image suivante (rien n'est gardé)
+  im.data.set(recolorHero(im.data, w, h, m, C));
   g.putImageData(im, 0, 0); HERO_RECOLOR.set(key, cv); return cv;
 }
-const heroKey = (name, L) => { const C = heroColors(L); return name + C.hairC + C.skin + C.shirt + C.overalls; };
+const heroKey = (name, L) => { const C = heroColors(L); return name + C.hairC + C.skin + C.shirt + C.overalls + C.eye; };
 // 19/11 : coup de pioche dessiné d'après la planche fournie (héroïne pour l'instant) : levée haute, levée, frappe.
 export const heroToolSheet = (L, tool = 'pick') => { const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + (L.model || '') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 27/11 : un autre modèle sans sa planche d'outil → outil dessiné par le code (jamais le geste de l'autre personnage)   // 19/11 : pioche, hache
 export const heroPickSheet = L => heroToolSheet(L, 'pick');
