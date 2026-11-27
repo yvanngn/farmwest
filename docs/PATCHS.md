@@ -40,6 +40,12 @@ Plan : `docs/PATCH-0.3.0.md`.
 - Harry tape vraiment au marteau sur le chantier du poulailler.
 - Les pastilles montrent ce qui est nouveau (❗ pour une quête, l'icône de la rubrique pour le menu) ; dans le menu, ce qui est nouveau brille jusqu'à ce qu'on l'ouvre.
 
+### Lot 11
+- **Farm Ball fait peau neuve** : choisis ton personnage parmi les habitants que tu connais — Igor le tank, Hailey la soigneuse, Suzie la tireuse… — chacun avec son attaque et son super.
+- Chrono de 3 minutes, puis mort subite ; le match nul est possible (et remboursé).
+- **Duel** à un contre un, contre un bot ou contre un autre joueur.
+- 3 nouvelles cartes : le canyon étroit, la ville fantôme et la prairie au ruisseau.
+
 ### Lot 10
 - **La caverne sombre change à chaque visite** : des salles immenses, tirées au hasard, où l'on voit les monstres de loin. Certaines cachent des arbres ou des cailloux, un arbre ou un rocher géant, un boss — le Roi des slimes — ou un labyrinthe avec un trésor au bout. Plus on va vers l'est, plus c'est profond… et dangereux.
 
