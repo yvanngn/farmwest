@@ -38,9 +38,9 @@ for (const [P, name, uid] of [[A, 'Yvan', 'uA'], [B, 'Lou', 'uB']]) {
   await P.ev(`(()=>{const g=window.__g; g.uid='${uid}'; g.S.name='${name}'; g.S.money=50; g.S.game={mode:'multi',id:'p',code:'FERME-TEST'}; window.__out=[]; g.bus.on('net', m=>{ if(m.event==='arcade') window.__out.push(m.payload) })})()`);
 }
 let relay = true; (async () => { while (relay) { for (const [F, T] of [[A, B], [B, A]]) { const msgs = await F.ev(`(()=>{const o=window.__out||[]; window.__out=[]; return JSON.stringify(o)})()`); for (const m of JSON.parse(msgs || '[]')) await T.ev(`window.__g.bus.emit('arcadeNet', ${JSON.stringify(m)})`); } await sleep(30); } })();
-await A.ev(`(()=>{window.__g.bus.emit('arcade','multi'); document.querySelector('#apList [data-ch=toi]').click()})()`); await sleep(2500);
+await A.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(2500);
 { const s = await A.ev(`(()=>{const s=window.__arcade.st(); return {waiting:s.waiting, G:!!s.G}})()`); check(s.waiting && !s.G, 'le 1er joueur attend à la borne'); }
-await B.ev(`(()=>{window.__g.bus.emit('arcade','multi'); document.querySelector('#apList [data-ch=toi]').click()})()`); await sleep(4000);
+await B.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(4000);
 const sa = await A.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, peer:s.peer, G:!!s.G, money:window.__g.S.money}})()`), sb = await B.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, peer:s.peer, G:!!s.G, money:window.__g.S.money}})()`);
 check(sa.mode === 'host' && sb.mode === 'guest' && sa.G && sb.G && sa.peer === 'uB' && sb.peer === 'uA', 'les deux joueurs sont mis en relation (hôte et 2e joueur)');
 check(sa.money === 48 && sb.money === 48, 'chacun a payé 2 $');
@@ -69,15 +69,15 @@ await A.ev(`(()=>{const G=window.__arcade.st().G; G.score=[1,0]; G.pause=0; G.ba
 { const oa = await A.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`), ob = await B.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`); check(oa === 'win' && ob === 'lose', 'la fin est vue du bon côté (hôte gagne, 2e joueur perd)'); }
 await sleep(3500);
 check(await A.ev(`window.__g.S.money`) === 52 && await B.ev(`window.__g.S.money`) === 48, 'le gagnant reçoit 4 $');
-await A.ev(`(()=>{window.__g.bus.emit('arcade','multi'); document.querySelector('#apList [data-ch=toi]').click()})()`); await sleep(1500); await B.ev(`(()=>{window.__g.bus.emit('arcade','multi'); document.querySelector('#apList [data-ch=toi]').click()})()`); await sleep(3000);
+await A.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(1500); await B.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(3000);
 check(await A.ev(`window.__arcade.st().mode`) === 'host', 'un 2e match se lance');
 await B.ev(`document.querySelector('#arcQuit').click()`); await sleep(1500);
 { const s = await A.ev(`(()=>{const s=window.__arcade.st(); return {G:!!s.G, bot:s.G && !s.G.bs[3].human2, t:s.G && s.G.t}})()`); await sleep(800); const t2 = await A.ev(`window.__arcade.st().G && window.__arcade.st().G.t`); check(s.G && s.bot && t2 > s.t, 'le 2e joueur quitte : un bot le remplace, le match continue'); }
 // 27/11 (soir) : défi au Farm Ball depuis les émojis : A défie B, B accepte, duel à deux
 await A.ev(`document.querySelector('#arcQuit').click()`); await sleep(1500);
-await A.ev(`(()=>{window.__g.bus.emit('ballDuel','uB'); document.querySelector('#apList [data-ch=igor]')?.click() || document.querySelector('#apList [data-ch=toi]').click()})()`); await sleep(1500);
+await A.ev(`(()=>{window.__g.bus.emit('ballDuel','uB'); (document.querySelector('#apList [data-ch=igor]')?.click(), document.querySelector('#apCard [data-go]')?.click()) || (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(1500);
 await B.ev(`(()=>{const b=[...document.querySelectorAll('#dlgChoices [data-c]')].find(b=>/Accepter/.test(b.textContent)); b && b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))})()`); await sleep(800);
-await B.ev(`document.querySelector('#apList [data-ch=toi]').click()`); await sleep(3500);
+await B.ev(`(document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())`); await sleep(3500);
 { const a = await A.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, duel:!!(s.G&&s.G.duel), n:s.G&&s.G.bs.length}})()`), b = await B.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, duel:!!(s.G&&s.G.duel)}})()`);
   check(a.duel && b.duel && a.n === 2 && ((a.mode === 'host' && b.mode === 'guest') || (a.mode === 'guest' && b.mode === 'host')), 'défi depuis les émojis : duel à deux lancé'); }
 check(!(await A.ev(`localStorage.getItem('ferme_erreurs')`)) && !(await B.ev(`localStorage.getItem('ferme_erreurs')`)) && !A.errs.length && !B.errs.length, 'aucune erreur chez les deux joueurs');

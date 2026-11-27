@@ -61,7 +61,7 @@ Règles pour chaque lot :
 ## Lot 6 — Personnalisation ☑ (27/11, v0.2.45)
 - [1] La couleur des yeux est indépendante de la couleur des cheveux (masque des yeux à part, ou yeux exclus du masque des cheveux) ; test : changer les cheveux ne change pas un pixel des yeux, et inversement.
 
-## Lot 7 — Fermes plus grandes (structurant) ☐
+## Lot 7 — Fermes plus grandes (structurant) ☑ (27/11, v0.2.46)
 - [19] Agrandir les fermes : ✅ **1,5 × en largeur et 1,5 × en hauteur**. Plus d'enclos imposés au départ : on place soi-même poulailler, porcherie, écurie, etc. (mode placement, comme les meubles). ✅ Construits **avec l'aide du menuisier**, contre du bois et de la pierre (quantités 💡).
 - [1] Toutes les fermes ont de l'herbe (sol pré-rendu).
 - [17] Labourer : un mode « labour » où l'on glisse le doigt sur la ferme pour tracer ses carrés de terre (comme dans Hay Day), ✅ **Remplace** l'ancien labour (houe / bouton d'action automatique).
