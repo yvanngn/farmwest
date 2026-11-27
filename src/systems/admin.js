@@ -7,11 +7,12 @@ import { LEVELS, levelOf, MAX_LEVEL, LEVEL_CAP } from './level.js';
 // 25/11 (demande de l'utilisateur) : le mode test et son menu (téléportation, argent, niveau, heure…) sont réservés au
 // joueur « Yvan » (même nom que sur le serveur : majuscules, accents et espaces ne comptent pas), avec le code en plus.
 export const ADMIN_NAME = 'yvan';
-export const isTester = S => String((S && S.name) || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim() === ADMIN_NAME;
+// 27/11 (demande de l'utilisateur) : plus lié au nom du joueur. On tape « yvan » dans Réglages → Mode god, sur n'importe quel compte, et on peut l'enlever aussi vite.
+export const isTester = S => true;
 export const ADMIN = { on: false };
-export const ADMIN_CODE = 'GEMINI';
+export const ADMIN_CODE = ADMIN_NAME;
 export const ADMIN_SPEED = 3;
-export const checkCode = c => String(c || '').trim().toUpperCase() === ADMIN_CODE;
+export const checkCode = c => String(c || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim() === ADMIN_CODE;
 export function setAdmin(g, on) {
   ADMIN.on = !!on;
   if (on) { const t = { ...g.S.tools }; for (const o of TOOLS) if (o.id !== 'hand') t[o.id] = 1; g.S.tools = t; }

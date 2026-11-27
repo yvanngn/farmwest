@@ -7,6 +7,7 @@
 //   ← { t: 'bc', ev, p }   ← { t: 'presence', state: { uid: [meta] } }
 //   → { t: 'claim', id }              27/11 : ramasser un objet au sol ; le premier gagne : ← { t: 'claimed', id, ok }, et les autres
 //                                     reçoivent ← { t: 'bc', ev: 'dropTaken', p: { id, by } }
+//   ← { t: 'texts', k, v }            27/11 (soir) : un texte du jeu vient d'être modifié (éditeur du mode god), pour tous
 import { WebSocketServer } from 'ws';
 import { createDb, GameError } from './db.js';
 
@@ -46,7 +47,9 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     market_sell: (ws, a) => db.marketSell(ws.uid, a),
     market_buy: (ws, a) => db.marketBuy(ws.uid, a),
     market_cancel: (ws, a) => db.marketCancel(ws.uid, a),
-    market_claim: ws => db.marketClaim(ws.uid)
+    market_claim: ws => db.marketClaim(ws.uid),
+    texts_get: () => db.textsAll(),   // 27/11 (soir) : textes modifiés depuis le jeu
+    texts_set: async (ws, a) => { const r = await db.textsSet(ws.uid, a); const msg = JSON.stringify({ t: 'texts', k: r.k, v: r.v }); for (const c of wss.clients) if (c !== ws && c.readyState === 1) c.send(msg); return r; }   // tout le monde voit le changement tout de suite
   };
   wss.on('connection', ws => {
     ws.isAlive = true; ws.on('pong', () => { ws.isAlive = true; });
@@ -55,7 +58,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
       if (m.t === 'req') {
         const f = FN[m.fn];
         if (!f) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Fonction inconnue' });
-        if (m.fn !== 'hello' && m.fn !== 'ping' && !ws.uid) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Connexion requise' });
+        if (m.fn !== 'hello' && m.fn !== 'ping' && m.fn !== 'texts_get' && !ws.uid) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Connexion requise' });
         try { send(ws, { t: 'res', id: m.id, ok: true, data: await f(ws, m.args || {}) }); }
         catch (e) { if (!(e instanceof GameError)) log('erreur', m.fn, e.message); send(ws, { t: 'res', id: m.id, ok: false, error: e instanceof GameError ? e.message : 'Erreur du serveur' }); }
       } else if (m.t === 'room' && ws.uid) {

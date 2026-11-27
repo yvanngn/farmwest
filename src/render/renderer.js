@@ -8,7 +8,7 @@ import { folkSprite, CAST, drawFolk } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
-import { GOLGO_CENTER, METEOR, VISIT_FARM } from '../world/scenes.js';
+import { GOLGO_CENTER, METEOR, VISIT_FARM, VOY_RAIL } from '../world/scenes.js';
 import { isHouse as _isHouse, isGrange as _isGrange, buildingAt as _bAt, setFarmLot } from '../world/map.js';
 const ROOF_TILES = 'MUJRAHBEXCGNKOVZLPY';
 // 18/11 : tuile de bâtiment (le toit déborde au-dessus) : le héros derrière passe sous le toit, en transparence
@@ -425,7 +425,7 @@ let swing = null;
     if (cacheSeason !== S.season || cacheScene !== scene || (scene === 'foret' && cacheForest !== forestKey)) {   // lot 11 : nouveau labyrinthe
       cacheForest = forestKey;
       SIGN_SINK.list = [];
-      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
+      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || scene === 'voyage' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S)] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
       if (!cache.__signs) cache.__signs = SIGN_SINK.list; SIGN_SINK.list = null;   // enseignes de ce décor
       if (cacheSeason !== S.season) initWeather();
       cacheSeason = S.season; cacheScene = scene;
@@ -496,6 +496,15 @@ let swing = null;
       list.push({ z: FOREST_CHEST.y + .8, d: () => { drawChest(ctx, FOREST_CHEST.x, FOREST_CHEST.y); if (forestChestFull(S)) { ctx.fillStyle = 'rgba(255,240,170,' + (.2 + .15 * Math.sin(now / 300)) + ')'; ctx.fillRect(FOREST_CHEST.x * T, FOREST_CHEST.y * T + 2, 16, 12); } } });   // lot 8 : coffre au bout du labyrinthe
       const cols = {}; for (const ss of MUSHROOMS) for (const m of ss) cols[m.id] = m.c;
       for (const k in (S.foret && S.foret.shrooms) || {}) { const [x, y] = k.split(',').map(Number), m = S.foret.shrooms[k]; list.push({ z: y + .6, d: () => drawShroom(ctx, x, y, m, cols[m.sp]) }); }
+    }
+    if (scene === 'voyage') {   // 27/11 (soir) : le train traverse la campagne (vu du dessus), la voie horizontale
+      list.push({ z: -1, d: () => { const y = VOY_RAIL * T + 8, xa = Math.floor(cam.x / T) - 2, xb = xa + Math.ceil(cv.width / scale / T) + 6;
+        ctx.fillStyle = '#8a7a66'; ctx.fillRect(xa * T, y - 7, (xb - xa) * T, 14);
+        for (let x = xa; x <= xb; x++) for (const k of [0, 8]) { ctx.fillStyle = '#5a3e26'; ctx.fillRect(x * T + k, y - 7, 4, 14); }
+        ctx.fillStyle = '#b8bcc4'; ctx.fillRect(xa * T, y - 5, (xb - xa) * T, 2); ctx.fillRect(xa * T, y + 3, (xb - xa) * T, 2); } });
+      list.push({ z: VOY_RAIL + 2, d: () => { const k = decorH('train_est', 100) / 100 || .3, w = 34 / k, cx = (g.voyX || S.x) * T, by = VOY_RAIL * T + 8 + 17;
+        if (!drawDecor(ctx, 'train_est', cx, by, w)) { ctx.fillStyle = '#3a2a22'; ctx.fillRect(cx - 60, by - 24, 120, 22); }
+        trainSmoke(ctx, cx + w / 2 - 30, by - 34, true, now); } });
     }
     if (scene === 'gforet') {   // 27/11 (lot 9) : grande forêt — arbres, sangliers, boss, animaux, troll
       for (const k in (S.gforet && S.gforet.trees) || {}) { const [x, y] = k.split(',').map(Number), o = S.gforet.trees[k]; if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 2) list.push({ z: y + .9, d: () => drawTree(ctx, x, y, { k: o.k, g: 3, shake: o.shake }, S.season, now) }); }

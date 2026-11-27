@@ -10,6 +10,14 @@ export const normCode = s => { const t = String(s || '').toUpperCase().replace(/
 const clean = (s, n = 14) => String(s || '').trim().slice(0, n) || 'Fermier';
 export const nameKey = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 14);
 export class GameError extends Error {}
+// 27/11 (soir) : un texte envoyé par l'éditeur du mode god : mot magique, clé du registre, texte ou liste de textes bornés.
+export function checkText(k, v, magic) {
+  if (nameKey(magic) !== 'yvan') throw new GameError('Réservé au mode god');
+  k = String(k || '').slice(0, 200); if (!/^[\w.\-’'À-ÿ ]+$/.test(k)) throw new GameError('Clé invalide');
+  const ok = v === null || (typeof v === 'string' ? v.length <= 600 : Array.isArray(v) && v.length <= 300 && v.every(x => typeof x === 'string' && x.length <= 600));
+  if (!ok) throw new GameError('Texte trop long');
+  return k;
+}
 // 25/11 (demande de l'utilisateur) : tous les joueurs recommencent leur partie (solo et multi). Au démarrage, si ce
 // repère n'a pas encore été appliqué, les parties, fermes, sauvegardes et annonces du marché sont effacées (les noms des
 // joueurs restent). Changer ce repère = une nouvelle remise à zéro au prochain déploiement.
@@ -134,6 +142,15 @@ export function createDb(url) {
       await q(`insert into ferme_saves (game_id, player_id, data, version, saved_at) values ($1, $2, $3, $4, now())
         on conflict (game_id, player_id) do update set data = excluded.data, version = excluded.version, saved_at = now()`, [game, uid, data, String(version || '')]);
       return true;
+    },
+    // 27/11 (soir) : textes du jeu (éditeur du mode god). Lecture libre ; écriture avec le mot magique (choix de l'utilisateur).
+    async textsAll() { const out = {}; for (const r of (await q('select k, v from ferme_texts')).rows) out[r.k] = r.v; return out; },
+    async textsSet(uid, { k, v, magic }) {
+      k = checkText(k, v, magic);
+      if (v === null) { await q('delete from ferme_texts where k = $1', [k]); return { k, v: null }; }
+      const who = (await one('select name from ferme_players_acc where id = $1', [uid]) || {}).name || null;
+      await q('insert into ferme_texts (k, v, by_name, at) values ($1, $2, $3, now()) on conflict (k) do update set v = $2, by_name = $3, at = now()', [k, JSON.stringify(v), who]);
+      return { k, v };
     },
     async marketList() { return (await q("select * from ferme_market_listings where status = 'open' order by created_at desc limit 60")).rows; },
     async marketMine(uid) { return (await q('select * from ferme_market_listings where seller_id = $1 order by created_at desc limit 30', [uid])).rows; },

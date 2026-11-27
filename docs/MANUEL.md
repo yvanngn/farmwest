@@ -201,3 +201,11 @@ Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’
 - **Grand panneau** : onglet « L'année » : anniversaires des habitants, fêtes, et ses propres rendez-vous (on touche un jour pour noter ou effacer).
 - **Commerces** : ouverts de 9 h à 18 h (fermés le dimanche), le vendeur derrière son comptoir ; bibliothèque de Mary 12 h – 23 h ; Raoul à la halle ses soirs ; Michou (magasin général) joue du ukulélé 3 jours sur 7.
 - Multijoueur : les objets tombés au sol sont partagés (le premier qui les ramasse les garde) ; on voit les autres courir et utiliser leurs outils.
+
+## Mode god et éditeur des textes (pour Yvan)
+- **Réglages ⚙ → Mode god** : taper « yvan » (sur n'importe quel compte) l'active ; « Désactiver » l'enlève. Outils et passages ouverts, vitesse ×3, menu 🧭 (téléportation, argent, niveau, heure).
+- **✏️ Éditer les textes du jeu** (menu 🧭 ou Réglages) : chaque personnage (présentation, conversations, phrase d'attente, histoire, sujets, questions, réactions aux cadeaux, goûts, traits, bio) et les autres textes (courriers, quêtes, intro, fontaine, décor…). « 💾 Enregistrer » envoie en base : tous les joueurs ont le nouveau texte tout de suite, sans nouvelle version. « ↩️ Texte d'origine » annule. « 📊 Résumé » compte les répliques de chacun (⚠️ = pas assez).
+- **Répliques** : chaque habitant commence par sa présentation, puis ne dit chaque réplique qu'une fois ; quand il a tout dit, il répète sa phrase d'attente.
+
+## L'arrivée
+Le jeu commence dans le train qui traverse la campagne (vu du dessus) pendant les pensées du héros ; puis il arrive en gare, où le Maire l'accueille.

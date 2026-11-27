@@ -718,3 +718,33 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .cal-cell span { font-size: 12px; line-height: 1.1 }
 .cal-cell.today { outline: 2px solid #7ee07a } .cal-cell.pick { outline: 2px solid var(--or-vif) }
 #calTxt { flex: 1; min-width: 0; padding: 6px; border-radius: 6px }
+/* 27/11 (soir) : éditeur des textes du jeu (mode god) — deux colonnes sur grand écran, une à la fois sur téléphone */
+#ovTexts { z-index: 70; background: rgba(20, 14, 8, .96) }
+#ovTexts .te { position: absolute; inset: 0; display: flex; flex-direction: column; color: #fff6e0; font-size: 15px; padding: calc(var(--sa-t, 0px) + 6px) 8px 6px }
+.te-top { display: flex; gap: 8px; align-items: center; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.15) }
+.te-top b { font-size: 18px; color: var(--or-vif); white-space: nowrap }
+.te-top input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid #6a5a44; background: #2a2018; color: #fff6e0; font-size: 15px }
+.te-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 10px; padding-top: 8px }
+#teList { overflow: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 4px }
+#teList button { text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 14px }
+#teList button.on { outline: 2px solid var(--or-vif) }
+#teList small { opacity: .75; font-size: 11px }
+#teMain { overflow: auto; padding: 0 6px 40px }
+#teMain h3 { margin: 4px 0 6px; color: var(--or-vif) }
+.te-f { background: rgba(255,255,255,.06); border-radius: 10px; padding: 8px; margin: 8px 0; border: 1px solid transparent }
+.te-f.pend { border-color: var(--or-vif) }
+.te-lab { font-weight: bold; margin-bottom: 4px; font-size: 13px; color: #f0d8a0 } .te-lab i { font-style: normal; font-weight: normal; color: #9ad0ff; font-size: 12px }
+.te-f textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 6px 8px; border-radius: 6px; border: 1px solid #6a5a44; background: #1e1712; color: #fff6e0; font: 15px/1.35 system-ui, sans-serif }
+.te-line { display: grid; grid-template-columns: 2em 1fr auto; gap: 6px; align-items: start; margin: 4px 0 } .te-line span { opacity: .6; text-align: right; padding-top: 6px; font-size: 12px }
+.te-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px } .te-btns button:disabled { opacity: .4 }
+.te-grp { display: block; margin-top: 10px; opacity: .7 }
+.te-back { display: none }
+.te-sum { overflow: auto } .te-sum table { border-collapse: collapse; width: 100%; font-size: 13px } .te-sum th, .te-sum td { padding: 5px 6px; border-bottom: 1px solid rgba(255,255,255,.12); text-align: center } .te-sum td:first-child, .te-sum th:first-child { text-align: left }
+.te-sum tr.low td { color: #ffb070 } .te-sum tbody tr { cursor: pointer } .te-sum tbody tr:hover { background: rgba(255,255,255,.06) }
+@media (max-width: 700px) {
+  .te-body { grid-template-columns: 1fr }
+  #ovTexts.detail #teList { display: none } #ovTexts:not(.detail) #teMain { display: none }
+  .te-back { display: inline-block; margin-bottom: 4px }
+  .te-top b { display: none }
+}
+body:has(#ovTexts.on) #tourne { display: none }   /* 27/11 (soir) : l'éditeur des textes marche aussi en portrait */
