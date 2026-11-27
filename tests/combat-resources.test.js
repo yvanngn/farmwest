@@ -167,9 +167,9 @@ test('coups de hache et de pioche plus lents (un geste à la fois) ; 20/11 : plu
   } finally { CFG.HIT_MS = old; }
 });
 
-test('19/11 : ferme sans cailloux ni gros rochers (tout est à la carrière)', async () => {
+test('27/11 (soir) : quelques cailloux dans les fermes (pas de gros rochers : ils sont à la carrière)', async () => {
   const { genObjects } = await import('../src/world/map.js');
-  for (const seed of [12345, 1, 2, 3]) assert.equal(Object.values(genObjects(seed)).filter(o => o.t === 'boulder' || o.t === 'rock' || o.t === 'rock_big').length, 0);
+  for (const seed of [12345, 1, 2, 3]) { const R = Object.values(genObjects(seed)); const n = R.filter(o => o.t === 'rock' || o.t === 'rock_big').length; assert.ok(n > 5 && n < 80, 'quelques cailloux : ' + n); assert.equal(R.filter(o => o.t === 'boulder').length, 0); }
 });
 
 test('19/11 : souche — coupée elle donne un peu de bois ; laissée, elle repousse au bout de 4 jours', async () => {

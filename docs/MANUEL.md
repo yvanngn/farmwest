@@ -210,7 +210,7 @@ Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’
 - Multijoueur : les objets tombés au sol sont partagés (le premier qui les ramasse les garde) ; on voit les autres courir et utiliser leurs outils.
 
 ## Mode god et éditeur des textes (pour Yvan)
-- **Réglages ⚙ → Mode god** : taper « yvan » (sur n'importe quel compte) l'active ; « Désactiver » l'enlève. Outils et passages ouverts, vitesse ×3, menu 🧭 (téléportation, argent, niveau, heure).
+- **Réglages ⚙ → Mode god** : taper « yvan » (sur n'importe quel compte) l'active, pour la séance seulement (il n'est pas remis au prochain lancement) ; « Désactiver » l'enlève. Outils et passages ouverts, vitesse ×3, menu 🧭 (téléportation, argent, niveau, heure).
 - **✏️ Éditer les textes du jeu** (menu 🧭 ou Réglages) : chaque personnage (présentation, conversations, phrase d'attente, histoire, sujets, questions, réactions aux cadeaux, goûts, traits, bio) et les autres textes (courriers, quêtes, intro, fontaine, décor…). « 💾 Enregistrer » envoie en base : tous les joueurs ont le nouveau texte tout de suite, sans nouvelle version. « ↩️ Texte d'origine » annule. « 📊 Résumé » compte les répliques de chacun (⚠️ = pas assez). **« 🆕 À valider »** (bouton jaune) : tout ce que Claude a écrit et que tu n'as pas encore relu, surligné ; ✅ par ligne ou « ✅ Tout valider » (gardé en base).
 - **Répliques** : chaque habitant commence par sa présentation, puis ne dit chaque réplique qu'une fois ; quand il a tout dit, il répète sa phrase d'attente.
 

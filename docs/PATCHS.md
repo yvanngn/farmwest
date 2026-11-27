@@ -3,6 +3,10 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.3.6 (27/11/2026)
+- Le voyage en train du début se fait de nuit, comme l'arrivée en gare, et on voit le train tourner vers le bas avant d'arriver en gare par le haut.
+- Les fermes des autres joueurs ont le même décor que la tienne : herbe, arbres, baies, fleurs, et quelques cailloux à casser.
+
 ## 0.3.5 (27/11/2026)
 - **La semaine du Maire** : chaque matin de ta première semaine, une lettre du Maire te propose les objectifs du jour, avec une récompense à la clé.
 - **Les niveaux 2, 3 et 4** t'offrent un cadeau et de nouveaux meubles à fabriquer.

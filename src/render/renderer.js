@@ -8,7 +8,8 @@ import { folkSprite, CAST, drawFolk } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
-import { GOLGO_CENTER, METEOR, VISIT_FARM, VOY_RAIL } from '../world/scenes.js';
+import { GOLGO_CENTER, METEOR, VISIT_FARM, VOY_RAIL, VOY_H } from '../world/scenes.js';
+import { TRAIN_W } from '../systems/intro.js';
 import { isHouse as _isHouse, isGrange as _isGrange, buildingAt as _bAt, setFarmLot } from '../world/map.js';
 const ROOF_TILES = 'MUJRAHBEXCGNKOVZLPY';
 // 18/11 : tuile de bâtiment (le toit déborde au-dessus) : le héros derrière passe sous le toit, en transparence
@@ -506,14 +507,32 @@ let swing = null;
       for (const p of fl) { const f = FURN[p.id], hh = f ? ((p.r || 0) % 2 ? f.w : f.h) : 1; list.push({ z: f && f.walk ? -0.5 : p.y + hh - .05, d: () => drawFurni(ctx, p, now) }); }
       if (S.placingF && !g.inView) { const ft = facingTile(S), G = ghostAt(S, ft.tx, ft.ty, S.placingF.id, S.placingF.r), ok = canPlaceF(S, scene, G, S.placingF.id); list.push({ z: 999, d: () => drawGhostF(ctx, G, ok) }); }
     }
-    if (scene === 'voyage') {   // 27/11 (soir) : le train traverse la campagne (vu du dessus), la voie horizontale
-      list.push({ z: -1, d: () => { const y = VOY_RAIL * T + 8, xa = Math.floor(cam.x / T) - 2, xb = xa + Math.ceil(cv.width / scale / T) + 6;
+    if (scene === 'voyage') {   // 27/11 (soir) : le train traverse la campagne (vu du dessus) ; à la fin, il tourne vers le bas (il arrive en gare par le haut)
+      const TN = g.voyTurn, tx = TN ? TN.tx : null;
+      list.push({ z: -1, d: () => { const y = VOY_RAIL * T + 8, xa = Math.floor(cam.x / T) - 2, xb0 = xa + Math.ceil(cv.width / scale / T) + 6, xb = tx != null ? Math.min(xb0, tx) : xb0;
+        const tie = (x, y2, w, h) => { ctx.fillStyle = '#5a3e26'; ctx.fillRect(x, y2, w, h); };
         ctx.fillStyle = '#8a7a66'; ctx.fillRect(xa * T, y - 7, (xb - xa) * T, 14);
-        for (let x = xa; x <= xb; x++) for (const k of [0, 8]) { ctx.fillStyle = '#5a3e26'; ctx.fillRect(x * T + k, y - 7, 4, 14); }
-        ctx.fillStyle = '#b8bcc4'; ctx.fillRect(xa * T, y - 5, (xb - xa) * T, 2); ctx.fillRect(xa * T, y + 3, (xb - xa) * T, 2); } });
-      list.push({ z: VOY_RAIL + 2, d: () => { const k = decorH('train_est', 100) / 100 || .3, w = 34 / k, cx = (g.voyX || S.x) * T, by = VOY_RAIL * T + 8 + 17;
+        for (let x = xa; x < xb; x++) for (const k of [0, 8]) tie(x * T + k, y - 7, 4, 14);
+        ctx.fillStyle = '#b8bcc4'; ctx.fillRect(xa * T, y - 5, (xb - xa) * T, 2); ctx.fillRect(xa * T, y + 3, (xb - xa) * T, 2);
+        if (tx != null) {
+          const cx = tx * T, cy = y + 16, bot = (VOY_H + 4) * T; ctx.lineWidth = 14; ctx.strokeStyle = '#8a7a66'; ctx.beginPath(); ctx.arc(cx, cy, 16, -Math.PI / 2, 0); ctx.stroke();
+          ctx.lineWidth = 2; ctx.strokeStyle = '#b8bcc4'; for (const r of [12, 20]) { ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, 0); ctx.stroke(); }
+          const vx = cx + 16; ctx.fillStyle = '#8a7a66'; ctx.fillRect(vx - 7, cy, 14, bot - cy);
+          for (let yy = cy; yy < bot; yy += 8) tie(vx - 7, yy, 14, 4);
+          ctx.fillStyle = '#b8bcc4'; ctx.fillRect(vx - 5, cy, 2, bot - cy); ctx.fillRect(vx + 3, cy, 2, bot - cy); }
+      } });
+      list.push({ z: VOY_RAIL + 2 + (TN && TN.down > 0 ? TN.down + 6 : 0), d: () => {
+        // la locomotive (avant du train) est à droite de l'image « est » ; au virage, ce qui a dépassé le coin est redessiné vers le bas
+        const w = TRAIN_W, hh = decorH('train_est', w) || 38, by = VOY_RAIL * T + 8 + hh / 2, cx = (g.voyX || S.x) * T, front = cx + w / 2 - 8;
+        const corner = tx != null ? tx * T + 16 : 1e9, d = TN ? Math.max(0, front - corner) : 0;
+        ctx.save(); if (d > 0) { ctx.beginPath(); ctx.rect(cam.x - 50, cam.y - 50, corner - cam.x + 50, 3000); ctx.clip(); }
         if (!drawDecor(ctx, 'train_est', cx, by, w)) { ctx.fillStyle = '#3a2a22'; ctx.fillRect(cx - 60, by - 24, 120, 22); }
-        trainSmoke(ctx, cx + w / 2 - 30, by - 34, true, now); } });
+        ctx.restore();
+        if (d > 0) { const vx = corner, vby = VOY_RAIL * T + 16 + d, th = decorH('train_sud', 29);
+          ctx.save(); ctx.beginPath(); ctx.rect(vx - 30, VOY_RAIL * T + 12, 60, 3000); ctx.clip(); drawDecor(ctx, 'train_sud', vx, vby, 29); ctx.restore();
+          if (th) trainSmoke(ctx, vx - 16, vby - th + TRAIN_CHIMNEY * th, true, now); }
+        else trainSmoke(ctx, front - 22, by - 34, true, now);
+      } });
     }
     if (scene === 'gforet') {   // 27/11 (lot 9) : grande forêt — arbres, sangliers, boss, animaux, troll
       for (const k in (S.gforet && S.gforet.trees) || {}) { const [x, y] = k.split(',').map(Number), o = S.gforet.trees[k]; if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 2) list.push({ z: y + .9, d: () => drawTree(ctx, x, y, { k: o.k, g: 3, shake: o.shake }, S.season, now) }); }

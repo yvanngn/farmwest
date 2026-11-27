@@ -81,7 +81,7 @@ export function createSettingsPanel(audio, g) {
       const on = d.admin === '1';
       if (on && !checkCode($('#admCode').value)) { toast('Ce n’est pas le bon mot.'); return; }
       if (on) try { localStorage.setItem('ferme_mot', $('#admCode').value.trim()); } catch {}   // 27/11 (soir) : le mot sert aussi à enregistrer les textes
-      setAdmin(g, on); try { localStorage.setItem('ferme_admin', on ? '1' : '0'); } catch {}
+      setAdmin(g, on);   // 27/11 (soir) : plus gardé d'une session à l'autre
       document.body.classList.toggle('admin', on); toast(on ? '🛠️ Mode god activé' : 'Mode god désactivé'); render(); return;
     }
     const k = d.mute; if (!k) return;

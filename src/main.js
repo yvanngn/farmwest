@@ -151,7 +151,7 @@ const textEditor = createTextEditor(g, { toast: t => g.bus.emit('toast', t), sav
   await net.sb.req('texts_set', { k, v, magic });
   const c = txtCache(); if (v == null) delete c[k]; else c[k] = v; try { localStorage.setItem(TXT_KEY, JSON.stringify(c)); } catch {}
 } });   // 25/11 : menu de test d'Yvan
-if (adminSaved()) { ADMIN.on = true; document.body.classList.add('admin'); }
+try { localStorage.removeItem('ferme_admin'); } catch {}   // 27/11 (soir, demande de l'utilisateur) : le mode god ne se met QUE quand on tape « yvan » dans Réglages (jamais tout seul au démarrage)
 const wheel = createWheel(g, audio);
 const invGrid = createInventoryGrid(g, audio);
 const sellPanel = createSellPanel(g, audio);
