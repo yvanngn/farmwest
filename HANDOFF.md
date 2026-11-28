@@ -1,15 +1,15 @@
-# Farmwest — reprise du projet (à jour le 25/11/2026, v0.2.0)
+# Farmwest — reprise du projet (à jour le 28/11/2026, v0.3.20)
 
 Pour reprendre dans n'importe quel compte Claude : « Reprends Farmwest depuis le dépôt yvanngn/farmwest, lis CLAUDE.md, HANDOFF.md, docs/ROADMAP.md et docs/CARNET.md, puis demande la suite (feuille de route : voir « Plus tard » et les ❓ du carnet). »
 
 ## Où est quoi
 - **Code** : dépôt GitHub `yvanngn/farmwest` (branche `main`). CLAUDE.md et README.md font foi.
 - **Jeu en ligne** : GitHub Pages https://yvanngn.github.io/farmwest/ (index.html généré depuis play.html par `node tools/build-index.mjs`).
-- **Page claude.ai « Farmwest »** : artefact multi-fichiers (index.html tiré de play.html + `src/` + `css/`), republié depuis le compte Klee le 18/11 (https://claude.ai/artifact/QLpkFecSF5zoEtGHa418oD). Le mode en ligne n'y marche pas (les pages ne peuvent pas joindre Supabase) : le jeu à plusieurs passe par GitHub Pages.
+- **Page claude.ai « Farmwest »** : artefact multi-fichiers (index.html tiré de play.html + `src/` + `css/`), (https://claude.ai/artifact/QLpkFecSF5zoEtGHa418oD). Ne plus la mettre à jour : elle reste en 0.2.x (dernière publication le 20/11) et n'est pas maintenue. Le mode en ligne n'y marche pas (pas de serveur de jeu) : le jeu à plusieurs passe par zedtk.com.
 - **Personnages** : les habitants avec une planche Gemini (`look.planche` → `src/render/sheets.js`) : Manu, Luna, Hailey, Harry, Remy, Myst, Ed, Igor, Jade, Suzie, Simplet, le héros et l'héroïne. **Restent en « pixel moderne » dessiné par le code** (`src/render/folk.js`) : **Franck, Rouky, Golgolas, Jojo, le cocher** — à refaire (voir `docs/AUDIT.md`, § dessins). Décors d'après images fournies : `assets/decors/` (saloon refait le 25/11, fontaine à refaire). Écran titre « pixel crépuscule » (`src/ui/title.js`).
 - **Feuille de route** : `docs/ROADMAP.md`. **Manuel du joueur** : `docs/MANUEL.md`. **Liste de complétion** : `docs/COMPLETION.md` (les deux remis à jour le 25/11, à tenir à jour à chaque lot). **Audit** (bugs, incohérences, trous, équilibrage, dessins à refaire) : `docs/AUDIT.md`. **Simulation** : `docs/SIMULATION.md` (`node tools/simulate.mjs 120 12345`). **Mémoire** : `docs/CARNET.md`. **Versions** : `docs/VERSIONS.md`. **Dialogues** : `docs/DIALOGUES.md` (répliques 🆕 en attente de relecture). **Prompts Gemini** pour les dessins : `docs/PROMPTS_GEMINI.md`.
 - **Tests** : `npm test` (node:test, 339 tests). **Test dans un vrai navigateur** : `python3 -m http.server 8080` puis `node tools/audit.cjs` (toutes les zones du jeu, erreurs JS, captures dans /tmp/farmwest-audit).
-- **Publication depuis une session sans droit de push** : commit local, `git format-patch -1`, le patch déposé dans les Téléchargements de l'utilisateur, qui fait `git am` puis `git push` dans WSL (`/var/www/farmwest`).
+- **Publication** : si la session a un accès GitHub (token fine-grained sur le seul dépôt), commit et push directs. Sans accès : commit local, `git format-patch -1`, et le patch à appliquer dans WSL avec `git am` puis `git push`. Le push sur main déclenche le déploiement sur zedtk.com.
 
 ## Règles de l'utilisateur (résumé ; détail dans CLAUDE.md)
 - Un lot à la fois ; poser d'abord les ❓ du lot. Fin de lot : tests, `node tools/version.mjs "note"` (patch seulement ; la note est gardée dans docs/VERSIONS.md depuis la v0.1.51), build-index, commit + push, roadmap et carnet à jour, captures d'écran.
