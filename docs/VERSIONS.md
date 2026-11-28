@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.21** — 2026-11-28 19:29 — vagabond : tête de la pose debout de profil corrigée
 - **0.3.20** — 2026-11-28 11:11 — train : locomotive d'une pièce ; accélérer en icône ; joystick au doigt ; plus d'indice marteau ; tutoriel éditable
 - **0.3.19** — 2026-11-28 10:52 — mode god : bouton Recommencer ma partie
 - **0.3.18** — 2026-11-28 10:35 — intro : bulles de dialogue sans transition
