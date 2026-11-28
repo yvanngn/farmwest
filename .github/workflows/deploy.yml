@@ -16,6 +16,7 @@ jobs:
         options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }   # (pour comparer avec le push précédent : voir « Farm Ball à deux »)
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm test
@@ -25,8 +26,15 @@ jobs:
         run: npm ci --no-audit --no-fund && npm test
       - name: Robot qui touche l'écran au hasard (le jeu ne doit jamais se figer)
         run: node tools/robot.mjs 4 7
-      - name: Farm Ball à deux (deux navigateurs reliés)
-        run: node tools/arcade-duo.mjs
+      - name: Farm Ball à deux (seulement si le code de Farm Ball a changé)
+        env: { AVANT: '${{ github.event.before }}', EVENT: '${{ github.event_name }}' }
+        run: |
+          # 28/11 : ce test est long et sensible ; il ne sert que si Farm Ball, le relais réseau ou le test lui-même ont changé.
+          # Au moindre doute (lancement manuel, comparaison impossible, historique réécrit) : on le lance.
+          FICHIERS='^(src/systems/brawl\.js|src/systems/brawlchars\.js|src/ui/arcade\.js|src/data/arcadetexts\.js|src/net/multiplayer\.js|server/server\.js|tools/arcade-duo\.mjs)$'
+          if [ "$EVENT" != push ] || ! CHANGES=$(git diff --name-only "$AVANT" HEAD 2>/dev/null); then CHANGES=FORCE; fi
+          if [ "$CHANGES" = FORCE ] || echo "$CHANGES" | grep -Eq "$FICHIERS"; then node tools/arcade-duo.mjs
+          else echo "Farm Ball inchangé depuis le dernier push : test à deux ignoré."; fi
       - run: node tools/build-index.mjs
       - name: Copie sur le VPS
         env:
