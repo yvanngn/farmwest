@@ -33,5 +33,5 @@ Ensuite chaque `git push` met à jour le site ET le serveur de jeu (tests du ser
 - Le jeu se connecte tout seul à `wss://zedtk.com/farmwest/ws` ; ailleurs (GitHub Pages, fichier local) il joue hors ligne, avec la sauvegarde de l'appareil.
 
 ## Profils (« Qui joue ? »)
-- Code famille : ajouter `FAMILY_CODE=le-code-choisi` dans `/etc/farmwest/env` puis `sudo systemctl restart farmwest`. Sans cette variable, la liste des profils est visible sans code.
-- Le code famille sert seulement à **voir** les profils existants ; un ami peut toujours créer son profil sans code. Le code PIN (4 chiffres, facultatif) n'est demandé que sur un appareil qui ne connaît pas encore le profil (jeton gardé dans `ferme_profils`).
+
+- Profils : liste visible par tous ; chaque joueur choisit son code PIN (4 chiffres, obligatoire) à la création ; il n'est demandé que sur un appareil qui ne connaît pas encore le profil.

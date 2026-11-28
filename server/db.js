@@ -21,6 +21,7 @@ export function checkText(k, v, magic) {
 // 25/11 (demande de l'utilisateur) : tous les joueurs recommencent leur partie (solo et multi). Au démarrage, si ce
 // repère n'a pas encore été appliqué, les parties, fermes, sauvegardes et annonces du marché sont effacées (les noms des
 // joueurs restent). Changer ce repère = une nouvelle remise à zéro au prochain déploiement.
+export const PROFILES_EPOCH = '2026-11-28-profils';   // 28/11 (demande de l'utilisateur) : tous les profils (et leurs parties) repartent de zéro, avec PIN obligatoire
 export const RESET_EPOCH = '2026-11-27-ferme';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
 
 export function createDb(url) {
@@ -40,6 +41,12 @@ export function createDb(url) {
     async migrate() {
       await q(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
       const r = await one("select v from ferme_meta where k = 'reset'");
+      const pr = await one("select v from ferme_meta where k = 'profils'");
+      if (!pr || pr.v !== PROFILES_EPOCH) await tx(async t => {
+        await t('truncate ferme_devices, ferme_market_listings, ferme_saves, ferme_players, ferme_games, ferme_players_acc cascade');
+        await t("insert into ferme_meta (k, v) values ('profils', $1) on conflict (k) do update set v = excluded.v", [PROFILES_EPOCH]);
+        await t("insert into ferme_meta (k, v) values ('reset', $1) on conflict (k) do update set v = excluded.v", [RESET_EPOCH]);
+      });
       if (!r || r.v !== RESET_EPOCH) await tx(async t => {
         await t('truncate ferme_market_listings, ferme_saves, ferme_players, ferme_games');
         await t("insert into ferme_meta (k, v) values ('reset', $1) on conflict (k) do update set v = excluded.v", [RESET_EPOCH]);
@@ -54,7 +61,7 @@ export function createDb(url) {
       const r = await one('insert into ferme_players_acc (token_hash, name) values ($1, $2) on conflict (token_hash) do update set seen_at = now() returning id', [hashToken('nom:' + key), clean(name)]);
       return r.id;
     },
-    // ---- 28/11 : profils (« Qui joue ? »). La liste est donnée avec le code famille ; un profil à code PIN demande ce code sur un
+    // ---- 28/11 : profils (« Qui joue ? »). La liste est visible par tous ; un profil à code PIN demande ce code sur un
     // nouvel appareil ; un appareil reconnu garde un jeton secret (ferme_devices) et n'a plus rien à taper.
     async profilesList() { return (await q("select id, name, avatar, look, (pin_hash is not null) pin from ferme_players_acc where name <> '' order by seen_at desc limit 60")).rows; },
     async profileCreate({ name, avatar, look, pin }) {

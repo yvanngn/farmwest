@@ -81,11 +81,11 @@ export function createSaveManager({ adapters, getState, canSave = () => true, no
 // 25/11 (demande de l'utilisateur) : tout le monde recommence. Une fois par repère, on efface sur l'appareil les
 // sauvegardes et la liste des parties (le serveur efface les siennes de son côté, server/db.js RESET_EPOCH).
 // Le nom du joueur et les réglages restent.
-export const LOCAL_RESET = '2026-11-27-ferme';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
+export const LOCAL_RESET = '2026-11-28-profils';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
 export function resetLocal(storage, epoch = LOCAL_RESET) {
   try {
     if (!storage || storage.getItem('ferme_reset') === epoch) return 0;
-    const keys = []; for (let i = 0; i < storage.length; i++) { const k = storage.key(i); if (k && (k === CFG.LSKEY || k.startsWith(CFG.LSKEY + ':') || k === 'ferme_parties' || k === 'ferme_parties_effacees')) keys.push(k); }
+    const keys = []; for (let i = 0; i < storage.length; i++) { const k = storage.key(i); if (k && (k === CFG.LSKEY || k.startsWith(CFG.LSKEY + ':') || k === 'ferme_parties' || k === 'ferme_parties_effacees' || k === 'ferme_profil' || k === 'ferme_profils' || k === 'ferme_famille')) keys.push(k); }
     for (const k of keys) storage.removeItem(k);
     storage.setItem('ferme_reset', epoch); return keys.length;
   } catch { return 0; }

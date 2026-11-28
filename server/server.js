@@ -15,7 +15,6 @@ import { suivreTextesCommuns } from './textesCommuns.js';
 const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
 const OPEN_FN = new Set(['hello', 'ping', 'texts_get', 'profiles_list', 'profile_create', 'profile_open', 'login']);   // 28/11 : possibles avant d'être identifié
 const nk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-const familyOk = code => !process.env.FAMILY_CODE || (nk(code) !== '' && nk(code) === nk(process.env.FAMILY_CODE));
 const BC_EVENTS = new Set(['drop', 'pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
 
 export function createServer({ db, port = PORT, host = HOST, log = console.log }) {
@@ -42,8 +41,8 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
   const FN = {
     hello: async (ws, a) => { ws.uid = await db.hello(a.name); return { uid: ws.uid }; },   // 25/11 : par le nom du joueur
     ping: () => true,
-    // 28/11 : « Qui joue ? » : liste des profils (code famille FAMILY_CODE de /etc/farmwest/env ; absent = pas de code), création, ouverture
-    profiles_list: async (ws, a) => { if (!familyOk(a.code)) throw new GameError('Code famille incorrect'); return db.profilesList(); },
+    // 28/11 : « Qui joue ? » : liste des profils, création, ouverture
+    profiles_list: async (ws, a) => { return db.profilesList(); },
     profile_create: async (ws, a) => { const r = await db.profileCreate(a); ws.uid = r.uid; return r; },
     profile_open: async (ws, a) => { const r = await db.profileOpen(a); ws.uid = r.uid; return r; },
     login: async (ws, a) => { ws.uid = await db.login(a); return { uid: ws.uid }; },

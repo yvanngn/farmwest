@@ -1,17 +1,17 @@
 // 28/11 : écran « Qui joue ? » (profils façon Netflix). Le profil EST le compte : nom + avatar + code PIN (obligatoire, choisi à la création), sur le serveur.
-// - Les profils existants se voient avec le code famille (FAMILY_CODE côté serveur ; s'il n'y en a pas, la liste est libre).
+// - Les profils existants sont listés pour tous (plus de code famille).
 // - Un ami sans code peut créer son profil et jouer.
 // - Le code PIN n'est demandé que sur un appareil qui ne connaît pas encore le profil (le jeton de l'appareil est gardé ici).
 import { drawChar, DEFAULT_SKIN } from '../render/sprites.js';
 import { AVATARS, avatarEmoji } from '../data/avatars.js';
 
-import { rd, wr, FAMILLE_KEY, rememberProfile, tokenOf } from '../net/server.js';
+import { rememberProfile, tokenOf } from '../net/server.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function createProfiles({ getApi, storage = globalThis.localStorage, onChosen, onSkip = null }) {
   const ov = document.createElement('div'); ov.id = 'ovProfils'; ov.className = 'overlay'; document.body.appendChild(ov);
-  let view = 'list', list = [], err = '', choice = 'look', code = rd(storage, FAMILLE_KEY, ''), pinFor = null;
+  let view = 'list', list = [], err = '', choice = 'look', pinFor = null;
   const api = () => getApi();
   const tile = p => {
     const em = avatarEmoji(p.avatar), L = p.look && p.look.skin;
@@ -37,13 +37,13 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
     } else {
       ov.innerHTML = `<div class="box pf"><h2>Qui joue ?</h2>
         ${list.length ? `<div class="pf-grid">${list.map(tile).join('')}</div>` : ''}
-        <div class="pf-code"><input id="pfCode" placeholder="Code famille (pour voir les profils)" value="${esc(code)}" autocomplete="off"><button id="pfSee">Voir</button></div>${msg}
+${msg}
         <div class="pf-row"><button class="primaire" id="pfNew">➕ Nouveau profil</button>${onSkip ? '<button id="pfSkip">Jouer sans profil</button>' : ''}</div></div>`;
     }
     paint(); setTimeout(() => ov.querySelector('input')?.focus({ preventScroll: true }), 50);
   }
   async function load() {   // la liste (si le code famille est bon, ou s'il n'y en a pas)
-    try { list = await api().req('profiles_list', { code }); err = ''; if (code) wr(storage, FAMILLE_KEY, code); } catch (e) { list = []; err = code ? e.message : ''; }
+    try { list = await api().req('profiles_list'); err = ''; } catch (e) { list = []; err = ''; }
     render();
   }
   async function done(p) { rememberProfile(storage, p); ov.classList.remove('on'); onChosen(p); }
@@ -58,7 +58,6 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
     if (b.id === 'pfNew') { view = 'create'; err = ''; return render(); }
     if (b.id === 'pfBack') { view = 'list'; err = ''; return render(); }
     if (b.id === 'pfSkip') { ov.classList.remove('on'); return onSkip && onSkip(); }
-    if (b.id === 'pfSee') { code = ov.querySelector('#pfCode').value.trim(); return load(); }
     if (b.id === 'pfOk') return open(pinFor, ov.querySelector('#pfPin').value);
     if (b.id === 'pfCreate') {
       const name = ov.querySelector('#pfName').value.trim(), pin = ov.querySelector('#pfNewPin').value.trim();
@@ -67,6 +66,6 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
       try { done(await api().req('profile_create', { name, avatar: choice, pin })); } catch (er) { err = er.message; render(); }
     }
   });
-  ov.addEventListener('keydown', e => { if (e.key === 'Enter') ov.querySelector('.primaire, #pfSee')?.click(); });
+  ov.addEventListener('keydown', e => { if (e.key === 'Enter') ov.querySelector('.primaire')?.click(); });
   return { open() { view = 'list'; err = ''; ov.classList.add('on'); render(); return load(); }, close() { ov.classList.remove('on'); } };
 }
