@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.29** — 2026-11-28 21:48 — éditeur des textes : validation propre à chaque champ
 - **0.3.28** — 2026-11-28 20:22 — éditeur des textes : valider une ligne ne valide que cette ligne
 - **0.3.27** — 2026-11-28 20:14 — test du menu : tuile Textes attendue
 - **0.3.26** — 2026-11-28 20:11 — menu : tuile Textes qui ouvre l'éditeur directement

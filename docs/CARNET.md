@@ -301,3 +301,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 : v0.3.26 — menu ☰ → Partie → « ✏️ Textes » ouvre l'éditeur des textes directement, sans mode god (seul le mot de passe de l'éditeur est demandé). Le bouton « ✏️ Textes » des Réglages (mode god) reste.
 
 - 28/11 : v0.3.28 — éditeur des textes : valider une ligne validait tout le bloc quand le texte venait d'être modifié (brouillon enregistré puis tous les index remis à null). Corrigé dans yvanngn/common (client/editeur.mjs), dist recopié.
+
+- 28/11 : v0.3.29 — éditeur des textes : une validation est propre à son champ (empreinte clé + texte, `hacherCle`) ; deux champs au même texte ne se valident plus ensemble. Les anciennes validations (texte seul) restent valables partout. Limite : le marqueur 🆕 interne du jeu (`isNewText`, export) reste sur le texte seul.
