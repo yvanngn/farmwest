@@ -293,3 +293,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 : v0.3.22 — l'éditeur des textes ne s'ouvrait plus (window.COMMON absent) : le script src/vendor/common.js n'était que dans index.html, et build-index.mjs le régénérait sans lui. Il est maintenant dans play.html (source), avec un test.
 
 - 28/11 : v0.3.23 — application installée : on ne rappelle plus requestFullscreen (le navigateur affichait « pour quitter le plein écran » à chaque lancement) ; seule l'orientation est verrouillée (`isInstalled` dans src/ui/screen.js, tests/screen.test.js). Dans un onglet de navigateur, le message reste (imposé par le navigateur).
+
+- 28/11 : v0.3.24 — éditeur des textes (src/vendor/common.js) : la colonne de gauche garde sa position quand on ouvre une salle ou un texte (avant : retour en haut). Correction faite dans la copie du jeu ; **à reporter dans la source commune (common/client) sinon la prochaine génération l'efface**.
