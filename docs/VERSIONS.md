@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.32** — 2026-11-28 22:09 — PIN obligatoire à la création du profil ; garde-fou 3 min sur les tests serveur
 - **0.3.31** — 2026-11-28 21:59 — profils « Qui joue ? » : avatar, code PIN sur nouvel appareil, création pour les amis
 - **0.3.30** — 2026-11-28 21:50 — mode hors ligne : sauvegarde locale synchronisée sans perte
 - **0.3.29** — 2026-11-28 21:48 — éditeur des textes : validation propre à chaque champ

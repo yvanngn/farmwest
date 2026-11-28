@@ -19,13 +19,14 @@ test('profils : liste avec code famille, création, PIN sur nouvel appareil seul
     assert.ok(await A.req('create_game', { mode: 'solo', name: 'Manu' }), 'identifié par la création : il peut jouer');
     await assert.rejects(A.req('profile_create', { name: ' manu ' }), /existe déjà/, 'même nom (casse, espaces) refusé');
     await assert.rejects(mk().req('profile_create', { name: 'Zoé', pin: '12' }), /4 chiffres/);
+    await assert.rejects(mk().req('profile_create', { name: 'Zoé' }), /code PIN/, 'le PIN est obligatoire à la création');
     // un ami sans code famille peut créer son profil, mais pas voir les autres
-    const F = mk(); opened.push(F); const ami = await F.req('profile_create', { name: 'Ami', avatar: 'cactus' });
+    const F = mk(); opened.push(F); const ami = await F.req('profile_create', { name: 'Ami', avatar: 'cactus', pin: '4321' });
     assert.equal(ami.name, 'Ami');
     // la liste avec le bon code
     const B = mk(); opened.push(B);
     const list = await B.req('profiles_list', { code: '  les dalton ' });
-    const manu = list.find(p => p.name === 'Manu'); assert.ok(manu); assert.equal(manu.pin, true); assert.equal(list.find(p => p.name === 'Ami').pin, false);
+    const manu = list.find(p => p.name === 'Manu'); assert.ok(manu); assert.equal(manu.pin, true); assert.equal(list.find(p => p.name === 'Ami').pin, true, 'tout le monde a un PIN');
     // nouvel appareil : PIN obligatoire ; mauvais PIN refusé ; bon PIN → jeton
     await assert.rejects(B.req('profile_open', { uid: manu.id }), /PIN incorrect/);
     await assert.rejects(B.req('profile_open', { uid: manu.id, pin: '0000' }), /PIN incorrect/);
@@ -42,7 +43,8 @@ test('profils : liste avec code famille, création, PIN sur nouvel appareil seul
     for (let i = 0; i < 5; i++) await mk().req('profile_open', { uid: manu.id, pin: '9999' }).catch(() => {});
     await assert.rejects(mk().req('profile_open', { uid: manu.id, pin: '1234' }), /Trop d’essais/);
     // changer d'avatar / de code
-    await A.req('profile_set', { avatar: 'cheval', pin: '' }); const l2 = await mk().req('profiles_list', { code: 'Les Dalton' });
-    assert.equal(l2.find(p => p.name === 'Manu').avatar, 'cheval'); assert.equal(l2.find(p => p.name === 'Manu').pin, false);
+    await A.req('profile_set', { avatar: 'cheval', pin: '5678' }); const l2 = await mk().req('profiles_list', { code: 'Les Dalton' });
+    assert.equal(l2.find(p => p.name === 'Manu').avatar, 'cheval'); assert.equal(l2.find(p => p.name === 'Manu').pin, true);
+    await assert.rejects(A.req('profile_set', { pin: '' }), /4 chiffres/, 'le PIN ne se retire pas');
   } finally { for (const a of opened) a.close(); srv.close && await srv.close(); delete process.env.FAMILY_CODE; await db.pool.end(); }
 });

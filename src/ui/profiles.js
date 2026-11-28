@@ -1,4 +1,4 @@
-// 28/11 : écran « Qui joue ? » (profils façon Netflix). Le profil EST le compte : nom + avatar + code PIN facultatif, sur le serveur.
+// 28/11 : écran « Qui joue ? » (profils façon Netflix). Le profil EST le compte : nom + avatar + code PIN (obligatoire, choisi à la création), sur le serveur.
 // - Les profils existants se voient avec le code famille (FAMILY_CODE côté serveur ; s'il n'y en a pas, la liste est libre).
 // - Un ami sans code peut créer son profil et jouer.
 // - Le code PIN n'est demandé que sur un appareil qui ne connaît pas encore le profil (le jeton de l'appareil est gardé ici).
@@ -31,8 +31,8 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
         <input id="pfName" maxlength="14" placeholder="Ton nom" autocomplete="off">
         <p class="pf-lab">Ton avatar</p>
         <div class="pf-avs"><button data-av="look" class="${choice === 'look' ? 'on' : ''}" title="Mon personnage">🧑‍🌾<small>Mon personnage</small></button>${AVATARS.map(a => `<button data-av="${a.id}" class="${choice === a.id ? 'on' : ''}">${a.e}</button>`).join('')}</div>
-        <p class="pf-lab">Code PIN à 4 chiffres (facultatif, demandé seulement sur un nouvel appareil)</p>
-        <input id="pfNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="----" autocomplete="off">${msg}
+        <p class="pf-lab">Ton code PIN à 4 chiffres (demandé seulement sur un nouvel appareil)</p>
+        <input id="pfNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 chiffres" required autocomplete="off">${msg}
         <div class="pf-row"><button class="primaire" id="pfCreate">Créer et jouer</button><button id="pfBack">Retour</button></div></div>`;
     } else {
       ov.innerHTML = `<div class="box pf"><h2>Qui joue ?</h2>
@@ -63,8 +63,8 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
     if (b.id === 'pfCreate') {
       const name = ov.querySelector('#pfName').value.trim(), pin = ov.querySelector('#pfNewPin').value.trim();
       if (!name) { err = 'Donne un nom à ton profil.'; return render(); }
-      if (pin && !/^\d{4}$/.test(pin)) { err = 'Le code PIN a 4 chiffres.'; return render(); }
-      try { done(await api().req('profile_create', { name, avatar: choice, pin: pin || undefined })); } catch (er) { err = er.message; render(); }
+      if (!/^\d{4}$/.test(pin)) { err = 'Choisis un code PIN à 4 chiffres.'; return render(); }
+      try { done(await api().req('profile_create', { name, avatar: choice, pin })); } catch (er) { err = er.message; render(); }
     }
   });
   ov.addEventListener('keydown', e => { if (e.key === 'Enter') ov.querySelector('.primaire, #pfSee')?.click(); });

@@ -60,9 +60,9 @@ export function createDb(url) {
     async profileCreate({ name, avatar, look, pin }) {
       const key = nameKey(name); if (!key) throw new GameError('Nom requis');
       if (await one('select 1 from ferme_players_acc where token_hash = $1', [hashToken('nom:' + key)])) throw new GameError('Ce nom existe déjà : choisis ton profil dans la liste.');
-      if (pin != null && pin !== '' && !/^\d{4}$/.test(String(pin))) throw new GameError('Le code PIN a 4 chiffres');
+      if (!/^\d{4}$/.test(String(pin ?? ''))) throw new GameError('Choisis un code PIN à 4 chiffres');   // 28/11 : chaque joueur crée son code à la création du profil
       const id = randomUUID();
-      await q('insert into ferme_players_acc (id, token_hash, name, look, avatar, pin_hash) values ($1, $2, $3, $4, $5, $6)', [id, hashToken('nom:' + key), clean(name), look || {}, String(avatar || 'look').slice(0, 24), pin ? hashToken('pin:' + id + ':' + pin) : null]);
+      await q('insert into ferme_players_acc (id, token_hash, name, look, avatar, pin_hash) values ($1, $2, $3, $4, $5, $6)', [id, hashToken('nom:' + key), clean(name), look || {}, String(avatar || 'look').slice(0, 24), hashToken('pin:' + id + ':' + pin)]);
       return { uid: id, name: clean(name), avatar: String(avatar || 'look').slice(0, 24), token: await newDevice(id) };
     },
     async profileOpen({ uid, pin, token }) {
@@ -81,9 +81,9 @@ export function createDb(url) {
       if (!r) throw new GameError('Appareil non reconnu');
       await q('update ferme_players_acc set seen_at = now() where id = $1', [r.id]); return r.id;
     },
-    async profileSet(uid, { avatar, pin }) {   // avatar et code PIN (pin '' = sans code)
+    async profileSet(uid, { avatar, pin }) {   // avatar et nouveau code PIN
       if (avatar != null) await q('update ferme_players_acc set avatar = $2 where id = $1', [uid, String(avatar).slice(0, 24)]);
-      if (pin != null) { if (pin !== '' && !/^\d{4}$/.test(String(pin))) throw new GameError('Le code PIN a 4 chiffres'); await q('update ferme_players_acc set pin_hash = $2 where id = $1', [uid, pin === '' ? null : hashToken('pin:' + uid + ':' + pin)]); }
+      if (pin != null) { if (!/^\d{4}$/.test(String(pin))) throw new GameError('Le code PIN a 4 chiffres'); await q('update ferme_players_acc set pin_hash = $2 where id = $1', [uid, hashToken('pin:' + uid + ':' + pin)]); }   // le code ne peut être que changé, pas retiré
       return true;
     },
     async profile(uid, { name, look }) { await q('update ferme_players_acc set name = $2, look = $3, seen_at = now() where id = $1', [uid, clean(name), look || {}]); return true; },
