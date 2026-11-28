@@ -4,12 +4,13 @@ import { versionLabel } from '../version.js';
 import { $ } from './dom.js';
 
 // Entrées du menu selon qu'une sauvegarde existe (logique pure, testée).
-export function titleMenu(hasSave, many = false) {
+export function titleMenu(hasSave, many = false, profile = null) {   // 28/11 : profile = nom du profil de l'appareil (« Changer de profil »)
   return [
     ...(hasSave ? [{ id: 'continue', label: 'Continuer', icon: '▶', main: true }] : []),
     ...(many ? [{ id: 'games', label: 'Mes parties', icon: '📂' }] : []),
     { id: 'new', label: hasSave ? 'Nouvelle partie' : 'Commencer', icon: '🌱', main: !hasSave },
     { id: 'howto', label: 'Comment jouer', icon: '📖' },
+    ...(profile ? [{ id: 'profile', label: `Profil : ${profile}`, icon: '👤' }] : []),
     { id: 'settings', label: 'Réglages', icon: '⚙' }
   ];
 }
@@ -18,11 +19,11 @@ const BH = 144; // hauteur de la scène ; en portrait le ciel s'allonge au-dessu
 // Farmwest : coucher de soleil du Far West (violet → orange → or)
 const SKY = ['#2e2350', '#4a2c5e', '#6e3460', '#9a3f5a', '#c2554a', '#e0743c', '#f09a40', '#f8bf5a', '#ffd98a'];
 
-export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onSettings }) {
+export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onProfile = () => {}, onSettings }) {
   { const ov = document.getElementById('ovTitle'); if (ov && !ov.querySelector('.version')) { const v = document.createElement('div'); v.className = 'version'; v.textContent = versionLabel();
     v.style.cssText = 'position:absolute;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));font:12px Nunito,sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none'; ov.appendChild(v); } }
   const ov = $('#ovTitle'), cv = $('#titleCv'), ctx = cv.getContext('2d');
-  let W = 256, H = BH, hasSave = false, many = false, phase = 'tap';
+  let W = 256, H = BH, hasSave = false, many = false, phase = 'tap', profileName = null;
   const pollen = Array.from({ length: 46 }, (_, i) => ({ x: (i * 97) % 400, y: (i * 53) % H, s: 3 + (i % 5), p: i * 1.7 }));
 
   function resize() {
@@ -132,7 +133,7 @@ export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onSe
     phase = 'menu';
     $('#titleTap').style.display = 'none';
     const m = $('#titleMenu');
-    m.innerHTML = titleMenu(hasSave, many).map((it, i) => `<button data-id="${it.id}" class="${it.main ? 'primaire' : ''}" style="animation-delay:${i * 70}ms"><span>${it.icon}</span>${it.label}</button>`).join('');
+    m.innerHTML = titleMenu(hasSave, many, profileName).map((it, i) => `<button data-id="${it.id}" class="${it.main ? 'primaire' : ''}" style="animation-delay:${i * 70}ms"><span>${it.icon}</span>${it.label}</button>`).join('');
     m.style.display = '';
     m.querySelector('button')?.focus({ preventScroll: true });
   }
@@ -149,6 +150,7 @@ export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onSe
     if (id === 'continue') onContinue();
     else if (id === 'new') onNew();
     else if (id === 'games') onGames();
+    else if (id === 'profile') onProfile();
     else if (id === 'settings') onSettings();
     else if (id === 'howto') $('#ovHowto').classList.add('on');
   };
@@ -161,6 +163,7 @@ export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onSe
       if (phase === 'menu') showMenu();
     },
     setSave(v, n = 1) { hasSave = v; many = n > 0; if (phase === 'menu') showMenu(); },
+    setProfile(n) { profileName = n || null; if (phase === 'menu') showMenu(); },
     close() { ov.classList.remove('on'); audio.setScreen(null); },
     isOpen: () => ov.classList.contains('on'),
     draw

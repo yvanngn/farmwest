@@ -795,3 +795,14 @@ body.intro #dlgNext { font-size: 15px; bottom: 6px; right: 10px }
 
 /* 28/11 : intro, la bulle apparait d un coup (pas de glissement) */
 body.intro #dlg.on { animation: none }
+
+/* 28/11 : écran « Qui joue ? » (src/ui/profiles.js) */
+.box.pf { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; text-align: center; display: grid; gap: 10px }
+.pf h2 { margin: 0 } .pf p { margin: 0 } .pf input { font: inherit; padding: 8px 10px; border-radius: 8px; border: 2px solid #8a6a3a; background: #fff8e6; color: #3a2410; text-align: center }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px }
+.pf-tile { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; border: 2px solid #8a6a3a; background: #f4e6c4; color: #3a2410; cursor: pointer }
+.pf-av { display: grid; place-items: center; width: 64px; height: 72px } .pf-av i { font-style: normal; font-size: 46px } .pf-av canvas { width: 36px; height: 50px; image-rendering: pixelated }
+.pf-code, .pf-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap } .pf-code input { flex: 1; min-width: 160px }
+.pf-lab { font-size: 13px; opacity: .85 } .pf-err { color: #b3261e; font-weight: 700 }
+.pf-avs { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px } .pf-avs button { font-size: 28px; padding: 6px; border-radius: 10px; border: 2px solid transparent; background: #f4e6c4 }
+.pf-avs button small { display: block; font-size: 10px } .pf-avs button.on { border-color: #e0743c; background: #ffe2a8 }

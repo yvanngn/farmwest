@@ -1,0 +1,48 @@
+// 28/11 : profils (« Qui joue ? ») : code famille, création, PIN demandé seulement sur un nouvel appareil. Avec PostgreSQL (ignoré sans base).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createDb } from '../db.js';
+import { createServer } from '../server.js';
+import { createApi } from '../../src/net/server.js';
+
+const URL_DB = process.env.DATABASE_URL, PORT = 3998, WS = 'ws://127.0.0.1:' + PORT;
+test('profils : liste avec code famille, création, PIN sur nouvel appareil seulement', { skip: !URL_DB && 'DATABASE_URL absent' }, async () => {
+  process.env.FAMILY_CODE = 'Les Dalton';
+  const db = createDb(URL_DB); await db.pool.query('drop table if exists ferme_devices, ferme_market_listings, ferme_saves, ferme_players, ferme_games, ferme_players_acc cascade'); await db.migrate();
+  const srv = createServer({ db, port: PORT, log: () => {} });
+  const mk = () => createApi(WS), opened = [];
+  try {
+    const A = mk(); opened.push(A);
+    await assert.rejects(A.req('profiles_list', { code: 'faux' }), /Code famille incorrect/);
+    const created = await A.req('profile_create', { name: 'Manu', avatar: 'look', pin: '1234' });
+    assert.ok(created.uid && created.token, 'création : identifiant + jeton d’appareil');
+    assert.ok(await A.req('create_game', { mode: 'solo', name: 'Manu' }), 'identifié par la création : il peut jouer');
+    await assert.rejects(A.req('profile_create', { name: ' manu ' }), /existe déjà/, 'même nom (casse, espaces) refusé');
+    await assert.rejects(mk().req('profile_create', { name: 'Zoé', pin: '12' }), /4 chiffres/);
+    // un ami sans code famille peut créer son profil, mais pas voir les autres
+    const F = mk(); opened.push(F); const ami = await F.req('profile_create', { name: 'Ami', avatar: 'cactus' });
+    assert.equal(ami.name, 'Ami');
+    // la liste avec le bon code
+    const B = mk(); opened.push(B);
+    const list = await B.req('profiles_list', { code: '  les dalton ' });
+    const manu = list.find(p => p.name === 'Manu'); assert.ok(manu); assert.equal(manu.pin, true); assert.equal(list.find(p => p.name === 'Ami').pin, false);
+    // nouvel appareil : PIN obligatoire ; mauvais PIN refusé ; bon PIN → jeton
+    await assert.rejects(B.req('profile_open', { uid: manu.id }), /PIN incorrect/);
+    await assert.rejects(B.req('profile_open', { uid: manu.id, pin: '0000' }), /PIN incorrect/);
+    const ok = await B.req('profile_open', { uid: manu.id, pin: '1234' }); assert.equal(ok.uid, manu.id); assert.ok(ok.token);
+    // appareil reconnu : le jeton suffit, sans PIN ; un jeton faux ne passe pas
+    const C = mk(); opened.push(C);
+    assert.equal((await C.req('profile_open', { uid: manu.id, token: created.token })).uid, manu.id);
+    await assert.rejects(mk().req('profile_open', { uid: manu.id, token: 'faux' }), /PIN incorrect/);
+    assert.equal((await mk().req('login', { uid: manu.id, token: ok.token })).uid, manu.id);
+    await assert.rejects(mk().req('login', { uid: manu.id, token: 'faux' }), /non reconnu/);
+    // l'ancien accès par le nom seul est refusé pour un profil à code PIN
+    await assert.rejects(mk().req('hello', { name: 'Manu' }), /protégé/);
+    // 5 mauvais codes : blocage
+    for (let i = 0; i < 5; i++) await mk().req('profile_open', { uid: manu.id, pin: '9999' }).catch(() => {});
+    await assert.rejects(mk().req('profile_open', { uid: manu.id, pin: '1234' }), /Trop d’essais/);
+    // changer d'avatar / de code
+    await A.req('profile_set', { avatar: 'cheval', pin: '' }); const l2 = await mk().req('profiles_list', { code: 'Les Dalton' });
+    assert.equal(l2.find(p => p.name === 'Manu').avatar, 'cheval'); assert.equal(l2.find(p => p.name === 'Manu').pin, false);
+  } finally { for (const a of opened) a.close(); srv.close && await srv.close(); delete process.env.FAMILY_CODE; await db.pool.end(); }
+});

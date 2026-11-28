@@ -8,6 +8,14 @@ create table if not exists ferme_players_acc (          -- un joueur = un appare
   created_at  timestamptz not null default now(),
   seen_at     timestamptz not null default now()
 );
+-- 28/11 : profils (choix « Qui joue ? », avatar, code PIN) et appareils reconnus (jeton secret gardé par l'appareil)
+alter table ferme_players_acc add column if not exists pin_hash text;
+alter table ferme_players_acc add column if not exists avatar text not null default 'look';
+create table if not exists ferme_devices (
+  token_hash text primary key,
+  acc_id     uuid not null references ferme_players_acc(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
 create table if not exists ferme_games (
   id          uuid primary key default gen_random_uuid(),
   code        text unique,                                -- FERME-7K2Q (multijoueur seulement)

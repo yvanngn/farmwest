@@ -103,6 +103,7 @@ import { spawnEnemies, updateEnemies } from './systems/combat.js';
 import { registerNPC, talk, gift } from './systems/social.js';
 import { add } from './systems/inventory.js';
 import { initServer, upsertProfile, rememberName } from './net/server.js';
+import { createProfiles } from './ui/profiles.js';
 import { registry, applyAll, applyText, VALID_KEY, setValidated, markMine } from './systems/texts.js';
 // 27/11 (soir) : textes modifiés depuis l'éditeur du mode god (en base) : ceux gardés sur l'appareil d'abord, puis ceux du serveur
 const TXT_KEY = 'ferme_textes', txtCache = () => { try { return JSON.parse(localStorage.getItem(TXT_KEY)) || {}; } catch { return {}; } };
@@ -224,9 +225,10 @@ async function startPicked(name) {
 async function startPicked0(name) {
   const p = pending || { kind: 'solo' }, look = g.S.look;
   let gm = null;
+  if (net.uid && net.name) name = net.name;   // 28/11 : le profil choisi (« Qui joue ? ») donne le nom ; pas de nouvelle identification par le nom
   // 25/11 (choix de l'utilisateur) : on joue sous son NOM. Le même nom sur un autre appareil (téléphone perdu…) reprend sa partie.
   if (net.sb) {
-    try { net.uid = await net.sb.hello(name); if (store) rememberName(store, name); }
+    try { if (!net.uid) net.uid = await net.sb.hello(name); if (store) rememberName(store, name); }
     catch (err) { toast('⚠️ Connexion au serveur impossible : partie sur cet appareil seulement.'); }
     if (net.uid && p.kind === 'solo') {
       const mine = (await myOnlineGames(net.sb)).filter(x => x.mode === 'solo' && x.at > 0);   // parties déjà sauvegardées sous ce nom
@@ -316,11 +318,19 @@ const gamesPanel = createGamesPanel({ audio, online: () => !!net.sb, onDelete: d
   if (p.kind === 'continue') return continueGame(p.game);
   pending = p; title.close(); custom.open(false, false);
 } });
+// 28/11 : « Qui joue ? » (profils sur le serveur : nom + avatar + code PIN facultatif, demandé seulement sur un nouvel appareil)
+const profiles = createProfiles({ getApi: () => net.sb, storage: store, async onChosen(p) {
+  net.sb.useProfile(p); net.uid = p.uid; net.name = p.name; if (store) rememberName(store, p.name);
+  title.setProfile(p.name); toast(`👋 ${p.name}`);
+  games = mergeGames(store ? readIndex(store) : [], await myOnlineGames(net.sb)); if (store) games = visibleGames(games, readTomb(store));
+  title.setSave(games.length > 0, games.length);
+} });
 const title = createTitle({
   audio,
   onContinue() { if (games[0]) continueGame(games[0]); },
   onNew() { gamesPanel.showNew(); },
   onGames() { gamesPanel.showList(games); },
+  onProfile() { profiles.open(); },
   onSettings() { settingsPanel.open(); }
 });
 const repairPanel = createRepairPanel(g);
@@ -545,6 +555,7 @@ function frame(now) {
   games = mergeGames(local, net.sb && net.uid ? await myOnlineGames(net.sb) : []);   // (parties en ligne du dernier nom utilisé ici)
   if (store) games = visibleGames(games, readTomb(store));   // parties effacées sur cet appareil
   if (games.length) title.setSave(true, games.length);
+  if (net.sb) { title.setProfile(net.name); if (!net.uid) profiles.open(); }   // 28/11 : pas encore de profil sur cet appareil → « Qui joue ? »
 })();
 
 // 19/11 : au clavier, chaque fenêtre qui s'ouvre reçoit le focus sur son bouton principal (Entrée valide), et les flèches

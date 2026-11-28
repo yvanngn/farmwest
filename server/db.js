@@ -1,6 +1,6 @@
 // Farmwest — accès à la base (PostgreSQL). Toutes les règles (qui peut lire / écrire quoi) sont ici, côté serveur.
 import pg from 'pg';
-import { createHash, randomInt } from 'node:crypto';
+import { createHash, randomInt, randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 export const hashToken = t => createHash('sha256').update(String(t)).digest('hex');
@@ -27,6 +27,10 @@ export function createDb(url) {
   const pool = new pg.Pool({ connectionString: url, max: 10 });
   const q = (text, args) => pool.query(text, args);
   const one = async (text, args) => (await q(text, args)).rows[0] || null;
+  const pinFails = new Map();   // id → [heures des échecs] : 5 essais de PIN par 10 minutes et par profil
+  const tooManyTries = id => (pinFails.get(id) || []).filter(t => Date.now() - t < 600000).length >= 5;
+  const failPin = id => pinFails.set(id, [...(pinFails.get(id) || []).filter(t => Date.now() - t < 600000), Date.now()]);
+  async function newDevice(accId) { const token = randomBytes(24).toString('hex'); await q('insert into ferme_devices (token_hash, acc_id) values ($1, $2)', [hashToken(token), accId]); return token; }
   async function tx(fn) { const c = await pool.connect(); try { await c.query('begin'); const r = await fn((t, a) => c.query(t, a)); await c.query('commit'); return r; } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); } }
   const member = (gid, uid) => one('select farm_lot from ferme_players where game_id = $1 and player_id = $2', [gid, uid]);
   const row = r => ({ id: r.id, code: r.code, mode: r.mode, lot: r.farm_lot, players: r.players, at: r.saved_at ? Date.parse(r.saved_at) : 0 });
@@ -45,8 +49,42 @@ export function createDb(url) {
     // « Yvan » sur un autre téléphone retrouve les parties d'Yvan. Majuscules, accents et espaces en trop ne comptent pas.
     async hello(name) {
       const key = nameKey(name); if (!key) throw new GameError('Nom requis');
+      const prot = await one('select pin_hash from ferme_players_acc where token_hash = $1', [hashToken('nom:' + key)]);
+      if (prot && prot.pin_hash) throw new GameError('Profil protégé : choisis ton profil dans la liste.');   // 28/11 : un profil avec code PIN ne s'ouvre plus par le nom seul
       const r = await one('insert into ferme_players_acc (token_hash, name) values ($1, $2) on conflict (token_hash) do update set seen_at = now() returning id', [hashToken('nom:' + key), clean(name)]);
       return r.id;
+    },
+    // ---- 28/11 : profils (« Qui joue ? »). La liste est donnée avec le code famille ; un profil à code PIN demande ce code sur un
+    // nouvel appareil ; un appareil reconnu garde un jeton secret (ferme_devices) et n'a plus rien à taper.
+    async profilesList() { return (await q("select id, name, avatar, look, (pin_hash is not null) pin from ferme_players_acc where name <> '' order by seen_at desc limit 60")).rows; },
+    async profileCreate({ name, avatar, look, pin }) {
+      const key = nameKey(name); if (!key) throw new GameError('Nom requis');
+      if (await one('select 1 from ferme_players_acc where token_hash = $1', [hashToken('nom:' + key)])) throw new GameError('Ce nom existe déjà : choisis ton profil dans la liste.');
+      if (pin != null && pin !== '' && !/^\d{4}$/.test(String(pin))) throw new GameError('Le code PIN a 4 chiffres');
+      const id = randomUUID();
+      await q('insert into ferme_players_acc (id, token_hash, name, look, avatar, pin_hash) values ($1, $2, $3, $4, $5, $6)', [id, hashToken('nom:' + key), clean(name), look || {}, String(avatar || 'look').slice(0, 24), pin ? hashToken('pin:' + id + ':' + pin) : null]);
+      return { uid: id, name: clean(name), avatar: String(avatar || 'look').slice(0, 24), token: await newDevice(id) };
+    },
+    async profileOpen({ uid, pin, token }) {
+      const acc = uid && /^[0-9a-f-]{36}$/.test(String(uid)) ? await one('select id, name, avatar, look, pin_hash from ferme_players_acc where id = $1', [uid]) : null;
+      if (!acc) throw new GameError('Profil introuvable');
+      const known = token && await one('select 1 from ferme_devices where acc_id = $1 and token_hash = $2', [acc.id, hashToken(token)]);
+      if (!known && acc.pin_hash) {
+        if (tooManyTries(acc.id)) throw new GameError('Trop d’essais : réessaie dans quelques minutes.');
+        if (hashToken('pin:' + acc.id + ':' + String(pin || '')) !== acc.pin_hash) { failPin(acc.id); throw new GameError('Code PIN incorrect'); }
+      }
+      await q('update ferme_players_acc set seen_at = now() where id = $1', [acc.id]);
+      return { uid: acc.id, name: acc.name, avatar: acc.avatar, look: acc.look, token: known ? token : await newDevice(acc.id) };
+    },
+    async login({ uid, token }) {   // appareil déjà reconnu : on se ré-identifie avec le jeton
+      const r = token && uid && await one('select a.id from ferme_devices d join ferme_players_acc a on a.id = d.acc_id where a.id = $1 and d.token_hash = $2', [uid, hashToken(token)]);
+      if (!r) throw new GameError('Appareil non reconnu');
+      await q('update ferme_players_acc set seen_at = now() where id = $1', [r.id]); return r.id;
+    },
+    async profileSet(uid, { avatar, pin }) {   // avatar et code PIN (pin '' = sans code)
+      if (avatar != null) await q('update ferme_players_acc set avatar = $2 where id = $1', [uid, String(avatar).slice(0, 24)]);
+      if (pin != null) { if (pin !== '' && !/^\d{4}$/.test(String(pin))) throw new GameError('Le code PIN a 4 chiffres'); await q('update ferme_players_acc set pin_hash = $2 where id = $1', [uid, pin === '' ? null : hashToken('pin:' + uid + ':' + pin)]); }
+      return true;
     },
     async profile(uid, { name, look }) { await q('update ferme_players_acc set name = $2, look = $3, seen_at = now() where id = $1', [uid, clean(name), look || {}]); return true; },
     async createGame(uid, { mode, name }) {

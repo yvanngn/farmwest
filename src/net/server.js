@@ -7,6 +7,14 @@ import { CFG } from '../config.js';
 export const NAME_KEY = 'ferme_nom';
 export const savedName = storage => { try { return (storage && storage.getItem(NAME_KEY)) || ''; } catch { return ''; } };
 export const rememberName = (storage, name) => { try { storage && storage.setItem(NAME_KEY, name); } catch { /* rien */ } };
+// 28/11 : profils (« Qui joue ? », src/ui/profiles.js). Le profil de cet appareil (uid + jeton secret) et les jetons des profils déjà ouverts ici.
+export const PROFIL_KEY = 'ferme_profil', TOKENS_KEY = 'ferme_profils', FAMILLE_KEY = 'ferme_famille';
+export const rd = (st, k, d) => { try { return JSON.parse(st.getItem(k)) ?? d; } catch { return d; } };
+export const wr = (st, k, v) => { try { st.setItem(k, JSON.stringify(v)); } catch { /* stockage plein ou bloqué */ } };
+export const savedProfile = st => (st && rd(st, PROFIL_KEY, null)) || null;
+export const rememberProfile = (st, p) => { if (!st) return; wr(st, PROFIL_KEY, { uid: p.uid, token: p.token, name: p.name }); const t = rd(st, TOKENS_KEY, {}); t[p.uid] = p.token; wr(st, TOKENS_KEY, t); };
+export const forgetProfile = st => { try { st && st.removeItem(PROFIL_KEY); } catch { /* rien */ } };
+export const tokenOf = (st, uid) => rd(st, TOKENS_KEY, {})[uid] || null;
 // Adresse du serveur : à côté du jeu (https://zedtk.com/farmwest/ → wss://zedtk.com/farmwest/ws).
 export function serverUrl(loc = globalThis.location) {
   if (CFG.SERVER_URL) return CFG.SERVER_URL;
@@ -35,16 +43,17 @@ export function createApi(url, { WS = globalThis.WebSocket, timeout = 8000 } = {
     return ready;
   }
   async function reconnect() {   // le téléphone a coupé la connexion : on la rétablit, on se ré-identifie, on revient dans le salon
-    try { if (api.name) await api.hello(api.name); if (room) send({ t: 'room', game: room, meta: lastMeta }); emit('reconnect'); } catch { setTimeout(reconnect, 5000); }
+    try { if (api.profile) await api.req('login', api.profile); else if (api.name) await api.hello(api.name); if (room) send({ t: 'room', game: room, meta: lastMeta }); emit('reconnect'); } catch { setTimeout(reconnect, 5000); }
   }
   const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
   const api = {
-    uid: null, name: null,
+    uid: null, name: null, profile: null,
     async req(fn, args = {}) {
       await open(); const id = ++seq;
       return new Promise((res, rej) => { wait.set(id, { res, rej }); send({ t: 'req', id, fn, args }); setTimeout(() => { if (wait.delete(id)) rej(new Error('Le serveur ne répond pas')); }, timeout); });
     },
     async hello(name) { const r = await api.req('hello', { name }); api.name = name; api.uid = r.uid; return r.uid; },   // s'identifier sous ce nom (on peut changer de nom : nouvelle identité)
+    useProfile(p) { api.profile = { uid: p.uid, token: p.token }; api.uid = p.uid; api.name = null; return p.uid; },   // 28/11 : s'identifier par le profil de l'appareil
     joinRoom(game, meta) { room = game; lastMeta = meta; send({ t: 'room', game, meta }); },
     meta(meta) { lastMeta = meta; send({ t: 'meta', meta }); },
     bc(ev, p) { send({ t: 'bc', ev, p }); },
@@ -60,7 +69,13 @@ export function createApi(url, { WS = globalThis.WebSocket, timeout = 8000 } = {
 // Renvoie { sb, uid, status } (sb : le client, nom gardé pour main.js ; uid null tant qu'aucun nom n'est donné).
 export async function initServer({ storage = globalThis.localStorage, url = serverUrl() } = {}) {
   if (!url) return { sb: null, uid: null, status: 'Mode hors ligne (sauvegarde sur cet appareil).' };
-  try { const api = createApi(url); const n = savedName(storage); const uid = n ? await api.hello(n) : (await api.req('ping'), null); return { sb: api, uid, status: 'Connecté ✔' }; }
+  try {
+    const api = createApi(url); await api.req('ping');
+    const pf = savedProfile(storage); let uid = null, name = null;
+    if (pf) { try { await api.req('login', { uid: pf.uid, token: pf.token }); uid = api.useProfile(pf); name = pf.name; } catch { forgetProfile(storage); } }   // appareil plus reconnu : retour à « Qui joue ? »
+    else { const n = savedName(storage); if (n) { try { uid = await api.hello(n); name = n; } catch { /* profil protégé : à choisir dans la liste */ } } }   // ancienne identification par le nom
+    return { sb: api, uid, name, status: 'Connecté ✔' };
+  }
   catch (err) { return { sb: null, uid: null, status: 'Serveur injoignable : sauvegarde sur cet appareil (' + err.message + ')' }; }
 }
 export async function upsertProfile(api, uid, S) { if (api) await api.req('profile', { name: S.name, look: S.look }).catch(() => {}); }

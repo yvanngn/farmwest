@@ -13,6 +13,9 @@ import { createDb, GameError } from './db.js';
 import { suivreTextesCommuns } from './textesCommuns.js';
 
 const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
+const OPEN_FN = new Set(['hello', 'ping', 'texts_get', 'profiles_list', 'profile_create', 'profile_open', 'login']);   // 28/11 : possibles avant d'être identifié
+const nk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const familyOk = code => !process.env.FAMILY_CODE || (nk(code) !== '' && nk(code) === nk(process.env.FAMILY_CODE));
 const BC_EVENTS = new Set(['drop', 'pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
 
 export function createServer({ db, port = PORT, host = HOST, log = console.log }) {
@@ -39,6 +42,12 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
   const FN = {
     hello: async (ws, a) => { ws.uid = await db.hello(a.name); return { uid: ws.uid }; },   // 25/11 : par le nom du joueur
     ping: () => true,
+    // 28/11 : « Qui joue ? » : liste des profils (code famille FAMILY_CODE de /etc/farmwest/env ; absent = pas de code), création, ouverture
+    profiles_list: async (ws, a) => { if (!familyOk(a.code)) throw new GameError('Code famille incorrect'); return db.profilesList(); },
+    profile_create: async (ws, a) => { const r = await db.profileCreate(a); ws.uid = r.uid; return r; },
+    profile_open: async (ws, a) => { const r = await db.profileOpen(a); ws.uid = r.uid; return r; },
+    login: async (ws, a) => { ws.uid = await db.login(a); return { uid: ws.uid }; },
+    profile_set: (ws, a) => db.profileSet(ws.uid, a),
     profile: (ws, a) => db.profile(ws.uid, a),
     create_game: (ws, a) => db.createGame(ws.uid, a),
     join_game: (ws, a) => db.joinGame(ws.uid, a),
@@ -66,7 +75,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
       if (m.t === 'req') {
         const f = FN[m.fn];
         if (!f) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Fonction inconnue' });
-        if (m.fn !== 'hello' && m.fn !== 'ping' && m.fn !== 'texts_get' && !ws.uid) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Connexion requise' });
+        if (!OPEN_FN.has(m.fn) && !ws.uid) return send(ws, { t: 'res', id: m.id, ok: false, error: 'Connexion requise' });
         try { send(ws, { t: 'res', id: m.id, ok: true, data: await f(ws, m.args || {}) }); }
         catch (e) { if (!(e instanceof GameError)) log('erreur', m.fn, e.message); send(ws, { t: 'res', id: m.id, ok: false, error: e instanceof GameError ? e.message : 'Erreur du serveur' }); }
       } else if (m.t === 'room' && ws.uid) {

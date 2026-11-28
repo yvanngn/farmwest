@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.31** — 2026-11-28 21:59 — profils « Qui joue ? » : avatar, code PIN sur nouvel appareil, création pour les amis
 - **0.3.30** — 2026-11-28 21:50 — mode hors ligne : sauvegarde locale synchronisée sans perte
 - **0.3.29** — 2026-11-28 21:48 — éditeur des textes : validation propre à chaque champ
 - **0.3.28** — 2026-11-28 20:22 — éditeur des textes : valider une ligne ne valide que cette ligne
