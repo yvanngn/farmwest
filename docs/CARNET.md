@@ -283,3 +283,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 : v0.3.17 — intro : texte de la bulle en blanc (il était brun sur fond sombre) ; au virage, les wagons passent en vue de dessus (train_sud, bords TRAIN_CARS_SUD, drawDecorPart accepte vert/dlen) dès 45° ; fondu au noir FADE_S = 0,7 s 💡 entre la fin de la descente et la gare (g.fadeA, voile #fadeNoir ; la gare réapparaît en fondu), plus de clignotement.
 
 - 28/11 : intro, bulles de dialogue sans animation (css `body.intro #dlg.on { animation: none }`).
+
+- 28/11 : mode god, bouton « 🔄 Recommencer ma partie » (Réglages) : état neuf (même nom, aspect, partie), sauvegarde, rechargement. Pas de test automatique (logique dans main.js, DOM).

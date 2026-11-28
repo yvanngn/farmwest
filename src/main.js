@@ -262,6 +262,13 @@ async function continueGame(gm) {
   g.S.game = { id: gm.id, code: gm.code || null, mode: gm.mode || 'solo' }; if (gm.lot != null) g.S.farmLot = gm.lot; else if (gm.mode === 'multi' && !gm.offline && net.sb) g.S.farmLot = null;   // pas encore choisie (partie quittée pendant l'intro)
   begin();
 }
+// 28/11 (mode god) : recommencer la partie avec le même compte (nom, aspect, partie) : état neuf, sauvegardé, puis rechargement
+g.bus.on('restartGame', async () => {
+  if (!ADMIN.on || !started) return;
+  const o = g.S, S = defaultState();
+  S.look = o.look; S.name = o.name; S.game = o.game; S.farmLot = o.farmLot; S.treeSeed = (Math.random() * 1e9) | 0; S.objs = genObjects(S.treeSeed);
+  g.S = S; await doSave(false); location.reload();
+});
 async function deleteGame(gm) {   // lot 8 : solo ou à plusieurs (validation dans la fenêtre des parties)
   try { store && store.removeItem(localKey(gm.id)); } catch { /* rien */ }
   if (store) { removeFromIndex(store, gm.id); buryGame(store, gm.id); }   // retenue comme effacée : elle ne revient pas au rechargement

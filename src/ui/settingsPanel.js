@@ -54,7 +54,7 @@ export function createSettingsPanel(audio, g) {
         <div class="row"><span>🔍 Zoom</span>${Object.entries(ZOOMS).map(([k, v]) => `<button data-zoom="${k}" class="${getZoom() === +k ? 'on' : ''}">${v}</button>`).join('')}</div>
         <small>Le verrouillage de l'orientation marche en plein écran sur Android. Sur iPhone : Partager → « Sur l'écran d'accueil ».</small></div>
       <div class="ecran"><b>🛠️ Mode god</b>
-        <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-admin="0">Désactiver</button>'
+        <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-restart="1">🔄 Recommencer ma partie</button><button data-admin="0">Désactiver</button>'
           : '<input id="admCode" type="password" placeholder="Mot magique" autocomplete="off" style="width:9em"><button data-admin="1">Activer</button>'}</div></div>`;
   }
   body.addEventListener('input', e => {
@@ -76,6 +76,7 @@ export function createSettingsPanel(audio, g) {
     if (d.eco != null) { setEco(d.eco === '1'); audio.play('ui'); render(); return; }
     if (d.fs === '1') { toast(await goFullscreen()); render(); return; }
     if (d.fs === '0') { exitFullscreen(); setTimeout(render, 200); return; }
+    if (d.restart) { if (confirm('Recommencer entièrement ta partie avec ce compte ? Toute ta progression sera perdue.')) { $('#ovSet').classList.remove('on'); g.bus.emit('restartGame'); } return; }   // 28/11
     if (d.texts) { $('#ovSet').classList.remove('on'); g.bus.emit('open', 'texts'); return; }   // 27/11 (soir)
     if (d.admin) {
       const on = d.admin === '1';
