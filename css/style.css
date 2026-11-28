@@ -787,6 +787,8 @@ body:has(#ovTexts.on) #tourne { display: none }   /* 27/11 (soir) : l'éditeur d
 /* 27/11 (nuit, demande de l'utilisateur) : pendant l'intro, bulle plus petite, en haut à gauche (les animations du train et de la diligence restent visibles) */
 body.intro #dlg { top: calc(var(--sa-t) + 8px); bottom: auto; left: calc(var(--sa-l) + var(--pad)); transform: none; width: min(540px, calc(100vw - 150px)); padding: 8px 12px 10px; background: rgba(18, 13, 32, .8) }
 body.intro #dlgName { font-size: clamp(14px, 3.8vmin, 19px); margin-bottom: 2px }
+body.intro #dlg, body.intro #dlg #dlgText { color: #fdf6e8 }   /* 28/11 : texte blanc sur le fond sombre de l'intro (la bulle normale est un parchemin à texte brun) */
 body.intro #dlgText { font-size: clamp(13px, 3.3vmin, 16px); line-height: 1.3 }
 body.intro #dlgNext { font-size: 15px; bottom: 6px; right: 10px }
 @media (max-aspect-ratio: 1/1) { body.intro #dlg { top: calc(var(--sa-t) + 52px); width: calc(100vw - 24px - var(--sa-l) - var(--sa-r)) } }   /* portrait : sous les boutons ⏩ ⏭ */
+#fadeNoir { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 30 }   /* 28/11 : voile du fondu au noir de l'intro (sous la bulle et les boutons) */

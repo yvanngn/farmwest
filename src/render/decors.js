@@ -37,12 +37,17 @@ export function drawDecor(c, n, cx, by, w, flip = false) {
 export const decorH = (n, w) => { const i = decor(n); return i ? w * i.naturalHeight / i.naturalWidth : 0; };
 
 // Décor tourné d'un angle (radians) autour de son centre (cx, cy), large de w pixels du monde.
-// 27/11 (nuit) : une tranche [f0, f1] (fractions de la largeur) du décor n, centrée en (cx, cy) et tournée de ang ; w = largeur du décor entier.
-export function drawDecorPart(c, n, f0, f1, cx, cy, w, ang) {
+// 28/11 : une tranche [f0, f1] (fractions de la longueur) du décor n, centrée en (cx, cy) et tournée de ang ; w = longueur du décor entier.
+// o.vert : décor dessiné de haut en bas (le train vu du dessus), tranche prise en hauteur ; o.dlen : longueur de la tranche à l'écran.
+export function drawDecorPart(c, n, f0, f1, cx, cy, w, ang, o = {}) {
   const src = decor(n); if (!src) return false;
-  const s = Math.abs(c.getTransform().a) || 1, h = w * src.naturalHeight / src.naturalWidth, im = scaled(n, Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s))); if (!im) return false;
-  const sx = Math.round(f0 * im.width), sw = Math.max(1, Math.round(f1 * im.width) - sx), dw = (f1 - f0) * w;
-  c.save(); c.translate(cx, cy); c.rotate(ang); c.drawImage(im, sx, 0, sw, im.height, -dw / 2, -h / 2, dw, h); c.restore(); return true;
+  const s = Math.abs(c.getTransform().a) || 1, vert = !!o.vert;
+  const th = vert ? w * src.naturalWidth / src.naturalHeight : w * src.naturalHeight / src.naturalWidth, dl = o.dlen != null ? o.dlen : (f1 - f0) * w;
+  const im = vert ? scaled(n, Math.max(1, Math.round(th * s)), Math.max(1, Math.round(w * s))) : scaled(n, Math.max(1, Math.round(w * s)), Math.max(1, Math.round(th * s))); if (!im) return false;
+  c.save(); c.translate(cx, cy); c.rotate(ang);
+  if (vert) { const sy = Math.round(f0 * im.height), sh = Math.max(1, Math.round(f1 * im.height) - sy); c.drawImage(im, 0, sy, im.width, sh, -th / 2, -dl / 2, th, dl); }
+  else { const sx = Math.round(f0 * im.width), sw = Math.max(1, Math.round(f1 * im.width) - sx); c.drawImage(im, sx, 0, sw, im.height, -dl / 2, -th / 2, dl, th); }
+  c.restore(); return true;
 }
 export function drawDecorRot(c, n, cx, cy, w, ang) {
   const src = decor(n); if (!src) return false;

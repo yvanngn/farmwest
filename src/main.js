@@ -429,6 +429,7 @@ function frame(now) {
   if (started) {
     const arrivee = (g.S.intro && ['wait', 'sleep', 'talk'].includes(g.S.intro.myst)) || introActive(g.S);   // Farmwest : pendant le nouveau début aussi
     const inIntro = introActive(g.S); document.body.classList.toggle('intro', inIntro);   // pendant l'intro : seulement la bulle et ⏩ / ⏭
+    { const fa = g.fadeA || 0; if (fa !== g.fadeShown) { g.fadeShown = fa; const el = document.getElementById('fadeNoir'); if (el) el.style.opacity = fa; } }   // 28/11 : fondu au noir de l'intro (voile #fadeNoir)
     if (inIntro) { introTick(g, dt * (g.introFast ? 6 : 1)); if (g.introFast) dialog.fastTick(); }
     // 20/11 : garde-fou — l'intro attend un dialogue qui n'est pas (ou plus) affiché : on relance l'étape au lieu de rester bloqué
     if (inIntro && g.introWait && !dialog.isOpen) { g.introStuck = (g.introStuck || 0) + dt; if (g.introStuck > 1.5) { g.introStuck = 0; g.introWait = false; } } else g.introStuck = 0;   // ⏩ maintenu : tout va 6 fois plus vite
