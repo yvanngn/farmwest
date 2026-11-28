@@ -54,7 +54,7 @@ export function tabShown(S, k) {
   if (k === 'poissons') return !!(S.tools && S.tools.rod) || Object.keys(S.fishLog || {}).length > 0;
   if (k === 'equip') return Object.values(S.equip || {}).some(Boolean) || Object.keys(S.inv || {}).some(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
   if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
-  if (k === 'carte' || k === 'reglages' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social') return true;
+  if (k === 'carte' || k === 'reglages' || k === 'textes' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social') return true;
   if (k === 'joueurs') return !!(S.game && S.game.mode === 'multi');   // 26/11 : qui joue dans la partie
   return true;
 }
@@ -64,7 +64,7 @@ export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
   { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
-  { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['reglages', '⚙', 'Réglages']] }
+  { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
 export function grimoire(S) {
@@ -308,6 +308,7 @@ export function createMenu(g, opts) {
   function go(t) {
     if (t === 'reglages') { close(); g.bus.emit('open', 'settings'); return; }
     if (t === 'carte') { close(); g.bus.emit('openMap'); return; }
+    if (t === 'textes') { close(); g.bus.emit('open', 'texts'); return; }   // 28/11 : éditeur des textes (mot de passe de l'éditeur seulement, sans mode god)
     selG = null; tab = t; if (['journal', 'quests', 'social', 'histoire'].includes(t)) setJournalTab(g.S, t);
     if (opts.seenTile) opts.seenTile(t);   // 27/11 (lot 2, [14]) : la tuile ouverte n'est plus « nouvelle »
     render();

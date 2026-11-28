@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.26** — 2026-11-28 20:11 — menu : tuile Textes qui ouvre l'éditeur directement
 - **0.3.25** — 2026-11-28 19:54 — éditeur des textes : correctif du défilement remis au bon endroit
 - **0.3.24** — 2026-11-28 19:52 — éditeur des textes : le défilement de la colonne de gauche est conservé
 - **0.3.23** — 2026-11-28 19:50 — application installée : plus de message « pour quitter le plein écran »
