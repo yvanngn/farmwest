@@ -10,6 +10,7 @@
 //   ← { t: 'texts', k, v }            27/11 (soir) : un texte du jeu vient d'être modifié (éditeur du mode god), pour tous
 import { WebSocketServer } from 'ws';
 import { createDb, GameError } from './db.js';
+import { suivreTextesCommuns } from './textesCommuns.js';
 
 const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
 const BC_EVENTS = new Set(['drop', 'pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
@@ -18,6 +19,13 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
   const rooms = new Map();   // id de partie → Set de connexions
   const claims = new Map();  // 27/11 : id de partie → objets au sol déjà ramassés (le premier qui réclame l'a)
   const wss = new WebSocketServer({ port, host, maxPayload: 4 * 1024 * 1024 });
+  // Textes tenus par le service commun (COMMON_URL) : interrogé régulièrement, différences diffusées à tous.
+  const communs = process.env.COMMON_URL ? suivreTextesCommuns({
+    base: process.env.COMMON_URL,
+    diffuser: (k, v) => { const msg = JSON.stringify({ t: 'texts', k, v }); for (const c of wss.clients) if (c.readyState === 1) c.send(msg); },
+    log,
+  }) : null;
+  if (communs) communs.demarrer();
   const send = (ws, m) => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
   function presence(room) {
     const set = rooms.get(room); if (!set) return;
@@ -48,8 +56,8 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     market_buy: (ws, a) => db.marketBuy(ws.uid, a),
     market_cancel: (ws, a) => db.marketCancel(ws.uid, a),
     market_claim: ws => db.marketClaim(ws.uid),
-    texts_get: () => db.textsAll(),   // 27/11 (soir) : textes modifiés depuis le jeu
-    texts_set: async (ws, a) => { const r = await db.textsSet(ws.uid, a); const msg = JSON.stringify({ t: 'texts', k: r.k, v: r.v }); for (const c of wss.clients) if (c !== ws && c.readyState === 1) c.send(msg); return r; }   // tout le monde voit le changement tout de suite
+    texts_get: () => (communs ? communs.instantane() : db.textsAll()),   // 27/11 (soir) : textes modifiés depuis le jeu
+    texts_set: async (ws, a) => { if (communs) throw new GameError('Les textes se modifient dans l’éditeur commun'); const r = await db.textsSet(ws.uid, a); const msg = JSON.stringify({ t: 'texts', k: r.k, v: r.v }); for (const c of wss.clients) if (c !== ws && c.readyState === 1) c.send(msg); return r; }   // tout le monde voit le changement tout de suite
   };
   wss.on('connection', ws => {
     ws.isAlive = true; ws.on('pong', () => { ws.isAlive = true; });
@@ -81,7 +89,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     ws.on('close', () => leave(ws));
   });
   const beat = setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); } }, 30000);   // connexions mortes (téléphone en veille)
-  wss.on('close', () => clearInterval(beat));
+  wss.on('close', () => { clearInterval(beat); communs?.arreter(); });
   return { wss, rooms, close: () => new Promise(r => wss.close(r)) };
 }
 

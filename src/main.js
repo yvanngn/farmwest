@@ -87,7 +87,15 @@ import { franckAtSaloon } from './systems/saloon.js';
 import { jadeChase } from './systems/bynou.js';
 import { ADMIN, setAdmin, isTester } from './systems/admin.js';
 import { createCheatPanel } from './ui/cheatPanel.js';
-import { createTextEditor } from './ui/textEditor.js';
+// Éditeur des textes : service commun (zedtk.com/atelier), chargé par index.html (window.COMMON).
+import { registreCommun, appliquerModifs, appliquerValides } from './systems/registreCommun.js';
+const COMMON_BASE = window.FARMWEST_COMMON_BASE || '/atelier/api';
+const ouvrirTextesCommuns = () => window.COMMON.ouvrirEditeur({
+  jeu: 'farmwest', registre: registreCommun(), modifs: {}, base: COMMON_BASE, seuil: 8, titre: 'Textes de Farmwest',
+  appliquer: (k, v) => { appliquerModifs({ [k]: v }, g.npcs); g.bus.emit('texts'); },
+});
+// Validations (empreintes des textes relus) : chargées depuis le service commun, sans bloquer le jeu.
+fetch(`${COMMON_BASE}/valides/farmwest`, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(appliquerValides).catch(() => {});
 import { tickTime } from './systems/time.js';
 import { wander } from './systems/animals.js';
 import { rainBoost } from './systems/farming.js';
@@ -149,12 +157,6 @@ const audio = createAudio(g, store);
 const settingsPanel = createSettingsPanel(audio, g);
 createCheatPanel(g, audio, t => g.bus.emit('toast', t));
 // 27/11 (soir) : éditeur des textes (mode god) : enregistré en base, appliqué chez tous les joueurs
-const textEditor = createTextEditor(g, { toast: t => g.bus.emit('toast', t), save: async (k, v) => {
-  if (!net || !net.sb) throw new Error('Il faut être connecté au serveur pour enregistrer.');
-  let magic = ''; try { magic = localStorage.getItem('ferme_mot') || ''; } catch {}
-  await net.sb.req('texts_set', { k, v, magic });
-  const c = txtCache(); if (v == null) delete c[k]; else c[k] = v; try { localStorage.setItem(TXT_KEY, JSON.stringify(c)); } catch {}
-} });   // 25/11 : menu de test d'Yvan
 try { localStorage.removeItem('ferme_admin'); } catch {}   // 27/11 (soir, demande de l'utilisateur) : le mode god ne se met QUE quand on tape « yvan » dans Réglages (jamais tout seul au démarrage)
 const wheel = createWheel(g, audio);
 const invGrid = createInventoryGrid(g, audio);
@@ -185,7 +187,7 @@ function wireBus() {
   g.bus.on('openChest', c => chestPanel.open(c));
   g.bus.on('showMap', () => { mapView.open(); toast('🗺️ Le plan est toujours là : bouton 🗺️ en haut à droite (ou touche M).'); });
   g.bus.on('clinic', e => { const h = NPCS.hailey, lines = e && e.off === 'repos' ? h.clinicRepos : e && e.off === 'nuit' ? h.clinicNuit : h.clinic; setTimeout(() => g.bus.emit('say', { name: h.name, color: h.color, voice: h.voice, lines }), 600); });
-  g.bus.on('open', what => what === 'texts' ? (ADMIN.on && textEditor.open()) : what === 'pot' ? potPanel.open() : what === 'settings' ? settingsPanel.open() : what === 'journal' ? menu.openJournal() : what === 'board' ? board.open() : what === 'sell' ? sellPanel.open() : what === 'dump' ? sellPanel.open('dump') : String(what).startsWith('sellTo:') ? sellPanel.open('shop:' + what.slice(7)) : what === 'stand' ? standPanel.open() : what === 'calendar' ? calendarPanel.open() : what === 'quests' ? menu.open('quests', true) : menu.open(what, true));
+  g.bus.on('open', what => what === 'texts' ? (ADMIN.on && ouvrirTextesCommuns()) : what === 'pot' ? potPanel.open() : what === 'settings' ? settingsPanel.open() : what === 'journal' ? menu.openJournal() : what === 'board' ? board.open() : what === 'sell' ? sellPanel.open() : what === 'dump' ? sellPanel.open('dump') : String(what).startsWith('sellTo:') ? sellPanel.open('shop:' + what.slice(7)) : what === 'stand' ? standPanel.open() : what === 'calendar' ? calendarPanel.open() : what === 'quests' ? menu.open('quests', true) : menu.open(what, true));
 }
 wireBus();
 
