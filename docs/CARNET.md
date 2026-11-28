@@ -291,3 +291,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 : vagabond, pose debout de profil : la 5e colonne copiait la 4e case de marche (œil caché, tête qui semblait à l'envers) ; maintenant tête et buste de la 1re case + jambes réunies de la 4e (`tools/hv-debout.py`, image et masque des cheveux).
 
 - 28/11 : v0.3.22 — l'éditeur des textes ne s'ouvrait plus (window.COMMON absent) : le script src/vendor/common.js n'était que dans index.html, et build-index.mjs le régénérait sans lui. Il est maintenant dans play.html (source), avec un test.
+
+- 28/11 : v0.3.23 — application installée : on ne rappelle plus requestFullscreen (le navigateur affichait « pour quitter le plein écran » à chaque lancement) ; seule l'orientation est verrouillée (`isInstalled` dans src/ui/screen.js, tests/screen.test.js). Dans un onglet de navigateur, le message reste (imposé par le navigateur).

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.23** — 2026-11-28 19:50 — application installée : plus de message « pour quitter le plein écran »
 - **0.3.22** — 2026-11-28 19:40 — éditeur des textes : le moteur commun est de nouveau chargé
 - **0.3.21** — 2026-11-28 19:29 — vagabond : tête de la pose debout de profil corrigée
 - **0.3.20** — 2026-11-28 11:11 — train : locomotive d'une pièce ; accélérer en icône ; joystick au doigt ; plus d'indice marteau ; tutoriel éditable
