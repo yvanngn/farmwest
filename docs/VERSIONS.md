@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.18** — 2026-11-28 10:35 — intro : bulles de dialogue sans transition
 - **0.3.17** — 2026-11-28 10:18 — intro : texte blanc, train vu de dessus en descendant, fondu au noir vers la gare
 - **0.3.16** — 2026-11-27 23:57 — intro : train wagon par wagon dans le virage, bulle compacte ; vagabond de profil retourné
 - **0.3.15** — 2026-11-27 23:41 — intro : la caméra suit tout le train dans le virage, pause en gare
