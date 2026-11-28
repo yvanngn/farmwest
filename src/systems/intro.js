@@ -24,6 +24,8 @@ export const FARM_DROP = { x: 16.5, y: 51.6 };   // devant l'entrée sud de la f
 // 27/11 (soir, demande de l'utilisateur) : d'abord le voyage — le train traverse la campagne (vu du dessus) pendant les pensées
 // du héros ; quand elles sont finies, il arrive en gare et le Maire l'accueille.
 export const TRAIN_CARS = [3, 148, 290, 430, 536, 648];   // 27/11 (nuit) : bords des wagons dans train_est.png (pixels de l'image, 650 de large)
+export const TRAIN_CARS_SUD = [0, 152, 305, 458, 582, 713];   // 28/11 : bords des 5 morceaux dans train_sud.png (vu du dessus, 713 de haut, locomotive en bas)
+export const FADE_S = 0.7;   // 28/11 : fondu au noir entre le virage et la gare (💡 durée)
 export const VOY_SPEED = 5, VOY_END = 1.5, VOY_DOWN = 15, TRAIN_W = 230;   // TRAIN_W : longueur du train dessiné (pixels du monde)   // VOY_DOWN : cases parcourues vers le bas avant d'arriver en gare
 // Une colonne sans arbre ni rivière sous la voie, pour y faire descendre le train.
 export const turnColumn = x0 => { const L = LAYOUTS.voyage; for (let x = x0; x < x0 + 60; x++) { let ok = true; for (let y = VOY_RAIL + 1; y < L.length; y++) for (const d of [-1, 0, 1]) if ('Tw='.includes((L[y] || '')[x + d] || 'T')) ok = false; if (ok) return x; } return x0; };   // cases par seconde ; secondes de trajet après la dernière pensée (💡)
@@ -40,7 +42,7 @@ function startRide(g, scene) {
 
 export function introTick(g, dt) {
   const S = g.S;
-  if (!introActive(S)) return null;
+  if (!introActive(S)) { g.fadeA = 0; return null; }
   const I = S.intro;
   if (I.step === 'voyage') {
     if (S.scene !== 'voyage') { S.scene = 'voyage'; g.bus.emit('scene', 'voyage'); g.voyX = 8; }
@@ -53,13 +55,14 @@ export function introTick(g, dt) {
       T.down = Math.max(0, g.voyX - turnAt);
       // 27/11 (nuit, demande de l'utilisateur) : la caméra suit le milieu du train le long du virage (plus de saut, les wagons restent à l'écran)
       const c = g.voyX - (T.tx + 1); S.x = c < 0 ? g.voyX : T.tx + 1; S.y = VOY_RAIL + .5 + Math.max(0, c);
-      if (T.down > VOY_DOWN) { g.voyTurn = null; I.step = 'train'; I.thought = true; g.introT = 0; }
+      if (T.down > VOY_DOWN) { g.fadeA = Math.min(1, (g.fadeA || 0) + dt / FADE_S); if (g.fadeA >= 1) { g.voyTurn = null; I.step = 'train'; I.thought = true; g.introT = 0; } }   // 28/11 : fondu au noir, puis la gare
     }
     return 'voyage';
   }
   if (g.introWait) return null;
   g.parkedCoach = ['train', 'descente', 'myst'].includes(I.step) ? { scene: 'gare', x: RIDE.gare.from, y: RIDE.gare.y } : null;   // 21/11 : la diligence attend déjà, à l'arrêt
   if (I.step === 'train') {
+    if (g.fadeA > 0) g.fadeA = Math.max(0, g.fadeA - dt / FADE_S);   // 28/11 : la gare apparaît en fondu
     if (S.scene !== 'gare') { S.scene = 'gare'; g.bus.emit('scene', 'gare'); }
     Object.assign(S, TRAIN_DOOR); g.introHidden = true;   // le héros arrive DANS le train
     g.introT = (g.introT || 0) + dt * 1000;

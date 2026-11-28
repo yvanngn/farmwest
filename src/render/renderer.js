@@ -9,7 +9,7 @@ import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, 
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
 import { GOLGO_CENTER, METEOR, VISIT_FARM, VOY_RAIL, VOY_H } from '../world/scenes.js';
-import { TRAIN_W, VOY_DOWN, TRAIN_CARS } from '../systems/intro.js';
+import { TRAIN_W, VOY_DOWN, TRAIN_CARS, TRAIN_CARS_SUD } from '../systems/intro.js';
 import { isHouse as _isHouse, isGrange as _isGrange, buildingAt as _bAt, setFarmLot } from '../world/map.js';
 const ROOF_TILES = 'MUJRAHBEXCGNKOVZLPY';
 // 18/11 : tuile de bâtiment (le toit déborde au-dessus) : le héros derrière passe sous le toit, en transparence
@@ -533,10 +533,12 @@ let swing = null;
         let smoke = null;
         for (let k = 0; k < cuts.length - 1; k++) {
           const f0 = cuts[k] / imgL, f1 = cuts[k + 1] / imgL, mid = ((f0 + f1) / 2 - 1) * w + 8, [x, y, a] = at(sF + mid);   // centre du wagon le long de la voie
-          drawDecorPart(ctx, 'train_est', f0, f1, x, y, w, a);
+          // 28/11 : en descendant (plus de 45° de virage), le wagon est dessiné vu du dessus (train_sud), comme à la gare
+          if (a >= Math.PI / 4 && decor('train_sud')) drawDecorPart(ctx, 'train_sud', TRAIN_CARS_SUD[k] / 713, TRAIN_CARS_SUD[k + 1] / 713, x, y, w, a - Math.PI / 2, { vert: true, dlen: (f1 - f0) * w });
+          else drawDecorPart(ctx, 'train_est', f0, f1, x, y, w, a);
           if (k === cuts.length - 2) smoke = [x, y, a];
         }
-        if (smoke) { const [x, y, a] = smoke, lx = -10, ly = hh / 2 - 34; trainSmoke(ctx, Math.round(x + lx * Math.cos(a) - ly * Math.sin(a)), Math.round(y + lx * Math.sin(a) + ly * Math.cos(a)), true, now); }   // cheminée de la locomotive
+        if (smoke) { const [x, y, a] = smoke, top = a >= Math.PI / 4, lx = top ? 0 : -10, ly = top ? -6 : hh / 2 - 34; trainSmoke(ctx, Math.round(x + lx * Math.cos(a) - ly * Math.sin(a)), Math.round(y + lx * Math.sin(a) + ly * Math.cos(a)), true, now); }   // cheminée de la locomotive
       } });
     }
     if (scene === 'gforet') {   // 27/11 (lot 9) : grande forêt — arbres, sangliers, boss, animaux, troll
