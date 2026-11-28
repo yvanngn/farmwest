@@ -311,3 +311,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 ## 28/11 — PIN obligatoire + garde-fou
 - Profil : le code PIN à 4 chiffres est choisi par chaque joueur à la création (obligatoire, modifiable mais pas retirable).
 - Action : étape « Tests du serveur de jeu » limitée à 3 min (échec + mail GitHub si dépassé, selon tes réglages de notifications), job limité à 6 min.
+- Action v0.3.32 : le garde-fou 3 min a coupé le test des profils (connexions de test jamais refermées → le serveur ne s arrêtait pas). Corrigé : test + close() du serveur termine les clients.

@@ -99,7 +99,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
   });
   const beat = setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); } }, 30000);   // connexions mortes (téléphone en veille)
   wss.on('close', () => { clearInterval(beat); communs?.arreter(); });
-  return { wss, rooms, close: () => new Promise(r => wss.close(r)) };
+  return { wss, rooms, close: () => new Promise(r => { wss.close(r); for (const c of wss.clients) c.terminate(); }) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

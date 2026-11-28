@@ -10,9 +10,9 @@ test('profils : liste avec code famille, création, PIN sur nouvel appareil seul
   process.env.FAMILY_CODE = 'Les Dalton';
   const db = createDb(URL_DB); await db.pool.query('drop table if exists ferme_devices, ferme_market_listings, ferme_saves, ferme_players, ferme_games, ferme_players_acc cascade'); await db.migrate();
   const srv = createServer({ db, port: PORT, log: () => {} });
-  const mk = () => createApi(WS), opened = [];
+  const opened = [], mk = () => { const a = createApi(WS); opened.push(a); return a; };   // toute connexion ouverte est refermée à la fin (sinon le serveur ne s'arrête pas)
   try {
-    const A = mk(); opened.push(A);
+    const A = mk();
     await assert.rejects(A.req('profiles_list', { code: 'faux' }), /Code famille incorrect/);
     const created = await A.req('profile_create', { name: 'Manu', avatar: 'look', pin: '1234' });
     assert.ok(created.uid && created.token, 'création : identifiant + jeton d’appareil');
@@ -21,10 +21,10 @@ test('profils : liste avec code famille, création, PIN sur nouvel appareil seul
     await assert.rejects(mk().req('profile_create', { name: 'Zoé', pin: '12' }), /4 chiffres/);
     await assert.rejects(mk().req('profile_create', { name: 'Zoé' }), /code PIN/, 'le PIN est obligatoire à la création');
     // un ami sans code famille peut créer son profil, mais pas voir les autres
-    const F = mk(); opened.push(F); const ami = await F.req('profile_create', { name: 'Ami', avatar: 'cactus', pin: '4321' });
+    const F = mk(); const ami = await F.req('profile_create', { name: 'Ami', avatar: 'cactus', pin: '4321' });
     assert.equal(ami.name, 'Ami');
     // la liste avec le bon code
-    const B = mk(); opened.push(B);
+    const B = mk();
     const list = await B.req('profiles_list', { code: '  les dalton ' });
     const manu = list.find(p => p.name === 'Manu'); assert.ok(manu); assert.equal(manu.pin, true); assert.equal(list.find(p => p.name === 'Ami').pin, true, 'tout le monde a un PIN');
     // nouvel appareil : PIN obligatoire ; mauvais PIN refusé ; bon PIN → jeton
@@ -32,7 +32,7 @@ test('profils : liste avec code famille, création, PIN sur nouvel appareil seul
     await assert.rejects(B.req('profile_open', { uid: manu.id, pin: '0000' }), /PIN incorrect/);
     const ok = await B.req('profile_open', { uid: manu.id, pin: '1234' }); assert.equal(ok.uid, manu.id); assert.ok(ok.token);
     // appareil reconnu : le jeton suffit, sans PIN ; un jeton faux ne passe pas
-    const C = mk(); opened.push(C);
+    const C = mk();
     assert.equal((await C.req('profile_open', { uid: manu.id, token: created.token })).uid, manu.id);
     await assert.rejects(mk().req('profile_open', { uid: manu.id, token: 'faux' }), /PIN incorrect/);
     assert.equal((await mk().req('login', { uid: manu.id, token: ok.token })).uid, manu.id);
