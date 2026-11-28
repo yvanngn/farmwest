@@ -23,8 +23,8 @@ export const FARM_DROP = { x: 16.5, y: 51.6 };   // devant l'entrée sud de la f
 
 // 27/11 (soir, demande de l'utilisateur) : d'abord le voyage — le train traverse la campagne (vu du dessus) pendant les pensées
 // du héros ; quand elles sont finies, il arrive en gare et le Maire l'accueille.
-export const TRAIN_CARS = [3, 148, 290, 430, 536, 648];   // 27/11 (nuit) : bords des wagons dans train_est.png (pixels de l'image, 650 de large)
-export const TRAIN_CARS_SUD = [0, 152, 305, 458, 582, 713];   // 28/11 : bords des 5 morceaux dans train_sud.png (vu du dessus, 713 de haut, locomotive en bas)
+export const TRAIN_CARS = [3, 148, 290, 430, 648];   // 27/11 (nuit) : bords des wagons dans train_est.png (pixels de l'image, 650 de large)
+export const TRAIN_CARS_SUD = [0, 152, 305, 458, 713];   // 28/11 : bords des 5 morceaux dans train_sud.png (vu du dessus, 713 de haut, locomotive en bas)
 export const FADE_S = 0.7;   // 28/11 : fondu au noir entre le virage et la gare (💡 durée)
 export const VOY_SPEED = 5, VOY_END = 1.5, VOY_DOWN = 15, TRAIN_W = 230;   // TRAIN_W : longueur du train dessiné (pixels du monde)   // VOY_DOWN : cases parcourues vers le bas avant d'arriver en gare
 // Une colonne sans arbre ni rivière sous la voie, pour y faire descendre le train.

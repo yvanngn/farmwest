@@ -25,6 +25,7 @@ export function createInput(cv, g, renderer, { isActive, onMenu }) {
   cv.addEventListener('pointerdown', e => {
     if (!isActive()) return;
     const { tx, ty } = renderer.screenToTile(e), S = g.S;
+    if (e.pointerType !== 'mouse') g.joyMode = true;   // 28/11 : au doigt, le héros ne marche jamais en touchant l'écran (même avant d'avoir touché le joystick)
     dragging = true; lastTile = tx + ',' + ty;
     { const en = enemyAt(g, tx + .5, ty + .5); if (en) { g.player.target = { tx, ty, reach: .4 }; return; } }   // lot 30a : toucher un monstre = aller au contact (le combat commence)
     if (repairAt(S, tx, ty)) { // rester appuyé sur un bâtiment délabré : dépôt continu

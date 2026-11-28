@@ -1,3 +1,4 @@
+import { AIDE } from '../data/aide.js';
 import { coopDeposit } from './coopjob.js';
 import { raoulTalk } from './raoul.js';
 import { counterClosed } from './counters.js';
@@ -202,7 +203,7 @@ function act0(g, tx, ty) {
   { const b = pickBush(g, tx, ty); if (b != null) return b ? 'berries' : 'empty'; }
   if (S.sel === 'campfire' && sc === 'farm') return placeFire(g, tx, ty) ? 'fire' : 'missing';
   if (S.sel === 'tent' && sc === 'farm' && !npc) return pitchTent(g, tx, ty) ? 'pitch' : 'missing';
-  { const rp = repairAt(S, tx, ty); if (rp) { if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🔨 Prends le marteau dans la roue des outils 🛠️ pour réparer.'); return 'needHammer'; } return contribute(g, rp) ? 'repair' : 'missing'; } }
+  { const rp = repairAt(S, tx, ty); if (rp) { if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', AIDE.needHammer); return 'needHammer'; } return contribute(g, rp) ? 'repair' : 'missing'; } }
   if (digTreasure(g, tx, ty)) return 'treasure';
   { const f = pickFlower(g, tx, ty); if (f === false) return 'noknife'; if (f === 'progress') return 'progress'; if (f) return 'pick'; }
   { const N = natureAt(S, sc); if (N && N.rocks[key(tx, ty)]) return hitNature(g, tx, ty) ? 'hit' : 'none'; }

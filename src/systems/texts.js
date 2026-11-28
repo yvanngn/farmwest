@@ -18,6 +18,10 @@ import { LETTER } from './golgolas.js';
 import { WEEK1 } from './week1.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
 import { TIPS } from '../data/tips.js';
+import { AIDE } from '../data/aide.js';
+import { NIGHT_TIP } from './camp.js';
+import { SELL_TIP } from './inventory.js';
+import { BERRY_TIP } from './cooking.js';
 import { ARC_PICK } from '../data/arcadetexts.js';
 import { CHARS } from './brawlchars.js';
 import { TRADE_TEXTS } from '../data/tradetexts.js';
@@ -36,7 +40,7 @@ const AUTRES = {   // textes hors des habitants : groupe → racine
   'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
   'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
   'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 4': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },
-  'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Astuces du jeu': { TIPS }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
+  'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Astuces du jeu': { TIPS }, 'Tutoriel et explications': { AIDE, NIGHT_TIP, SELL_TIP, BERRY_TIP }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
 };
 // Le registre : [{ key, group, npc, path, kind: 'str' | 'list', get(), set(v) }]
 export function buildRegistry() {

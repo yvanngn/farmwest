@@ -34,3 +34,12 @@ test('27/11 (soir) : textes nouveaux 🆕 — validés par la liste du dépôt, 
   const saved = validatedList(); setValidated([]); assert.ok(isNewText(t)); applyAll({ [VALID_KEY]: saved }); assert.equal(isNewText(t), false, 'validation gardée en base et rechargée');
   setValidated([]);
 });
+
+// 28/11 : tutoriel et explications modifiables dans l'éditeur
+test('les textes de tutoriel (AIDE et conseils) sont dans le registre et modifiables', async () => {
+  const { AIDE } = await import('../src/data/aide.js');
+  const e = registry().find(x => x.key === 'txt.AIDE.plantTip'); assert.ok(e, 'AIDE.plantTip dans le registre');
+  assert.equal(e.group, 'Tutoriel et explications');
+  const old = AIDE.plantTip; applyText('txt.AIDE.plantTip', 'Nouveau texte de test'); assert.equal(AIDE.plantTip, 'Nouveau texte de test'); applyText('txt.AIDE.plantTip', old);
+  assert.ok(registry().some(x => x.key === 'txt.NIGHT_TIP' && x.group === 'Tutoriel et explications'));
+});
