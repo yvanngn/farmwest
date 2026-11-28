@@ -11,5 +11,9 @@
     "simulate": "node tools/simulate.mjs",
     "carte": "node tools/world-map.mjs && python3 tools/world-map.py",
     "equilibrage": "node tools/equilibrage.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "ws": "^8.23.1"
   }
 }
