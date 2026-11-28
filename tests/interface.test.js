@@ -13,7 +13,7 @@ test('26/11 : menu en 4 rubriques — rien de perdu (tous les anciens onglets et
   assert.equal(new Set(all).size, all.length, 'pas de doublon'); assert.deepEqual(GROUPS.map(G => G.id), ['sac', 'fab', 'carnet', 'partie']);
   assert.equal(groupOf('histoire'), 'carnet'); assert.equal(groupOf('forge'), 'fab');
   const S = { game: { mode: 'solo' }, pxp: 0, inv: {}, tools: {} };
-  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['carte', 'reglages'], 'solo : pas de Joueurs');
+  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['carte', 'textes', 'reglages'], 'solo : pas de Joueurs');
   assert.ok(!tabShown(S, 'poissons') && tabShown({ ...S, tools: { rod: 1 } }, 'poissons'));
 });
 test('26/11 : à l’écran, seulement ☰, ⭐ et 🎒 (carte et recettes passent dans le menu)', () => {
