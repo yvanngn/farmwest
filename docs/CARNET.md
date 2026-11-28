@@ -299,3 +299,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 : v0.3.25 — correctif v0.3.24 : le code du défilement avait été inséré dans l'écran de connexion de l'éditeur (variable inconnue → erreur). Copie remplacée par `dist/common.js` du dépôt yvanngn/common, où la correction est maintenant dans la source (client/editeur.mjs).
 
 - 28/11 : v0.3.26 — menu ☰ → Partie → « ✏️ Textes » ouvre l'éditeur des textes directement, sans mode god (seul le mot de passe de l'éditeur est demandé). Le bouton « ✏️ Textes » des Réglages (mode god) reste.
+
+- 28/11 : v0.3.28 — éditeur des textes : valider une ligne validait tout le bloc quand le texte venait d'être modifié (brouillon enregistré puis tous les index remis à null). Corrigé dans yvanngn/common (client/editeur.mjs), dist recopié.
