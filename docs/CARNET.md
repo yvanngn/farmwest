@@ -295,3 +295,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 : v0.3.23 — application installée : on ne rappelle plus requestFullscreen (le navigateur affichait « pour quitter le plein écran » à chaque lancement) ; seule l'orientation est verrouillée (`isInstalled` dans src/ui/screen.js, tests/screen.test.js). Dans un onglet de navigateur, le message reste (imposé par le navigateur).
 
 - 28/11 : v0.3.24 — éditeur des textes (src/vendor/common.js) : la colonne de gauche garde sa position quand on ouvre une salle ou un texte (avant : retour en haut). Correction faite dans la copie du jeu ; **à reporter dans la source commune (common/client) sinon la prochaine génération l'efface**.
+
+- 28/11 : v0.3.25 — correctif v0.3.24 : le code du défilement avait été inséré dans l'écran de connexion de l'éditeur (variable inconnue → erreur). Copie remplacée par `dist/common.js` du dépôt yvanngn/common, où la correction est maintenant dans la source (client/editeur.mjs).

@@ -318,7 +318,6 @@ function ouvrirEditeur({ jeu, registre, modifs, appliquer, base = "/atelier/api"
     boite.querySelector("#atPwd").onkeydown = (e) => {
       if (e.key === "Enter") entrer();
     };
-    { const g1 = boite.querySelector("#atGauche"); if (g1) g1.scrollTop = haut; boite.scrollTop = hautBoite; }
     boite.querySelector("#atX").onclick = fermer;
     boite.querySelector("#atPwd").focus();
   }
@@ -420,6 +419,7 @@ function ouvrirEditeur({ jeu, registre, modifs, appliquer, base = "/atelier/api"
         <div id="atGauche" style="display:grid;gap:8px;align-content:start;max-height:calc(100vh - 230px);min-height:200px;overflow:auto;padding-right:4px">${colonneGauche()}</div>
         <div style="border:1px solid #2a2433;border-radius:8px;padding:12px;position:sticky;top:0">${droite}</div>
       </div>`;
+    { const g1 = boite.querySelector("#atGauche"); if (g1) g1.scrollTop = haut; boite.scrollTop = hautBoite; }
     boite.querySelector("#atX").onclick = fermer;
     boite.querySelector("#atVueNouv").onclick = () => {
       vue = vue === "nouveaux" ? "textes" : "nouveaux";
