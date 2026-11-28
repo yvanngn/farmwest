@@ -44,6 +44,9 @@ await B.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector
 const sa = await A.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, peer:s.peer, G:!!s.G, money:window.__g.S.money}})()`), sb = await B.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, peer:s.peer, G:!!s.G, money:window.__g.S.money}})()`);
 check(sa.mode === 'host' && sb.mode === 'guest' && sa.G && sb.G && sa.peer === 'uB' && sb.peer === 'uA', 'les deux joueurs sont mis en relation (hôte et 2e joueur)');
 check(sa.money === 48 && sb.money === 48, 'chacun a payé 2 $');
+// 28/11 : les bots peuvent marquer 2 buts en quelques secondes et finir le match avant les vérifications (vu dans l'Action) :
+// chez l'hôte, le score reste à 0-0 tant que le test ne passe pas à la fin du match (window.__fin).
+await A.ev(`(()=>{ window.__fin=0; clearInterval(window.__score0); window.__score0=setInterval(()=>{ const G=(window.__arcade.st()||{}).G; if (!window.__fin && G && !G.over) G.score=[0,0]; }, 10); })()`);
 { const t0 = await A.ev(`window.__arcade.st().G.t`); await sleep(1000); check(await A.ev(`window.__arcade.st().G.t`) > t0 + .5, 'le match avance chez l’hôte'); }
 // B pousse « vers le haut » de son écran pendant 1,5 s → chez A, le rouge n°3 descend
 const yA0 = await A.ev(`window.__arcade.st().G.bs[3].y`);
@@ -51,26 +54,40 @@ await B.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowUp', code: 
 const yA1 = await A.ev(`window.__arcade.st().G.bs[3].y`), yB1 = await B.ev(`window.__arcade.st().G.bs[3].y`);
 check(yA1 > yA0 + .5, 'les gestes du 2e joueur le font avancer chez l’hôte (vers le bas du terrain : son « haut »)');
 check(Math.abs(yB1 - yA1) < .8, 'chez le 2e joueur, sa position suit celle de l’hôte');
-// B tire : chez A, un tir rouge apparaît
-const shotsBefore = await A.ev(`window.__arcade.st().G.shots.filter(s=>s.team===1&&s.from===3).length`);
-// 26/11 : visée en glissant — le 2e joueur glisse vers la DROITE de son écran (retourné) : chez l'hôte, le tir part vers la gauche
-await B.ev(`(()=>{const b=document.querySelector('#arcAtk'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o=(t,dx)=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:7,clientX:x+dx,clientY:y}));
-  o('pointerdown',0); o('pointermove',30); o('pointermove',60); o('pointerup',60);})()`);
-let seen = null; for (let k = 0; k < 25 && !seen; k++) { seen = await A.ev(`(()=>{const s=window.__arcade.st().G.shots.find(s=>s.from===3); return s ? {vx:s.vx, vy:s.vy} : null})()`); await sleep(40); }
+// B tire : chez A, un tir rouge apparaît.
+// 28/11 (test consolidé) : le tir était parfois refusé par le jeu, pas perdu par le réseau — après 1,5 s de course, le rouge n°3
+// pouvait tenir le ballon (le bouton fait alors une passe), être sonné, KO, en recharge, ou un bot venait de marquer (pause après le but) ; et un tir qui touche vite
+// disparaissait avant d'être lu (adversaire collé au tireur). Désormais : (1) chez l'hôte, le tireur est remis libre, au centre, adversaires écartés un instant, (2) les tirs sont
+// relus dans la page toutes les 4 ms (un tir vit au moins plusieurs images), (3) le geste est refait jusqu'à 3 fois si rien n'est parti.
+const SWIPE = `(()=>{const b=document.querySelector('#arcAtk'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o=(t,dx)=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:7,clientX:x+dx,clientY:y}));
+  o('pointerdown',0); o('pointermove',30); o('pointermove',60); o('pointerup',60);})()`;
+const FREE = id => `(()=>{const G=window.__arcade.st().G, b=G.bs[${id}]; if (G.pause>0) { G.pause=0; } for (const o of G.bs) if (o.team!==b.team) o.ko=1.5; b.x=7.5; b.y=12.5; b.ko=0; b.st=0; b.cd=0; if (G.ball.holder===${id}) G.ball.holder=null;
+  window.__shot=null; clearInterval(window.__spy);   // G.shots est remplacé à chaque image : on le relit souvent, dans la page
+  window.__spy=setInterval(()=>{const s=(window.__arcade.st().G||{shots:[]}).shots.find(s=>s.from===${id}); if (s && s.vx!==undefined) { window.__shot={vx:s.vx, vy:s.vy}; clearInterval(window.__spy); }}, 4);
+  return true})()`;
+async function tirVu(P, id, geste) {   // remet le tireur libre, fait le geste (jusqu'à 3 fois), renvoie la vitesse du tir vu chez l'hôte
+  for (let essai = 0; essai < 3; essai++) {
+    await A.ev(FREE(id)); await sleep(120); await P.ev(geste);
+    for (let k = 0; k < 40; k++) { const s = await A.ev(`window.__shot`); if (s) return s; await sleep(50); }
+    console.log('  (tir du n°' + id + ', essai ' + (essai + 1) + ' : rien n’est parti, on recommence)', await A.ev(`(()=>{const G=window.__arcade.st().G; if(!G) return 'pas de match'; const b=G.bs[${id}]; return JSON.stringify({over:G.over,pause:G.pause,t:G.t,score:G.score,human:b.human,holder:G.ball.holder,ch:b.ch,cd:b.cd,ko:b.ko})})()`));
+  }
+  return null;
+}
+const seen = await tirVu(B, 3, SWIPE);
 check(!!seen, 'le tir du 2e joueur part chez l’hôte');
 check(seen && seen.vx < -5 && Math.abs(seen.vy) < 2, 'il part dans la direction visée en glissant (vers la gauche du terrain, vu de l’hôte)');
 await sleep(700);
-await A.ev(`(()=>{const b=document.querySelector('#arcAtk'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o=(t,dx,dy)=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:8,clientX:x+dx,clientY:y+dy}));
+const mine = await tirVu(A, 0, `(()=>{const b=document.querySelector('#arcAtk'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o=(t,dx,dy)=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:8,clientX:x+dx,clientY:y+dy}));
   o('pointerdown',0,0); o('pointermove',40,-40); o('pointerup',40,-40);})()`);
-let mine = null; for (let k = 0; k < 25 && !mine; k++) { mine = await A.ev(`(()=>{const s=window.__arcade.st().G.shots.find(s=>s.from===0); return s ? {vx:s.vx, vy:s.vy} : null})()`); await sleep(40); }
 check(mine && mine.vx > 3 && mine.vy < -3, 'l’hôte vise lui aussi en glissant (en haut à droite)');
 // fin : A marque deux fois
-await A.ev(`(()=>{const G=window.__arcade.st().G; G.score=[1,0]; G.pause=0; G.ball.holder=null; G.ball.x=7.5; G.ball.y=.05; G.ball.vx=0; G.ball.vy=0;})()`); await sleep(1200);
+await A.ev(`(()=>{window.__fin=1; const G=window.__arcade.st().G; G.score=[1,0]; G.pause=0; G.ball.holder=null; G.ball.x=7.5; G.ball.y=.05; G.ball.vx=0; G.ball.vy=0;})()`); await sleep(1200);
 { const oa = await A.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`), ob = await B.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`); check(oa === 'win' && ob === 'lose', 'la fin est vue du bon côté (hôte gagne, 2e joueur perd)'); }
 await sleep(3500);
 check(await A.ev(`window.__g.S.money`) === 52 && await B.ev(`window.__g.S.money`) === 48, 'le gagnant reçoit 4 $');
 await A.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(1500); await B.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(3000);
 check(await A.ev(`window.__arcade.st().mode`) === 'host', 'un 2e match se lance');
+await A.ev(`window.__fin=0`);   // 2e match : score gelé à 0-0 lui aussi
 await B.ev(`document.querySelector('#arcQuit').click()`); await sleep(1500);
 { const s = await A.ev(`(()=>{const s=window.__arcade.st(); return {G:!!s.G, bot:s.G && !s.G.bs[3].human2, t:s.G && s.G.t}})()`); await sleep(800); const t2 = await A.ev(`window.__arcade.st().G && window.__arcade.st().G.t`); check(s.G && s.bot && t2 > s.t, 'le 2e joueur quitte : un bot le remplace, le match continue'); }
 // 27/11 (soir) : défi au Farm Ball depuis les émojis : A défie B, B accepte, duel à deux
