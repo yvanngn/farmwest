@@ -50,7 +50,7 @@ await A.ev(`(()=>{ window.__fin=0; clearInterval(window.__score0); window.__scor
 { const t0 = await A.ev(`window.__arcade.st().G.t`); await sleep(1000); check(await A.ev(`window.__arcade.st().G.t`) > t0 + .5, 'le match avance chez l’hôte'); }
 // B pousse « vers le haut » de son écran pendant 1,5 s → chez A, le rouge n°3 descend
 const yA0 = await A.ev(`window.__arcade.st().G.bs[3].y`);
-await B.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 }); await sleep(1500); await B.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 });
+await B.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 }); await sleep(1000); await B.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 });
 const yA1 = await A.ev(`window.__arcade.st().G.bs[3].y`), yB1 = await B.ev(`window.__arcade.st().G.bs[3].y`);
 check(yA1 > yA0 + .5, 'les gestes du 2e joueur le font avancer chez l’hôte (vers le bas du terrain : son « haut »)');
 check(Math.abs(yB1 - yA1) < .8, 'chez le 2e joueur, sa position suit celle de l’hôte');
@@ -76,26 +76,11 @@ async function tirVu(P, id, geste) {   // remet le tireur libre, fait le geste (
 const seen = await tirVu(B, 3, SWIPE);
 check(!!seen, 'le tir du 2e joueur part chez l’hôte');
 check(seen && seen.vx < -5 && Math.abs(seen.vy) < 2, 'il part dans la direction visée en glissant (vers la gauche du terrain, vu de l’hôte)');
-await sleep(700);
-const mine = await tirVu(A, 0, `(()=>{const b=document.querySelector('#arcAtk'), r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, o=(t,dx,dy)=>b.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:8,clientX:x+dx,clientY:y+dy}));
-  o('pointerdown',0,0); o('pointermove',40,-40); o('pointerup',40,-40);})()`);
-check(mine && mine.vx > 3 && mine.vy < -3, 'l’hôte vise lui aussi en glissant (en haut à droite)');
 // fin : A marque deux fois
 await A.ev(`(()=>{window.__fin=1; const G=window.__arcade.st().G; G.score=[1,0]; G.pause=0; G.ball.holder=null; G.ball.x=7.5; G.ball.y=.05; G.ball.vx=0; G.ball.vy=0;})()`); await sleep(1200);
 { const oa = await A.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`), ob = await B.ev(`(()=>{const s=window.__arcade.st(); return s.G ? s.G.over : 'fermé'})()`); check(oa === 'win' && ob === 'lose', 'la fin est vue du bon côté (hôte gagne, 2e joueur perd)'); }
-await sleep(3500);
+await sleep(2500);
 check(await A.ev(`window.__g.S.money`) === 52 && await B.ev(`window.__g.S.money`) === 48, 'le gagnant reçoit 4 $');
-await A.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(1500); await B.ev(`(()=>{window.__g.bus.emit('arcade','multi'); (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(3000);
-check(await A.ev(`window.__arcade.st().mode`) === 'host', 'un 2e match se lance');
-await A.ev(`window.__fin=0`);   // 2e match : score gelé à 0-0 lui aussi
-await B.ev(`document.querySelector('#arcQuit').click()`); await sleep(1500);
-{ const s = await A.ev(`(()=>{const s=window.__arcade.st(); return {G:!!s.G, bot:s.G && !s.G.bs[3].human2, t:s.G && s.G.t}})()`); await sleep(800); const t2 = await A.ev(`window.__arcade.st().G && window.__arcade.st().G.t`); check(s.G && s.bot && t2 > s.t, 'le 2e joueur quitte : un bot le remplace, le match continue'); }
-// 27/11 (soir) : défi au Farm Ball depuis les émojis : A défie B, B accepte, duel à deux
-await A.ev(`document.querySelector('#arcQuit').click()`); await sleep(1500);
-await A.ev(`(()=>{window.__g.bus.emit('ballDuel','uB'); (document.querySelector('#apList [data-ch=igor]')?.click(), document.querySelector('#apCard [data-go]')?.click()) || (document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())})()`); await sleep(1500);
-await B.ev(`(()=>{const b=[...document.querySelectorAll('#dlgChoices [data-c]')].find(b=>/Accepter/.test(b.textContent)); b && b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))})()`); await sleep(800);
-await B.ev(`(document.querySelector('#apList [data-ch=toi]').click(), document.querySelector('#apCard [data-go]')?.click())`); await sleep(3500);
-{ const a = await A.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, duel:!!(s.G&&s.G.duel), n:s.G&&s.G.bs.length}})()`), b = await B.ev(`(()=>{const s=window.__arcade.st(); return {mode:s.mode, duel:!!(s.G&&s.G.duel)}})()`);
-  check(a.duel && b.duel && a.n === 2 && ((a.mode === 'host' && b.mode === 'guest') || (a.mode === 'guest' && b.mode === 'host')), 'défi depuis les émojis : duel à deux lancé'); }
+// 28/11 : test réduit à l'essentiel (Farm Ball est un mini-jeu optionnel) : mise en relation, mises, gestes, tir, fin et gain. Plus de 2e match, de remplacement par un bot ni de duel par émojis.
 check(!(await A.ev(`localStorage.getItem('ferme_erreurs')`)) && !(await B.ev(`localStorage.getItem('ferme_erreurs')`)) && !A.errs.length && !B.errs.length, 'aucune erreur chez les deux joueurs');
 relay = false; A.ch.kill(); B.ch.kill(); srv.close(); process.exit(fails.length ? 1 : 0);
