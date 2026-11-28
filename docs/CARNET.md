@@ -289,3 +289,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 : locomotive dessinée d'une seule pièce (tender+loco, fumée recalée) ; bouton accélérer = ⏩ seul ; au doigt le héros ne marche plus en touchant l'écran avant le joystick (`g.joyMode` dès le 1er toucher) ; indice « prends le marteau » retiré du panneau de réparation ; nouveau groupe de textes « Tutoriel et explications » (`src/data/aide.js` + conseils nuit/vente/baies) : 🆕 à valider.
 
 - 28/11 : vagabond, pose debout de profil : la 5e colonne copiait la 4e case de marche (œil caché, tête qui semblait à l'envers) ; maintenant tête et buste de la 1re case + jambes réunies de la 4e (`tools/hv-debout.py`, image et masque des cheveux).
+
+- 28/11 : v0.3.22 — l'éditeur des textes ne s'ouvrait plus (window.COMMON absent) : le script src/vendor/common.js n'était que dans index.html, et build-index.mjs le régénérait sans lui. Il est maintenant dans play.html (source), avec un test.

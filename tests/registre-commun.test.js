@@ -25,3 +25,11 @@ test('une modification du service commun est réappliquée puis retirée', () =>
   appliquerModifs({ [e.key]: null });
   assert.equal(e.get(), origine);
 });
+
+test('la page charge le moteur commun (window.COMMON) avant main.js, dans play.html et index.html', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['play.html', 'index.html']) {
+    const h = readFileSync(new URL('../' + f, import.meta.url), 'utf8'), a = h.indexOf('src/vendor/common.js'), b = h.indexOf('src/main.js');
+    assert.ok(a > 0 && a < b, f + ' : common.js avant main.js');
+  }
+});
