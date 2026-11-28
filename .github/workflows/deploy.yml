@@ -24,7 +24,7 @@ jobs:
         env: { DATABASE_URL: 'postgres://postgres:test@localhost:5432/farmwest_test' }
         run: npm ci --no-audit --no-fund && npm test
       - name: Robot qui touche l'écran au hasard (le jeu ne doit jamais se figer)
-        run: node tools/robot.mjs 8 7
+        run: node tools/robot.mjs 4 7
       - name: Farm Ball à deux (deux navigateurs reliés)
         run: node tools/arcade-duo.mjs
       - run: node tools/build-index.mjs

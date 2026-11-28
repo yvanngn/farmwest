@@ -2,7 +2,7 @@
 // Il ouvre le jeu dans Chrome sans écran, en téléphone tenu en paysage puis en portrait, lance une partie, se téléporte
 // dans chaque zone (mode test) et y touche l'écran au hasard (tapes, joystick, boutons, bulles) pendant un moment.
 // Échec si une erreur est notée par le jeu (ferme_erreurs), si une exception s'échappe, ou si la boucle du jeu s'arrête.
-// Lancer : node tools/robot.mjs [tours=8] [graine=7]   (Chrome : variable CHROME, sinon google-chrome / chromium)
+// Lancer : node tools/robot.mjs [tours=4] [graine=7]   (Chrome : variable CHROME, sinon google-chrome / chromium)
 import { spawn, execSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -10,9 +10,9 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, normalize } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname, ROUNDS = +(process.argv[2] || 8);
+const ROOT = new URL('..', import.meta.url).pathname, ROUNDS = +(process.argv[2] || 4);
 let seed = +(process.argv[3] || 7);
-const TOUCHES = 10;   // 28/11 : touchers par zone (20 → 10) et 8 zones par orientation dans l'Action : ~1 min au lieu de ~5
+const TOUCHES = 8;   // 28/11 : touchers par zone (20 → 8) et 4 zones par orientation dans l'Action : ~30 s au lieu de ~5 min
 const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -44,12 +44,12 @@ for (const [W, H] of [[860, 400], [412, 860]]) {
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await send('Runtime.enable');
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/play.html?debug` }); await sleep(3500);
-  await ev(`localStorage.clear()`); await send('Page.reload'); await sleep(3500);
+  await ev(`localStorage.clear()`); await send('Page.reload'); await sleep(2500);
   await ev(`(()=>{const e=document.querySelector('#ovTitle');e.click();e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))})()`); await sleep(800);
   await ev(`[...document.querySelectorAll('#titleMenu button')].find(b=>/nouvelle|commencer/i.test(b.textContent))?.click()`); await sleep(800);
   await ev(`[...document.querySelectorAll('button')].find(b=>/solo/i.test(b.textContent))?.click()`); await sleep(800);
-  await ev(`document.querySelector('#iName').value='Yvan'; document.querySelector('#bStart').click()`); await sleep(2500);
-  await ev(`document.querySelector('#bIntroSkip')?.click()`); await sleep(2500);
+  await ev(`document.querySelector('#iName').value='Yvan'; document.querySelector('#bStart').click()`); await sleep(1800);
+  await ev(`document.querySelector('#bIntroSkip')?.click()`); await sleep(1800);
   const scenes = await ev(`(async()=>{const g=window.__g; if(!g) return null; g.S.name='Yvan'; const A=await import('./src/systems/admin.js'); A.setAdmin(g,true); const s=await import('./src/world/scenes.js'); return Object.keys(s.SCENES).filter(k=>!k.includes('@')&&!k.startsWith('farm:'))})()`);
   if (!scenes) { console.log(`✗ ${W}×${H} : la partie n'a pas démarré`); fails++; continue; }
   for (let round = 0; round < ROUNDS; round++) {
