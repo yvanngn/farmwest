@@ -19,7 +19,7 @@ export function defaultState() {
     plots: {}, objs: null,
     animals: [],
     built: { coop: false, pigsty: false, kennel: false, barn: false },
-    social: {}, savedAt: 0,
+    social: {}, savedAt: 0, rev: 0, base: 0,
     scene: 'gare', invSlots: CFG.INV_SLOTS, stackLvl: 0, rockQueue: [],
     village: { done: [], progress: 0 }, festival: null, caravan: { tokens: 0, unlocked: [] },
     skills: { mining: { xp: 0 } }, jobs: {},   // métiers { forgeron: { xp } … }

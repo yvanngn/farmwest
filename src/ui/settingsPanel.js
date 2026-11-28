@@ -34,6 +34,7 @@ function setAutoTools(g, v) { try { localStorage.setItem(AUTO_KEY, v ? '1' : '0'
 function setEco(v) { try { localStorage.setItem(ECO_KEY, v ? '1' : '0'); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 function setZoom(v) { try { localStorage.setItem(ZOOM_KEY, v); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 import { versionLabel } from '../version.js';
+import { localKey } from '../net/save.js';
 export function createSettingsPanel(audio, g) {
   const body = $('#setBody');
   function render() {
@@ -54,6 +55,7 @@ export function createSettingsPanel(audio, g) {
         <div class="row"><span>🔋 Économie d'énergie</span><button data-eco="1" class="${getEco() ? 'on' : ''}">Oui</button><button data-eco="0" class="${getEco() ? '' : 'on'}">Non</button></div>
         <div class="row"><span>🔍 Zoom</span>${Object.entries(ZOOMS).map(([k, v]) => `<button data-zoom="${k}" class="${getZoom() === +k ? 'on' : ''}">${v}</button>`).join('')}</div>
         <small>${AIDE.orientNote}</small></div>
+      ${(() => { try { return g.S.game && localStorage.getItem(localKey(g.S.game.id) + ':conflit') ? `<div class="ecran"><b>📥 Version de secours</b><div class="row"><span>Une autre version de ta partie a été mise de côté (jouée hors ligne ici et ailleurs).</span><button data-conflit="1">Récupérer</button></div></div>` : ''; } catch { return ''; } })()}
       <div class="ecran"><b>🛠️ Mode god</b>
         <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-restart="1">🔄 Recommencer ma partie</button><button data-admin="0">Désactiver</button>'
           : '<input id="admCode" type="password" placeholder="Mot magique" autocomplete="off" style="width:9em"><button data-admin="1">Activer</button>'}</div></div>`;
@@ -77,6 +79,7 @@ export function createSettingsPanel(audio, g) {
     if (d.eco != null) { setEco(d.eco === '1'); audio.play('ui'); render(); return; }
     if (d.fs === '1') { toast(await goFullscreen()); render(); return; }
     if (d.fs === '0') { exitFullscreen(); setTimeout(render, 200); return; }
+    if (d.conflit) { if (confirm('Récupérer l’autre version de ta partie ? La version actuelle sera mise de côté à sa place.')) { $('#ovSet').classList.remove('on'); g.bus.emit('restoreConflit'); } return; }
     if (d.restart) { if (confirm('Recommencer entièrement ta partie avec ce compte ? Toute ta progression sera perdue.')) { $('#ovSet').classList.remove('on'); g.bus.emit('restartGame'); } return; }   // 28/11
     if (d.texts) { $('#ovSet').classList.remove('on'); g.bus.emit('open', 'texts'); return; }   // 27/11 (soir)
     if (d.admin) {

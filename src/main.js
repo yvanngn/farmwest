@@ -9,7 +9,7 @@ import { setFarmLot } from './world/map.js';
 import { fireAt } from './systems/cooking.js';
 import { COOK } from './data/recipes.js';
 import { journalHook } from './systems/journal.js';
-import { defaultState } from './core/state.js';
+import { defaultState, migrate } from './core/state.js';
 import { genObjects } from './world/map.js';
 import { createRenderer } from './render/renderer.js';
 import { preloadSheets } from './render/sprites.js';
@@ -233,12 +233,14 @@ async function startPicked0(name) {
       if (mine.length) { toast(`👋 Bon retour, ${name} ! Ta partie est retrouvée.`); games = mergeGames(games, mine); return continueGame(mine[0]); }
     }
   }
+  if (p.kind !== 'solo' && !(net.sb && net.uid)) { toast('📴 Hors ligne : seule la partie solo est disponible.'); return; }   // 28/11
   try {
     if (p.kind === 'solo') gm = net.sb && net.uid ? await createOnlineGame(net.sb, 'solo', name).catch(() => localGame()) : localGame();
     else if (p.kind === 'create') gm = await createOnlineGame(net.sb, 'multi', name);
     else gm = await joinOnlineGame(net.sb, p.code, name);
   } catch (err) { toast('⚠️ ' + err.message); return; }
   gm.name = name;
+  if (gm.offline) toast('📴 Mode hors ligne : seule la partie solo est disponible ; elle est enregistrée sur cet appareil et sera synchronisée à ta prochaine connexion.');
   openGame(gm);
   const old = p.kind === 'join' ? await saver.load() : null;   // déjà membre de cette partie : on reprend sa ferme
   if (old) { g.S = old; g.S.name = name; }
@@ -251,13 +253,35 @@ function openGame(gm) {
   game = gm;
   const adapters = store ? [localAdapter(store, localKey(gm.id))] : [];
   if (net.sb && net.uid && !gm.offline) adapters.push(serverAdapter(net.sb, gm.id));
-  saver = createSaveManager({ adapters, getState: () => g.S, canSave: () => started });
+  // 28/11 : en cas de conflit (jouée hors ligne ici et ailleurs), la version non retenue est mise de côté, jamais supprimée
+  const backup = (S, meta) => { try { store.setItem(localKey(gm.id) + ':conflit', JSON.stringify({ ...meta, S })); } catch { /* stockage plein : tant pis pour la copie de secours */ } };
+  saver = createSaveManager({ adapters, getState: () => g.S, canSave: () => started, backup: store ? backup : null });
   if (store) { unburyGame(store, gm.id); games = mergeGames(upsertIndex(store, gm), games); }   // (une partie rejointe de nouveau réapparaît)
 }
 async function continueGame(gm) {
+  // 28/11 (mode hors ligne) : on regarde UNE fois, au lancement de la partie, si le réseau est là. Sans réseau : solo seulement,
+  // sauvegarde sur l'appareil, synchronisée à la prochaine connexion (voir choisirSauvegarde dans src/net/save.js).
+  if (!(net.sb && net.uid)) { try { net = await initServer(); } catch { /* reste hors ligne */ } }
+  const enLigne = !!(net.sb && net.uid);
+  if (gm.mode === 'multi' && !enLigne) { toast('📴 Hors ligne : seules les parties solo sont jouables. Reviens quand le réseau est revenu.'); return; }
   openGame(gm);
-  const s = await saver.load();
+  let s = await saver.load();
   if (!s) { toast('⚠️ Sauvegarde introuvable pour cette partie.'); return; }
+  if (gm.offline && gm.mode === 'solo' && enLigne && store) {   // partie née hors ligne : on l'envoie au serveur comme nouvelle partie (rien n'est écrasé ni supprimé avant que l'envoi ait réussi)
+    try {
+      if (!(await myOnlineGames(net.sb)).some(x => x.mode === 'solo' && x.at > 0)) {
+        const gm2 = await createOnlineGame(net.sb, 'solo', s.name); gm2.name = s.name;
+        const S2 = { ...s, rev: (s.rev || 0) + 1, game: { id: gm2.id, code: gm2.code || null, mode: 'solo' } };
+        if (await serverAdapter(net.sb, gm2.id).write(S2)) {
+          S2.base = S2.rev; store.setItem(localKey(gm2.id), JSON.stringify(S2));
+          store.removeItem(localKey(gm.id)); removeFromIndex(store, gm.id);
+          gm = gm2; s = S2; openGame(gm); toast('☁️ Ta partie jouée hors ligne est synchronisée.');
+        }
+      } else toast('📴 Ta partie hors ligne reste sur cet appareil (tu as déjà une partie solo en ligne).');
+    } catch { /* on réessaiera au prochain lancement */ }
+  }
+  if (!enLigne && !gm.offline) toast('📴 Mode hors ligne : seule ta partie solo est jouable ; elle sera synchronisée à ta prochaine connexion.');
+  if (saver.conflict) toast('⚠️ Ta partie a été jouée hors ligne ici et ailleurs : la plus récente est gardée, l’autre est mise de côté (⚙ Réglages → version de secours).');
   title.close(); custom.close();
   g.S = s; if (!g.S.objs) g.S.objs = genObjects(g.S.treeSeed || 12345);
   for (const k in g.S.objs) { const [x, y] = k.split(',').map(Number); if ((isPath(x, y) || nearFarmExit(x, y)) && g.S.objs[k].t !== 'bigtree') delete g.S.objs[k]; }   // 20/11 : nouvelles sorties au milieu de la ferme
@@ -270,6 +294,14 @@ g.bus.on('restartGame', async () => {
   const o = g.S, S = defaultState();
   S.look = o.look; S.name = o.name; S.game = o.game; S.farmLot = o.farmLot; S.treeSeed = (Math.random() * 1e9) | 0; S.objs = genObjects(S.treeSeed);
   g.S = S; await doSave(false); location.reload();
+});
+// 28/11 : récupérer la version mise de côté après un conflit (l'actuelle prend sa place dans la copie de secours : rien n'est perdu)
+g.bus.on('restoreConflit', async () => {
+  if (!started || !store || !game) return;
+  const k = localKey(game.id) + ':conflit'; let b = null; try { b = JSON.parse(store.getItem(k)); } catch { /* rien */ }
+  if (!b || !b.S) return;
+  const cur = g.S; try { store.setItem(k, JSON.stringify({ from: 'actuelle', at: Date.now(), S: cur })); } catch { /* rien */ }
+  g.S = migrate(b.S); g.S.rev = Math.max(cur.rev || 0, b.S.rev || 0); g.S.game = cur.game; await doSave(false); location.reload();
 });
 async function deleteGame(gm) {   // lot 8 : solo ou à plusieurs (validation dans la fenêtre des parties)
   try { store && store.removeItem(localKey(gm.id)); } catch { /* rien */ }

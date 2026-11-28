@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createSaveManager, localAdapter } from '../src/net/save.js';
+import { createSaveManager, localAdapter, choisirSauvegarde } from '../src/net/save.js';
 import { defaultState, migrate } from '../src/core/state.js';
 
 function memoryStorage() { const m = {}; return { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }; }
@@ -147,4 +147,38 @@ test('25/11 : émojis et chat — bouton près d’un autre joueur (multi), mess
   assert.ok(nearPlayer(g)); g.others.a.x = 30; assert.ok(!nearPlayer(g), 'trop loin'); g.others.a.x = 12; g.S.game.mode = 'solo'; assert.ok(!nearPlayer(g), 'solo : jamais');
   assert.equal(cleanChat('  salut   toi  '), 'salut toi'); assert.equal(cleanChat('x'.repeat(200)).length, CHAT_MAX);
   const o = {}; setBubble(o, '👋', 1000); assert.deepEqual(o.bubble, { t: '👋', until: 1000 + BUBBLE_MS });
+});
+
+// ---- 28/11 : mode hors ligne, synchronisation sans perte ni aller-retour ----
+const st = (money, rev, base, savedAt) => ({ ...defaultState(), money, rev, base, savedAt });
+test('hors ligne : la copie locale qui a avancé gagne si le serveur n’a pas bougé (même avec une horloge fausse)', () => {
+  const r = choisirSauvegarde(st(5, 9, 4, 100), st(1, 4, 4, 999));
+  assert.equal(r.winner.money, 5); assert.equal(r.conflit, false);
+});
+test('un autre appareil a avancé, la locale n’a rien de plus : le serveur gagne', () => {
+  const r = choisirSauvegarde(st(1, 4, 4, 999), st(7, 6, 4, 100));
+  assert.equal(r.winner.money, 7); assert.equal(r.conflit, false);
+});
+test('les deux ont avancé : conflit, la plus récente reste, l’autre est mise de côté (jamais perdue)', async () => {
+  const L = st(5, 9, 4, 200), C = st(7, 6, 4, 100), mis = [];
+  const mgr = createSaveManager({ adapters: [fake('local', L), fake('cloud', C)], getState: () => null, backup: (S, meta) => mis.push([S.money, meta.from]) });
+  const S = await mgr.load();
+  assert.equal(S.money, 5); assert.deepEqual(mgr.conflict, { kept: 'local' }); assert.deepEqual(mis, [[7, 'cloud']]);
+  const r = choisirSauvegarde(st(5, 9, 4, 100), st(7, 6, 4, 200));
+  assert.equal(r.winner.money, 7); assert.equal(r.conflit, true);
+});
+test('anciennes sauvegardes sans numéro : la plus récente gagne, sans conflit', () => {
+  const r = choisirSauvegarde({ money: 1, savedAt: 10 }, { money: 2, savedAt: 20 });
+  assert.equal(r.winner.money, 2); assert.equal(r.conflit, false);
+});
+test('synchro : après une sauvegarde réussie au serveur, base = rev ; échec serveur : base inchangée', async () => {
+  const S = defaultState(); const loc = fake('local', null), cl = fake('cloud', null);
+  const mgr = createSaveManager({ adapters: [loc, cl], getState: () => S, now: () => 1 });
+  await mgr.save(); assert.equal(S.rev, 1); assert.equal(S.base, 1); assert.equal(loc.data.base, 1);
+  const off = fake('cloud', null, false), mgr2 = createSaveManager({ adapters: [loc, off], getState: () => S, now: () => 2 });
+  await mgr2.save(); assert.equal(S.rev, 2); assert.equal(S.base, 1, 'hors ligne : la copie locale a avancé');
+  const back = await createSaveManager({ adapters: [loc, cl], getState: () => null }).load();
+  assert.equal(back.rev, 2);   // la locale (rev 2 > base 1) l’emporte sur le serveur resté à la rev 1
+  await createSaveManager({ adapters: [loc, cl], getState: () => back, now: () => 3 }).save();
+  assert.equal(cl.data.rev, 3); assert.equal(back.base, 3);   // envoyée au serveur : plus d’écart, pas d’aller-retour
 });
