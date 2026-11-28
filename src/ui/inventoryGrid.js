@@ -1,3 +1,4 @@
+import { AIDE } from '../data/aide.js';
 // Sac en cases (remplace la roue des objets) : on range à la main en faisant glisser une case sur une autre,
 // « Tri auto » range par type. Toucher une case : son nom et ses actions (prendre en main, utiliser, déployer).
 import { ITEMS } from '../data/items.js';
@@ -32,7 +33,7 @@ export function createInventoryGrid(g, audio) {
     const it = picked && ITEMS[picked];
     detail.innerHTML = it ? `<div><strong>${it.n}</strong><small>×${S.inv[picked] || 0} · ${it.p} $/u · ${SORT_CATS[catOf(picked)]}</small></div>
       <div class="inv-acts"><button data-a="hand">✋ En main</button>${it.eat ? '<button data-a="eat">😋 Manger</button>' : ''}${it.tent ? '<button data-a="tent" class="primaire">⛺ Déployer</button>' : ''}${picked === 'chest' || picked === 'campfire' || picked === 'chaudron' ? '<button data-a="place" class="primaire">📍 Poser</button>' : ''}</div>`
-      : '<small>Touche une case pour voir l’objet. Fais glisser une case sur une autre pour ranger.</small>';
+      : `<small>${AIDE.bagHint}</small>`;
   }
   detail.onclick = e => {
     const a = e.target.closest('button')?.dataset.a; if (!a || !picked) return;

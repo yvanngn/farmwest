@@ -18,7 +18,7 @@ export function createRepairPanel(g) {
     const R = REPAIRS[id], st = repairState(g.S, id);
     el.innerHTML = `<b>${done ? '✅ ' : '🔨 '}${(id === 'house' || id === 'grange') && isPlankPile(g.S) ? `Le tas de planches (${id === 'house' ? 'cabane' : 'grange'})` : R.n} ${done ? 'est réparée !' : ''}</b>`
       + rowsHTML(siteRows(needOf(g.S, id), st, g.S.inv), done)
-      + (done ? '' : ((g.S.tips && g.S.tips.hammer) ? '' : `<small>Prends le marteau 🔨 (roue des outils) et reste appuyé sur le bâtiment : il prend le bois et les pierres de ton sac.</small>`));
+      ;   // 28/11 : plus d'indice « prends le marteau » devant la cabane ou la grange
     el.classList.toggle('done', done); el.hidden = false;
   }
   function renderSite(site) { el.innerHTML = `<b>🔨 ${site.n}</b>` + rowsHTML(site.rows, false); el.classList.remove('done'); el.hidden = false; }

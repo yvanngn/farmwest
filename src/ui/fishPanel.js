@@ -1,3 +1,4 @@
+import { AIDE } from '../data/aide.js';
 // Combat de pêche (façon Stardew) : jauge verticale, zone verte qu'on fait monter en restant appuyé (clic, doigt, Espace),
 // le poisson qui bouge, et la barre de prise à droite.
 import { BAR } from '../systems/fishing.js';
@@ -5,7 +6,7 @@ import { BAR } from '../systems/fishing.js';
 export function createFishPanel(g, audio) {
   const el = document.createElement('div');
   el.id = 'fishFight'; el.hidden = true;
-  el.innerHTML = '<div class="ff-track"><i class="ff-bar"></i><b class="ff-fish">🐟</b></div><div class="ff-prog"><i></i></div><small>Reste appuyé pour monter</small>';
+  el.innerHTML = '<div class="ff-track"><i class="ff-bar"></i><b class="ff-fish">🐟</b></div><div class="ff-prog"><i></i></div><small>' + AIDE.fishHint + '</small>';
   document.body.appendChild(el);
   const bar = el.querySelector('.ff-bar'), fish = el.querySelector('.ff-fish'), prog = el.querySelector('.ff-prog i');
   let raf = 0;

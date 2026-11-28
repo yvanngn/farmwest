@@ -1,3 +1,4 @@
+import { AIDE } from '../data/aide.js';
 // Menu ⚙ : musique et bruitages réglés séparément (couper, volume, pourcentage), mémorisés.
 import { $ } from './dom.js';
 import { setVolume, toggle } from '../audio/settings.js';
@@ -52,7 +53,7 @@ export function createSettingsPanel(audio, g) {
         <div class="row"><span>🛠️ Outil choisi tout seul</span><button data-auto="1" class="${getAutoTools() ? 'on' : ''}">Oui</button><button data-auto="0" class="${getAutoTools() ? '' : 'on'}">Non</button></div>
         <div class="row"><span>🔋 Économie d'énergie</span><button data-eco="1" class="${getEco() ? 'on' : ''}">Oui</button><button data-eco="0" class="${getEco() ? '' : 'on'}">Non</button></div>
         <div class="row"><span>🔍 Zoom</span>${Object.entries(ZOOMS).map(([k, v]) => `<button data-zoom="${k}" class="${getZoom() === +k ? 'on' : ''}">${v}</button>`).join('')}</div>
-        <small>Le verrouillage de l'orientation marche en plein écran sur Android. Sur iPhone : Partager → « Sur l'écran d'accueil ».</small></div>
+        <small>${AIDE.orientNote}</small></div>
       <div class="ecran"><b>🛠️ Mode god</b>
         <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-restart="1">🔄 Recommencer ma partie</button><button data-admin="0">Désactiver</button>'
           : '<input id="admCode" type="password" placeholder="Mot magique" autocomplete="off" style="width:9em"><button data-admin="1">Activer</button>'}</div></div>`;

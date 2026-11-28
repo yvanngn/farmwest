@@ -1,4 +1,5 @@
 // Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter.
+import { AIDE } from '../data/aide.js';
 import { CROPS } from '../data/crops.js';
 import { bump } from './stats.js';
 import { ITEMS } from '../data/items.js';
@@ -29,7 +30,7 @@ export function till(g, x, y) {
   if (!useEnergy(g, 1)) return false;
   (S.tilled ||= {})[k] = 1;
   g.bus.emit('swing', 'shovel'); g.bus.emit('sfx', 'plant');
-  tip(g, 'till', '🟫 Carré labouré ! Continue de glisser le doigt pour tracer ton champ. Ensuite, quitte le mode labour (🟫), prends tes graines dans le sac 🎒 et glisse le doigt sur tes carrés pour tout planter.');
+  tip(g, 'till', AIDE.tillTip);
   return true;
 }
 // Tuto du premier champ : une bulle d'aide, une seule fois chacune.
@@ -37,12 +38,12 @@ export function tip(g, id, t) { const T = (g.S.tips ||= {}); if (T['farm_' + id]
 
 export function plant(g, x, y, seedId) {
   const S = g.S, k = key(x, y), it = ITEMS[seedId];
-  if (!isTilled(S, x, y) && it && it.seed && canTill(S, x, y)) { g.bus.emit('toast', 'Il faut d\'abord labourer : bouton 🟫, puis glisse le doigt sur l’herbe.'); return false; }
+  if (!isTilled(S, x, y) && it && it.seed && canTill(S, x, y)) { g.bus.emit('toast', AIDE.needTill); return false; }
   if ((S.scene || 'farm') !== 'farm' || !isTilled(S, x, y) || S.plots[k] || !it || !it.seed || !has(S, seedId)) return false;
   add(g, seedId, -1);
   S.plots[k] = { crop: it.seed, t0: g.now() };
   g.bus.emit('sfx', 'plant');
-  if (it.seed === 'wheat') tip(g, 'plant', '🌱 Planté ! Le blé pousse en 1 jour. Demain, prends la faucille et touche un épi : tout le champ se récolte d’un coup.');
+  if (it.seed === 'wheat') tip(g, 'plant', AIDE.plantTip);
   return true;
 }
 
@@ -64,7 +65,7 @@ export function harvest(g, x, y) {
   g.bus.emit('swing', S.sel === 'sickle' ? 'sickle' : 'hand');
   ((S.quests ||= {}).champ ||= {}).recolte = true;
   if (keys.length > 1) g.bus.emit('toast', `🌾 ${keys.length} carrés récoltés d'un coup !`);
-  tip(g, 'harvest', '🌾 Récolte faite ! La paille se vend à l’étal ; le blé sert à cuisiner et à faire du foin.');
+  tip(g, 'harvest', AIDE.harvestTip);
   return true;
 }
 // 18/11 : le blé pousse en un jour : au matin suivant, ce qui a été planté la veille est mûr.

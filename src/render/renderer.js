@@ -538,7 +538,7 @@ let swing = null;
           else drawDecorPart(ctx, 'train_est', f0, f1, x, y, w, a);
           if (k === cuts.length - 2) smoke = [x, y, a];
         }
-        if (smoke) { const [x, y, a] = smoke, top = a >= Math.PI / 4, lx = top ? 0 : -10, ly = top ? -6 : hh / 2 - 34; trainSmoke(ctx, Math.round(x + lx * Math.cos(a) - ly * Math.sin(a)), Math.round(y + lx * Math.sin(a) + ly * Math.cos(a)), true, now); }   // cheminée de la locomotive
+        if (smoke) { const [x, y, a] = smoke, top = a >= Math.PI / 4, lx = top ? 20 : 9, ly = top ? -6 : hh / 2 - 34; trainSmoke(ctx, Math.round(x + lx * Math.cos(a) - ly * Math.sin(a)), Math.round(y + lx * Math.sin(a) + ly * Math.cos(a)), true, now); }   // cheminée de la locomotive
       } });
     }
     if (scene === 'gforet') {   // 27/11 (lot 9) : grande forêt — arbres, sangliers, boss, animaux, troll
