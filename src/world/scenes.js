@@ -604,7 +604,7 @@ export function buildHaut({ RO, RF, TURN }) {
   for (let d = -1; d <= 1; d++) m[H - 1][cx + d] = 'D';                // la porte vers la ferme principale
   for (let y = hole.y; y < hole.y + hole.h; y++) for (let x = hole.x; x < hole.x + hole.w; x++) m[y][x] = 'D';   // le trou et son échelle
   let seed = 29117; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-  const stop = { x: cx + 8, y: H - 8 };                                // l'arrêt de la diligence
+  const stop = { x: cx + 8, y: H - 14 };                                // l'arrêt de la diligence
   const free = (x, y) => m[y][x] === '.' && !route.has(key(x, y)) && Math.hypot(x - cx, y - (H - 1)) > 3 && Math.hypot(x - stop.x, y - stop.y) > 2.5 && y > ya + 1;
   let trees = 0;
   for (let k = 0; k < 4000 && trees < 34; k++) {       // des arbres (surtout au bord de la clairière) ; les cailloux sortent de la nature, sur la terre battue
