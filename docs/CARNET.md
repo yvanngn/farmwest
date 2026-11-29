@@ -319,3 +319,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 29/11 : création de profil : le curseur ne revient plus sur le nom quand on choisit l avatar. Rendu réel de l aperçu du vagabond et de la mécano (4 directions, arrêt) : têtes à l endroit, rien à corriger côté planches.
 - 29/11 : suppression de profil (serveur profile_delete, PIN requis, cascade parties/fermes/sauvegardes ; boutons dans l écran du PIN et dans Réglages > Mon profil).
 - 29/11 : vagabond et mécano de profil : les images 1, 3 et debout de la planche ont le corps tourné (alternance qui clignote) ; on n utilise plus que les images 0 et 2 (PROFIL_OK, sprites.js). À redemander à Gemini pour une vraie marche de profil.
+- 29/11 : profil vagabond/mécano : haut du corps de l image 0 + jambes des images 0 et 2 + rebond 1 px (les images 1 et 3 ont des jambes déchirées de l autre côté). Vraie marche de profil à redemander à Gemini.
