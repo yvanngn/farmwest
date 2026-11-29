@@ -317,3 +317,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 29/11 : Entrée sur le nom du profil passe au PIN (au lieu de valider sans voir l erreur) ; mode god : bouton « Codes PIN » (serveur profiles_pins, mot magique, PIN retrouvés par test des 10 000 valeurs).
 - 29/11 : PIN gardé aussi en clair (pin_clair) : le bouton Codes PIN du mode god le lit directement (plus de recherche par empreintes).
 - 29/11 : création de profil : le curseur ne revient plus sur le nom quand on choisit l avatar. Rendu réel de l aperçu du vagabond et de la mécano (4 directions, arrêt) : têtes à l endroit, rien à corriger côté planches.
+- 29/11 : suppression de profil (serveur profile_delete, PIN requis, cascade parties/fermes/sauvegardes ; boutons dans l écran du PIN et dans Réglages > Mon profil).

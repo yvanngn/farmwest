@@ -5,7 +5,7 @@
 import { drawChar, DEFAULT_SKIN } from '../render/sprites.js';
 import { AVATARS, avatarEmoji } from '../data/avatars.js';
 
-import { rememberProfile, tokenOf } from '../net/server.js';
+import { rd, wr, TOKENS_KEY, savedProfile, forgetProfile, rememberProfile, tokenOf } from '../net/server.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -22,13 +22,17 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
   }
   function render() {
     const msg = err ? `<p class="pf-err">${esc(err)}</p>` : '';
-    if (view === 'pins') {
+    if (view === 'del') {
+      ov.innerHTML = `<div class="box pf"><h2>🗑️ Supprimer le profil</h2><p>Supprimer <b>${esc(pinFor.name)}</b> efface aussi ses parties, sa ferme et ses sauvegardes. Entre son code PIN pour confirmer.</p>
+        <input id="pfPinDel" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">${msg}
+        <div class="pf-row"><button class="primaire" id="pfDelOk">Supprimer définitivement</button><button id="pfBack">Annuler</button></div></div>`;
+    } else if (view === 'pins') {
       ov.innerHTML = `<div class="box pf"><h2>🔑 Codes PIN</h2>${pins ? `<div class="pf-pins">${pins.map(x => `<p><b>${esc(x.name)}</b> : ${x.pin ? esc(x.pin) : '—'}</p>`).join('') || '<p>Aucun profil.</p>'}</div>` : '<p>⏳ Recherche…</p>'}${msg}
         <div class="pf-row"><button class="primaire" id="pfBack2">Fermer</button></div></div>`;
     } else if (view === 'pin') {
       ov.innerHTML = `<div class="box pf"><h2>🔒 Code PIN</h2><p>Entre le code à 4 chiffres de <b>${esc(pinFor.name)}</b> (demandé une seule fois sur cet appareil).</p>
         <input id="pfPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autofocus>${msg}
-        <div class="pf-row"><button class="primaire" id="pfOk">Entrer</button><button id="pfBack">Retour</button></div></div>`;
+        <div class="pf-row"><button class="primaire" id="pfOk">Entrer</button><button id="pfBack">Retour</button></div><p><button id="pfDel">🗑️ Supprimer ce profil</button></p></div>`;
     } else if (view === 'create') {
       ov.innerHTML = `<div class="box pf"><h2>➕ Nouveau profil</h2>
         <input id="pfName" maxlength="14" placeholder="Ton nom" autocomplete="off">
@@ -62,6 +66,14 @@ ${msg}
     if (b.id === 'pfBack2') { ov.classList.remove('on'); return; }
     if (b.id === 'pfBack') { view = 'list'; err = ''; return render(); }
     if (b.id === 'pfSkip') { ov.classList.remove('on'); return onSkip && onSkip(); }
+    if (b.id === 'pfDel') { view = 'del'; err = ''; return render(); }
+    if (b.id === 'pfDelOk') {
+      try {
+        await api().req('profile_delete', { uid: pinFor.id, pin: ov.querySelector('#pfPinDel').value });
+        try { const t = rd(storage, TOKENS_KEY, {}); delete t[pinFor.id]; wr(storage, TOKENS_KEY, t); const cur = savedProfile(storage); if (cur && cur.uid === pinFor.id) forgetProfile(storage); } catch { /* rien */ }
+        view = 'list'; err = ''; pinFor = null; return load();
+      } catch (er) { err = er.message; return render(); }
+    }
     if (b.id === 'pfOk') return open(pinFor, ov.querySelector('#pfPin').value);
     if (b.id === 'pfCreate') {
       const name = ov.querySelector('#pfName').value.trim(), pin = ov.querySelector('#pfNewPin').value.trim();
@@ -80,5 +92,6 @@ ${msg}
     try { pins = await api().req('profiles_pins', { magic }); } catch (e) { pins = []; err = e.message; }
     render();
   }
-  return { showPins, open() { view = 'list'; err = ''; ov.classList.add('on'); render(); return load(); }, close() { ov.classList.remove('on'); } };
+  const askDelete = p => { pinFor = p; view = 'del'; err = ''; ov.classList.add('on'); render(); };   // 29/11 : depuis les Réglages
+  return { showPins, askDelete, open() { view = 'list'; err = ''; ov.classList.add('on'); render(); return load(); }, close() { ov.classList.remove('on'); } };
 }

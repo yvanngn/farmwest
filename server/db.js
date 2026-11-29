@@ -90,6 +90,14 @@ export function createDb(url) {
       if (!r) throw new GameError('Appareil non reconnu');
       await q('update ferme_players_acc set seen_at = now() where id = $1', [r.id]); return r.id;
     },
+    // 29/11 : supprimer un profil (avec ses parties, fermes et sauvegardes : tout part en cascade) en confirmant avec son code PIN
+    async profileDelete({ uid, pin }) {
+      const acc = uid && /^[0-9a-f-]{36}$/.test(String(uid)) ? await one('select id, pin_hash from ferme_players_acc where id = $1', [uid]) : null;
+      if (!acc) throw new GameError('Profil introuvable');
+      if (tooManyTries(acc.id)) throw new GameError('Trop d’essais : réessaie dans quelques minutes.');
+      if (!acc.pin_hash || hashToken('pin:' + acc.id + ':' + String(pin || '')) !== acc.pin_hash) { failPin(acc.id); throw new GameError('Code PIN incorrect'); }
+      await q('delete from ferme_players_acc where id = $1', [acc.id]); return true;
+    },
     async profileSet(uid, { avatar, pin }) {   // avatar et nouveau code PIN
       if (avatar != null) await q('update ferme_players_acc set avatar = $2 where id = $1', [uid, String(avatar).slice(0, 24)]);
       if (pin != null) { if (!/^\d{4}$/.test(String(pin))) throw new GameError('Le code PIN a 4 chiffres'); await q('update ferme_players_acc set pin_hash = $2, pin_clair = $3 where id = $1', [uid, hashToken('pin:' + uid + ':' + pin), String(pin)]); }   // le code ne peut être que changé, pas retiré
