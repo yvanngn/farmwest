@@ -11,7 +11,7 @@ import { isSolid } from '../src/world/map.js';
 test('plage : 64 × 24, passerelle jusqu’au port, squelette de baleine solide vers le bout', () => {
   const L = LAYOUTS.plage; assert.equal(L.length, PLAGE_H); assert.equal(L[0].length, PLAGE_W);
   assert.ok(SCENES.plage.doors.some(d => d.to === 'port' && d.x === PLAGE_W - 1) && SCENES.port.doors.some(d => d.to === 'plage' && d.spawn.x > PLAGE_W - 4));
-  assert.ok(SCENES.plage.doors.some(d => d.to === 'town') && SCENES.plage.doors.some(d => d.to === 'rouky'));
+  assert.ok(SCENES.plage.doors.some(d => d.to === 'route_plage') && SCENES.plage.doors.some(d => d.to === 'rouky'));
   for (let y = WHALE.y; y < WHALE.y + WHALE.h; y++) for (let x = WHALE.x; x < WHALE.x + WHALE.w; x++) { assert.equal(L[y][x], 'Z'); assert.ok(isSolid({ scene: 'plage' }, x, y)); }
   assert.ok(WHALE.x + WHALE.w >= PLAGE_W - 6, 'vers le bout de la plage');
 });

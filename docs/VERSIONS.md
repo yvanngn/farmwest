@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.59** — 2026-11-29 23:58 — Test plage : la porte nord mène à la route
 - **0.3.58** — 2026-11-29 23:57 — Test plage : tirage au hasard
 - **0.3.57** — 2026-11-29 23:55 — Plage refaite : coquillages, crabes, squelette de baleine
 - **0.3.56** — 2026-11-29 23:53 — Arrêt de diligence de la carrière un peu plus haut
