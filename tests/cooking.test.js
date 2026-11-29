@@ -44,17 +44,16 @@ test('baies : +1 énergie crues, +5 cuites ; les buissons repoussent en 2 jours'
   S.day += 2; assert.equal(act(g, x, y), 'berries');
 });
 
-test('lot 1 : mini tuto à la première cueillette de baies', async () => {
+test('29/11 : plus de conseil à la première cueillette de baies (le joueur devine seul)', async () => {
   const { pickBush } = await import('../src/systems/cooking.js');
   const { BUSHES } = await import('../src/data/recipes.js');
   const { g, S } = (await import('./helpers.js')).makeGame({ state: { scene: 'farm', bushes: {} } });
   const said = []; g.bus.on('say', d => said.push(d));
   const [x, y] = BUSHES[0]; pickBush(g, x, y);
-  assert.equal(said.length, 1); assert.ok(said[0].lines.some(l => /feu/.test(l)));
-  S.bushes = {}; pickBush(g, x, y); assert.equal(said.length, 1, 'une seule fois');
+  assert.equal(said.length, 0, 'aucun conseil');
 });
 
-test('16/11 : mûres sur les ronces, confiture de baies à +45 ⚡, tuto de la vente au 1er bois', async () => {
+test('16/11 : mûres sur les ronces, confiture de baies à +45 ⚡, plus de conseil de vente au 1er bois', async () => {
   const { pickBush } = await import('../src/systems/cooking.js');
   const { BUSHES } = await import('../src/data/recipes.js');
   const { ITEMS } = await import('../src/data/items.js');
@@ -64,5 +63,5 @@ test('16/11 : mûres sur les ronces, confiture de baies à +45 ⚡, tuto de la v
   assert.equal(ITEMS.confiture_baies.eat.e, 45);
   const said = []; g.bus.on('say', d => said.push(d));
   add(g, 'wood', 3); add(g, 'stone', 1);
-  assert.equal(said.length, 1); assert.ok(said[0].lines.some(l => /étal/.test(l)));
+  assert.equal(said.length, 0, '29/11 : plus de conseil sur la vente du bois et de la pierre (la présentation de l’étal suffit)');
 });
