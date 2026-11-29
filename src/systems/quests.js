@@ -95,6 +95,11 @@ export const QUESTS = {
       { id: 'simplet', t: 'Retourner voir Simplet dans la carrière', done: S => !!S.stair?.doneSeen }
     ]
   },
+  // 29/11 : le livre de la cabane : 100 pages égarées dans les trous (2 % par tas creusé)
+  pages: {
+    n: 'Les pages égarées', i: '📖', unlock: S => !!S.pages?.on,
+    steps: [{ id: 'pages', t: 'Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)', done: S => (S.pages?.found || []).length >= 100 }]
+  },
   // 25/11 (niveau 7) : la forge d'Igor
   forge: {
     n: 'La forge d’Igor', i: '⚒️', main: true, unlock: S => !!S.mail?.forgeRead,

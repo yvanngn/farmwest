@@ -19,6 +19,8 @@ import { TIER_NAMES, UPGRADABLE, MAX_TIER } from '../data/tools.js';
 import { BUILDINGS } from '../data/buildings.js';
 import { SHOPS, SELL_RATE } from '../data/shops.js';
 import { QUESTS, questProgress, questVisible } from '../systems/quests.js';
+import { pagesOn, pagesFound } from '../systems/pages.js';
+import { PAGES_TOTAL, PAGES_LINES, PAGES_TEXTES } from '../data/pages.js';
 import { journal, setJournalTab, storySoFar } from '../systems/journal.js';
 import { xpBar } from '../systems/level.js';
 import { SLOTS, equipped, equippable, equip, unequip } from '../systems/equip.js';
@@ -53,6 +55,7 @@ const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', p
 export function tabShown(S, k) {
   if (k === 'poissons') return !!(S.tools && S.tools.rod) || Object.keys(S.fishLog || {}).length > 0;
   if (k === 'equip') return Object.values(S.equip || {}).some(Boolean) || Object.keys(S.inv || {}).some(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
+  if (k === 'pages') return pagesOn(S);   // 29/11 : le livre de la cabane
   if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
   if (k === 'carte' || k === 'reglages' || k === 'textes' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social') return true;
   if (k === 'joueurs') return !!(S.game && S.game.mode === 'multi');   // 26/11 : qui joue dans la partie
@@ -63,7 +66,7 @@ export function tabShown(S, k) {
 export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
-  { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
+  { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
   { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
@@ -74,7 +77,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -206,6 +209,10 @@ export function createMenu(g, opts) {
     journal(S) {   // 19/11 : les 200 dernières activités, les plus récentes en haut
       const L = journal(S).log;
       return `<p class="info">📓 Les ${L.length} dernières activités (200 au plus).</p><ul class="journal">` + L.slice().reverse().map(e => `<li><small>${esc(e.w)}</small> ${esc(e.t)}</li>`).join('') + '</ul>' + (L.length ? '' : '<p class="info">Rien encore… La page est blanche.</p>');
+    },
+    pages(S) {   // 29/11 : les pages du vieux livre déjà retrouvées, dans l'ordre
+      const f = pagesFound(S);
+      return `<p class="info">📖 ${f.length} / ${PAGES_TOTAL} pages retrouvées. Creuse les petits tas de terre à la pelle (2 % de chances).</p>` + f.map(i => card(`<div class="t">📄 <b>Page ${i + 1}</b></div><div>${esc(PAGES_TEXTES[i] || '')}</div>`)).join('') + (f.length ? '' : `<p class="info">${esc(PAGES_LINES.vide)}</p>`);
     },
     histoire(S) {
       const H = storySoFar(S);

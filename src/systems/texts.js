@@ -11,6 +11,7 @@ import { BYNOU_LINES } from './bynou.js';
 import { VETO_LINES } from './veto.js';
 import { EXAMINE } from '../data/examine.js';
 import { QUESTS } from './quests.js';
+import { PAGES_LINES, PAGES_TEXTES } from '../data/pages.js';
 import * as MAIL from './mail.js';
 import { JOJO_KEY } from './wild.js';
 import { IGOR_FORGE, IGOR_FOUR } from './forge.js';
@@ -36,7 +37,7 @@ const AUTRES = {   // textes hors des habitants : groupe → racine
   'Fontaine': { WISHES }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
   'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
-  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
+  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Pages égarées (livre de la cabane)': { PAGES_LINES, PAGES_TEXTES }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
   'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 4': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },
   'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Astuces du jeu': { TIPS }, 'Tutoriel et explications': { AIDE, NIGHT_TIP }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
 };

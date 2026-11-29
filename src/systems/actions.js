@@ -11,6 +11,7 @@ import { repairOven } from './resto.js';
 import { buildVeto } from './veto.js';
 import { useFour, igorForgeTalk } from './forge.js';
 import { stopAt, useStop } from './coach.js';
+import { startPages } from './pages.js';
 import { zoneTreeAlive, chopZoneTree } from './zonetrees.js';
 import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
@@ -268,7 +269,7 @@ function act0(g, tx, ty) {
   if (isHome(sc)) {
     const t = tileAt(sc, tx, ty);
     if (t === 'B' && S.bed === false && installBed(g)) return 'bed';
-    if (t === 'T' && (sc === 'house' || sc === 'maison')) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', 'journal'); return 'journal'; }   // 19/11 : le journal sur la table
+    if (t === 'T' && (sc === 'house' || sc === 'maison')) { g.bus.emit('sfx', 'ui'); if (startPages(g)) return 'pages'; g.bus.emit('open', 'journal'); return 'journal'; }   // 19/11 : le journal sur la table
     if (t === 'E') { if (S.workbench) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', 'workshop'); return 'workshop'; } g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Un vieil établi tout branlant… Le charpentier du village pourrait le réparer.'); return 'broken'; }
     if (t === 'B' && S.bed === false) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Il n’y a pas encore de lit ici… En attendant, la tente fera l’affaire.'); return 'nobed'; }
     return t === 'B' ? (sleep(g) ? 'sleep' : 'none') : 'none';
