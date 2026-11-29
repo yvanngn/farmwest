@@ -239,41 +239,41 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 
 ## Messages à l’écran
 
-568. *(actions.js)* La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…
-576. *(alchemy.js)* 📜 Nouvelle recette : Potion de vie 🧪 — à préparer au chaudron 🍲
-577. *(alchemy.js)* 🧪 L’effet d’une potion est passé.
-585. *(blockers.js)* 🌳 Un gros arbre ferme la trouée vers la grande forêt. Il faudrait le couper…
-586. *(blockers.js)* 🌲 Le gros arbre est tombé : la grande forêt s’ouvre au nord !
-587. *(brawl.js)* 🕹️ Perdu… Retente ta chance !
-596. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires.
-598. *(chests.js)* 🧰 Tu emportes le coffre en or. Garde-le, pose-le chez toi… ou vends-le cher.
-601. *(coopjob.js)* 📜 Nouvelle quête : Le poulailler (300 🪵, 200 🪨)
-603. *(economy.js)* 🌱 Ce n’est pas la saison de ces graines.
-606. *(farming.js)* Il te faut la pelle (dans la grange) pour labourer.
-615. *(forge.js)* 🧱 Un tas de vieilles briques au fond de la forge.
-616. *(forge.js)* 🔥 Le gros four est bâti ! Tu peux forger.
-617. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.
-618. *(furniture.js)* 🪑 Les meubles se posent dans ta maison.
-619. *(furniture.js)* 🪑 Mets-toi face à l’endroit voulu puis ✋. ↻ pour tourner, ✕ pour annuler.
-620. *(furniture.js)* 🚫 Pas ici : il faut de la place libre sur le plancher.
-625. *(intro.js)* Toutes les fermes sont prises.
-629. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
-630. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
-631. *(mail.js)* 🦁 Le zoo est ouvert, au sud du musée !
-632. *(mail.js)* 👢 Tu marches 5 % plus vite !
-633. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
-638. *(mounds.js)* ✨ Une pépite d’or ! Ça se vend 100 $.
-641. *(player.js)* 💪 L’effet de la potion de force est passé.
-648. *(repair.js)* 📜 Nouvelles quêtes : agrandir la cabane, fabriquer un lit et un coffre.
-660. *(stair.js)* 📜 Nouvelle quête : L’escalier de la carrière
-661. *(stair.js)* 🪨 Un mur de roche… Simplet, le mineur, saurait peut-être quoi en faire.
-662. *(stair.js)* ⛏️ On creuse d’abord la marche d’avant.
-663. *(stair.js)* ⛏️ Il faut la pioche en main pour creuser une marche.
-669. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !
-670. *(wild.js)* 📦 Le coffre est vide.
-671. *(wishes.js)* 🪙 Il faut au moins 1 $ pour faire un vœu.
-673. *(arcade.js)* 🕹️ La partie a été interrompue.
-674. *(arcade.js)* 🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.
-675. *(arcade.js)* 🕹️ Défi envoyé : choisis ton personnage, ton adversaire arrive…
-677. *(main.js)* 🪑 Meuble gardé dans le sac.
-678. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres !
+565. *(actions.js)* La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…
+573. *(alchemy.js)* 📜 Nouvelle recette : Potion de vie 🧪 — à préparer au chaudron 🍲
+574. *(alchemy.js)* 🧪 L’effet d’une potion est passé.
+582. *(blockers.js)* 🌳 Un gros arbre ferme la trouée vers la grande forêt. Il faudrait le couper…
+583. *(blockers.js)* 🌲 Le gros arbre est tombé : la grande forêt s’ouvre au nord !
+584. *(brawl.js)* 🕹️ Perdu… Retente ta chance !
+593. *(chests.js)* 📦 Coffre posé ! Touche-le pour y ranger tes affaires.
+595. *(chests.js)* 🧰 Tu emportes le coffre en or. Garde-le, pose-le chez toi… ou vends-le cher.
+598. *(coopjob.js)* 📜 Nouvelle quête : Le poulailler (300 🪵, 200 🪨)
+600. *(economy.js)* 🌱 Ce n’est pas la saison de ces graines.
+603. *(farming.js)* Il te faut la pelle (dans la grange) pour labourer.
+612. *(forge.js)* 🧱 Un tas de vieilles briques au fond de la forge.
+613. *(forge.js)* 🔥 Le gros four est bâti ! Tu peux forger.
+614. *(forge.js)* 📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.
+615. *(furniture.js)* 🪑 Les meubles se posent dans ta maison.
+616. *(furniture.js)* 🪑 Mets-toi face à l’endroit voulu puis ✋. ↻ pour tourner, ✕ pour annuler.
+617. *(furniture.js)* 🚫 Pas ici : il faut de la place libre sur le plancher.
+622. *(intro.js)* Toutes les fermes sont prises.
+626. *(mail.js)* 📜 Nouvelle quête principale : La forge d’Igor
+627. *(mail.js)* 📜 Nouvelle quête principale : Des monstres à la caverne
+628. *(mail.js)* 🦁 Le zoo est ouvert, au sud du musée !
+629. *(mail.js)* 👢 Tu marches 5 % plus vite !
+630. *(mail.js)* 📜 Nouvelle quête : L’alchimie de Luna
+635. *(mounds.js)* ✨ Une pépite d’or ! Ça se vend 100 $.
+638. *(player.js)* 💪 L’effet de la potion de force est passé.
+645. *(repair.js)* 📜 Nouvelles quêtes : agrandir la cabane, fabriquer un lit et un coffre.
+657. *(stair.js)* 📜 Nouvelle quête : L’escalier de la carrière
+658. *(stair.js)* 🪨 Un mur de roche… Simplet, le mineur, saurait peut-être quoi en faire.
+659. *(stair.js)* ⛏️ On creuse d’abord la marche d’avant.
+660. *(stair.js)* ⛏️ Il faut la pioche en main pour creuser une marche.
+666. *(wild.js)* 🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !
+667. *(wild.js)* 📦 Le coffre est vide.
+668. *(wishes.js)* 🪙 Il faut au moins 1 $ pour faire un vœu.
+670. *(arcade.js)* 🕹️ La partie a été interrompue.
+671. *(arcade.js)* 🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.
+672. *(arcade.js)* 🕹️ Défi envoyé : choisis ton personnage, ton adversaire arrive…
+674. *(main.js)* 🪑 Meuble gardé dans le sac.
+675. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres !

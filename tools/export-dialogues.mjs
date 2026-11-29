@@ -17,7 +17,6 @@ import { SEED_MAIL, TUTO, TISANE_MAIL, ROUKY_MAIL, MONSTRES_MAIL, FORGE_MAIL } f
 import { JOJO_KEY } from '../src/systems/wild.js';
 import { IGOR_FORGE, IGOR_FOUR } from '../src/systems/forge.js';
 import { LETTER } from '../src/systems/golgolas.js';
-import { SELL_TIP } from '../src/systems/inventory.js';
 import { readdirSync } from 'node:fs';
 import { textHash } from '../src/core/hash.js';
 
@@ -79,7 +78,6 @@ for (const [who, L] of [['Courrier du niveau 2 (tisane)', TISANE_MAIL], ['Courri
 for (const t of [...IGOR_FORGE, ...IGOR_FOUR]) all.push({ npc: 'Igor (la forge)', where: 'quête « La forge d’Igor »', t });
 for (const t of JOJO_KEY) all.push({ npc: 'Jojo (épée et clé de la caverne)', where: 'quête « Des monstres à la caverne »', t });
 for (const t of LETTER) all.push({ npc: 'Courrier (lettre de Golgolas)', where: 'courrier', t });
-for (const t of SELL_TIP) all.push({ npc: 'Tuto (conseils à l’écran)', where: 'vente', t });
 { // conseils et messages écrits en dur dans le code : tip(g, 'id', '…') et emit('toast', '…') (texte fixe seulement)
   const files = ['systems', 'ui'].flatMap(d => readdirSync(new URL(`../src/${d}/`, import.meta.url)).filter(f => f.endsWith('.js')).map(f => [d, f])).concat([['', 'main.js']]);
   const seen = new Set(), tips = [], msgs = [];

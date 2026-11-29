@@ -29,11 +29,6 @@ export function room(S, id) {
 export const canAdd = (S, id, n = 1) => room(S, id) >= n;
 
 // Renvoie la quantité réellement ajoutée (peut être partielle si le sac est plein).
-export const SELL_TIP = [
-  '💰 Tu peux vendre ce que tu ramasses à ton étal, sur la place du panneau, juste au sud de ta ferme.',
-  'Choisis l’objet, la quantité et le prix : moins cher, les habitants l’achètent en quelques minutes ; au prix fort, il faut attendre la nuit.',
-  'Garde quand même du bois et des pierres : il en faut pour réparer la cabane !'
-];
 export function add(g, id, n = 1) {
   const S = g.S;
   if (n > 0) {
@@ -42,10 +37,7 @@ export function add(g, id, n = 1) {
     const fresh = !(S.inv[id] > 0); if (id === 'wood' || id === 'stone') bump(g, id, k);   // 27/11 : statistiques (bois et pierre ramassés)
     S.inv[id] = (S.inv[id] || 0) + k;
     if (fresh && !S.quickAuto) { const q = (S.quick ||= []); if (!q.includes(id)) q.push(id); if (q.length >= 8) S.quickAuto = true; }   // 27/11 (lot 1, [15]) : les premiers objets ramassés vont d'office dans la barre du bas, jusqu'à la remplir (8 = QUICK_MAX)
-    if ((id === 'wood' || id === 'stone') && !(S.tips ||= {}).sell) {   // tuto de la vente, la 1re fois
-      S.tips.sell = true;
-      g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: SELL_TIP });
-    }
+    // 29/11 : plus de conseil sur la vente du bois et de la pierre : la présentation de l'étal suffit
     if (k < n) { dropItem(g, id, n - k); g.bus.emit('toast', 'Sac plein : ' + (n - k) + ' posé(s) au sol'); }
     g.bus.emit('inv');
     return k;

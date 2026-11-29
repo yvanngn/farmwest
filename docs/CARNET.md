@@ -324,3 +324,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 29/11 : profil vagabond/mécano : haut du corps et jambes viennent de la même image (0 ou 2), donc les bras bougent aussi.
 - 29/11 : audit navigateur (83 zones, 0 erreur du jeu) et compte rendu d équilibrage (2 rouges : niveau 12 jamais atteint ; 16 oranges : milieu de partie, argent sans usage). Voir docs/EQUILIBRAGE.md.
 - 29/11 soir : carrière du haut (spirale, fond, trou), escalier de 20 marches partagé, quête de Simplet, parties remises à zéro. Voir ROADMAP « La carrière du haut et l escalier ». Tests dans tests/escalier.test.js (lancés par l Action).
+- 29/11 : marche de profil du vagabond et de la mécano : jambes de l image 0 retournées un pas sur deux (le pas s échange) ; conseils des baies et de la vente du bois/pierre supprimés (la présentation de l étal suffit), 6 textes en moins.

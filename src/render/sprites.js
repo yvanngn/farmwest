@@ -290,7 +290,8 @@ function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   if (cut) {
     const src = d === 3 ? mirrored(key, img, S.sw, S.sh) : img, p = f ? Math.floor(t / HERO_SHEET_MS) % 4 : 0, k = p % 2 ? 2 : 0, bob = p % 2 ? -1 : 0, r = S.fh / S.sh, h = Math.round(cut * r);   // jambes des images 0 et 2 (celles où le corps est de profil), avec un petit rebond
     c.drawImage(src, k * S.sw, row * S.sh, S.sw, cut, x, y + bob, S.fw, h);   // haut du corps (bras) de la même image que les jambes : les bras bougent aussi
-    c.drawImage(src, k * S.sw, row * S.sh + cut, S.sw, S.sh - cut, x, y + h + bob, S.fw, S.fh - h);
+    if (p % 2) { c.save(); c.translate(x + S.fw, y + h + bob); c.scale(-1, 1); c.drawImage(src, 0, row * S.sh + cut, S.sw, S.sh - cut, 0, 0, S.fw, S.fh - h); c.restore(); }   // 29/11 : pas suivant = les jambes de l'image 0 retournées (les pieds sont vus de trois quarts, le pas s'échange)
+    else c.drawImage(src, 0, row * S.sh + cut, S.sw, S.sh - cut, x, y + h + bob, S.fw, S.fh - h);
     return true;
   }
   const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S);

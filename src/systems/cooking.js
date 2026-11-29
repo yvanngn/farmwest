@@ -58,11 +58,6 @@ export function cookTick(g) {
 export const cookProgress = g => g.cooking ? Math.min(1, (g.now() - g.cooking.t0) / COOK_MS) : 0;
 
 // Buissons à baies.
-export const BERRY_TIP = [
-  '🫐 Des baies ! Mange-les (sac → Manger) : +1 ⚡ chacune (les mûres : +2 ⚡).',
-  '🔥 Ou jette-les au feu de camp : grillées, elles rendent bien plus (+5 ⚡). Tiens-les en main et touche le feu.',
-  '🍯 Et avec un chaudron, 4 baies font une confiture : +45 ⚡ !'
-];
 export const bushAt = (S, x, y) => (S.scene || 'farm') === 'farm' && BUSHES.some(([a, b]) => a === x && b === y);
 const bushKind = (x, y) => (BUSHES.find(([a, b]) => a === x && b === y) || [])[2] === 'mure' ? 'mure' : 'berry';
 export const bushRipe = (S, x, y) => { const d = (S.bushes || {})[key(x, y)]; return d == null || dayNo(S) - d >= BERRY_DAYS; };
@@ -74,7 +69,7 @@ export function pickBush(g, x, y) {
   const kind = bushKind(x, y);
   scatter(g, kind, n, x, y); (S.bushes ||= {})[key(x, y)] = dayNo(S);
   g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: `+${n} ${kind === 'mure' ? '🍇' : '🫐'}`, x, y });
-  const T = (S.tips ||= {});
-  if (!T.berry) { T.berry = true; g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: BERRY_TIP }); }
+
+  // 29/11 : plus de conseil sur les baies : le joueur devine seul
   return n;
 }
