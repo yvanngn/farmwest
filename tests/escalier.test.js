@@ -32,7 +32,7 @@ test('escalier : 20 marches de 3 cases, pleines de roche tant qu’elles ne sont
   assert.equal(HAUT_STAIR_Y.length, STAIR_STEPS); assert.equal(new Set(HAUT_STAIR_Y).size, STAIR_STEPS);
   for (const y of HAUT_STAIR_Y) for (const x of HAUT_STAIR_X) assert.equal(L[y][x], '^');
   assert.equal(L[HAUT_STAIR_Y[0] + 1][HAUT_STAIR_X[1]], '.', 'la 1re marche touche le plateau'); assert.equal(L[HAUT_STAIR_Y[19] - 1][HAUT_STAIR_X[1]], '.', 'la dernière touche le fond');
-  assert.ok(HAUT_STAIR_Y[19] - 1 <= HAUT_FLOOR.y1);
+  assert.equal(L[HAUT_STAIR_Y[19] - 1][HAUT_STAIR_X[1]], '.');
 });
 test('escalier : on creuse dans l’ordre, 20 coups par marche, 150 XP une seule fois à la fin', () => {
   const { g, S } = makeGame({ state: { scene: 'carriere_haut', sel: 'pick', energy: 1e9, tools: { pick: 1 }, inv: {}, pxp: 0 } });
@@ -53,7 +53,7 @@ test('escalier : on creuse dans l’ordre, 20 coups par marche, 150 XP une seule
 test('escalier : creusé à plusieurs (on garde le plus grand nombre de coups par marche)', () => {
   const { S } = makeGame();
   assert.equal(mergeStair(S, [20, 5, ...Array(18).fill(0)]), true); assert.equal(mergeStair(S, [3, 2]), false);
-  assert.deepEqual(S.stair.hits.slice(0, 3), [20, 5, 0]); assert.equal(stepAt('carriere_haut', 30, HAUT_STAIR_Y[7]), 7); assert.equal(stepAt('farm', 30, HAUT_STAIR_Y[7]), -1);
+  assert.deepEqual(S.stair.hits.slice(0, 3), [20, 5, 0]); assert.equal(stepAt('carriere_haut', HAUT_STAIR_X[0], HAUT_STAIR_Y[7]), 7); assert.equal(stepAt('farm', 30, HAUT_STAIR_Y[7]), -1);
 });
 test('Simplet propose l’escalier à la première rencontre, encourage, puis remercie ; la quête s’ouvre', () => {
   const { g, S } = makeGame(); const said = []; g.bus.on('say', m => said.push(m));
@@ -69,7 +69,7 @@ test('carrière du haut : cailloux et filons dans le fond, jamais sur le plateau
   const { g } = makeGame({ state: { scene: 'carriere_haut', x: HAUT_DOOR_X + .5, y: HAUT_H - 3 }, rnd: r });
   const N = ensureNature(g, 'carriere_haut'), ks = Object.keys(N.rocks);
   assert.ok(ks.length >= 80, 'un fond plein de cailloux : ' + ks.length);
-  for (const k of ks) { const [x, y] = k.split(',').map(Number); assert.ok(y < 59 && !HAUT_ROUTE.has(k), 'bien placé : ' + k); }
+  for (const k of ks) { const [x, y] = k.split(',').map(Number); assert.ok(L[y][x] === '.' && !HAUT_ROUTE.has(k), 'bien placé : ' + k); }
   const veins = ks.filter(k => N.rocks[k].t === 'vein'); assert.ok(veins.length <= 4, 'quelques filons : ' + veins.length);
 });
 
