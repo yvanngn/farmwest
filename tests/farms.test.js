@@ -1,5 +1,4 @@
 import { test } from 'node:test';
-import { QUARRY_DOOR_S, QUARRY_H } from '../src/world/scenes.js';
 import assert from 'node:assert/strict';
 import { makeGame, seq } from './helpers.js';
 import { act } from '../src/systems/actions.js';
@@ -12,8 +11,6 @@ test('19/11 : nouvelle disposition des fermes (principale au nord de la place, 3
   assert.equal(isSolid(S, 0, 27), false, 'passage dans la falaise à l’ouest (au milieu)');
   assert.equal(act(g, 0, 27), 'door'); assert.equal(S.scene, 'farm:2');
   assert.equal(act(g, 15, 0), 'door'); assert.equal(S.scene, 'farm:3');
-  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'carriere', 'à l’est de la ferme du Nord-Ouest : la carrière (26/11 : ferme voisine en 48 × 36)');
-  assert.equal(act(g, QUARRY_DOOR_S, QUARRY_H - 1), 'door'); assert.equal(S.scene, 'farm', 'au sud de la carrière : ma ferme');
   S.scene = 'farm:2'; assert.equal(act(g, 16, 53), 'door'); assert.equal(S.scene, 'farm:1');
   assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'place');
   assert.equal(act(g, 0, 8), 'door'); assert.equal(S.scene, 'farm:1');

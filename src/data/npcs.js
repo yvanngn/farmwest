@@ -524,6 +524,14 @@ export const MINEUR = {
     "J'adore ce métier : chaque coup de pioche raconte une histoire.",
     "Et puis il y a ce mystère… J'ai trouvé une lettre, à l'entrée. Je n'arrive pas à la comprendre mais c'est à moi ! Je ne te laisse pas la lire"
   ],
+  // 29/11 : la carrière actuelle est le premier sous-sol ; la vraie carrière est au-dessus (escalier à creuser). 🆕
+  stairIntro: [
+    "Tu es passé(e) par le grand trou, c'est ça ? Ouf, quel tour il faut faire depuis le haut de la carrière !",
+    "J'ai une idée : si on creusait un escalier tout droit, du plateau jusqu'au fond ? Vingt marches. Vingt coups de pioche par marche.",
+    "Va sur le plateau, tout en haut, et creuse la roche devant la première marche. Une fois fini, on descendra directement !"
+  ],
+  stairWait: ["Alors, cet escalier ? Une marche après l'autre, avec la pioche en main. Vingt coups par marche, tu verras, ça va vite."],
+  stairDone: ["Ton escalier est magnifique ! Plus besoin de faire le tour : on descend tout droit. Merci, vraiment !"],
   story: [
     { h: 0, t: "Le dédale ne change pas, mais les cailloux repoussent chaque jour. La roche est vivante, ici." },
     { h: 1, t: "Mes amis m'ont toujours appelé Simplet. Je ne suis pas le plus malin… mais je sais où taper." },

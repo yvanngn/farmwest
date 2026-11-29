@@ -62,6 +62,7 @@ import { CFG as CFG_P } from '../config.js';
 // 20/11 : la fête foraine n'ouvre que le dernier jour du premier mois
 export const parcOpen = S => dayIndex(S) >= CFG_P.MONTH_DAYS;
 import { isBigRock, hitBigRock } from './bigrock.js';
+import { isStep, stepOpen, hitStep } from './stair.js';
 import { dedaleTree, chopDedale } from './dedale.js';
 import { readLetter, hitMeteor, zoneOpen as golgoOpen, MAILBOX } from './golgolas.js';
 import { METEOR } from '../world/scenes.js';
@@ -124,7 +125,7 @@ export function autoTool(g, tx, ty) {
   if (findNPCAt(g, tx, ty)) return null;
   if (g.enemies && g.enemies.some(e => Math.hypot(e.x - S.x, e.y - S.y) < 1.8)) return 'sword';
   if (moundAt(S, sc, tx, ty)) return 'shovel';
-  if (isBigRock(sc, tx, ty)) return 'pick';
+  if (isBigRock(sc, tx, ty) || (isStep(sc, tx, ty) && !stepOpen(S, sc, tx, ty))) return 'pick';   // 29/11 : marches de l'escalier de la carrière
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return 'pick';
   if (repairAt(S, tx, ty)) return 'hammer';
   if (sc === 'shop_forge' && tileAt('shop_forge', tx, ty) === 'O' && !(S.forge && S.forge.four)) return 'hammer';
@@ -186,6 +187,7 @@ function act0(g, tx, ty) {
   if (bynouAt(g.S, tx, ty, g.now())) return petBynou(g);   // 23/11 : Bynou, le chat de la famille d'Ed
   if (sc === 'farm' && tx === MAILBOX.x && ty === MAILBOX.y) return openMailbox(g);   // lot 13 + 18/11 (courrier des graines) : boîte aux lettres de la ferme
   if (isBigRock(sc, tx, ty)) return hitBigRock(g, (to, sp) => enterScene(g, to, sp));   // lot 29 : l'énorme rocher
+  if (isStep(sc, tx, ty) && !stepOpen(S, sc, tx, ty)) return hitStep(g, tx, ty);   // 29/11 : on creuse une marche
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return hitMeteor(g);   // lot 13 : la météorite
   { ensureMounds(S, sc); const m = digMound(g, tx, ty); if (m) return m === 'noshovel' || m === 'tired' ? m : 'dig'; }   // lot 12 : petits tas
   if (pickTestSword(g, tx, ty)) return 'pick';

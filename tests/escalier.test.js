@@ -1,0 +1,73 @@
+// 29/11 : la carrière du haut (spirale, fond, trou), l'escalier à creuser (20 marches × 20 coups, partagé) et la quête de Simplet.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { makeGame } from './helpers.js';
+import { LAYOUTS, SCENES, HAUT_W, HAUT_H, HAUT_DOOR_X, HAUT_FLOOR, HAUT_HOLE, HAUT_STAIR_X, HAUT_STAIR_Y, HAUT_ROUTE, QUARRY_DOOR_S, QUARRY_H } from '../src/world/scenes.js';
+import { FARM_LINKS } from '../src/data/buildings.js';
+import { STAIR_STEPS, STAIR_HITS, STAIR_XP, hitStep, stepAt, stepOpen, stepsDone, stairDone, mergeStair, stairTalk } from '../src/systems/stair.js';
+import { QUESTS } from '../src/systems/quests.js';
+import { isSolid } from '../src/world/map.js';
+import { ensureNature } from '../src/systems/nature.js';
+import { MINEUR } from '../src/data/npcs.js';
+import { act } from '../src/systems/actions.js';
+
+const L = LAYOUTS.carriere_haut;
+test('carrière du haut : seul le nord de la ferme principale y mène ; l’ancienne carrière est le premier sous-sol', () => {
+  assert.equal(L.length, HAUT_H); assert.equal(L[0].length, HAUT_W);
+  assert.equal(FARM_LINKS[0].N, 'carriere_haut'); assert.equal(FARM_LINKS[3].E, undefined, 'plus de porte depuis la ferme du Nord-Ouest');
+  assert.ok(SCENES.carriere_haut.doors.some(d => d.to === 'lot' && d.lot === 0 && d.x === HAUT_DOOR_X));
+  const hole = SCENES.carriere_haut.doors.filter(d => d.to === 'carriere'); assert.equal(hole.length, HAUT_HOLE.w * HAUT_HOLE.h, 'le trou mène à l’entrée de la carrière');
+  assert.ok(SCENES.carriere.doors.every(d => d.to === 'carriere_haut'), 'la carrière actuelle ne ressort que par le trou');
+  assert.ok(SCENES.carriere.doors.some(d => d.x === QUARRY_DOOR_S && d.y === QUARRY_H - 1));
+});
+test('carrière du haut : la spirale mène du plateau au fond, sans l’escalier', () => {
+  const seen = new Set([HAUT_DOOR_X + ',' + (HAUT_H - 3)]), q = [[HAUT_DOOR_X, HAUT_H - 3]];
+  while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + a, Y = y + b, k = X + ',' + Y; if (L[Y] && L[Y][X] === '.' && !seen.has(k)) { seen.add(k); q.push([X, Y]); } } }
+  assert.ok(seen.has(`${HAUT_HOLE.x + 1},${HAUT_HOLE.y + HAUT_HOLE.h + 1}`), 'on atteint le pied du trou en suivant la spirale');
+  for (const k of HAUT_ROUTE) { const [x, y] = k.split(',').map(Number); assert.equal(L[y][x], '.', 'milieu du chemin : ' + k); }
+  assert.ok(seen.size > 1500, 'un long chemin : ' + seen.size);
+});
+test('escalier : 20 marches de 3 cases, pleines de roche tant qu’elles ne sont pas creusées, du plateau au fond', () => {
+  assert.equal(HAUT_STAIR_Y.length, STAIR_STEPS); assert.equal(new Set(HAUT_STAIR_Y).size, STAIR_STEPS);
+  for (const y of HAUT_STAIR_Y) for (const x of HAUT_STAIR_X) assert.equal(L[y][x], '^');
+  assert.equal(L[HAUT_STAIR_Y[0] + 1][HAUT_STAIR_X[1]], '.', 'la 1re marche touche le plateau'); assert.equal(L[HAUT_STAIR_Y[19] - 1][HAUT_STAIR_X[1]], '.', 'la dernière touche le fond');
+  assert.ok(HAUT_STAIR_Y[19] - 1 <= HAUT_FLOOR.y1);
+});
+test('escalier : on creuse dans l’ordre, 20 coups par marche, 150 XP une seule fois à la fin', () => {
+  const { g, S } = makeGame({ state: { scene: 'carriere_haut', sel: 'pick', energy: 1e9, tools: { pick: 1 }, inv: {}, pxp: 0 } });
+  g.now = () => (g._t = (g._t || 0) + 10000);
+  const X = HAUT_STAIR_X[1];
+  assert.equal(hitStep(g, X, HAUT_STAIR_Y[0]), 'closed', 'Simplet n’a pas encore proposé');
+  S.stair.on = true;
+  assert.equal(hitStep(g, X, HAUT_STAIR_Y[1]), 'order', 'dans l’ordre');
+  assert.equal(isSolid(S, X, HAUT_STAIR_Y[0]), true);
+  for (let i = 0; i < STAIR_HITS; i++) assert.equal(hitStep(g, X, HAUT_STAIR_Y[0]), 'hit');
+  assert.equal(stepsDone(S), 1); assert.equal(isSolid(S, X, HAUT_STAIR_Y[0]), false, 'marche creusée : on passe'); assert.equal(stepOpen(S, 'carriere_haut', HAUT_STAIR_X[0], HAUT_STAIR_Y[0]), true);
+  assert.equal(hitStep(g, X, HAUT_STAIR_Y[0]), 'open');
+  let xp0 = S.pxp;
+  for (let s = 1; s < STAIR_STEPS; s++) for (let i = 0; i < STAIR_HITS; i++) hitStep(g, HAUT_STAIR_X[s % 3], HAUT_STAIR_Y[s]);
+  assert.ok(stairDone(S)); assert.ok(S.pxp - xp0 >= STAIR_XP, 'les 150 XP de la quête'); const after = S.pxp;
+  hitStep(g, X, HAUT_STAIR_Y[19]); assert.equal(S.pxp, after, 'une seule fois');
+});
+test('escalier : creusé à plusieurs (on garde le plus grand nombre de coups par marche)', () => {
+  const { S } = makeGame();
+  assert.equal(mergeStair(S, [20, 5, ...Array(18).fill(0)]), true); assert.equal(mergeStair(S, [3, 2]), false);
+  assert.deepEqual(S.stair.hits.slice(0, 3), [20, 5, 0]); assert.equal(stepAt('carriere_haut', 30, HAUT_STAIR_Y[7]), 7); assert.equal(stepAt('farm', 30, HAUT_STAIR_Y[7]), -1);
+});
+test('Simplet propose l’escalier à la première rencontre, encourage, puis remercie ; la quête s’ouvre', () => {
+  const { g, S } = makeGame(); const said = []; g.bus.on('say', m => said.push(m));
+  assert.equal(QUESTS.escalier.unlock(S), false);
+  assert.equal(stairTalk(g, MINEUR), true); assert.equal(S.stair.on, true); assert.ok(said[0].lines.length >= MINEUR.intro.length + 3);
+  assert.equal(QUESTS.escalier.unlock(S), true);
+  assert.equal(stairTalk(g, MINEUR), true); assert.equal(said[1].lines, MINEUR.stairWait); assert.equal(stairTalk(g, MINEUR), false, 'ensuite : discussion normale');
+  S.stair.hits.fill(STAIR_HITS); assert.equal(stairTalk(g, MINEUR), true); assert.equal(said[2].lines, MINEUR.stairDone);
+  assert.ok(QUESTS.escalier.steps.every(s => s.done(S)));
+});
+test('carrière du haut : cailloux et filons dans le fond, jamais sur le plateau ni sur le chemin', () => {
+  const r = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const { g } = makeGame({ state: { scene: 'carriere_haut', x: HAUT_DOOR_X + .5, y: HAUT_H - 3 }, rnd: r });
+  const N = ensureNature(g, 'carriere_haut'), ks = Object.keys(N.rocks);
+  assert.ok(ks.length >= 80, 'un fond plein de cailloux : ' + ks.length);
+  for (const k of ks) { const [x, y] = k.split(',').map(Number); assert.ok(y < 59 && !HAUT_ROUTE.has(k), 'bien placé : ' + k); }
+  const veins = ks.filter(k => N.rocks[k].t === 'vein'); assert.ok(veins.length <= 4, 'quelques filons : ' + veins.length);
+});

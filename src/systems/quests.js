@@ -87,6 +87,14 @@ export const QUESTS = {
       { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière", done: S => (S.bigRock?.hits || 0) >= 10000 }
     ]
   },
+  // 29/11 : l'escalier de la carrière (proposé par Simplet à la première rencontre)
+  escalier: {
+    n: 'L’escalier de la carrière', i: '🪜', unlock: S => !!S.stair?.on,
+    steps: [
+      { id: 'creuser', t: 'Creuser les 20 marches de l’escalier, du plateau au fond de la carrière du haut (20 coups de pioche par marche)', done: S => (S.stair?.hits || []).filter(h => h >= 20).length >= 20 },
+      { id: 'simplet', t: 'Retourner voir Simplet dans la carrière', done: S => !!S.stair?.doneSeen }
+    ]
+  },
   // 25/11 (niveau 7) : la forge d'Igor
   forge: {
     n: 'La forge d’Igor', i: '⚒️', main: true, unlock: S => !!S.mail?.forgeRead,

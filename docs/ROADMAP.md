@@ -442,3 +442,11 @@ Lots 0 à 13 du patch 0.3.0 (voir `docs/PATCH-0.3.0.md`), puis :
 - Myst finira par tomber sous le charme de Sara (animalerie).
 - Pièces secrètes dans les maisons (accès et contenu à définir).
 - Récompenses : affection des animaux du zoo, autres collections du musée.
+
+## Lot — La carrière du haut et l'escalier (demande du 29/11) ☑ v0.3.46 (💡 valeurs à valider)
+- [x] **Nouvelle zone `carriere_haut`** (62 × 68), au nord de la ferme principale : seul chemin vers la carrière (plus de porte depuis la ferme du Nord-Ouest ni de l'ancien accès). On entre sur un plateau, un **chemin en spirale** (tour extérieur puis tour intérieur) descend jusqu'à un grand fond (24 × 15) plein de cailloux et de quelques filons (140 cailloux, 4 filons au plus 💡).
+- [x] **Gros trou avec escalier** au milieu du fond : il mène à l'entrée de la carrière actuelle (désormais le **premier sous-sol**, avec Simplet, l'énorme rocher et le trou vers le dédale profond).
+- [x] **Escalier à creuser** : Simplet le propose à la première rencontre (quête « L'escalier de la carrière »). 20 marches de 3 cases, 20 coups de pioche chacune, dans l'ordre, du plateau vers le fond ; **partagé** entre les joueurs (le plus grand nombre de coups par marche est gardé). 150 XP une fois fini ; ensuite on descend tout droit.
+- [x] Parties remises à zéro (aucun joueur n'était en cours) : `RESET_EPOCH` et `LOCAL_RESET` au 29/11 ; les profils restent.
+- [x] Textes 🆕 : 3 blocs de Simplet (proposition, encouragement, merci : 5 répliques) + la quête (nom et 2 étapes).
+- [ ] 💡 À valider : taille de la zone, 140 cailloux / 4 filons, 20 coups par marche, 150 XP, rebond des cailloux du fond.

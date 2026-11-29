@@ -22,7 +22,7 @@ export function checkText(k, v, magic) {
 // repère n'a pas encore été appliqué, les parties, fermes, sauvegardes et annonces du marché sont effacées (les noms des
 // joueurs restent). Changer ce repère = une nouvelle remise à zéro au prochain déploiement.
 export const PROFILES_EPOCH = '2026-11-29-profils';   // 28/11 (demande de l'utilisateur) : tous les profils (et leurs parties) repartent de zéro, avec PIN obligatoire
-export const RESET_EPOCH = '2026-11-27-ferme';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
+export const RESET_EPOCH = '2026-11-29-carriere';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
 
 export function createDb(url) {
   const pool = new pg.Pool({ connectionString: url, max: 10 });

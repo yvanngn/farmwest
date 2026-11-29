@@ -12,6 +12,7 @@ import { energyCost, hitReady, MINING_GAIN } from '../data/tools.js';
 import { VEINS } from '../data/nature.js';
 import { pickVein } from './nature.js';
 import { BIG_ROCK, DEDALE_LADDER } from '../world/scenes.js';
+import { stairTalk } from './stair.js';
 
 export const ROCK_HITS = 10000, ROCK_EVERY = 10, ROCK_STONES = 2;
 export const ROCK_ORE_P = 0.15;       // 💡 un minerai une fois sur 7 environ, à chaque volée de cailloux
@@ -67,7 +68,6 @@ export function readRockLetter(g) {
 // Parler au mineur : la première fois, il se présente.
 export function minerTalk(g, n) {
   const S = g.S, st = R(S);
-  if (st.met) return false;   // discussion normale ensuite
-  st.met = true; g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.intro });
-  return true;
+  if (st.met) return stairTalk(g, n);   // 29/11 : l'escalier, puis discussion normale
+  st.met = true; return stairTalk(g, n);   // 1re rencontre : présentation + proposition de creuser l'escalier
 }

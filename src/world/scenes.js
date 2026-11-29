@@ -569,13 +569,38 @@ LAYOUTS.carriere = (() => {
   open(qx(3) - 1, qy(3) - 1, qx(6) + 1, qy(4) + 1);             // la place du centre, autour du rocher
   for (let y = BIG_ROCK.y; y < BIG_ROCK.y + BIG_ROCK.h; y++) for (let x = BIG_ROCK.x; x < BIG_ROCK.x + BIG_ROCK.w; x++) m[y][x] = '@';
   link(4, 7, 4, 4);                                               // l'avenue droite de l'entrée jusqu'à la place
-  for (const d of [-1, 0, 1]) { m[H - 1][QUARRY_DOOR_S + d] = 'D'; m[H - 2][QUARRY_DOOR_S + d] = '.'; m[QUARRY_DOOR_W + d][0] = 'D'; m[QUARRY_DOOR_W + d][1] = '.'; }
-  link(0, 4, 0, 4); route(0, QUARRY_DOOR_W, qx(0), QUARRY_DOOR_W); route(QUARRY_DOOR_S, qy(7), QUARRY_DOOR_S, H - 1);
+  for (const d of [-1, 0, 1]) { m[H - 1][QUARRY_DOOR_S + d] = 'D'; m[H - 2][QUARRY_DOOR_S + d] = '.'; }
+  link(0, 4, 0, 4); route(QUARRY_DOOR_S, qy(7), QUARRY_DOOR_S, H - 1);
   for (let j = 0; j < QUARRY_ROWS; j++) for (let i = 0; i < QUARRY_COLS; i++) {   // un gros caillou au bout des culs-de-sac
     const x = qx(i), y = qy(j); if (m[y][x] !== '.' || (i === 4 && j === 7)) continue;
     const ways = [[x + 2, y], [x - 2, y], [x, y + 2], [x, y - 2]].filter(([a, b]) => m[b] && m[b][a] === '.').length;
     if (ways === 1 && !QUARRY_RICH.some(R => x >= R.x0 && x <= R.x1 && y >= R.y0 && y <= R.y1)) m[y][x] = 'o';
   }
+  return m.map(r => r.join(''));
+})();
+// 29/11 (demande de l'utilisateur) : la VRAIE carrière, au nord de la ferme principale (seul chemin : la porte nord de la ferme).
+// On entre sur le plateau (au sud) ; un chemin en spirale descend petit à petit autour de la fosse jusqu'à un grand fond plein de
+// cailloux et de quelques filons. Au milieu du fond, un gros trou avec un escalier mène à l'entrée de l'ancienne carrière (le
+// premier sous-sol : Simplet). Raccourci : 20 marches à creuser (20 coups chacune) en ligne droite du plateau jusqu'au fond.
+export const HAUT_W = 62, HAUT_H = 68, HAUT_DOOR_X = 31;
+export const HAUT_FLOOR = { x0: 19, y0: 21, x1: 42, y1: 35 };        // le fond de la carrière
+export const HAUT_HOLE = { x: 29, y: 26, w: 4, h: 3 };               // le trou (et son escalier) au milieu du fond
+export const HAUT_STAIR_X = [30, 31, 32];                             // 3 cases de large
+export const HAUT_STAIR_Y = [...Array.from({ length: 10 }, (_, i) => 58 - i), ...Array.from({ length: 10 }, (_, i) => 45 - i)];   // marche 0 (plateau) → 19 (fond)
+export const HAUT_ROUTE = new Set();
+LAYOUTS.carriere_haut = (() => {
+  const W = HAUT_W, H = HAUT_H, m = grid(W, H, '^');
+  const open = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y][x] = '.'; };
+  const road = pts => { for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i]; open(Math.min(a, c) - 1, Math.min(b, d) - 1, Math.max(a, c) + 1, Math.max(b, d) + 1);
+    for (let y = Math.min(b, d); y <= Math.max(b, d); y++) for (let x = Math.min(a, c); x <= Math.max(a, c); x++) HAUT_ROUTE.add(x + ',' + y); } };
+  open(3, 59, W - 4, H - 2);                                           // le plateau, au bord de la fosse
+  road([[6, 59], [6, 6], [55, 6], [55, 47], [15, 47], [15, 16], [46, 16], [46, 30]]);   // la spirale : tour extérieur, puis tour intérieur
+  const F = HAUT_FLOOR; open(F.x0, F.y0, F.x1, F.y1); open(43, 29, 47, 31);   // le fond, relié au bout de la spirale
+  for (let x = F.x0; x <= 46; x++) HAUT_ROUTE.add(x + ',30'); for (let y = 29; y <= F.y1; y++) HAUT_ROUTE.add('31,' + y);   // chemin dégagé : spirale → trou, escalier → trou          // le fond, relié au bout de la spirale
+  for (const d of [-1, 0, 1]) { m[H - 1][HAUT_DOOR_X + d] = 'D'; }       // la porte vers la ferme principale
+  for (let y = HAUT_HOLE.y; y < HAUT_HOLE.y + HAUT_HOLE.h; y++) for (let x = HAUT_HOLE.x; x < HAUT_HOLE.x + HAUT_HOLE.w; x++) m[y][x] = 'D';   // le trou et son escalier
+  let seed = 29117; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let k = 0; k < 40; k++) { const x = 4 + (rnd() * (W - 8) | 0), y = 60 + (rnd() * 6 | 0); if (m[y][x] === '.' && Math.abs(x - HAUT_DOOR_X) > 3) m[y][x] = 'o'; }   // quelques gros cailloux sur le plateau
   return m.map(r => r.join(''));
 })();
 // 21/11 (lot 30b) : le dédale profond, premier sous-sol, sous le trou de l'énorme rocher. Plus grand que la carrière
@@ -742,7 +767,9 @@ export const SCENES = {
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
-  carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'lot', lot: 0, dir: 'S' })), ...[-1, 0, 1].map(d => ({ x: 0, y: QUARRY_DOOR_W + d, to: 'lot', lot: 3, dir: 'W' }))] },
+  carriere_haut: { W: HAUT_W, H: HAUT_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: HAUT_DOOR_X + d, y: HAUT_H - 1, to: 'lot', lot: 0, dir: 'S' })),
+    ...Array.from({ length: HAUT_HOLE.w * HAUT_HOLE.h }, (_, i) => ({ x: HAUT_HOLE.x + i % HAUT_HOLE.w, y: HAUT_HOLE.y + (i / HAUT_HOLE.w | 0), to: 'carriere', spawn: { x: QUARRY_DOOR_S + .5, y: QUARRY_H - 2.6 } }))] },   // 29/11 : la carrière du haut
+  carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'carriere_haut', spawn: { x: HAUT_HOLE.x + HAUT_HOLE.w / 2, y: HAUT_HOLE.y + HAUT_HOLE.h + 1.2 } })) },   // 29/11 : premier sous-sol : l'escalier remonte au fond de la carrière du haut
   ...Object.fromEntries([0, 1, 2, 3].map(lot => { const D = [];   // 26/11 : mêmes sorties que la ferme vue par son propriétaire
     for (const d of ['N', 'S', 'E', 'W']) for (const [x, y] of VISIT_FARM.exits[d]) D.push({ x, y, to: 'edge:' + d });
     return ['farm:' + lot, { W: VISIT_FARM.W, H: VISIT_FARM.H, outdoor: true, doors: D }]; })),
@@ -918,7 +945,7 @@ for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && s
 // 21/11 (lot 31, demande de l'utilisateur) : routes plus larges partout, pour bien voir les passages. Chaque route (« . »)
 // déborde d'une case de chaque côté sur l'herbe / le sable (2 cases → 4) ; les passages entre zones s'élargissent avec
 // (les cases de bord voisines d'une porte deviennent la même porte). Pas dans la carrière, le dédale ni le labyrinthe.
-export const WIDE_SKIP = new Set(['foret', 'carriere', 'dedale', 'parc', 'gforet']);
+export const WIDE_SKIP = new Set(['foret', 'carriere', 'carriere_haut', 'dedale', 'parc', 'gforet']);
 export const WIDE_GROUND = 'gsn';
 export function widenRoads(sc) {
   const L0 = LAYOUTS[sc], H = L0.length, W = L0[0].length, L = L0.map(r => r.split('')), D = SCENES[sc].doors || [];

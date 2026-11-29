@@ -1,4 +1,5 @@
 import { bigRock, mergeRockHits } from '../systems/bigrock.js';
+import { stair, mergeStair } from '../systems/stair.js';
 import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js';
 // Multijoueur : salon de la partie sur le serveur de jeu (positions diffusées + présence : nom, apparence).
 // Rien n'est écrit en base à haute fréquence.
@@ -58,7 +59,7 @@ export const posMessage = (S, frame, run = 0) => [S.x.toFixed(2), S.y.toFixed(2)
 // --- Connexion (25/11 : salon de la partie sur le serveur de jeu ; avant : Supabase Realtime) ---
 export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
   let pendingSwing = null;   // 27/11 (lot 5) : geste à envoyer avec la prochaine position
-  let on = false, snapSt = {}, seenV = {}, last = 0, lastSent = '', lastPosT = 0, lastRock = -1, lastRockT = 0, lastBt = 0, btTail = null;
+  let on = false, snapSt = {}, seenV = {}, last = 0, lastSent = '', lastPosT = 0, lastRock = -1, lastRockT = 0, lastStair = '', lastStairT = 0, lastBt = 0, btTail = null;
   const meta = () => ({ name: g.S.name, look: g.S.look, farmLot: g.S.farmLot ?? null, v: VERSION_TAG, rock: bigRock(g.S).hits });   // 25/11 : ferme pas encore choisie = null ; version du jeu   // chaque joueur annonce son emplacement de ferme
   return {
     join() {
@@ -77,6 +78,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         else if (ev === 'duel') { if (p && g.others[p.from]) g.others[p.from].ts = Date.now(); onDuel(g, p); }   // 25/11 : duel entre joueurs (26/11 : un message de l'adversaire prouve qu'il est là)
         else if (ev === 'trade') { if (g.others[p.from]) g.others[p.from].ts = Date.now(); onTrade(g, p); }   // 27/11 (nuit) : échange entre joueurs
         else if (ev === 'rock') mergeRockHits(g.S, p.h);
+        else if (ev === 'stair') mergeStair(g.S, p.h);   // 29/11 : l'escalier de la carrière est creusé à plusieurs
         else if (ev === 'farm') receiveFarm(g, p);
         else if (ev === 'farmEdit') receiveFarmEdit(g, p);
         else if (ev === 'arcade') g.bus.emit('arcadeNet', p);   // 26/11 : Farm Ball à deux   // 25/11 : un voisin m'aide sur ma ferme   // 25/11 : l'état de la ferme d'un autre joueur
@@ -96,7 +98,8 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
       const S = g.S, run = g.player.running ? 1 : 0, msg = posMessage(S, g.player.walkFrame, run);
       if (pendingSwing || posDue(msg, lastSent, now, lastPosT)) { lastSent = msg; lastPosT = now; api.bc('pos', { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot), r: run, ...(pendingSwing ? { w: pendingSwing } : {}) }); pendingSwing = null; }
       shareDrops(g, uid, (ev, p) => api.bc(ev, p), sc => sceneOut(sc, S.farmLot));   // 27/11 (lot 5) : mes objets au sol, visibles par tous
-      const h = bigRock(S).hits; if (h !== lastRock && now - lastRockT > 2000) { lastRock = h; lastRockT = now; api.bc('rock', { id: uid, h }); }   // ≤ 1 envoi / 2 s, seulement si ça change
+      const h = bigRock(S).hits; if (h !== lastRock && now - lastRockT > 2000) { lastRock = h; lastRockT = now; api.bc('rock', { id: uid, h }); }
+      { const hs = stair(S).hits, sig = hs.join(); if (sig !== lastStair && now - lastStairT > 2000) { lastStair = sig; lastStairT = now; if (hs.some(v => v)) api.bc('stair', { id: uid, h: hs }); } }   // ≤ 1 envoi / 2 s, seulement si ça change   // ≤ 1 envoi / 2 s, seulement si ça change
       const st = battleState(g);   // lot 30c : l'hôte d'un combat le diffuse (4 fois par seconde au plus), et encore 2 s après la fin
       if (st) btTail = { st, until: now + 2000 }; else if (btTail && now > btTail.until) btTail = null;
       if (btTail && now - lastBt > 250) { lastBt = now; api.bc('battle', { id: uid, st: st || btTail.st }); }

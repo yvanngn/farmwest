@@ -1,6 +1,6 @@
 // Nature : fleurs à cueillir, cailloux et filons à piocher (ferme, forêt, Caverne sombre ; jamais en ville),
 // et arc-en-ciel les jours de pluie avec un trésor à son pied. Logique pure.
-import { syncForest, FOREST_ROUTE, LAYOUTS, QUARRY_ROUTE, QUARRY_RICH, DEDALE_ROUTE } from '../world/scenes.js';
+import { HAUT_ROUTE, HAUT_FLOOR, syncForest, FOREST_ROUTE, LAYOUTS, QUARRY_ROUTE, QUARRY_RICH, DEDALE_ROUTE } from '../world/scenes.js';
 import { key, freeForObj, isSolid } from '../world/map.js';
 import { CFG } from '../config.js';
 import { FLOWERS } from '../data/items.js';
@@ -31,6 +31,7 @@ export function freeSpot(S, sc, x, y) {
     !(S.foret && S.foret.shrooms && S.foret.shrooms[k]);
   if (sc === 'wild') return !(S.wild && S.wild.rocks && S.wild.rocks[k]) && !(x < 4 && y < 7);
   if (sc === 'carriere') return Math.hypot(x - S.x, y - S.y) > 2 && !QUARRY_ROUTE.has(key(x, y));
+  if (sc === 'carriere_haut') return y < 59 && Math.hypot(x - S.x, y - S.y) > 2 && !HAUT_ROUTE.has(key(x, y));   // 29/11 : le plateau et le chemin restent dégagés
   if (sc === 'dedale') return Math.hypot(x - S.x, y - S.y) > 2 && !DEDALE_ROUTE.has(k) && !(S.dedale && S.dedale.trees[k]);   // lot 30b   // lot 29 : jamais sur le milieu des allées
   return false;
 }
@@ -38,7 +39,7 @@ export function freeSpot(S, sc, x, y) {
 // Lot 29 : à la carrière, une partie des cailloux (et la plupart des filons) sortent dans les zones riches.
 function spot(g, sc, tries = 300, rich = 0) {
   const [w, h] = size(sc);
-  if (sc === 'carriere' && rich && g.rnd() < rich) { const R = QUARRY_RICH[g.rnd() * QUARRY_RICH.length | 0];
+  if ((sc === 'carriere' || sc === 'carriere_haut') && rich && g.rnd() < rich) { const RZ = sc === 'carriere' ? QUARRY_RICH : [HAUT_FLOOR], R = RZ[g.rnd() * RZ.length | 0];
     for (let i = 0; i < 60; i++) { const x = R.x0 + (g.rnd() * (R.x1 - R.x0 + 1) | 0), y = R.y0 + (g.rnd() * (R.y1 - R.y0 + 1) | 0); if (freeSpot(g.S, sc, x, y)) return [x, y]; } }
   for (let i = 0; i < tries; i++) { const x = 1 + (g.rnd() * (w - 2) | 0), y = 1 + (g.rnd() * (h - 2) | 0); if (freeSpot(g.S, sc, x, y)) return [x, y]; }
   return null;
