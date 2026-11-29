@@ -46,6 +46,7 @@ export const EXAMINE = {
     ranchHouse: 'La maison du Maire. Une belle véranda… Manu ne se refuse rien.',
     ranchBarn: 'La grange du ranch. Ça sent le foin et le cheval.',
     warehouse: 'Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.',
+    whale: 'Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.',
     sea: 'La mer. Des voiliers attendent la marée.',
     O: 'Le four du restaurant.',
     cliff: 'Une falaise de terre rouge. Le centre-ville est perché sur son plateau.',

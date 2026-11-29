@@ -44,6 +44,11 @@ export const ITEMS = {
   // 24/11 (demande de l'utilisateur) : le sucre, donné par Jade quand on attrape Bynou ; avec des baies ou des mûres,
   // une confiture sucrée qui rend un peu plus d'énergie (💡 +60 au lieu de +45).
   sucre: { n: 'Sucre', p: 6, i: '🍬' },
+  // 29/11 (demande de l'utilisateur) : la plage : deux coquillages et des crabes (💡 prix et énergie)
+  shell_spiral: { n: 'Coquillage spirale', p: 12, i: '🐚' },
+  shell_fan: { n: 'Coquille en éventail', p: 15, i: '🦪' },
+  crab: { n: 'Crabe', p: 30, i: '🦀' },
+  crab_cooked: { n: 'Crabe grillé', p: 55, i: '🦞', eat: { e: 40 } },
   coconut: { n: 'Noix de coco', p: 18, i: '🥥', eat: { e: 20 } },   // 25/11 : tombe rarement des palmiers de la plage 💡
   // 25/11 (demande de l'utilisateur) : boissons d'Ed au saloon Baloon. Le coca est un peu plus cher mais donne un petit coup
   // de vitesse (+50 %) pendant 5 minutes réelles de jeu. 💡 prix et énergie.

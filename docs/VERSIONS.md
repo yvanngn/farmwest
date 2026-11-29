@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.57** — 2026-11-29 23:55 — Plage refaite : coquillages, crabes, squelette de baleine
 - **0.3.56** — 2026-11-29 23:53 — Arrêt de diligence de la carrière un peu plus haut
 - **0.3.55** — 2026-11-29 23:51 — Profil vagabond/mécano repris ; carrière : plus de hauteur
 - **0.3.54** — 2026-11-29 23:48 — Livre : premier toucher

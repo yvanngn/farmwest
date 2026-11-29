@@ -12,7 +12,7 @@ import { shade, disc } from './pixel.js';
 import { GRASS, drawLunaHouse, drawFranckHouse, drawMystHouse } from './ground.js';
 import { treeSprite } from './sprites.js';
 import { signBoard } from './pixfont.js';
-import { MAILBOX_IDS } from '../world/scenes.js';
+import { MAILBOX_IDS, WHALE } from '../world/scenes.js';
 const T = CFG.T;
 
 // Lampadaires allumés la nuit (px du village).
@@ -367,8 +367,10 @@ export function buildBiome(name, season) {
     const ch = L[y][x], px = x * T, py = y * T;
     if (ch === 'w') {
       const lac = name === 'montagne';
-      R(px, py, T, T, lac ? '#a8d4ec' : (y > H - 4 ? '#2f7ab8' : '#3f92cc'));
+      const sea0 = name === 'plage' ? L.findIndex(row => row.includes('w')) : 0, dep = name === 'plage' ? Math.min(5, Math.floor((y - sea0) * 6 / Math.max(1, H - sea0))) : 0;   // 29/11 : la mer s'assombrit au large
+      R(px, py, T, T, lac ? '#a8d4ec' : name === 'plage' ? ['#6ccae6', '#55b6e0', '#43a0d2', '#358ac0', '#2c78ae', '#25689c'][dep] : (y > H - 4 ? '#2f7ab8' : '#3f92cc'));
       for (let k = 0; k < 3; k++) R(px + (r() * 12 | 0), py + (r() * 14 | 0), 4, 1, lac ? '#d8eef8' : '#7cc0ec');
+      if (name === 'plage' && r() < .12) { R(px + (r() * 10 | 0), py + (r() * 12 | 0), 5, 1, '#c8ecf8'); }   // reflets
       if (lac && r() < .12) { R(px + 5, py + 5, 6, 5, '#2f6a9a'); R(px + 6, py + 6, 4, 3, '#4a8ac0'); }   // trou dans la glace
       continue;
     }
@@ -376,10 +378,31 @@ export function buildBiome(name, season) {
     const base = name === 'plage' ? (ch === '.' ? pal['.'] : ch === 'a' ? pal.a : pal.s) : (ch === '.' ? ['#c8d2dc', '#bcc6d2', '#d4dce4'] : pal.n);
     for (let by = 0; by < T; by += 4) for (let bx = 0; bx < T; bx += 4) R(px + bx, py + by, 4, 4, base[r() * 3 | 0]);
     if (name === 'plage' && ch === '.') { for (let k = 0; k < T; k += 4) R(px, py + k, T, 1, '#7a5a34'); }
-    if (name === 'plage' && ch === 's' && r() < .05) { R(px + 6, py + 7, 3, 2, '#f4b0b8'); R(px + 7, py + 6, 1, 1, '#fff'); }   // coquillage
+    if (name === 'plage' && (ch === 's' || ch === 'Z') && (x * 3 + y * 7) % 5 === 0) R(px + 1 + (x % 3), py + 9 + (y % 4), 11, 1, '#f7ebc2');   // rides de sable
+    if (name === 'plage' && ch === 's' && r() < .07) { R(px + (r() * 12 | 0), py + (r() * 12 | 0), 2, 1, '#cdb67c'); }   // grains plus sombres
+    if (name === 'plage' && ch === 'a') { R(px, py, T, T, 'rgba(90,70,40,.12)'); if (r() < .4) R(px + (r() * 9 | 0), py + 4 + (r() * 8 | 0), 6, 1, 'rgba(255,255,255,.28)'); }   // sable mouillé luisant
     if (name === 'montagne' && ch === 'n' && r() < .04) { R(px + 5, py + 8, 4, 3, '#9aa4b0'); R(px + 5, py + 8, 4, 1, '#ffffff'); }
   }
   if (name === 'plage') { const sea = L.findIndex(row => row.includes('w')); for (let x = 0; x < W * T; x += 3) R(x, sea * T - 1 + Math.round(Math.sin(x / 9) * 2), 3, 3, '#ffffff'); }   // écume (la mer est au sud)
+  if (name === 'plage') {   // 29/11 : plus joli : vagues, écume, algues, bois flotté, étoiles de mer, herbes de dune, squelette de baleine
+    const sea = L.findIndex(row => row.includes('w')), walk = (x, y) => L[y] && L[y][x] === '.';
+    for (let k = 1; k <= 2; k++) for (let x = 0; x < W * T; x += 5) if (!walk(x >> 4, sea + k)) R(x, (sea + k * 1.6) * T + Math.round(Math.sin(x / 11 + k) * 3), 4, 1, k === 1 ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.3)');   // vagues qui arrivent
+    for (let x = 0; x < W * T; x += 4) if (r() < .5 && !walk(x >> 4, sea - 1)) R(x, sea * T - 4 + Math.round(Math.sin(x / 7) * 2), 3, 2, 'rgba(255,255,255,.65)');   // frange d'écume sur le sable
+    for (let k = 0; k < 70; k++) { const x = (2 + (r() * (W - 4) | 0)) * T + (r() * 12 | 0), y = (L.findIndex(row => row.includes('a')) + (r() * 2 | 0)) * T + (r() * 14 | 0); R(x, y, 1, 3, '#3d6b3a'); R(x + 1, y + 1, 1, 2, '#2f5a30'); }   // algues sur le sable mouillé
+    for (let k = 0; k < 40; k++) { const gx = 1 + (r() * (W - 2) | 0), gy = 1 + (r() * 10 | 0); if (L[gy][gx] !== 's') continue; const px = gx * T + 3 + (r() * 8 | 0), py = gy * T + 8 + (r() * 5 | 0); R(px, py - 5, 1, 6, '#7a9a3a'); R(px - 2, py - 4, 1, 5, '#8aac44'); R(px + 2, py - 4, 1, 5, '#6a8a30'); R(px - 3, py - 5, 1, 2, '#9ab850'); R(px + 3, py - 5, 1, 2, '#9ab850'); }   // herbes de dune
+    for (const [bx, by, bw] of [[7, 6, 3], [27, 14, 4], [44, 10, 3]]) { const px = bx * T, py = by * T + 6; R(px, py, bw * T, 5, '#7a5a3a'); R(px, py, bw * T, 1, '#a07c52'); R(px + 3, py + 5, bw * T - 6, 1, 'rgba(60,40,20,.3)'); R(px + 10, py - 3, 2, 4, '#6a4a2c'); R(px + bw * T - 8, py - 2, 3, 3, '#6a4a2c'); }   // bois flotté
+    for (const [ex, ey] of [[9, 14], [22, 15], [38, 12], [47, 15], [56, 16]]) { const px = ex * T + 4, py = ey * T + 5; for (const [a, b, w, h] of [[3, 0, 2, 4], [3, 4, 2, 4], [0, 3, 4, 2], [5, 3, 4, 2]]) R(px + a, py + b, w, h, '#e8884a'); R(px + 3, py + 3, 2, 2, '#f4b070'); }   // étoiles de mer
+    for (const [rx, ry] of [[40, 15], [41, 15], [41, 14], [18, 13], [60, 15]]) { const px = rx * T + 2, py = ry * T + 6; R(px + 1, py + 6, 11, 2, 'rgba(50,40,30,.3)'); R(px, py, 11, 7, '#8a8478'); R(px + 1, py - 1, 8, 2, '#a8a294'); R(px + 7, py + 3, 3, 3, '#6a665c'); }   // rochers du bord
+    if (name === 'plage') { // squelette de baleine échoué (colonne, côtes, crâne)
+      const wx = WHALE.x * T, wy = WHALE.y * T, ww = WHALE.w * T, wh = WHALE.h * T, my = wy + (wh >> 1), B = '#ece2c8', Bs = '#c8bb9a', Bd = '#a89c7c';
+      R(wx + 8, wy + wh - 4, ww - 10, 5, 'rgba(70,55,30,.28)');
+      for (let i = 0; i < 13; i++) { const px = wx + 22 + i * 9, hh = 21 - Math.abs(i - 5) * 1.5 | 0; R(px, my - 4, 7, 8, B); R(px + 1, my - 3, 5, 1, '#fff8e6'); R(px, my + 3, 7, 1, Bs);   // vertèbres
+        R(px + 2, my - hh, 3, hh - 3, B); R(px + 1, my - hh - 2, 5, 3, B); R(px + 4, my - hh, 1, hh - 3, Bs); R(px + 2, my + 4, 3, hh - 3, B); R(px + 1, my + hh + 1, 5, 3, B); R(px + 4, my + 4, 1, hh - 3, Bs); }   // côtes (grandes arches)
+      for (let i = 0; i < 6; i++) R(wx + 6 + i * 4, my - 2 + (i % 2), 3, 4 - (i >> 1), Bs);   // queue qui s'affine
+      R(wx + ww - 44, my - 14, 40, 26, B); R(wx + ww - 44, my - 14, 40, 3, '#fff8e6'); R(wx + ww - 44, my + 9, 40, 3, Bs); R(wx + ww - 20, my - 8, 14, 6, '#2a2418'); R(wx + ww - 6, my - 8, 3, 4, Bd);   // le crâne
+      for (let i = 0; i < 9; i++) R(wx + ww - 40 + i * 4, my + 12, 2, 5, B);   // la mâchoire, ses dents
+    }
+  }
   if (name === 'plage') { // lot 12 : la cabane de Rouky, le vieux pêcheur (planches délavées, toit de tôle, filets, tonneau)
     const C = ROUKY_CABIN, x0 = C.x * T, y0 = C.y * T, w = C.w * T, h = C.h * T, dx = (C.door - C.x) * T;
     R(x0 + 2, y0 + h - 2, w, 4, 'rgba(60,40,20,.25)');                                         // ombre au sol

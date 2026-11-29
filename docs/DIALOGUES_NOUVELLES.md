@@ -279,3 +279,7 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 674. *(arcade.js)* 🕹️ Défi envoyé : choisis ton personnage, ton adversaire arrive…
 676. *(main.js)* 🪑 Meuble gardé dans le sac.
 677. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres !
+
+## Décor (le héros commente)
+
+720. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.

@@ -12,6 +12,7 @@ import { buildVeto } from './veto.js';
 import { useFour, igorForgeTalk } from './forge.js';
 import { stopAt, useStop } from './coach.js';
 import { startPages } from './pages.js';
+import { pickBeach } from './plage.js';
 import { zoneTreeAlive, chopZoneTree } from './zonetrees.js';
 import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
 // Aiguillage d'une action sur une tuile, selon la scène (ferme ou intérieur).
@@ -243,6 +244,7 @@ function act0(g, tx, ty) {
   if (sc === 'foret' && forestTreeAt(S, tx, ty)) return chopForest(g, tx, ty) ? 'hit' : 'none';
   if (zoneTreeAlive(S, sc, tx, ty)) { const r = chopZoneTree(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }   // 25/11
   if (sc === 'foret') { const r = chopStump(g, tx, ty); if (r) return 'hit'; }   // 19/11 : souche de la forêt
+  if (sc === 'plage') { const r = pickBeach(g, tx, ty); if (r) return 'pick'; }   // 29/11 : coquillage ou crabe
   if (sc === 'foret') { const r = pickShroom(g, tx, ty); return r === 'progress' ? 'progress' : r ? 'pick' : r === false ? 'noknife' : 'none'; }
   if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }
   if (tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', '🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.'); return 'locked'; }

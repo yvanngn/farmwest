@@ -7,6 +7,7 @@ export function defaultState() {
     v: CFG.VERSION, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
        // 25/11 : boost = coup de vitesse du coca { speed, left (ms) }
       bigRock: { hits: 0, letter: false, read: false, met: false },
+      plage: { day: null, loot: {} },   // 29/11 : coquillages et crabes du jour sur la plage
       pages: { on: false, found: [] },   // 29/11 : les 100 pages égarées du livre de la cabane
       stair: { on: false, hits: Array(20).fill(0), paid: false },   // 29/11 : l'escalier de la carrière du haut (20 marches × 20 coups)   // lot 29 : l'énorme rocher de la carrière
       // nom par défaut (modifiable à la création)

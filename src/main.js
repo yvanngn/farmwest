@@ -3,6 +3,7 @@ import { statsTick } from './systems/stats.js';
 import { rockLetterTick } from './systems/bigrock.js';
 // Point d'entrée : assemble les modules et fait tourner la boucle.
 import { ensureMounds } from './systems/mounds.js';
+import { ensureBeach, pickBeach } from './systems/plage.js';
 import { CFG } from './config.js';
 import { createGame } from './core/game.js';
 import { setFarmLot } from './world/map.js';
@@ -503,6 +504,7 @@ function frame(now) {
     pickTestSword(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); pickFieldTool(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); mystTick(g); cookTick(g); nightTip(g); ghostTick(g); fishTick(g, dt); coldTick(g, dt);
     ensureNature(g, g.S.scene || 'farm'); ensureMounds(g.S, g.S.scene || 'farm'); rainbowTick(g);
     pickFlower(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); digTreasure(g, Math.floor(g.S.x), Math.floor(g.S.y - .2));
+    if (g.S.scene === 'plage') { ensureBeach(g); pickBeach(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); }   // 29/11 : coquillages et crabes : on les ramasse en marchant dessus
     if (g.S.scene === 'foret') { ensureShrooms(g); pickShroom(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); }
     // on entre directement en marchant vers une porte (si c'est possible)
     { const S = g.S, k = input.keys, moving = k.up || k.down || k.left || k.right || k.ax || k.ay, ft = facingTile(S);

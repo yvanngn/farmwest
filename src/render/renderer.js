@@ -166,6 +166,7 @@ import { itemArt } from './itemart.js';
 const ART_IM = {};
 const artImage = id => { if (ART_IM[id] !== undefined) return ART_IM[id]; const u = itemArt(id); if (!u) return (ART_IM[id] = null); const im = new Image(); im.src = u; return (ART_IM[id] = im); };
 import { BIG_ROCK } from '../world/scenes.js';
+import { drawBeachLoot } from './plageloot.js';
 import { ROCK_HITS } from '../systems/bigrock.js';
 import { TOWN_B as TOWN_B2 } from '../world/scenes.js';
 import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
@@ -502,6 +503,7 @@ let swing = null;
         if (isForestTree(x, y) && !forestGone(S, x, y)) { const cut = forestCut(S, x, y); list.push({ z: y + .9, d: () => drawForestTree(ctx, x, y, S.season, cut) }); }
       list.push({ z: FOREST_CHEST.y + .8, d: () => { drawChest(ctx, FOREST_CHEST.x, FOREST_CHEST.y); if (forestChestFull(S)) { ctx.fillStyle = 'rgba(255,240,170,' + (.2 + .15 * Math.sin(now / 300)) + ')'; ctx.fillRect(FOREST_CHEST.x * T, FOREST_CHEST.y * T + 2, 16, 12); } } });   // lot 8 : coffre au bout du labyrinthe
       const cols = {}; for (const ss of MUSHROOMS) for (const m of ss) cols[m.id] = m.c;
+      if (scene === 'plage') for (const k in (S.plage && S.plage.loot) || {}) { const [x, y] = k.split(',').map(Number), m = S.plage.loot[k]; list.push({ z: y + .6, d: () => drawBeachLoot(ctx, x, y, m, now) }); }   // 29/11 : coquillages et crabes
       for (const k in (S.foret && S.foret.shrooms) || {}) { const [x, y] = k.split(',').map(Number), m = S.foret.shrooms[k]; list.push({ z: y + .6, d: () => drawShroom(ctx, x, y, m, cols[m.sp]) }); }
     }
     if (scene === 'farm' && S.home && S.home.lvl >= 2) list.push({ z: 4.95, d: () => drawHouseLevel(ctx, S.home.lvl, now) });   // 27/11 (soir) : la maison grandit aussi dehors

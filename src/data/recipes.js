@@ -13,7 +13,7 @@ export const START_RECIPES = [];   // 20/11 : plus de feu de camp (la cuisine se
 // Onglets des recettes, par type d'objet (les autres types viendront avec les nouvelles recettes).
 export const RECIPE_CATS = { feu: '🔥 Feu et cuisine', rangement: '📦 Rangement', outils: '🛠️ Outils', armes: '⚔️ Armes', bijoux: '💍 Bijoux', potions: '⚗️ Potions', couture: '🧵 Couture', deco: '🪴 Décoration' };
 // Cuisson au feu de camp : objet en main → objet cuit, en 5 secondes.
-export const COOK = { berry: 'berry_cooked', mure: 'mure_grillee' };
+export const COOK = { berry: 'berry_cooked', mure: 'mure_grillee', crab: 'crab_cooked' };   // 29/11 : le crabe de la plage se grille
 export const COOK_MS = 5000;
 // Buissons à baies de la ferme (fixes) : les baies repoussent tous les 2 jours.
 // 3e valeur : 'mure' = ronce à mûres (sinon baies). 16/11 : plus de buissons et des mûres (demande de l'utilisateur, 💡 emplacements).

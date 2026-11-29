@@ -327,16 +327,19 @@ LAYOUTS.montagne = (() => {
   for (const [x, y] of [[4, 3], [9, 4], [15, 2], [20, 5], [5, 12], [21, 13], [24, 18], [31, 15], [32, 20], [3, 18], [19, 20], [27, 11], [33, 7]]) m[y][x] = 'T';
   return m.map(r => r.join(''));
 })();
-// Plage (au nord du centre-ville) : w mer, a sable mouillé, s sable, T palmiers, . passerelle de bois, D retour en ville.
+// Plage (au sud du centre-ville) : w mer, a sable mouillé, s sable, T palmiers, . passerelle de bois, D sorties, Z squelette de baleine.
+// 29/11 (demande de l'utilisateur) : plus large (64 × 24) : une longue plage de sable jusqu'au bout, la passerelle du port en son milieu,
+// un ponton dans la mer, et un squelette de baleine échoué vers le bout de la plage (pour une quête plus tard).
+export const PLAGE_W = 64, PLAGE_H = 24, WHALE = { x: 50, y: 12, w: 10, h: 3 };
 LAYOUTS.plage = (() => {
-  // Farmwest : station balnéaire au sud du centre-ville → on arrive par le nord, la mer est au sud (plan d'avant retourné)
-  const W = 40, H = 20, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (y < 6 ? 'w' : y < 8 ? 'a' : 's')));
-  for (let y = 6; y < H; y++) { m[y][0] = 'T'; m[y][W - 1] = 'T'; } for (let x = 0; x < W; x++) if (x < 19 || x > 20) m[H - 1][x] = 'T';
-  for (let y = 9; y < H; y++) { m[y][19] = '.'; m[y][20] = '.'; } m[H - 1][19] = 'D'; m[H - 1][20] = 'D';
-  for (let x = 30; x <= 33; x++) for (let y = 4; y <= 8; y++) m[y][x] = '.';                   // ponton qui avance dans la mer
-  for (const [x, y] of [[4, 11], [9, 15], [14, 10], [26, 12], [35, 15], [37, 10], [6, 17], [31, 17]]) m[y][x] = 'T';
-  for (let x = 21; x < W; x++) { m[9][x] = '.'; m[10][x] = '.'; } m[9][W - 1] = 'D'; m[10][W - 1] = 'D';   // lot 2e : passerelle le long de la plage jusqu'au port (à l'est)
-  return m.reverse().map(r => r.join(''));
+  const W = PLAGE_W, H = PLAGE_H, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (y >= 18 ? 'w' : y >= 16 ? 'a' : 's')));
+  for (let y = 0; y < 18; y++) { m[y][0] = 'T'; m[y][W - 1] = 'T'; } for (let x = 0; x < W; x++) if (x < 19 || x > 20) m[0][x] = 'T';
+  for (let y = 1; y <= 10; y++) { m[y][19] = '.'; m[y][20] = '.'; } m[0][19] = 'D'; m[0][20] = 'D';
+  for (let x = 30; x <= 33; x++) for (let y = 14; y <= 20; y++) m[y][x] = '.';                  // ponton qui avance dans la mer
+  for (const [x, y] of [[4, 8], [9, 4], [14, 8], [26, 7], [35, 4], [6, 2], [31, 2], [3, 13], [12, 14], [24, 13], [42, 4], [46, 7], [53, 3], [58, 6], [61, 4], [40, 13], [45, 14], [62, 13]]) m[y][x] = 'T';
+  for (let x = 21; x < W; x++) { m[9][x] = '.'; m[10][x] = '.'; } m[9][W - 1] = 'D'; m[10][W - 1] = 'D';   // la passerelle jusqu'au port (à l'est)
+  for (let y = WHALE.y; y < WHALE.y + WHALE.h; y++) for (let x = WHALE.x; x < WHALE.x + WHALE.w; x++) m[y][x] = 'Z';   // le squelette de baleine
+  return m.map(r => r.join(''));
 })();
 // Lot 13 : la zone cachée de Golgolas, au sud de la gare : clairière, centre abandonné (C) écrasé par une météorite (m).
 LAYOUTS.golgolas = (() => {
@@ -768,12 +771,12 @@ export const SCENES = {
   ranch_etage: { W: 24, H: 10, doors: [{ x: 19, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }, { x: 20, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }] },
   manu_cache: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'ranch_maison', spawn: { x: 12.5, y: 3.6 } }] },   // 25/11 : on y entre par la bibliothèque
   port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 41.4, y: 21.9 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 41.4, y: 21.9 } },
-    { x: 0, y: 10, to: 'plage', spawn: { x: 37.4, y: 10 } }, { x: 0, y: 11, to: 'plage', spawn: { x: 37.4, y: 10 } },   // lot 2e : le long de la plage
+    { x: 0, y: 10, to: 'plage', spawn: { x: PLAGE_W - 2.6, y: 10 } }, { x: 0, y: 11, to: 'plage', spawn: { x: PLAGE_W - 2.6, y: 10 } },   // lot 2e : le long de la plage
     { x: 23, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }, { x: 24, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }] },   // lot 2e : route de l'est
   montagne: { W: 36, H: 24, outdoor: true, cold: true, doors: [{ x: 0, y: 8, to: 'quartier', spawn: { x: 38.2, y: 8.6 } }, { x: 0, y: 9, to: 'quartier', spawn: { x: 38.2, y: 8.6 } },
     { x: 28, y: 23, to: 'port', spawn: { x: 24, y: 1.8 } }, { x: 29, y: 23, to: 'port', spawn: { x: 24, y: 1.8 } }] },   // lot 2e : la route de l'est descend au port
-  plage: { W: 40, H: 20, outdoor: true, doors: [{ x: 19, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } }, { x: 20, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } },
-    { x: 39, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: 39, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
+  plage: { W: PLAGE_W, H: PLAGE_H, outdoor: true, doors: [{ x: 19, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } }, { x: 20, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } },
+    { x: PLAGE_W - 1, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: PLAGE_W - 1, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
     { x: 12, y: 4, to: 'rouky', spawn: { x: 4.5, y: 5.4 } }] },   // lot 12 : la cabane de Rouky
   town: { W: TOWN_W, H: TOWN_H, outdoor: true, doors: [{ x: TOWN_AVENUE[0], y: TOWN_H - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
   house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 5.5, y: 5.9 } }] },

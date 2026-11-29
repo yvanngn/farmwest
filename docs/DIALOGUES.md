@@ -954,12 +954,13 @@
 717. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
 718. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
 719. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-720. *(sea)* La mer. Des voiliers attendent la marée.
-721. *(O)* Le four du restaurant.
-722. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-723. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-724. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-725. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-726. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-727. *(rockGrange)* De la roche dure.
-728. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+720. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
+721. *(sea)* La mer. Des voiliers attendent la marée.
+722. *(O)* Le four du restaurant.
+723. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+724. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+725. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+726. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+727. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+728. *(rockGrange)* De la roche dure.
+729. *(wallGrange)* Des planches couvertes de toiles d'araignée.
