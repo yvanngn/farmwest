@@ -64,6 +64,12 @@ export function createDb(url) {
     // ---- 28/11 : profils (« Qui joue ? »). La liste est visible par tous ; un profil à code PIN demande ce code sur un
     // nouvel appareil ; un appareil reconnu garde un jeton secret (ferme_devices) et n'a plus rien à taper.
     async profilesList() { return (await q("select id, name, avatar, look, (pin_hash is not null) pin from ferme_players_acc where name <> '' order by seen_at desc limit 60")).rows; },
+    // 29/11 : un PIN n'a que 10 000 valeurs : on retrouve celui de chaque profil en testant toutes les empreintes (mode god, mot magique vérifié par le serveur).
+    async profilesPins() {
+      const rows = (await q("select id, name, pin_hash from ferme_players_acc where name <> '' and pin_hash is not null order by name")).rows, out = [];
+      for (const r of rows) { let found = null; for (let i = 0; i < 10000 && !found; i++) { const c = String(i).padStart(4, '0'); if (hashToken('pin:' + r.id + ':' + c) === r.pin_hash) found = c; } out.push({ name: r.name, pin: found }); }
+      return out;
+    },
     async profileCreate({ name, avatar, look, pin }) {
       const key = nameKey(name); if (!key) throw new GameError('Nom requis');
       if (await one('select 1 from ferme_players_acc where token_hash = $1', [hashToken('nom:' + key)])) throw new GameError('Ce nom existe déjà : choisis ton profil dans la liste.');

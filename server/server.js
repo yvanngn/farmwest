@@ -42,6 +42,7 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     hello: async (ws, a) => { ws.uid = await db.hello(a.name); return { uid: ws.uid }; },   // 25/11 : par le nom du joueur
     ping: () => true,
     // 28/11 : « Qui joue ? » : liste des profils, création, ouverture
+    profiles_pins: async (ws, a) => { if (nk(a && a.magic) !== 'yvan') throw new GameError('Réservé au mode god'); return db.profilesPins(); },   // 29/11 : retrouver un code PIN oublié
     profiles_list: async (ws, a) => { return db.profilesList(); },
     profile_create: async (ws, a) => { const r = await db.profileCreate(a); ws.uid = r.uid; return r; },
     profile_open: async (ws, a) => { const r = await db.profileOpen(a); ws.uid = r.uid; return r; },

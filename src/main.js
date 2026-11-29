@@ -291,6 +291,7 @@ async function continueGame(gm) {
   begin();
 }
 // 28/11 (mode god) : recommencer la partie avec le même compte (nom, aspect, partie) : état neuf, sauvegardé, puis rechargement
+g.bus.on('showPins', () => { let m = ''; try { m = localStorage.getItem('ferme_mot') || ''; } catch { /* rien */ } profiles.showPins(m); });   // 29/11
 g.bus.on('restartGame', async () => {
   if (!ADMIN.on || !started) return;
   const o = g.S, S = defaultState();

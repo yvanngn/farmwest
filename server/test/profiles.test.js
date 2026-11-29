@@ -44,5 +44,9 @@ test('profils : liste, création, PIN sur nouvel appareil seulement', { skip: !U
     await A.req('profile_set', { avatar: 'cheval', pin: '5678' }); const l2 = await mk().req('profiles_list');
     assert.equal(l2.find(p => p.name === 'Manu').avatar, 'cheval'); assert.equal(l2.find(p => p.name === 'Manu').pin, true);
     await assert.rejects(A.req('profile_set', { pin: '' }), /4 chiffres/, 'le PIN ne se retire pas');
+    // mode god : retrouver les codes PIN (mot magique obligatoire)
+    await assert.rejects(mk().req('profiles_pins', { magic: 'faux' }), /mode god/);
+    const pins = await mk().req('profiles_pins', { magic: 'Yvan' });
+    assert.equal(pins.find(p => p.name === 'Manu').pin, '5678'); assert.equal(pins.find(p => p.name === 'Ami').pin, '4321');
   } finally { for (const a of opened) a.close(); srv.close && await srv.close(); await db.pool.end(); }
 });

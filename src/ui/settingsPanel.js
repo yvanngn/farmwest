@@ -57,7 +57,7 @@ export function createSettingsPanel(audio, g) {
         <small>${AIDE.orientNote}</small></div>
       ${(() => { try { return g.S.game && localStorage.getItem(localKey(g.S.game.id) + ':conflit') ? `<div class="ecran"><b>📥 Version de secours</b><div class="row"><span>Une autre version de ta partie a été mise de côté (jouée hors ligne ici et ailleurs).</span><button data-conflit="1">Récupérer</button></div></div>` : ''; } catch { return ''; } })()}
       <div class="ecran"><b>🛠️ Mode god</b>
-        <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-restart="1">🔄 Recommencer ma partie</button><button data-admin="0">Désactiver</button>'
+        <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-restart="1">🔄 Recommencer ma partie</button><button data-pins="1">🔑 Codes PIN</button><button data-admin="0">Désactiver</button>'
           : '<input id="admCode" type="password" placeholder="Mot magique" autocomplete="off" style="width:9em"><button data-admin="1">Activer</button>'}</div></div>`;
   }
   body.addEventListener('input', e => {
@@ -81,6 +81,7 @@ export function createSettingsPanel(audio, g) {
     if (d.fs === '0') { exitFullscreen(); setTimeout(render, 200); return; }
     if (d.conflit) { if (confirm('Récupérer l’autre version de ta partie ? La version actuelle sera mise de côté à sa place.')) { $('#ovSet').classList.remove('on'); g.bus.emit('restoreConflit'); } return; }
     if (d.restart) { if (confirm('Recommencer entièrement ta partie avec ce compte ? Toute ta progression sera perdue.')) { $('#ovSet').classList.remove('on'); g.bus.emit('restartGame'); } return; }   // 28/11
+    if (d.pins) { $('#ovSet').classList.remove('on'); g.bus.emit('showPins'); return; }   // 29/11
     if (d.texts) { $('#ovSet').classList.remove('on'); g.bus.emit('open', 'texts'); return; }   // 27/11 (soir)
     if (d.admin) {
       const on = d.admin === '1';

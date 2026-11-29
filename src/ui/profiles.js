@@ -11,7 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 export function createProfiles({ getApi, storage = globalThis.localStorage, onChosen, onSkip = null }) {
   const ov = document.createElement('div'); ov.id = 'ovProfils'; ov.className = 'overlay'; document.body.appendChild(ov);
-  let view = 'list', list = [], err = '', choice = 'look', pinFor = null;
+  let view = 'list', list = [], err = '', choice = 'look', pinFor = null, pins = null;
   const api = () => getApi();
   const tile = p => {
     const em = avatarEmoji(p.avatar), L = p.look && p.look.skin;
@@ -22,7 +22,10 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
   }
   function render() {
     const msg = err ? `<p class="pf-err">${esc(err)}</p>` : '';
-    if (view === 'pin') {
+    if (view === 'pins') {
+      ov.innerHTML = `<div class="box pf"><h2>🔑 Codes PIN</h2>${pins ? `<div class="pf-pins">${pins.map(x => `<p><b>${esc(x.name)}</b> : ${x.pin ? esc(x.pin) : '—'}</p>`).join('') || '<p>Aucun profil.</p>'}</div>` : '<p>⏳ Recherche…</p>'}${msg}
+        <div class="pf-row"><button class="primaire" id="pfBack2">Fermer</button></div></div>`;
+    } else if (view === 'pin') {
       ov.innerHTML = `<div class="box pf"><h2>🔒 Code PIN</h2><p>Entre le code à 4 chiffres de <b>${esc(pinFor.name)}</b> (demandé une seule fois sur cet appareil).</p>
         <input id="pfPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autofocus>${msg}
         <div class="pf-row"><button class="primaire" id="pfOk">Entrer</button><button id="pfBack">Retour</button></div></div>`;
@@ -40,7 +43,7 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
 ${msg}
         <div class="pf-row"><button class="primaire" id="pfNew">➕ Nouveau profil</button>${onSkip ? '<button id="pfSkip">Jouer sans profil</button>' : ''}</div></div>`;
     }
-    paint(); setTimeout(() => ov.querySelector('input')?.focus({ preventScroll: true }), 50);
+    paint(); setTimeout(() => { if (view === 'create' && !err) ov.querySelector('#pfName')?.focus({ preventScroll: true }); else ov.querySelector('input')?.focus({ preventScroll: true }); ov.querySelector('.pf-err')?.scrollIntoView({ block: 'center' }); }, 50);
   }
   async function load() {   // la liste (si le code famille est bon, ou s'il n'y en a pas)
     try { list = await api().req('profiles_list'); err = ''; } catch (e) { list = []; err = ''; }
@@ -56,6 +59,7 @@ ${msg}
     if (b.dataset.uid) return open(list.find(x => x.id === b.dataset.uid));
     if (b.dataset.av) { choice = b.dataset.av; const n = ov.querySelector('#pfName').value, pn = ov.querySelector('#pfNewPin').value; render(); ov.querySelector('#pfName').value = n; ov.querySelector('#pfNewPin').value = pn; return; }
     if (b.id === 'pfNew') { view = 'create'; err = ''; return render(); }
+    if (b.id === 'pfBack2') { ov.classList.remove('on'); return; }
     if (b.id === 'pfBack') { view = 'list'; err = ''; return render(); }
     if (b.id === 'pfSkip') { ov.classList.remove('on'); return onSkip && onSkip(); }
     if (b.id === 'pfOk') return open(pinFor, ov.querySelector('#pfPin').value);
@@ -66,6 +70,15 @@ ${msg}
       try { done(await api().req('profile_create', { name, avatar: choice, pin })); } catch (er) { err = er.message; render(); }
     }
   });
-  ov.addEventListener('keydown', e => { if (e.key === 'Enter') ov.querySelector('.primaire')?.click(); });
-  return { open() { view = 'list'; err = ''; ov.classList.add('on'); render(); return load(); }, close() { ov.classList.remove('on'); } };
+  ov.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (e.target && e.target.id === 'pfName') { e.preventDefault(); ov.querySelector('#pfNewPin')?.focus(); return; }   // 29/11 : Entrée sur le nom passe au code PIN, sans valider
+    ov.querySelector('.primaire')?.click();
+  });
+  async function showPins(magic) {   // 29/11 : mode god : retrouver le code PIN d'un joueur qui l'a oublié
+    view = 'pins'; pins = null; err = ''; ov.classList.add('on'); render();
+    try { pins = await api().req('profiles_pins', { magic }); } catch (e) { pins = []; err = e.message; }
+    render();
+  }
+  return { showPins, open() { view = 'list'; err = ''; ov.classList.add('on'); render(); return load(); }, close() { ov.classList.remove('on'); } };
 }
