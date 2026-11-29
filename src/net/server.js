@@ -73,7 +73,7 @@ export async function initServer({ storage = globalThis.localStorage, url = serv
     const api = createApi(url); await api.req('ping');
     const pf = savedProfile(storage); let uid = null, name = null;
     if (pf) { try { await api.req('login', { uid: pf.uid, token: pf.token }); uid = api.useProfile(pf); name = pf.name; } catch { forgetProfile(storage); } }   // appareil plus reconnu : retour à « Qui joue ? »
-    else { const n = savedName(storage); if (n) { try { uid = await api.hello(n); name = n; } catch { /* profil protégé : à choisir dans la liste */ } } }   // ancienne identification par le nom
+    // 29/11 : plus d'identification par le nom seul (elle recréait un profil sans code PIN) : on passe par « Qui joue ? »
     return { sb: api, uid, name, status: 'Connecté ✔' };
   }
   catch (err) { return { sb: null, uid: null, status: 'Serveur injoignable : sauvegarde sur cet appareil (' + err.message + ')' }; }

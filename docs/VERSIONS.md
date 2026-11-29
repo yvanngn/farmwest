@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.35** — 2026-11-29 12:00 — Plus de reconnexion par le nom (recréait « Yvan » sans PIN) ; profils remis à zéro
 - **0.3.34** — 2026-11-28 23:28 — Plus de code famille ni de double saisie du code de partie ; profils remis à zéro
 - **0.3.33** — 2026-11-28 23:10 — Test des profils : connexions refermées (le test bloquait)
 - **0.3.32** — 2026-11-28 22:09 — PIN obligatoire à la création du profil ; garde-fou 3 min sur les tests serveur

@@ -81,7 +81,7 @@ export function createSaveManager({ adapters, getState, canSave = () => true, no
 // 25/11 (demande de l'utilisateur) : tout le monde recommence. Une fois par repère, on efface sur l'appareil les
 // sauvegardes et la liste des parties (le serveur efface les siennes de son côté, server/db.js RESET_EPOCH).
 // Le nom du joueur et les réglages restent.
-export const LOCAL_RESET = '2026-11-28-profils';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
+export const LOCAL_RESET = '2026-11-29-profils';   // 27/11 (lot 7, choix de l'utilisateur) : fermes agrandies → toutes les parties repartent de zéro
 export function resetLocal(storage, epoch = LOCAL_RESET) {
   try {
     if (!storage || storage.getItem('ferme_reset') === epoch) return 0;

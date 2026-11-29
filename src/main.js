@@ -228,7 +228,7 @@ async function startPicked0(name) {
   if (net.uid && net.name) name = net.name;   // 28/11 : le profil choisi (« Qui joue ? ») donne le nom ; pas de nouvelle identification par le nom
   // 25/11 (choix de l'utilisateur) : on joue sous son NOM. Le même nom sur un autre appareil (téléphone perdu…) reprend sa partie.
   if (net.sb) {
-    try { if (!net.uid) net.uid = await net.sb.hello(name); if (store) rememberName(store, name); }
+    try { if (store) rememberName(store, name); }   // 29/11 : sans profil choisi, pas de compte serveur (plus de création par le nom seul) }
     catch (err) { toast('⚠️ Connexion au serveur impossible : partie sur cet appareil seulement.'); }
     if (net.uid && p.kind === 'solo') {
       const mine = (await myOnlineGames(net.sb)).filter(x => x.mode === 'solo' && x.at > 0);   // parties déjà sauvegardées sous ce nom
