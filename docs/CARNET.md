@@ -322,3 +322,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 29/11 : profil vagabond/mécano : haut du corps de l image 0 + jambes des images 0 et 2 + rebond 1 px (les images 1 et 3 ont des jambes déchirées de l autre côté). Vraie marche de profil à redemander à Gemini.
 - 29/11 : écran titre : le toucher « pour commencer » faisait apparaître le menu sous le doigt et cliquait Réglages ; les clics du menu sont ignorés 0,5 s après son apparition (robot et test à deux attendent 0,6 s).
 - 29/11 : profil vagabond/mécano : haut du corps et jambes viennent de la même image (0 ou 2), donc les bras bougent aussi.
+- 29/11 : audit navigateur (83 zones, 0 erreur du jeu) et compte rendu d équilibrage (2 rouges : niveau 12 jamais atteint ; 16 oranges : milieu de partie, argent sans usage). Voir docs/EQUILIBRAGE.md.

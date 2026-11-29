@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.45** — 2026-11-29 19:13 — Compte rendu d'équilibrage du 29/11
 - **0.3.44** — 2026-11-29 19:11 — Profil vagabond et mécano : les bras bougent aussi
 - **0.3.43** — 2026-11-29 14:41 — Écran titre : le toucher qui ouvre le menu ne clique plus un bouton dessous
 - **0.3.42** — 2026-11-29 12:57 — Profil vagabond et mécano : jambes des images 0 et 2 avec rebond

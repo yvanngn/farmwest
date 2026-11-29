@@ -1,0 +1,1023 @@
+{
+ "version": "0.3.44",
+ "date": "2026-11-29",
+ "days": 120,
+ "seeds": [
+  12345,
+  777,
+  4242
+ ],
+ "profils": {
+  "tranquille": {
+   "goals": [
+    {
+     "id": "cabane",
+     "n": "Cabane retapée",
+     "jour": 2,
+     "ecart": 0,
+     "minutes": 9,
+     "rate": 0
+    },
+    {
+     "id": "four",
+     "n": "Four de Remy (couteau)",
+     "jour": 3,
+     "ecart": 0,
+     "minutes": 19,
+     "rate": 0
+    },
+    {
+     "id": "grange",
+     "n": "Grange rafistolée (pelle) — fin de « Premiers pas »",
+     "jour": 7,
+     "ecart": 0,
+     "minutes": 56,
+     "rate": 0
+    },
+    {
+     "id": "cabane2",
+     "n": "Cabane agrandie",
+     "jour": 9,
+     "ecart": 0,
+     "minutes": 75,
+     "rate": 0
+    },
+    {
+     "id": "lit",
+     "n": "Lit (plan 80 $)",
+     "jour": 10,
+     "ecart": 0,
+     "minutes": 85,
+     "rate": 0
+    },
+    {
+     "id": "coffre",
+     "n": "Coffre (plan 60 $)",
+     "jour": 12,
+     "ecart": 0,
+     "minutes": 103,
+     "rate": 0
+    }
+   ],
+   "levels": [
+    {
+     "l": 1,
+     "xp": 30,
+     "jour": 1,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 0
+    },
+    {
+     "l": 2,
+     "xp": 160,
+     "jour": 2,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 9
+    },
+    {
+     "l": 3,
+     "xp": 420,
+     "jour": 7,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 56
+    },
+    {
+     "l": 4,
+     "xp": 700,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 5,
+     "xp": 1100,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 6,
+     "xp": 1600,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 7,
+     "xp": 2350,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 8,
+     "xp": 3300,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 9,
+     "xp": 4600,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 10,
+     "xp": 6300,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 11,
+     "xp": 8400,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    },
+    {
+     "l": 12,
+     "xp": 11000,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    }
+   ],
+   "skills": {
+    "mining": [
+     {
+      "l": 2,
+      "jour": 1
+     },
+     {
+      "l": 3,
+      "jour": 1
+     },
+     {
+      "l": 4,
+      "jour": 2
+     },
+     {
+      "l": 5,
+      "jour": 4
+     },
+     {
+      "l": 6,
+      "jour": 10
+     },
+     {
+      "l": 7,
+      "jour": null
+     },
+     {
+      "l": 8,
+      "jour": null
+     },
+     {
+      "l": 9,
+      "jour": null
+     },
+     {
+      "l": 10,
+      "jour": null
+     }
+    ],
+    "wood": [
+     {
+      "l": 2,
+      "jour": 1
+     },
+     {
+      "l": 3,
+      "jour": 1
+     },
+     {
+      "l": 4,
+      "jour": 4
+     },
+     {
+      "l": 5,
+      "jour": 9
+     },
+     {
+      "l": 6,
+      "jour": null
+     },
+     {
+      "l": 7,
+      "jour": null
+     },
+     {
+      "l": 8,
+      "jour": null
+     },
+     {
+      "l": 9,
+      "jour": null
+     },
+     {
+      "l": 10,
+      "jour": null
+     }
+    ]
+   },
+   "creux": 108,
+   "creuxDe": 12,
+   "revenus": [
+    {
+     "id": "wheat",
+     "$": 18648,
+     "part": 90
+    },
+    {
+     "id": "straw",
+     "$": 1988,
+     "part": 10
+    }
+   ],
+   "argent": [
+    {
+     "jour": 10,
+     "$": 596
+    },
+    {
+     "jour": 30,
+     "$": 3896
+    },
+    {
+     "jour": 60,
+     "$": 8876
+    },
+    {
+     "jour": 90,
+     "$": 13856
+    },
+    {
+     "jour": 120,
+     "$": 18836
+    }
+   ],
+   "depense": 2300,
+   "final": 18836,
+   "niveauFinal": 3,
+   "stockFinal": 20,
+   "champ": 4,
+   "finEnergie": 9,
+   "finTemps": 91,
+   "manque": {
+    "argent": 0,
+    "cailloux": 0,
+    "arbres": 0
+   },
+   "minutesJour": 12.5,
+   "heuresJeu": 18.716666666666665
+  },
+  "moyen": {
+   "goals": [
+    {
+     "id": "cabane",
+     "n": "Cabane retapée",
+     "jour": 2,
+     "ecart": 0,
+     "minutes": 9,
+     "rate": 0
+    },
+    {
+     "id": "four",
+     "n": "Four de Remy (couteau)",
+     "jour": 3,
+     "ecart": 0,
+     "minutes": 19,
+     "rate": 0
+    },
+    {
+     "id": "grange",
+     "n": "Grange rafistolée (pelle) — fin de « Premiers pas »",
+     "jour": 7,
+     "ecart": 0,
+     "minutes": 56,
+     "rate": 0
+    },
+    {
+     "id": "cabane2",
+     "n": "Cabane agrandie",
+     "jour": 9,
+     "ecart": 0,
+     "minutes": 75,
+     "rate": 0
+    },
+    {
+     "id": "lit",
+     "n": "Lit (plan 80 $)",
+     "jour": 10,
+     "ecart": 0,
+     "minutes": 85,
+     "rate": 0
+    },
+    {
+     "id": "coffre",
+     "n": "Coffre (plan 60 $)",
+     "jour": 12,
+     "ecart": 0,
+     "minutes": 103,
+     "rate": 0
+    }
+   ],
+   "levels": [
+    {
+     "l": 1,
+     "xp": 30,
+     "jour": 1,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 0
+    },
+    {
+     "l": 2,
+     "xp": 160,
+     "jour": 2,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 9
+    },
+    {
+     "l": 3,
+     "xp": 420,
+     "jour": 7,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 56
+    },
+    {
+     "l": 4,
+     "xp": 700,
+     "jour": 12,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 103
+    },
+    {
+     "l": 5,
+     "xp": 1100,
+     "jour": 16,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 153
+    },
+    {
+     "l": 6,
+     "xp": 1600,
+     "jour": 23,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 236
+    },
+    {
+     "l": 7,
+     "xp": 2350,
+     "jour": 33,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 359
+    },
+    {
+     "l": 8,
+     "xp": 3300,
+     "jour": 45,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 507
+    },
+    {
+     "l": 9,
+     "xp": 4600,
+     "jour": 62,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 718
+    },
+    {
+     "l": 10,
+     "xp": 6300,
+     "jour": 84,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 991
+    },
+    {
+     "l": 11,
+     "xp": 8400,
+     "jour": 111,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 1326
+    },
+    {
+     "l": 12,
+     "xp": 11000,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    }
+   ],
+   "skills": {
+    "mining": [
+     {
+      "l": 2,
+      "jour": 1
+     },
+     {
+      "l": 3,
+      "jour": 1
+     },
+     {
+      "l": 4,
+      "jour": 2
+     },
+     {
+      "l": 5,
+      "jour": 4
+     },
+     {
+      "l": 6,
+      "jour": 10
+     },
+     {
+      "l": 7,
+      "jour": 15
+     },
+     {
+      "l": 8,
+      "jour": 21
+     },
+     {
+      "l": 9,
+      "jour": 41
+     },
+     {
+      "l": 10,
+      "jour": 96
+     }
+    ],
+    "wood": [
+     {
+      "l": 2,
+      "jour": 1
+     },
+     {
+      "l": 3,
+      "jour": 1
+     },
+     {
+      "l": 4,
+      "jour": 4
+     },
+     {
+      "l": 5,
+      "jour": 9
+     },
+     {
+      "l": 6,
+      "jour": 12
+     },
+     {
+      "l": 7,
+      "jour": 16
+     },
+     {
+      "l": 8,
+      "jour": 22
+     },
+     {
+      "l": 9,
+      "jour": 30
+     },
+     {
+      "l": 10,
+      "jour": 40
+     }
+    ]
+   },
+   "creux": 22,
+   "creuxDe": 62,
+   "revenus": [
+    {
+     "id": "wood",
+     "$": 25567,
+     "part": 56
+    },
+    {
+     "id": "wheat",
+     "$": 10411,
+     "part": 23
+    },
+    {
+     "id": "straw",
+     "$": 2724,
+     "part": 6
+    },
+    {
+     "id": "stone",
+     "$": 1851,
+     "part": 4
+    },
+    {
+     "id": "copper_ore",
+     "$": 1104,
+     "part": 2
+    },
+    {
+     "id": "cobalt_ore",
+     "$": 1079,
+     "part": 2
+    },
+    {
+     "id": "iron_ore",
+     "$": 960,
+     "part": 2
+    },
+    {
+     "id": "zinc_ore",
+     "$": 880,
+     "part": 2
+    },
+    {
+     "id": "silver_ore",
+     "$": 675,
+     "part": 1
+    },
+    {
+     "id": "nickel_ore",
+     "$": 210,
+     "part": 0
+    }
+   ],
+   "argent": [
+    {
+     "jour": 10,
+     "$": 632
+    },
+    {
+     "jour": 30,
+     "$": 5511
+    },
+    {
+     "jour": 60,
+     "$": 12780
+    },
+    {
+     "jour": 90,
+     "$": 20415
+    },
+    {
+     "jour": 120,
+     "$": 28308
+    }
+   ],
+   "depense": 4600,
+   "final": 28308,
+   "niveauFinal": 11,
+   "stockFinal": 40,
+   "champ": 8,
+   "finEnergie": 21,
+   "finTemps": 79,
+   "manque": {
+    "argent": 0,
+    "cailloux": 79,
+    "arbres": 0
+   },
+   "minutesJour": 12.5,
+   "heuresJeu": 24.183333333333334
+  },
+  "acharne": {
+   "goals": [
+    {
+     "id": "cabane",
+     "n": "Cabane retapée",
+     "jour": 2,
+     "ecart": 0,
+     "minutes": 9,
+     "rate": 0
+    },
+    {
+     "id": "four",
+     "n": "Four de Remy (couteau)",
+     "jour": 3,
+     "ecart": 0,
+     "minutes": 19,
+     "rate": 0
+    },
+    {
+     "id": "grange",
+     "n": "Grange rafistolée (pelle) — fin de « Premiers pas »",
+     "jour": 7,
+     "ecart": 0,
+     "minutes": 56,
+     "rate": 0
+    },
+    {
+     "id": "cabane2",
+     "n": "Cabane agrandie",
+     "jour": 9,
+     "ecart": 0,
+     "minutes": 75,
+     "rate": 0
+    },
+    {
+     "id": "lit",
+     "n": "Lit (plan 80 $)",
+     "jour": 10,
+     "ecart": 0,
+     "minutes": 85,
+     "rate": 0
+    },
+    {
+     "id": "coffre",
+     "n": "Coffre (plan 60 $)",
+     "jour": 12,
+     "ecart": 0,
+     "minutes": 103,
+     "rate": 0
+    }
+   ],
+   "levels": [
+    {
+     "l": 1,
+     "xp": 30,
+     "jour": 1,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 0
+    },
+    {
+     "l": 2,
+     "xp": 160,
+     "jour": 2,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 9
+    },
+    {
+     "l": 3,
+     "xp": 420,
+     "jour": 7,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 56
+    },
+    {
+     "l": 4,
+     "xp": 700,
+     "jour": 12,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 103
+    },
+    {
+     "l": 5,
+     "xp": 1100,
+     "jour": 16,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 157
+    },
+    {
+     "l": 6,
+     "xp": 1600,
+     "jour": 23,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 250
+    },
+    {
+     "l": 7,
+     "xp": 2350,
+     "jour": 33,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 385
+    },
+    {
+     "l": 8,
+     "xp": 3300,
+     "jour": 46,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 561
+    },
+    {
+     "l": 9,
+     "xp": 4600,
+     "jour": 63,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 793
+    },
+    {
+     "l": 10,
+     "xp": 6300,
+     "jour": 86,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 1104
+    },
+    {
+     "l": 11,
+     "xp": 8400,
+     "jour": 113,
+     "ecart": 0,
+     "rate": 0,
+     "minutes": 1469
+    },
+    {
+     "l": 12,
+     "xp": 11000,
+     "jour": null,
+     "ecart": null,
+     "rate": 3,
+     "minutes": null
+    }
+   ],
+   "skills": {
+    "mining": [
+     {
+      "l": 2,
+      "jour": 1
+     },
+     {
+      "l": 3,
+      "jour": 1
+     },
+     {
+      "l": 4,
+      "jour": 2
+     },
+     {
+      "l": 5,
+      "jour": 4
+     },
+     {
+      "l": 6,
+      "jour": 10
+     },
+     {
+      "l": 7,
+      "jour": 15
+     },
+     {
+      "l": 8,
+      "jour": 21
+     },
+     {
+      "l": 9,
+      "jour": 41
+     },
+     {
+      "l": 10,
+      "jour": 96
+     }
+    ],
+    "wood": [
+     {
+      "l": 2,
+      "jour": 1
+     },
+     {
+      "l": 3,
+      "jour": 1
+     },
+     {
+      "l": 4,
+      "jour": 4
+     },
+     {
+      "l": 5,
+      "jour": 9
+     },
+     {
+      "l": 6,
+      "jour": 12
+     },
+     {
+      "l": 7,
+      "jour": 16
+     },
+     {
+      "l": 8,
+      "jour": 23
+     },
+     {
+      "l": 9,
+      "jour": 31
+     },
+     {
+      "l": 10,
+      "jour": 41
+     }
+    ]
+   },
+   "creux": 23,
+   "creuxDe": 63,
+   "revenus": [
+    {
+     "id": "wheat",
+     "$": 30288,
+     "part": 44
+    },
+    {
+     "id": "wood",
+     "$": 24467,
+     "part": 36
+    },
+    {
+     "id": "straw",
+     "$": 6810,
+     "part": 10
+    },
+    {
+     "id": "stone",
+     "$": 1851,
+     "part": 3
+    },
+    {
+     "id": "copper_ore",
+     "$": 1104,
+     "part": 2
+    },
+    {
+     "id": "cobalt_ore",
+     "$": 1079,
+     "part": 2
+    },
+    {
+     "id": "iron_ore",
+     "$": 960,
+     "part": 1
+    },
+    {
+     "id": "zinc_ore",
+     "$": 840,
+     "part": 1
+    },
+    {
+     "id": "silver_ore",
+     "$": 675,
+     "part": 1
+    },
+    {
+     "id": "nickel_ore",
+     "$": 210,
+     "part": 0
+    }
+   ],
+   "argent": [
+    {
+     "jour": 10,
+     "$": 540
+    },
+    {
+     "jour": 30,
+     "$": 10337
+    },
+    {
+     "jour": 60,
+     "$": 25722
+    },
+    {
+     "jour": 90,
+     "$": 41669
+    },
+    {
+     "jour": 120,
+     "$": 57337
+    }
+   ],
+   "depense": 11340,
+   "final": 57337,
+   "niveauFinal": 11,
+   "stockFinal": 100,
+   "champ": 20,
+   "finEnergie": 23,
+   "finTemps": 78,
+   "manque": {
+    "argent": 0,
+    "cailloux": 78,
+    "arbres": 0
+   },
+   "minutesJour": 12.5,
+   "heuresJeu": 26.3
+  }
+ },
+ "alertes": [
+  {
+   "niveau": "🟠",
+   "zone": "Niveaux",
+   "texte": "Tranquille : niveaux 4, 5, 6, 7, 8, 9, 10, 11, 12 jamais atteints en 120 jours."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Rythme",
+   "texte": "Tranquille : 108 jours sans rien de nouveau (à partir du jour 12)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Économie",
+   "texte": "Tranquille : 90 % des revenus viennent d'une seule chose (Blé)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Économie",
+   "texte": "Tranquille : 18836 $ à la fin pour 2300 $ dépensés : l'argent s'accumule sans usage."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Niveaux",
+   "texte": "Moyen : du niveau 9 au 10, 22 jours (palier 2.6 × plus long que d'habitude)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Niveaux",
+   "texte": "Moyen : du niveau 10 au 11, 27 jours (palier 3.2 × plus long que d'habitude)."
+  },
+  {
+   "niveau": "🔴",
+   "zone": "Niveaux",
+   "texte": "Moyen : niveau 12 jamais atteint en 120 jours."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Rythme",
+   "texte": "Moyen : 22 jours sans rien de nouveau (à partir du jour 62)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Économie",
+   "texte": "Moyen : 28308 $ à la fin pour 4600 $ dépensés : l'argent s'accumule sans usage."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Goulets",
+   "texte": "Moyen : pierres manquantes 79 % des jours (carrière vide)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Économie",
+   "texte": "Moyen : 40 objets invendus à la fin (l'étal limite les ventes)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Niveaux",
+   "texte": "Acharné : du niveau 9 au 10, 23 jours (palier 2.7 × plus long que d'habitude)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Niveaux",
+   "texte": "Acharné : du niveau 10 au 11, 27 jours (palier 3.2 × plus long que d'habitude)."
+  },
+  {
+   "niveau": "🔴",
+   "zone": "Niveaux",
+   "texte": "Acharné : niveau 12 jamais atteint en 120 jours."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Rythme",
+   "texte": "Acharné : 23 jours sans rien de nouveau (à partir du jour 63)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Économie",
+   "texte": "Acharné : 57337 $ à la fin pour 11340 $ dépensés : l'argent s'accumule sans usage."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Goulets",
+   "texte": "Acharné : pierres manquantes 78 % des jours (carrière vide)."
+  },
+  {
+   "niveau": "🟠",
+   "zone": "Économie",
+   "texte": "Acharné : 100 objets invendus à la fin (l'étal limite les ventes)."
+  },
+  {
+   "niveau": "🟢",
+   "zone": "Début",
+   "texte": "Joueur moyen : « Premiers pas » terminé le jour 7 (56 min de jeu)."
+  }
+ ]
+}
