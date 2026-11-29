@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.54** — 2026-11-29 23:48 — Livre : premier toucher
 - **0.3.53** — 2026-11-29 23:46 — Le livre de la cabane : 100 pages égarées
 - **0.3.52** — 2026-11-29 23:36 — Test escalier : repères de la nouvelle carrière
 - **0.3.51** — 2026-11-29 23:35 — Carrière du haut : chemin d'approche, route ronde, trou avec échelle
