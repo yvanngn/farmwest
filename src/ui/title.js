@@ -23,7 +23,7 @@ export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onPr
   { const ov = document.getElementById('ovTitle'); if (ov && !ov.querySelector('.version')) { const v = document.createElement('div'); v.className = 'version'; v.textContent = versionLabel();
     v.style.cssText = 'position:absolute;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));font:12px Nunito,sans-serif;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none'; ov.appendChild(v); } }
   const ov = $('#ovTitle'), cv = $('#titleCv'), ctx = cv.getContext('2d');
-  let W = 256, H = BH, hasSave = false, many = false, phase = 'tap', profileName = null;
+  let W = 256, H = BH, hasSave = false, many = false, phase = 'tap', profileName = null, menuAt = 0;   // menuAt : heure d'apparition du menu (29/11 : le toucher qui ouvre le menu ne doit pas cliquer un bouton qui apparaît sous le doigt)
   const pollen = Array.from({ length: 46 }, (_, i) => ({ x: (i * 97) % 400, y: (i * 53) % H, s: 3 + (i % 5), p: i * 1.7 }));
 
   function resize() {
@@ -134,7 +134,7 @@ export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onPr
     $('#titleTap').style.display = 'none';
     const m = $('#titleMenu');
     m.innerHTML = titleMenu(hasSave, many, profileName).map((it, i) => `<button data-id="${it.id}" class="${it.main ? 'primaire' : ''}" style="animation-delay:${i * 70}ms"><span>${it.icon}</span>${it.label}</button>`).join('');
-    m.style.display = '';
+    m.style.display = ''; menuAt = performance.now();
     m.querySelector('button')?.focus({ preventScroll: true });
   }
   function tap() {
@@ -145,6 +145,7 @@ export function createTitle({ audio, onContinue, onNew, onGames = () => {}, onPr
   addEventListener('keydown', e => { if (ov.classList.contains('on') && phase === 'tap' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(); } });
   $('#titleMenu').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (performance.now() - menuAt < 500) return;   // 29/11 : « Toucher pour commencer » ouvrait les Réglages quand on touchait en bas
     audio.play('ui');
     const id = b.dataset.id;
     if (id === 'continue') onContinue();

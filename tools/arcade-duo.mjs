@@ -31,7 +31,7 @@ const A = await tab(), B = await tab();
 for (const [P, name, uid] of [[A, 'Yvan', 'uA'], [B, 'Lou', 'uB']]) {
   await P.ev(`localStorage.clear()`); await P.send('Page.reload'); await sleep(3500);
   await P.ev(`(()=>{const e=document.querySelector('#ovTitle');e.click();e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))})()`); await sleep(800);
-  await P.ev(`[...document.querySelectorAll('#titleMenu button')].find(b=>/nouvelle|commencer/i.test(b.textContent))?.click()`); await sleep(800);
+  await sleep(600); await P.ev(`[...document.querySelectorAll('#titleMenu button')].find(b=>/nouvelle|commencer/i.test(b.textContent))?.click()`); await sleep(800);
   await P.ev(`[...document.querySelectorAll('button')].find(b=>/solo/i.test(b.textContent))?.click()`); await sleep(800);
   await P.ev(`document.querySelector('#iName').value='${name}'; document.querySelector('#bStart').click()`); await sleep(2500);
   await P.ev(`document.querySelector('#bIntroSkip')?.click()`); await sleep(2500);

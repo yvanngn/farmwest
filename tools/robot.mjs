@@ -46,7 +46,7 @@ for (const [W, H] of [[860, 400], [412, 860]]) {
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/play.html?debug` }); await sleep(3500);
   await ev(`localStorage.clear()`); await send('Page.reload'); await sleep(2500);
   await ev(`(()=>{const e=document.querySelector('#ovTitle');e.click();e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))})()`); await sleep(800);
-  await ev(`[...document.querySelectorAll('#titleMenu button')].find(b=>/nouvelle|commencer/i.test(b.textContent))?.click()`); await sleep(800);
+  await sleep(600); await ev(`[...document.querySelectorAll('#titleMenu button')].find(b=>/nouvelle|commencer/i.test(b.textContent))?.click()`); await sleep(800);
   await ev(`[...document.querySelectorAll('button')].find(b=>/solo/i.test(b.textContent))?.click()`); await sleep(800);
   await ev(`document.querySelector('#iName').value='Yvan'; document.querySelector('#bStart').click()`); await sleep(1800);
   await ev(`document.querySelector('#bIntroSkip')?.click()`); await sleep(1800);
