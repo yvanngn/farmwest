@@ -1,7 +1,7 @@
 // 19/11 : décors de la carrière (gravier gris-beige, parois en terrasses) et de la carrière profonde (canyon de grès rouge,
 // sol veiné, cristaux dans les parois). Les bouches de tunnel « % » se dessinent comme la paroi ; celle du jour est ouverte
 // par-dessus, dans le rendu (renderer.js).
-import { HAUT_HOLE, HAUT_STAIR_X, HAUT_STAIR_Y, LAYOUTS } from '../world/scenes.js';
+import { HAUT_HOLE, HAUT_STAIR_X, HAUT_STAIR_Y, HAUT_ROUTE, HAUT_CX, HAUT_CY, HAUT_YA, HAUT_GEO, LAYOUTS } from '../world/scenes.js';
 import { rng } from '../world/map.js';
 import { T, paintCliff } from './terrain.js';
 import { shade } from './pixel.js';
@@ -19,10 +19,29 @@ export function buildQuarry(name, season) {
     for (let k = 0; k < 7; k++) R(px + (r() * 15 | 0), py + (r() * 15 | 0), 1 + (r() * 2 | 0), 1, r() < .5 ? D : Lt);   // gravier
     if (r() < .18) { const a = px + (r() * 10 | 0), b = py + (r() * 10 | 0); R(a, b, 4, 3, shade(BASE, .7)); R(a, b, 3, 1, shade(BASE, 1.2)); }   // petit éclat
     if (deep && (x * 3 + y * 5) % 7 === 0) R(px, py + 6 + (x % 3), T, 1, shade(BASE, .86));   // veines du grès
-    if (ch === 'D' && name === 'carriere_haut' && x >= HAUT_HOLE.x && x < HAUT_HOLE.x + HAUT_HOLE.w && y >= HAUT_HOLE.y && y < HAUT_HOLE.y + HAUT_HOLE.h) {   // 29/11 : le gros trou et son escalier qui descend
-      R(px, py, T, T, '#2a2018'); R(px, py, T, T, 'rgba(0,0,0,.25)'); for (let k = 0; k < T; k += 4) R(px + 1, py + k, T - 2, 2, shade('#6a5a48', 1 - (y - HAUT_HOLE.y) * .12 - k / 90));
-      if (y === HAUT_HOLE.y) R(px, py, T, 3, '#8a7a62'); }
+    const haut = name === 'carriere_haut';
+    if (haut && y >= HAUT_YA) {   // 29/11 : le petit chemin d'approche : terre battue, touffes d'herbe, arbres et cailloux
+      if (HAUT_ROUTE.has(x + ',' + y)) R(px, py, T, T, 'rgba(130,100,62,.4)'); else if (r() < .35) { R(px + (r() * 12 | 0), py + (r() * 11 | 0), 2, 3, season === 3 ? '#e8eef0' : '#6c8a3a'); R(px + (r() * 12 | 0), py + (r() * 11 | 0), 1, 3, season === 3 ? '#cfd8dc' : '#85a548'); }
+      if (ch === 'T') { const top = season === 3 ? '#eef3f5' : season === 2 ? '#c8742c' : '#4f9a48'; R(px + 3, py + 14, 10, 2, 'rgba(20,12,4,.3)'); R(px + 7, py + 9, 3, 7, '#5b3a22');
+        for (let i = 0; i < 4; i++) { const w = 6 + i * 3, yy = py - 10 + i * 6; R(px + 8 - (w >> 1), yy, w, 7, '#2f6a3a'); R(px + 8 - (w >> 1), yy, w, 2, top); R(px + 8 - (w >> 1), yy + 5, w, 2, '#265a30'); } }
+      else if (ch === 'o') { R(px + 1, py + 13, 14, 2, 'rgba(20,12,4,.3)'); R(px + 2, py + 5, 12, 9, '#6e675c'); R(px + 3, py + 4, 9, 2, '#8a8376'); R(px + 3, py + 6, 4, 3, '#9a9386'); R(px + 8, py + 10, 5, 3, '#585248'); }
+    }
+    if (ch === 'D' && haut && x >= HAUT_HOLE.x && x < HAUT_HOLE.x + HAUT_HOLE.w && y >= HAUT_HOLE.y && y < HAUT_HOLE.y + HAUT_HOLE.h) R(px, py, T, T, '#1c1510');   // le gros trou (l'échelle se dessine par-dessus)
     else if (ch === 'D') { R(px, py, T, T, shade(BASE, .9)); for (let k = 0; k < T; k += 4) R(px + 2, py + k, 12, 2, shade(BASE, .78)); }   // marches
+  }
+  if (name === 'carriere_haut') {   // 29/11 : impression de hauteur : on regarde la fosse d'en haut, plus on descend plus c'est sombre ; l'ombre du bord tombe sur la route
+    const { RO, RF } = HAUT_GEO;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const rr = Math.hypot(x - HAUT_CX, y - HAUT_CY), dep = y >= HAUT_YA ? 0 : Math.max(0, Math.min(1, (RO - rr) / (RO - RF))), px = x * T, py = y * T;
+      if (dep > 0) { R(px, py, T, T, `rgba(14,10,34,${(dep * .42).toFixed(3)})`); }
+      if (L[y][x] !== '^' && y > 0 && L[y - 1][x] === '^') { R(px, py, T, 5, 'rgba(0,0,0,.3)'); R(px, py + 5, T, 2, 'rgba(0,0,0,.12)'); }   // ombre de la paroi
+      if (L[y][x] === '^' && y + 1 < H && L[y + 1][x] !== '^' && rr < RO + 1) R(px, py + T - 2, T, 2, 'rgba(255,236,200,.18)');   // arête éclairée en haut de la paroi
+    }
+    const hx = HAUT_HOLE.x * T, hy = HAUT_HOLE.y * T, hw = HAUT_HOLE.w * T, hh = HAUT_HOLE.h * T;   // le trou : bord de pierres, fond noir, échelle de bois
+    R(hx - 3, hy - 3, hw + 6, 3, '#9a8c74'); R(hx - 3, hy + hh, hw + 6, 3, '#6a5e4c'); R(hx - 3, hy, 3, hh, '#8a7c66'); R(hx + hw, hy, 3, hh, '#8a7c66');
+    for (let k = 0; k < 4; k++) R(hx + 4 + k * 3, hy + 3 + k * 5, hw - 8 - k * 6, 5, `rgba(0,0,0,${.12 + k * .1})`);
+    const lx = hx + (hw >> 1) - 8; R(lx, hy - 8, 3, hh - 6, '#7a4e2a'); R(lx + 13, hy - 8, 3, hh - 6, '#7a4e2a'); R(lx + 1, hy - 8, 1, hh - 6, '#a8703c'); R(lx + 14, hy - 8, 1, hh - 6, '#a8703c');
+    for (let k = 0, yy = hy - 4; yy < hy + hh - 10; k++, yy += 7) R(lx + 3, yy, 10, 2, k < 4 ? '#8a5a30' : '#5a3a20');
   }
   if (deep) {   // canyon : parois teintées de rouge sombre, cristaux qui brillent dans les parois
     g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(200,90,110,.55)';

@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
-import { LAYOUTS, SCENES, HAUT_W, HAUT_H, HAUT_DOOR_X, HAUT_FLOOR, HAUT_HOLE, HAUT_STAIR_X, HAUT_STAIR_Y, HAUT_ROUTE, QUARRY_DOOR_S, QUARRY_H } from '../src/world/scenes.js';
+import { STOPS } from '../src/systems/coach.js';
+import { LAYOUTS, SCENES, HAUT_STOP, HAUT_YA, HAUT_W, HAUT_H, HAUT_DOOR_X, HAUT_FLOOR, HAUT_HOLE, HAUT_STAIR_X, HAUT_STAIR_Y, HAUT_ROUTE, QUARRY_DOOR_S, QUARRY_H } from '../src/world/scenes.js';
 import { FARM_LINKS } from '../src/data/buildings.js';
 import { STAIR_STEPS, STAIR_HITS, STAIR_XP, hitStep, stepAt, stepOpen, stepsDone, stairDone, mergeStair, stairTalk } from '../src/systems/stair.js';
 import { QUESTS } from '../src/systems/quests.js';
@@ -70,4 +71,13 @@ test('carrière du haut : cailloux et filons dans le fond, jamais sur le plateau
   assert.ok(ks.length >= 80, 'un fond plein de cailloux : ' + ks.length);
   for (const k of ks) { const [x, y] = k.split(',').map(Number); assert.ok(y < 59 && !HAUT_ROUTE.has(k), 'bien placé : ' + k); }
   const veins = ks.filter(k => N.rocks[k].t === 'vein'); assert.ok(veins.length <= 4, 'quelques filons : ' + veins.length);
+});
+
+test('carrière du haut : petit chemin d’approche (arbres, cailloux, arrêt de diligence), puis route ronde jusqu’au fond', () => {
+  const flat = L.join('');
+  assert.ok((flat.match(/T/g) || []).length >= 15, 'des arbres sur le chemin'); assert.ok((flat.match(/o/g) || []).length >= 6, 'des cailloux');
+  assert.deepEqual(STOPS.carriere_haut && [STOPS.carriere_haut.x, STOPS.carriere_haut.y], [HAUT_STOP.x, HAUT_STOP.y], 'arrêt de la diligence à l’entrée');
+  assert.equal(STOPS.carriere, undefined, 'plus d’arrêt dans l’ancienne carrière');
+  assert.equal(L[HAUT_STOP.y][HAUT_STOP.x], '.'); assert.ok(HAUT_STOP.y > HAUT_YA);
+  const row = L[HAUT_YA - 1]; assert.ok(row.slice(HAUT_STAIR_X[0], HAUT_STAIR_X[2] + 1) === '^^^', 'les marches partent du bord de la fosse');
 });

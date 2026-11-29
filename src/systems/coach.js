@@ -1,6 +1,7 @@
 // 25/11 (niveau 10, demande de l'utilisateur) : la diligence. Un arrêt (panneau) dans chaque grande zone ; à partir du
 // niveau 10, on touche le panneau et on choisit sa destination : on y arrive aussitôt. Logique pure.
 import { levelOf } from './level.js';
+import { HAUT_STOP } from '../world/scenes.js';
 
 export const COACH_LEVEL = 10, COACH_PRICE = 20;   // 25/11 (l'utilisateur) : 20 $ le trajet
 export const STOPS = {   // panneau de l'arrêt (case) ; on descend juste en dessous
@@ -11,7 +12,7 @@ export const STOPS = {   // panneau de l'arrêt (case) ; on descend juste en des
   montagne: { n: 'La montagne', x: 5, y: 9 },
   port: { n: 'Le port', x: 5, y: 9 },
   plage: { n: 'Cabane du pêcheur', x: 20, y: 5 },
-  carriere: { n: 'La carrière', x: 18, y: 14 }
+  carriere_haut: { n: 'La carrière', x: HAUT_STOP.x, y: HAUT_STOP.y }   // 29/11 : l'arrêt est sur le petit chemin d'approche (la carrière du bas ne s'atteint plus que par l'échelle)
 };
 export const stopAt = (scene, x, y) => { const s = STOPS[scene]; return s && s.x === x && s.y === y ? scene : null; };
 export const coachOpen = S => levelOf(S.pxp || 0) >= COACH_LEVEL;

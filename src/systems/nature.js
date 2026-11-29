@@ -31,7 +31,7 @@ export function freeSpot(S, sc, x, y) {
     !(S.foret && S.foret.shrooms && S.foret.shrooms[k]);
   if (sc === 'wild') return !(S.wild && S.wild.rocks && S.wild.rocks[k]) && !(x < 4 && y < 7);
   if (sc === 'carriere') return Math.hypot(x - S.x, y - S.y) > 2 && !QUARRY_ROUTE.has(key(x, y));
-  if (sc === 'carriere_haut') return y < 59 && Math.hypot(x - S.x, y - S.y) > 2 && !HAUT_ROUTE.has(key(x, y));   // 29/11 : le plateau et le chemin restent dégagés
+  if (sc === 'carriere_haut') return Math.hypot(x - S.x, y - S.y) > 2 && !HAUT_ROUTE.has(key(x, y));   // 29/11 : le petit chemin et la route ronde restent dégagés
   if (sc === 'dedale') return Math.hypot(x - S.x, y - S.y) > 2 && !DEDALE_ROUTE.has(k) && !(S.dedale && S.dedale.trees[k]);   // lot 30b   // lot 29 : jamais sur le milieu des allées
   return false;
 }
