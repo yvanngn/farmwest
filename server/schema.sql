@@ -10,6 +10,7 @@ create table if not exists ferme_players_acc (          -- un joueur = un appare
 );
 -- 28/11 : profils (choix « Qui joue ? », avatar, code PIN) et appareils reconnus (jeton secret gardé par l'appareil)
 alter table ferme_players_acc add column if not exists pin_hash text;
+alter table ferme_players_acc add column if not exists pin_clair text;   -- 29/11 : code en clair, rendu par le mode god
 alter table ferme_players_acc add column if not exists avatar text not null default 'look';
 create table if not exists ferme_devices (
   token_hash text primary key,

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.37** — 2026-11-29 12:11 — Mode god : le code PIN est gardé en clair pour être redonné
 - **0.3.36** — 2026-11-29 12:09 — Profil : Entrée passe au PIN ; mode god : bouton Codes PIN
 - **0.3.35** — 2026-11-29 12:00 — Plus de reconnexion par le nom (recréait « Yvan » sans PIN) ; profils remis à zéro
 - **0.3.34** — 2026-11-28 23:28 — Plus de code famille ni de double saisie du code de partie ; profils remis à zéro

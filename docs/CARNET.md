@@ -315,3 +315,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 28/11 soir : code famille supprimé ; champ de code de partie en double retiré du menu Commencer (reste dans « Rejoindre une partie ») ; remise à zéro de tous les profils (PROFILES_EPOCH serveur + LOCAL_RESET appareils) pour repartir avec PIN obligatoire.
 - 29/11 : le jeu recréait le profil par le nom gardé (ferme_nom) via hello() sans PIN : chemin supprimé (initServer, startPicked0). PROFILES_EPOCH et LOCAL_RESET passés au 29/11 : nouvelle remise à zéro.
 - 29/11 : Entrée sur le nom du profil passe au PIN (au lieu de valider sans voir l erreur) ; mode god : bouton « Codes PIN » (serveur profiles_pins, mot magique, PIN retrouvés par test des 10 000 valeurs).
+- 29/11 : PIN gardé aussi en clair (pin_clair) : le bouton Codes PIN du mode god le lit directement (plus de recherche par empreintes).
