@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.41** — 2026-11-29 12:31 — Vagabond et mécano de profil : fini l'alternance avec le corps tourné
 - **0.3.40** — 2026-11-29 12:25 — Suppression de profil avec confirmation par PIN
 - **0.3.39** — 2026-11-29 12:18 — Création de profil : choisir l'avatar ne ramène plus sur le nom
 - **0.3.38** — 2026-11-29 12:12 — Codes PIN : fonction accessible avant identification

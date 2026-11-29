@@ -280,10 +280,12 @@ export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   drawCell(c, heroKey(name, L), img, S, col, row, d, x, y);
   return true;
 }
+const PROFIL_OK = { hero_hv_n: [0, 2], hero_fm_n: [0, 2] };   // images de profil utilisables (voir drawHeroPlanche)
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   const name = heroSheetName(L), S = SHEETS[name]; if (!S) return false;
   const img = heroSheetImage(name, L); if (!img) return false;
-  const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S), row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
+  const row = d === 0 ? 0 : d === 1 ? 1 : 2, ok = row === 2 && PROFIL_OK[name];   // 29/11 : vagabond et mécano de profil : seules les images 0 et 2 ont le corps dans le bon sens (les autres alternaient avec un corps tourné)
+  const col = ok ? ok[f ? Math.floor(t / HERO_SHEET_MS) % ok.length : 0] : f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S), x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
   drawCell(c, heroKey(name, L), img, S, col, row, d, x, y);
   return true;
 }
