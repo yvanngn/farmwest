@@ -280,18 +280,17 @@ export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   drawCell(c, heroKey(name, L), img, S, col, row, d, x, y);
   return true;
 }
-const PROFIL_OK = { hero_hv_n: 36, hero_fm_n: 24 };   // vagabond et mécano de profil : ligne de coupe (pixels de la planche) sous la tête
-// 29/11 : même cycle que le héros : pas, passage, pas, passage. Dans les images de passage (1 et 3) la tête est tournée de dos : on garde
-// la tête de l'image 0 (de profil) posée sur le corps et les jambes de l'image de passage. À l'arrêt : le passage (jambes jointes).
+const PROFIL_OK = { hero_hv_n: 1, hero_fm_n: 1 };   // vagabond et mécano de profil : les images 1 et 3 de la planche ont le torse tourné de dos
+// 29/11 : pour ces deux-là, le cycle de profil est : pas (image 0), passage, pas (image 2), passage. Le passage est l'image « debout »
+// (5e colonne : mêmes jambes jointes, même profil, bras le long du corps), levée d'un pixel. Tout vient de la planche d'origine.
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   const name = heroSheetName(L), S = SHEETS[name]; if (!S) return false;
   const img = heroSheetImage(name, L); if (!img) return false;
   const row = d === 0 ? 0 : d === 1 ? 1 : 2, cut = row === 2 && PROFIL_OK[name], x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh, key = heroKey(name, L);
   if (cut) {
-    const src = d === 3 ? mirrored(key, img, S.sw, S.sh) : img, p = f ? Math.floor(t / HERO_SHEET_MS) % 4 : 1, k = p, r = S.fh / S.sh, h = Math.round(cut * r);
-    if (p % 2 === 0) { drawCell(c, key, img, S, k, row, d, x, y); return true; }   // pas : l'image telle quelle
-    c.drawImage(src, k * S.sw, row * S.sh + cut, S.sw, S.sh - cut, x, y + h, S.fw, S.fh - h);   // passage : corps et jambes de l'image 1 ou 3…
-    c.drawImage(src, 0, row * S.sh, S.sw, cut, x, y, S.fw, h);   // … sous la tête de l'image 0
+    const p = f ? Math.floor(t / HERO_SHEET_MS) % 4 : 1;
+    if (p % 2 === 0) drawCell(c, key, img, S, p, row, d, x, y);
+    else drawCell(c, key, img, S, standCol(S), row, d, x, y - 1);
     return true;
   }
   const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S);

@@ -75,7 +75,7 @@ test('carrière du haut : cailloux et filons dans le fond, jamais sur le plateau
 
 test('carrière du haut : petit chemin d’approche (arbres, cailloux, arrêt de diligence), puis route ronde jusqu’au fond', () => {
   const flat = L.join('');
-  assert.ok((flat.match(/T/g) || []).length >= 15, 'des arbres sur le chemin'); assert.ok((flat.match(/o/g) || []).length >= 6, 'des cailloux');
+  assert.ok((flat.match(/T/g) || []).length >= 15, 'des arbres sur le chemin'); assert.ok(!flat.includes('o'), 'pas de cailloux dans le décor : ils sortent de la nature, sur la terre');
   assert.deepEqual(STOPS.carriere_haut && [STOPS.carriere_haut.x, STOPS.carriere_haut.y], [HAUT_STOP.x, HAUT_STOP.y], 'arrêt de la diligence à l’entrée');
   assert.equal(STOPS.carriere, undefined, 'plus d’arrêt dans l’ancienne carrière');
   assert.equal(L[HAUT_STOP.y][HAUT_STOP.x], '.'); assert.ok(HAUT_STOP.y > HAUT_YA);

@@ -606,11 +606,11 @@ export function buildHaut({ RO, RF, TURN }) {
   let seed = 29117; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const stop = { x: cx + 8, y: H - 8 };                                // l'arrêt de la diligence
   const free = (x, y) => m[y][x] === '.' && !route.has(key(x, y)) && Math.hypot(x - cx, y - (H - 1)) > 3 && Math.hypot(x - stop.x, y - stop.y) > 2.5 && y > ya + 1;
-  let trees = 0, rocks = 0;
-  for (let k = 0; k < 4000 && (trees < 34 || rocks < 12); k++) {       // des arbres (surtout au bord de la clairière) et quelques cailloux
+  let trees = 0;
+  for (let k = 0; k < 4000 && trees < 34; k++) {       // des arbres (surtout au bord de la clairière) ; les cailloux sortent de la nature, sur la terre battue
     const x = ax + (rnd() * (bx - ax + 1) | 0), y = ya + 2 + (rnd() * (H - 3 - ya - 2) | 0), edge = Math.min(x - ax, bx - x) < 5;
     if (!free(x, y) || m[y - 1][x] === 'T' || m[y][x - 1] === 'T') continue;
-    if (trees < 34 && (edge || rnd() < .25)) { m[y][x] = 'T'; trees++; } else if (rocks < 12 && !edge) { m[y][x] = 'o'; rocks++; } }
+    if (trees < 34 && (edge || rnd() < .25)) { m[y][x] = 'T'; trees++; } }
   for (const k of [...route]) { const [x, y] = k.split(',').map(Number); if (m[y][x] !== '.') route.delete(k); }   // (la route ne garde que des cases libres)
   const stairY = []; for (let y = ya - 1; y > 0 && [cx - 1, cx, cx + 1].every(x => m[y][x] === '^'); y--) stairY.push(y);
   return { layout: m.map(r => r.join('')), route, cx, cy, W, H, ya, hole, stop, stairY, floor: { x0: cx - 7, y0: cy - 7, x1: cx + 7, y1: cy + 7 } };
