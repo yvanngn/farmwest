@@ -17,6 +17,7 @@ test('plage : 64 × 24, passerelle jusqu’au port, squelette de baleine solide 
 });
 test('plage : chaque jour des coquillages (2 sortes) et des crabes ; on les ramasse, une fois ; le crabe se grille', () => {
   const { g, S } = makeGame({ state: { scene: 'plage', inv: {} } });
+  let sd = 7; g.rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const loot = ensureBeach(g), ks = Object.keys(loot);
   for (const [id, n] of Object.entries(BEACH_DAILY)) assert.equal(ks.filter(k => loot[k] === id).length, n, id);
   assert.ok(ITEMS.shell_spiral && ITEMS.shell_fan && ITEMS.crab && ITEMS.crab_cooked); assert.equal(COOK.crab, 'crab_cooked');
