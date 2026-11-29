@@ -457,10 +457,17 @@ export function buildParc(season) {
   { const [x, y, w, h] = box('x');   // montagnes russes : rails en bosses sur poteaux
     for (let k = 0; k <= w; k += 6) { const top = y + 14 + Math.round(Math.sin(k / 18) * 18 + Math.cos(k / 7) * 4); R(x + k, top + 4, 2, y + h - top - 4, '#8a5a32'); R(x + k - 3, top, 8, 3, '#c4342a'); R(x + k - 3, top + 3, 8, 1, '#3a2a28'); }
     R(x + 18, y + 2, 14, 8, '#3a8ae0'); R(x + 20, y + 4, 4, 3, '#ffe28a'); R(x + 26, y + 4, 4, 3, '#ffe28a'); }   // wagon
-  { const [x, y, w, h] = box('y'); R(x, y, w, h, '#5a5560'); R(x + 2, y + 2, w - 4, h - 4, '#7a7480'); R(x, y, w, 4, '#f2c832');   // piste
-    for (const [a, b, col] of [[10, 14, '#e8402a'], [40, 30, '#3a8ae0'], [70, 18, '#4ab04a']]) { R(x + a, y + b, 16, 10, col); R(x + a + 4, y + b + 2, 8, 4, '#bfe3f5'); R(x + a + 7, y + b - 10, 1, 10, '#2a2a30'); } }
+  { const [x, y, w, h] = box('y'); R(x, y, w, h, '#6a4a2e'); R(x + 2, y + 2, w - 4, h - 4, '#c49a64'); R(x, y, w, 4, '#f2c832');   // piste en planches
+    for (const [a, b, col] of [[10, 12, '#8a3a22'], [40, 22, '#2a5a8a'], [72, 14, '#4a7a34'], [100, 20, '#7a5a2a']]) {   // diligences du Far West : bâche, roues, passager
+      R(x + a, y + b, 18, 9, col); R(x + a + 1, y + b - 6, 16, 6, '#f4ead2'); R(x + a + 3, y + b - 8, 12, 2, col);
+      R(x + a - 1, y + b + 8, 4, 4, '#2a1a10'); R(x + a + 15, y + b + 8, 4, 4, '#2a1a10'); R(x + a + 4, y + b + 3, 4, 3, '#e8c890'); } }
   const booth = (k, roof, sign) => { const [x, y, w, h] = box(k); R(x, y + 8, w, h - 8, '#9a6a3c'); for (let i = 0; i < w; i += 8) R(x + i, y, 4, 9, roof), R(x + i + 4, y, 4, 9, '#f4ead2'); R(x + 4, y + 14, w - 8, 8, '#4a2a18'); signBoard(R, x + w / 2, y - 10, sign); };
   booth('z', '#e8402a', 'CHAMBOULE'); booth('q', '#3a8ae0', 'TIR');
+  booth('v', '#f2a0c8', 'CHOUCHOUS');   // stand de chouchous : auvent rose et bonbons
+  { const [x, y, w, h] = box('v'); for (const [a, b] of [[10, 14], [20, 14]]) R(x + a, y + b, 6, 4, ['#f2a0c8', '#fff', '#f07ab0'][(a + b) % 3]); }
+  { const [x, y, w, h] = box('l');   // labyrinthe de miroirs : façade en glaces argentées avec reflets
+    R(x, y, w, h, '#5a6878'); for (let i = 0; i < w; i += 8) { R(x + i + 1, y + 3, 6, h - 6, (i / 8) % 2 ? '#bfe0ff' : '#e8f4ff'); R(x + i + 2, y + 5, 2, 6, '#ffffff'); }
+    R(x, y + h - 4, w, 4, '#3a4452'); signBoard(R, x + w / 2, y - 6, 'MIROIRS'); }
   { const [x, y] = box('z'); for (const [a, b] of [[14, 15], [20, 15], [26, 15], [17, 11], [23, 11], [20, 7]]) R(x + a, y + b, 5, 4, ['#f2c832', '#4ab04a', '#e8402a'][(a + b) % 3]); }
   { const [x, y] = box('q'); for (let k = 0; k < 4; k++) { R(x + 6 + k * 9, y + 16, 6, 4, '#f2c832'); R(x + 10 + k * 9, y + 15, 2, 2, '#e8802a'); } }
   { const [x, y, w, h] = box('j');   // maison hantée

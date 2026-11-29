@@ -302,17 +302,19 @@ LAYOUTS.town = buildTown();
 // Chaque attraction : lettre, position (coin haut-gauche), taille. L'entrée est en bas.
 export const PARC_B = {
   R: { x: 3, y: 2, w: 6, h: 6, n: 'Grande roue' }, I: { x: 13, y: 3, w: 5, h: 4, n: 'Carrousel' },
-  x: { x: 21, y: 2, w: 10, h: 5, n: 'Montagnes russes' }, y: { x: 3, y: 12, w: 6, h: 4, n: 'Autos tamponneuses' },
+  x: { x: 21, y: 2, w: 10, h: 5, n: 'Grand huit' }, y: { x: 3, y: 12, w: 7, h: 5, n: 'Tamponneuses du Far West' },
   z: { x: 13, y: 12, w: 3, h: 2, n: 'Chamboule-tout' }, q: { x: 18, y: 12, w: 3, h: 2, n: 'Stand de tir' },
-  j: { x: 24, y: 11, w: 6, h: 5, n: 'Maison hantée' }, u: { x: 13, y: 17, w: 2, h: 2, n: 'Barbe à papa' }
+  j: { x: 25, y: 11, w: 6, h: 6, n: 'Maison hantée' }, u: { x: 13, y: 17, w: 2, h: 2, n: 'Barbe à papa' },
+  v: { x: 18, y: 17, w: 2, h: 2, n: 'Chouchous' }, l: { x: 38, y: 3, w: 5, h: 6, n: 'Labyrinthe de miroirs' }
 };
 LAYOUTS.parc = (() => {
-  const W = 34, H = 24, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 'T' : 'g')));
+  const W = 44, H = 30, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 'T' : 'g')));
   const pave = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y][x] = '.'; };
   pave(1, 9, W - 2, 10); pave(1, 19, W - 2, 20); pave(16, 9, 17, H - 2); pave(11, 0, 11, 20); pave(22, 8, 22, 10);
+  pave(31, 1, 32, H - 2); pave(1, 27, W - 2, 28); pave(36, 9, 37, 9);   // allées : est, sud et nord-est
   for (const [k, b] of Object.entries(PARC_B)) { pave(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) m[y][x] = k; }
   m[0][11] = 'D';   // (porte du nord fermée plus bas : depuis le 21/11 la fête foraine est À L'EST du ranch, entrée à l'ouest)
-  for (const [x, y] of [[2, 18], [8, 21], [26, 21], [31, 18], [31, 8], [20, 16]]) if (m[y][x] === 'g') m[y][x] = 'T';
+  for (const [x, y] of [[2, 18], [8, 21], [26, 21], [29, 26], [35, 14], [40, 22], [42, 26], [8, 26], [24, 25], [40, 12], [40, 1], [2, 4]]) if (m[y][x] === 'g') m[y][x] = 'T';
   return m.map(r => r.join(''));
 })();
 // Montagne gelée (à l'est du quartier) : n neige, . sentier, T sapins enneigés, G grotte (on ne peut pas y entrer), w lac gelé (trous de pêche).
@@ -737,7 +739,7 @@ LAYOUTS.port = (() => {
   return m.map(r => r.join(''));
 })();
 
-export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@';   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
+export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vl';   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
 export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 

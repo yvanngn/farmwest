@@ -54,6 +54,7 @@ import { fishTick } from './systems/fishing.js';
 import { coldTick } from './systems/cold.js';
 import { createFishPanel } from './ui/fishPanel.js';
 import { createParcPanel } from './ui/parcPanel.js';
+import { createParcShow } from './ui/parcShow.js';
 import { nightTip } from './systems/camp.js';
 import { ghostTick } from './systems/ghost.js';
 import { BUSHES } from './data/recipes.js';
@@ -180,6 +181,7 @@ const potPanel = createPotPanel(g, audio);   // 20/11 : cuisine au chaudron   //
 const chestPanel = createChestPanel(g, audio);
 createFishPanel(g, audio);
 createParcPanel(g, audio);
+createParcShow(g);
 const mapView = createMapView(g, renderer, audio);
 const arcade = createArcade(g); g.bus.on('arcade', kind => arcade.open(kind)); g.bus.on('ballDuel', peer => arcade.challenge(peer));   // 27/11 (soir) : défi depuis les émojis
 const board = createBoard(g, audio);

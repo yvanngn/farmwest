@@ -65,6 +65,7 @@ export const ITEMS = {
   manteau: { n: 'Manteau d’hiver', p: 150, i: '🧥', keep: true, buy: 400, equip: 'corps' },
   bottes_vent: { n: 'Bottes de vent', p: 0, i: '👢', keep: true, equip: 'pieds', speed: 3, f: 1 },   // 20/11 : ×3 (avant ×4) en marchant (offertes à Yvan ; objet à gagner plus tard)   // protège du froid de la montagne (💡 vendu à l'étal du marché)
   barbe_papa: { n: 'Barbe à papa', p: 5, i: '🍭', eat: { e: 8 } },
+  chouchou: { n: 'Chouchou', p: 4, i: '🍬', eat: { e: 6 } },
   peluche: { n: 'Peluche', p: 30, i: '🧸', keep: true },
   peluche_geante: { n: 'Peluche géante', p: 120, i: '🐻', keep: true },
   backpack: { n: 'Sac à dos', p: 0, i: '🎒', keep: true },            // apporté du voyage

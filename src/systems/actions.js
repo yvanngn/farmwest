@@ -41,7 +41,7 @@ import { pickShroom } from './foret.js';
 import { repairAt, contribute, pickFieldTool, installBed, isRepaired } from './repair.js';
 import { pitchTent, tentAt, useTent } from './camp.js';
 import { cast, hook, zoneAt } from './fishing.js';
-import { parcAt, ride, startGame, buyStall } from './parc.js';
+import { parcAt, ride, startGame, buyStall, startMaze } from './parc.js';
 import { chestAt, placeChest } from './chests.js';
 import { withView } from './farmview.js';
 import { bookshelf, goldChestAt } from './cachette.js';
@@ -246,7 +246,7 @@ function act0(g, tx, ty) {
   if (sc === 'foret') { const r = chopStump(g, tx, ty); if (r) return 'hit'; }   // 19/11 : souche de la forêt
   if (sc === 'plage') { const r = pickBeach(g, tx, ty); if (r) return 'pick'; }   // 29/11 : coquillage ou crabe
   if (sc === 'foret') { const r = pickShroom(g, tx, ty); return r === 'progress' ? 'progress' : r ? 'pick' : r === false ? 'noknife' : 'none'; }
-  if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }
+  if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'maze') return startMaze(g, t) ? 'maze' : 'none'; if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }
   if (tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', '🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.'); return 'locked'; }
   if (sc === 'wild' && caveChestAt(S, tx, ty)) return openCaveChest(g, tx, ty) ? 'chest' : 'none';   // 27/11 (lot 10)
   if (sc === 'wild' && bigAt(S, tx, ty)) { const r = hitBig(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }
