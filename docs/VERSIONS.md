@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.50** — 2026-11-29 23:23 — Marche de profil du vagabond et de la mécano : même cycle que le héros
 - **0.3.49** — 2026-11-29 23:13 — Tests des conseils baies et vente mis à jour
 - **0.3.48** — 2026-11-29 23:11 — Profil vagabond et mécano : le pas s'échange en marchant ; plus de conseils sur les baies et la vente du bois
 - **0.3.47** — 2026-11-29 19:57 — Test de la carrière du haut : seuil de taille corrigé

@@ -280,18 +280,18 @@ export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   drawCell(c, heroKey(name, L), img, S, col, row, d, x, y);
   return true;
 }
-const PROFIL_OK = { hero_hv_n: 36, hero_fm_n: 36 };   // vagabond et mécano de profil : ligne de coupe (en pixels de la planche) entre le haut du corps et les jambes
-// 29/11 : de profil, seule l'image 0 a le corps dans le bon sens (les autres le montraient tourné, d'où le clignotement) : on garde son haut du corps
-// et on ne prend que les JAMBES des images 0 et 2 (les autres montrent des jambes déchirées de l'autre côté), avec un petit rebond pour que ça bouge.
+const PROFIL_OK = { hero_hv_n: 36, hero_fm_n: 24 };   // vagabond et mécano de profil : ligne de coupe (pixels de la planche) sous la tête
+// 29/11 : même cycle que le héros : pas, passage, pas, passage. Dans les images de passage (1 et 3) la tête est tournée de dos : on garde
+// la tête de l'image 0 (de profil) posée sur le corps et les jambes de l'image de passage. À l'arrêt : le passage (jambes jointes).
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   const name = heroSheetName(L), S = SHEETS[name]; if (!S) return false;
   const img = heroSheetImage(name, L); if (!img) return false;
   const row = d === 0 ? 0 : d === 1 ? 1 : 2, cut = row === 2 && PROFIL_OK[name], x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh, key = heroKey(name, L);
   if (cut) {
-    const src = d === 3 ? mirrored(key, img, S.sw, S.sh) : img, p = f ? Math.floor(t / HERO_SHEET_MS) % 4 : 0, k = p % 2 ? 2 : 0, bob = p % 2 ? -1 : 0, r = S.fh / S.sh, h = Math.round(cut * r);   // jambes des images 0 et 2 (celles où le corps est de profil), avec un petit rebond
-    c.drawImage(src, k * S.sw, row * S.sh, S.sw, cut, x, y + bob, S.fw, h);   // haut du corps (bras) de la même image que les jambes : les bras bougent aussi
-    if (p % 2) { c.save(); c.translate(x + S.fw, y + h + bob); c.scale(-1, 1); c.drawImage(src, 0, row * S.sh + cut, S.sw, S.sh - cut, 0, 0, S.fw, S.fh - h); c.restore(); }   // 29/11 : pas suivant = les jambes de l'image 0 retournées (les pieds sont vus de trois quarts, le pas s'échange)
-    else c.drawImage(src, 0, row * S.sh + cut, S.sw, S.sh - cut, x, y + h + bob, S.fw, S.fh - h);
+    const src = d === 3 ? mirrored(key, img, S.sw, S.sh) : img, p = f ? Math.floor(t / HERO_SHEET_MS) % 4 : 1, k = p, r = S.fh / S.sh, h = Math.round(cut * r);
+    if (p % 2 === 0) { drawCell(c, key, img, S, k, row, d, x, y); return true; }   // pas : l'image telle quelle
+    c.drawImage(src, k * S.sw, row * S.sh + cut, S.sw, S.sh - cut, x, y + h, S.fw, S.fh - h);   // passage : corps et jambes de l'image 1 ou 3…
+    c.drawImage(src, 0, row * S.sh, S.sw, cut, x, y, S.fw, h);   // … sous la tête de l'image 0
     return true;
   }
   const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S);
