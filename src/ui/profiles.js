@@ -11,7 +11,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 export function createProfiles({ getApi, storage = globalThis.localStorage, onChosen, onSkip = null }) {
   const ov = document.createElement('div'); ov.id = 'ovProfils'; ov.className = 'overlay'; document.body.appendChild(ov);
-  let view = 'list', list = [], err = '', choice = 'look', pinFor = null, pins = null;
+  let view = 'list', list = [], err = '', choice = 'look', pinFor = null, pins = null, fresh = false;   // fresh : le nom reçoit le curseur seulement à l'ouverture du formulaire (pas quand on choisit l'avatar)
   const api = () => getApi();
   const tile = p => {
     const em = avatarEmoji(p.avatar), L = p.look && p.look.skin;
@@ -43,7 +43,7 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
 ${msg}
         <div class="pf-row"><button class="primaire" id="pfNew">➕ Nouveau profil</button>${onSkip ? '<button id="pfSkip">Jouer sans profil</button>' : ''}</div></div>`;
     }
-    paint(); setTimeout(() => { if (view === 'create' && !err) ov.querySelector('#pfName')?.focus({ preventScroll: true }); else ov.querySelector('input')?.focus({ preventScroll: true }); ov.querySelector('.pf-err')?.scrollIntoView({ block: 'center' }); }, 50);
+    paint(); setTimeout(() => { if (view === 'create' && !err) { if (fresh) ov.querySelector('#pfName')?.focus({ preventScroll: true }); } else ov.querySelector('input')?.focus({ preventScroll: true }); fresh = false; ov.querySelector('.pf-err')?.scrollIntoView({ block: 'center' }); }, 50);
   }
   async function load() {   // la liste (si le code famille est bon, ou s'il n'y en a pas)
     try { list = await api().req('profiles_list'); err = ''; } catch (e) { list = []; err = ''; }
@@ -58,7 +58,7 @@ ${msg}
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.uid) return open(list.find(x => x.id === b.dataset.uid));
     if (b.dataset.av) { choice = b.dataset.av; const n = ov.querySelector('#pfName').value, pn = ov.querySelector('#pfNewPin').value; render(); ov.querySelector('#pfName').value = n; ov.querySelector('#pfNewPin').value = pn; return; }
-    if (b.id === 'pfNew') { view = 'create'; err = ''; return render(); }
+    if (b.id === 'pfNew') { view = 'create'; err = ''; fresh = true; return render(); }
     if (b.id === 'pfBack2') { ov.classList.remove('on'); return; }
     if (b.id === 'pfBack') { view = 'list'; err = ''; return render(); }
     if (b.id === 'pfSkip') { ov.classList.remove('on'); return onSkip && onSkip(); }

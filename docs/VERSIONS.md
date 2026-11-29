@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.39** — 2026-11-29 12:18 — Création de profil : choisir l'avatar ne ramène plus sur le nom
 - **0.3.38** — 2026-11-29 12:12 — Codes PIN : fonction accessible avant identification
 - **0.3.37** — 2026-11-29 12:11 — Mode god : le code PIN est gardé en clair pour être redonné
 - **0.3.36** — 2026-11-29 12:09 — Profil : Entrée passe au PIN ; mode god : bouton Codes PIN
