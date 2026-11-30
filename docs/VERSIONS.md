@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.69** — 2026-11-30 18:22 — carrière du haut : image ChatGPT en haute résolution, carrés verts retirés
 - **0.3.68** — 2026-11-30 18:02 — carrière du haut : nouvelle image, cabane du second chemin retirée
 - **0.3.67** — 2026-11-30 16:25 — carrière du haut : plan de l'image, pixels nets
 - **0.3.66** — 2026-11-30 08:14 — Chemin nord de la ferme libre de cailloux
