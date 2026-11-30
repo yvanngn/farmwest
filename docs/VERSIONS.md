@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.74** — 2026-11-30 22:29 — Carrière : la grotte du fond de la fosse mène à Simplet
 - **0.3.73** — 2026-11-30 22:14 — Carrière : l'image est ramenée à la grille (hitbox alignées sur le sentier)
 - **0.3.72** — 2026-11-30 21:44 — Carrière : hitbox d'après l'image ; ville : bâtiments plus grands ; toucher une entrée = on entre
 - **0.3.71** — 2026-11-30 21:27 — ville : 9 bâtiments de la planche (forge, shérif, magasin, écurie, atelier, bureau, maison, cabane, restaurant)

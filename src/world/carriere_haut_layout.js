@@ -1,6 +1,6 @@
 // Plan de la carrière du haut : 75 × 56 tuiles de 16 px (1200 × 896 px, la taille exacte de l'image assets/carriere_haut.jpg).
 // ^ roc (solide) · . sol praticable · T arbre · b hutte (solide) · D porte.
-// Porte du sud : l'entrée depuis la ferme. Grotte en bas à droite (case libre, on entre en marchant dedans) : la porte vers la zone d'après (carrière du bas).
+// Porte du sud : l'entrée depuis la ferme. Grotte au fond de la fosse, au centre (case libre, on entre en marchant dedans) : la porte vers la zone d'après (carrière du bas).
 // L'entrée du nord est fermée (éboulis). Pas d'escalier pour l'instant.
 // 30/11 (soir) : cases praticables recalculées d'après les couleurs de l'image (sentier de sable) : les hitbox suivent le dessin.
 export const CARRIERE_HAUT_ROWS = [
@@ -21,7 +21,7 @@ export const CARRIERE_HAUT_ROWS = [
   '^^^^b^^^^^^^^^b.....^....^^^^^^...........^....^^^....^^^^...^^^^^^^^TTTTTb',
   '^^^^^^^^^^^^^bbb.......^^^^^.....^^^^^^^^^^^^...^^^^...^^^^...^^^^^^^^TTTTT',
   '^^^^^^^^^^^^^....^^...^^^^^...^^^^^^^^^^^^^^^^...^^^^...^^^^...^^^^^^^TTTTT',
-  '^^^^T^^^^^^^^...^^...^^^^...^^^^^^^^^^^^^^^^^^^...^^^^...^^^^..^^^^^^^^^TTT',
+  '^^^^T^^^^^^^^...^^...^^^^...^^^^^^^^...^^^^^^^^...^^^^...^^^^..^^^^^^^^^TTT',
   '^^T^^^^^^^^^...^^^..^^^^...^^^^^^b^^....b^.^^^^^...^^^^..^^^^^..^^^^^^^TTTT',
   'TTTT^^^^^^^...^^^...^^^^..^^^^^^b.........^b^^^^^..^^^^^..^^^^..^^^^^^^^TTT',
   'TTTT^^^^^^^...^^^..^^^^..^^^^^...............^^^^...^^^^..^^^^...^^^^^^T^bT',
@@ -46,9 +46,9 @@ export const CARRIERE_HAUT_ROWS = [
   '^TTT^^^^^^^^^^^^^^^^^^^^^^.....^^^^^^^^^^^^^^.^^^^^...^^^^^^^^^^^^^^^^^^^TT',
   '^TT^^^^^^^^^^^^^^^^^^^^^^^^^.......................^^^^^^^^^^^^^^^^^T^^TTTT',
   '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^..................^^^^^^^^^^^^^^^^^^^^^TTT^TT^',
-  '^^TT^^^^^^^^^^^^^^^^^^^^^^^^...................^^^^^..^^^^^^^^^^^^^TTT^T^Tb',
-  '^TTTT^^^^^^^^^^^^^^^^^^^^^^^T..............^^.........^^^^^^^^^^^^^T^^TTTTT',
-  'TTTT^^^^^^^^^^^^^^^^^^bb^^^^.....T.......b.^^^........^^^^^^^^^^^^^^^bTT^TT',
+  '^^TT^^^^^^^^^^^^^^^^^^^^^^^^...................^^^^^^^^^^^^^^^^^^^^TTT^T^Tb',
+  '^TTTT^^^^^^^^^^^^^^^^^^^^^^^T..............^^.......^^^^^^^^^^^^^^^T^^TTTTT',
+  'TTTT^^^^^^^^^^^^^^^^^^bb^^^^.....T.......b.^^^......^^^^^^^^^^^^^^^^^bTT^TT',
   '^TT^^^^^^^^^^^^^^^bbbbbbb^^^.............bb....^^^^^^..^^^^^^^^^^^^T^bT^^TT',
   'TTT^b^b^^^^^^^^^...bbbbbb^^^^..................^^^^^....^^^^^^^^TTTT^T^^^TT',
   'TTTb^bb^^^^^^^^^....bb^b.b^^..................T^^^^^^.^^^^^^^^T^TTTT^TTTTT^',

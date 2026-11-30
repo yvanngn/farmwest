@@ -342,3 +342,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Ville : bâtiments de la planche à 35 px par tuile de largeur (`BAT_W`, était 28).
 - Toucher une entrée (porte ou façade/dessin d'un magasin) : on y va et on entre directement, même au joystick (`src/systems/entree.js`). Test : `tests/entree.test.js`.
 - 30/11 (nuit) : cause réelle des hitbox fausses : l'image (1448 × 1086) était dessinée à sa taille, donc coupée et décalée sur la grille de 1200 × 896. Elle est maintenant ramenée à la grille (`quarry.js`) ; le plan de sentier suit le dessin, et le trajet entrée → centre suit la spirale (vérifié par superposition).
+- 30/11 (nuit) : la grotte est maintenant celle du fond de la fosse (centre, au bout de la spirale) : elle mène à la carrière du bas, où se tient Simplet ; on arrive en face de la grotte. L'ancienne grotte en bas à droite redevient du décor.

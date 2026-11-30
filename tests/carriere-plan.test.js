@@ -53,3 +53,9 @@ test('la route couvre exactement les cases praticables', () => {
   assert.ok(HAUT_ROUTE.size > 500);
   for (const k of HAUT_ROUTE) { const [x, y] = k.split(',').map(Number); assert.equal(L[y][x], '.'); }
 });
+
+test('la grotte du fond de la fosse est atteignable à pied depuis l\'entrée du sud', () => {
+  const seen = reach([[HAUT_DOOR_X, HAUT_H - 2]]);
+  for (let i = 0; i < HAUT_HOLE.w; i++) assert.ok(seen.has((HAUT_HOLE.x + i) + ',' + HAUT_HOLE.y), 'case de la grotte atteignable');
+  assert.ok(seen.has(Math.floor(HAUT_SPAWN.x) + ',' + Math.floor(HAUT_SPAWN.y)), 'l\'arrivée est reliée au reste');
+});
