@@ -12,7 +12,7 @@ const HAUT_IM = typeof Image !== 'undefined' ? Object.assign(new Image(), { src:
 function buildHautCanvas(L) {
   const H = L.length, W = L[0].length, c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d');
-  if (HAUT_IM && HAUT_IM.complete && HAUT_IM.naturalWidth) g.drawImage(HAUT_IM, 0, 0, W * T, H * T);
+  if (HAUT_IM && HAUT_IM.complete && HAUT_IM.naturalWidth) { g.imageSmoothingEnabled = false; g.drawImage(HAUT_IM, 0, 0, W * T, H * T); }   // pixels nets, sans flou
   else { const COL = { '^': '#78746c', '.': '#d0b881', T: '#2f6a3a', b: '#6a4524', D: '#1c1510' };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = COL[L[y][x]] || '#d0b881'; g.fillRect(x * T, y * T, T, T); } }
   g.fillStyle = 'rgba(12,8,6,.85)';   // le trou au centre : une ouverture sombre
