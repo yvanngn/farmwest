@@ -598,7 +598,7 @@ export function buildHaut({ RX, RY, FX, FY, TURN }) {
   const hole = { x: cx - 2, y: cy - 1, w: 4, h: 3 };
   for (let y = 0; y < ya; y++) for (let x = 0; x < W; x++) {   // le fond ovale, puis les gradins (paliers plats de 4 cases, parois de roc de 3)
     if (((x - cx) / FX) ** 2 + ((y - cy) / FY) ** 2 <= 1) open(x, y);
-    else { const t = dist(x, y) - (FY + 3); if (t >= 0 && t < RY - 6 && t % 7 < 4 && dist(x, y) <= RY - 3) open(x, y); } }
+    else { const t = dist(x, y) - (FY + 3); if (t >= 0 && t < RY - 6 && t % 6 < 3 && dist(x, y) <= RY - 3) open(x, y); } }   // 4e version : paliers plus serrés (3 cases) et parois de 3 : plus de hauteurs
   const r1 = FY + 1.5, th0 = Math.PI / 2, sweep = TURN * 2 * Math.PI, N = Math.ceil(sweep * r0 * 4);
   for (let i = 0; i <= N; i++) { const u = i / N, th = th0 + sweep * u, r = r0 - (r0 - r1) * u, px = cx + r * (RX / RY) * Math.cos(th), py = cy + r * Math.sin(th);
     disc(px, py, 2.2, open); disc(px, py, 1.2, (x, y) => route.add(key(x, y))); }   // la rampe en spirale, large de 4 à 5 cases
@@ -610,7 +610,7 @@ export function buildHaut({ RX, RY, FX, FY, TURN }) {
   for (let y = hole.y - 1; y <= hole.y + hole.h; y++) for (let x = hole.x - 1; x <= hole.x + hole.w; x++) route.add(key(x, y));   // le tour du trou reste dégagé
   for (let y = cy; y <= cy + FY; y++) for (let x = cx - 1; x <= cx + 1; x++) route.add(key(x, y));   // (et l'arrivée de l'escalier)
   // le raccourci : colonne de roc au milieu, de la clairière jusqu'au fond (20 marches)
-  for (let y = ya - 2; y > cy + FY + 1; y--) for (let x = cx - 1; x <= cx + 1; x++) m[y][x] = '^';
+  for (let y = ya - 1; y > cy + FY + 1; y--) for (let x = cx - 1; x <= cx + 1; x++) m[y][x] = "^";
   for (let x = cx - 1; x <= cx + 1; x++) m[cy + FY + 1][x] = '.';   // le pied de l'escalier touche le fond
   for (let d = -1; d <= 1; d++) m[H - 1][cx + d] = 'D';                // la porte vers la ferme principale
   for (let y = hole.y; y < hole.y + hole.h; y++) for (let x = hole.x; x < hole.x + hole.w; x++) m[y][x] = 'D';   // le trou et son échelle
@@ -628,6 +628,7 @@ export function buildHaut({ RX, RY, FX, FY, TURN }) {
   for (let k = 0; k < 2; k++) { const p = spot(2, 2, FY + 6, RY - 6); if (p) decor(p.x, p.y, 2, 2, 'k'); }          // deux grues
   for (let k = 0; k < 8; k++) { const p = spot(1, 1, FY + 5, RY - 4); if (p) m[p.y][p.x] = 'c'; }                  // caisses et tonneaux
   for (let k = 0; k < 2; k++) { const p = spot(8, 1, FY + 6, RY - 6); if (p) { decor(p.x, p.y, 8, 1, '='); m[p.y][p.x + 2] = 'w'; m[p.y][p.x + 6] = 'w'; } }   // voies et wagonnets
+  for (let k = 0; k < 16; k++) { const p = spot(1, 1, FY + 4, RY - 3); if (p) m[p.y][p.x] = 'P'; }   // tas de cailloux : on comprend que c'est une carrière (P : tas, solide)
   let trees = 0;
   for (let k = 0; k < 4000 && trees < 60; k++) {       // des arbres (surtout au bord de la clairière) ; les cailloux sortent de la nature, sur la terre battue
     const x = ax + (rnd() * (bx - ax + 1) | 0), y = ya + 2 + (rnd() * (H - 3 - ya - 2) | 0), edge = Math.min(x - ax, bx - x) < 5;

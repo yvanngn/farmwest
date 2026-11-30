@@ -26,6 +26,11 @@ export function buildQuarry(name, season) {
         for (let i = 0; i < 4; i++) { const w = 6 + i * 3, yy = py - 10 + i * 6; R(px + 8 - (w >> 1), yy, w, 7, '#2f6a3a'); R(px + 8 - (w >> 1), yy, w, 2, top); R(px + 8 - (w >> 1), yy + 5, w, 2, '#265a30'); } }
       else if (ch === 'o') { R(px + 1, py + 13, 14, 2, 'rgba(20,12,4,.3)'); R(px + 2, py + 5, 12, 9, '#6e675c'); R(px + 3, py + 4, 9, 2, '#8a8376'); R(px + 3, py + 6, 4, 3, '#9a9386'); R(px + 8, py + 10, 5, 3, '#585248'); }
     }
+    if (haut && ch === 'P') {   // tas de cailloux : trois ou quatre pierres de tailles différentes
+      R(px, py, T, T, BASE); R(px + 2, py + 9, 12, 4, 'rgba(20,12,4,.3)'); R(px + 3, py + 4, 7, 6, '#7a7468'); R(px + 8, py + 6, 6, 5, '#625c52'); R(px + 4, py + 2, 4, 3, '#9a9386'); R(px + 10, py + 3, 3, 3, '#8a8376');
+    } else if (haut && HAUT_ROUTE.has(x + ',' + y) && ch === '.') {   // le sentier : terre battue plus claire, bordée de petits cailloux
+      R(px, py, T, T, 'rgba(176,140,92,.55)'); R(px + (r() * 10 | 0), py + (r() * 12 | 0), 2, 1, 'rgba(90,70,44,.5)'); if (r() < .3) R(px + (r() * 14 | 0), py + (r() * 14 | 0), 2, 2, '#9a9386');
+    }
     if (haut && ch === '=') {   // voie de wagonnets : traverses en bois et deux rails
       R(px, py + 5, T, 2, '#6a4a2e'); R(px + 1, py + 2, T - 2, 1, '#9aa0a8'); R(px + 1, py + 11, T - 2, 1, '#9aa0a8'); R(px + 3, py + 6, 2, 1, '#4a3520'); R(px + 10, py + 6, 2, 1, '#4a3520');
     } else if (haut && ch === 'w') {   // wagonnet plein de pierres
