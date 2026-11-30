@@ -78,6 +78,7 @@ import { isPath, isGate, nearFarmExit } from './world/map.js';
 import { createPlayerMarket } from './net/market.js';
 import { facingTile } from './systems/movement.js';
 import { aimTile, frontTarget } from './systems/reach.js';
+import { hitFactor } from './systems/level.js';
 import { consume, boostTick } from './systems/player.js';
 import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
@@ -355,6 +356,7 @@ const input = createInput(cv, g, renderer, { isActive: () => started && !custom.
 // Bouton d'action : agit sur la tuile en face (ou frappe l'ennemi le plus proche avec l'épée).
 const ACT_COOLDOWN_MS = 300;   // 💡 au plus ~3 actions par seconde en restant appuyé
 let lastAct = -1e9;
+let pendingHit = null;   // appui trop tôt après un coup : on frappe dès que le geste est fini (au lieu d'ignorer l'appui)
 // 25/11 : l'icône du bouton ✋ montre l'outil que prendra la prochaine action (outil automatique)
 function previewTool() {
   const S = g.S; if (g.autoTools === false || !started) return null;
@@ -386,6 +388,8 @@ function doAction0(first = true) {
   if (it && it.eat && !it.seed) { if (consume(g, S.sel)) audio.play('feed'); return; }
   if (S.sel === 'axe' || S.sel === 'pick') {   // 20/11 : on vise la cible la plus proche ; sinon, coup dans le vide
     const aim = aimTile(S, S.sel, ft);
+    const busy = g.lastHit != null ? CFG.HIT_MS * hitFactor(S) - (g.now() - g.lastHit) : 0;   // le geste précédent n'est pas fini : on garde l'appui
+    if (aim && busy > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; doAction(true); }, busy + 20); return; }
     if (aim) { act(g, aim.tx, aim.ty); return; }
     act(g, ft.tx, ft.ty);   // 25/11 (demande de l'utilisateur) : plus de coup dans le vide (animation inutile quand il n'y a rien)
     return;
