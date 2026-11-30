@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.64** — 2026-11-30 07:50 — Profil à l'arrêt, carrière plus petite, un seul référentiel de cache
 - **0.3.63** — 2026-11-30 07:45 — Installer : vrai mobile seulement
 - **0.3.62** — 2026-11-30 07:43 — Prix : cache et mise à jour en direct
 - **0.3.61** — 2026-11-30 07:39 — Bouton d'installation : mobile seulement

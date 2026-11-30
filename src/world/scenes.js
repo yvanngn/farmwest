@@ -586,7 +586,7 @@ LAYOUTS.carriere = (() => {
 // une route ROUNDE (pas d'angles droits) descend en tournant autour de la fosse jusqu'à un grand fond rond plein de cailloux et
 // de quelques filons. Au milieu du fond : un trou avec une échelle vers l'ancienne carrière (le premier sous-sol : Simplet).
 // Raccourci : 20 marches à creuser (20 coups chacune) en ligne droite du bord de la fosse jusqu'au fond.
-export const HAUT_GEO = { RO: 36, RF: 10, TURN: 0.92 };           // rayon de la fosse, rayon du fond, tour (fraction) de la route
+export const HAUT_GEO = { RO: 34, RF: 8, TURN: 0.75 };           // rayon de la fosse, rayon du fond, tour (fraction) de la route
 export function buildHaut({ RO, RF, TURN }) {
   const cx = RO + 3, cy = RO + 3, W = 2 * cx + 1, r0 = RO - 3, ya = cy + r0 - 2, H = ya + 25;
   const m = grid(W, H, '^'), route = new Set(), key = (x, y) => x + ',' + y;

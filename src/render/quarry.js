@@ -34,12 +34,12 @@ export function buildQuarry(name, season) {
     const rad = (x, y) => Math.hypot(x - HAUT_CX, y - HAUT_CY), SIDES = [[0, -1, 'n'], [0, 1, 's'], [-1, 0, 'w'], [1, 0, 'e']];
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const rr = rad(x, y), inPit = y < HAUT_YA, dep = !inPit ? 0 : Math.max(0, Math.min(1, (RO - rr) / (RO - RF))), px = x * T, py = y * T;
-      if (dep > 0) R(px, py, T, T, `rgba(10,8,40,${(Math.pow(dep, 1.15) * .6).toFixed(3)})`);   // plus on descend, plus c'est sombre et froid
+      if (dep > 0) R(px, py, T, T, `rgba(10,8,40,${(Math.pow(dep, 1.1) * (L[y][x] === '^' ? .78 : .92)).toFixed(3)})`);   // la route (claire) s'assombrit plus vite que la paroi   // plus on descend, plus c'est sombre et froid
       if (!inPit) continue;
       if (L[y][x] !== '^') {   // la route : côté paroi (en haut) une ombre, côté vide (en bas) un bord de pierre et le noir de la chute
         for (const [dx, dy, s4] of SIDES) { const X = x + dx, Y = y + dy; if (!L[Y] || L[Y][X] !== '^') continue;
           const drop = rad(X, Y) < rr, ex = s4 === 'n' ? [0, 0, T, 5] : s4 === 's' ? [0, T - 5, T, 5] : s4 === 'w' ? [0, 0, 5, T] : [T - 5, 0, 5, T];
-          if (drop) { R(px + ex[0], py + ex[1], ex[2], ex[3], 'rgba(214,194,150,.55)'); const fx = s4 === 'n' ? [0, -4, T, 4] : s4 === 's' ? [0, T, T, 6] : s4 === 'w' ? [-4, 0, 4, T] : [T, 0, 6, T]; R(px + fx[0], py + fx[1], fx[2], fx[3], 'rgba(0,0,0,.5)'); }   // bord du vide
+          if (drop) { R(px + ex[0], py + ex[1], ex[2], ex[3], 'rgba(214,194,150,.55)'); const fx = s4 === 'n' ? [0, -12, T, 12] : s4 === 's' ? [0, T, T, 14] : s4 === 'w' ? [-12, 0, 12, T] : [T, 0, 14, T]; R(px + fx[0], py + fx[1], fx[2], fx[3], 'rgba(0,0,0,.6)'); R(px + fx[0] + (s4 === 'w' ? 0 : 0), py + fx[1], fx[2], fx[3] >> 1, 'rgba(0,0,0,.25)'); }   // bord du vide
           else R(px + ex[0], py + ex[1], ex[2], ex[3], 'rgba(0,0,0,.34)'); }   // pied de la paroi
       } else if (rr < RO + 1) {   // la paroi : strates de roche, plus claire en haut qu'en bas
         const up = L[y - 1] && L[y - 1][x] !== '^', down = L[y + 1] && L[y + 1][x] !== '^';

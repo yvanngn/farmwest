@@ -283,6 +283,22 @@ export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
 const PROFIL_OK = { hero_hv_n: 1, hero_fm_n: 1 };   // vagabond et mécano de profil : les images 1 et 3 de la planche ont le torse tourné de dos
 // 29/11 : pour ces deux-là, le cycle de profil est : pas (image 0), passage, pas (image 2), passage. Le passage est l'image « debout »
 // (5e colonne : mêmes jambes jointes, même profil, bras le long du corps), levée d'un pixel. Tout vient de la planche d'origine.
+// 30/11 : dans l'image « debout » de ces deux planches, les pieds pointent vers l'arrière (le visage regarde à gauche, les bouts de
+// bottes à droite). On retourne les jambes seulement (de la hanche aux bottes) dans une copie de la planche, calculée une fois.
+const STAND_FIX = { hero_hv_n: [33, 5, 23], hero_fm_n: [33, 8, 19] };   // [ligne des hanches, x début, x fin] dans l'image
+const STAND_FIXED = new Map();
+function standFixed(name, key, img, S) {
+  if (STAND_FIXED.has(key)) return STAND_FIXED.get(key);
+  let out = img;
+  try {
+    const [hy, x0, x1] = STAND_FIX[name], cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
+    const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0);
+    const ox = standCol(S) * S.sw, oy = 2 * S.sh + hy, w = x1 - x0, h = S.sh - hy;
+    g.clearRect(ox + x0, oy, w, h); g.save(); g.translate(ox + x0 + w, oy); g.scale(-1, 1); g.drawImage(img, ox + x0, oy, w, h, 0, 0, w, h); g.restore();
+    out = cv;
+  } catch { /* hors navigateur (tests) : image d'origine */ }
+  STAND_FIXED.set(key, out); return out;
+}
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   const name = heroSheetName(L), S = SHEETS[name]; if (!S) return false;
   const img = heroSheetImage(name, L); if (!img) return false;
@@ -290,7 +306,7 @@ function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   if (cut) {
     const p = f ? Math.floor(t / HERO_SHEET_MS) % 4 : 1;
     if (p % 2 === 0) drawCell(c, key, img, S, p, row, d, x, y);
-    else drawCell(c, key, img, S, standCol(S), row, d, x, y - 1);
+    else drawCell(c, key + '#d', standFixed(name, key, img, S), S, standCol(S), row, d, x, y - (f ? 1 : 0));
     return true;
   }
   const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S);
