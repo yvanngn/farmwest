@@ -611,6 +611,7 @@ export function buildHaut({ RX, RY, FX, FY, TURN }) {
   for (let y = cy; y <= cy + FY; y++) for (let x = cx - 1; x <= cx + 1; x++) route.add(key(x, y));   // (et l'arrivée de l'escalier)
   // le raccourci : colonne de roc au milieu, de la clairière jusqu'au fond (20 marches)
   for (let y = ya - 2; y > cy + FY + 1; y--) for (let x = cx - 1; x <= cx + 1; x++) m[y][x] = '^';
+  for (let x = cx - 1; x <= cx + 1; x++) m[cy + FY + 1][x] = '.';   // le pied de l'escalier touche le fond
   for (let d = -1; d <= 1; d++) m[H - 1][cx + d] = 'D';                // la porte vers la ferme principale
   for (let y = hole.y; y < hole.y + hole.h; y++) for (let x = hole.x; x < hole.x + hole.w; x++) m[y][x] = 'D';   // le trou et son échelle
   let seed = 29117; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -626,7 +627,6 @@ export function buildHaut({ RX, RY, FX, FY, TURN }) {
   for (let k = 0; k < 2; k++) { const p = spot(3, 3, FY + 8, RY - 9); if (p) decor(p.x, p.y, 3, 3, 'b'); }          // deux huttes
   for (let k = 0; k < 2; k++) { const p = spot(2, 2, FY + 6, RY - 6); if (p) decor(p.x, p.y, 2, 2, 'k'); }          // deux grues
   for (let k = 0; k < 8; k++) { const p = spot(1, 1, FY + 5, RY - 4); if (p) m[p.y][p.x] = 'c'; }                  // caisses et tonneaux
-  for (let k = 0; k < 6; k++) { const p = spot(1, 1, FY + 5, RY - 3); if (p) m[p.y][p.x] = 'o'; }                  // tas de pierres
   for (let k = 0; k < 2; k++) { const p = spot(8, 1, FY + 6, RY - 6); if (p) { decor(p.x, p.y, 8, 1, '='); m[p.y][p.x + 2] = 'w'; m[p.y][p.x + 6] = 'w'; } }   // voies et wagonnets
   let trees = 0;
   for (let k = 0; k < 4000 && trees < 60; k++) {       // des arbres (surtout au bord de la clairière) ; les cailloux sortent de la nature, sur la terre battue
