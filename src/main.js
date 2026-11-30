@@ -90,11 +90,17 @@ import { ADMIN, setAdmin, isTester } from './systems/admin.js';
 import { createCheatPanel } from './ui/cheatPanel.js';
 // Éditeur des textes : service commun (zedtk.com/atelier), chargé par index.html (window.COMMON).
 import { registreCommun, appliquerModifs, appliquerValides } from './systems/registreCommun.js';
+import { objetsPrix, appliquerPrix, appliquerTousPrix } from './systems/prixCommun.js';
+import { iconHTML } from './ui/icons.js';
 const COMMON_BASE = window.FARMWEST_COMMON_BASE || '/atelier/api';
 const ouvrirTextesCommuns = () => window.COMMON.ouvrirEditeur({
   jeu: 'farmwest', registre: registreCommun(), modifs: {}, base: COMMON_BASE, seuil: 8, titre: 'Textes de Farmwest',
   appliquer: (k, v) => { appliquerModifs({ [k]: v }, g.npcs); g.bus.emit('texts'); },
+  // 30/11 : onglet « 💰 Prix » (seulement pour les jeux à objets) : l'icône est celle du jeu (image pixel ou émoji)
+  prix: { objets: objetsPrix(), appliquer: appliquerPrix, icone: id => iconHTML(id).replace('<img ', '<img style="width:32px;height:32px;object-fit:contain;image-rendering:pixelated" ') },
 });
+// Prix modifiés depuis l'éditeur : chargés depuis le service commun, sans bloquer le jeu (sans réseau : prix d'origine)
+window.COMMON?.chargerPrix?.('farmwest', COMMON_BASE)?.then(appliquerTousPrix).catch(() => {});
 // Validations (empreintes des textes relus) : chargées depuis le service commun, sans bloquer le jeu.
 fetch(`${COMMON_BASE}/valides/farmwest`, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(appliquerValides).catch(() => {});
 import { tickTime } from './systems/time.js';
