@@ -65,10 +65,8 @@ export function ride(g, tile) {
   S.energy = Math.min(S.maxE, S.energy + r.e); S.minute += r.min;
   ((S.parc ||= {}).rides ||= {})[tile] = ((S.parc.rides || {})[tile] || 0) + 1;
   g.bus.emit('ride', tile);
-  if (r.show) {
-    g.bus.emit('parcShow', { kind: r.show, tile, txt: r.txt, list: r.show === 'haunt' ? haunting() : null });
-    g.bus.emit('toast', `+${r.e} ⚡ · ${r.min} minutes ont passé.`);
-  } else g.bus.emit('say', { name: r.n, color: '#f2c832', lines: [r.txt, `+${r.e} ⚡ · ${r.min} minutes ont passé.`] });
+  g.bus.emit('say', { name: r.n, color: '#f2c832', lines: [r.txt, `+${r.e} ⚡ · ${r.min} minutes ont passé.`] });
+  if (r.show) g.bus.emit('parcShow', { kind: r.show, tile, txt: r.txt, list: r.show === 'haunt' ? haunting() : null });
   return true;
 }
 export function buyStall(g, tile) {
