@@ -11,6 +11,8 @@ import { isSolid } from '../src/world/map.js';
 import { ensureNature } from '../src/systems/nature.js';
 import { MINEUR } from '../src/data/npcs.js';
 import { act } from '../src/systems/actions.js';
+// 30/11 : l'escalier est retiré du plan (image de référence) ; ces tests reviendront avec lui. Les tests du plan sont dans carriere-plan.test.js.
+const ESC_SKIP = 'escalier retiré pour l\'instant';
 
 const L = LAYOUTS.carriere_haut;
 test('carrière du haut : seul le nord de la ferme principale y mène ; l’ancienne carrière est le premier sous-sol', () => {
@@ -28,13 +30,13 @@ test('carrière du haut : la spirale mène du plateau au fond, sans l’escalier
   for (const k of HAUT_ROUTE) { const [x, y] = k.split(',').map(Number); assert.equal(L[y][x], '.', 'milieu du chemin : ' + k); }
   assert.ok(seen.size > 900, 'un long chemin : ' + seen.size);
 });
-test('escalier : 20 marches de 3 cases, pleines de roche tant qu’elles ne sont pas creusées, du plateau au fond', () => {
+test('escalier : 20 marches de 3 cases, pleines de roche tant qu’elles ne sont pas creusées, du plateau au fond', { skip: ESC_SKIP }, () => {
   assert.equal(HAUT_STAIR_Y.length, STAIR_STEPS); assert.equal(new Set(HAUT_STAIR_Y).size, STAIR_STEPS);
   for (const y of HAUT_STAIR_Y) for (const x of HAUT_STAIR_X) assert.equal(L[y][x], '^');
   assert.equal(L[HAUT_STAIR_Y[0] + 1][HAUT_STAIR_X[1]], '.', 'la 1re marche touche le plateau'); assert.equal(L[HAUT_STAIR_Y[19] - 1][HAUT_STAIR_X[1]], '.', 'la dernière touche le fond');
   assert.equal(L[HAUT_STAIR_Y[19] - 1][HAUT_STAIR_X[1]], '.');
 });
-test('escalier : on creuse dans l’ordre, 20 coups par marche, 150 XP une seule fois à la fin', () => {
+test('escalier : on creuse dans l’ordre, 20 coups par marche, 150 XP une seule fois à la fin', { skip: ESC_SKIP }, () => {
   const { g, S } = makeGame({ state: { scene: 'carriere_haut', sel: 'pick', energy: 1e9, tools: { pick: 1 }, inv: {}, pxp: 0 } });
   g.now = () => (g._t = (g._t || 0) + 10000);
   const X = HAUT_STAIR_X[1];
@@ -50,12 +52,12 @@ test('escalier : on creuse dans l’ordre, 20 coups par marche, 150 XP une seule
   assert.ok(stairDone(S)); assert.ok(S.pxp - xp0 >= STAIR_XP, 'les 150 XP de la quête'); const after = S.pxp;
   hitStep(g, X, HAUT_STAIR_Y[19]); assert.equal(S.pxp, after, 'une seule fois');
 });
-test('escalier : creusé à plusieurs (on garde le plus grand nombre de coups par marche)', () => {
+test('escalier : creusé à plusieurs (on garde le plus grand nombre de coups par marche)', { skip: ESC_SKIP }, () => {
   const { S } = makeGame();
   assert.equal(mergeStair(S, [20, 5, ...Array(18).fill(0)]), true); assert.equal(mergeStair(S, [3, 2]), false);
   assert.deepEqual(S.stair.hits.slice(0, 3), [20, 5, 0]); assert.equal(stepAt('carriere_haut', HAUT_STAIR_X[0], HAUT_STAIR_Y[7]), 7); assert.equal(stepAt('farm', 30, HAUT_STAIR_Y[7]), -1);
 });
-test('Simplet propose l’escalier à la première rencontre, encourage, puis remercie ; la quête s’ouvre', () => {
+test('Simplet propose l’escalier à la première rencontre, encourage, puis remercie ; la quête s’ouvre', { skip: ESC_SKIP }, () => {
   const { g, S } = makeGame(); const said = []; g.bus.on('say', m => said.push(m));
   assert.equal(QUESTS.escalier.unlock(S), false);
   assert.equal(stairTalk(g, MINEUR), true); assert.equal(S.stair.on, true); assert.ok(said[0].lines.length >= MINEUR.intro.length + 3);
