@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.61** — 2026-11-30 07:39 — Bouton d'installation : mobile seulement
 - **0.3.60** — 2026-11-30 07:36 — Éditeur : onglet Prix des objets
 - **0.3.59** — 2026-11-29 23:58 — Test plage : la porte nord mène à la route
 - **0.3.58** — 2026-11-29 23:57 — Test plage : tirage au hasard

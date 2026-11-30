@@ -12,7 +12,7 @@ export function setupInstall() {
   let ev = null;
   const b = document.createElement('button'); b.id = 'bInstall'; b.className = 'install-btn'; b.textContent = '📲 Installer Farmwest'; b.hidden = true;
   (document.getElementById('ovTitle') || document.body).appendChild(b);
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; b.hidden = false; });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; b.hidden = !isMobile(); });   // 30/11 : pas de bouton sur ordinateur (écran sans tactile) : l'installer n'aurait pas de sens
   b.addEventListener('click', async e => { e.stopPropagation(); if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch { /* rien */ } ev = null; b.hidden = true; });
   addEventListener('appinstalled', () => { b.hidden = true; });
   // voile « tourne / touche l'écran » en portrait sur téléphone
