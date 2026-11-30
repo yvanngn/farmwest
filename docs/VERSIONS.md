@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.67** — 2026-11-30 16:25 — carrière du haut : plan de l'image, pixels nets
 - **0.3.66** — 2026-11-30 08:14 — Chemin nord de la ferme libre de cailloux
 - **0.3.65** — 2026-11-30 07:51 — Test carrière : seuil du chemin
 - **0.3.64** — 2026-11-30 07:50 — Profil à l'arrêt, carrière plus petite, un seul référentiel de cache
