@@ -12,7 +12,7 @@ const HAUT_IM = typeof Image !== 'undefined' ? Object.assign(new Image(), { src:
 function buildHautCanvas(L) {
   const H = L.length, W = L[0].length, c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d');
-  if (HAUT_IM && HAUT_IM.complete && HAUT_IM.naturalWidth) g.drawImage(HAUT_IM, 0, 0);   // 1 pixel de l'image = 1 pixel du jeu : pas d'étirement, donc pas de flou
+  if (HAUT_IM && HAUT_IM.complete && HAUT_IM.naturalWidth) { g.imageSmoothingQuality = 'high'; g.drawImage(HAUT_IM, 0, 0, c.width, c.height); }   // 30/11 (soir) : l'image (1448 × 1086) est ramenée à la grille (1200 × 896) : avant elle était coupée et décalée, d'où les hitbox fausses
   else { const COL = { '^': '#78746c', '.': '#d0b881', T: '#2f6a3a', b: '#6a4524', D: '#1c1510' };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = COL[L[y][x]] || '#d0b881'; g.fillRect(x * T, y * T, T, T); } }
   return c;

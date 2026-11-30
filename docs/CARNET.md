@@ -341,3 +341,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Carrière du haut : les cases praticables sont recalculées d'après les couleurs de l'image (sentier de sable, seuil 20 % de sable par case de 16 px) : on marche sur le dessin du sentier, plus sur le haut des falaises. Nord toujours fermé (éboulis). Bas (sud, grotte) inchangé.
 - Ville : bâtiments de la planche à 35 px par tuile de largeur (`BAT_W`, était 28).
 - Toucher une entrée (porte ou façade/dessin d'un magasin) : on y va et on entre directement, même au joystick (`src/systems/entree.js`). Test : `tests/entree.test.js`.
+- 30/11 (nuit) : cause réelle des hitbox fausses : l'image (1448 × 1086) était dessinée à sa taille, donc coupée et décalée sur la grille de 1200 × 896. Elle est maintenant ramenée à la grille (`quarry.js`) ; le plan de sentier suit le dessin, et le trajet entrée → centre suit la spirale (vérifié par superposition).
