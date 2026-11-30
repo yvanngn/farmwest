@@ -5,6 +5,9 @@
 // toucher passe en plein écran paysage (screen.js, autoLandscape).
 import { isMobile, getOrient } from './screen.js';
 
+// 30/11 : vrai appareil mobile seulement (pas le « mode ordinateur » d'un navigateur de téléphone, ni un ordinateur à écran tactile)
+export const realMobile = () => typeof navigator !== 'undefined' && (navigator.userAgentData ? navigator.userAgentData.mobile === true : /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '')) && isMobile();
+
 export const installed = () => typeof matchMedia !== 'undefined' && (matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches);
 
 export function setupInstall() {
@@ -12,7 +15,7 @@ export function setupInstall() {
   let ev = null;
   const b = document.createElement('button'); b.id = 'bInstall'; b.className = 'install-btn'; b.textContent = '📲 Installer Farmwest'; b.hidden = true;
   (document.getElementById('ovTitle') || document.body).appendChild(b);
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; b.hidden = !isMobile(); });   // 30/11 : pas de bouton sur ordinateur (écran sans tactile) : l'installer n'aurait pas de sens
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; b.hidden = !realMobile(); });   // 30/11 : pas de bouton sur ordinateur (écran sans tactile) : l'installer n'aurait pas de sens
   b.addEventListener('click', async e => { e.stopPropagation(); if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch { /* rien */ } ev = null; b.hidden = true; });
   addEventListener('appinstalled', () => { b.hidden = true; });
   // voile « tourne / touche l'écran » en portrait sur téléphone
