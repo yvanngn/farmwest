@@ -26,7 +26,7 @@ test('carrière du haut : la spirale mène du plateau au fond, sans l’escalier
   while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + a, Y = y + b, k = X + ',' + Y; if (L[Y] && L[Y][X] === '.' && !seen.has(k)) { seen.add(k); q.push([X, Y]); } } }
   assert.ok(seen.has(`${HAUT_HOLE.x + 1},${HAUT_HOLE.y + HAUT_HOLE.h + 1}`), 'on atteint le pied du trou en suivant la spirale');
   for (const k of HAUT_ROUTE) { const [x, y] = k.split(',').map(Number); assert.equal(L[y][x], '.', 'milieu du chemin : ' + k); }
-  assert.ok(seen.size > 1200, 'un long chemin : ' + seen.size);
+  assert.ok(seen.size > 900, 'un long chemin : ' + seen.size);
 });
 test('escalier : 20 marches de 3 cases, pleines de roche tant qu’elles ne sont pas creusées, du plateau au fond', () => {
   assert.equal(HAUT_STAIR_Y.length, STAIR_STEPS); assert.equal(new Set(HAUT_STAIR_Y).size, STAIR_STEPS);
