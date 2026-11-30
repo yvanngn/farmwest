@@ -6,7 +6,22 @@ import { rng } from '../world/map.js';
 import { T, paintCliff } from './terrain.js';
 import { shade } from './pixel.js';
 
+// 30/11 : la carrière du haut est dessinée d'après l'image de référence (assets/carriere_haut.jpg), étirée sur la grille.
+// Le trou du centre reste marqué (sombre) pour qu'on le voie. Sans l'image (chargement lent), un dessin de secours en aplats.
+const HAUT_IM = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: 'assets/carriere_haut.jpg' }) : null;
+function buildHautCanvas(L) {
+  const H = L.length, W = L[0].length, c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
+  const g = c.getContext('2d');
+  if (HAUT_IM && HAUT_IM.complete && HAUT_IM.naturalWidth) g.drawImage(HAUT_IM, 0, 0, W * T, H * T);
+  else { const COL = { '^': '#78746c', '.': '#d0b881', T: '#2f6a3a', b: '#6a4524', D: '#1c1510' };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = COL[L[y][x]] || '#d0b881'; g.fillRect(x * T, y * T, T, T); } }
+  g.fillStyle = 'rgba(12,8,6,.85)';   // le trou au centre : une ouverture sombre
+  g.fillRect(HAUT_HOLE.x * T + 2, HAUT_HOLE.y * T + 2, HAUT_HOLE.w * T - 4, HAUT_HOLE.h * T - 4);
+  return c;
+}
+
 export function buildQuarry(name, season) {
+  if (name === 'carriere_haut') return buildHautCanvas(LAYOUTS[name]);
   const L0 = LAYOUTS[name], L = L0.map(r => r.replace(/%/g, '^')), H = L.length, W = L[0].length, deep = name === 'dedale';   // 21/11 : le style « canyon » servira au dédale profond (lot 30)
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d'), r = rng(name.length * 53 + season);

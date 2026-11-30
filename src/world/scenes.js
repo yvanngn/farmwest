@@ -588,65 +588,19 @@ LAYOUTS.carriere = (() => {
 // une route ROUNDE (pas d'angles droits) descend en tournant autour de la fosse jusqu'à un grand fond rond plein de cailloux et
 // de quelques filons. Au milieu du fond : un trou avec une échelle vers l'ancienne carrière (le premier sous-sol : Simplet).
 // Raccourci : 20 marches à creuser (20 coups chacune) en ligne droite du bord de la fosse jusqu'au fond.
-export const HAUT_GEO = { RX: 60, RY: 36, FX: 16, FY: 9, TURN: 0.75 };   // 3e version (image de référence) : fosse plus large que haute ; RX/RY = demi-axes du bord, FX/FY = demi-axes du fond
-export function buildHaut({ RX, RY, FX, FY, TURN }) {
-  const cx = RX + 3, cy = RY + 3, W = 2 * cx + 1, r0 = RY - 3, ya = cy + r0 - 2, H = ya + 25, K = RY / RX;
-  const dist = (x, y) => Math.hypot((x - cx) * K, y - cy);   // distance « en hauteur » : une ellipse vue comme un cercle
-  const m = grid(W, H, '^'), route = new Set(), key = (x, y) => x + ',' + y;
-  const disc = (px, py, rad, f) => { for (let y = Math.max(0, Math.floor(py - rad)); y <= Math.min(H - 1, Math.ceil(py + rad)); y++) for (let x = Math.max(0, Math.floor(px - rad)); x <= Math.min(W - 1, Math.ceil(px + rad)); x++) if (Math.hypot(x - px, y - py) <= rad) f(x, y); };
-  const open = (x, y) => { m[y][x] = '.'; };
-  const hole = { x: cx - 2, y: cy - 1, w: 4, h: 3 };
-  for (let y = 0; y < ya; y++) for (let x = 0; x < W; x++) {   // le fond ovale, puis les gradins (paliers plats de 4 cases, parois de roc de 3)
-    if (((x - cx) / FX) ** 2 + ((y - cy) / FY) ** 2 <= 1) open(x, y);
-    else { const t = dist(x, y) - (FY + 3); if (t >= 0 && t < RY - 6 && t % 6 < 3 && dist(x, y) <= RY - 3) open(x, y); } }   // 4e version : paliers plus serrés (3 cases) et parois de 3 : plus de hauteurs
-  const r1 = FY + 1.5, th0 = Math.PI / 2, sweep = TURN * 2 * Math.PI, N = Math.ceil(sweep * r0 * 4);
-  for (let i = 0; i <= N; i++) { const u = i / N, th = th0 + sweep * u, r = r0 - (r0 - r1) * u, px = cx + r * (RX / RY) * Math.cos(th), py = cy + r * Math.sin(th);
-    disc(px, py, 2.2, open); disc(px, py, 1.2, (x, y) => route.add(key(x, y))); }   // la rampe en spirale, large de 4 à 5 cases
-  const ax = cx - 15, bx = cx + 15;                                    // la clairière d'arrivée (le petit chemin)
-  for (let y = ya; y <= H - 2; y++) for (let x = ax; x <= bx; x++) open(x, y);
-  const path = [[cx, H - 2], [cx - 5, H - 9], [cx + 5, H - 15], [cx - 2, H - 21], [cx, ya + 1]];   // le petit chemin qui serpente
-  for (let i = 1; i < path.length; i++) { const [a, b] = path[i - 1], [c, d] = path[i], n = Math.ceil(Math.hypot(c - a, d - b) * 2);
-    for (let k = 0; k <= n; k++) disc(a + (c - a) * k / n, b + (d - b) * k / n, 1.6, (x, y) => route.add(key(x, y))); }
-  for (let y = hole.y - 1; y <= hole.y + hole.h; y++) for (let x = hole.x - 1; x <= hole.x + hole.w; x++) route.add(key(x, y));   // le tour du trou reste dégagé
-  for (let y = cy; y <= cy + FY; y++) for (let x = cx - 1; x <= cx + 1; x++) route.add(key(x, y));   // (et l'arrivée de l'escalier)
-  // le raccourci : colonne de roc au milieu, de la clairière jusqu'au fond (20 marches)
-  for (let y = ya - 1; y > cy + FY + 1; y--) for (let x = cx - 1; x <= cx + 1; x++) m[y][x] = "^";
-  for (let x = cx - 1; x <= cx + 1; x++) m[cy + FY + 1][x] = '.';   // le pied de l'escalier touche le fond
-  for (let d = -1; d <= 1; d++) m[H - 1][cx + d] = 'D';                // la porte vers la ferme principale
-  for (let y = hole.y; y < hole.y + hole.h; y++) for (let x = hole.x; x < hole.x + hole.w; x++) m[y][x] = 'D';   // le trou et son échelle
-  let seed = 29117; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-  const stop = { x: cx + 8, y: H - 14 };                                // l'arrêt de la diligence
-  const near = (x, y, rad) => { for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) if (route.has(key(x + i, y + j))) return true; return false; };
-  const free = (x, y) => m[y][x] === '.' && !route.has(key(x, y)) && Math.hypot(x - cx, y - (H - 1)) > 3 && Math.hypot(x - stop.x, y - stop.y) > 2.5 && y > ya + 1;
-  // décor de l'image : huttes en bois, caisses, wagonnets sur une voie, grue, tas de pierres, arbres au bord
-  const decor = (x, y, w, h, ch) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) m[y + j][x + i] = ch; };
-  const spot = (w, h, t0, t1) => { for (let k = 0; k < 4000; k++) { const x = cx - RX + 6 + (rnd() * (2 * RX - 12) | 0), y = cy - RY + 6 + (rnd() * (2 * RY - 12) | 0);
-    if (dist(x, y) < t0 || dist(x, y) > t1 || y > ya - 2) continue;
-    let ok = true; for (let j = 0; j < h && ok; j++) for (let i = 0; i < w && ok; i++) { const X = x + i, Y = y + j; if (m[Y][X] !== '.' || route.has(key(X, Y)) || Math.abs(X - cx) < 3 || Math.hypot(X - cx, Y - cy) < FY + 2) ok = false; }
-    if (ok && !near(x, y, 1)) return { x, y }; } return null; };
-  for (let k = 0; k < 2; k++) { const p = spot(3, 3, FY + 8, RY - 9); if (p) decor(p.x, p.y, 3, 3, 'b'); }          // deux huttes
-  for (let k = 0; k < 2; k++) { const p = spot(2, 2, FY + 6, RY - 6); if (p) decor(p.x, p.y, 2, 2, 'k'); }          // deux grues
-  for (let k = 0; k < 8; k++) { const p = spot(1, 1, FY + 5, RY - 4); if (p) m[p.y][p.x] = 'c'; }                  // caisses et tonneaux
-  for (let k = 0; k < 2; k++) { const p = spot(8, 1, FY + 6, RY - 6); if (p) { decor(p.x, p.y, 8, 1, '='); m[p.y][p.x + 2] = 'w'; m[p.y][p.x + 6] = 'w'; } }   // voies et wagonnets
-  for (let k = 0; k < 16; k++) { const p = spot(1, 1, FY + 4, RY - 3); if (p) m[p.y][p.x] = 'P'; }   // tas de cailloux : on comprend que c'est une carrière (P : tas, solide)
-  let trees = 0;
-  for (let k = 0; k < 4000 && trees < 60; k++) {       // des arbres (surtout au bord de la clairière) ; les cailloux sortent de la nature, sur la terre battue
-    const x = ax + (rnd() * (bx - ax + 1) | 0), y = ya + 2 + (rnd() * (H - 3 - ya - 2) | 0), edge = Math.min(x - ax, bx - x) < 5;
-    if (!free(x, y) || m[y - 1][x] === 'T' || m[y][x - 1] === 'T') continue;
-    if (edge || rnd() < .25) { m[y][x] = 'T'; trees++; } }
-  for (const k of [...route]) { const [x, y] = k.split(',').map(Number); if (m[y][x] !== '.') route.delete(k); }   // (la route ne garde que des cases libres)
-  const stairY = []; for (let y = ya - 1; y > 0 && [cx - 1, cx, cx + 1].every(x => m[y][x] === '^'); y--) stairY.push(y);
-  return { layout: m.map(r => r.join('')), route, cx, cy, W, H, ya, hole, stop, stairY, floor: { x0: cx - FX, y0: cy - FY, x1: cx + FX, y1: cy + FY } };
-}
-const HAUT = buildHaut(HAUT_GEO);
-export const HAUT_W = HAUT.W, HAUT_H = HAUT.H, HAUT_DOOR_X = HAUT.cx, HAUT_CX = HAUT.cx, HAUT_CY = HAUT.cy, HAUT_YA = HAUT.ya;
-export const HAUT_FLOOR = HAUT.floor;                                // le fond de la carrière (zone riche en cailloux et filons)
-export const HAUT_HOLE = HAUT.hole;                                  // le trou (et son échelle) au milieu du fond
-export const HAUT_STOP = HAUT.stop;                                  // l'arrêt de la diligence, sur le petit chemin
-export const HAUT_STAIR_X = [HAUT.cx - 1, HAUT.cx, HAUT.cx + 1];     // 3 cases de large
-export const HAUT_STAIR_Y = HAUT.stairY.slice(0, 20);                // marche 0 (bord de la fosse) → 19 (fond)
-export const HAUT_ROUTE = HAUT.route;
-LAYOUTS.carriere_haut = HAUT.layout;
+// 30/11 : la carrière du haut suit l'image de référence (assets/carriere_haut.jpg) : fosse ovale plus large que haute, paliers,
+// rampe en spirale qui descend depuis le sud jusqu'au centre (le point le plus bas). Pas d'escalier pour l'instant ; l'entrée du nord est fermée.
+export const HAUT_GEO = { RX: 60, RY: 36, FX: 16, FY: 9, TURN: 0.75 };   // (gardé pour compatibilité : plus utilisé pour le dessin)
+const HAUT_ROWS = CARRIERE_HAUT_ROWS, HAUT_ROUTE_SET = new Set();
+HAUT_ROWS.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === '.') HAUT_ROUTE_SET.add(x + ',' + y); });   // les cases praticables (sentier, rampe, fond)
+export const HAUT_W = HAUT_ROWS[0].length, HAUT_H = HAUT_ROWS.length;
+export const HAUT_DOOR_X = 63, HAUT_CX = 63, HAUT_CY = 39, HAUT_YA = 70;
+export const HAUT_FLOOR = { x0: 47, y0: 30, x1: 79, y1: 48 };         // le fond de la fosse (zone riche en cailloux)
+export const HAUT_HOLE = { x: 61, y: 35, w: 4, h: 3 };               // le trou au centre (descend vers la carrière du bas)
+export const HAUT_STOP = { x: 71, y: 81 };                           // l'arrêt de la diligence, sur le chemin du sud
+export const HAUT_STAIR_X = [], HAUT_STAIR_Y = [];                   // plus d'escalier (reviendra plus tard)
+export const HAUT_ROUTE = HAUT_ROUTE_SET;
+LAYOUTS.carriere_haut = HAUT_ROWS;
 // 21/11 (lot 30b) : le dédale profond, premier sous-sol, sous le trou de l'énorme rocher. Plus grand que la carrière
 // (62 × 52), mêmes allées larges ; au centre, l'échelle pour remonter. Arbres (dont le chêne), cailloux, filons un peu
 // moins rares, fleurs et marmottes à grandes griffes.
@@ -920,6 +874,7 @@ retarget('parc', 'ranch', 'musee', { x: 28.2, y: 11.9 });
 openDoors('montagne', [[28, 23], [29, 23]], 'musee', { x: 22.9, y: 1.8 }, line(28, 19, 29, 22));
 // 25/11 — niveau 12 : le zoo, au sud du musée (fermé avant le niveau 12).
 import { ENCLOS } from '../data/zoo.js';
+import { CARRIERE_HAUT_ROWS } from './carriere_haut_layout.js';
 LAYOUTS.zoo = (() => {
   const W = 34, H = 24, m = grid(W, H, 'g');
   for (let y = 0; y < H - 1; y++) { m[y][16] = '.'; m[y][17] = '.'; } for (let x = 1; x < W - 1; x++) { m[11][x] = '.'; m[12][x] = '.'; }
