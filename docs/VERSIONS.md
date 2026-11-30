@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.71** — 2026-11-30 21:27 — ville : 9 bâtiments de la planche (forge, shérif, magasin, écurie, atelier, bureau, maison, cabane, restaurant)
 - **0.3.70** — 2026-11-30 21:18 — carrière du haut : nouveau fichier d'image (évite l'ancien cache du navigateur)
 - **0.3.69** — 2026-11-30 18:22 — carrière du haut : image ChatGPT en haute résolution, carrés verts retirés
 - **0.3.68** — 2026-11-30 18:02 — carrière du haut : nouvelle image, cabane du second chemin retirée

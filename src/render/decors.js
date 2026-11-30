@@ -5,7 +5,16 @@
 export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', 'cypres', 'arbre_fleurs', 'rocher_grand', 'rocher_bas', 'cailloux', 'caillou', 'roche_plate', 'roche_pilier',
   'filon_cuivre', 'filon_etain', 'filon_argent', 'filon_fer', 'filon_or', 'filon_or2', 'filon_cobalt', 'filon_zinc', 'filon_nickel', 'saloon', 'fontaine',
   'diligence_gauche', 'diligence_face', 'diligence_dos', 'roue', 'diligence_caisse', 'diligence_trot',
-  'train_sud', 'train_nord', 'train_est', 'train_ouest'];   // 21/11 : train (vues nord, est, ouest gardées pour plus tard)
+  'train_sud', 'train_nord', 'train_est', 'train_ouest',
+  'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
+// 30/11 : bâtiments de la planche posés sur les emplacements de la ville (slot du plan, nom affiché sur la façade, sprite)
+export const TOWN_BAT = {
+  E: { sign: 'SHÉRIF', sprite: 'bat_sherif' }, J: { sign: 'CHARPENTIER', sprite: 'bat_atelier' }, G: { sign: 'FORGE', sprite: 'bat_forge' },
+  A: { sign: 'ANIMAUX', sprite: 'bat_ecurie' }, I: { sign: 'BIBLIOTHÈQUE', sprite: 'bat_bureau' }, O: { sign: 'BOULANGERIE', sprite: 'bat_maison' },
+  V: { sign: 'BOUCHERIE', sprite: 'bat_cabane' }, Y: { sign: 'RESTAURANT', sprite: 'bat_boutique' }, U: { sign: 'MAGASIN GÉNÉRAL', sprite: 'bat_magasin' }
+};
+export const batSprite = slot => { const b = TOWN_BAT[slot]; return b && decor(b.sprite) ? b.sprite : null; };
+// (fin 30/11)   // 21/11 : train (vues nord, est, ouest gardées pour plus tard)
 export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud (fraction depuis le haut)
 export const VEIN_DECOR = { copper: 'filon_cuivre', tin: 'filon_etain', silver: 'filon_argent', iron: 'filon_fer', gold: 'filon_or', cobalt: 'filon_cobalt', zinc: 'filon_zinc', nickel: 'filon_nickel' };
 const IM = {}, CACHE = new Map();

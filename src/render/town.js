@@ -1,5 +1,5 @@
 import { zoneTreeAt } from '../world/zonetrees.js';
-import { decor, drawDecor } from './decors.js';
+import { decor, drawDecor, batSprite, TOWN_BAT } from './decors.js';
 import { fountainSprite, facadeSprite, houseSprite , blit } from './props.js';
 import { paintGrass, paintOchre, paintRoad, paintPlanks, softEdge, OCHRE, paintRiver, paintBridge, paintCliff, autotile, ROAD, canopy, dress, roofFor, softPatches, barrel } from './terrain.js';
 // Centre du village pré-rendu : place pavée, halle du marché, panneau d'affichage,
@@ -84,6 +84,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
     R(ax, ay + (k > 2 ? 9 : 0), 10, 8, ['#fdf6e3', '#f6e7b0', '#e8f0f8'][k % 3]); R(ax + 2, ay + 2 + (k > 2 ? 9 : 0), 6, 1, '#8a7a6a'); R(ax + 2, ay + 4 + (k > 2 ? 9 : 0), 4, 1, '#8a7a6a'); R(ax + 4, ay - 1 + (k > 2 ? 9 : 0), 2, 2, '#d8443a');
   }
 
+  if (!batSprite('U')) {   // 30/11 : sans le bâtiment de la planche
   // magasin d'amélioration (x17-20, y2-4) : échoppe en bois, toit d'ardoise, enseigne, sacs et caisses
   const ux = TOWN_B.U.x * T, uy = TOWN_B.U.y * T, uw = 4 * T;
   R(ux + 2, uy - 4, uw - 4, 3 * T + 2, '#8a5a32');
@@ -96,12 +97,14 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
   // sacs et caisses devant
   disc(g, ux + 8, uy + 38, 5, '#c9a66a'); R(ux + 6, uy + 32, 4, 2, '#8a6a3a'); disc(g, ux + 9, uy + 37, 2, '#dcc394');
   R(ux + 46, uy + 32, 12, 10, '#a8774a'); R(ux + 46, uy + 32, 12, 2, '#c99560'); R(ux + 51, uy + 32, 2, 10, '#7a4f2e');
-  signBoard(R, ux + uw / 2, uy - 3, 'MAGASIN GÉNÉRAL');   // 27/11 (lot 4, [6]) : le magasin d'amélioration devient le magasin général de Michou
+  signBoard(R, ux + uw / 2, uy - 3, 'MAGASIN GÉNÉRAL');
+  }   // 27/11 (lot 4, [6]) : le magasin d'amélioration devient le magasin général de Michou
 
   // Farmwest (7c) : bâtiment western — fausse façade en planches verticales, corniche, auvent sur poteaux, contours sombres
   const OUT = '#2a1a10';
   function western(x0, y0, w, trim, trim2, sign, deco, opt = {}) {
     if (sign === 'SALOON' && decor('saloon')) return;   // lot 32 : le saloon de la planche fournie est dessiné par-dessus, en direct
+    if (Object.values(TOWN_BAT).some(b => b.sign === sign && decor(b.sprite))) return;   // 30/11 : bâtiment de la planche, dessiné en direct (renderer.js)
     const ux = x0 * T, uy = y0 * T, uw = w * T, top = uy - 28 - (opt.tall || 0);
     const wall = opt.wall || '#9a6a3c', wallD = shade(wall, 0.82), wallL = shade(wall, 1.12), OUT = shade(wall, 0.42);   // lot 11e : contour coloré (teinte du mur), plus de noir
     // ombre portée au sol
