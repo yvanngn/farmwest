@@ -597,7 +597,8 @@ export const HAUT_W = HAUT_ROWS[0].length, HAUT_H = HAUT_ROWS.length;
 export const HAUT_DOOR_X = 63, HAUT_CX = 63, HAUT_CY = 39, HAUT_YA = 70;
 export const HAUT_FLOOR = { x0: 47, y0: 30, x1: 79, y1: 48 };         // le fond de la fosse (zone riche en cailloux)
 export const HAUT_HOLE = { x: 61, y: 35, w: 4, h: 3 };               // le trou au centre (descend vers la carrière du bas)
-export const HAUT_STOP = { x: 71, y: 81 };                           // l'arrêt de la diligence, sur le chemin du sud
+export const HAUT_STOP = { x: 71, y: 81 };
+export const HAUT_SPAWN = { x: 65.5, y: 36.5 };                    // où l'on arrive depuis la carrière du bas : une case praticable à côté du trou                           // l'arrêt de la diligence, sur le chemin du sud
 export const HAUT_STAIR_X = [], HAUT_STAIR_Y = [];                   // plus d'escalier (reviendra plus tard)
 export const HAUT_ROUTE = HAUT_ROUTE_SET;
 LAYOUTS.carriere_haut = HAUT_ROWS;
@@ -767,7 +768,7 @@ export const SCENES = {
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
   carriere_haut: { W: HAUT_W, H: HAUT_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: HAUT_DOOR_X + d, y: HAUT_H - 1, to: 'lot', lot: 0, dir: 'S' })),
     ...Array.from({ length: HAUT_HOLE.w * HAUT_HOLE.h }, (_, i) => ({ x: HAUT_HOLE.x + i % HAUT_HOLE.w, y: HAUT_HOLE.y + (i / HAUT_HOLE.w | 0), to: 'carriere', spawn: { x: QUARRY_DOOR_S + .5, y: QUARRY_H - 2.6 } }))] },   // 29/11 : la carrière du haut
-  carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'carriere_haut', spawn: { x: HAUT_HOLE.x + HAUT_HOLE.w / 2, y: HAUT_HOLE.y + HAUT_HOLE.h + 1.2 } })) },   // 29/11 : premier sous-sol : l'escalier remonte au fond de la carrière du haut
+  carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'carriere_haut', spawn: { x: HAUT_SPAWN.x, y: HAUT_SPAWN.y } })) },   // 29/11 : premier sous-sol : l'escalier remonte au fond de la carrière du haut
   ...Object.fromEntries([0, 1, 2, 3].map(lot => { const D = [];   // 26/11 : mêmes sorties que la ferme vue par son propriétaire
     for (const d of ['N', 'S', 'E', 'W']) for (const [x, y] of VISIT_FARM.exits[d]) D.push({ x, y, to: 'edge:' + d });
     return ['farm:' + lot, { W: VISIT_FARM.W, H: VISIT_FARM.H, outdoor: true, doors: D }]; })),
