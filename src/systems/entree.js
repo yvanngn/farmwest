@@ -1,0 +1,23 @@
+import { doorAt, tileAt, SHOP_OF, TOWN_B } from '../world/scenes.js';
+import { TOWN_BAT, batSprite, decorH, decor, BAT_W } from '../render/decors.js';
+// 30/11 (soir) : toucher une entrée (porte, façade d'un magasin, y compris la partie du dessin qui dépasse du plan) : on y va et on entre tout de suite, même au joystick
+// Entrées touchables : voir input.js
+export function entranceTile(sc, tx, ty) {
+  if (doorAt(sc, tx, ty)) return { tx, ty };
+  if (sc !== 'town') return null;
+  const t = tileAt(sc, tx, ty);
+  let k = SHOP_OF[t] ? t : null;
+  if (!k) {
+    const px = (tx + .5) * 16, py = (ty + .5) * 16;
+    for (const q of [...Object.keys(TOWN_BAT), 'R']) {
+      const b = TOWN_B[q], n = q === 'R' ? (decor('saloon') ? 'saloon' : null) : batSprite(q); if (!b || !n) continue;
+      const W = q === 'R' ? 112 : b.w * BAT_W, bot = (b.y + b.h) * 16 + 7;
+      if (Math.abs(px - (b.x + b.w / 2) * 16) <= W / 2 && py <= bot && py >= bot - decorH(n, W)) { k = q; break; }
+    }
+  }
+  if (!k) return null;
+  const b = TOWN_B[k];
+  if (SHOP_OF[k]) return { tx: b.x + (b.w >> 1), ty: b.y + b.h - 1 };
+  if (k === 'Y' || k === 'R') return { tx: b.x + 2, ty: b.y + 2 };
+  return null;
+}

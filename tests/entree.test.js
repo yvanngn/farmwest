@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { entranceTile } from '../src/systems/entree.js';
+import { TOWN_B, SCENES, SHOP_OF, LAYOUTS, HAUT_FLOOR, HAUT_STOP } from '../src/world/scenes.js';
+
+test('toucher la façade d\'un magasin vise la case devant la porte (bas du plan, milieu)', () => {
+  for (const k of Object.keys(SHOP_OF)) {
+    const b = TOWN_B[k]; if (!b) continue;
+    const e = entranceTile('town', b.x + 1, b.y + 1);
+    assert.deepEqual(e, { tx: b.x + (b.w >> 1), ty: b.y + b.h - 1 }, k);
+  }
+});
+
+test('toucher une porte vise cette porte ; le sol nu ne vise rien', () => {
+  const d = SCENES.town.doors[0];
+  assert.deepEqual(entranceTile('town', d.x, d.y), { tx: d.x, ty: d.y });
+  assert.equal(entranceTile('town', 0, 1), null);
+});
+
+test('carrière du haut : le sentier du plan va jusqu\'au fond et à l\'arrêt', () => {
+  const L = LAYOUTS.carriere_haut;
+  assert.equal(L[HAUT_STOP.y][HAUT_STOP.x], '.');
+  assert.equal(L[(HAUT_FLOOR.y0 + HAUT_FLOOR.y1) >> 1][(HAUT_FLOOR.x0 + HAUT_FLOOR.x1) >> 1], '.');
+});

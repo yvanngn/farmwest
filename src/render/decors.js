@@ -13,6 +13,7 @@ export const TOWN_BAT = {
   A: { sign: 'ANIMAUX', sprite: 'bat_ecurie' }, I: { sign: 'BIBLIOTHÈQUE', sprite: 'bat_bureau' }, O: { sign: 'BOULANGERIE', sprite: 'bat_maison' },
   V: { sign: 'BOUCHERIE', sprite: 'bat_cabane' }, Y: { sign: 'RESTAURANT', sprite: 'bat_boutique' }, U: { sign: 'MAGASIN GÉNÉRAL', sprite: 'bat_magasin' }
 };
+export const BAT_W = 35;   // 30/11 (soir) : largeur affichée d'un bâtiment = BAT_W px par tuile de largeur du plan (était 28 : trop petits)
 export const batSprite = slot => { const b = TOWN_BAT[slot]; return b && decor(b.sprite) ? b.sprite : null; };
 // (fin 30/11)   // 21/11 : train (vues nord, est, ouest gardées pour plus tard)
 export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud (fraction depuis le haut)

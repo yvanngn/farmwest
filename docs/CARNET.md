@@ -336,3 +336,8 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 30/11 : bouton Installer seulement sur vrai mobile (agent utilisateur mobile + tactile) : masqué aussi en « mode ordinateur » d'un navigateur de téléphone.
 - 30/11 : (1) profil vagabond/mécano à l'arrêt : jambes retournées dans la copie de la planche (pieds vers l'avant), image 'debout' de la 5e colonne. (2) Carrière du haut : fosse plus petite (rayon 34, fond 8, 3/4 de tour), plus sombre en descendant, ombres de chute plus larges, plus de cailloux collés aux parois. (3) Un seul référentiel pour les textes et prix en cache (src/net/refCache.js, clé ferme_ref, reprend les anciennes clés), gzip si gros ou stockage plein, remis à jour au retour de la connexion (événement online). Test : tests/refCache.test.js.
 - 30/11 : passage nord de la ferme (x 14 à 18, y ≤ 10) interdit aux cailloux de la nature (pour ne jamais bloquer le chemin de la carrière sans pioche). Simulé : porte → trou de la carrière du haut et entrée du bas → gros rocher restent atteignables avec les cailloux générés.
+
+## 30/11 (soir) — carrière : hitbox, ville : bâtiments, entrées
+- Carrière du haut : les cases praticables sont recalculées d'après les couleurs de l'image (sentier de sable, seuil 20 % de sable par case de 16 px) : on marche sur le dessin du sentier, plus sur le haut des falaises. Nord toujours fermé (éboulis). Bas (sud, grotte) inchangé.
+- Ville : bâtiments de la planche à 35 px par tuile de largeur (`BAT_W`, était 28).
+- Toucher une entrée (porte ou façade/dessin d'un magasin) : on y va et on entre directement, même au joystick (`src/systems/entree.js`). Test : `tests/entree.test.js`.

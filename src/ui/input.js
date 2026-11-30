@@ -7,6 +7,7 @@ import { act } from '../systems/actions.js';
 import { ITEMS } from '../data/items.js';
 import { dirFrom } from '../systems/movement.js';
 import { withView, baseScene } from '../systems/farmview.js';
+import { entranceTile } from '../systems/entree.js';
 // 27/11 (nuit, demande de l'utilisateur) : chez un voisin, on laboure, sème et récolte comme chez soi (l'action se joue sur sa ferme)
 const farmHere = (g, x, y) => withView(g, () => farmAction(g, x, y));
 
@@ -28,6 +29,7 @@ export function createInput(cv, g, renderer, { isActive, onMenu }) {
     if (e.pointerType !== 'mouse') g.joyMode = true;   // 28/11 : au doigt, le héros ne marche jamais en touchant l'écran (même avant d'avoir touché le joystick)
     dragging = true; lastTile = tx + ',' + ty;
     { const en = enemyAt(g, tx + .5, ty + .5); if (en) { g.player.target = { tx, ty, reach: .4 }; return; } }   // lot 30a : toucher un monstre = aller au contact (le combat commence)
+    { const ent = entranceTile(S.scene || 'farm', tx, ty); if (ent) { g.player.target = { tx: ent.tx, ty: ent.ty, reach: 1.4 }; return; } }   // 30/11 : toucher une entrée = y aller et entrer
     if (repairAt(S, tx, ty)) { // rester appuyé sur un bâtiment délabré : dépôt continu
       clearInterval(hold);
       hold = setInterval(() => { if (repairAt(g.S, tx, ty) && Math.hypot(tx + .5 - g.S.x, ty + .5 - g.S.y) < 3.2) act(g, tx, ty); }, 420);   // un coup de marteau toutes les 0,4 s

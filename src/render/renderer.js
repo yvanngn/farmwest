@@ -3,7 +3,7 @@ import { CHEST_COLORS } from '../systems/chests.js';
 import { signBoard } from './pixfont.js';
 import { STOPS } from '../systems/coach.js';
 import { FOUR_POS } from '../systems/forge.js';
-import { drawDecor, drawDecorPart, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY, TOWN_BAT, batSprite } from './decors.js';
+import { drawDecor, drawDecorPart, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY, TOWN_BAT, batSprite, BAT_W } from './decors.js';
 import { folkSprite, CAST, drawFolk } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
@@ -796,7 +796,7 @@ let swing = null;
       R(2, -2, 12, 10, '#1a0c08'); const fl = 0.6 + 0.4 * Math.sin(now / 160); ctx.fillStyle = `rgba(255,${140 + 60 * fl | 0},40,${0.85})`; ctx.fillRect(x + 4, y + 2, 8, 5); R(6, 3, 4, 2, '#ffe08a');   // gueule et braises
       R(4, -20, 8, 7, '#4a2a1e'); R(5, -21, 6, 2, '#2a1810');   // cheminée
     } });
-    if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => drawDecor(ctx, n, (b.x + b.w / 2) * T, (b.y + b.h) * T + 7, b.w * 28) }); } }   // 30/11 : bâtiments de la planche
+    if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => drawDecor(ctx, n, (b.x + b.w / 2) * T, (b.y + b.h) * T + 7, b.w * BAT_W) }); } }   // 30/11 : bâtiments de la planche
     if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 112)) });   // lot 32 : le saloon ; 25/11 : refait (Gemini), le nom « BALOON » est dans l'image
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
     // 25/11 : arbres coupables du centre-ville et du ranch, palmiers de la plage (souche quand ils sont coupés)
