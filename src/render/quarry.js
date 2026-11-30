@@ -26,12 +26,24 @@ export function buildQuarry(name, season) {
         for (let i = 0; i < 4; i++) { const w = 6 + i * 3, yy = py - 10 + i * 6; R(px + 8 - (w >> 1), yy, w, 7, '#2f6a3a'); R(px + 8 - (w >> 1), yy, w, 2, top); R(px + 8 - (w >> 1), yy + 5, w, 2, '#265a30'); } }
       else if (ch === 'o') { R(px + 1, py + 13, 14, 2, 'rgba(20,12,4,.3)'); R(px + 2, py + 5, 12, 9, '#6e675c'); R(px + 3, py + 4, 9, 2, '#8a8376'); R(px + 3, py + 6, 4, 3, '#9a9386'); R(px + 8, py + 10, 5, 3, '#585248'); }
     }
+    if (haut && ch === '=') {   // voie de wagonnets : traverses en bois et deux rails
+      R(px, py + 5, T, 2, '#6a4a2e'); R(px + 1, py + 2, T - 2, 1, '#9aa0a8'); R(px + 1, py + 11, T - 2, 1, '#9aa0a8'); R(px + 3, py + 6, 2, 1, '#4a3520'); R(px + 10, py + 6, 2, 1, '#4a3520');
+    } else if (haut && ch === 'w') {   // wagonnet plein de pierres
+      R(px + 2, py + 5, 12, 7, '#4a4a52'); R(px + 3, py + 4, 10, 2, '#8a8376'); R(px + 4, py + 3, 3, 2, '#9a9386'); R(px + 9, py + 3, 3, 2, '#7a7468'); R(px + 3, py + 12, 3, 3, '#1c1c20'); R(px + 10, py + 12, 3, 3, '#1c1c20');
+    } else if (haut && ch === 'b') {   // hutte en bois : planches, toit de tôle, porte
+      R(px, py, T, T, '#8a5e36'); for (let k = 0; k < T; k += 4) R(px, py + k, T, 1, '#6a4524'); R(px, py, T, 4, '#5a6470'); R(px, py + 4, T, 1, '#3e4650');
+      if (((x + y) & 1) === 0) R(px + 5, py + 8, 6, 8, '#2a1a10');
+    } else if (haut && ch === 'k') {   // grue : mât, bras, poulie
+      R(px, py, T, T, BASE); R(px + 6, py, 3, T, '#6a4a2e'); R(px, py + 2, T, 2, '#7a5a38'); R(px + 8, py + 4, 1, 8, '#3a2a18'); R(px + 6, py + 12, 6, 2, '#3a3a40');
+    } else if (haut && ch === 'c') {   // caisse en bois
+      R(px + 3, py + 4, 10, 9, '#9a6a3c'); R(px + 3, py + 4, 10, 1, '#c4905a'); R(px + 3, py + 8, 10, 1, '#6a4524'); R(px + 8, py + 4, 1, 9, '#6a4524');
+    }
     if (ch === 'D' && haut && x >= HAUT_HOLE.x && x < HAUT_HOLE.x + HAUT_HOLE.w && y >= HAUT_HOLE.y && y < HAUT_HOLE.y + HAUT_HOLE.h) R(px, py, T, T, '#1c1510');   // le gros trou (l'échelle se dessine par-dessus)
     else if (ch === 'D') { R(px, py, T, T, shade(BASE, .9)); for (let k = 0; k < T; k += 4) R(px + 2, py + k, 12, 2, shade(BASE, .78)); }   // marches
   }
   if (name === 'carriere_haut') {   // 29/11 : impression de hauteur : on regarde la fosse d'en haut, plus on descend plus c'est sombre ; l'ombre du bord tombe sur la route
-    const { RO, RF } = HAUT_GEO;
-    const rad = (x, y) => Math.hypot(x - HAUT_CX, y - HAUT_CY), SIDES = [[0, -1, 'n'], [0, 1, 's'], [-1, 0, 'w'], [1, 0, 'e']];
+    const RO = HAUT_GEO.RY, RF = HAUT_GEO.FY, KK = HAUT_GEO.RY / HAUT_GEO.RX;   // fosse ovale : distances « en hauteur »
+    const rad = (x, y) => Math.hypot((x - HAUT_CX) * KK, y - HAUT_CY), SIDES = [[0, -1, 'n'], [0, 1, 's'], [-1, 0, 'w'], [1, 0, 'e']];
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const rr = rad(x, y), inPit = y < HAUT_YA, dep = !inPit ? 0 : Math.max(0, Math.min(1, (RO - rr) / (RO - RF))), px = x * T, py = y * T;
       if (dep > 0) R(px, py, T, T, `rgba(10,8,40,${(Math.pow(dep, 1.1) * (L[y][x] === '^' ? .78 : .92)).toFixed(3)})`);   // la route (claire) s'assombrit plus vite que la paroi   // plus on descend, plus c'est sombre et froid

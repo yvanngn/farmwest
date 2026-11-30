@@ -588,37 +588,54 @@ LAYOUTS.carriere = (() => {
 // une route ROUNDE (pas d'angles droits) descend en tournant autour de la fosse jusqu'à un grand fond rond plein de cailloux et
 // de quelques filons. Au milieu du fond : un trou avec une échelle vers l'ancienne carrière (le premier sous-sol : Simplet).
 // Raccourci : 20 marches à creuser (20 coups chacune) en ligne droite du bord de la fosse jusqu'au fond.
-export const HAUT_GEO = { RO: 34, RF: 8, TURN: 0.75 };           // rayon de la fosse, rayon du fond, tour (fraction) de la route
-export function buildHaut({ RO, RF, TURN }) {
-  const cx = RO + 3, cy = RO + 3, W = 2 * cx + 1, r0 = RO - 3, ya = cy + r0 - 2, H = ya + 25;
+export const HAUT_GEO = { RX: 60, RY: 36, FX: 16, FY: 9, TURN: 0.75 };   // 3e version (image de référence) : fosse plus large que haute ; RX/RY = demi-axes du bord, FX/FY = demi-axes du fond
+export function buildHaut({ RX, RY, FX, FY, TURN }) {
+  const cx = RX + 3, cy = RY + 3, W = 2 * cx + 1, r0 = RY - 3, ya = cy + r0 - 2, H = ya + 25, K = RY / RX;
+  const dist = (x, y) => Math.hypot((x - cx) * K, y - cy);   // distance « en hauteur » : une ellipse vue comme un cercle
   const m = grid(W, H, '^'), route = new Set(), key = (x, y) => x + ',' + y;
   const disc = (px, py, rad, f) => { for (let y = Math.max(0, Math.floor(py - rad)); y <= Math.min(H - 1, Math.ceil(py + rad)); y++) for (let x = Math.max(0, Math.floor(px - rad)); x <= Math.min(W - 1, Math.ceil(px + rad)); x++) if (Math.hypot(x - px, y - py) <= rad) f(x, y); };
   const open = (x, y) => { m[y][x] = '.'; };
   const hole = { x: cx - 2, y: cy - 1, w: 4, h: 3 };
-  disc(cx, cy, RF, open);                                              // le fond rond
-  const r1 = RF + 1.5, th0 = Math.PI / 2, sweep = TURN * 2 * Math.PI, N = Math.ceil(sweep * r0 * 4);
-  for (let i = 0; i <= N; i++) { const u = i / N, th = th0 + sweep * u, r = r0 - (r0 - r1) * u, px = cx + r * Math.cos(th), py = cy + r * Math.sin(th);
-    disc(px, py, 2.2, open); disc(px, py, 1.2, (x, y) => route.add(key(x, y))); }   // la route, large de 4 à 5 cases
+  for (let y = 0; y < ya; y++) for (let x = 0; x < W; x++) {   // le fond ovale, puis les gradins (paliers plats de 4 cases, parois de roc de 3)
+    if (((x - cx) / FX) ** 2 + ((y - cy) / FY) ** 2 <= 1) open(x, y);
+    else { const t = dist(x, y) - (FY + 3); if (t >= 0 && t < RY - 6 && t % 7 < 4 && dist(x, y) <= RY - 3) open(x, y); } }
+  const r1 = FY + 1.5, th0 = Math.PI / 2, sweep = TURN * 2 * Math.PI, N = Math.ceil(sweep * r0 * 4);
+  for (let i = 0; i <= N; i++) { const u = i / N, th = th0 + sweep * u, r = r0 - (r0 - r1) * u, px = cx + r * (RX / RY) * Math.cos(th), py = cy + r * Math.sin(th);
+    disc(px, py, 2.2, open); disc(px, py, 1.2, (x, y) => route.add(key(x, y))); }   // la rampe en spirale, large de 4 à 5 cases
   const ax = cx - 15, bx = cx + 15;                                    // la clairière d'arrivée (le petit chemin)
   for (let y = ya; y <= H - 2; y++) for (let x = ax; x <= bx; x++) open(x, y);
   const path = [[cx, H - 2], [cx - 5, H - 9], [cx + 5, H - 15], [cx - 2, H - 21], [cx, ya + 1]];   // le petit chemin qui serpente
   for (let i = 1; i < path.length; i++) { const [a, b] = path[i - 1], [c, d] = path[i], n = Math.ceil(Math.hypot(c - a, d - b) * 2);
     for (let k = 0; k <= n; k++) disc(a + (c - a) * k / n, b + (d - b) * k / n, 1.6, (x, y) => route.add(key(x, y))); }
   for (let y = hole.y - 1; y <= hole.y + hole.h; y++) for (let x = hole.x - 1; x <= hole.x + hole.w; x++) route.add(key(x, y));   // le tour du trou reste dégagé
-  for (let y = cy; y <= cy + RF; y++) for (let x = cx - 1; x <= cx + 1; x++) route.add(key(x, y));   // (et l'arrivée de l'escalier)
+  for (let y = cy; y <= cy + FY; y++) for (let x = cx - 1; x <= cx + 1; x++) route.add(key(x, y));   // (et l'arrivée de l'escalier)
+  // le raccourci : colonne de roc au milieu, de la clairière jusqu'au fond (20 marches)
+  for (let y = ya - 2; y > cy + FY + 1; y--) for (let x = cx - 1; x <= cx + 1; x++) m[y][x] = '^';
   for (let d = -1; d <= 1; d++) m[H - 1][cx + d] = 'D';                // la porte vers la ferme principale
   for (let y = hole.y; y < hole.y + hole.h; y++) for (let x = hole.x; x < hole.x + hole.w; x++) m[y][x] = 'D';   // le trou et son échelle
   let seed = 29117; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const stop = { x: cx + 8, y: H - 14 };                                // l'arrêt de la diligence
+  const near = (x, y, rad) => { for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) if (route.has(key(x + i, y + j))) return true; return false; };
   const free = (x, y) => m[y][x] === '.' && !route.has(key(x, y)) && Math.hypot(x - cx, y - (H - 1)) > 3 && Math.hypot(x - stop.x, y - stop.y) > 2.5 && y > ya + 1;
+  // décor de l'image : huttes en bois, caisses, wagonnets sur une voie, grue, tas de pierres, arbres au bord
+  const decor = (x, y, w, h, ch) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) m[y + j][x + i] = ch; };
+  const spot = (w, h, t0, t1) => { for (let k = 0; k < 4000; k++) { const x = cx - RX + 6 + (rnd() * (2 * RX - 12) | 0), y = cy - RY + 6 + (rnd() * (2 * RY - 12) | 0);
+    if (dist(x, y) < t0 || dist(x, y) > t1 || y > ya - 2) continue;
+    let ok = true; for (let j = 0; j < h && ok; j++) for (let i = 0; i < w && ok; i++) { const X = x + i, Y = y + j; if (m[Y][X] !== '.' || route.has(key(X, Y)) || Math.abs(X - cx) < 3 || Math.hypot(X - cx, Y - cy) < FY + 2) ok = false; }
+    if (ok && !near(x, y, 1)) return { x, y }; } return null; };
+  for (let k = 0; k < 2; k++) { const p = spot(3, 3, FY + 8, RY - 9); if (p) decor(p.x, p.y, 3, 3, 'b'); }          // deux huttes
+  for (let k = 0; k < 2; k++) { const p = spot(2, 2, FY + 6, RY - 6); if (p) decor(p.x, p.y, 2, 2, 'k'); }          // deux grues
+  for (let k = 0; k < 8; k++) { const p = spot(1, 1, FY + 5, RY - 4); if (p) m[p.y][p.x] = 'c'; }                  // caisses et tonneaux
+  for (let k = 0; k < 6; k++) { const p = spot(1, 1, FY + 5, RY - 3); if (p) m[p.y][p.x] = 'o'; }                  // tas de pierres
+  for (let k = 0; k < 2; k++) { const p = spot(8, 1, FY + 6, RY - 6); if (p) { decor(p.x, p.y, 8, 1, '='); m[p.y][p.x + 2] = 'w'; m[p.y][p.x + 6] = 'w'; } }   // voies et wagonnets
   let trees = 0;
-  for (let k = 0; k < 4000 && trees < 34; k++) {       // des arbres (surtout au bord de la clairière) ; les cailloux sortent de la nature, sur la terre battue
+  for (let k = 0; k < 4000 && trees < 60; k++) {       // des arbres (surtout au bord de la clairière) ; les cailloux sortent de la nature, sur la terre battue
     const x = ax + (rnd() * (bx - ax + 1) | 0), y = ya + 2 + (rnd() * (H - 3 - ya - 2) | 0), edge = Math.min(x - ax, bx - x) < 5;
     if (!free(x, y) || m[y - 1][x] === 'T' || m[y][x - 1] === 'T') continue;
-    if (trees < 34 && (edge || rnd() < .25)) { m[y][x] = 'T'; trees++; } }
+    if (edge || rnd() < .25) { m[y][x] = 'T'; trees++; } }
   for (const k of [...route]) { const [x, y] = k.split(',').map(Number); if (m[y][x] !== '.') route.delete(k); }   // (la route ne garde que des cases libres)
   const stairY = []; for (let y = ya - 1; y > 0 && [cx - 1, cx, cx + 1].every(x => m[y][x] === '^'); y--) stairY.push(y);
-  return { layout: m.map(r => r.join('')), route, cx, cy, W, H, ya, hole, stop, stairY, floor: { x0: cx - 7, y0: cy - 7, x1: cx + 7, y1: cy + 7 } };
+  return { layout: m.map(r => r.join('')), route, cx, cy, W, H, ya, hole, stop, stairY, floor: { x0: cx - FX, y0: cy - FY, x1: cx + FX, y1: cy + FY } };
 }
 const HAUT = buildHaut(HAUT_GEO);
 export const HAUT_W = HAUT.W, HAUT_H = HAUT.H, HAUT_DOOR_X = HAUT.cx, HAUT_CX = HAUT.cx, HAUT_CY = HAUT.cy, HAUT_YA = HAUT.ya;
@@ -739,7 +756,7 @@ LAYOUTS.port = (() => {
   return m.map(r => r.join(''));
 })();
 
-export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vl';   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
+export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb';   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
 export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 
