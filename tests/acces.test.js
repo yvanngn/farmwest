@@ -76,7 +76,7 @@ test('21/11 : aucune route ne bute sur un arbre ou une barrière (ni au milieu, 
 
 test('21/11 : aucun arbre à moins de 3 cases d’une sortie (la route se voit jusqu’au bord)', async () => {
   const { LAYOUTS, SCENES } = await import('../src/world/scenes.js');
-  for (const [k, S] of Object.entries(SCENES)) { const L = LAYOUTS[k]; if (!S.outdoor || !Array.isArray(L) || k === 'foret' || k === 'wild') continue;
+  for (const [k, S] of Object.entries(SCENES)) { const L = LAYOUTS[k]; if (!S.outdoor || !Array.isArray(L) || k === 'foret' || k === 'wild' || k === 'carriere_haut') continue;   // la carrière du haut garde les arbres de son image
     for (const d of S.doors || []) for (let y = d.y - 3; y <= d.y + 3; y++) for (let x = d.x - 3; x <= d.x + 3; x++) {
       if (x <= 0 || y <= 0 || x >= S.W - 1 || y >= S.H - 1) continue;
       assert.notEqual((L[y] || '')[x], 'T', `${k} : arbre en (${x},${y}) près de la sortie (${d.x},${d.y})`); } }

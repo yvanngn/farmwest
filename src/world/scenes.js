@@ -1040,7 +1040,7 @@ export function widenTownExits() {
 }
 widenTownExits();
 // 21/11 : aucun arbre à moins de 3 cases d'une sortie, dans toutes les zones extérieures (son feuillage cacherait la route).
-for (const [sc, S] of Object.entries(SCENES)) { const L = LAYOUTS[sc]; if (!S.outdoor || !Array.isArray(L) || sc === 'foret' || sc === 'wild') continue;
+for (const [sc, S] of Object.entries(SCENES)) { const L = LAYOUTS[sc]; if (!S.outdoor || !Array.isArray(L) || sc === 'foret' || sc === 'wild' || sc === 'carriere_haut') continue;   // la carrière du haut garde le plan de l'image
   for (const d of S.doors || []) for (let y = Math.max(1, d.y - 3); y <= Math.min(S.H - 2, d.y + 3); y++) for (let x = Math.max(1, d.x - 3); x <= Math.min(S.W - 2, d.x + 3); x++)
     if (L[y][x] === 'T') setCell(sc, x, y, [L[y][x - 1], L[y][x + 1], L[y - 1][x], L[y + 1][x]].find(c => 'sg'.includes(c)) || 's'); }
 
