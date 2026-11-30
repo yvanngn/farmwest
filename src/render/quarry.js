@@ -6,9 +6,9 @@ import { rng } from '../world/map.js';
 import { T, paintCliff } from './terrain.js';
 import { shade } from './pixel.js';
 
-// 30/11 : la carrière du haut est dessinée d'après l'image de référence (assets/carriere_haut.png), étirée sur la grille.
+// 30/11 : la carrière du haut est dessinée d'après l'image de référence (assets/carriere_haut-v3.png), étirée sur la grille.
 // Sans l'image (chargement lent), un dessin de secours en aplats.
-const HAUT_IM = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: 'assets/carriere_haut.png' }) : null;
+const HAUT_IM = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: 'assets/carriere_haut-v3.png' }) : null;
 function buildHautCanvas(L) {
   const H = L.length, W = L[0].length, c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d');
