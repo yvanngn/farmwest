@@ -1,6 +1,6 @@
 // Plan de la carrière du haut : 75 × 56 tuiles de 16 px (1200 × 896 px, la taille exacte de l'image assets/carriere_haut.jpg).
 // ^ roc (solide) · . sol praticable · T arbre · b hutte (solide) · D porte.
-// Porte du sud : l'entrée depuis la ferme. Grotte en bas à droite : la porte vers la zone d'après (carrière du bas).
+// Porte du sud : l'entrée depuis la ferme. Grotte en bas à droite (case libre, on entre en marchant dedans) : la porte vers la zone d'après (carrière du bas).
 // L'entrée du nord est fermée (éboulis). Pas d'escalier pour l'instant.
 export const CARRIERE_HAUT_ROWS = [
   'TTT^^TTTT^^TTTT^TTTT^^^^^^^^^^TTTT^^^^^^^^T^T^^^^^^^^TTTT^^TTT^^^^TTT^^TTTT',
@@ -45,9 +45,9 @@ export const CARRIERE_HAUT_ROWS = [
   '^TTT^^^^^^^^^^^^^^^^^.....^^^^^^^^^^^^^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^^TT',
   '^TT^^^^^^^^^^^^^^^^^^^^^......^^^^^^^^^^^^^^^^.....^^^^^^^^^^^^^^^^^T^^TTTT',
   '^^^^^^^^^^^^^^^^^^^^^^^^^^.....................^^^^^^^^^^^^^^^^^^^^^TTT^TT^',
-  '^^TT^^^^^^^^^^^^^^^^^^^^^^^^...................^^^^^DD^^^^^^^^^^^^^TTT^T^Tb',
-  '^TTTT^^^^^^^^^^^^^^^^^^^^^^^T..............^^.T^^^^^DD^^^^^^^^^^^^^T^^TTTTT',
-  'TTTT^^^^^^^^^^^^^^^^^^bb^^^^.....T.......b.^^^......DD^^^^^^^^^^^^^^^bTT^TT',
+  '^^TT^^^^^^^^^^^^^^^^^^^^^^^^...................^^^^^..^^^^^^^^^^^^^TTT^T^Tb',
+  '^TTTT^^^^^^^^^^^^^^^^^^^^^^^T..............^^.........^^^^^^^^^^^^^T^^TTTTT',
+  'TTTT^^^^^^^^^^^^^^^^^^bb^^^^.....T.......b.^^^........^^^^^^^^^^^^^^^bTT^TT',
   '^TT^^^^^^^^^^^^^^^bbbbbbb^^^.............bb....^^^^^^..^^^^^^^^^^^^T^bT^^TT',
   'TTT^b^b^^^^^^^^^...bbbbbb^^^^..................^^^^^....^^^^^^^^TTTT^T^^^TT',
   'TTTb^bb^^^^^^^^^....bb^b.b^^..................T^^^^^^.^^^^^^^^T^TTTT^TTTTT^',

@@ -43,7 +43,7 @@ test('le nord est fermé : aucune case praticable du haut n\'est reliée au sud'
 });
 
 test('la grotte du bas à droite est une porte, et on arrive juste devant', () => {
-  for (let j = 0; j < HAUT_HOLE.h; j++) for (let i = 0; i < HAUT_HOLE.w; i++) assert.equal(L[HAUT_HOLE.y + j][HAUT_HOLE.x + i], 'D');
+  for (let j = 0; j < HAUT_HOLE.h; j++) for (let i = 0; i < HAUT_HOLE.w; i++) assert.ok(walk(L[HAUT_HOLE.y + j][HAUT_HOLE.x + i]), 'la grotte est une case libre');
   const sx = Math.floor(HAUT_SPAWN.x), sy = Math.floor(HAUT_SPAWN.y);
   assert.ok(walk(L[sy][sx]), 'l\'arrivée est praticable');
   assert.ok(walk(L[sy][HAUT_HOLE.x - 1]), 'la grotte est tout près');
