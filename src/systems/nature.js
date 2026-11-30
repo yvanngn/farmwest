@@ -23,7 +23,7 @@ export function freeSpot(S, sc, x, y) {
   const N = natureAt(S, sc), k = key(x, y);
   if (N && (N.flowers[k] || N.rocks[k])) return false;
   if (N) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (N.flowers[key(x + dx, y + dy)]) return false;   // 25/11 : fleurs espacées (une case libre autour)
-  if (sc === 'farm') return freeForObj(x, y) && !(S.objs && S.objs[k]) && !(S.plots && S.plots[k]) && !(S.tilled && S.tilled[k]) && !isSolid({ ...S, scene: 'farm' }, x, y) && Math.hypot(x - S.x, y - S.y) > 2;
+  if (sc === 'farm') return freeForObj(x, y) && !(S.objs && S.objs[k]) && !(S.plots && S.plots[k]) && !(S.tilled && S.tilled[k]) && !isSolid({ ...S, scene: 'farm' }, x, y) && Math.hypot(x - S.x, y - S.y) > 2 && !(x >= 14 && x <= 18 && y <= 10);   // 30/11 : le passage nord de la ferme (vers la carrière) reste libre de cailloux : sans pioche on ne doit pas être bloqué
   const L = LAYOUTS[sc];
   if ((sc === 'montagne' || sc === 'plage') && L && L[y]) return 'ns'.includes(L[y][x]) && Math.hypot(x - S.x, y - S.y) > 2;
   if (!L || !L[y] || L[y][x] !== '.') return false;

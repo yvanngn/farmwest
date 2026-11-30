@@ -81,3 +81,9 @@ test('carrière du haut : petit chemin d’approche (arbres, cailloux, arrêt de
   assert.equal(L[HAUT_STOP.y][HAUT_STOP.x], '.'); assert.ok(HAUT_STOP.y > HAUT_YA);
   const row = L[HAUT_YA - 1]; assert.ok(row.slice(HAUT_STAIR_X[0], HAUT_STAIR_X[2] + 1) === '^^^', 'les marches partent du bord de la fosse');
 });
+
+test('le chemin du nord de la ferme (vers la carrière) n’est jamais bouché par un caillou de la nature', async () => {
+  const { freeSpot } = await import('../src/systems/nature.js'); const { makeGame } = await import('./helpers.js');
+  const { S } = makeGame({ state: { scene: 'farm', x: 30, y: 30 } });
+  for (let y = 1; y <= 10; y++) for (let x = 14; x <= 18; x++) assert.equal(freeSpot(S, 'farm', x, y), false, `${x},${y}`);
+});
