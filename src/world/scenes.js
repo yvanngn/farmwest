@@ -940,7 +940,7 @@ function pruneDeadEnds(sc) {
   }
   LAYOUTS[sc] = L.map(r => r.join(''));
 }
-for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && sc !== 'town' && sc !== 'foret') pruneDeadEnds(sc);
+for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && sc !== 'town' && sc !== 'foret' && sc !== 'carriere_haut') pruneDeadEnds(sc);   // la carrière du haut garde le plan de l'image (pas d'élagage)
 
 // 21/11 (lot 31, demande de l'utilisateur) : routes plus larges partout, pour bien voir les passages. Chaque route (« . »)
 // déborde d'une case de chaque côté sur l'herbe / le sable (2 cases → 4) ; les passages entre zones s'élargissent avec
