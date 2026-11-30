@@ -97,10 +97,15 @@ const ouvrirTextesCommuns = () => window.COMMON.ouvrirEditeur({
   jeu: 'farmwest', registre: registreCommun(), modifs: {}, base: COMMON_BASE, seuil: 8, titre: 'Textes de Farmwest',
   appliquer: (k, v) => { appliquerModifs({ [k]: v }, g.npcs); g.bus.emit('texts'); },
   // 30/11 : onglet « 💰 Prix » (seulement pour les jeux à objets) : l'icône est celle du jeu (image pixel ou émoji)
-  prix: { objets: objetsPrix(), appliquer: appliquerPrix, icone: id => iconHTML(id).replace('<img ', '<img style="width:32px;height:32px;object-fit:contain;image-rendering:pixelated" ') },
+  prix: { objets: objetsPrix(), appliquer: (id, v) => { appliquerPrix(id, v); const c = prixCache(); if (v == null) delete c[id]; else c[id] = v; prixSave(c); }, icone: id => iconHTML(id).replace('<img ', '<img style="width:32px;height:32px;object-fit:contain;image-rendering:pixelated" ') },
 });
 // Prix modifiés depuis l'éditeur : chargés depuis le service commun, sans bloquer le jeu (sans réseau : prix d'origine)
-window.COMMON?.chargerPrix?.('farmwest', COMMON_BASE)?.then(appliquerTousPrix).catch(() => {});
+// 30/11 : cache des prix : ceux de la dernière visite s'appliquent tout de suite (appareil), puis le serveur de jeu donne l'instantané
+// (lui-même un cache du service commun, interrogé toutes les 5 s) et prévient en direct à chaque modification. Sans serveur de jeu
+// (copies de test) : une seule requête au service commun.
+const PRIX_KEY = 'ferme_prix', prixCache = () => { try { return JSON.parse(localStorage.getItem(PRIX_KEY)) || {}; } catch { return {}; } };
+const prixSave = m => { try { localStorage.setItem(PRIX_KEY, JSON.stringify(m)); } catch { /* stockage bloqué */ } };
+appliquerTousPrix(prixCache());
 // Validations (empreintes des textes relus) : chargées depuis le service commun, sans bloquer le jeu.
 fetch(`${COMMON_BASE}/valides/farmwest`, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).then(appliquerValides).catch(() => {});
 import { tickTime } from './systems/time.js';
@@ -550,6 +555,10 @@ function frame(now) {
   title.open(false);
   requestAnimationFrame(loop);
   net = await initServer();
+  if (net.sb) {   // 30/11 : prix des objets (cache de l'appareil → instantané du serveur → modifications en direct)
+    net.sb.req('prix_get').then(map => { for (const id of Object.keys(prixCache())) if (!(id in map)) appliquerPrix(id, null); appliquerTousPrix(map); prixSave(map); }).catch(() => {});
+    net.sb.on('prix', m => { appliquerPrix(m.k, m.v); const c = prixCache(); if (m.v == null) delete c[m.k]; else c[m.k] = m.v; prixSave(c); });
+  } else window.COMMON?.chargerPrix?.('farmwest', COMMON_BASE)?.then(map => { appliquerTousPrix(map); prixSave(map); }).catch(() => {});
   if (net.sb) {   // 27/11 (soir) : textes du jeu (éditeur du mode god), à jour en direct
     net.sb.req('texts_get').then(map => { applyAll(map, g.npcs); try { localStorage.setItem(TXT_KEY, JSON.stringify(map)); } catch {} g.bus.emit('texts'); }).catch(() => {});
     net.sb.on('texts', m => { if (m.k === VALID_KEY) setValidated(m.v); else { applyText(m.k, m.v, g.npcs); markMine(m.v); } const c = txtCache(); if (m.v == null) delete c[m.k]; else c[m.k] = m.v; try { localStorage.setItem(TXT_KEY, JSON.stringify(c)); } catch {} g.bus.emit('texts', m.k); });
