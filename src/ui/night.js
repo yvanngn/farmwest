@@ -1,6 +1,7 @@
 // Lot 8 : transition de la nuit quand on dort — l'énergie remonte sous nos yeux, le héros fait un rêve
 // (ou une prémonition), puis la partie est sauvegardée automatiquement. Touchez pour passer.
 import { ITEMS } from '../data/items.js';
+import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const itemName = id => (ITEMS[id] && ITEMS[id].n) || id;
 export function createNight({ audio, save }) {
@@ -21,7 +22,7 @@ export function createNight({ audio, save }) {
     // 22/11 : le coursier de nuit apporte l'argent de l'étal — total et détail des ventes
     const P = n.paid; ventes.hidden = !P;
     if (P) { const rows = P.sales.map(x => `<li><span>${esc(x.who)} : ${x.n} × ${esc(itemName(x.id))}</span><b>+${x.v} $</b></li>`).join('');
-      ventes.innerHTML = `<h3>🌙 Franck, le coursier de nuit, est passé</h3><p>Tes ventes à l'étal : <b class="nuit-total">+${P.total} $</b></p><ul>${rows}</ul>`; }
+      ventes.innerHTML = `<h3>🌙 Franck, le coursier de nuit, est passé</h3><p>Tes ventes à l'étal : <b class="nuit-total">+${P.total} $</b></p><ul>${rows}</ul>${P.best ? `<p>${esc(fill(TX.nuitClient, { who: P.best }))} · ${esc(fill(TX.nuitStar, { objet: itemName(P.star) }))}</p>` : ''}`; }
     const t0 = performance.now(), D = 2600, pct = v => Math.round(100 * v / (n.max || 100));
     const step = now => {   // l'énergie remonte doucement
       const k = Math.min(1, (now - t0) / D), e = Math.round(n.from + (n.to - n.from) * (1 - (1 - k) ** 2));

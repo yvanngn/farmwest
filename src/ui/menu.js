@@ -34,6 +34,8 @@ import { JOBS } from '../data/jobs.js';
 import { jobXp, jobLevel, jobNext } from '../systems/jobs.js';
 import { HAND_RECIPES, RECIPE_CATS } from '../data/recipes.js';
 import { recipeOpen, level, levelOf } from '../systems/level.js';
+import { repLevel, repXp, repNext, standCap, STAND_MAX } from '../systems/stand.js';
+import { ETAL_TEXTS as ETX, fill as efill } from '../data/etaltexts.js';
 import { build, canBuild, canBuyAnimal, homeCount, buy, buyAnimal, buyBag, bagCost, buyStack, stackCost, STACKS, canCraft, craft } from '../systems/economy.js';
 import { consume, toggleQuick } from '../systems/player.js';
 import { SHEETS } from '../render/sheets.js';
@@ -113,7 +115,9 @@ export function createMenu(g, opts) {
     },
     stats(S) {   // 27/11 (lot 3, [8], demande de l'utilisateur) : statistiques
       const FI = Object.fromEntries(FISH.map(f => [f.id, f])), rn = id => (ITEMS[id] ? ITEMS[id].i + ' ' + ITEMS[id].n : id);
-      return '<div class="stats">' + statLines(S, { ITEMS, FISH: FI, museumCount: museum(S).found.length, recipeName: rn }).map(([k, v]) => `<div class="stat-row"><b>${k}</b><span>${esc(String(v))}</span></div>`).join('') + '</div>';
+      const rl = repLevel(S), rx = repXp(S), rn2 = repNext(S), rp = Math.round(100 * rx / rn2), full = standCap(S) >= STAND_MAX;   // 01/12 (patch 0.4.0) : réputation de l'étal (affichée ici seulement)
+      const rep = `<div class="xp"><b>${efill(ETX.reputation, { niv: rl })}</b><span>${full ? 'max' : rx + ' / ' + rn2} XP</span><div class="bar"><i style="width:${full ? 100 : rp}%;background:linear-gradient(90deg,#c99a3a,#ffdf8a)"></i></div><small>${efill(ETX.reputationInfo, { places: standCap(S) })}</small></div>`;
+      return rep + '<div class="stats">' + statLines(S, { ITEMS, FISH: FI, museumCount: museum(S).found.length, recipeName: rn }).map(([k, v]) => `<div class="stat-row"><b>${k}</b><span>${esc(String(v))}</span></div>`).join('') + '</div>';
     },
     recettes(S) {   // 27/11 (lot 3, [32], demande de l'utilisateur) : le grimoire — on le feuillette comme un livre ; un marque-page par
       // métier, qui n'apparaît qu'avec la première recette apprise de ce métier ; vide au début, sans marque-page.

@@ -103,6 +103,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 
 ## 8. Vendre
 - **L'étal** (place du panneau, façon Hay Day ; Suzie y tient son stand de 7 h à 19 h) : tout finit par se vendre ; **le prix ne décide que du délai** (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante. 10 objets en vente à la fois au début.
+- **L'étal vivant** (patch 0.4.0) : **5 étagères** au départ (10 objets par lot), une de plus par niveau de **réputation de l'étal** (15 au plus ; niveau visible dans le menu, Statistiques). **Suzie**, la messagère, note ce que les gens cherchent et épingle les **demandes du jour** sur le panneau d'affichage (plus rapide, +30 %, tampon « FAIT ») ; ses **pigeons** portent les lots aux acheteurs, choisis selon leurs goûts. Chaque produit a un **cours du jour** (↑ demandé, ↓ trop vendu) et Suzie commente ton prix. **Enchères rapides** sur les beaux lots (60 $ et plus), tous les 2 ou 3 jours : l'offre monte pendant une heure, puis tu acceptes ou refuses. **Samedi, jour de marché** : plus de demandes, ventes plus rapides. La nuit, Franck apporte l'argent avec le meilleur client et le produit star.
 - L'argent arrive **la nuit**, avec Franck. Les habitants y vendent aussi quelques objets, assez cher.
 - Les **marchands** du centre-ville rachètent tout de suite ce qui correspond à leur commerce, à **20 %** du prix. Il n'y a plus de décharge.
 
@@ -123,7 +124,7 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
   - **3** : les graines de blé et la quête « Le premier champ » (elle dit d'abord où trouver la pelle et la faucille : dans la grange) ;
   - **4** : la lettre de Rouky, qui t'invite à la cabane du pêcheur (avant, il ne parle pas de sa canne) ;
   - **5** : la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
-  - **6** : une caisse de plus à l'étal (12 objets en vente au lieu de 10) ;
+  - **6** : (01/12 : les étagères de l'étal viennent maintenant de la réputation de l'étal) ;
   - **7** : la lettre d'Igor → quête « La forge d'Igor » : bâtir le **gros four** au fond de sa forge (60 pierres, 30 bois, au marteau), acheter le patron du **pantalon de forgeron** à son comptoir (150 $), le forger (50 pierres, 10 **tissus** : butin rare des monstres). Le pantalon se porte (emplacement 👖 Jambes) et donne **+3 dégâts** ;
   - **10** : la **diligence** : un arrêt (panneau 🐴) place de la cavalerie, à la gare, dans la zone résidentielle, à l'entrée de la forêt, à la montagne, au port, à la cabane du pêcheur et à la carrière ; on touche le panneau et on choisit sa destination ;
   - ⏳ 8 le musée · 9 l'alchimie (Luna) (voir le plan des niveaux).

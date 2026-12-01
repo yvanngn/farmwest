@@ -311,7 +311,11 @@ export const SUZIE = {
   id: 'suzie', name: 'Suzie', de: "d'elle", color: '#d88ab0', voice: 'voiceLuna',
   look: { planche: 'suzie_v3', folk: 'suzie', body: 'f', bottom: 'robe', skin: '#f1c7a5', hair: 4, braid: true, hairC: '#8a4a2a', shirt: '#8aa0d8', pants: '#8aa0d8', apron: '#f4eee0', apronFlowers: true, shoes: '#6a3a1e' },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'ed', stay: true, inside: { x: 2.5, y: 3.6 },
-  traits: ['Femme d’Ed', 'Maman de Jade', 'Tient la boulangerie (27/11)', 'Très amie avec Mikou'], taste: {},
+  traits: ['Femme d’Ed', 'Maman de Jade', 'Tient la boulangerie (27/11)', 'Très amie avec Mikou', 'Messagère de l’étal, avec ses pigeons (01/12)'], taste: {},
+  topics: [   // 01/12 (patch 0.4.0) : Suzie, messagère de l'étal
+    { t: 'Les pigeons ?', lines: ["Ce sont mes pigeons voyageurs ! Les gens n'ont pas le temps de passer à l'étal, alors je note ce qu'ils cherchent.", "Quand un de tes lots trouve preneur, un pigeon le leur porte. Et la nuit, Franck rapporte l'argent.", "Regarde le panneau d'affichage : j'y épingle les demandes du jour. Ce qui est demandé part plus vite et rapporte plus."] },
+    { t: 'Le prix juste ?', lines: ["Les prix bougent tous les jours. Si tout le monde vend des œufs, les œufs baissent.", "Je te dirai si ton prix est bon. Et le samedi, c'est jour de marché : il y a du monde !"] }
+  ],
   chat: ["Bonjour toi ! N'hésite pas à passer au saloon.", "Jade joue en haut. Je pense qu'elle prépare des bêtises."],
   // 20/11 : quête « Le premier étal » — elle tient l'étal voisin et apprend à vendre
   // 22/11 : scène de l'étal — elle vend un pot à Hailey en commentant, puis nous voit et nous montre comment faire

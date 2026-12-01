@@ -1,5 +1,6 @@
 // 19/11 : fenêtre du grand panneau de la place : météo (aujourd'hui + 3 jours) et événements à venir.
 import { CFG } from '../config.js';
+import { ETAL_TEXTS as TX } from '../data/etaltexts.js';
 import { WEATHER_LABELS, SEASONS } from '../data/look.js';
 import { ensureForecast, upcoming, dayAfter, dayEvents, addAgenda, removeAgenda } from '../systems/calendar.js';
 import { genre } from '../core/genre.js';
@@ -18,7 +19,9 @@ export function createCalendarPanel(g, audio) {
     const S = g.S, fc = ensureForecast(g), days = [S.weather || 'sun', ...fc];
     const meteo = days.map((w, n) => `<div class="cal-day"><small>${n === 0 ? "Aujourd'hui" : n === 1 ? 'Demain' : 'J+' + n}</small><b>${WEATHER_LABELS[w] || w}</b></div>`).join('');
     const ev = upcoming(S).map(e => `<div class="sell-row"><span class="sell-ic">${e.ic}</span><div class="sell-n"><b>${esc(e.t)}</b><small>${when(e.n)} · ${SEASONS[e.d.season]}</small></div></div>`).join('');
-    return `<h4>Météo</h4><div class="cal-meteo">${meteo}</div><h4>À venir</h4>${ev || '<p class="info">Rien de prévu.</p>'}`;
+    const mk = [0, 1, 2, 3, 4, 5, 6].find(n => dayAfter(S, n).wd === 5);   // 01/12 (patch 0.4.0) : le jour de marché
+    const mkH = mk != null ? `<div class="sell-row"><span class="sell-ic">🎪</span><div class="sell-n"><b>${esc(TX.marcheCal)}</b><small>${when(mk)}</small></div></div>` : '';
+    return `<h4>Météo</h4><div class="cal-meteo">${meteo}</div><h4>À venir</h4>${mkH}${ev || (mkH ? '' : '<p class="info">Rien de prévu.</p>')}`;
   }
   function year() {
     const S = g.S, se = season ?? (S.season || 0), M = CFG.MONTH_DAYS;

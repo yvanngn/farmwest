@@ -3,6 +3,15 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.4.0 (01/12/2026) — L'étal vivant
+- **Suzie devient la messagère de l'étal** : elle note ce que les habitants cherchent et ses pigeons voyageurs leur portent tes lots. Les habitants gardent leurs habitudes.
+- **Demandes du jour** sur le panneau d'affichage (maintenant sur la place, à côté du calendrier et de l'étal) : un lot qui y répond part plus vite et rapporte 30 % de plus.
+- **Journal de vente** : tu vois qui a acheté quoi ; la nuit, Franck t'apporte l'argent avec ton meilleur client et ton produit star.
+- **Cours du jour** : les prix bougent (↑ ↓) ; Suzie te dit si ton prix est bon.
+- **Réputation de l'étal** : 5 étagères au départ, jusqu'à 15 (menu, Statistiques).
+- **Enchères rapides** sur les beaux lots : accepte ou refuse l'offre finale.
+- **Samedi, jour de marché** : plus de demandes, ventes plus rapides.
+
 ## 0.3.12 (27/11/2026)
 - **Farm Ball** : avant le match, tu choisis ton personnage et tu vois sa fiche (vie, vitesse, dégâts, portée, attaque et super), puis tu appuies sur « Jouer ».
 - Correction : au quartier, toucher l'herbe ne demande plus la hache.

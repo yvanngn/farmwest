@@ -820,3 +820,8 @@ body.intro #dlg.on { animation: none }
   #ovBag:not(.seul) { align-items: stretch }
   #ovBag:not(.seul) .panel { width: 100vw; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: none; box-sizing: border-box; overflow-y: auto; padding-bottom: calc(12px + env(safe-area-inset-bottom)) }   /* 01/12 : bas du cadre visible (bordures comptées, défilement) */
 }
+/* 01/12 (patch 0.4.0) : l'étal vivant — cours du jour, conseil de Suzie, enchères */
+.st-cours { display: block; font-size: .8em; opacity: .9 }
+.st-cours.haut { color: #6fd08a } .st-cours.bas { color: #e07a6a }
+.st-tip { margin: 4px 0 }
+.caisse .enchere { color: #ffd24a; font-weight: bold }

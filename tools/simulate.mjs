@@ -16,7 +16,8 @@ import { TREE_HP, ROCK_HPS, genObjects } from '../src/world/map.js';
 import { NATURE, VEINS, VEIN_HP, VEIN_ORE } from '../src/data/nature.js';
 import { pickVein } from '../src/systems/nature.js';
 import { BORDER_HP, BORDER_STONES } from '../src/systems/quarry.js';
-import { STAND_CAP } from '../src/systems/stand.js';
+import { STAND_CAP as SHELVES0, STACK } from '../src/systems/stand.js';
+const STAND_CAP = SHELVES0 * STACK;   // 01/12 (patch 0.4.0) : 5 étagères de 10 objets au départ (la réputation en ajoute, non simulée)
 import { SELL_RATE, SHOP_BUYS } from '../src/data/shops.js';
 import { PATTERNS, POT_RECIPES } from '../src/data/patterns.js';
 import { CROPS } from '../src/data/crops.js';

@@ -5,13 +5,13 @@ import { listItem, standTick, standNewDay, used, STAND_CAP, saleDelay, ensureOff
 import { ITEMS } from '../src/data/items.js';
 
 // 25/11 (règles de l'utilisateur) : tout se vend ; délai selon le prix, en temps de jeu ; l'argent arrive la nuit.
-test('25/11 : étal façon Hay Day — délais aux repères donnés, 10 objets au plus, tout finit par se vendre', () => {
+test('25/11 : étal façon Hay Day — délais aux repères donnés, tout finit par se vendre', () => {
   const near = (a, b) => Math.abs(a - b) < 1e-6;
   for (const [m, d] of [[0.25, 10 / 60], [0.75, 10], [1, 30], [1.5, 60], [2, 240], [3, 480]]) assert.ok(near(saleDelay(m), d), `× ${m} → ${d} min`);
   assert.equal(saleDelay(3.5), Infinity, '× 3,5 : la nuit suivante');
   const { g, S } = makeGame({ state: { money: 0, minute: 600, pxp: 0, inv: { wood: 30, wheat: 5 } } });
   assert.ok(listItem(g, 'wheat', 4, 0.25)); assert.ok(listItem(g, 'wood', 3, 1)); assert.ok(listItem(g, 'wood', 3, 3.5));
-  assert.equal(used(S), STAND_CAP, 'limité à 10 (avant le niveau 6)'); assert.ok(!listItem(g, 'wood', 1, 1), 'étal plein');
+  assert.equal(used(S), 3, '3 étagères prises (01/12 : on compte les étagères)');
   assert.equal(standTick(g), 0); S.minute += 1; assert.equal(standTick(g), 1, '× 0,25 : 10 s de jeu');
   assert.equal(S.money, 0, 'l’argent n’arrive pas tout de suite');
   S.minute += 29; assert.equal(standTick(g), 1, '× 1 : 30 min de jeu');
@@ -42,8 +42,33 @@ test('22/11 : la nuit, le coursier apporte l’argent de l’étal, récapitulat
   newDay(g, true); assert.equal(nightTransition(g, 10).paid, null, 'rien vendu : pas de récapitulatif');
 });
 
-test('25/11 : au niveau 6, une caisse de plus à l’étal (+2 objets)', async () => {
-  const { standCap, STAND_BONUS_LEVEL } = await import('../src/systems/stand.js'), { LEVELS } = await import('../src/systems/level.js');
-  assert.equal(standCap({ pxp: LEVELS[STAND_BONUS_LEVEL] - 1 }), STAND_CAP);
-  assert.equal(standCap({ pxp: LEVELS[STAND_BONUS_LEVEL] }), STAND_CAP + 2);
+test('01/12 (patch 0.4.0) : 5 étagères au départ, une de plus par niveau de réputation, 15 au plus ; 10 objets par lot', async () => {
+  const { standCap, STAND_MAX, STACK, REP_STEP } = await import('../src/systems/stand.js');
+  assert.equal(standCap({}), 5); assert.equal(standCap({ market: { rep: REP_STEP } }), 6); assert.equal(standCap({ market: { rep: 1e9 } }), STAND_MAX);
+  const { g, S } = makeGame({ state: { money: 0, minute: 600, inv: { wood: 80 } } });
+  for (let i = 0; i < 5; i++) assert.ok(listItem(g, 'wood', 20, 3.5)); assert.equal(stand(S).lots[0].n, STACK, '10 objets au plus par lot');
+  assert.ok(!listItem(g, 'wood', 1, 1), 'étal plein');
+});
+
+test('01/12 (patch 0.4.0) : demandes du jour, journal avec acheteur, réputation, cours qui baisse quand on vend beaucoup', async () => {
+  const { ensureMarket, coursOf, DEM_BONUS, repXp } = await import('../src/systems/stand.js');
+  const { g, S } = makeGame({ state: { money: 0, minute: 600, inv: { wood: 30, egg: 10 } } });
+  const M = ensureMarket(g); M.dem = [{ who: 'Ed', id: 'egg', n: 2, done: false }];
+  const c0 = coursOf(S, 'egg'); assert.ok(c0 > 0.8 && c0 < 1.5);
+  assert.ok(listItem(g, 'egg', 2, 1)); const l = stand(S).lots[0];
+  assert.equal(l.who, 'Ed'); assert.equal(l.price, Math.round(Math.max(1, Math.round(ITEMS.egg.p * c0)) * 2 * DEM_BONUS), 'bonus de la demande');
+  S.minute += 30; standTick(g); assert.ok(M.dem[0].done, 'demande remplie (tampon)');
+  assert.equal(stand(S).log[0].who, 'Ed'); assert.ok(stand(S).log[0].dem); assert.equal(repXp(S), 2 + 5);
+  const before = coursOf(S, 'wood'); M.sat.wood = 10; assert.ok(coursOf(S, 'wood') < before, 'beaucoup vendu : le cours baisse');
+});
+test('01/12 (patch 0.4.0) : enchère rapide — l’offre monte, puis on accepte ou on refuse', async () => {
+  const { auctionNow, answerAuction, AUCTION_LEN } = await import('../src/systems/stand.js');
+  const { g, S } = makeGame({ state: { money: 0, minute: 600, inv: { wood: 10 } } });
+  listItem(g, 'wood', 1, 1); const l = stand(S).lots[0];
+  l.auction = { bidders: ['Ed', 'Luna'], start: 60, end: 600 + AUCTION_LEN, final: 90, winner: 'Luna', done: false }; l.due = 601;
+  S.minute += 30; standTick(g); assert.equal(stand(S).lots.length, 1, 'pas vendu pendant l’enchère'); assert.ok(auctionNow(S, l).v > 60);
+  S.minute += 31; standTick(g); assert.ok(l.auction.done); assert.equal(auctionNow(S, l).v, 90);
+  assert.ok(answerAuction(g, 0, false)); assert.ok(!l.auction, 'refusée : le lot reste'); assert.equal(stand(S).lots.length, 1);
+  listItem(g, 'wood', 1, 1); const l2 = stand(S).lots[1]; l2.auction = { bidders: ['Ed', 'Luna'], start: 60, end: 0, final: 90, winner: 'Luna', done: true };
+  assert.ok(answerAuction(g, 1, true)); assert.equal(stand(S).pending.at(-1).v, 90); assert.equal(stand(S).pending.at(-1).who, 'Luna');
 });
