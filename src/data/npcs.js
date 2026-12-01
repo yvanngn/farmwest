@@ -64,7 +64,7 @@ export const LUNA = {
 export const CHEF = {
   id: 'chef', name: 'Manuel', title: 'Maire', color: '#e8c26a', voice: 'voiceChef', de: 'de lui',
   look: { planche: 'manu_v3', folk: 'manu', body: 'h', bottom: 'pant', skin: '#e8a982', hair: 0, hairC: '#8a8480', beard: '#9a9490', hat: 'cowboy', shirt: '#f2efe8', vest: '#2f5a3a', pants: '#5a4030', shoes: '#7a3e1e', stout: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
-  home: 'ranch_maison', inside: { x: 10.5, y: 8.6 }, outScene: 'town', day: { x: 18.5, y: 8.6 },
+  home: 'ranch_maison', inside: { x: 10.5, y: 8.6 }, outScene: 'town', day: { x: 23.5, y: 10.6 },
   // trajet villa → place (le matin) et retour (le soir), à pied : porte de la villa, allée est, place
   walks: [{ scene: 'foret', from: 780, to: 840, every: 3, at: { x: 19.5, y: 13.5 } }],  // promenade digestive, un jour sur trois, 13 h – 14 h (💡)
   traits: ['Maire élu à l\'unanimité', 'Surnommé Manu', 'Propriétaire du ranch du Maire', 'Dit aimer ses villageois', 'En secret : impôts élevés, bon temps et vacances'],
@@ -187,7 +187,7 @@ export const HAILEY = {
   // Lieux nommés, puis la journée : [heure de début, lieu]. Les variantes sont choisies selon le jour.
   places: {
     maison: { scene: 'hailey', x: 3.5, y: 3.7 }, clinique: { scene: 'clinique', x: 10, y: 4.6 },   /* 23/11 : derrière son bureau */
-    perron: { scene: 'quartier', x: 25.5, y: 15.8 }, place: { scene: 'town', x: 13.5 * 1.5, y: 6.2 * 1.4 },   /* (25/11 : ville agrandie × 1,5 × 1,4) */
+    perron: { scene: 'quartier', x: 25.5, y: 15.8 }, place: { scene: 'town', x: 13.5 * 1.9, y: 6.2 * 1.7 },   /* (01/12 : ville agrandie × 1,9 × 1,7) */
     foret: { scene: 'foret', x: 19.5, y: 12.5 }
   },
   routine: {
@@ -451,7 +451,7 @@ export const CUISTOT = {
 export const HARRY = {
   id: 'harry', name: 'Harry Fordson', title: 'charpentier et menuisier', de: 'de lui', color: '#c99560', voice: 'voiceChef',
   look: { planche: 'harry_v3', folk: 'harry', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#a86a32', hat: 'plat', shirt: '#c0392b', plaid: true, toolbelt: true, pants: '#3a5a8a', shoes: '#5a3a22', tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
-  home: null, dayScene: 'town', day: { x: 9.5, y: 21.6 },   // devant son atelier (25/11 : ville agrandie)
+  home: null, dayScene: 'town', day: { x: 10.5, y: 25.6 },   // devant son atelier (25/11 : ville agrandie)
   traits: ['Charpentier de père en fils', 'Très doué', 'Malade, sans symptôme visible', 'Aimerait se marier un jour', 'Beaucoup de dettes envers Manu, le Maire'],
   taste: { adore: [], aime: ['wood'], naime: ['slime'], deteste: [] },   // 💡
   story: [
@@ -545,7 +545,7 @@ export const MINEUR = {
 export const JOJO = {
   id: 'jojo', name: 'Jojo', title: 'shérif', de: 'de lui', color: '#d8b04a', voice: 'voiceChef',
   look: { planche: 'jojo_v3', folk: 'jojo', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#d8d4cc', hat: 'cowboy', shirt: '#c8b48a', vest: '#6a4426', pants: '#4a4a5a', shoes: '#4a3020' },
-  home: null, dayScene: 'town', day: { x: 7.5, y: 39.4 },   // devant le bureau du shérif 💡 (25/11 : ville agrandie) ; 27/11 : DANS son bureau aux heures d'ouverture (counters.js)
+  home: null, dayScene: 'town', day: { x: 8.5, y: 47.4 },   // devant le bureau du shérif 💡 (25/11 : ville agrandie) ; 27/11 : DANS son bureau aux heures d'ouverture (counters.js)
   traits: ['Shérif de Farmwest', 'Vieux mais juste et sage', 'Très bon tireur', 'Très malin', 'Veuf, il aimait sa femme', 'Papa de Mary, la bibliothécaire'],
   taste: { adore: [], aime: ['tisane', 'bread'], naime: ['slime'], deteste: [] },   // 💡
   story: [

@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import * as SC from '../src/world/scenes.js';   // 01/12 : le centre-ville a changé d'échelle : on ne code plus ses coordonnées en dur
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
 import * as __fsMod from 'node:fs'; globalThis.__fs = __fsMod;
@@ -191,7 +192,7 @@ test('16/11 : le bar d’Ed au centre-ville et la maison à étages de sa famill
   reg(g, ED); reg(g, SUZIE); reg(g, JADE);
   placeNPC(g.npcs.ed, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.ed.scene, 'bar', 'Ed travaille au bar l’après-midi');
   placeNPC(g.npcs.jade, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.jade.scene, 'ed_etage');
-  assert.equal(act(g, 16, 20), 'door'); assert.equal(S.scene, 'bar');
+  assert.equal(act(g, SC.TOWN_B.R.x + 2, SC.TOWN_B.R.y + 2), 'door'); assert.equal(S.scene, 'bar');
   S.scene = 'quartier'; assert.equal(act(g, 34, 14), 'door'); assert.equal(S.scene, 'ed');
   assert.equal(act(g, 7, 2), 'door'); assert.equal(S.scene, 'ed_etage', 'l’escalier mène à l’étage');
   S.minute = 1430; placeNPC(g.npcs.ed, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.ed.scene, 'ed', 'le soir, chez lui');
@@ -200,7 +201,7 @@ test('16/11 : le bar d’Ed au centre-ville et la maison à étages de sa famill
 test('Farmwest lot 1 : portes battantes en entrant au saloon', () => {
   const { g, S } = makeGame({ state: { minute: 900, scene: 'town' } });
   const sfx = []; g.bus.on('sfx', s => sfx.push(s));
-  act(g, 16, 20); assert.equal(S.scene, 'bar'); assert.ok(sfx.includes('saloon'));
+  act(g, SC.TOWN_B.R.x + 2, SC.TOWN_B.R.y + 2); assert.equal(S.scene, 'bar'); assert.ok(sfx.includes('saloon'));
 });
 
 test('Farmwest lot 5 : restaurant, four du cuistot en panne → réparé au marteau → couteau', async () => {
@@ -208,7 +209,7 @@ test('Farmwest lot 5 : restaurant, four du cuistot en panne → réparé au mart
   const { registerNPC: reg, talk: tk } = await import('../src/systems/social.js');
   const { OVEN_COST } = await import('../src/systems/resto.js');
   const { g, S } = makeGame({ state: { minute: 600, scene: 'town', tools: { hammer: 1 }, inv: { stone: 40, wood: 20 } } });
-  assert.equal(act(g, 22, 38), 'door'); assert.equal(S.scene, 'resto');
+  assert.equal(act(g, SC.TOWN_B.Y.x + 2, SC.TOWN_B.Y.y + 2), 'door'); assert.equal(S.scene, 'resto');
   reg(g, CUISTOT); placeNPC(g.npcs.cuistot, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.cuistot.scene, 'resto');
   const said = []; g.bus.on('say', d => said.push(d));
   tk(g, 'cuistot'); assert.ok(said.at(-1).lines.some(l => /30 pierres et 15 bois/.test(l)));

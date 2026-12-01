@@ -1,5 +1,6 @@
 // Lot 8 : début de partie (aucun outil, accueil du chef, grange-tunnels).
 import { test } from 'node:test';
+import * as SC from '../src/world/scenes.js';   // 01/12 : le centre-ville a changé d'échelle : on ne code plus ses coordonnées en dur
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
 import { defaultState, migrate } from '../src/core/state.js';
@@ -225,13 +226,13 @@ test('mode test : outils, caverne, vitesse ; plage ouverte, pas de canne sinon',
   const { isOpen } = await import('../src/systems/wild.js');
   const { g } = makeGame({ state: { scene: 'town', x: 20.5, y: 30.5 } });
   assert.ok(!g.S.tools.rod);
-  assert.equal(act(g, 30, 44), 'door', 'la plage est ouverte (au sud du centre-ville)'); g.S.scene = 'town';
+  assert.equal(act(g, SC.TOWN_AVENUE[0], SC.TOWN_H - 1), 'door', 'la plage est ouverte (au sud du centre-ville)'); g.S.scene = 'town';
   assert.ok(!checkCode('x') && checkCode(' Yvan ') && checkCode('YVAN'));   // 27/11 : le mot magique
   setAdmin(g, true);
   try {
     assert.ok(g.S.tools.rod && g.S.tools.sword && g.S.tools.axe);
     assert.ok(isOpen(g.S));
-    assert.equal(act(g, 30, 44), 'door');
+    assert.equal(act(g, SC.TOWN_AVENUE[0], SC.TOWN_H - 1), 'door');
   } finally { ADMIN.on = false; }
 });
 
@@ -253,7 +254,7 @@ test('Farmwest lot 2 : rond-point, ranch du Maire et port reliés', () => {
 test('Farmwest 2d : plage au sud (mer en bas), rivière et pont au rond-point, maison du Maire au ranch', () => {
   const P = LAY.plage; assert.ok(P[P.length - 1].includes('w') && !P[0].includes('w'), 'la mer est au sud');
   const { g, S } = start({ minute: 600 });
-  S.scene = 'town'; assert.equal(act(g, 30, 44), 'door'); assert.equal(S.scene, 'route_plage', '20/11 : une route descend vers la plage');
+  S.scene = 'town'; assert.equal(act(g, SC.TOWN_AVENUE[0], SC.TOWN_H - 1), 'door'); assert.equal(S.scene, 'route_plage', '20/11 : une route descend vers la plage');
   assert.equal(act(g, 4, 43), 'door'); assert.equal(S.scene, 'plage');
   assert.equal(act(g, 19, 0), 'door'); assert.equal(S.scene, 'route_plage');
   S.scene = 'rondpoint'; assert.ok(isSolid(S, 3, 4), 'la rivière'); assert.ok(!isSolid(S, 3, 8), 'le pont');
@@ -348,7 +349,7 @@ test('Farmwest lot 6 : Remy Gusto habite la zone résidentielle', async () => {
 
 test('7c : bureau du shérif au centre-ville (bloquant, commentaire du héros)', async () => {
   const { LAYOUTS, SOLID_TILES } = await import('../src/world/scenes.js');
-  assert.equal(LAYOUTS.town[37][5], 'E');   // (25/11 : ville agrandie) assert.ok(SOLID_TILES.includes('E'));
+  assert.equal(LAYOUTS.town[SC.TOWN_B.E.y + 1][SC.TOWN_B.E.x], 'E');   // (25/11 : ville agrandie) assert.ok(SOLID_TILES.includes('E'));
 });
 
 test('7e : marche en 8 images (héros qui descend du train)', async () => {

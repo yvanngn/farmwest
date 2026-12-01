@@ -248,7 +248,7 @@ export const LAYOUTS = {
 // une rue des commerces au sud (y24), une avenue (x20-21) qui descend jusqu'à la villa du maire.
 // 25/11 (demande de l'utilisateur) : centre-ville deux fois plus grand (× 1,5 en largeur, × 1,4 en hauteur) ; les bâtiments
 // gardent leur taille mais s'écartent (rues et places plus larges, on peut s'y promener). Plan d'origine ci-dessous, mis à l'échelle.
-export const TOWN_SX = 1.5, TOWN_SY = 1.4;
+export const TOWN_SX = 1.9, TOWN_SY = 1.7;   // 01/12 : centre-ville agrandi (était 1,5 × 1,4) pour espacer les bâtiments, devenus plus grands
 export const tX = v => Math.round(v * TOWN_SX), tY = v => Math.round(v * TOWN_SY);
 const TOWN_B0 = {
   M: { x: 3, y: 2, w: 7, h: 3 }, Q: { x: 12, y: 4, w: 3, h: 1 }, U: { x: 25, y: 2, w: 4, h: 3 },
