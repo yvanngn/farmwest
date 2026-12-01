@@ -10,7 +10,7 @@ export const ROCK_DAYS = 3;             // une pierre met 3 jours à réapparaî
 // Pierres : petite = 1 pierre, plus grosse = 2 pierres. Le gros rocher (pioche Cuivre) reste à part.
 export const STONE_YIELD = { rock: 1, rock_big: 2 };
 // lot 8 : beaucoup plus d'arbres et de cailloux au départ (💡 quantités)
-export const FOREST = { x0: 51, MAX_TREES: 1020,   // 27/11 (soir) : × 3
+export const FOREST = { x0: 51, MAX_TREES: 680,   // 01/12 : un tiers de moins   // 27/11 (soir) : × 3
   MAX_ROCKS: 70,   // 27/11 (lot 7) : ferme 1,5 × : le bois de l'est commence en x 51 (avant 34) ; 💡 plus d'arbres (surface × 2,25)
   TREES_PER_DAY: 12, ROCKS_PER_DAY: 3 };
 

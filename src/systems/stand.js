@@ -12,7 +12,7 @@ import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
 
 // 01/12 (patch 0.4.0, demande de l'utilisateur) : des étagères (une par lot, 10 objets au plus par lot) : 5 au départ, une de
 // plus par niveau de réputation de l'étal, 15 au plus. (Remplace les 10 objets + 2 au niveau 6.)
-export const STAND_CAP = 5, STAND_MAX = 15, STACK = 10;
+export const STAND_CAP = 5, STAND_MAX = 15, STACK = 3;   // 01/12 (l'utilisateur) : 3 objets par étagère
 export const REP_STEP = 20;   // 💡 XP de réputation : niveau L à partir de 20 × (L − 1)² (niveau 2 : 20, niveau 11 : 2000)
 export const repXp = S => (S && S.etal && S.etal.rep) || 0;
 export const repLevel = S => 1 + Math.floor(Math.sqrt(repXp(S) / REP_STEP));

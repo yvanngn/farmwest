@@ -135,11 +135,11 @@ export function genObjects(seed = 12345) {
     if (!freeForObj(x, y)) continue;
     const v = r(), kind = KINDS[r() * 3 | 0];
     if (isForest(x)) {
-      if (v < 0.80) { if (trees++ < FOREST.MAX_TREES) o[key(x, y)] = newTree(kind); }   // 27/11 (soir) : 3 fois plus d'arbres (demande de l'utilisateur)
+      if (v < 0.533) { if (trees++ < FOREST.MAX_TREES) o[key(x, y)] = newTree(kind); }   // 27/11 (soir) : 3 fois plus d'arbres ; 01/12 : un tiers de moins (l'utilisateur : trop chargé)
       // 19/11 : plus de cailloux ni de gros rochers à la ferme : tout est à la carrière, au nord
     }
-    else if (v < 0.30) o[key(x, y)] = newTree(kind);   // 27/11 (soir) : × 3
-    else if (v < 0.312) o[key(x, y)] = newRock(r() < .25);   // 27/11 (soir, demande de l'utilisateur) : quelques cailloux dans les fermes
+    else if (v < 0.20) o[key(x, y)] = newTree(kind);   // 27/11 (soir) : × 3 ; 01/12 : un tiers de moins
+    else if (v < 0.212) o[key(x, y)] = newRock(r() < .25);   // 27/11 (soir, demande de l'utilisateur) : quelques cailloux dans les fermes
   }
   for (const [x, y] of AXE_GROVE) o[key(x, y)] = newTree(KINDS[(x + y) % 3]);   // petit bois du sud
   for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [1, 2], [0, 2], [-1, 2]]) delete o[key(BIG_TREE.x + dx, BIG_TREE.y + dy)];
