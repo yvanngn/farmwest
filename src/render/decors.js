@@ -9,7 +9,7 @@ export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', '
   'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
 // 30/11 : bâtiments de la planche posés sur les emplacements de la ville (slot du plan, nom affiché sur la façade, sprite)
 export const TOWN_BAT = {
-  E: { sign: 'SHÉRIF', sprite: 'bat_sherif' }, J: { sign: 'CHARPENTIER', sprite: 'bat_atelier' }, G: { sign: 'FORGE', sprite: 'bat_forge' },
+  E: { sign: 'SHÉRIF', sprite: 'bat_sherif' }, J: { sign: null, sprite: 'bat_atelier' }, G: { sign: null, sprite: 'bat_forge' }   /* 01/12 : nouveaux dessins de face avec le nom déjà dans l'image : pas de plaque */,
   A: { sign: 'ANIMALERIE', sprite: 'bat_grange' }, I: { sign: 'BIBLIOTHÈQUE', sprite: 'bat_bureau' }, O: { sign: 'BOULANGERIE', sprite: 'bat_maison' },
   V: { sign: 'BOUCHERIE', sprite: 'bat_cabane' }, Y: { sign: 'RESTAURANT', sprite: 'bat_boutique' }, U: { sign: 'MAGASIN GÉNÉRAL', sprite: 'bat_magasin' }
 };
