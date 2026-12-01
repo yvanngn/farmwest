@@ -241,6 +241,13 @@ function drawLoco(c, t, now, hero, leave = 0) {   // 18/11 (soir) : locomotive e
   const moving = t < 3 || leave > 0, puff = moving ? 1 : .35, cy = im ? top + TRAIN_IMG.chimney : y0 + 16;   // fumée : forte quand il roule, légère à l'arrêt
   for (let k = 0; k < (moving ? 10 : 6); k++) { const ph = (now / (moving ? 420 : 600) + k / (moving ? 10 : 6)) % 1, py = cy - ph * (moving ? 60 : 44), sz = 4 + ph * (moving ? 15 : 11); c.fillStyle = `rgba(235,232,228,${(1 - ph) * .6 * puff})`; c.beginPath(); c.arc(x + 15 + Math.sin(k * 2 + now / 400) * 4 + (moving ? ph * 6 : 0), py, sz / 2, 0, 7); c.fill(); }
 }
+// 01/12 : plaque de bois avec le nom d'un bâtiment (posée au pied de sa façade)
+function drawPlaque(ctx, cx, y, text) {
+  ctx.save(); ctx.font = 'bold 6px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const w = Math.ceil(ctx.measureText(text).width) + 8, x = Math.round(cx - w / 2);
+  ctx.fillStyle = '#2a170c'; ctx.fillRect(x - 1, y - 1, w + 2, 11); ctx.fillStyle = '#8a5a32'; ctx.fillRect(x, y, w, 9); ctx.fillStyle = '#a8743f'; ctx.fillRect(x, y, w, 1);
+  ctx.fillStyle = '#2a170c'; ctx.fillText(text, cx + .5, y + 5); ctx.fillStyle = '#fbe9c0'; ctx.fillText(text, cx, y + 4.5); ctx.restore();
+}
 let TRAIN_EL; const trainImage = () => { if (TRAIN_EL === undefined && typeof Image !== 'undefined') { TRAIN_EL = null; const im = new Image(); im.onload = () => { TRAIN_EL = im; }; im.src = TRAIN_IMG.url; } return TRAIN_EL; };
 // Farmwest : diligence tirée par deux chevaux, cocher en chapeau sur le siège ; roues qui tournent.
 // 21/11 : l'eau de la fontaine au cheval cabré : deux jets en arc depuis la bouche du cheval, gouttes qui retombent,
@@ -796,7 +803,7 @@ let swing = null;
       R(2, -2, 12, 10, '#1a0c08'); const fl = 0.6 + 0.4 * Math.sin(now / 160); ctx.fillStyle = `rgba(255,${140 + 60 * fl | 0},40,${0.85})`; ctx.fillRect(x + 4, y + 2, 8, 5); R(6, 3, 4, 2, '#ffe08a');   // gueule et braises
       R(4, -20, 8, 7, '#4a2a1e'); R(5, -21, 6, 2, '#2a1810');   // cheminée
     } });
-    if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => drawDecor(ctx, n, (b.x + b.w / 2) * T, (b.y + b.h) * T + 7, b.w * BAT_W) }); } }   // 30/11 : bâtiments de la planche
+    if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => { const cx = (b.x + b.w / 2) * T, by = (b.y + b.h) * T + 7; drawDecor(ctx, n, cx, by, b.w * BAT_W); drawPlaque(ctx, cx, by - 3, TOWN_BAT[k].sign); } }); } }   // 30/11 : bâtiments de la planche ; 01/12 : leur nom sur une plaque devant la porte
     if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 112)) });   // lot 32 : le saloon ; 25/11 : refait (Gemini), le nom « BALOON » est dans l'image
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
     // 25/11 : arbres coupables du centre-ville et du ranch, palmiers de la plage (souche quand ils sont coupés)

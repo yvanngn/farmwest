@@ -10,7 +10,7 @@ export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', '
 // 30/11 : bâtiments de la planche posés sur les emplacements de la ville (slot du plan, nom affiché sur la façade, sprite)
 export const TOWN_BAT = {
   E: { sign: 'SHÉRIF', sprite: 'bat_sherif' }, J: { sign: 'CHARPENTIER', sprite: 'bat_atelier' }, G: { sign: 'FORGE', sprite: 'bat_forge' },
-  A: { sign: 'ANIMAUX', sprite: 'bat_ecurie' }, I: { sign: 'BIBLIOTHÈQUE', sprite: 'bat_bureau' }, O: { sign: 'BOULANGERIE', sprite: 'bat_maison' },
+  A: { sign: 'ANIMALERIE', sprite: 'bat_grange' }, I: { sign: 'BIBLIOTHÈQUE', sprite: 'bat_bureau' }, O: { sign: 'BOULANGERIE', sprite: 'bat_maison' },
   V: { sign: 'BOUCHERIE', sprite: 'bat_cabane' }, Y: { sign: 'RESTAURANT', sprite: 'bat_boutique' }, U: { sign: 'MAGASIN GÉNÉRAL', sprite: 'bat_magasin' }
 };
 export const BAT_W = 35;   // 30/11 (soir) : largeur affichée d'un bâtiment = BAT_W px par tuile de largeur du plan (était 28 : trop petits)

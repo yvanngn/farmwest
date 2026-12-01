@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.80** — 2026-12-01 08:52 — Ville : noms sur les bâtiments, animalerie en grange, poissonnerie décalée
 - **0.3.79** — 2026-12-01 08:00 — Centre-ville agrandi : bâtiments plus espacés
 - **0.3.78** — 2026-12-01 07:55 — Carrière : le côté droit du sentier est de nouveau accessible
 - **0.3.77** — 2026-12-01 07:41 — Simulation : nouvelles règles de la carrière
