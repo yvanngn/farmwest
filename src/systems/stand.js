@@ -14,7 +14,7 @@ import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
 // plus par niveau de réputation de l'étal, 15 au plus. (Remplace les 10 objets + 2 au niveau 6.)
 export const STAND_CAP = 5, STAND_MAX = 15, STACK = 10;
 export const REP_STEP = 20;   // 💡 XP de réputation : niveau L à partir de 20 × (L − 1)² (niveau 2 : 20, niveau 11 : 2000)
-export const repXp = S => (S && S.market && S.market.rep) || 0;
+export const repXp = S => (S && S.etal && S.etal.rep) || 0;
 export const repLevel = S => 1 + Math.floor(Math.sqrt(repXp(S) / REP_STEP));
 export const repNext = S => REP_STEP * repLevel(S) ** 2;
 export const standCap = S => Math.min(STAND_MAX, STAND_CAP + repLevel(S) - 1);
@@ -25,12 +25,12 @@ export const stand = S => S.stand || { lots: [], offers: [], day: null, log: [] 
 export const used = S => stand(S).lots.length;   // 01/12 : étagères occupées
 export const items = S => stand(S).lots.reduce((a, l) => a + l.n, 0);
 export const unitPrice = (id, mult, c = 1) => Math.max(1, Math.round(ITEMS[id].p * c * mult));
-// ── 01/12 (patch 0.4.0) : l'étal vivant. S.market = { day, sat: { id: ventes récentes }, dem: [demandes], rep, nextAuction }.
+// ── 01/12 (patch 0.4.0) : l'étal vivant. S.etal = { day, sat: { id: ventes récentes }, dem: [demandes], rep, nextAuction }.
 export const DEM_BONUS = 1.3, DEM_SPEED = 0.5, LIKE_SPEED = 0.75, MARKET_SPEED = 0.6, REP_BONUS = 0.02;   // 💡
 export const AUCTION_MIN = 60, AUCTION_MIN_GAP = 2, AUCTION_LEN = 60;   // 💡 lot d'au moins 60 $ ; tous les 2 ou 3 jours ; 1 h de jeu
 export const isMarketDay = S => weekday(S) === 5;   // 💡 le samedi
 const today = S => `${S.year}-${S.season}-${S.day}`;
-const MK = S => (S.market ||= { day: null, sat: {}, dem: [], rep: 0, nextAuction: 0 });
+const MK = S => (S.etal ||= { day: null, sat: {}, dem: [], rep: 0, nextAuction: 0 });
 const hash = t => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 10000) / 10000; };
 const npcList = g => Object.values(g.npcs || {}).filter(n => n && n.name && n.id);
 const tasteOf = (n, id) => { const t = n.taste || {}, P = TASTES_PLUS[n.id] || {}; for (const d of ['adore', 'aime', 'naime', 'deteste']) if ((t[d] || []).includes(id) || (P[d] || []).includes(id)) return d; return 'neutre'; };
@@ -38,7 +38,7 @@ const TW = { adore: 4, aime: 2, neutre: 1, naime: 0.2, deteste: 0 };
 export const likers = (g, id) => npcList(g).filter(n => ['adore', 'aime'].includes(tasteOf(n, id)));
 // Cours du jour : base 0,85 à 1,2 selon le jour, baisse si on en a beaucoup vendu (saturation), hausse si demandé.
 export function coursOf(S, id) {
-  const M = S.market; if (!M || !ITEMS[id]) return 1;
+  const M = S.etal; if (!M || !ITEMS[id]) return 1;
   const base = 0.85 + 0.35 * hash(M.day + ':' + id), sat = Math.max(0.7, 1 - 0.02 * (M.sat[id] || 0)), dem = M.dem.some(d => d.id === id && !d.done) ? 1.15 : 1;
   return Math.round(base * sat * dem * 100) / 100;
 }
@@ -60,7 +60,7 @@ export function ensureMarket(g) {
   if (isMarketDay(S)) g.bus.emit('toast', TX.marche);
   return M;
 }
-export const demands = S => (S.market && S.market.dem) || [];
+export const demands = S => (S.etal && S.etal.dem) || [];
 function pickBuyer(g, id) {
   const L = npcList(g), w = L.map(n => TW[tasteOf(n, id)]), tot = w.reduce((a, b) => a + b, 0);
   if (!tot) return BUYERS[(g.rnd() * BUYERS.length) | 0];
@@ -140,7 +140,7 @@ export function answerAuction(g, i, yes) {
 }
 export function unlist(g, i) {
   const st = ST(g.S), l = st.lots[i]; if (!l) return false;
-  st.lots.splice(i, 1); add(g, l.id, l.n); if (l.dem != null && g.S.market && g.S.market.dem[l.dem]) g.S.market.dem[l.dem].lot = false; g.bus.emit('inv'); return true;
+  st.lots.splice(i, 1); add(g, l.id, l.n); if (l.dem != null && g.S.etal && g.S.etal.dem[l.dem]) g.S.etal.dem[l.dem].lot = false; g.bus.emit('inv'); return true;
 }
 // 22/11 (demande de l'utilisateur) : l'argent des ventes n'arrive pas tout de suite. Il attend dans « pending » ; la nuit,
 // un coursier fait sa tournée et le rapporte (standNewDay). Au réveil, on voit le total et le détail (S.stand.paid).
@@ -162,7 +162,7 @@ export const pendingTotal = S => (stand(S).pending || []).reduce((a, x) => a + x
 const fix = (S, l) => { if (l.due === undefined && l.night === undefined) { const d = saleDelay(l.mult || 1); l.due = d === Infinity ? null : gameAbs(S) + d; l.night = d === Infinity; } return l; };
 export function standTick(g) {
   const S = g.S, st = stand(S), now = gameAbs(S); let k = 0;
-  if (S.market) ensureMarket(g);
+  if (S.etal) ensureMarket(g);
   for (let i = st.lots.length - 1; i >= 0; i--) { const l = fix(S, st.lots[i]);
     if (l.auction) { if (!l.auction.done && now >= l.auction.end) { l.auction.done = true; g.bus.emit('sfx', 'ui'); g.bus.emit('toast', fill(TX.enchereFin, { who: l.auction.winner, v: l.auction.final, objet: ITEMS[l.id].n })); } continue; }
     if (!l.night && l.due != null && now >= l.due) { sell(g, l, i); k++; } }

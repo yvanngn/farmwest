@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.1** — 2026-12-01 22:18 — Correctif : état de l'étal vivant (S.etal)
 - **0.4.0** — 2026-12-01 22:16
 - **0.3.121** — 2026-12-01 22:02 — Menu mobile : bas du cadre visible
 - **0.3.120** — 2026-12-01 21:52 — Planche de Mary, plan du patch 0.4.0

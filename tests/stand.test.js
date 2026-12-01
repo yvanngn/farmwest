@@ -44,7 +44,7 @@ test('22/11 : la nuit, le coursier apporte l’argent de l’étal, récapitulat
 
 test('01/12 (patch 0.4.0) : 5 étagères au départ, une de plus par niveau de réputation, 15 au plus ; 10 objets par lot', async () => {
   const { standCap, STAND_MAX, STACK, REP_STEP } = await import('../src/systems/stand.js');
-  assert.equal(standCap({}), 5); assert.equal(standCap({ market: { rep: REP_STEP } }), 6); assert.equal(standCap({ market: { rep: 1e9 } }), STAND_MAX);
+  assert.equal(standCap({}), 5); assert.equal(standCap({ etal: { rep: REP_STEP } }), 6); assert.equal(standCap({ etal: { rep: 1e9 } }), STAND_MAX);
   const { g, S } = makeGame({ state: { money: 0, minute: 600, inv: { wood: 80 } } });
   for (let i = 0; i < 5; i++) assert.ok(listItem(g, 'wood', 20, 3.5)); assert.equal(stand(S).lots[0].n, STACK, '10 objets au plus par lot');
   assert.ok(!listItem(g, 'wood', 1, 1), 'étal plein');
