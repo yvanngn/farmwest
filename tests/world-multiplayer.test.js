@@ -86,5 +86,6 @@ test('26/11 : courir — bouton d’action maintenu en marchant (ou Maj) : plus 
   const run = on => { const { g } = makeGame({ state: { scene: 'farm', x: 20.5, y: 18.5 } }); g.running = on; const x0 = g.S.x; for (let i = 0; i < 10; i++) updatePlayer(g, 0.02, { right: true }); return g.S.x - x0; };
   const walk = run(false), sprint = run(true); assert.ok(Math.abs(sprint / walk - RUN_MULT) < .01, `course ×${RUN_MULT}`);
   const fs = await import('node:fs'), c = fs.readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
-  assert.match(c, /if \(walking\(\)\) \{ g\.running = true; return; \}/); assert.match(c, /g\.running = false/);
+  assert.match(c, /if \(walking\(\)\) \{ g\.running = true; rep = setInterval/); assert.match(c, /else \{ g\.running = false; onAct\(false\); \}/);   // 01/12 : appui en marchant = on court ; à l'arrêt, le bouton maintenu frappe
+  assert.match(c, /g\.running = false/);
 });
