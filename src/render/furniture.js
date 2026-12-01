@@ -1,5 +1,6 @@
 // 27/11 (soir) : dessin des meubles posés dans la maison (pixel art du code). r = rotation (0-3) ; vu du dessus, légère face.
 import { FURN } from '../data/furniture_data.js';
+import { decor } from './decors.js';
 const T = 16;
 const sh = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`; };
 export function drawFurni(c, p, now = 0) {
@@ -33,7 +34,8 @@ export function drawHouseLevel(c, lvl, now = 0) {
   const R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
   if (lvl >= 2) { R(76, 80, 18, 3, '#8a4a3a'); R(77, 81, 16, 1, '#b06a50'); R(96, 66, 10, 4, '#8a5a32'); for (let k = 0; k < 3; k++) R(97 + k * 3, 64, 2, 2, ['#f07ab0', '#f6d24a', '#ffffff'][k]); }
   if (lvl >= 3) { const gl = .5 + .25 * Math.sin(now / 400); c.fillStyle = `rgba(255,200,90,${gl * .3})`; c.beginPath(); c.arc(70, 58, 7, 0, 7); c.fill(); R(68, 54, 4, 7, '#3a3430'); R(69, 55, 2, 5, '#ffd070'); }
-  if (lvl >= 5) { R(62, 16, 22, 16, '#c08552'); R(60, 14, 26, 3, '#8a2f22'); for (let k = 0; k < 11; k++) R(61 + k, 14 - k, 24 - 2 * k, 1, k % 2 ? '#b8432f' : '#a33a28'); R(67, 19, 12, 10, '#f0e6d0'); R(68, 20, 10, 8, '#7fb6d9'); R(72, 20, 1, 8, '#f0e6d0'); R(68, 23, 10, 1, '#f0e6d0'); }
-  if (lvl >= 7) { R(44, 0, 8, 14, '#7d7680'); R(44, 0, 8, 2, '#a29ca6'); for (let k = 0; k < 4; k++) { const t = ((now / 900) + k / 4) % 1; c.fillStyle = `rgba(230,228,224,${(1 - t) * .5})`; c.beginPath(); c.arc(48 + Math.sin(k + now / 500) * 2, -2 - t * 22, 2 + t * 5, 0, 7); c.fill(); } }
+  const fresh = !!decor('bat_ferme_maison');   // 01/12 : avec la maison redessinée de face, pas de lucarne ; la fumée sort de sa cheminée
+  if (lvl >= 5 && !fresh) { R(62, 16, 22, 16, '#c08552'); R(60, 14, 26, 3, '#8a2f22'); for (let k = 0; k < 11; k++) R(61 + k, 14 - k, 24 - 2 * k, 1, k % 2 ? '#b8432f' : '#a33a28'); R(67, 19, 12, 10, '#f0e6d0'); R(68, 20, 10, 8, '#7fb6d9'); R(72, 20, 1, 8, '#f0e6d0'); R(68, 23, 10, 1, '#f0e6d0'); }
+  if (lvl >= 7) { const cx = fresh ? 92 : 48, cy = fresh ? 8 : 0; if (!fresh) { R(44, 0, 8, 14, '#7d7680'); R(44, 0, 8, 2, '#a29ca6'); } for (let k = 0; k < 4; k++) { const t = ((now / 900) + k / 4) % 1; c.fillStyle = `rgba(230,228,224,${(1 - t) * .5})`; c.beginPath(); c.arc(cx + Math.sin(k + now / 500) * 2, cy - 2 - t * 22, 2 + t * 5, 0, 7); c.fill(); } }
   if (lvl >= 10) { R(98, 74, 14, 8, '#5a3a22'); R(98, 74, 14, 1, '#8a5a32'); R(105, 74, 1, 8, '#3a2414'); R(101, 77, 2, 1, '#c8a060'); R(108, 77, 2, 1, '#c8a060'); }
 }
