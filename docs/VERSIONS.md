@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.78** — 2026-12-01 07:55 — Carrière : le côté droit du sentier est de nouveau accessible
 - **0.3.77** — 2026-12-01 07:41 — Simulation : nouvelles règles de la carrière
 - **0.3.76** — 2026-12-01 07:39 — Carrière : 30 %% de cailloux, 5 %% de filons au début, +1 caillou par jour
 - **0.3.75** — 2026-12-01 07:36 — Carrière : escaliers vers le fond de la fosse

@@ -64,3 +64,13 @@ test('l\'escalier traverse tous les anneaux : de l\'entrée du sud au fond de la
   const L = LAYOUTS.carriere_haut;
   for (let y = 25; y <= 40; y++) for (const x of [36, 37, 38]) assert.equal(L[y][x], '.', `case ${x},${y} praticable`);
 });
+
+test('tout le sentier est relié : anneau de droite et du haut atteignables à pied depuis l\'entrée du sud', () => {
+  const seen = reach([[HAUT_DOOR_X, HAUT_H - 2]]);
+  let libres = 0; for (const r of LAYOUTS.carriere_haut) libres += r.split('.').length - 1;
+  assert.ok(libres - seen.size <= 40, 'au plus quelques poches isolées (décor) : ' + (libres - seen.size));
+  const droite = [...seen].filter(k => { const [x, y] = k.split(',').map(Number); return x >= 60 && y >= 15 && y <= 35; });
+  assert.ok(droite.length > 15, 'le côté droit est atteignable : ' + droite.length);
+  const haut = [...seen].filter(k => { const [x, y] = k.split(',').map(Number); return y >= 6 && y <= 10 && x >= 25 && x <= 50; });
+  assert.ok(haut.length > 10, 'le haut est atteignable : ' + haut.length);
+});
