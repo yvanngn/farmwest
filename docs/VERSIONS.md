@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.102** — 2026-12-01 20:30 — Porcherie et bergerie redessinées
 - **0.3.101** — 2026-12-01 20:07 — Coups d'outil : jamais dans le dos
 - **0.3.100** — 2026-12-01 20:05 — Terrain à bâtir excentré ; coups d'outil plus tolérants
 - **0.3.99** — 2026-12-01 20:02 — Poulailler redessiné de face

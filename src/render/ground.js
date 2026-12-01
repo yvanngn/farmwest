@@ -104,7 +104,9 @@ export function buildGround(season, built = {}, fixed = { house: true, grange: t
   // (les dessins gardent leurs coordonnées d'origine : on les décale)
   for (const [id, draw] of [['coop', drawCoop], ['pigsty', drawPigsty], ['barn', drawBarn], ['kennel', drawKennel]]) {
     const p = bpos(built, id); if (!p) continue; const dx = (p.x0 - BUILDINGS[id].x0) * T, dy = (p.y0 - BUILD_Y0) * T;
-    if (id === 'coop' && decor('bat_poulailler')) { R(364 + dx, 124 + dy, 48, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_poulailler', 388 + dx, 128 + dy, 84); continue; }   // 01/12 : le poulailler redessiné de face
+    if (id === 'coop' && decor('bat_poulailler')) { R(364 + dx, 124 + dy, 48, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_poulailler', 388 + dx, 128 + dy, 72); continue; }
+    if (id === 'pigsty' && decor('bat_porcherie')) { R(300 + dx, 124 + dy, 56, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_porcherie', 328 + dx, 128 + dy, 66); continue; }   // 01/12 : la porcherie redessinée de face
+    if (id === 'barn' && decor('bat_bergerie')) { R(432 + dx, 124 + dy, 64, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_bergerie', 464 + dx, 128 + dy, 92); continue; }   // 01/12 : la bergerie redessinée de face   // 01/12 : le poulailler redessiné de face
     draw((x, y, w, h, c) => R(x + dx, y + dy, w, h, c));
   }
   return c;
