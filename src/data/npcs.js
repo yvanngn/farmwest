@@ -652,7 +652,7 @@ export const MIKOU = {
 };
 export const MICHOU = {
   id: 'michou', name: 'Michou', title: 'magasin général', de: 'de lui', color: '#d8a84a', voice: 'voiceChef',
-  look: { folk: 'michou', body: 'h', bottom: 'pant', skin: '#e8b898', hair: 0, hairC: '#d8d4cc', shirt: '#3a3a40', apron: '#8a6a44', pants: '#4a4036', shoes: '#2a2220' },
+  look: { planche: 'michou_v3', folk: 'michou', body: 'h', bottom: 'pant', skin: '#e8b898', hair: 0, hairC: '#d8d4cc', shirt: '#3a3a40', apron: '#8a6a44', pants: '#4a4036', shoes: '#2a2220' },
   home: null, offDuty: 'none',   // au magasin général de 9 h à 18 h ; 3 jours par semaine, il joue du ukulélé devant sa boutique et rentre quand il nous voit
   traits: ['Tient le magasin général', 'Petit vieux au tablier', 'Très aimable', 'Fan de rock', 'Joue du ukulélé devant sa boutique quand il s’ennuie'],
   taste: { adore: [], aime: ['tisane', 'jus'], naime: [], deteste: [] },   // 💡
