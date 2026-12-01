@@ -128,7 +128,7 @@ function model(id) {
 }
 
 // 01/12 : objets redessinés par l'utilisateur (Gemini) : une image par objet dans assets/items/ (tools/objets-from-planche.py), 64 × 64
-export const IMG_ITEMS = new Set(['wood', 'stone', 'wheat', 'corn', 'carrot', 'egg', 'hay', 'wool', 'bread', 'flour', 'fish', 'berry']);
+export const IMG_ITEMS = new Set(['wood', 'stone', 'wheat', 'corn', 'carrot', 'egg', 'hay', 'wool', 'bread', 'flour', 'fish', 'berry', 'wheat_seed', 'corn_seed', 'carrot_seed', 'hay_seed', 'straw', 'croissant', 'beef', 'ham', 'sausage', 'shrimp', 'salmon', 'truffle']);
 const ITEMS_REV = 1;   // à augmenter quand une image d'objet est redessinée sous le même nom
 const CACHE = new Map();
 // URL de l'icône 32 × 32, ou null si l'objet n'a pas de dessin moderne.

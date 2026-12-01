@@ -10,7 +10,8 @@ LOTS = [dict(src='docs/sprites/objets-lot1.jpg', cells={
   'wood': (0, 0, 352, 256), 'stone': (352, 0, 704, 256), 'wheat': (704, 0, 1056, 256), 'corn': (1056, 0, 1408, 256),
   'carrot': (0, 256, 352, 512), 'egg': (352, 256, 704, 512), 'hay': (704, 256, 1056, 512), 'wool': (1056, 256, 1408, 512),
   'bread': (84, 536, 300, 716), 'flour': (426, 536, 642, 716), 'fish': (756, 536, 972, 716), 'berry': (1108, 536, 1322, 716)},
-  erase={'flour': (480, 620, 590, 662)})]   # zones d'inscription à effacer (coordonnées de la planche)
+  erase={'flour': (480, 620, 590, 662)}),
+  dict(src='docs/sprites/objets-lot2.jpg', cells={n: (300 * (i % 4), round(298.67 * (i // 4)), 300 * (i % 4 + 1), round(298.67 * (i // 4 + 1))) for i, n in enumerate(['wheat_seed', 'corn_seed', 'carrot_seed', 'hay_seed', 'straw', 'croissant', 'beef', 'ham', 'sausage', 'shrimp', 'salmon', 'truffle'])}, holes=('sausage', 'salmon'))]   # lot 2 : 1200 × 896, sans cadre ni texte   # zones d'inscription à effacer (coordonnées de la planche)
 OUT = 64
 for lot in LOTS:
     im = Image.open(os.path.join(ROOT, lot['src'])).convert('RGB'); A = np.array(im).astype(int)
@@ -22,6 +23,7 @@ for lot in LOTS:
         near = np.abs(a - 255).sum(2) <= 60
         lab, _ = ndimage.label(near); edge = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1]); edge.discard(0)
         bg = np.isin(lab, list(edge))
+        if nm in lot.get('holes', ()): bg |= np.abs(a - 255).sum(2) <= 30   # blanc enfermé dans l'objet (trou de la couronne de saucisses…) → transparent
         for _ in range(2): bg |= ndimage.binary_dilation(bg) & ~bg & (a.sum(2) > 600)
         keep = ~bg; keep = ndimage.binary_opening(keep, iterations=1) | (keep & ~bg)
         lab2, n = ndimage.label(keep); big = np.argmax(ndimage.sum(keep, lab2, range(1, n + 1))) + 1 if n else 0
