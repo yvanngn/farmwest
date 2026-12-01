@@ -810,3 +810,8 @@ body.intro #dlg.on { animation: none }
 .pf-lab { font-size: 13px; opacity: .85 } .pf-err { color: #b3261e; font-weight: 700 }
 .pf-avs { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px } .pf-avs button { font-size: 28px; padding: 6px; border-radius: 10px; border: 2px solid transparent; background: #f4e6c4 }
 .pf-avs button small { display: block; font-size: 10px } .pf-avs button.on { border-color: #e0743c; background: #ffe2a8 }
+
+/* 01/12 : demande réalisée sur le panneau d'affichage : tampon rouge « FAIT » en travers de l'affiche */
+.affiche.fait { position: relative; overflow: hidden }
+.affiche.fait > *:not(.tampon) { opacity: .55 }
+.tampon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); border: 3px double #c0392b; color: #c0392b; font-style: normal; font-weight: 800; letter-spacing: .14em; font-size: 1.5em; padding: 1px 12px; border-radius: 6px; background: rgba(255,244,214,.18); opacity: .92; pointer-events: none; text-shadow: 0 0 1px rgba(0,0,0,.3) }
