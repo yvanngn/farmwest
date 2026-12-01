@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.6** — 2026-12-01 23:31 — Pioche de la mécano (colonne debout)
 - **0.4.5** — 2026-12-01 23:30 — Pioche de la mécano
 - **0.4.4** — 2026-12-01 23:21 — Mécano : profil corrigé
 - **0.4.3** — 2026-12-01 22:30 — Collection du carnet, parties remises à zéro
