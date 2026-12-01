@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.88** — 2026-12-01 15:08 — Animalerie et poissonnerie redessinées
 - **0.3.87** — 2026-12-01 13:50 — Forge enterable, bâtiments redessinés rechargés, buisson devant la bibliothèque
 - **0.3.86** — 2026-12-01 13:32 — Bandeau de mise à jour : contrôle plus fréquent
 - **0.3.85** — 2026-12-01 13:13 — Ville : bibliothèque et restaurant redessinés de face

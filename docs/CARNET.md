@@ -360,3 +360,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Les bâtiments redessinés (shérif, charpentier, forge, magasin général, boulangerie, boucherie) étaient bien dans le jeu mais les png gardent le même nom et Nginx les met en cache 30 jours : ajout de `?r=2` (`DECOR_REV`, decors.js) à l'URL des décors, à augmenter à chaque redessin sous le même nom.
 - Forge : la lettre `G` déclenchait le message « grotte gelée » dans toutes les scènes, avant l'entrée → limité à la montagne (actions.js).
 - Bibliothèque : un buisson juste devant la porte bloquait le trajet au toucher → les buissons de la ville s'écartent des portes de magasin (+ test entree.test.js).
+- 01/12 : animalerie (`bat_animalerie`) et poissonnerie (`bat_poissonnerie`) redessinées de face, intégrées (px 4, plaques gardées) ; `DECOR_REV` = 3. Prochain lot Gemini : saloon + halle du marché (prompt donné), puis cabinet vétérinaire, banque, poste, gare, prison, fermes.
