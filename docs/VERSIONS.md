@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.75** — 2026-12-01 07:36 — Carrière : escaliers vers le fond de la fosse
 - **0.3.74** — 2026-11-30 22:29 — Carrière : la grotte du fond de la fosse mène à Simplet
 - **0.3.73** — 2026-11-30 22:14 — Carrière : l'image est ramenée à la grille (hitbox alignées sur le sentier)
 - **0.3.72** — 2026-11-30 21:44 — Carrière : hitbox d'après l'image ; ville : bâtiments plus grands ; toucher une entrée = on entre

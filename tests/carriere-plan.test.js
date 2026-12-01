@@ -59,3 +59,8 @@ test('la grotte du fond de la fosse est atteignable à pied depuis l\'entrée du
   for (let i = 0; i < HAUT_HOLE.w; i++) assert.ok(seen.has((HAUT_HOLE.x + i) + ',' + HAUT_HOLE.y), 'case de la grotte atteignable');
   assert.ok(seen.has(Math.floor(HAUT_SPAWN.x) + ',' + Math.floor(HAUT_SPAWN.y)), 'l\'arrivée est reliée au reste');
 });
+
+test('l\'escalier traverse tous les anneaux : de l\'entrée du sud au fond de la fosse en ligne droite', () => {
+  const L = LAYOUTS.carriere_haut;
+  for (let y = 25; y <= 40; y++) for (const x of [36, 37, 38]) assert.equal(L[y][x], '.', `case ${x},${y} praticable`);
+});
