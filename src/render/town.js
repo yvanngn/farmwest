@@ -77,6 +77,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
 
   // panneau d'affichage (x14-16, y3) : toit, cadre, affiches épinglées
   const qx = TOWN_B.Q.x * T, qy = TOWN_B.Q.y * T;
+  if (!decor('etal_panneau')) {   // 01/12 : sans l'étal dessiné de face (renderer.js)
   R(qx + 4, qy + 2, 3, 14, '#5b3a22'); R(qx + 3 * T - 7, qy + 2, 3, 14, '#5b3a22');
   R(qx + 1, qy - 22, 3 * T - 2, 26, '#5b3a22'); R(qx + 3, qy - 20, 3 * T - 6, 22, '#c9955a');
   for (let k = 0; k < 3 * T - 6; k += 3) R(qx + 3 + k, qy - 20, 1, 22, '#b48450');
@@ -84,6 +85,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
   for (let k = 0; k < 6; k++) {
     const ax = qx + 6 + (k % 3) * 14, ay = qy - 18 + (k >> 1 ? 9 : 0) + (k > 2 ? 0 : 0);
     R(ax, ay + (k > 2 ? 9 : 0), 10, 8, ['#fdf6e3', '#f6e7b0', '#e8f0f8'][k % 3]); R(ax + 2, ay + 2 + (k > 2 ? 9 : 0), 6, 1, '#8a7a6a'); R(ax + 2, ay + 4 + (k > 2 ? 9 : 0), 4, 1, '#8a7a6a'); R(ax + 4, ay - 1 + (k > 2 ? 9 : 0), 2, 2, '#d8443a');
+  }
   }
 
   if (!batSprite('U')) {   // 30/11 : sans le bâtiment de la planche

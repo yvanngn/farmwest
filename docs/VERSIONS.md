@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.104** — 2026-12-01 20:46 — Étal/panneau et cocher redessinés (Gemini)
 - **0.3.103** — 2026-12-01 20:31 — Étal en deux temps façon Hay Day
 - **0.3.102** — 2026-12-01 20:30 — Porcherie et bergerie redessinées
 - **0.3.101** — 2026-12-01 20:07 — Coups d'outil : jamais dans le dos

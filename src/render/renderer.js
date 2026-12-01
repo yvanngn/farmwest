@@ -5,7 +5,7 @@ import { STOPS } from '../systems/coach.js';
 import { FOUR_POS } from '../systems/forge.js';
 import { drawDecor, drawDecorPart, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY, TOWN_BAT, batSprite, BAT_W, batWidth } from './decors.js';
 import { SALOON_NAME } from '../systems/saloon.js';
-import { folkSprite, CAST, drawFolk } from './folk.js';
+import { folkSprite, CAST } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
@@ -272,8 +272,9 @@ function fountainWater(c, cx, by, fw, now) {
   }
   c.restore();
 }
+const COCHER_LOOK = { planche: 'cocher_v3', folk: 'cocher' };   // 01/12 : le cocher d'après sa planche (Gemini)
 // 27/11 (nuit, demande de l'utilisateur) : le cocher est assis sur le banc de la diligence (on ne voit que le haut du corps)
-function coachRider(c, x, y) { c.save(); c.beginPath(); c.rect(x - 20, y - 60, 40, 62); c.clip(); drawFolk(c, x - 6, y + 4, { folk: 'cocher' }, 2, 0); c.restore(); }
+function coachRider(c, x, y) { c.save(); c.beginPath(); c.rect(x - 20, y - 60, 40, 62); c.clip(); drawChar(c, x - 6, y + 4, COCHER_LOOK, 2, 0); c.restore(); }
 function drawCoach(c, wx, wy, now, moving = true, dir = 'droite') {   // 18/11 (soir) : diligence « pixel moderne » (src/render/props.js) : caisse, cocher, chevaux au trot, roues qui tournent
   const X = Math.round(wx * 16), Y = Math.round(wy * 16), fr = (now / 110 | 0) % 4, st = (now / 70 | 0) % 8;
   if (drawCoachDecor(c, dir, X + (dir === 'droite' ? 18 : dir === 'gauche' ? -18 : 8), Y + 11, now, moving, coachRider)) return;   // 21/11 : 4 directions (les images de trot font déjà le cahot), trot en 4 images   // 21/11 : plus d'ombre ; chevaux animés
@@ -734,7 +735,7 @@ let swing = null;
     if (scene === 'farm') list.push({ z: MAILBOX.y + .8, d: () => { const x = MAILBOX.x * T, y = MAILBOX.y * T, un = hasUnread(S);   // lot 13 : boîte aux lettres de la ferme
       ctx.fillStyle = '#5a3a22'; ctx.fillRect(x + 7, y + 4, 2, 12); ctx.fillStyle = '#3a5a8a'; ctx.fillRect(x + 3, y - 2, 10, 7); ctx.fillStyle = '#5a7aaa'; ctx.fillRect(x + 3, y - 2, 10, 2); ctx.fillStyle = '#1e2a40'; ctx.fillRect(x + 3, y + 5, 10, 1);
       ctx.fillStyle = un ? '#e0402a' : '#8a2a1a'; ctx.fillRect(x + 12, un ? y - 6 : y, 2, un ? 6 : 4); if (un) ctx.fillRect(x + 12, y - 6, 4, 2); } });
-    if (scene === 'shop_gare') list.push({ z: 2.8, d: () => drawFolk(ctx, 4.5 * T - 6, 2.8 * T - 19, { folk: 'cocher' }, 0, 0) });   // 01/12 : le cocher fait guichetier
+    if (scene === 'shop_gare') list.push({ z: 2.8, d: () => drawChar(ctx, 4.5 * T - 6, 2.8 * T - 19, COCHER_LOOK, 0, 0) });   // 01/12 : le cocher fait guichetier (planche cocher_v3)
     if (scene === 'gare' && decor('bat_gare')) list.push({ z: 4.95, d: () => drawDecor(ctx, 'bat_gare', 10 * T, 5 * T + 7, 150) });   // 01/12 : la gare, dessinée de face
     if (scene === 'gare' && !(S.golgo && S.golgo.read)) list.push({ z: 13, d: () => { const x = 10 * T, y = 12 * T + 8; ctx.fillStyle = '#6a4426'; ctx.fillRect(x - 2, y, 36, 4); ctx.fillRect(x - 2, y + 7, 36, 4); ctx.fillStyle = '#4a2e1a'; ctx.fillRect(x, y - 4, 3, 18); ctx.fillRect(x + 29, y - 4, 3, 18); } });   // planches qui barrent le chemin du sud
     if (!forestOpen(S) && (scene === 'farm' || scene === 'farm:0')) {   // 19/11 : énorme arbre tombé en travers du chemin de la forêt
@@ -807,6 +808,7 @@ let swing = null;
       R(4, -20, 8, 7, '#4a2a1e'); R(5, -21, 6, 2, '#2a1810');   // cheminée
     } });
     if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n && (!TOWN_BAT[k].when || TOWN_BAT[k].when(S))) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => { const cx = (b.x + b.w / 2) * T, by = (b.y + b.h) * T + 7; drawDecor(ctx, n, cx, by, batWidth(k, b)); if (TOWN_BAT[k].sign) { const sy = TOWN_BAT[k].sy; drawPlaque(ctx, cx, sy ? by - Math.round((decorH(n, batWidth(k, b)) || 0) * sy) - 5 : by - 3, TOWN_BAT[k].sign); } } }); } }   // 30/11 : bâtiments de la planche ; 01/12 : leur nom sur une plaque devant la porte
+    if (scene === 'town' && decor('etal_panneau')) { const Q = TOWN_B2.Q; list.push({ z: Q.y + Q.h - .05, d: () => drawDecor(ctx, 'etal_panneau', (Q.x + Q.w / 2) * T, (Q.y + Q.h) * T + 4, 64) }); }   // 01/12 : panneau d'affichage et étal dessinés de face
     if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 135), drawPlaque(ctx, (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7 - Math.round((decorH('saloon', 135) || 0) * .68) - 5, SALOON_NAME)) });   // lot 32 : le saloon ; 25/11 : refait (Gemini), le nom « BALOON » est dans l'image
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
     // 25/11 : arbres coupables du centre-ville et du ranch, palmiers de la plage (souche quand ils sont coupés)
