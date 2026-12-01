@@ -58,6 +58,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
   // bordure de la place
 
   // halle du marché (x4-10, y2-4) : socle de pierre, poteaux, auvent rayé, étal garni
+  if (!batSprite('M')) {   // 01/12 : sans le dessin de face de la halle
   const mx = TOWN_B.M.x * T, my = TOWN_B.M.y * T, mw = 7 * T;
   R(mx - 2, my - 22, mw + 4, 3, '#6b2a1e');
   for (let i = 0; i < 7; i++) R(mx - 2 + i * 2, my - 22 + 3 + i * 2, mw + 4 - i * 4, 2, i % 2 ? '#8a3a2a' : '#a8453a');
@@ -72,6 +73,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
     for (let j = 0; j < 5; j++) disc(g, bx + 3 + (j % 3) * 3, my + 17 - (j > 2 ? 2 : 0), 2, goods[(k + j) % goods.length]);
   }
   signBoard(R, mx + mw / 2, my - 16, 'MARCHÉ', 44);
+  }
 
   // panneau d'affichage (x14-16, y3) : toit, cadre, affiches épinglées
   const qx = TOWN_B.Q.x * T, qy = TOWN_B.Q.y * T;

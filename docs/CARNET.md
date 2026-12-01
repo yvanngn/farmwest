@@ -361,3 +361,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Forge : la lettre `G` déclenchait le message « grotte gelée » dans toutes les scènes, avant l'entrée → limité à la montagne (actions.js).
 - Bibliothèque : un buisson juste devant la porte bloquait le trajet au toucher → les buissons de la ville s'écartent des portes de magasin (+ test entree.test.js).
 - 01/12 : animalerie (`bat_animalerie`) et poissonnerie (`bat_poissonnerie`) redessinées de face, intégrées (px 4, plaques gardées) ; `DECOR_REV` = 3. Prochain lot Gemini : saloon + halle du marché (prompt donné), puis cabinet vétérinaire, banque, poste, gare, prison, fermes.
+- 01/12 : saloon (`saloon.png`, affiché à 135 px + plaque SALOON) et halle du marché (`bat_halle`, slot M, plaque MARCHÉ ; l'ancien dessin par code est sauté) redessinés de face ; `DECOR_REV` = 4. Restent : cabinet vétérinaire, banque, poste, gare, prison, fermes.
