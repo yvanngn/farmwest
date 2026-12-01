@@ -673,7 +673,7 @@ export const IVAN = {
 };
 export const MARY = {
   id: 'mary', name: 'Mary', title: 'bibliothèque', de: "d'elle", color: '#c88ab0', voice: 'voiceLuna',
-  look: { folk: 'mary', body: 'f', bottom: 'robe', skin: '#f4d0b8', hair: 1, hairC: '#4a2e1e', shirt: '#b88aa8', pants: '#b88aa8', shoes: '#4a3020' },
+  look: { planche: 'mary_v3', folk: 'mary', body: 'f', bottom: 'robe', skin: '#f4d0b8', hair: 1, hairC: '#4a2e1e', shirt: '#b88aa8', pants: '#b88aa8', shoes: '#4a3020' },
   home: null, offDuty: 'none',   // à la bibliothèque de 12 h à 23 h
   traits: ['Bibliothécaire', 'Fille du shérif', 'Timide', 'Jolie petite brune', 'Une vingtaine d’années'],
   taste: { adore: [], aime: ['paquerette', 'tisane'], naime: [], deteste: ['slime'] },   // 💡

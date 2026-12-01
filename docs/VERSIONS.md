@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.120** — 2026-12-01 21:52 — Planche de Mary, plan du patch 0.4.0
 - **0.3.119** — 2026-12-01 21:36 — Panneau d'affichage sur la place, Ivan v3
 - **0.3.118** — 2026-12-01 21:27 — Boutiques fermées expliquées, baies avant l'arbre derrière
 - **0.3.117** — 2026-12-01 21:24 — Objets lot 3, menu plein écran mobile, habitants qui marchent à leur poste
