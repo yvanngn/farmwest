@@ -102,16 +102,7 @@ export function buildWest(name, season) {
     { const F = houseSprite({ w, h: h - 18, wall: '#b8432f', trim: '#f4ead2', roof: '#5a2a22', roofH: 22, planks: true, door: { x: w / 2 - 14, w: 28, h: 30, cross: true }, doorCol: '#8f3224', gableWin: true, lit: true });
       if (F) blit(g, F.im, px + F.ox, py + 18 + F.oy); }   // 18/11 (soir) : grange « pixel moderne » (croix blanches)
   }
-  for (const [x0, y0, x1, y1] of block('G')) {   // gare de l'Ouest : planches, auvent sur le quai, horloge, enseigne
-    const px = x0 * T, py = y0 * T, w = (x1 - x0 + 1) * T, h = (y1 - y0 + 1) * T;
-    R(px - 2, py + h, w + 4, 3, 'rgba(30,15,5,.3)');
-    { const F = houseSprite({ w, h: h - 14, wall: '#b88a5a', trim: '#5b3a22', roof: '#3e5a7a', roofH: 24, windows: [[8, 16], [w - 20, 16]], door: { x: w / 2 - 7, w: 14, h: 24 } });
-      if (F) blit(g, F.im, px + F.ox, py + 14 + F.oy); }   // 18/11 (soir) : gare « pixel moderne »
-    disc(g, px + w / 2, py + 6, 6, '#3f2615'); disc(g, px + w / 2, py + 6, 5, '#f4ead2'); R(px + w / 2, py + 2, 1, 4, '#3b2414'); R(px + w / 2, py + 6, 3, 1, '#3b2414');   // horloge
-    signBoard(R, px + w / 2, py + 14, 'GARE DE FARMWEST');   // enseigne réécrite nette à l'écran
-    R(3 * T, py + h - 4, 3 * T, 4, '#6a4426'); for (let k = 0; k < 3; k++) R(3 * T + 4 + k * 16, py + h, 2, 10, '#5b3a22');   // auvent du quai
-    for (const bx of [3 * T + 6, 5 * T + 2]) { R(bx, 10 * T, 10, 4, '#8a5a32'); R(bx, 10 * T + 4, 1, 3, '#5b3a22'); R(bx + 9, 10 * T + 4, 1, 3, '#5b3a22'); }   // bancs
-  }
+  // 01/12 : le bâtiment de la gare est maintenant un dessin de face (bat_gare), dessiné par renderer.js
   const ROOFS = ['#3e6a8a', '#a8432f', '#5a8a4a'];
   block('E').forEach(([x0, y0, x1, y1], i) => {   // entrepôts du port
     const px = x0 * T, py = y0 * T, w = (x1 - x0 + 1) * T, h = (y1 - y0 + 1) * T;

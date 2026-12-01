@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.95** — 2026-12-01 16:41 — Gare redessinée de face
 - **0.3.94** — 2026-12-01 16:14 — Poste au nord, prison isolée au sud
 - **0.3.93** — 2026-12-01 16:11 — Cabinet vétérinaire redessiné
 - **0.3.92** — 2026-12-01 15:43 — Banque, poste et petit square dans le centre-ville
