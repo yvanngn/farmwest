@@ -107,6 +107,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
   function western(x0, y0, w, trim, trim2, sign, deco, opt = {}) {
     if (sign === 'SALOON' && decor('saloon')) return;   // lot 32 : le saloon de la planche fournie est dessiné par-dessus, en direct
     if (Object.values(TOWN_BAT).some(b => b.sign === sign && decor(b.sprite))) return;   // 30/11 : bâtiment de la planche, dessiné en direct (renderer.js)
+    if (Object.entries(TOWN_BAT).some(([k, b]) => decor(b.sprite) && TOWN_B[k] && TOWN_B[k].x === x0 && TOWN_B[k].y === y0)) return;   // 01/12 : même emplacement qu'un bâtiment dessiné de face (forge, shérif…)
     const ux = x0 * T, uy = y0 * T, uw = w * T, top = uy - 28 - (opt.tall || 0);
     const wall = opt.wall || '#9a6a3c', wallD = shade(wall, 0.82), wallL = shade(wall, 1.12), OUT = shade(wall, 0.42);   // lot 11e : contour coloré (teinte du mur), plus de noir
     // ombre portée au sol
