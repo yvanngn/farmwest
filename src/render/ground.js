@@ -107,6 +107,7 @@ export function buildGround(season, built = {}, fixed = { house: true, grange: t
     if (id === 'coop' && decor('bat_poulailler')) { R(364 + dx, 124 + dy, 48, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_poulailler', 388 + dx, 128 + dy, 72); continue; }
     if (id === 'pigsty' && decor('bat_porcherie')) { R(300 + dx, 124 + dy, 56, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_porcherie', 328 + dx, 128 + dy, 66); continue; }   // 01/12 : la porcherie redessinée de face
     if (id === 'barn' && decor('bat_bergerie')) { R(432 + dx, 124 + dy, 64, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_bergerie', 464 + dx, 128 + dy, 92); continue; }   // 01/12 : la bergerie redessinée de face   // 01/12 : le poulailler redessiné de face
+    if (id === 'kennel' && decor('bat_chenil')) { R(498 + dx, 124 + dy, 52, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_chenil', 524 + dx, 128 + dy, 56); continue; }   // 01/12 : le chenil redessiné de face (avec son enclos)
     draw((x, y, w, h, c) => R(x + dx, y + dy, w, h, c));
   }
   return c;

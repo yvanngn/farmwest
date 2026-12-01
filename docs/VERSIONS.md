@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.109** — 2026-12-01 21:02 — Chenil redessiné, mairie rangée, action maintenue corrigée
 - **0.3.108** — 2026-12-01 20:54 — Objets du sac, lot 2
 - **0.3.107** — 2026-12-01 20:51 — Michou redessiné (planche Gemini)
 - **0.3.106** — 2026-12-01 20:49 — Objets du sac redessinés (lot 1)

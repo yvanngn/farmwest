@@ -58,8 +58,9 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
   const stop = () => { clearInterval(rep); rep = null; bAct.classList.remove('presse'); g.running = false; };
   const walking = () => !!(input.keys.ax || input.keys.ay || input.keys.up || input.keys.down || input.keys.left || input.keys.right);
   bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse');
-    if (walking()) { g.running = true; return; }
-    onAct(true); clearInterval(rep); rep = setInterval(() => onAct(false), 340); });
+    clearInterval(rep);
+    if (walking()) { g.running = true; rep = setInterval(() => { if (walking()) g.running = true; else { g.running = false; onAct(false); } }, 340); return; }   // 01/12 : appui en marchant = on court ; dès qu'on s'arrête devant un arbre, la hache frappe (avant : rien ne se passait tant que le bouton restait maintenu)
+    onAct(true); rep = setInterval(() => onAct(false), 340); });
   bAct.addEventListener('pointerup', stop); bAct.addEventListener('pointercancel', stop); bAct.addEventListener('lostpointercapture', stop);
   $('#bItems').onclick = onItems;   // les outils sont dans la barre du bas (hotbar.js)
 

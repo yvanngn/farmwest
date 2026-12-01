@@ -381,7 +381,7 @@ function doAction0(first = true) {
   { // 01/12 (demande de l'utilisateur) : un coup de hache / pioche pendant que le geste précédent n'est pas fini était ignoré en silence → on garde l'appui et on frappe dès que c'est prêt
     const a0 = g.autoTools !== false ? frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)) : null, t0 = a0 ? autoTool(g, a0.tx, a0.ty) : null;
     const busy0 = g.lastHit != null ? CFG.HIT_MS * hitFactor(S) - (g.now() - g.lastHit) : 0;
-    if ((t0 === 'axe' || t0 === 'pick') && busy0 > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; doAction(true); }, busy0 + 20); return; } }
+    if ((t0 === 'axe' || t0 === 'pick') && busy0 > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; lastAct = -1e9; doAction(true); }, busy0 + 20); return; } }
   const it = ITEMS[S.sel];
   // 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul (actions.js, autoTool). Si rien n'est juste devant,
   // on vise l'arbre ou le caillou le plus proche à portée.
@@ -393,7 +393,7 @@ function doAction0(first = true) {
   if (S.sel === 'axe' || S.sel === 'pick') {   // 20/11 : on vise la cible la plus proche ; sinon, coup dans le vide
     const aim = aimTile(S, S.sel, ft);
     const busy = g.lastHit != null ? CFG.HIT_MS * hitFactor(S) - (g.now() - g.lastHit) : 0;   // le geste précédent n'est pas fini : on garde l'appui
-    if (aim && busy > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; doAction(true); }, busy + 20); return; }
+    if (aim && busy > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; lastAct = -1e9; doAction(true); }, busy + 20); return; }
     if (aim) { act(g, aim.tx, aim.ty); return; }
     act(g, ft.tx, ft.ty);   // 25/11 (demande de l'utilisateur) : plus de coup dans le vide (animation inutile quand il n'y a rien)
     return;
