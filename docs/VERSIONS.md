@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.4** — 2026-12-01 23:21 — Mécano : profil corrigé
 - **0.4.3** — 2026-12-01 22:30 — Collection du carnet, parties remises à zéro
 - **0.4.2** — 2026-12-01 22:25 — 3 objets par étagère, moins d'arbres, quêtes dans le mode god
 - **0.4.1** — 2026-12-01 22:18 — Correctif : état de l'étal vivant (S.etal)
