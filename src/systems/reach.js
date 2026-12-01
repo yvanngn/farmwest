@@ -30,7 +30,17 @@ export function frontTiles(S, wide) {
 // Première case devant soi qui convient (ok(x, y)) : d'abord celle d'en face (ft), puis les autres.
 export function frontTarget(S, ft, ok) {
   if (ok(ft.tx, ft.ty)) return ft;
-  return frontTiles(S).find(t => ok(t.tx, t.ty)) || frontTiles(S, true).find(t => ok(t.tx, t.ty)) || null;   // 01/12 : si rien de net devant, un peu plus large (un arbre ou un caillou qu'on regarde doit répondre)
+  return frontTiles(S).find(t => ok(t.tx, t.ty)) || frontTiles(S, true).find(t => ok(t.tx, t.ty)) || nearTile(S, ok);   // 01/12 : si rien de net devant, un peu plus large (un arbre ou un caillou qu'on regarde doit répondre)
 }
 // Case visée par un outil : celle d'en face si elle convient, sinon la suivante devant soi (jamais sur le côté ni derrière).
 export function aimTile(S, tool, ft) { return frontTarget(S, ft, (x, y) => hittable(S, x, y, tool)); }
+
+// 01/12 (demande de l'utilisateur : « ça doit agir de suite ») : en dernier recours, l'élément qui touche presque le héros
+// (à moins de 1,5 case, même de côté ou en diagonale), plutôt qu'un appui qui ne fait rien.
+function nearTile(S, ok) {
+  const px = S.x, py = S.y - .2; let best = null;
+  for (let y = Math.floor(py) - 2; y <= Math.floor(py) + 2; y++) for (let x = Math.floor(px) - 2; x <= Math.floor(px) + 2; x++) {
+    const d = Math.hypot(x + .5 - px, y + .5 - py); if (d <= 1.5 && ok(x, y) && (!best || d < best.d)) best = { tx: x, ty: y, d };
+  }
+  return best;
+}

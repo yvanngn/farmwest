@@ -65,3 +65,11 @@ test('01/12 : un arbre vu de biais (0,85 case de côté) est quand même visé',
   const t = frontTarget(S, { tx: 21, ty: 22 }, (x, y) => !!autoTool(g, x, y));
   assert.ok(t && t.tx === 20 && t.ty === 23, JSON.stringify(t));
 });
+
+test('01/12 : un arbre en diagonale, dans le dos du regard, est quand même frappé (à moins de 1,5 case)', async () => {
+  const { frontTarget } = await import('../src/systems/reach.js');
+  const { g, S } = makeGame({ state: { scene: 'farm', tools: { axe: 1 }, sel: 'axe', dir: 3 } });
+  S.objs = { '30,30': { t: 'tree', hp: 8 } }; S.x = 31.2; S.y = 29.7; S.dir = 3;   // regarde à droite, l'arbre est derrière en bas à gauche
+  const t = frontTarget(S, { tx: 32, ty: 29 }, (x, y) => !!autoTool(g, x, y));
+  assert.ok(t && t.tx === 30 && t.ty === 30, JSON.stringify(t));
+});

@@ -263,7 +263,7 @@ const TOWN_B0 = {
 };
 export const TOWN_B = Object.fromEntries(Object.entries(TOWN_B0).map(([k, b]) => [k, { ...b, x: tX(b.x), y: tY(b.y) }]));
 // 01/12 : la banque (B) et la poste (N), sur la rue des commerces, de part et d'autre de l'avenue (coordonnées finales)
-TOWN_B.P = { x: 32, y: 29, w: 4, h: 3 };   // 01/12 : le cabinet vétérinaire au centre-ville (avant : au sud-est)
+TOWN_B.P = { x: 47, y: 44, w: 4, h: 3 };   // 01/12 : le terrain à bâtir (cabinet vétérinaire) : en bas à droite du centre-ville, avec de l'espace libre autour (d'autres terrains pourront venir)
 TOWN_B.B = { x: 32, y: 22, w: 4, h: 3 }; TOWN_B.N = { x: 34, y: 3, w: 4, h: 3 };   // la poste au nord (avant : contre l'animalerie)
 TOWN_B.K = { x: 57, y: 48, w: 4, h: 3 };   // la prison, isolée au sud-est
 export const TOWN_LAMPS = [[10, 8], [23, 8], [8, 12], [23, 12], [10, 25], [24, 25]].map(([x, y]) => [tX(x), tY(y)]);
@@ -299,7 +299,7 @@ const SHOP_OF_LETTERS = { G: 1, M: 1, U: 1, I: 1, E: 1, J: 1, A: 1, O: 1, V: 1, 
   for (const [x, y] of [[31, 28], [36, 28], [31, 34], [36, 34], [44, 27], [50, 28], [46, 26]]) if (m[y][x] === 'g') put('T', x, y);
   for (const [x, y] of [[32, 28], [35, 28], [32, 33], [35, 33], [45, 27], [49, 28], [47, 26], [43, 28]]) if (m[y][x] === 'g') put('f', x, y);
   pave0(33, 26, 34, 27);   // allée du square
-  pave0(29, 32, 31, 32); pave0(36, 32, 38, 32);   // 01/12 : trottoir du cabinet vétérinaire jusqu'à l'allée et à l'avenue
+  pave0(42, 47, 46, 47);   // 01/12 : du trottoir du terrain à bâtir jusqu'à l'avenue
   pave0(36, 6, 36, 8);   // 01/12 : de la poste à la place
   pave0(42, 51, 56, 51);   // 01/12 : chemin du sud jusqu'à la prison
   for (const [x, y] of [[20, 4], [31, 4], [41, 5], [44, 7], [18, 3], [45, 3]]) if (m[y][x] === 'g') put('T', x, y);   // 01/12 : le nord du centre-ville, moins vide

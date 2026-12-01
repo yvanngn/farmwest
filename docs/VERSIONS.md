@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.100** — 2026-12-01 20:05 — Terrain à bâtir excentré ; coups d'outil plus tolérants
 - **0.3.99** — 2026-12-01 20:02 — Poulailler redessiné de face
 - **0.3.98** — 2026-12-01 19:21 — Clinique au centre-ville ; les coups d'outil répondent tout de suite
 - **0.3.97** — 2026-12-01 17:28 — Maison et grange de la ferme redessinées
