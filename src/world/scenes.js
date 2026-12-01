@@ -288,7 +288,8 @@ function buildTown() {
   for (let x = 0; x < W; x++) for (const y of [0, H - 1]) if (m[y][x] === 'g' || (m[y][x] === '.' && m[y][x] !== 'D')) m[y][x] = x % 3 === 0 ? 'T' : 'h';
   for (const [x, y] of [[9, 3], [23, 3], [10, 15], [24, 15], [9, 21], [23, 21], [8, 28], [26, 28], [12, 14], [18, 16], [16, 18], [7, 9], [27, 9], [19, 27]].map(([x, y]) => [tX(x), tY(y)])) if (m[y][x] === 'g') m[y][x] = 'T';   // (plus d'arbres : la ville est plus grande)
   for (const [x, y] of TOWN_LAMPS) put('L', x, y);
-  for (const [x, y] of [[13, 5], [19, 5], [12, 9], [20, 9], [16, 23], [9, 23]].map(([x, y]) => [tX(x), tY(y)])) put('b', x, y);
+const SHOP_OF_LETTERS = { G: 1, M: 1, U: 1, I: 1, E: 1, J: 1, A: 1, O: 1, V: 1, Z: 1 };   // 01/12 : pas de buisson devant une porte de magasin
+  for (let [x, y] of [[13, 5], [19, 5], [12, 9], [20, 9], [16, 23], [9, 23]].map(([x, y]) => [tX(x), tY(y)])) { if (Object.keys(SHOP_OF_LETTERS).some(k => TOWN_B[k] && Math.abs(x - (TOWN_B[k].x + (TOWN_B[k].w >> 1))) <= 1 && y > TOWN_B[k].y && y <= TOWN_B[k].y + TOWN_B[k].h + 5)) x += 3; put('b', x, y); }
   for (const [x, y] of [[11, 2], [22, 2], [2, 26], [31, 26], [12, 22], [24, 22], [8, 18], [25, 18]].map(([x, y]) => [tX(x), tY(y)])) if (m[y] && m[y][x] === 'g') put('f', x, y);
   // Farmwest (7b) : le centre-ville sur son plateau — falaise en terrasses au nord (^), rivière à l'est et au sud (w), ponts en bois (=)
   for (let x = 0; x < W; x++) { m[0][x] = '^'; m[1][x] = '^'; }

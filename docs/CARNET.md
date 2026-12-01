@@ -355,3 +355,8 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 01/12 : boulangerie et boucherie refaites plus larges et plus basses (même fichiers). Prochaine demande Gemini : bibliothèque et restaurant.
 - 01/12 : bibliothèque et restaurant redessinés de face (`bat_bibliotheque.png`, `bat_restaurant.png`, px: 4, nom dans l'image). 8 bâtiments de la ville dans le nouveau style ; restent : animalerie, poissonnerie, saloon, halle, vétérinaire, banque, poste, gare, prison, ferme.
 - 01/12 : bandeau « Nouvelle version » (src/ui/update.js) : vérifié par simulation (il apparaît ~30 s après l'ouverture si une version plus récente est en ligne) ; contrôle plus fréquent : premier test à 10 s, puis toutes les 2 min (avant 30 s / 10 min).
+
+### 01/12 (après-midi) — « Bâtiments pas intégrés » et « on ne peut pas entrer »
+- Les bâtiments redessinés (shérif, charpentier, forge, magasin général, boulangerie, boucherie) étaient bien dans le jeu mais les png gardent le même nom et Nginx les met en cache 30 jours : ajout de `?r=2` (`DECOR_REV`, decors.js) à l'URL des décors, à augmenter à chaque redessin sous le même nom.
+- Forge : la lettre `G` déclenchait le message « grotte gelée » dans toutes les scènes, avant l'entrée → limité à la montagne (actions.js).
+- Bibliothèque : un buisson juste devant la porte bloquait le trajet au toucher → les buissons de la ville s'écartent des portes de magasin (+ test entree.test.js).

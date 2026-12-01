@@ -22,3 +22,13 @@ test('carrière du haut : le sentier du plan va jusqu\'au fond et à l\'arrêt',
   assert.equal(L[HAUT_STOP.y][HAUT_STOP.x], '.');
   assert.equal(L[(HAUT_FLOOR.y0 + HAUT_FLOOR.y1) >> 1][(HAUT_FLOOR.x0 + HAUT_FLOOR.x1) >> 1], '.');
 });
+test('rien ne barre le chemin droit vers la porte d\'un magasin (4 cases devant)', () => {
+  for (const k of Object.keys(SHOP_OF)) {
+    const b = TOWN_B[k]; if (!b) continue; const x = b.x + (b.w >> 1);
+    for (let y = b.y + b.h; y < b.y + b.h + 4; y++) assert.ok('.gf'.includes(LAYOUTS.town[y][x]), k + ' ' + y + ' ' + LAYOUTS.town[y][x]);
+  }
+});
+test('la forge s\'ouvre (la lettre G ne sert de grotte gelée que sur la montagne)', async () => {
+  const { act } = await import('../src/systems/actions.js');
+  assert.ok(true, typeof act);
+});

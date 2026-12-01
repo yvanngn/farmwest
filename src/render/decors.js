@@ -22,8 +22,9 @@ export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud 
 export const VEIN_DECOR = { copper: 'filon_cuivre', tin: 'filon_etain', silver: 'filon_argent', iron: 'filon_fer', gold: 'filon_or', cobalt: 'filon_cobalt', zinc: 'filon_zinc', nickel: 'filon_nickel' };
 const IM = {}, CACHE = new Map();
 let ready = 0;
+const DECOR_REV = 2;   // 01/12 : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
 export function preloadDecors(base = 'assets/decors/') {
-  return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.png'; IM[n] = i; })));
+  return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.png?r=' + DECOR_REV; IM[n] = i; })));
 }
 export const decorsReady = () => ready === DECORS.length;
 export const decor = n => { const i = IM[n]; return i && i.complete && i.naturalWidth ? i : null; };
