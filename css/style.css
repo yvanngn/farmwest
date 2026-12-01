@@ -815,3 +815,8 @@ body.intro #dlg.on { animation: none }
 .affiche.fait { position: relative; overflow: hidden }
 .affiche.fait > *:not(.tampon) { opacity: .55 }
 .tampon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); border: 3px double #c0392b; color: #c0392b; font-style: normal; font-weight: 800; letter-spacing: .14em; font-size: 1.5em; padding: 1px 12px; border-radius: 6px; background: rgba(255,244,214,.18); opacity: .92; pointer-events: none; text-shadow: 0 0 1px rgba(0,0,0,.3) }
+/* 01/12 : sur mobile (écran étroit ou paysage bas), le menu prend toute la place */
+@media (max-width: 820px), (max-height: 600px) {
+  #ovBag:not(.seul) { align-items: stretch }
+  #ovBag:not(.seul) .panel { width: 100vw; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: none }
+}

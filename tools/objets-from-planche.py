@@ -11,7 +11,8 @@ LOTS = [dict(src='docs/sprites/objets-lot1.jpg', cells={
   'carrot': (0, 256, 352, 512), 'egg': (352, 256, 704, 512), 'hay': (704, 256, 1056, 512), 'wool': (1056, 256, 1408, 512),
   'bread': (84, 536, 300, 716), 'flour': (426, 536, 642, 716), 'fish': (756, 536, 972, 716), 'berry': (1108, 536, 1322, 716)},
   erase={'flour': (480, 620, 590, 662)}),
-  dict(src='docs/sprites/objets-lot2.jpg', cells={n: (300 * (i % 4), round(298.67 * (i // 4)), 300 * (i % 4 + 1), round(298.67 * (i // 4 + 1))) for i, n in enumerate(['wheat_seed', 'corn_seed', 'carrot_seed', 'hay_seed', 'straw', 'croissant', 'beef', 'ham', 'sausage', 'shrimp', 'salmon', 'truffle'])}, holes=('sausage', 'salmon'))]   # lot 2 : 1200 × 896, sans cadre ni texte   # zones d'inscription à effacer (coordonnées de la planche)
+  dict(src='docs/sprites/objets-lot2.jpg', cells={n: (300 * (i % 4), round(298.67 * (i // 4)), 300 * (i % 4 + 1), round(298.67 * (i // 4 + 1))) for i, n in enumerate(['wheat_seed', 'corn_seed', 'carrot_seed', 'hay_seed', 'straw', 'croissant', 'beef', 'ham', 'sausage', 'shrimp', 'salmon', 'truffle'])}, holes=('sausage', 'salmon')),
+  dict(src='docs/sprites/objets-lot3.jpg', cells={n: (300 * (i % 4), round(298.67 * (i // 4)), 300 * (i % 4 + 1), round(298.67 * (i // 4 + 1))) for i, n in enumerate(['berry_cooked', 'mure', 'mure_grillee', 'chaudron', 'louche', 'bague_cuivre', 'potion_vie', 'tisane', 'bonnet', 'ragout', 'soupe_poisson', 'confiture_mures'])}, holes=('bague_cuivre', 'mure', 'tisane'))]   # lot 3 : 1200 × 896   # lot 2 : 1200 × 896, sans cadre ni texte   # zones d'inscription à effacer (coordonnées de la planche)
 OUT = 64
 for lot in LOTS:
     im = Image.open(os.path.join(ROOT, lot['src'])).convert('RGB'); A = np.array(im).astype(int)

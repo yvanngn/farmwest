@@ -1,6 +1,6 @@
 import { manuCacheTalk } from './cachette.js';
 import { placeAtCounter, michouSees } from './counters.js';
-import { suzieAtStand } from './etal.js';
+import { suzieAtStand, suzieWalking, SUZIE_STAND } from './etal.js';
 import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
@@ -207,6 +207,9 @@ export function routineSpot(n, k) {
   return { scene: 'none' };
 }
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
+  if (n.id === 'suzie') { const sw = suzieWalking(S);   // 01/12 : elle vient de chez elle jusqu'à l'étal (et rentre le soir) à pied, sans apparaître d'un coup
+    if (sw) { const st = { scene: 'place', ...SUZIE_STAND }, home = { scene: n.home, ...n.inside }, w = sw.in ? walkBetween(home, st, sw.u) : walkBetween(st, home, sw.u);
+      if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } } }
   if (n.id === 'suzie' && suzieAtStand(S)) { n.scene = 'none'; return; }   // elle nous présente l'étal (dessinée sur la place)
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
   if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
@@ -225,6 +228,9 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
       const outNow = S.minute >= 600 && S.minute < 1140;
       n.scene = outNow ? p.scene : (n.home || 'none'); Object.assign(n, outNow ? { x: p.x, y: p.y } : (n.inside || w.at)); n.walking = false; faceP(n, S); n.sleeping = false; return;
     }
+    { const home = { scene: n.home || 'none', ...(n.inside || w.at) }, job = { scene: w.scene, ...w.at };   // 01/12 : il marche jusqu'à son poste le matin (et rentre le soir) au lieu d'y apparaître d'un coup
+      const wk = S.minute >= w.from && S.minute < w.from + WALK_MIN ? walkBetween(home, job, (S.minute - w.from) / WALK_MIN) : S.minute >= w.to && S.minute < w.to + WALK_MIN ? walkBetween(job, home, (S.minute - w.to) / WALK_MIN) : null;
+      if (wk) { n.scene = wk.scene; n.x = wk.x; n.y = wk.y; n.dir = wk.dir; n.walking = wk.scene !== 'none'; n.sleeping = false; return; } }
     const on = day;
     n.scene = on ? w.scene : (n.home || 'none'); Object.assign(n, on ? w.at : (n.inside || w.at)); n.walking = false; n.dir = 0;
     if (n.napping) n.sleeping = on;   // lot 12 : Rouky fait la sieste dehors le jour

@@ -4,6 +4,7 @@
 // Le magasin d'amélioration est supprimé. Logique pure.
 import { SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
 import { ROUTINES } from '../data/routines.js';
+import { walkBetween, WALK_MIN } from './npcwalk.js';
 export const COUNTER_FROM = 9 * 60, COUNTER_TO = 18 * 60;
 export const HOURS = { library: [12 * 60, 23 * 60] };   // les autres : 9 h – 18 h
 const dayN = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
@@ -28,6 +29,13 @@ export function placeAtCounter(n, S, door) {
   const shop = shopOfVendor(n.id);
   const put = (scene, p, dir = 0) => { n.scene = scene; n.x = p.x; n.y = p.y; n.dir = dir; n.walking = false; n.sleeping = false; return true; };
   if (n.id === 'ivan' && !isSunday(S) && S.minute >= COUNTER_TO && S.minute < hoursOf('library')[1]) return put('shop_library', IVAN_READ, 1);   // le soir, il lit à la bibliothèque (pour Mary)
+  // 01/12 (demande de l'utilisateur) : un vendeur n'apparaît pas d'un coup à l'ouverture (ni ne disparaît à la fermeture) : il entre par la porte de sa boutique et marche jusqu'à son comptoir (et inversement)
+  if (shop && !(n.id === 'harry' && S.coopJob && !S.coopJob.done) && !(n.id === 'michou' && michouOutside(S, door))) {
+    const [a, b] = hoursOf(shop), sc = sceneOfShop(shop), spot = { scene: sc, ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS) }, away = { scene: 'none', x: 0, y: 0 };
+    const w = counterOpen({ ...S, minute: a }, shop) && S.minute >= a && S.minute < a + WALK_MIN ? walkBetween(away, spot, (S.minute - a) / WALK_MIN)
+      : counterOpen({ ...S, minute: b - 1 }, shop) && S.minute >= b && S.minute < b + WALK_MIN ? walkBetween(spot, away, (S.minute - b) / WALK_MIN) : null;
+    if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return true; }
+  }
   if (!shop || !counterOpen(S, shop)) return n.offDuty === 'none' && !ROUTINES[n.id] ? put('none', { x: 0, y: 0 }) : false;   // 27/11 (nuit) : avec une routine, il vit sa vie hors des heures d'ouverture
   if (n.id === 'harry' && S.coopJob && !S.coopJob.done) return false;   // Harry est sur le chantier du poulailler (dessiné là-bas)
   if (n.id === 'michou' && michouOutside(S, door)) { n.ukulele = true; return put('town', door); }

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
 import { NPCS, HARRY, IGOR } from '../src/data/npcs.js';
 import { registerNPC, placeNPC } from '../src/systems/social.js';
-import { counterOpen, counterClosed, isSunday } from '../src/systems/counters.js';
+import { counterOpen, counterClosed, isSunday, COUNTER_FROM, COUNTER_TO } from '../src/systems/counters.js';
+import { WALK_MIN } from '../src/systems/npcwalk.js';
 import { act } from '../src/systems/actions.js';
 import { readFileSync } from 'node:fs';
 
@@ -11,6 +12,7 @@ test('27/11 (lot 4, [4]) : un vendeur à son comptoir n’est nulle part ailleur
   const { g, S } = makeGame(); for (const n of [IGOR, HARRY, NPCS.sara]) registerNPC(g, n);
   for (let d = 1; d <= 7; d++) for (let m = 360; m < 1500; m += 10) {
     S.day = d; S.minute = m;
+    if (m < COUNTER_FROM + WALK_MIN || (m >= COUNTER_TO && m < COUNTER_TO + WALK_MIN)) continue;   // 01/12 : à l'ouverture et à la fermeture, il marche entre la porte et son comptoir
     for (const id of ['igor', 'harry', 'sara']) { const n = g.npcs[id]; placeNPC(n, S, 480, 1140);
       const atShop = String(n.scene).startsWith('shop_');
       assert.equal(atShop, counterOpen(S), `${id}, jour ${d}, ${m} min`); }
@@ -36,7 +38,7 @@ test('27/11 (lot 4, [6]) : chaque comptoir a son habitant, à ses heures (biblio
   assert.equal(at(GERALD, S), 'shop_butcher'); assert.equal(at(MIKOU, S), 'shop_fishmonger'); assert.equal(at(SUZIE, S), 'shop_bakery');
   assert.equal(at(IVAN, S), 'musee_int'); assert.equal(at(MARY, S), 'none', 'la bibliothèque ouvre à midi');
   S.minute = 20 * 60; assert.equal(at(MARY, S), 'shop_library'); assert.equal(at(IVAN, S), 'shop_library', 'le soir, Ivan lit à la bibliothèque'); assert.equal(at(GERALD, S), 'none');
-  S.minute = 23 * 60 + 10; assert.equal(at(MARY, S), 'none');
+  S.minute = 23 * 60 + 30; assert.equal(at(MARY, S), 'none');
   // Michou : 3 jours par semaine devant sa boutique ; il rentre dès qu’il nous voit
   const days = [1, 2, 3, 4, 5, 6].filter(d => ukuleleDay({ ...S, day: d })); assert.equal(days.length, 3);
   const T = { ...S, day: days[0], minute: 600, scene: 'town', x: 0, y: 0 };
@@ -50,4 +52,22 @@ test('27/11 (lot 4, [6]) : magasin général — bois, pierres, fleurs communes,
   for (let s = 0; s < 4; s++) { const L = seasonSeeds(s); assert.equal(L.length, 5, 'saison ' + s); for (const id of L) { assert.ok(ITEMS[id] && ITEMS[id].seed && CROPS[ITEMS[id].seed], id); } }
   const { g, S } = makeGame({ state: { money: 500, season: 1, inv: {} } }); const { buy } = await import('../src/systems/economy.js');
   assert.equal(buy(g, 'radis_seed'), false, 'pas de radis en été'); assert.ok(buy(g, 'tomate_seed') !== false);
+});
+
+test('01/12 : un vendeur entre par la porte de sa boutique à l’ouverture et en sort à la fermeture, il n’apparaît pas d’un coup', async () => {
+  const { placeAtCounter } = await import('../src/systems/counters.js'), { GERALD } = await import('../src/data/npcs.js');
+  const S = { day: 1, season: 0, year: 1, minute: COUNTER_FROM, quests: {} }, at = () => { const c = { ...GERALD }; placeAtCounter(c, S, null); return c; };
+  assert.equal(at().scene, 'none', 'pas encore entré'); S.minute = COUNTER_FROM + WALK_MIN * .75; const w = at();
+  assert.equal(w.scene, 'shop_butcher'); assert.equal(w.walking, true, 'il marche vers son comptoir');
+  S.minute = COUNTER_FROM + WALK_MIN + 1; assert.equal(at().walking, false, 'arrivé');
+  S.minute = COUNTER_TO + 1; assert.equal(at().scene, 'shop_butcher', 'il se dirige vers la porte'); S.minute = COUNTER_TO + WALK_MIN + 1; assert.equal(at().scene ?? 'none', 'none', 'sa routine reprend la main');
+});
+
+test('01/12 : Suzie vient de chez elle à l’étal à pied (7 h → 7 h 24) et rentre à pied (19 h → 19 h 24) ; Rouky marche jusqu’à son poste', async () => {
+  const E = await import('../src/systems/etal.js');
+  const S = { day: 1, season: 0, year: 1, minute: 430, quests: {} };
+  assert.ok(E.suzieWalking(S).in && !E.suzieAtStand(S), 'en route vers l’étal');
+  S.minute = 7 * 60 + E.SUZIE_WALK; assert.equal(E.suzieWalking(S), null); assert.ok(E.suzieAtStand(S), 'arrivée à l’étal');
+  S.minute = 19 * 60 + 5; assert.equal(E.suzieWalking(S).in, false); assert.ok(!E.suzieAtStand(S));
+  S.quests = { etal: { met: true, day: 9 } }; S.minute = 430; assert.equal(E.suzieWalking(S), null, 'après la présentation : plus à l’étal');
 });

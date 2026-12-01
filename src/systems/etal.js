@@ -12,10 +12,16 @@ export const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT
 export const BUYER_SPEED = 2.4;   // cases par seconde
 export const SUZIE_IDLE_DIR = 1;   // 24/11 : hors scène, Suzie est de dos, tournée vers son étal (debout, sans marcher)
 export const SUZIE_DAY = [420, 1140];   // 7 h – 19 h
+export const SUZIE_WALK = 24;   // 01/12 : minutes de jeu de marche entre chez elle et l'étal (= WALK_MIN, npcwalk.js)
+// 01/12 : en route vers l'étal (u de 0 à 1) ou de retour chez elle ; null le reste du temps (et le jour où elle nous présente l'étal)
+export const suzieWalking = S => { const m = S.minute ?? 600, q = S.quests && S.quests.etal; if (q && q.met) return null;
+  if (m >= SUZIE_DAY[0] && m < SUZIE_DAY[0] + SUZIE_WALK) return { in: true, u: (m - SUZIE_DAY[0]) / SUZIE_WALK };
+  if (m >= SUZIE_DAY[1] && m < SUZIE_DAY[1] + SUZIE_WALK) return { in: false, u: (m - SUZIE_DAY[1]) / SUZIE_WALK };
+  return null; };
 const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 // 26/11 : le jour où elle nous montre l'étal (souvent avant 7 h : on arrive à 6 h), elle reste à son étal (et Hailey avec elle).
 export const suzieAtStand = S => { const m = S.minute ?? 600, q = S.quests && S.quests.etal; if (q && q.met && q.day !== dayNo(S)) return false;   // 27/11 (l'utilisateur) : elle ne tient pas l'étal, elle nous le présente ; ensuite, elle est à la boulangerie
-  return m < SUZIE_DAY[1] && (m >= SUZIE_DAY[0] || !!(q && q.met && q.day === dayNo(S))); };   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
+  return m < SUZIE_DAY[1] && (m >= SUZIE_DAY[0] + SUZIE_WALK || !!(q && q.met && q.day === dayNo(S))); };   // 01/12 : elle arrive à pied (7 h → 7 h 24) et repart à pied (19 h → 19 h 24), voir suzieWalking   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
 const sayAs = (g, who, lines, onEnd) => g.bus.emit('say', { name: who.name, color: who.color, voice: who.voice, lines, onEnd });
 
 // Tourne Suzie vers le héros (0 bas, 1 haut, 2 gauche, 3 droite).
