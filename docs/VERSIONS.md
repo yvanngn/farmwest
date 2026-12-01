@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.86** — 2026-12-01 13:32 — Bandeau de mise à jour : contrôle plus fréquent
 - **0.3.85** — 2026-12-01 13:13 — Ville : bibliothèque et restaurant redessinés de face
 - **0.3.84** — 2026-12-01 13:06 — Ville : boulangerie et boucherie plus larges
 - **0.3.83** — 2026-12-01 12:53 — Ville : shérif et magasin général redessinés de face

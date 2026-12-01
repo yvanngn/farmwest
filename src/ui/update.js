@@ -7,11 +7,11 @@ export const parseVersion = text => { const m = /major:\s*(\d+),\s*minor:\s*(\d+
 export const isNewer = (a, b) => !!a && !!b && (a.major - b.major || a.minor - b.minor || a.patch - b.patch) > 0;
 export const label = v => `v${v.major}.${v.minor}.${v.patch}`;
 
-export function watchUpdates({ save = async () => {}, every = 10 * 60 * 1000, url = 'src/version.js' } = {}) {
+export function watchUpdates({ save = async () => {}, every = 2 * 60 * 1000, url = 'src/version.js' } = {}) {
   if (typeof document === 'undefined' || !/^https?:$/.test(location.protocol)) return;
   let shown = false, last = 0;
   async function check() {
-    if (shown || Date.now() - last < 60 * 1000) return; last = Date.now();
+    if (shown || Date.now() - last < 20 * 1000) return; last = Date.now();
     try {
       const v = parseVersion(await (await fetch(url + '?t=' + Date.now(), { cache: 'no-store' })).text());
       if (isNewer(v, VERSION)) show(v);
@@ -27,5 +27,5 @@ export function watchUpdates({ save = async () => {}, every = 10 * 60 * 1000, ur
   }
   setInterval(check, every);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });   // retour sur l'appli (téléphone)
-  setTimeout(check, 30 * 1000);
+  setTimeout(check, 10 * 1000);
 }
