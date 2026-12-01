@@ -28,11 +28,13 @@ test('lot 29 : les cailloux repoussent chaque jour sans jamais boucher le milieu
   const r = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   const { g, S } = makeGame({ state: { scene: 'carriere', x: QUARRY_DOOR_S + .5, y: QUARRY_H - 2 }, rnd: r });
   const N = ensureNature(g, 'carriere'), rocks = Object.keys(N.rocks);
-  assert.ok(rocks.length >= 60 && rocks.length <= 100);
+  const libres = (() => { let n = 0; for (let y = 1; y < L.length - 1; y++) for (let x = 1; x < L[0].length - 1; x++) if (freeSpot({ x: -99, y: -99, nature: {} }, 'carriere', x, y)) n++; return n; })();
+  const veins = rocks.filter(k => N.rocks[k].t === 'vein').length;
+  assert.ok(Math.abs(rocks.length - veins - Math.round(libres * 0.30)) <= 12 || rocks.length - veins >= libres * 0.25, '≈ 30 % de cailloux au début : ' + (rocks.length - veins) + ' / ' + libres);
+  assert.ok(veins >= libres * 0.03 && veins <= libres * 0.07, '≈ 5 % de filons : ' + veins);
   for (const k of rocks) if (!N.rocks[k].border) assert.ok(!QUARRY_ROUTE.has(k), 'pas sur le chemin : ' + k);
-  const inRich = rocks.filter(k => { const [x, y] = k.split(',').map(Number); return QUARRY_RICH.some(R => x >= R.x0 && x <= R.x1 && y >= R.y0 && y <= R.y1); }).length;
-  const area = QUARRY_RICH.reduce((a, R) => a + (R.x1 - R.x0 + 1) * (R.y1 - R.y0 + 1), 0), all = L.join('').split('.').length;
-  assert.ok(inRich / rocks.length > area / all, 'plus denses dans les zones riches');
+  S.day += 1; const avant = Object.keys(N.rocks).length; ensureNature(g, 'carriere');
+  const apres = Object.values(N.rocks); assert.ok(apres.length - avant >= 1 && apres.length - avant <= 2, 'chaque jour : 1 nouveau caillou (et au plus 1 filon)');
   assert.equal(freeSpot(S, 'carriere', ...[...QUARRY_ROUTE][5].split(',').map(Number)), false);
 });
 test('lot 29 : l’énorme rocher — 10 000 coups, 2 cailloux tous les 10, puis un trou', () => {

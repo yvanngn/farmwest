@@ -1,6 +1,6 @@
 // Nature : fleurs à cueillir, cailloux et filons à piocher (ferme, forêt, Caverne sombre ; jamais en ville),
 // et arc-en-ciel les jours de pluie avec un trésor à son pied. Logique pure.
-import { HAUT_ROUTE, HAUT_FLOOR, syncForest, FOREST_ROUTE, LAYOUTS, QUARRY_ROUTE, QUARRY_RICH, DEDALE_ROUTE } from '../world/scenes.js';
+import { HAUT_ROUTE, HAUT_STAIRS, HAUT_FLOOR, syncForest, FOREST_ROUTE, LAYOUTS, QUARRY_ROUTE, QUARRY_RICH, DEDALE_ROUTE } from '../world/scenes.js';
 import { key, freeForObj, isSolid } from '../world/map.js';
 import { CFG } from '../config.js';
 import { FLOWERS } from '../data/items.js';
@@ -31,17 +31,31 @@ export function freeSpot(S, sc, x, y) {
     !(S.foret && S.foret.shrooms && S.foret.shrooms[k]);
   if (sc === 'wild') return !(S.wild && S.wild.rocks && S.wild.rocks[k]) && !(x < 4 && y < 7);
   if (sc === 'carriere') return Math.hypot(x - S.x, y - S.y) > 2 && !QUARRY_ROUTE.has(key(x, y));
-  if (sc === 'carriere_haut') return Math.hypot(x - S.x, y - S.y) > 2 && !HAUT_ROUTE.has(key(x, y)) && ![-1,0,1].some(a => [-1,0,1].some(b => (LAYOUTS.carriere_haut[y + b] || '')[x + a] !== '.'));   // 30/11 : pas de caillou collé à la paroi (on ne pourrait plus le prendre)   // 29/11 : le petit chemin et la route ronde restent dégagés
+  if (sc === 'carriere_haut') return Math.hypot(x - S.x, y - S.y) > 2 && !inStairs(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => (L[y + b] || '')[x + a] === '.');   // 01/12 : cailloux aussi sur les sentiers (l'utilisateur), mais jamais sur les escaliers ni collés à la paroi (on ne pourrait plus les prendre)
   if (sc === 'dedale') return Math.hypot(x - S.x, y - S.y) > 2 && !DEDALE_ROUTE.has(k) && !(S.dedale && S.dedale.trees[k]);   // lot 30b   // lot 29 : jamais sur le milieu des allées
   return false;
 }
 
 // Lot 29 : à la carrière, une partie des cailloux (et la plupart des filons) sortent dans les zones riches.
+const taken = (S, sc, x, y) => !!(S.nature && S.nature[sc] && S.nature[sc].rocks && S.nature[sc].rocks[key(x, y)]);   // 01/12 : une case déjà prise par un caillou ou un filon n'est pas retirée au sort
+const inStairs = (x, y) => x >= HAUT_STAIRS.x0 && x <= HAUT_STAIRS.x1 && y >= HAUT_STAIRS.y0 && y <= HAUT_STAIRS.y1;
+// 01/12 : nombre de cases où un caillou peut apparaître (la zone de la carrière) : sert à calculer « 30 % de cailloux, 5 % de filons »
+const ELIGIBLE = {};
+function eligible(sc) {
+  if (ELIGIBLE[sc] === undefined) { const [w, h] = size(sc), S0 = { x: -99, y: -99, nature: {} }; let n = 0; for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) if (freeSpot(S0, sc, x, y)) n++; ELIGIBLE[sc] = n; }
+  return ELIGIBLE[sc];
+}
+// Les cailloux d'une vieille sauvegarde qui seraient sur une case devenue impraticable (paroi, escalier, chemin gardé libre) disparaissent
+function cleanQuarry(sc, N) {
+  const S0 = { x: -99, y: -99, nature: {} };
+  for (const k of Object.keys(N.rocks)) { const [x, y] = k.split(',').map(Number); if (!N.rocks[k].border && !freeSpot(S0, sc, x, y)) delete N.rocks[k]; }
+}
+
 function spot(g, sc, tries = 300, rich = 0) {
   const [w, h] = size(sc);
   if ((sc === 'carriere' || sc === 'carriere_haut') && rich && g.rnd() < rich) { const RZ = sc === 'carriere' ? QUARRY_RICH : [HAUT_FLOOR], R = RZ[g.rnd() * RZ.length | 0];
-    for (let i = 0; i < 60; i++) { const x = R.x0 + (g.rnd() * (R.x1 - R.x0 + 1) | 0), y = R.y0 + (g.rnd() * (R.y1 - R.y0 + 1) | 0); if (freeSpot(g.S, sc, x, y)) return [x, y]; } }
-  for (let i = 0; i < tries; i++) { const x = 1 + (g.rnd() * (w - 2) | 0), y = 1 + (g.rnd() * (h - 2) | 0); if (freeSpot(g.S, sc, x, y)) return [x, y]; }
+    for (let i = 0; i < 60; i++) { const x = R.x0 + (g.rnd() * (R.x1 - R.x0 + 1) | 0), y = R.y0 + (g.rnd() * (R.y1 - R.y0 + 1) | 0); if (freeSpot(g.S, sc, x, y) && !taken(g.S, sc, x, y)) return [x, y]; } }
+  for (let i = 0; i < tries; i++) { const x = 1 + (g.rnd() * (w - 2) | 0), y = 1 + (g.rnd() * (h - 2) | 0); if (freeSpot(g.S, sc, x, y) && !taken(g.S, sc, x, y)) return [x, y]; }
   return null;
 }
 
@@ -55,7 +69,7 @@ export function pickVein(r, W) {
 // Une fois par jour et par lieu : nouvelles fleurs (celles d'hier fanent), cailloux et filons complétés.
 export function ensureNature(g, sc) {
   if (sc === 'foret') syncForest(g.S);   // lot 11
-  const C = NATURE[sc];
+  let C = NATURE[sc];
   if (!C) return null;
   const S = g.S; S.nature ||= {};
   const first = !S.nature[sc], N = S.nature[sc] ||= { day: null, flowers: {}, rocks: {} };   // 19/11 : au premier passage, le lieu est déjà plein
@@ -66,10 +80,11 @@ export function ensureNature(g, sc) {
     const p = spot(g, sc); if (!p) break;
     const v = g.rnd(); N.flowers[key(...p)] = v < P_RARE_FLOWER ? fl[2].id : v < P_RARE_FLOWER + P_MID_FLOWER ? fl[1].id : fl[0].id;
   }
+  if (C.cover) { cleanQuarry(sc, N); const n = eligible(sc); C = first ? { ...C, rocks: Math.round(C.cover * n), veins: Math.round(C.veinCover * n), rocksDay: Math.round(C.cover * n) } : { ...C, rocks: n, veins: n }; }   // 01/12 : au début 30 % de cailloux et 5 % de filons ; ensuite +1 caillou et 10 % de chances d'un filon par jour, sans autre plafond que les cases libres
   const rocks = Object.values(N.rocks).filter(o => o.t === 'rock').length;
   for (let i = 0; i < Math.min(first ? C.rocks : C.rocksDay, C.rocks - rocks); i++) { const p = spot(g, sc, 300, C.rich || 0); if (p) N.rocks[key(...p)] = { t: 'rock', hp: ROCK_HP }; }
   const veins = Object.values(N.rocks).filter(o => o.t === 'vein').length;
-  for (let i = 0, n = first ? C.veins : 1; i < n && veins + i < C.veins; i++) if (g.rnd() < C.veinP) { const p = spot(g, sc, 300, C.richVein || 0); if (p) N.rocks[key(...p)] = { t: 'vein', v: pickVein(g.rnd(), C.veinW), hp: VEIN_HP }; }
+  for (let i = 0, n = first ? C.veins : 1; i < n && veins + i < C.veins; i++) if (g.rnd() < (first && C.cover ? 1 : C.veinP)) { const p = spot(g, sc, 300, C.richVein || 0); if (p) N.rocks[key(...p)] = { t: 'vein', v: pickVein(g.rnd(), C.veinW), hp: VEIN_HP }; }
   if (sc === 'carriere') ensureBorder(S, N);   // 19/11 : gros cailloux de bordure
   return N;
 }

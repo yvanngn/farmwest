@@ -68,13 +68,16 @@ test('Simplet propose l’escalier à la première rencontre, encourage, puis re
   S.stair.hits.fill(STAIR_HITS); assert.equal(stairTalk(g, MINEUR), true); assert.equal(said[2].lines, MINEUR.stairDone);
   assert.ok(QUESTS.escalier.steps.every(s => s.done(S)));
 });
-test('carrière du haut : cailloux et filons dans le fond, jamais sur le plateau ni sur le chemin', { skip: ESC_CARRIERE }, () => {
+test('carrière du haut : 30 % de cailloux et 5 % de filons au début, jamais sur les escaliers ni dans la paroi ; +1 caillou par jour', () => {
   const r = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-  const { g } = makeGame({ state: { scene: 'carriere_haut', x: HAUT_DOOR_X + .5, y: HAUT_H - 3 }, rnd: r });
+  const { g, S } = makeGame({ state: { scene: 'carriere_haut', x: HAUT_DOOR_X + .5, y: HAUT_H - 3 }, rnd: r });
   const N = ensureNature(g, 'carriere_haut'), ks = Object.keys(N.rocks);
-  assert.ok(ks.length >= 80, 'un fond plein de cailloux : ' + ks.length);
-  for (const k of ks) { const [x, y] = k.split(',').map(Number); assert.ok(L[y][x] === '.' && !HAUT_ROUTE.has(k), 'bien placé : ' + k); }
-  const veins = ks.filter(k => N.rocks[k].t === 'vein'); assert.ok(veins.length <= 4, 'quelques filons : ' + veins.length);
+  const veins = ks.filter(k => N.rocks[k].t === 'vein').length, rocks = ks.length - veins;
+  assert.ok(rocks > 40 && veins >= 5, 'des cailloux et des filons : ' + rocks + ' / ' + veins);
+  assert.ok(Math.abs(veins / (rocks / 0.30) - 0.05) < 0.02, '≈ 5 % de filons');
+  for (const k of ks) { const [x, y] = k.split(',').map(Number); assert.ok(L[y][x] === '.' && !(x >= 36 && x <= 38 && y >= 18), 'bien placé : ' + k); }
+  S.day += 1; const avant = Object.keys(N.rocks).length; ensureNature(g, 'carriere_haut');
+  const d = Object.keys(N.rocks).length - avant; assert.ok(d >= 1 && d <= 2, 'un nouveau caillou par jour (+ 10 % de filon) : ' + d);
 });
 
 test('carrière du haut : petit chemin d’approche (arbres, cailloux, arrêt de diligence), puis route ronde jusqu’au fond', { skip: ESC_CARRIERE }, () => {

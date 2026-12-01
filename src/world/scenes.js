@@ -597,6 +597,7 @@ export const HAUT_W = HAUT_ROWS[0].length, HAUT_H = HAUT_ROWS.length;   // 75 ×
 export const HAUT_DOOR_X = 37, HAUT_CX = 37, HAUT_CY = 25, HAUT_YA = 40;   // la porte du sud est au milieu du bas
 export const HAUT_FLOOR = { x0: 28, y0: 19, x1: 45, y1: 31 };         // le fond de la fosse (zone riche en cailloux)
 export const HAUT_HOLE = { x: 36, y: 17, w: 3, h: 1 };               // la grotte au fond de la fosse (centre) : la porte vers la zone d'après (carrière du bas)
+export const HAUT_STAIRS = { x0: 36, x1: 38, y0: 18, y1: 55 };   // 01/12 : la colonne des escaliers (de la grotte à l'entrée du sud) reste toujours libre de cailloux
 export const HAUT_STOP = { x: 39, y: 45 };                           // l'arrêt de la diligence, sur le chemin du sud
 export const HAUT_SPAWN = { x: 37.5, y: 19.3 };                      // où l'on arrive depuis la carrière du bas : juste devant la grotte
 export const HAUT_STAIR_X = [], HAUT_STAIR_Y = [];                   // plus d'escalier (reviendra plus tard)
