@@ -584,6 +584,10 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .etal-sac, .etal-etals { background: rgba(0,0,0,.18); border-radius: 10px; padding: 8px }
 .etal-objets { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; max-height: 42vh; overflow-y: auto }
 .etal-it { display: flex; flex-direction: column; align-items: center; padding: 3px 2px; min-width: 0 } .etal-it.on { outline: 2px solid #ffe08a; background: rgba(255,224,138,.18) }
+.etal-liste { display: flex; flex-direction: column; gap: 3px; max-height: 46vh; overflow-y: auto }
+.etal-ligne { display: flex; align-items: center; gap: 6px; text-align: left; padding: 4px 6px } .etal-ligne span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .etal-ligne.on { outline: 2px solid #f6d24a } .etal-ligne img.pix { width: 1.8em; height: 1.8em }
+.st-prix { flex-wrap: nowrap } .st-prix input[type=range] { flex: 1; min-width: 0 }
+.etal-vide { text-align: center; padding: 18px 6px }
 .etal-it img.pix, .caisse img.pix { width: 2.2em; height: 2.2em }
 .etal-etals { background: linear-gradient(#7a4f2e, #5a3a22); border: 2px solid #3f2615 }
 .etal-caisses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px } .etal-caisses.eux { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) }
