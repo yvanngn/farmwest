@@ -6,12 +6,12 @@ export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', '
   'filon_cuivre', 'filon_etain', 'filon_argent', 'filon_fer', 'filon_or', 'filon_or2', 'filon_cobalt', 'filon_zinc', 'filon_nickel', 'saloon', 'fontaine',
   'diligence_gauche', 'diligence_face', 'diligence_dos', 'roue', 'diligence_caisse', 'diligence_trot',
   'train_sud', 'train_nord', 'train_est', 'train_ouest',
-  'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_boulangerie', 'bat_boucherie', 'bat_bibliotheque', 'bat_restaurant', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison', 'bat_animalerie', 'bat_poissonnerie', 'bat_halle'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
+  'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_boulangerie', 'bat_boucherie', 'bat_bibliotheque', 'bat_restaurant', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison', 'bat_animalerie', 'bat_poissonnerie', 'bat_halle', 'bat_veto'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
 // 30/11 : bâtiments de la planche posés sur les emplacements de la ville (slot du plan, nom affiché sur la façade, sprite)
 export const TOWN_BAT = {
   E: { sign: null, sprite: 'bat_sherif', px: 4 }, J: { sign: null, sprite: 'bat_atelier', px: 4 }, G: { sign: null, sprite: 'bat_forge', px: 4 }   /* 01/12 : nouveaux dessins de face avec le nom déjà dans l'image : pas de plaque */,
   A: { sign: 'ANIMALERIE', sy: .40, sprite: 'bat_animalerie', px: 4 }, I: { sign: null, sprite: 'bat_bibliotheque', px: 4 }, O: { sign: null, sprite: 'bat_boulangerie', px: 4 },
-  V: { sign: null, sprite: 'bat_boucherie', px: 4 }, Y: { sign: null, sprite: 'bat_restaurant', px: 4 }, U: { sign: null, sprite: 'bat_magasin', px: 4 }, Z: { sign: 'POISSONNERIE', sy: .58, sprite: 'bat_poissonnerie', px: 4 }, B: { sign: 'BANQUE', sy: .60, sprite: 'bat_banque', px: 4 }, N: { sign: 'POSTE', sy: .45, sprite: 'bat_poste', px: 4 }, M: { sign: 'MARCHÉ', sy: .52, sprite: 'bat_halle', px: 4 }
+  V: { sign: null, sprite: 'bat_boucherie', px: 4 }, Y: { sign: null, sprite: 'bat_restaurant', px: 4 }, U: { sign: null, sprite: 'bat_magasin', px: 4 }, Z: { sign: 'POISSONNERIE', sy: .58, sprite: 'bat_poissonnerie', px: 4 }, P: { sign: 'VÉTÉRINAIRE', sy: .56, sprite: 'bat_veto', px: 4, when: S => !!(S.veto && S.veto.built) }, B: { sign: 'BANQUE', sy: .60, sprite: 'bat_banque', px: 4 }, N: { sign: 'POSTE', sy: .45, sprite: 'bat_poste', px: 4 }, M: { sign: 'MARCHÉ', sy: .52, sprite: 'bat_halle', px: 4 }
 };
 export const BAT_W = 35;   // 30/11 (soir) : largeur affichée d'un bâtiment = BAT_W px par tuile de largeur du plan (était 28 : trop petits)
 // 01/12 : largeur affichée d'un bâtiment (px du jeu) : les dessins de face (px: 4) gardent tous la même échelle (1 px du jeu = 4 px de l'image) ; les autres tiennent dans BAT_W par tuile
@@ -22,7 +22,7 @@ export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud 
 export const VEIN_DECOR = { copper: 'filon_cuivre', tin: 'filon_etain', silver: 'filon_argent', iron: 'filon_fer', gold: 'filon_or', cobalt: 'filon_cobalt', zinc: 'filon_zinc', nickel: 'filon_nickel' };
 const IM = {}, CACHE = new Map();
 let ready = 0;
-const DECOR_REV = 5;   // 01/12 : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
+const DECOR_REV = 6;   // 01/12 : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
 export function preloadDecors(base = 'assets/decors/') {
   return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.png?r=' + DECOR_REV; IM[n] = i; })));
 }
