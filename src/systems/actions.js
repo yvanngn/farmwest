@@ -232,6 +232,9 @@ function act0(g, tx, ty) {
   if (d && d.to === 'wild:next' || d && d.to === 'wild:prev') { if (caveDoor(g, d.to.slice(5)) === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)
   if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…'); return 'locked'; }   // lot 13
   if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Le chemin de la plage est barré pour l’instant.'); return 'locked'; }
+  if (d && sc === 'town' && !ADMIN.on) {   // 01/12 (demande de l'utilisateur) : boutique fermée ou propriétaire absent → on n'entre pas, et on dit pourquoi (horaires)
+    const shop = d.to === 'musee_int' ? 'museum' : /^shop_/.test(d.to) ? d.to.slice(5) : null;
+    if (shop && ['museum', 'animals', 'bakery', 'butcher', 'fishmonger', 'general', 'library', 'carpenter'].includes(shop)) { const shut = counterClosed(S, shop, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } } }
   if (d && HOME_OWNER[d.to] && !canEnterHome(S, HOME_OWNER[d.to])) return knock(g, HOME_OWNER[d.to]);
   if (d && d.to === 'house' && isRepaired(S, 'house2')) { enterScene(g, 'maison', { x: 7.5, y: 9.4 }); return 'door'; }   // 18/11 : la cabane agrandie
   if (d && d.to === 'farm' && BUILDINGS[sc] && bpos(S.built, sc)) { const p = bpos(S.built, sc); enterScene(g, 'farm', { x: p.door.x + .5, y: p.door.y + 1.9 }); return 'door'; }   // 27/11 (lot 7) : on ressort devant le bâtiment, là où il a été placé

@@ -84,6 +84,7 @@ import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
 import { updatePlayer } from './systems/movement.js';
 import { act, enterScene, autoTool } from './systems/actions.js';
+import { bushAt } from './systems/cooking.js';   // 01/12 : un buisson de baies devant soi passe avant l'arbre qui est derrière
 import { genre } from './core/genre.js';
 import { feteTick, fetePlace, manuAtRanch, timePaused } from './systems/fete.js';
 import { franckAtSaloon } from './systems/saloon.js';
@@ -361,7 +362,8 @@ let pendingHit = null;   // appui trop tôt après un coup : on frappe dès que 
 function previewTool() {
   const S = g.S; if (g.autoTools === false || !started) return null;
   const it = ITEMS[S.sel]; if (it && (it.eat || it.seed || it.keep)) return null;
-  const ft = facingTile(S), a = frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)); let t = a ? autoTool(g, a.tx, a.ty) : null;   // 27/11 (lot 2) : l'outil de l'élément devant soi
+  const ft = facingTile(S); if (bushAt(S, ft.tx, ft.ty)) return 'hand';   // 01/12 : des baies devant soi : à la main
+  const a = frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)); let t = a ? autoTool(g, a.tx, a.ty) : null;   // 27/11 (lot 2) : l'outil de l'élément devant soi
   return t && hasTool(S, t) ? t : 'hand';
 }
 let actHeldDlg = false;
@@ -379,18 +381,19 @@ function doAction0(first = true) {
   if (S.toPlace && (S.scene || 'farm') === 'farm') { act(g, ft.tx, ft.ty); return; }   // 27/11 (lot 7) : poser le bâtiment devant soi
   if (S.placingF) { act(g, ft.tx, ft.ty); return; }   // 27/11 (soir) : poser le meuble devant soi
   { // 01/12 (demande de l'utilisateur) : un coup de hache / pioche pendant que le geste précédent n'est pas fini était ignoré en silence → on garde l'appui et on frappe dès que c'est prêt
-    const a0 = g.autoTools !== false ? frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)) : null, t0 = a0 ? autoTool(g, a0.tx, a0.ty) : null;
+    const a0 = g.autoTools !== false && !bushAt(S, ft.tx, ft.ty) ? frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)) : null, t0 = a0 ? autoTool(g, a0.tx, a0.ty) : null;
     const busy0 = g.lastHit != null ? CFG.HIT_MS * hitFactor(S) - (g.now() - g.lastHit) : 0;
     if ((t0 === 'axe' || t0 === 'pick') && busy0 > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; lastAct = -1e9; doAction(true); }, busy0 + 20); return; } }
   const it = ITEMS[S.sel];
   // 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul (actions.js, autoTool). Si rien n'est juste devant,
   // on vise l'arbre ou le caillou le plus proche à portée.
-  if (g.autoTools !== false && !(it && it.eat && !it.seed) && !autoTool(g, ft.tx, ft.ty)) {   // 27/11 (lot 2, [23]) : l'élément devant soi (pas autour), avec son outil
+  if (g.autoTools !== false && !(it && it.eat && !it.seed) && !autoTool(g, ft.tx, ft.ty) && !bushAt(S, ft.tx, ft.ty)) {   // 27/11 (lot 2, [23]) : l'élément devant soi (pas autour), avec son outil
     const a = frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)); if (a) { act(g, a.tx, a.ty); return; } }
   const fireNear = (S.fires || []).some(f => Math.hypot(f.x + .5 - S.x, f.y + .5 - S.y) < 2.2);
   // 20/11 : plus de baies jetées sur le feu (la cuisine se fait au chaudron)
   if (it && it.eat && !it.seed) { if (consume(g, S.sel)) audio.play('feed'); return; }
   if (S.sel === 'axe' || S.sel === 'pick') {   // 20/11 : on vise la cible la plus proche ; sinon, coup dans le vide
+    if (bushAt(S, ft.tx, ft.ty)) { act(g, ft.tx, ft.ty); return; }   // 01/12 : les baies d'abord (jamais l'arbre derrière)
     const aim = aimTile(S, S.sel, ft);
     const busy = g.lastHit != null ? CFG.HIT_MS * hitFactor(S) - (g.now() - g.lastHit) : 0;   // le geste précédent n'est pas fini : on garde l'appui
     if (aim && busy > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; lastAct = -1e9; doAction(true); }, busy + 20); return; }

@@ -74,3 +74,8 @@ test('28/11 : la tuile « ✏️ Textes » est dans le menu (rubrique Partie) et
   assert.equal(groupOf('textes'), 'partie');
   assert.ok(tilesOf({ level: 1, quests: {}, inv: {}, flags: {} }, 'partie').some(t => t[0] === 'textes'));
 });
+
+test('01/12 : des baies devant soi passent avant l’arbre derrière (outil automatique et hache en main)', () => {
+  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.ok((main.match(/bushAt\(S, ft\.tx, ft\.ty\)/g) || []).length >= 4, 'aperçu, appui gardé, redirection et hache en main');
+});

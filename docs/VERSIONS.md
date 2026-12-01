@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.118** — 2026-12-01 21:27 — Boutiques fermées expliquées, baies avant l'arbre derrière
 - **0.3.117** — 2026-12-01 21:24 — Objets lot 3, menu plein écran mobile, habitants qui marchent à leur poste
 - **0.3.116** — 2026-12-01 21:20 — Tampon FAIT sur les demandes réalisées
 - **0.3.115** — 2026-12-01 21:15 — Joystick : doigt suivi par identifiant
