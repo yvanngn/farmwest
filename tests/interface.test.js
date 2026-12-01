@@ -16,10 +16,10 @@ test('26/11 : menu en 4 rubriques — rien de perdu (tous les anciens onglets et
   assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['carte', 'textes', 'reglages'], 'solo : pas de Joueurs');
   assert.ok(!tabShown(S, 'poissons') && tabShown({ ...S, tools: { rod: 1 } }, 'poissons'));
 });
-test('26/11 : à l’écran, seulement ☰, ⭐ et 🎒 (carte et recettes passent dans le menu)', () => {
+test('26/11 : à l’écran, seulement ☰, ❗ et 🎒 (carte et recettes passent dans le menu)', () => {
   const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8'), main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.match(css, /#bMap, #bRecipes \{ display: none !important \}/);
-  assert.ok(main.includes("menu.open('quests');") && main.includes("g.bus.on('openMap', () => mapView.open())"));
+  assert.ok(main.includes("menu.open('quests', true);") && main.includes("g.bus.on('openMap', () => mapView.open())"));
 });
 test('26/11 : pastilles — ⭐ quand une quête avance, ☰ quand le menu a du nouveau ; disparaissent une fois vues', () => {
   const S = { quests: { a: { step: 1 } }, recipes: [] }, shown = ['sac', 'quests', 'recettes'];

@@ -632,7 +632,7 @@ export const FRANCK_JEU = {
 // Descriptions de l'utilisateur ; goûts 💡 (proposés par Claude) ; répliques 🆕 (à relire).
 export const GERALD = {
   id: 'gerald', name: 'Gérald', title: 'boucher', de: 'de lui', color: '#c86a5a', voice: 'voiceChef',
-  look: { folk: 'gerald', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#5a3a22', shirt: '#e8e4dc', apron: '#e8d8d0', pants: '#4a4a5a', shoes: '#3a2a20', tall: true },
+  look: { planche: 'gerald_v3', folk: 'gerald', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#5a3a22', shirt: '#e8e4dc', apron: '#e8d8d0', pants: '#4a4a5a', shoes: '#3a2a20', tall: true },
   home: null, offDuty: 'none',   // à la boucherie de 9 h à 18 h (counters.js), chez lui le reste du temps
   traits: ['Boucher', 'Grand gaillard au tablier taché', 'Végétarien', 'N’aime pas son métier : il le fait pour vivre', 'Essaie de convaincre les gens d’arrêter la viande… pour pouvoir fermer sa boutique'],
   taste: { adore: ['carrot'], aime: ['bread', 'berry'], naime: [], deteste: ['viande_marmotte'] },   // 💡

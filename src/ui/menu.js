@@ -66,7 +66,7 @@ export function tabShown(S, k) {
 export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
-  { id: 'carnet', n: '📓 Carnet', items: [['quests', '⭐', 'Quêtes'], ['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
+  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
   { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
@@ -77,7 +77,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '⭐ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -332,7 +332,7 @@ export function createMenu(g, opts) {
     head.addEventListener('pointercancel', () => { y0 = null; }); }
   // seul = ouvert depuis un lieu (halle du marché) : pas d'onglets
   let tipNow = null;   // 27/11 (nuit) : l'astuce du journal de la cabane
-  function openJournal() { const L = TIPS.filter(Boolean); tipNow = L.length ? L[Math.floor(Math.random() * L.length)] : null; open(journal(g.S).tab || 'journal', false, true); }   // 26/11 : la table de la cabane ouvre le Carnet
+  function openJournal() { const L = TIPS.filter(Boolean); tipNow = L.length ? L[Math.floor(Math.random() * L.length)] : null; const jt = journal(g.S).tab; open(!jt || jt === 'quests' ? 'journal' : jt, false, true); }   // 26/11 : la table de la cabane ouvre le Carnet
   function open(t, seul, keepTip = false) {
     if (!keepTip) tipNow = null;
     selG = null; jmode = false; if (t) tab = t; else if (tab in TITLES || tab === 'carte' || tab === 'reglages') tab = 'sac';

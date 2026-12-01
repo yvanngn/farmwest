@@ -22,7 +22,7 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
     input.keys.ax = dx / d; input.keys.ay = dy / d; g.player.target = null;   // pleine vitesse, direction du doigt
   }
   const start = e => {
-    if (id !== null) return; e.preventDefault(); id = e.pointerId; try { e.target.setPointerCapture(id); } catch (_) {} g.joyMode = true;   // (une capture refusée ne doit pas bloquer le joystick)
+    e.preventDefault(); id = e.pointerId;   // 01/12 : un nouveau doigt reprend toujours le joystick (avant, un doigt « perdu » bloquait le suivant : il fallait réappuyer) try { e.target.setPointerCapture(id); } catch (_) {} g.joyMode = true;   // (une capture refusée ne doit pas bloquer le joystick)
     R = stick.getBoundingClientRect().width / 2 || 60; cx = e.clientX; cy = e.clientY; sx = cx; sy = cy; t0 = performance.now(); moved = false;
     place(cx, cy); stick.classList.add('actif'); knob.style.transform = ''; input.keys.ax = input.keys.ay = 0;
   };

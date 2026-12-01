@@ -25,6 +25,7 @@ PL = [
   dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21, pfix={3: 1}),   # 22/11 : le forgeron ; profil case 4 : corps à l'envers → pfix
   dict(name='cocher_v3', path='docs/sprites/cocher-v3.jpg', H=44, flip=False, backfix={}),   # 01/12 : le cocher (guichet de la gare, diligence) ; profil déjà vers la gauche
   dict(name='michou_v3', path='docs/sprites/michou-v3.jpg', H=44, flip=False, backfix={}),   # 01/12 : Michou, le magasin général ; profil déjà vers la gauche
+  dict(name='gerald_v3', path='docs/sprites/gerald-v3.jpg', H=46, flip=False, backfix={}, keep=228),   # 01/12 : Gérald (grand) ; profil déjà vers la gauche ; keep : tablier blanc cassé non rongé
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
