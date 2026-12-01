@@ -825,3 +825,10 @@ body.intro #dlg.on { animation: none }
 .st-cours.haut { color: #6fd08a } .st-cours.bas { color: #e07a6a }
 .st-tip { margin: 4px 0 }
 .caisse .enchere { color: #ffd24a; font-weight: bold }
+/* 01/12 : collection du carnet (façon Stardew) */
+.col-tabs { flex-wrap: wrap; gap: 4px }
+.col-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px }
+.col-cell { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4px; border-radius: 6px; background: rgba(0,0,0,.18); font-size: .8em }
+.col-cell small { opacity: .8; font-size: .85em }
+.col-cell.ombre img, .col-cell.ombre .ic, .col-cell.ombre > :first-child { filter: brightness(0) opacity(.45) }
+.col-cell.ombre b, .col-cell.ombre small { opacity: .5 }

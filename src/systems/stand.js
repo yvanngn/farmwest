@@ -9,6 +9,7 @@ import { dayIndex } from './time.js';
 import { weekday } from './time.js';
 import { TASTES_PLUS } from '../data/tastes.js';
 import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
+import { noteSold } from './collection.js';
 
 // 01/12 (patch 0.4.0, demande de l'utilisateur) : des étagères (une par lot, 10 objets au plus par lot) : 5 au départ, une de
 // plus par niveau de réputation de l'étal, 15 au plus. (Remplace les 10 objets + 2 au niveau 6.)
@@ -150,7 +151,7 @@ function sell(g, l, i, quiet = false) {
   const dem = l.dem != null && l.demDay === M.day && M.dem[l.dem] && M.dem[l.dem].id === l.id ? M.dem[l.dem] : null, wasDem = l.dem != null;
   const v = Math.round(l.price * (1 + REP_BONUS * (repLevel(S) - 1)));   // clients plus généreux avec la réputation
   const sale = { id: l.id, n: l.n, v, who, ...(wasDem ? { dem: true } : {}) };
-  (st.pending ||= []).push(sale);
+  (st.pending ||= []).push(sale); noteSold(S, l.id, l.n, v);   // 01/12 : collection
   st.log.unshift(sale); st.log.length = Math.min(st.log.length, 20);
   M.sat[l.id] = (M.sat[l.id] || 0) + l.n; M.rep = (M.rep || 0) + l.n + (wasDem ? 5 : 0); if (dem) dem.done = true;
   if (S.scene === 'place') g.bus.emit('pop', { t: '🕊️', x: 18, y: 5 });   // un pigeon de Suzie s'envole avec le lot

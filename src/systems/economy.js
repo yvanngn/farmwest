@@ -1,4 +1,5 @@
 import { bpos } from './placement.js';
+import { noteSold } from './collection.js';
 // Argent : vente, boutique, fabrication.
 import { ITEMS } from '../data/items.js';
 import { bump } from './stats.js';
@@ -49,7 +50,7 @@ export function sellItems(g, picks, where) {
     if (n <= 0 || !P.accepts(id)) continue;
     const v = unitPrice(id, P.rate) * n; gain += v;
     S.inv[id] -= n; if (S.inv[id] <= 0) { delete S.inv[id]; if (S.sel === id) S.sel = 'hand'; }
-    sold.push({ id, n, v });
+    sold.push({ id, n, v }); noteSold(S, id, n, v);   // 01/12 : collection
   }
   if (!sold.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Rien de choisi à vendre'); return 0; }
   S.money += gain;
@@ -65,7 +66,7 @@ export function sellAll(g) {
   let gain = 0;
   for (const id of Object.keys(S.inv)) {
     const it = ITEMS[id];
-    if (it && !it.seed && !it.keep) { gain += it.p * S.inv[id]; delete S.inv[id]; if (S.sel === id) S.sel = 'hand'; }
+    if (it && !it.seed && !it.keep) { noteSold(S, id, S.inv[id], it.p * S.inv[id]); gain += it.p * S.inv[id]; delete S.inv[id]; if (S.sel === id) S.sel = 'hand'; }
   }
   S.money += gain;
   g.bus.emit('inv');

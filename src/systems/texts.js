@@ -27,6 +27,7 @@ import { CHARS } from './brawlchars.js';
 import { TRADE_TEXTS } from '../data/tradetexts.js';
 import { BIRTHDAY } from '../data/tastes.js';
 import { ETAL_TEXTS } from '../data/etaltexts.js';
+import { COLLECTION_TEXTS } from '../data/collectiontexts.js';
 import { VALIDES } from '../data/valides.js';
 import { textHash } from '../core/hash.js';
 
@@ -41,7 +42,7 @@ const AUTRES = {   // textes hors des habitants : groupe → racine
   'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
   'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Pages égarées (livre de la cabane)': { PAGES_LINES, PAGES_TEXTES }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
   'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 4': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },
-  'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Étal vivant (Suzie et ses pigeons)': { ETAL_TEXTS }, 'Astuces du jeu': { TIPS }, 'Tutoriel et explications': { AIDE, NIGHT_TIP }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
+  'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Étal vivant (Suzie et ses pigeons)': { ETAL_TEXTS }, 'Collection (carnet)': { COLLECTION_TEXTS }, 'Astuces du jeu': { TIPS }, 'Tutoriel et explications': { AIDE, NIGHT_TIP }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
 };
 // Le registre : [{ key, group, npc, path, kind: 'str' | 'list', get(), set(v) }]
 export function buildRegistry() {

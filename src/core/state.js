@@ -24,7 +24,7 @@ export function defaultState() {
     built: { coop: false, pigsty: false, kennel: false, barn: false },
     social: {}, savedAt: 0, rev: 0, base: 0,
     scene: 'gare', invSlots: CFG.INV_SLOTS, stackLvl: 0, rockQueue: [],
-    village: { done: [], progress: 0 }, festival: null, caravan: { tokens: 0, unlocked: [] }, etal: null,   // 01/12 (patch 0.4.0) : l'étal vivant (cours, demandes, réputation), créé à la première vente
+    village: { done: [], progress: 0 }, festival: null, caravan: { tokens: 0, unlocked: [] }, etal: null, seen: {}, sold: {},   // 01/12 : collection (objets trouvés, ventes par objet)   // 01/12 (patch 0.4.0) : l'étal vivant (cours, demandes, réputation), créé à la première vente
     skills: { mining: { xp: 0 } }, jobs: {},   // métiers { forgeron: { xp } … }
     tools: { hammer: 1 },            // seulement le marteau au départ (réparations) ; les autres outils se trouvent
     intro: { met: true, myst: 'wait', arrived: false, step: 'voyage' },   // 27/11 (soir) : le voyage en train d'abord   // Farmwest : train → Myst → diligence → choix de la ferme   // arrivée en train ; Myst attend sur le quai et accueille le joueur

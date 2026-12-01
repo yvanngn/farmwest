@@ -34,6 +34,9 @@ import { JOBS } from '../data/jobs.js';
 import { jobXp, jobLevel, jobNext } from '../systems/jobs.js';
 import { HAND_RECIPES, RECIPE_CATS } from '../data/recipes.js';
 import { recipeOpen, level, levelOf } from '../systems/level.js';
+import { CATS, catOf, seenItem, avgPrice, collectionCount } from '../systems/collection.js';
+import { COLLECTION_TEXTS as CTX } from '../data/collectiontexts.js';
+let colCat = 'tout';   // 01/12 : onglet de la collection
 import { repLevel, repXp, repNext, standCap, STAND_MAX } from '../systems/stand.js';
 import { ETAL_TEXTS as ETX, fill as efill } from '../data/etaltexts.js';
 import { build, canBuild, canBuyAnimal, homeCount, buy, buyAnimal, buyBag, bagCost, buyStack, stackCost, STACKS, canCraft, craft } from '../systems/economy.js';
@@ -68,7 +71,7 @@ export function tabShown(S, k) {
 export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
-  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques']] },   // 27/11 (lot 3) : statistiques
+  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques'], ['collection', '🗃️', 'Collection']] },   // 27/11 (lot 3) : statistiques
   { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
@@ -79,7 +82,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { collection: '🗃️ Collection', pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -112,6 +115,14 @@ export function createMenu(g, opts) {
           <small>Où : ${f.zones.map(z => ZONE_NAMES[z]).join(', ')} · ${f.seasons.map(s => SAI[s]).join(', ')} · de ${hh(f.from)} à ${hh(f.to)}</small>
           <small>1re prise : ${when(e.first)}${e.last && e.n > 1 ? ` · dernière : ${when(e.last)}` : ''}</small></div></div>`
           : `<div class="fish-row inconnu"><span class="fi">❔</span><div><b>???</b> <small>On dit qu'il vit dans ${f.zones.map(z => ZONE_NAMES[z]).join(' ou ')}.</small></div></div>`; }).join('') + '</div>';
+    },
+    collection(S) {   // 01/12 (demande de l'utilisateur) : objets trouvés, les autres en ombre ; prix moyen et nombre vendus
+      const ids = Object.keys(ITEMS).filter(id => colCat === 'tout' || catOf(id) === colCat), all = Object.keys(ITEMS).length;
+      const tabs = '<div class="tabs col-tabs">' + ['tout', ...CATS].map(c => `<button data-colcat="${c}" class="${c === colCat ? 'on' : ''}">${CTX.cats[c]}</button>`).join('') + '</div>';
+      const cells = ids.map(id => { const ok = seenItem(S, id), e = (S.sold || {})[id], av = avgPrice(S, id);
+        return ok ? `<div class="col-cell" title="${esc(ITEMS[id].n)}">${iconHTML(id)}<b>${esc(ITEMS[id].n)}</b><small>${e ? efill(CTX.vendus, { n: e.n }) + ' · ' + efill(CTX.prixMoyen, { v: av }) : CTX.jamaisVendu}</small></div>`
+          : `<div class="col-cell ombre" title="${esc(CTX.inconnu)}">${iconHTML(id)}<b>???</b><small>${CTX.inconnu}</small></div>`; }).join('');
+      return `<p class="info">${CTX.info} <b>${efill(CTX.compte, { n: collectionCount(S), total: all })}</b></p>${tabs}<div class="col-grid">${cells}</div>`;
     },
     stats(S) {   // 27/11 (lot 3, [8], demande de l'utilisateur) : statistiques
       const FI = Object.fromEntries(FISH.map(f => [f.id, f])), rn = id => (ITEMS[id] ? ITEMS[id].i + ' ' + ITEMS[id].n : id);
@@ -286,6 +297,7 @@ export function createMenu(g, opts) {
   }
   let socialSel = null;   // 27/11 (soir) : fiche ouverte dans « Liens »
   const handlers = {
+    colcat: v => { colCat = v; },   // 01/12 : onglets de la collection
     pnj: id => { socialSel = id || null; },
     furni: id => { if (startPlace(g, id)) close(); },   // 27/11 (soir) : poser un meuble chez soi
     use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide
