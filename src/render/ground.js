@@ -104,6 +104,7 @@ export function buildGround(season, built = {}, fixed = { house: true, grange: t
   // (les dessins gardent leurs coordonnées d'origine : on les décale)
   for (const [id, draw] of [['coop', drawCoop], ['pigsty', drawPigsty], ['barn', drawBarn], ['kennel', drawKennel]]) {
     const p = bpos(built, id); if (!p) continue; const dx = (p.x0 - BUILDINGS[id].x0) * T, dy = (p.y0 - BUILD_Y0) * T;
+    if (id === 'coop' && decor('bat_poulailler')) { R(364 + dx, 124 + dy, 48, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_poulailler', 388 + dx, 128 + dy, 84); continue; }   // 01/12 : le poulailler redessiné de face
     draw((x, y, w, h, c) => R(x + dx, y + dy, w, h, c));
   }
   return c;
