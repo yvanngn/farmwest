@@ -378,6 +378,10 @@ function doAction0(first = true) {
   if (findNPCAt(g, ft.tx, ft.ty)) { act(g, ft.tx, ft.ty); return; } // parler / offrir avant de manger
   if (S.toPlace && (S.scene || 'farm') === 'farm') { act(g, ft.tx, ft.ty); return; }   // 27/11 (lot 7) : poser le bâtiment devant soi
   if (S.placingF) { act(g, ft.tx, ft.ty); return; }   // 27/11 (soir) : poser le meuble devant soi
+  { // 01/12 (demande de l'utilisateur) : un coup de hache / pioche pendant que le geste précédent n'est pas fini était ignoré en silence → on garde l'appui et on frappe dès que c'est prêt
+    const a0 = g.autoTools !== false ? frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)) : null, t0 = a0 ? autoTool(g, a0.tx, a0.ty) : null;
+    const busy0 = g.lastHit != null ? CFG.HIT_MS * hitFactor(S) - (g.now() - g.lastHit) : 0;
+    if ((t0 === 'axe' || t0 === 'pick') && busy0 > 0) { if (!pendingHit) pendingHit = setTimeout(() => { pendingHit = null; doAction(true); }, busy0 + 20); return; } }
   const it = ITEMS[S.sel];
   // 25/11 (demande de l'utilisateur) : l'outil se choisit tout seul (actions.js, autoTool). Si rien n'est juste devant,
   // on vise l'arbre ou le caillou le plus proche à portée.

@@ -57,3 +57,11 @@ test('27/11 (lot 2, [31]) : cueillir au couteau joue le geste du couteau', async
   const { g } = makeGame({ state: { tools: { hammer: 1, knife: 1 } } }), sw = []; g.bus.on('swing', t => sw.push(t));
   cueillir(g, 3, 3, ''); assert.deepEqual(sw, ['knife']);
 });
+
+test('01/12 : un arbre vu de biais (0,85 case de côté) est quand même visé', async () => {
+  const { frontTarget } = await import('../src/systems/reach.js');
+  const { g, S } = makeGame({ state: { scene: 'farm', tools: { axe: 1 }, sel: 'axe', dir: 0 } });
+  S.objs = { '20,23': { t: 'tree', hp: 8 } }; S.x = 20.5 + .85; S.y = 21.9; S.dir = 0;   // dir 0 = vers le bas
+  const t = frontTarget(S, { tx: 21, ty: 22 }, (x, y) => !!autoTool(g, x, y));
+  assert.ok(t && t.tx === 20 && t.ty === 23, JSON.stringify(t));
+});
