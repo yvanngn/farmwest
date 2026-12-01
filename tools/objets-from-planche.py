@@ -1,0 +1,33 @@
+# 01/12 : planche d'objets fournie (Gemini, fond blanc, grille 4 × 3) → une icône par objet (assets/items/<id>.png, 64 × 64, fond transparent).
+# Les cadres et légendes que Gemini ajoute parfois sont écartés (découpes à l'intérieur des cadres) ; les inscriptions peintes sur un objet
+# (« FLOUR » sur le sac) sont effacées. Branchées par itemArt (src/render/itemart.js, liste IMG_ITEMS).
+# Usage : python3 -I tools/objets-from-planche.py
+import os, numpy as np
+from PIL import Image
+from scipy import ndimage
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOTS = [dict(src='docs/sprites/objets-lot1.jpg', cells={
+  'wood': (0, 0, 352, 256), 'stone': (352, 0, 704, 256), 'wheat': (704, 0, 1056, 256), 'corn': (1056, 0, 1408, 256),
+  'carrot': (0, 256, 352, 512), 'egg': (352, 256, 704, 512), 'hay': (704, 256, 1056, 512), 'wool': (1056, 256, 1408, 512),
+  'bread': (84, 536, 300, 716), 'flour': (426, 536, 642, 716), 'fish': (756, 536, 972, 716), 'berry': (1108, 536, 1322, 716)},
+  erase={'flour': (480, 620, 590, 662)})]   # zones d'inscription à effacer (coordonnées de la planche)
+OUT = 64
+for lot in LOTS:
+    im = Image.open(os.path.join(ROOT, lot['src'])).convert('RGB'); A = np.array(im).astype(int)
+    for nm, (x0, y0, x1, y1) in lot['cells'].items():
+        a = A[y0:y1, x0:x1].copy()
+        if nm in lot.get('erase', {}):
+            ex0, ey0, ex1, ey1 = lot['erase'][nm]; z = a[ey0 - y0:ey1 - y0, ex0 - x0:ex1 - x0]; lum = z.sum(2) / 3
+            cloth = np.median(z[lum > 185].reshape(-1, 3), 0); z[lum < cloth.mean() - 6] = cloth   # tout ce qui est plus sombre que la toile
+        near = np.abs(a - 255).sum(2) <= 60
+        lab, _ = ndimage.label(near); edge = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1]); edge.discard(0)
+        bg = np.isin(lab, list(edge))
+        for _ in range(2): bg |= ndimage.binary_dilation(bg) & ~bg & (a.sum(2) > 600)
+        keep = ~bg; keep = ndimage.binary_opening(keep, iterations=1) | (keep & ~bg)
+        lab2, n = ndimage.label(keep); big = np.argmax(ndimage.sum(keep, lab2, range(1, n + 1))) + 1 if n else 0
+        keep = np.isin(lab2, [i + 1 for i in range(n) if ndimage.sum(keep, lab2, i + 1) > 60])   # écarte les miettes isolées
+        o = Image.fromarray(np.dstack([a, keep * 255]).astype('uint8'), 'RGBA'); o = o.crop(o.getbbox())
+        k = (OUT - 4) / max(o.size); o = o.resize((max(1, round(o.width * k)), max(1, round(o.height * k))), Image.BOX)
+        p = np.array(o); p[..., 3] = np.where(p[..., 3] > 110, 255, 0); o = Image.fromarray(p, 'RGBA')
+        c = Image.new('RGBA', (OUT, OUT), (0, 0, 0, 0)); c.paste(o, ((OUT - o.width) // 2, (OUT - o.height) // 2), o)
+        c.save(os.path.join(ROOT, 'assets/items', nm + '.png')); print(nm, o.size)

@@ -127,10 +127,14 @@ function model(id) {
   return null;
 }
 
+// 01/12 : objets redessinés par l'utilisateur (Gemini) : une image par objet dans assets/items/ (tools/objets-from-planche.py), 64 × 64
+export const IMG_ITEMS = new Set(['wood', 'stone', 'wheat', 'corn', 'carrot', 'egg', 'hay', 'wool', 'bread', 'flour', 'fish', 'berry']);
+const ITEMS_REV = 1;   // à augmenter quand une image d'objet est redessinée sous le même nom
 const CACHE = new Map();
 // URL de l'icône 32 × 32, ou null si l'objet n'a pas de dessin moderne.
 export function itemArt(id) {
   if (typeof document === 'undefined') return null;
+  if (IMG_ITEMS.has(id)) return 'assets/items/' + id + '.png?r=' + ITEMS_REV;
   if (CACHE.has(id)) return CACHE.get(id);
   const m = model(id); let url = null;
   if (m) { const im = renderPixel(m, 32, 32, { s: .5, shade: 1, deep: true, selout: true, inner: true, q: 3 }); url = im.toDataURL(); }

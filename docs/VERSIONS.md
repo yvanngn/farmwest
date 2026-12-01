@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.106** — 2026-12-01 20:49 — Objets du sac redessinés (lot 1)
 - **0.3.105** — 2026-12-01 20:47 — Test planches : cocher_v3 déclaré
 - **0.3.104** — 2026-12-01 20:46 — Étal/panneau et cocher redessinés (Gemini)
 - **0.3.103** — 2026-12-01 20:31 — Étal en deux temps façon Hay Day
