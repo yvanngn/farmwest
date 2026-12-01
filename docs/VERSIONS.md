@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.96** — 2026-12-01 16:48 — On peut entrer dans la gare : guichet du cocher et bancs
 - **0.3.95** — 2026-12-01 16:41 — Gare redessinée de face
 - **0.3.94** — 2026-12-01 16:14 — Poste au nord, prison isolée au sud
 - **0.3.93** — 2026-12-01 16:11 — Cabinet vétérinaire redessiné

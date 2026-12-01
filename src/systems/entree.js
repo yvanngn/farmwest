@@ -5,6 +5,7 @@ import { TOWN_BAT, batSprite, decorH, decor, BAT_W, batWidth } from '../render/d
 // Entrées touchables : voir input.js
 export function entranceTile(sc, tx, ty) {
   if (doorAt(sc, tx, ty)) return { tx, ty };
+  if (sc === 'gare') { const t = tileAt(sc, tx, ty); return t === 'G' || (tx >= 6 && tx <= 13 && ty >= 0 && ty <= 4) ? { tx: 10, ty: 4 } : null; }   // 01/12 : la porte du bâtiment de la gare
   if (sc !== 'town') return null;
   const t = tileAt(sc, tx, ty);
   let k = SHOP_OF[t] || BAT_FERMES[t] ? t : null;

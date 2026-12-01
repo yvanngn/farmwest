@@ -923,6 +923,9 @@ for (const [ch, ui] of Object.entries(SHOP_OF)) {
 }
 // 27/11 (lot 4, [6]) : la bibliothèque (rayonnages L, comptoir de Mary, tables de lecture) et le bureau du shérif (cellule de prison j, bureau q).
 LAYOUTS.shop_library = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#TT....TT#', '####DD####'];
+// 01/12 : le hall de la gare : guichet (le cocher y vend les trajets de diligence) et bancs pour attendre
+LAYOUTS.shop_gare = ['##########', '#WWWWWWWW#', '#..KKKK..#', '#........#', '#BB....BB#', '#........#', '####DD####'];
+SCENES.shop_gare = { W: 10, H: 7, shop: null, gare: true, doors: [4, 5].map(x => ({ x, y: 6, to: 'gare', spawn: { x: 10, y: 5.8 } })) };
 LAYOUTS.shop_sheriff = ['##########', '#WWWWWWWW#', '#jjj..qq.#', '#jjj.....#', '#........#', '#P......P#', '####DD####'];
 SCENES.shop_sheriff.shop = null; SCENES.shop_sheriff.sheriff = true;   // pas un magasin : on y voit Jojo (et la cellule)
 export const SHOP_SPAWN = { x: 5, y: 5.2 };

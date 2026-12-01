@@ -13,3 +13,11 @@ test('banque et poste : sur le plan, porte accessible, texte dans le registre', 
     assert.ok(BAT_FERMES[k].msg && BAT_FERMES[k].name);
   }
 });
+import { SCENES } from '../src/world/scenes.js';
+import { entranceTile as ent2 } from '../src/systems/entree.js';
+test('gare : on entre par la façade, le hall a un guichet et des bancs', () => {
+  assert.deepEqual(ent2('gare', 9, 2), { tx: 10, ty: 4 });
+  const L = LAYOUTS.shop_gare;
+  assert.ok(L.some(r => r.includes('K')) && L.some(r => r.includes('B')));
+  assert.equal(SCENES.shop_gare.doors[0].to, 'gare');
+});

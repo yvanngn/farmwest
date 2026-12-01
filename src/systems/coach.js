@@ -18,7 +18,7 @@ export const stopAt = (scene, x, y) => { const s = STOPS[scene]; return s && s.x
 export const coachOpen = S => levelOf(S.pxp || 0) >= COACH_LEVEL;
 // Toucher le panneau : avant le niveau 10, il explique ; ensuite, menu des destinations.
 export function useStop(g, enter) {
-  const S = g.S, here = S.scene;
+  const S = g.S, here = S.scene === 'shop_gare' ? 'gare' : S.scene;   // 01/12 : au guichet de la gare
   if (!coachOpen(S)) { g.bus.emit('toast', `🐴 Arrêt de diligence. « Service ouvert aux voyageurs confirmés (niveau ${COACH_LEVEL}). »`); return 'closed'; }
   const dest = Object.keys(STOPS).filter(k => k !== here);
   g.bus.emit('say', { name: 'Le cocher', color: '#c8a060', lines: ['Où est-ce qu’on va ?'], choices: [...dest.map(k => `🐴 ${STOPS[k].n} (${COACH_PRICE} $)`), 'Nulle part.'], onChoose: i => dest[i] && travel(g, dest[i], enter) });
