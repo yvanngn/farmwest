@@ -36,11 +36,11 @@ export function frontTarget(S, ft, ok) {
 export function aimTile(S, tool, ft) { return frontTarget(S, ft, (x, y) => hittable(S, x, y, tool)); }
 
 // 01/12 (demande de l'utilisateur : « ça doit agir de suite ») : en dernier recours, l'élément qui touche presque le héros
-// (à moins de 1,5 case, même de côté ou en diagonale), plutôt qu'un appui qui ne fait rien.
+// (à moins de 1,5 case, de côté ou en diagonale, jamais dans le dos), plutôt qu'un appui qui ne fait rien.
 function nearTile(S, ok) {
-  const px = S.x, py = S.y - .2; let best = null;
+  const [dx, dy] = DIRS[S.dir || 0], px = S.x, py = S.y - .2; let best = null;
   for (let y = Math.floor(py) - 2; y <= Math.floor(py) + 2; y++) for (let x = Math.floor(px) - 2; x <= Math.floor(px) + 2; x++) {
-    const d = Math.hypot(x + .5 - px, y + .5 - py); if (d <= 1.5 && ok(x, y) && (!best || d < best.d)) best = { tx: x, ty: y, d };
+    const d = Math.hypot(x + .5 - px, y + .5 - py); if (d <= 1.5 && (x + .5 - px) * dx + (y + .5 - py) * dy > -.1 && ok(x, y) && (!best || d < best.d)) best = { tx: x, ty: y, d };
   }
   return best;
 }
