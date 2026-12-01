@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.77** — 2026-12-01 07:41 — Simulation : nouvelles règles de la carrière
 - **0.3.76** — 2026-12-01 07:39 — Carrière : 30 %% de cailloux, 5 %% de filons au début, +1 caillou par jour
 - **0.3.75** — 2026-12-01 07:36 — Carrière : escaliers vers le fond de la fosse
 - **0.3.74** — 2026-11-30 22:29 — Carrière : la grotte du fond de la fosse mène à Simplet

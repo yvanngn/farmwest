@@ -66,7 +66,8 @@ const ARBRES_FORET = 60;   // 💡 arbres adultes de la forêt une fois ouverte 
 const SEC_PER_MIN = CFG.MS_PER_MIN / 1000, HIT_S = CFG.HIT_MS / 1000, E1 = energyCost(1);
 const DAY_S = (P.bedtime - CFG.DAY_START) * SEC_PER_MIN, MIN_DAY_S = (CFG.SLEEP_FROM - CFG.DAY_START) * SEC_PER_MIN;
 const woodPerTree = (TREE_KINDS.oak.wood[0] + TREE_KINDS.oak.wood[1]) / 2, woodPerStump = (STUMP_WOOD[0] + STUMP_WOOD[1]) / 2;
-const Q = NATURE.carriere, BOULDERS = 92;
+// 01/12 : zone de la carrière = haut + bas (933 + 257 cases libres) : au début 30 % de cailloux et 5 % de filons, puis +1 caillou par jour et 10 % de chances d'un filon
+const QFREE = 933 + 257, Q = { rocks: Math.round(QFREE * NATURE.carriere.cover), rocksDay: NATURE.carriere.rocksDay, veins: Math.round(QFREE * NATURE.carriere.veinCover), veinP: NATURE.carriere.veinP, max: QFREE }, BOULDERS = 92;
 const levelOf = xp => { let l = 0; for (let i = 1; i < LEVELS.length; i++) if (xp >= LEVELS[i]) l = i; return Math.min(l, MAX_LEVEL); };
 const seedPrice = ITEMS.wheat_seed.buy, W = CROPS.wheat;
 const farmTrees = Object.values(genObjects(SEED)).filter(o => o.t === 'tree').length;
@@ -200,12 +201,12 @@ function simulateDay() {
   days.push({ day: S.day, money: Math.round(S.money), wood: Math.round(S.wood), stone: Math.round(S.stone), lvl: levelOf(S.xp), xp: S.xp, mining: skill('mining'), wood_: skill('wood'), field: S.field, stock: Math.round(stockN()), energy: Math.round(100 - e), time: Math.round(S.today / 6) / 10, ended, limits: Object.keys(why).filter(k => k !== 'fini').join(', ') });
   // --- la nuit : repousses, carrière, saison ---
   S.regrow = S.regrow.filter(r => { if (r.day <= S.day + 1) { S[r.pool]++; return false; } return true; });
-  S.rocks = Math.min(Q.rocks, S.rocks + Q.rocksDay);
-  if (S.veins.length < Q.veins && rnd() < Q.veinP) S.veins.push(pickVein(rnd()));
+  S.rocks = Math.min(Q.max, S.rocks + Q.rocksDay);
+  if (rnd() < Q.veinP) S.veins.push(pickVein(rnd()));
   if (S.day % CFG.MONTH_DAYS === 0) { S.trees = farmTrees; S.regrow = S.regrow.filter(r => r.pool !== 'trees'); }
   S.day++;
 }
-for (let i = 0; i < Q.veins; i++) if (rnd() < Q.veinP) S.veins.push(pickVein(rnd()));
+for (let i = 0; i < Q.veins; i++) S.veins.push(pickVein(rnd()));
 for (let d = 0; d < DAYS; d++) simulateDay();
 
 // ---------- Résumé ----------
@@ -218,7 +219,7 @@ L.push(`# Simulation de Farmwest`, '', `Générée par \`node tools/simulate.mjs
   `les valeurs viennent du jeu lui-même : changer un réglage puis relancer la simulation suffit.`, '',
   '## Hypothèses du joueur-type', '', ...Object.entries(P).map(([k, v]) => `- \`${k}\` = ${v}`), `- forêt : ${ARBRES_FORET} arbres adultes une fois ouverte (💡 estimation)`,
   `- Une journée jouée = ${Math.round(DAY_S / 6) / 10} min réelles au plus (6 h → ${P.bedtime / 60} h), ${Math.round(MIN_DAY_S / 6) / 10} min au moins (on ne dort pas avant 18 h). Énergie : 100 par jour.`,
-  `- Ferme : ${farmTrees} arbres. Carrière : ${Q.rocks} cailloux (+${Q.rocksDay}/jour), ${Q.veins} filons au plus, ${BOULDERS} gros cailloux de bordure. Étal : ${STAND_CAP} objets à la fois.`, '',
+  `- Ferme : ${farmTrees} arbres. Carrière : ${Q.rocks} cailloux (+${Q.rocksDay}/jour), ${Q.veins} filons au départ (+10 % de chances par jour), ${BOULDERS} gros cailloux de bordure. Étal : ${STAND_CAP} objets à la fois.`, '',
   '## Étapes', '', '| Jour | Temps de jeu cumulé | Étape | Niveau | Argent |', '|---|---|---|---|---|',
   ...log.map(m => `| ${m.day} | ${Math.floor(m.t / 60)} h ${String(m.t % 60).padStart(2, '0')} | ${m.id} | ${m.lvl} | ${fmt(m.money)} $ |`), '');
 const stuck = GOALS.filter(G => !S.done[G.id]); if (stuck.length) L.push(`**Pas atteint en ${DAYS} jours :** ${stuck.map(G => G.n).join(' ; ')}.`, '');
