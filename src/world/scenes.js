@@ -263,7 +263,8 @@ const TOWN_B0 = {
 };
 export const TOWN_B = Object.fromEntries(Object.entries(TOWN_B0).map(([k, b]) => [k, { ...b, x: tX(b.x), y: tY(b.y) }]));
 // 01/12 : la banque (B) et la poste (N), sur la rue des commerces, de part et d'autre de l'avenue (coordonnées finales)
-TOWN_B.B = { x: 32, y: 22, w: 4, h: 3 }; TOWN_B.N = { x: 43, y: 22, w: 4, h: 3 };
+TOWN_B.B = { x: 32, y: 22, w: 4, h: 3 }; TOWN_B.N = { x: 34, y: 3, w: 4, h: 3 };   // la poste au nord (avant : contre l'animalerie)
+TOWN_B.K = { x: 57, y: 48, w: 4, h: 3 };   // la prison, isolée au sud-est
 export const TOWN_LAMPS = [[10, 8], [23, 8], [8, 12], [23, 12], [10, 25], [24, 25]].map(([x, y]) => [tX(x), tY(y)]);
 export const TOWN_W = tX(34), TOWN_H = tY(32);
 export const TOWN_STREET = [tY(10), tY(12) - 1], TOWN_SHOPS_ROW = [tY(24), tY(25) - 1], TOWN_AVENUE = [tX(20), tX(22) - 1], TOWN_PLAZA = [tX(12), tY(5), tX(22) - 1, tY(10) - 1];
@@ -279,7 +280,7 @@ function buildTown() {
   pave(18, 29, 19, 29);   // trottoir du restaurant jusqu'à l'avenue
   pave(22, 29, 23, 29);   // 25/11 : trottoir du cabinet vétérinaire jusqu'à l'avenue
   pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue jusqu'à la sortie sud (pont → station balnéaire) ; la villa du Maire est effacée (il vit au ranch)
-  for (const k of 'MUJAOVZRYEPIBN') { const b = TOWN_B[k]; pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }
+  for (const k of 'MUJAOVZRYEPIBNK') { const b = TOWN_B[k]; pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }
   { const b = TOWN_B.I; pave0(b.x + 1, b.y + b.h, b.x + 2, TOWN_SHOPS_ROW[0] + 9); }   // 27/11 : allée de la bibliothèque jusqu'à la rue   // trottoir devant chaque porte
   pave(6, 5, 6, 9); pave(26, 5, 26, 9);   // halle et magasin → grande rue
   pave(7, 12, 7, 16); pave(30, 12, 30, 16); pave(4, 17, 4, 19); pave(28, 17, 28, 19); pave(15, 12, 15, 19);   // ruelles
@@ -297,6 +298,10 @@ const SHOP_OF_LETTERS = { G: 1, M: 1, U: 1, I: 1, E: 1, J: 1, A: 1, O: 1, V: 1, 
   for (const [x, y] of [[31, 28], [36, 28], [31, 33], [36, 33], [33, 31], [44, 27], [50, 28], [46, 26]]) if (m[y][x] === 'g') put('T', x, y);
   for (const [x, y] of [[32, 28], [35, 28], [32, 33], [35, 33], [34, 30], [34, 32], [45, 27], [49, 28], [47, 26], [43, 28]]) if (m[y][x] === 'g') put('f', x, y);
   pave0(33, 26, 34, 27);   // allée du square
+  pave0(36, 6, 36, 8);   // 01/12 : de la poste à la place
+  pave0(42, 51, 56, 51);   // 01/12 : chemin du sud jusqu'à la prison
+  for (const [x, y] of [[20, 4], [31, 4], [41, 5], [44, 7], [18, 3], [45, 3]]) if (m[y][x] === 'g') put('T', x, y);   // 01/12 : le nord du centre-ville, moins vide
+  for (const [x, y] of [[21, 5], [32, 6], [40, 6], [43, 4], [19, 5], [46, 6], [30, 3]]) if (m[y][x] === 'g') put('f', x, y);
   // Farmwest (7b) : le centre-ville sur son plateau — falaise en terrasses au nord (^), rivière à l'est et au sud (w), ponts en bois (=)
   for (let x = 0; x < W; x++) { m[0][x] = '^'; m[1][x] = '^'; }
   for (let y = 2; y < H; y++) m[y][W - 2] = y === TOWN_STREET[0] ? '=' : 'w';
