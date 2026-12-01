@@ -6,12 +6,12 @@ export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', '
   'filon_cuivre', 'filon_etain', 'filon_argent', 'filon_fer', 'filon_or', 'filon_or2', 'filon_cobalt', 'filon_zinc', 'filon_nickel', 'saloon', 'fontaine',
   'diligence_gauche', 'diligence_face', 'diligence_dos', 'roue', 'diligence_caisse', 'diligence_trot',
   'train_sud', 'train_nord', 'train_est', 'train_ouest',
-  'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_boulangerie', 'bat_boucherie', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
+  'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_boulangerie', 'bat_boucherie', 'bat_bibliotheque', 'bat_restaurant', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
 // 30/11 : bâtiments de la planche posés sur les emplacements de la ville (slot du plan, nom affiché sur la façade, sprite)
 export const TOWN_BAT = {
   E: { sign: null, sprite: 'bat_sherif', px: 4 }, J: { sign: null, sprite: 'bat_atelier', px: 4 }, G: { sign: null, sprite: 'bat_forge', px: 4 }   /* 01/12 : nouveaux dessins de face avec le nom déjà dans l'image : pas de plaque */,
-  A: { sign: 'ANIMALERIE', sprite: 'bat_grange' }, I: { sign: 'BIBLIOTHÈQUE', sprite: 'bat_bureau' }, O: { sign: null, sprite: 'bat_boulangerie', px: 4 },
-  V: { sign: null, sprite: 'bat_boucherie', px: 4 }, Y: { sign: 'RESTAURANT', sprite: 'bat_boutique' }, U: { sign: null, sprite: 'bat_magasin', px: 4 }
+  A: { sign: 'ANIMALERIE', sprite: 'bat_grange' }, I: { sign: null, sprite: 'bat_bibliotheque', px: 4 }, O: { sign: null, sprite: 'bat_boulangerie', px: 4 },
+  V: { sign: null, sprite: 'bat_boucherie', px: 4 }, Y: { sign: null, sprite: 'bat_restaurant', px: 4 }, U: { sign: null, sprite: 'bat_magasin', px: 4 }
 };
 export const BAT_W = 35;   // 30/11 (soir) : largeur affichée d'un bâtiment = BAT_W px par tuile de largeur du plan (était 28 : trop petits)
 // 01/12 : largeur affichée d'un bâtiment (px du jeu) : les dessins de face (px: 4) gardent tous la même échelle (1 px du jeu = 4 px de l'image) ; les autres tiennent dans BAT_W par tuile
