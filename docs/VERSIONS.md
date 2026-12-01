@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.90** — 2026-12-01 15:26 — Plaque du saloon : Baloon
 - **0.3.89** — 2026-12-01 15:18 — Saloon et halle du marché redessinés
 - **0.3.88** — 2026-12-01 15:08 — Animalerie et poissonnerie redessinées
 - **0.3.87** — 2026-12-01 13:50 — Forge enterable, bâtiments redessinés rechargés, buisson devant la bibliothèque

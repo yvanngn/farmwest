@@ -4,6 +4,7 @@ import { signBoard } from './pixfont.js';
 import { STOPS } from '../systems/coach.js';
 import { FOUR_POS } from '../systems/forge.js';
 import { drawDecor, drawDecorPart, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY, TOWN_BAT, batSprite, BAT_W, batWidth } from './decors.js';
+import { SALOON_NAME } from '../systems/saloon.js';
 import { folkSprite, CAST, drawFolk } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
@@ -804,7 +805,7 @@ let swing = null;
       R(4, -20, 8, 7, '#4a2a1e'); R(5, -21, 6, 2, '#2a1810');   // cheminée
     } });
     if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => { const cx = (b.x + b.w / 2) * T, by = (b.y + b.h) * T + 7; drawDecor(ctx, n, cx, by, batWidth(k, b)); if (TOWN_BAT[k].sign) drawPlaque(ctx, cx, by - 3, TOWN_BAT[k].sign); } }); } }   // 30/11 : bâtiments de la planche ; 01/12 : leur nom sur une plaque devant la porte
-    if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 135), drawPlaque(ctx, (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 4, 'SALOON')) });   // lot 32 : le saloon ; 25/11 : refait (Gemini), le nom « BALOON » est dans l'image
+    if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 135), drawPlaque(ctx, (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 4, SALOON_NAME)) });   // lot 32 : le saloon ; 25/11 : refait (Gemini), le nom « BALOON » est dans l'image
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
     // 25/11 : arbres coupables du centre-ville et du ranch, palmiers de la plage (souche quand ils sont coupés)
     for (const k of zoneTrees(scene)) { const [tx, ty] = k.split(',').map(Number), px = tx * T, py = ty * T;
