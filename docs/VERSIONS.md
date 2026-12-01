@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.112** — 2026-12-01 21:09 — Test du menu : quêtes retirées
 - **0.3.111** — 2026-12-01 21:08 — Gérald redessiné, quêtes derrière le bouton ❗, joystick repris par un nouveau doigt
 - **0.3.110** — 2026-12-01 21:04 — Test de la course adapté
 - **0.3.109** — 2026-12-01 21:02 — Chenil redessiné, mairie rangée, action maintenue corrigée

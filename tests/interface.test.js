@@ -9,7 +9,8 @@ test('26/11 : menu en 4 rubriques — rien de perdu (tous les anciens onglets et
   const all = GROUPS.flatMap(G => G.items.map(i => i[0]));
   // 27/11 (nuit, demande de l'utilisateur) : « Sac » quitte le menu (il est dans le bouton 🎒)
   assert.ok(!all.includes('sac'));
-  for (const k of ['equip', 'recettes', 'forge', 'metiers', 'quests', 'journal', 'social', 'histoire', 'poissons', 'joueurs', 'carte', 'textes', 'reglages']) assert.ok(all.includes(k), k);
+  assert.ok(!all.includes('quests'), '01/12 : les quêtes ne sont plus dans le menu (bouton ❗ seulement)');
+  for (const k of ['equip', 'recettes', 'forge', 'metiers', 'journal', 'social', 'histoire', 'poissons', 'joueurs', 'carte', 'textes', 'reglages']) assert.ok(all.includes(k), k);
   assert.equal(new Set(all).size, all.length, 'pas de doublon'); assert.deepEqual(GROUPS.map(G => G.id), ['sac', 'fab', 'carnet', 'partie']);
   assert.equal(groupOf('histoire'), 'carnet'); assert.equal(groupOf('forge'), 'fab');
   const S = { game: { mode: 'solo' }, pxp: 0, inv: {}, tools: {} };
