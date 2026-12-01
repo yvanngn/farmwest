@@ -16,7 +16,7 @@ Fichiers concernés : `src/systems/stand.js`, `src/systems/etal.js`, `src/ui/boa
 
 ## Lot 1 — Suzie messagère et pigeons ☐
 - Suzie reste à l'étal de 7 h à 19 h (elle y vient et en repart à pied, déjà fait). Son rôle est expliqué dans sa discussion (sujet « Les pigeons »).
-- Un pigeonnier à côté de l'étal (décor ; prompt Gemini à donner). Quand un lot est vendu, un pigeon s'envole de l'étal (fx hors de `S`).
+- Un pigeonnier à côté de l'étal (décor `pigeonnier`) et le pigeon en vol (`pigeon`, 4 images) ; fanions du jour de marché (`fanions`, lot 7) : images demandées le 01/12. Quand un lot est vendu, un pigeon s'envole de l'étal (fx hors de `S`).
 - Le délai de vente actuel devient « le temps du vol » : même logique, mise en scène nouvelle.
 - Franck : inchangé, il apporte l'argent la nuit ; l'écran du matin montre le résumé.
 
@@ -37,11 +37,11 @@ Fichiers concernés : `src/systems/stand.js`, `src/systems/etal.js`, `src/ui/boa
 ## Lot 5 — Réputation de l'étal ☐
 - Réputation de l'étal = un niveau (XP gagnée par vente, bonus si demande remplie, malus léger si les lots restent invendus parce que trop chers).
 - Emplacements : 5 au départ, +1 par niveau, **plafond 15**. Les niveaux débloquent aussi des clients plus généreux (💡 +2 % par niveau).
-- ❓ Affichage du niveau : dans l'étal seulement, ou aussi dans le menu ?
+- ✅ Le niveau de réputation s'affiche **dans le menu seulement**.
 
 ## Lot 6 — Enchères rapides ☐
 - De temps en temps (💡 1 fois tous les 2 ou 3 jours), un lot rare ou de qualité déclenche une enchère : 2 ou 3 habitants intéressés (selon leurs goûts) surenchérissent pendant 💡 1 minute de jeu, avec des bulles et un compte à rebours à l'étal. Le meilleur prix l'emporte ; l'argent arrive la nuit, comme le reste.
-- ❓ Le joueur peut-il refuser l'offre finale ?
+- ✅ Le joueur peut refuser l'offre finale (le lot reste à l'étal).
 
 ## Lot 7 — Jour de marché ☐
 - Un jour par semaine 💡 (samedi) : plus de demandes, pigeons plus rapides, petits fanions sur la place. Annoncé sur le calendrier et dans le courrier.
