@@ -45,10 +45,13 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
   }
 
   // suivi par les événements tactiles après un pointercancel ; et on empêche le navigateur de prendre le geste pour un défilement
+  // 01/12 : le doigt du joystick est suivi par son identifiant (avant : « un doigt dans la moitié gauche de l'écran » → le joystick revenait au centre dès que le pouce dérivait au-delà du milieu, ou qu'un autre doigt, ex. ✋, se levait)
+  let joyTouch = null;
+  for (const el of [zone, stick]) el.addEventListener('touchstart', e => { joyTouch = e.changedTouches[0].identifier; }, { passive: true });
   const nearest = list => { let b = null, d = 1e9; for (const t of list) { const k = Math.hypot(t.clientX - cx, t.clientY - cy); if (k < d) { d = k; b = t; } } return b; };
   for (const el of [zone, stick]) el.addEventListener('touchmove', e => { if (id !== null) e.preventDefault(); }, { passive: false });
-  addEventListener('touchmove', e => { if (id !== TOUCH) return; const t = nearest(e.touches); if (t) move(t); }, { passive: true });
-  const touchEnd = e => { if (id !== TOUCH) return; if (![...e.touches].some(t => t.clientX < innerWidth / 2)) { id = null; input.keys.ax = input.keys.ay = 0; rest(); } };
+  addEventListener('touchmove', e => { if (id !== TOUCH) return; const t = [...e.touches].find(t => t.identifier === joyTouch) || nearest(e.touches); if (t) move(t); }, { passive: true });
+  const touchEnd = e => { if (id !== TOUCH) return; if (![...e.touches].some(t => t.identifier === joyTouch)) { id = null; input.keys.ax = input.keys.ay = 0; rest(); } };
   addEventListener('touchend', touchEnd); addEventListener('touchcancel', touchEnd);
 
   const press = (el, fn) => el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('presse'); fn(); setTimeout(() => el.classList.remove('presse'), 120); });

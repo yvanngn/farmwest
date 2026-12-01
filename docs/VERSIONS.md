@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.115** — 2026-12-01 21:15 — Joystick : doigt suivi par identifiant
 - **0.3.114** — 2026-12-01 21:13 — Tests du sommeil adaptés
 - **0.3.113** — 2026-12-01 21:12 — Dormir possible à toute heure
 - **0.3.112** — 2026-12-01 21:09 — Test du menu : quêtes retirées
