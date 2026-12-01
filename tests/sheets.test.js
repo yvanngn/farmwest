@@ -5,7 +5,7 @@ import * as N from '../src/data/npcs.js';
 import { RAOUL_LOOK } from '../src/data/raoul.js';
 
 test('20/11 : chaque planche demandée existe, et sheets.js ne garde que les planches utilisées', () => {
-  const used = new Set(['esprit2']);   // le fantôme (renderer.js, 21/11 : planche générée par l'utilisateur)
+  const used = new Set(['esprit2', 'cocher_v3']);   // le fantôme (renderer.js, 21/11 : planche générée par l'utilisateur) ; 01/12 : le cocher (COCHER_LOOK, renderer.js)
   for (const n of Object.values(N)) if (n && n.look && n.look.planche) { assert.ok(SHEETS[n.look.planche], `${n.name} : planche ${n.look.planche} absente`); used.add(n.look.planche); }
   assert.ok(SHEETS[RAOUL_LOOK.planche], 'Raoul : planche absente'); used.add(RAOUL_LOOK.planche);   // 27/11 : Raoul (src/data/raoul.js, pas dans NPCS)
   for (const k of Object.keys(SHEETS)) assert.ok(used.has(k) || k.startsWith('hero_'), `planche inutilisée dans sheets.js : ${k}`);
