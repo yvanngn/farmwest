@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.83** — 2026-12-01 12:53 — Ville : shérif et magasin général redessinés de face
 - **0.3.82** — 2026-12-01 12:44 — Ville : boulangerie et boucherie redessinées de face
 - **0.3.81** — 2026-12-01 12:37 — Ville : charpentier et forge redessinés de face
 - **0.3.80** — 2026-12-01 08:52 — Ville : noms sur les bâtiments, animalerie en grange, poissonnerie décalée
