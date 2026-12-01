@@ -21,7 +21,7 @@ export function pitchTent(g, x, y) {
   if (!canPitch(S, x, y)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⛺ Pose ta tente sur l’herbe, juste à côté de la cabane.'); return false; }
   add(g, 'tent', -1); S.tent = { x, y };
   if (S.sel === 'tent') S.sel = 'hand';
-  g.bus.emit('sfx', 'collect'); g.bus.emit('toast', '⛺ Tente montée ! Tu pourras y dormir à partir de 18h.');
+  g.bus.emit('sfx', 'collect'); g.bus.emit('toast', '⛺ Tente montée ! Tu pourras y dormir quand tu veux.');
   return true;
 }
 export const tentAt = (S, x, y) => !!(S.tent && (S.scene || 'farm') === 'farm' && S.tent.x === x && S.tent.y === y);
@@ -37,7 +37,6 @@ export function foldTent(g) {
 // Dormir sous la tente : nouvelle journée, mais seulement 50 % d'énergie.
 export function sleepTent(g) {
   const S = g.S;
-  if (S.minute < CFG.SLEEP_FROM) { g.bus.emit('toast', 'Trop tôt pour dormir (attends 18h)'); return false; }
   if (feteDue(S)) { g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: FETE.sleep }); return false; }   // 22/11 : d'abord se présenter au Maire
   const t = S.tent, from = S.energy;
   newDay(g, true);

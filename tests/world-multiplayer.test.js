@@ -89,3 +89,9 @@ test('26/11 : courir — bouton d’action maintenu en marchant (ou Maj) : plus 
   assert.match(c, /if \(walking\(\)\) \{ g\.running = true; rep = setInterval/); assert.match(c, /else \{ g\.running = false; onAct\(false\); \}/);   // 01/12 : appui en marchant = on court ; à l'arrêt, le bouton maintenu frappe
   assert.match(c, /g\.running = false/);
 });
+
+test('01/12 : on peut dormir à toute heure (plus d’attente jusqu’à 18 h, lit et tente)', async () => {
+  const fs = await import('node:fs'), rd = f => fs.readFileSync(new URL('../src/systems/' + f, import.meta.url), 'utf8');
+  assert.ok(!/Trop tôt pour dormir/.test(rd('time.js')) && !/Trop tôt pour dormir/.test(rd('camp.js')));
+  assert.ok(!/minute < CFG\.SLEEP_FROM\) \{ g\.bus\.emit\('toast', 'Trop tôt/.test(rd('time.js')));
+});
