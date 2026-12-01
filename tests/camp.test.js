@@ -26,7 +26,7 @@ test('dormir sous la tente : nouvelle journée, 100 % d’énergie ; on peut la 
   assert.equal(act(g, 8, 7), 'tent');
   said[0].onChoose(0);
   assert.equal(S.day, 2); assert.equal(S.energy, Math.round(S.maxE * TENT_ENERGY)); assert.equal(S.money, 100, 'pas d’amende');
-  S.minute = 600; assert.equal(sleepTent(g), false, 'trop tôt');
+  S.minute = 600;   // 01/12 : on peut dormir à toute heure (plus de « trop tôt »)
   assert.equal(foldTent(g), true); assert.equal(S.tent, null); assert.equal(S.inv.tent, 1);
 });
 

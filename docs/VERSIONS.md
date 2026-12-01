@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.3.114** — 2026-12-01 21:13 — Tests du sommeil adaptés
 - **0.3.113** — 2026-12-01 21:12 — Dormir possible à toute heure
 - **0.3.112** — 2026-12-01 21:09 — Test du menu : quêtes retirées
 - **0.3.111** — 2026-12-01 21:08 — Gérald redessiné, quêtes derrière le bouton ❗, joystick repris par un nouveau doigt

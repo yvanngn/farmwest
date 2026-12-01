@@ -20,9 +20,9 @@ test('pas couché à 1h : nouvelle journée à l’infirmerie, tarif de nuit (20
   assert.match(toasts()[0], /aucune énergie/);
 });
 
-test('dormir seulement après 18h, énergie pleine', () => {
+test('dormir à toute heure (01/12), énergie pleine', () => {
   const { g, S } = makeGame({ state: { energy: 10 } });
-  assert.equal(sleep(g), false);
+  assert.equal(sleep(g), true);   // 01/12 : plus d'attente jusqu'à 18 h
   S.minute = 1100;
   assert.equal(sleep(g), true);
   assert.equal(S.energy, 100);
