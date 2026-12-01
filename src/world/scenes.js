@@ -251,7 +251,7 @@ export const LAYOUTS = {
 export const TOWN_SX = 1.9, TOWN_SY = 1.7;   // 01/12 : centre-ville agrandi (était 1,5 × 1,4) pour espacer les bâtiments, devenus plus grands
 export const tX = v => Math.round(v * TOWN_SX), tY = v => Math.round(v * TOWN_SY);
 const TOWN_B0 = {
-  M: { x: 3, y: 2, w: 7, h: 3 }, Q: { x: 12, y: 4, w: 3, h: 1 }, U: { x: 25, y: 2, w: 4, h: 3 },
+  M: { x: 3, y: 2, w: 7, h: 3 }, U: { x: 25, y: 2, w: 4, h: 3 },
   F: { x: 15, y: 6, w: 3, h: 3 }, J: { x: 3, y: 13, w: 4, h: 3 }, A: { x: 27, y: 13, w: 3, h: 3 },
   O: { x: 3, y: 20, w: 4, h: 3 }, V: { x: 13, y: 20, w: 4, h: 3 }, Z: { x: 28.5, y: 20, w: 4, h: 3 },
   R: { x: 9, y: 13, w: 4, h: 3 },   // 16/11 : le bar d'Ed (porte x11)
@@ -699,12 +699,14 @@ for (let lot = 0; lot < 4; lot++) {
 }
 export const NEIGHBOR = { W: 30, H: 22 };
 export const PLACE_BOARD = { x: 11, y: 4, w: 4, h: 2 }, STAND_POS = { x: 17, y: 5, w: 2 };
+export const PLACE_AVIS = { x: 6, y: 5, w: 4, h: 1 };   // 01/12 : le panneau d'affichage (demandes), à gauche du panneau du calendrier, sur la place au sud de la ferme (tuile « % »)
 export const DUMP_POS = { x: 22, y: 13, w: 2 };   // 20/11 : coin d'herbe vide au sud-est de la place, à deux pas de la ferme
 LAYOUTS.place = (() => {
   const W = 26, H = 18, m = grid(W, H, 'g');
   for (let y = 0; y < H; y++) { m[y][12] = '.'; m[y][13] = '.'; } for (let x = 0; x < 14; x++) { m[8][x] = '.'; m[9][x] = '.'; }
   for (let y = 6; y <= 11; y++) for (let x = 8; x <= 17; x++) m[y][x] = '.';   // petite place en terre battue
   for (let y = PLACE_BOARD.y; y < PLACE_BOARD.y + PLACE_BOARD.h; y++) for (let x = PLACE_BOARD.x; x < PLACE_BOARD.x + PLACE_BOARD.w; x++) m[y][x] = '!';   // grand panneau (calendrier)
+  for (let x = PLACE_AVIS.x; x < PLACE_AVIS.x + PLACE_AVIS.w; x++) m[PLACE_AVIS.y][x] = '%';   // 01/12 : panneau d'affichage des demandes
   m[STAND_POS.y][STAND_POS.x] = '$'; m[STAND_POS.y][STAND_POS.x + 1] = '$';   // l'étal
   // 25/11 : plus de décharge (tout se vend à l'étal) ; DUMP_POS reste pour les anciens appels
   for (const [x, y] of [[3, 3], [21, 3], [4, 13], [20, 14], [8, 15], [23, 10]]) m[y][x] = 'T';
@@ -727,7 +729,7 @@ LAYOUTS.port = (() => {
   return m.map(r => r.join(''));
 })();
 
-export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb';   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
+export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb%';   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
 export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 

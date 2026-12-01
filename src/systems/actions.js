@@ -260,7 +260,7 @@ function act0(g, tx, ty) {
     : { choices: ['🕹️ Jouer (2 $)', 'Non merci.'], onChoose: i => { if (i === 0) g.bus.emit('arcade', 'solo'); } }) }); return 'arcade'; }   // 25/11 : borne d'arcade (26/11 : à deux en multi)
   if (sc === 'bar' && tileAt(sc, tx, ty) === 'Q') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🍳 La cuisine d’Ed. « Pas pour l’instant, c’est mon domaine ! » On y entrera plus tard.'); return 'locked'; }   // 23/11
   if (sc === 'bar' && tileAt(sc, tx, ty) === 'J') { const f = g.npcs.franck; if (f && f.scene === 'bar') { talk(g, 'franck'); return 'talk'; } g.bus.emit('toast', '🃏 La table de jeu. Franck y joue souvent, le soir.'); return 'look'; }   // 23/11
-  if (sc === 'place') { const t = tileAt(sc, tx, ty), ui = t === '$' ? 'stand' : t === '!' ? 'calendar' : null; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } }   // 19/11 : la place du panneau
+  if (sc === 'place') { const t = tileAt(sc, tx, ty), ui = t === '$' ? 'stand' : t === '!' ? 'calendar' : t === '%' ? 'board' : null; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } }   // 19/11 : la place du panneau
   if (sc === 'gare' && tileAt(sc, tx, ty) === 'G') { enterScene(g, 'shop_gare', SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 01/12 : on entre dans la gare
   if (sc === 'shop_gare' && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) { g.bus.emit('sfx', 'ui'); return useStop(g, enterScene); }   // 01/12 : le cocher au guichet
   if (sc === 'town') { const t = tileAt(sc, tx, ty), shop = SHOP_OF[t];

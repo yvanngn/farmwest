@@ -170,7 +170,7 @@ import { BIG_ROCK } from '../world/scenes.js';
 import { drawBeachLoot } from './plageloot.js';
 import { ROCK_HITS } from '../systems/bigrock.js';
 import { TOWN_B as TOWN_B2 } from '../world/scenes.js';
-import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
+import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS, PLACE_AVIS } from '../world/scenes.js';
 import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
 import { raoulHere } from '../systems/raoul.js';
@@ -808,7 +808,7 @@ let swing = null;
       R(4, -20, 8, 7, '#4a2a1e'); R(5, -21, 6, 2, '#2a1810');   // cheminée
     } });
     if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n && (!TOWN_BAT[k].when || TOWN_BAT[k].when(S))) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => { const cx = (b.x + b.w / 2) * T, by = (b.y + b.h) * T + 7; drawDecor(ctx, n, cx, by, batWidth(k, b)); if (TOWN_BAT[k].sign) { const sy = TOWN_BAT[k].sy; drawPlaque(ctx, cx, sy ? by - Math.round((decorH(n, batWidth(k, b)) || 0) * sy) - 5 : by - 3, TOWN_BAT[k].sign); } } }); } }   // 30/11 : bâtiments de la planche ; 01/12 : leur nom sur une plaque devant la porte
-    if (scene === 'town' && decor('etal_panneau')) { const Q = TOWN_B2.Q; list.push({ z: Q.y + Q.h - .05, d: () => drawDecor(ctx, 'etal_panneau', (Q.x + Q.w / 2) * T, (Q.y + Q.h) * T + 4, 64) }); }   // 01/12 : panneau d'affichage et étal dessinés de face
+    if (scene === 'place' && decor('etal_panneau')) { const Q = PLACE_AVIS; list.push({ z: Q.y + Q.h - .05, d: () => drawDecor(ctx, 'etal_panneau', (Q.x + Q.w / 2) * T, (Q.y + Q.h) * T + 4, 64) }); }   // 01/12 : panneau d'affichage de face, sur la place, à gauche du calendrier
     if (scene === 'town' && decor('saloon')) list.push({ z: TOWN_B2.R.y + TOWN_B2.R.h - .05, d: () => (drawDecor(ctx, 'saloon', (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7, 135), drawPlaque(ctx, (TOWN_B2.R.x + TOWN_B2.R.w / 2) * T, (TOWN_B2.R.y + TOWN_B2.R.h) * T + 7 - Math.round((decorH('saloon', 135) || 0) * .68) - 5, SALOON_NAME)) });   // lot 32 : le saloon ; 25/11 : refait (Gemini), le nom « BALOON » est dans l'image
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
     // 25/11 : arbres coupables du centre-ville et du ranch, palmiers de la plage (souche quand ils sont coupés)

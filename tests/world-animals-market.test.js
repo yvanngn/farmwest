@@ -104,8 +104,8 @@ test('ancienne sauvegarde (commandes du jour) migrée vers le panneau', () => {
 test('village : portail, halle du marché et panneau d’affichage', () => {
   const { g, S } = makeGame({ state: { minute: 600 } });   // 27/11 : comptoirs ouverts de 9 h à 18 h
   const opened = []; g.bus.on('open', w => opened.push(w));
-  S.scene = 'town'; S.x = SC.TOWN_B.Q.x + .5; S.y = SC.TOWN_B.Q.y + 1.5;
-  assert.equal(act(g, SC.TOWN_B.Q.x, SC.TOWN_B.Q.y), 'board');
+  S.scene = 'place'; S.x = SC.PLACE_AVIS.x + .5; S.y = SC.PLACE_AVIS.y + 1.5;   // 01/12 : le panneau d'affichage est sur la place (plus au centre-ville)
+  assert.equal(act(g, SC.PLACE_AVIS.x, SC.PLACE_AVIS.y), 'board'); S.scene = 'town'; S.x = SC.TOWN_B.M.x + .5; S.y = SC.TOWN_B.M.y + 1.5;
   assert.equal(act(g, SC.TOWN_B.M.x, SC.TOWN_B.M.y + 1), 'door', '20/11 : on entre dans la halle'); assert.equal(S.scene, 'shop_market');
   assert.equal(act(g, 4, 3), 'closed', '27/11 : la halle est à Raoul (ses soirs)');
   assert.deepEqual(opened, ['board']);

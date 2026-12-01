@@ -663,7 +663,7 @@ export const MICHOU = {
 };
 export const IVAN = {
   id: 'ivan', name: 'Ivan', title: 'musée', de: 'de lui', color: '#8a7ac8', voice: 'voiceFranck',
-  look: { folk: 'ivan', body: 'h', bottom: 'pant', skin: '#f0d0b0', hair: 0, hairC: '#4a3a2a', shirt: '#5a6a8a', vest: '#3a3a4a', pants: '#3a3a44', shoes: '#2a2220' },
+  look: { planche: 'ivan_v3', folk: 'ivan', body: 'h', bottom: 'pant', skin: '#f0d0b0', hair: 0, hairC: '#4a3a2a', shirt: '#5a6a8a', vest: '#3a3a4a', pants: '#3a3a44', shoes: '#2a2220' },
   home: null, offDuty: 'none',   // au musée de 9 h à 18 h ; le soir à la bibliothèque, il lit (pour voir Mary)
   traits: ['Dit « le sage »', 'Gère le musée', 'Connaît tout, sait beaucoup de choses', 'Aime lire', 'Une vingtaine d’années', 'Amoureux de Mary'],
   taste: { adore: [], aime: ['tisane'], naime: [], deteste: ['slime'] },   // 💡
