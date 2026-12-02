@@ -429,3 +429,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : planche du cheval sellé (`ani_horse`, face / dos / profil, angle du jeu) prête pour monter à cheval (pas encore branchée).
 - 02/12 : maisons de Remy (nom effacé de l'enseigne) et Myst dessinées ; rangée d'arbres retirée devant le toit de Myst (scenes.js).
 - 02/12 : lot 7 (fleurs, équipement, sac à dos, tente ; grille effacée) ; reste 66 objets (dont 40 du musée).
+- 02/12 : maisons d'Ed et de Franck dessinées (Franck : volets fermés dans le sol, version ouverte par-dessus à 3 cœurs, renderer.js).

@@ -577,7 +577,9 @@ let swing = null;
       for (const k in (S.wild && S.wild.rocks) || {}) { const [x, y] = k.split(',').map(Number), o = S.wild.rocks[k]; list.push({ z: y + .9, d: () => drawZRock(ctx, x, y, o) }); }
       for (const s2 of g.shots || []) list.push({ z: s2.y, d: () => { ctx.fillStyle = '#3a2020'; ctx.fillRect(Math.round(s2.x * T) - 2, Math.round(s2.y * T) - 2, 4, 4); ctx.fillStyle = '#e0a060'; ctx.fillRect(Math.round(s2.x * T) - 1, Math.round(s2.y * T) - 1, 2, 2); } });
     }
-    if (scene === 'quartier') { // volets de Franck : fermés tant qu'il n'a pas 3 cœurs
+    if (scene === 'quartier' && decor('maison_franck')) { const r = S.social && S.social.franck, h = QUARTIER.franck;   // 02/12 : maison dessinée ; volets ouverts à 3 cœurs (l'image fermée est dans le sol)
+      if (r && r.points >= 750 && decor('maison_franck_ouvert')) list.push({ z: h.y + 2.95, d: () => drawDecor(ctx, 'maison_franck_ouvert', (h.x + h.w / 2) * T, (h.y + 3) * T + 2, (h.w + 1) * T) }); }
+    else if (scene === 'quartier') { // volets de Franck : fermés tant qu'il n'a pas 3 cœurs
       const r = S.social && S.social.franck, open = r && r.points >= 750, wx = (QUARTIER.franck.x - 25 + 25) * T + 6, wy = QUARTIER.franck.y * T + 12;
       list.push({ z: QUARTIER.franck.y + 2.95, d: () => {
         if (open) { ctx.fillStyle = '#ffd98a'; ctx.fillRect(wx + 2, wy + 2, 10, 8); ctx.fillStyle = '#3e5a7a'; ctx.fillRect(wx - 5, wy, 5, 12); ctx.fillRect(wx + 14, wy, 5, 12); }
