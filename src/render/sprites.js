@@ -790,8 +790,11 @@ function drawAnimalPlanche(c, a, now, def) {
   const v = animalView(a), row = v === 'front' ? 0 : v === 'back' ? 1 : 2, d = row < 2 ? row : (a.f ? 2 : 3);
   const col = a.moving ? Math.floor(now / (a.type === 'rabbit' ? 110 : 150)) % 4 : standCol(S);
   const px = Math.round(a.x * T), py = Math.round(a.y * T);
+  const sit = !a.moving && (a.type === 'dog' || a.type === 'cat') ? 'ani_' + a.type + '_sit_s' : null, si = sit && decor(sit);   // 02/12 : assis à l'arrêt (profil)
+  if (si) { const H = a.type === 'dog' ? 14 : 13; groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2); drawDecor(c, sit, px, py + 6, H * si.naturalWidth / si.naturalHeight, !a.f); }
+  else {
   groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2);
-  drawCell(c, name, img, S, col, row, d, Math.round(px - S.fw / 2), py + 6 - S.fh);
+  drawCell(c, name, img, S, col, row, d, Math.round(px - S.fw / 2), py + 6 - S.fh); }
   if (a.produced && def && def.prod) { bubble(c, px, py - S.fh); c.fillStyle = PROD_COL[def.prod] || '#fff'; c.fillRect(px - 3, py - S.fh - 5, 6, 4); }
   if (a.heart > 0) { const hy = py - S.fh - (1 - a.heart) * 8; c.fillStyle = '#ff5a7a'; c.fillRect(px - 3, hy, 2, 2); c.fillRect(px + 1, hy, 2, 2); c.fillRect(px - 3, hy + 1, 6, 2); c.fillRect(px - 2, hy + 3, 4, 1); c.fillRect(px - 1, hy + 4, 2, 1); }
   return true;

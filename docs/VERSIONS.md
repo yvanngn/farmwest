@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.16** — 2026-12-02 12:52 — Chien et chat assis à l'arrêt
 - **0.4.15** — 2026-12-02 12:33 — Chat et chien en planche animée
 - **0.4.14** — 2026-12-02 12:26 — Cochon et mouton en planche animée
 - **0.4.13** — 2026-12-02 12:15 — Poule et lapin en planche animée
