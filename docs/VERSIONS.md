@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.37** — 2026-12-02 23:22 — Planche du cheval sellé
 - **0.4.36** — 2026-12-02 23:16 — Chevaux du ranch dessinés
 - **0.4.35** — 2026-12-02 23:08 — Objets : cuisine
 - **0.4.34** — 2026-12-02 23:04 — Maisons de Luna et Hailey
