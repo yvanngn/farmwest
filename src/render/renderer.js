@@ -1,4 +1,5 @@
 import { applyHome, homeKey } from '../systems/home.js';
+import { isMarketDay } from '../systems/stand.js';
 import { CHEST_COLORS } from '../systems/chests.js';
 import { signBoard } from './pixfont.js';
 import { STOPS } from '../systems/coach.js';
@@ -808,6 +809,7 @@ let swing = null;
       R(4, -20, 8, 7, '#4a2a1e'); R(5, -21, 6, 2, '#2a1810');   // cheminée
     } });
     if (scene === 'town') for (const k of Object.keys(TOWN_BAT)) { const n = batSprite(k); if (n && (!TOWN_BAT[k].when || TOWN_BAT[k].when(S))) { const b = TOWN_B2[k]; list.push({ z: b.y + b.h - .05, d: () => { const cx = (b.x + b.w / 2) * T, by = (b.y + b.h) * T + 7; drawDecor(ctx, n, cx, by, batWidth(k, b)); if (TOWN_BAT[k].sign) { const sy = TOWN_BAT[k].sy; drawPlaque(ctx, cx, sy ? by - Math.round((decorH(n, batWidth(k, b)) || 0) * sy) - 5 : by - 3, TOWN_BAT[k].sign); } } }); } }   // 30/11 : bâtiments de la planche ; 01/12 : leur nom sur une plaque devant la porte
+    if (scene === 'place' && isMarketDay(g.S) && decor('fanions')) list.push({ z: PLACE_AVIS.y - .2, d: () => drawDecor(ctx, 'fanions', (PLACE_AVIS.x + STAND_POS.x + STAND_POS.w) / 2 * T, (STAND_POS.y + .9) * T, (STAND_POS.x + STAND_POS.w - PLACE_AVIS.x + 1) * T) });   // 02/12 : fanions du jour de marché (samedi), au-dessus du panneau, du calendrier et de l'étal
     if (scene === 'place' && decor('pigeonnier')) { const px = (STAND_POS.x + STAND_POS.w + 1) * T, py = (STAND_POS.y + 1) * T; list.push({ z: STAND_POS.y + .95, d: () => drawDecor(ctx, 'pigeonnier', px, py, 14) }); }   // 02/12 : pigeonnier de Suzie, à droite de l'étal
     if (scene === 'place' && g.pigeons && g.pigeons.length) { const im = decor('pigeon_vol'); g.pigeons = g.pigeons.filter(p => now - p.t < 4000);   // 02/12 : pigeon qui s'envole du pigeonnier avec le lot
       if (im) for (const p of g.pigeons) { const dt = (now - p.t) / 1000, fw = im.naturalWidth / 4, fh = im.naturalHeight, w = 12, h = w * fh / fw, x = (STAND_POS.x + STAND_POS.w + 1) * T + dt * 46, y = (STAND_POS.y + .2) * T - dt * 30 - Math.sin(dt * 9) * 2, f = Math.floor(now / 90) % 4;
