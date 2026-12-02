@@ -288,6 +288,7 @@ export function buildQuartier(season) {
   // Maisons western (17/11) : bardage en planches à clin patinées, poteaux d'angle, volets, véranda couverte sur poteaux,
   // plancher et marches, porte en planches avec fer à cheval, rocking-chair, tonneau, lanterne ; fausse façade pour certaines.
   function westernHome(id, o) {
+    { const h = Q[id], im = decor('maison_' + id); if (im) { const w = (h.w + 1) * T, bot = (h.y + (h.porch ? 4 : 3)) * T + 2; R(h.x * T - 2, bot - 2, h.w * T + 4, 4, 'rgba(30,15,5,.3)'); drawDecor(g, 'maison_' + id, (h.x + h.w / 2) * T, bot, w); return; } }   // 02/12 : maison dessinée (Gemini) quand elle existe
     const h = Q[id], x0 = h.x * T, y0 = h.y * T, w = h.w * T, rows = h.porch ? 4 : 3, bot = y0 + rows * T - (h.porch ? T : 0), top = o.storeys === 2 ? y0 - 2 * T : y0 - 4;
     const W = o.wall, Wd = shade(W, .8), Wl = shade(W, 1.12), TR = o.trim, TRd = shade(TR, .72);
     R(x0 - 2, bot + 4, w + 6, 4, 'rgba(30,15,5,.3)'); R(x0 + w, top + 6, 4, bot - top, 'rgba(30,15,5,.2)');   // ombres portées
