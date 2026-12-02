@@ -784,8 +784,21 @@ export function animalView(a) {
   return Math.abs(dy) > Math.abs(dx) * 1.2 ? (dy > 0 ? 'front' : 'back') : 'side';
 }
 
+// 02/12 (demande de l'utilisateur) : animaux dessinés d'après leur planche (4 × 3 : face, dos, profil gauche ; 5e colonne debout).
+function drawAnimalPlanche(c, a, now, def) {
+  const name = 'ani_' + a.type, S = SHEETS[name], img = S && sheetImage(name); if (!img) return false;
+  const v = animalView(a), row = v === 'front' ? 0 : v === 'back' ? 1 : 2, d = row < 2 ? row : (a.f ? 2 : 3);
+  const col = a.moving ? Math.floor(now / (a.type === 'rabbit' ? 110 : 150)) % 4 : standCol(S);
+  const px = Math.round(a.x * T), py = Math.round(a.y * T);
+  groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2);
+  drawCell(c, name, img, S, col, row, d, Math.round(px - S.fw / 2), py + 6 - S.fh);
+  if (a.produced && def && def.prod) { bubble(c, px, py - S.fh); c.fillStyle = PROD_COL[def.prod] || '#fff'; c.fillRect(px - 3, py - S.fh - 5, 6, 4); }
+  if (a.heart > 0) { const hy = py - S.fh - (1 - a.heart) * 8; c.fillStyle = '#ff5a7a'; c.fillRect(px - 3, hy, 2, 2); c.fillRect(px + 1, hy, 2, 2); c.fillRect(px - 3, hy + 1, 6, 2); c.fillRect(px - 2, hy + 3, 4, 1); c.fillRect(px - 1, hy + 4, 2, 1); }
+  return true;
+}
 const PROD_COL = { egg: '#fdf6e3', wool: '#ffffff', rabbit_wool: '#f6dfe6', truffle: '#6b4a36' };
 export function drawAnimal(c, a, now, def) {
+  if (drawAnimalPlanche(c, a, now, def)) return;   // 02/12 : planche Gemini (ani_<type>) quand elle existe
   if (a.type === 'chicken') return drawChicken(c, a, now);
   const px = Math.round(a.x * T), py = Math.round(a.y * T + (a.moving ? Math.sin(now / (a.type === 'rabbit' ? 60 : 110)) * (a.type === 'rabbit' ? 2 : 1) : 0));
   groundShadow(c, px, py + 5, a.type === 'sheep' ? 7 : 5, 2);

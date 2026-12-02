@@ -29,6 +29,8 @@ PL = [
   dict(name='ivan_v3', path='docs/sprites/ivan-v3.png', H=44, flip=False, backfix={}, pflip=(3,)),   # 01/12 : Ivan, le musée ; profil case 4 tournée vers la droite → retournée ; ivan-v3.png = l'original (ivan-v3.jpg) dont le bras en trop de la case 2 du profil est effacé
   dict(name='mary_v3', path='docs/sprites/mary-v3.png', H=44, flip=False, backfix={}),   # 01/12 : Mary, la bibliothèque ; foulard et pantalon bleus de 4 cases recolorés en rouge / marron (mary-v3.png, original mary-v3.jpg)
   dict(name='mikou_v3', path='docs/sprites/mikou-v3.png', H=44, flip=False, backfix={}),   # 02/12 : Mikou la poissonnière ; tête de la case profil 2 retournée (mikou-v3.png, original mikou-v3.jpg)
+  dict(name='ani_chicken', path='docs/sprites/poule-v3.jpg', H=15, flip=False, backfix={}, pflip=(2, 3)),   # 02/12 : poule (Gemini) ; profil cases 3 et 4 tournées à droite → retournées
+  dict(name='ani_rabbit', path='docs/sprites/lapin-v3.png', H=14, flip=False, backfix={}, pflip=(1, 2, 3)),   # 02/12 : lapin (Gemini, lapin-v3.jpg : 4e ligne en double, cadres et ombres effacés)
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
