@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.9** — 2026-12-02 10:58 — Mécano : pose debout de profil
 - **0.4.8** — 2026-12-02 10:46 — Profil de Raoul
 - **0.4.7** — 2026-12-02 09:12 — Profils de Manu et Raoul
 - **0.4.6** — 2026-12-01 23:31 — Pioche de la mécano (colonne debout)
