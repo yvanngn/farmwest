@@ -402,3 +402,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : Mécano, pose debout de profil : corps retourné à la main dans sheets.js (tête et corps vers la gauche). ⚠️ À refaire si hero2-sheets.py régénère hero_fm_n.
 - 02/12 : **objets lot 4** (12 légumes : radis → poireau) intégrés (objets-lot4.jpg, IMG_ITEMS, ITEMS_REV+1). Reste ≈ 194 objets sans image.
 - 02/12 : **bar d'Ed** (`bat_bar`, TOWN_BAT R) et **fontaine du rond-point** (`bat_fontaine`, TOWN_BAT F) dessinés de face (Gemini) ; DECOR_REV 13.
+- 02/12 : **Mikou : planche** (`mikou_v3`, tête de la case profil 2 retournée). Tous les habitants ont maintenant une planche.

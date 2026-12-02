@@ -646,7 +646,7 @@ export const GERALD = {
 };
 export const MIKOU = {
   id: 'mikou', name: 'Mikou', title: 'poissonnière', de: "d'elle", color: '#6aa8d8', voice: 'voiceLuna',
-  look: { folk: 'mikou', body: 'f', bottom: 'pant', skin: '#f4c8a8', hair: 1, hairC: '#f0d070', shirt: '#6a9ad0', apron: '#e8f0f4', pants: '#3a4a6a', shoes: '#5a3a22', stout: true },
+  look: { planche: 'mikou_v3', folk: 'mikou', body: 'f', bottom: 'pant', skin: '#f4c8a8', hair: 1, hairC: '#f0d070', shirt: '#6a9ad0', apron: '#e8f0f4', pants: '#3a4a6a', shoes: '#5a3a22', stout: true },
   home: null, offDuty: 'none',   // à la poissonnerie de 9 h à 18 h
   traits: ['Poissonnière', 'Grosse blonde qui aime rire', 'Parle fort', 'Très amie avec Suzie', 'Aimerait avoir des enfants', 'Cherche un mari, mais personne en ville n’est à son goût'],
   taste: { adore: ['confiture_baies'], aime: ['bread', 'paquerette'], naime: ['slime'], deteste: [] },   // 💡

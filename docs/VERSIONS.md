@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.12** — 2026-12-02 12:04 — Planche de Mikou
 - **0.4.11** — 2026-12-02 12:00 — Bar d'Ed et fontaine dessinés
 - **0.4.10** — 2026-12-02 11:05 — Objets : lot 4 (légumes)
 - **0.4.9** — 2026-12-02 10:58 — Mécano : pose debout de profil
