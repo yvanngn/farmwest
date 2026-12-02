@@ -428,3 +428,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : chevaux du ranch dessinés (bande `cheval` 6 images : 4 de pas, debout, broute ; robes `cheval_noir` / `cheval_clair` recolorées) ; la diligence garde ses chevaux par code. À venir : face et dos pour monter à cheval.
 - 02/12 : planche du cheval sellé (`ani_horse`, face / dos / profil, angle du jeu) prête pour monter à cheval (pas encore branchée).
 - 02/12 : maisons de Remy (nom effacé de l'enseigne) et Myst dessinées ; rangée d'arbres retirée devant le toit de Myst (scenes.js).
+- 02/12 : lot 7 (fleurs, équipement, sac à dos, tente ; grille effacée) ; reste 66 objets (dont 40 du musée).
