@@ -55,12 +55,13 @@ test('27/11 (lot 4, [6]) : magasin général — bois, pierres, fleurs communes,
 });
 
 test('01/12 : un vendeur entre par la porte de sa boutique à l’ouverture et en sort à la fermeture, il n’apparaît pas d’un coup', async () => {
-  const { placeAtCounter } = await import('../src/systems/counters.js'), { GERALD } = await import('../src/data/npcs.js');
-  const S = { day: 1, season: 0, year: 1, minute: COUNTER_FROM, quests: {} }, at = () => { const c = { ...GERALD }; placeAtCounter(c, S, null); return c; };
+  // 02/12 : Mikou (9 h – 18 h ; le boucher ouvre maintenant de 10 h à 19 h)
+  const { placeAtCounter } = await import('../src/systems/counters.js'), { MIKOU } = await import('../src/data/npcs.js');
+  const S = { day: 1, season: 0, year: 1, minute: COUNTER_FROM, quests: {} }, at = () => { const c = { ...MIKOU }; placeAtCounter(c, S, null); return c; };
   assert.equal(at().scene, 'none', 'pas encore entré'); S.minute = COUNTER_FROM + WALK_MIN * .75; const w = at();
-  assert.equal(w.scene, 'shop_butcher'); assert.equal(w.walking, true, 'il marche vers son comptoir');
+  assert.equal(w.scene, 'shop_fishmonger'); assert.equal(w.walking, true, 'il marche vers son comptoir');
   S.minute = COUNTER_FROM + WALK_MIN + 1; assert.equal(at().walking, false, 'arrivé');
-  S.minute = COUNTER_TO + 1; assert.equal(at().scene, 'shop_butcher', 'il se dirige vers la porte'); S.minute = COUNTER_TO + WALK_MIN + 1; assert.equal(at().scene ?? 'none', 'none', 'sa routine reprend la main');
+  S.minute = COUNTER_TO + 1; assert.equal(at().scene, 'shop_fishmonger', 'il se dirige vers la porte'); S.minute = COUNTER_TO + WALK_MIN + 1; assert.equal(at().scene ?? 'none', 'none', 'sa routine reprend la main');
 });
 
 test('01/12 : Suzie vient de chez elle à l’étal à pied (7 h → 7 h 24) et rentre à pied (19 h → 19 h 24) ; Rouky marche jusqu’à son poste', async () => {
@@ -70,4 +71,12 @@ test('01/12 : Suzie vient de chez elle à l’étal à pied (7 h → 7 h 24) et 
   S.minute = 7 * 60 + E.SUZIE_WALK; assert.equal(E.suzieWalking(S), null); assert.ok(E.suzieAtStand(S), 'arrivée à l’étal');
   S.minute = 19 * 60 + 5; assert.equal(E.suzieWalking(S).in, false); assert.ok(!E.suzieAtStand(S));
   S.quests = { etal: { met: true, day: 9 } }; S.minute = 430; assert.equal(E.suzieWalking(S), null, 'après la présentation : plus à l’étal');
+});
+
+test('02/12 : horaires des boutiques (l’utilisateur) ; boulangerie le dimanche matin ; Luna au guichet de la mairie', async () => {
+  const { counterOpen, hoursOf } = await import('../src/systems/counters.js');
+  assert.deepEqual(hoursOf('bakery'), [420, 1200]); assert.deepEqual(hoursOf('butcher'), [600, 1140]); assert.deepEqual(hoursOf('general'), [540, 1200]);
+  assert.deepEqual(hoursOf('animals'), [660, 1080]); assert.deepEqual(hoursOf('sheriff'), [600, 1080]); assert.deepEqual(hoursOf('mairie'), [600, 960]);
+  const sun = { day: 7, season: 0, year: 1, minute: 600 }; assert.ok(counterOpen(sun, 'bakery'), 'dimanche matin'); assert.ok(!counterOpen({ ...sun, minute: 780 }, 'bakery')); assert.ok(!counterOpen(sun, 'butcher'));
+  const { SHOP_VENDOR } = await import('../src/world/scenes.js'); assert.equal(SHOP_VENDOR.mairie, 'luna');
 });

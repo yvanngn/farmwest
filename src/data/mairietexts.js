@@ -1,7 +1,7 @@
 // 02/12 (patch 0.5.0) : textes de la mairie (registre, permis, salle des fêtes, grands projets). Variables entre accolades.
 export const MAIRIE_TEXTS = {
   titre: '🏛️ La mairie de Farmwest',
-  ferme: 'La mairie est fermée. Elle ouvre de 8 h à 18 h, sauf le dimanche.',
+  ferme: 'La mairie est fermée. Luna tient le guichet de 10 h à 16 h, sauf le dimanche.',
   onglets: { registre: '📜 Registre', permis: '📝 Permis', fetes: '🎉 Fêtes', projets: '🏗️ Grands projets' },
   histoire: 'Farmwest est née autour d’un puits et d’une gare. Les premiers colons ont planté du blé, ouvert le saloon, puis la forge. Chaque ferme qui s’installe écrit une nouvelle page de ce registre.',
   plaque: '🏡 {nom} — arrivé(e) au printemps de l’an {an}',

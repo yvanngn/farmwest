@@ -170,62 +170,62 @@
 149. *(sujet)* Des pauses ? Hm. La nuit parfois, je dors, ça compte ?
 150. *(conversation)* Bonjour ! Pas de bobo, j'espère ?
 151. *(conversation)* Pense à dormir la nuit, hein. C'est important de travailler reposé(e). 🆕
+152. *(etalPose)* Voyons… trois pots de confiture de mûres. Je les pose sur l'étalage de droite.
+153. *(etalPose)* Et le prix… pas trop cher. Comme ça, ils partiront vite.
+154. *(etalVente)* Bonjour Hailey ! Elles sont à combien, tes confitures ? 🆕
+155. *(etalVente)* Huit dollars le pot.
+156. *(etalVente)* Va pour un pot, avant d'ouvrir ma boulangerie. Merci ! 🆕
+157. *(quête « Le premier étal »)* Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Hailey, l'infirmière. 🆕
+158. *(quête « Le premier étal »)* L'étal est à tout le monde : personne ne le tient, chacun y pose ce qu'il veut vendre. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix. 🆕
+159. *(quête « Le premier étal »)* Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.
+160. *(quête « Le premier étal »)* Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun son argent.
+161. *(quête « Le premier étal »)* Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain.
+162. *(quête « Le premier étal »)* Tiens, prends ce morceau de bois et essaie. Moi, je file au dispensaire ! 🆕
 
 ## Igor
 
-152. *(histoire 0 ♥)* Salut. Moi, c'est Igor. Je suis le forgeron du village.
-153. *(histoire 1 ♥)* Avant, j'étais sportif de haut niveau.
-154. *(histoire 2 ♥)* Je m'entraînais pour les Jeux olympiques. Mais je me suis tordu la cheville.
-155. *(histoire 3 ♥)* Depuis mon accident, je me suis mis à la forge. Et j'aime ça.
-156. *(histoire 4 ♥)* Les outils que je fabrique sont de bonnes qualités. Attends de voir l'équipement que je pourrai te faire.
-157. *(sujet (joueur))* Tu fabriques quoi à la forge ?
-158. *(sujet)* Des outils principalement mais je me spécilise en armes.
-159. *(sujet (joueur))* Je peux t'acheter quoi ?
-160. *(sujet)* Des patrons pour que les gens puissrnt fabriquer des choses eux memes. Mais aussi des articles uniques parfois.
-161. *(conversation)* La cheville tient le coup, aujourd’hui. Peut etre que je vais me remettre à courir !
-162. *(conversation)* La forge, c'est un art.
+163. *(histoire 0 ♥)* Salut. Moi, c'est Igor. Je suis le forgeron du village.
+164. *(histoire 1 ♥)* Avant, j'étais sportif de haut niveau.
+165. *(histoire 2 ♥)* Je m'entraînais pour les Jeux olympiques. Mais je me suis tordu la cheville.
+166. *(histoire 3 ♥)* Depuis mon accident, je me suis mis à la forge. Et j'aime ça.
+167. *(histoire 4 ♥)* Les outils que je fabrique sont de bonnes qualités. Attends de voir l'équipement que je pourrai te faire.
+168. *(sujet (joueur))* Tu fabriques quoi à la forge ?
+169. *(sujet)* Des outils principalement mais je me spécilise en armes.
+170. *(sujet (joueur))* Je peux t'acheter quoi ?
+171. *(sujet)* Des patrons pour que les gens puissrnt fabriquer des choses eux memes. Mais aussi des articles uniques parfois.
+172. *(conversation)* La cheville tient le coup, aujourd’hui. Peut etre que je vais me remettre à courir !
+173. *(conversation)* La forge, c'est un art.
 
 ## Ed
 
-163. *(histoire 0 ♥)* Bienvenue au saloon ! Moi c'est Ed.
-164. *(histoire 1 ♥)* Avant, j'étais sur la route toute la sainte journée. Maintenant je ne bouge plus.
-165. *(histoire 2 ♥)* J'en avais un peu marre d'être seul alors j'ai troqué le camion pour ce saloon.
-166. *(sujet (joueur))* Tu as besoin d’aide ?
-167. *(sujet)* Ne t'inquiète pas, ma femme Suzie m'aide parfois.
-168. *(sujet)* Si jamais je me blesse un jour, oui avec plaisir.
-169. *(sujet (joueur))* Tu vis seul ?
-170. *(sujet)* Non, il y a Suzie, ma femme, et notre petite Jade. On habite la grande maison au bout du quartier.
-171. *(sujet (joueur))* Qu’est-ce que tu sers ?
-172. *(sujet)* Limonade, jus de fruits, et du coca pour ceux qui ont besoin d’un coup de fouet ! Bienvenue au saloon Baloon.
-173. *(conversation)* Qu'est-ce que je te sers ?
-174. *(conversation)* Un jour, j'aurai le plus grand saloon de la région.
-175. *(conversation)* J'aimerai que mon saloon soit un lieu de rassemblement paisible.
-176. *(chatAway)* Une journée de repos sans comptoir, ça fait du bien.
-177. *(chatAway)* Tu penses qu'il y a des clients qui attendent devant mon saloon ?
-178. *(chatAway)* Jade a encore dessiné sur les murs… Que vais-je faire d'elle ?
+174. *(histoire 0 ♥)* Bienvenue au saloon ! Moi c'est Ed.
+175. *(histoire 1 ♥)* Avant, j'étais sur la route toute la sainte journée. Maintenant je ne bouge plus.
+176. *(histoire 2 ♥)* J'en avais un peu marre d'être seul alors j'ai troqué le camion pour ce saloon.
+177. *(sujet (joueur))* Tu as besoin d’aide ?
+178. *(sujet)* Ne t'inquiète pas, ma femme Suzie m'aide parfois.
+179. *(sujet)* Si jamais je me blesse un jour, oui avec plaisir.
+180. *(sujet (joueur))* Tu vis seul ?
+181. *(sujet)* Non, il y a Suzie, ma femme, et notre petite Jade. On habite la grande maison au bout du quartier.
+182. *(sujet (joueur))* Qu’est-ce que tu sers ?
+183. *(sujet)* Limonade, jus de fruits, et du coca pour ceux qui ont besoin d’un coup de fouet ! Bienvenue au saloon Baloon.
+184. *(conversation)* Qu'est-ce que je te sers ?
+185. *(conversation)* Un jour, j'aurai le plus grand saloon de la région.
+186. *(conversation)* J'aimerai que mon saloon soit un lieu de rassemblement paisible.
+187. *(chatAway)* Une journée de repos sans comptoir, ça fait du bien.
+188. *(chatAway)* Tu penses qu'il y a des clients qui attendent devant mon saloon ?
+189. *(chatAway)* Jade a encore dessiné sur les murs… Que vais-je faire d'elle ?
 
 ## Suzie
 
-179. *(sujet (joueur))* Les pigeons ? 🆕
-180. *(sujet)* Ce sont mes pigeons voyageurs ! Les gens n'ont pas le temps de passer à l'étal, alors je note ce qu'ils cherchent. 🆕
-181. *(sujet)* Quand un de tes lots trouve preneur, un pigeon le leur porte. Et la nuit, Franck rapporte l'argent. 🆕
-182. *(sujet)* Regarde le panneau d'affichage : j'y épingle les demandes du jour. Ce qui est demandé part plus vite et rapporte plus. 🆕
-183. *(sujet (joueur))* Le prix juste ? 🆕
-184. *(sujet)* Les prix bougent tous les jours. Si tout le monde vend des œufs, les œufs baissent. 🆕
-185. *(sujet)* Je te dirai si ton prix est bon. Et le samedi, c'est jour de marché : il y a du monde ! 🆕
-186. *(conversation)* Bonjour toi ! N'hésite pas à passer au saloon.
-187. *(conversation)* Jade joue en haut. Je pense qu'elle prépare des bêtises.
-188. *(etalPose)* Voyons… trois pots de confiture de mûres. Je les pose sur l'étalage de droite.
-189. *(etalPose)* Et le prix… pas trop cher. Comme ça, ils partiront vite.
-190. *(etalVente)* Bonjour Suzie ! Elles sont à combien, tes confitures ?
-191. *(etalVente)* Huit dollars le pot.
-192. *(etalVente)* Va pour un pot. Merci !
-193. *(quête « Le premier étal »)* Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Suzie.
-194. *(quête « Le premier étal »)* Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.
-195. *(quête « Le premier étal »)* Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.
-196. *(quête « Le premier étal »)* Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun son argent.
-197. *(quête « Le premier étal »)* Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain.
-198. *(quête « Le premier étal »)* Tiens, prends ce morceau de bois et essaie.
+190. *(sujet (joueur))* Les pigeons ? 🆕
+191. *(sujet)* Ce sont mes pigeons voyageurs ! Les gens n'ont pas le temps de passer à l'étal, alors je note ce qu'ils cherchent. 🆕
+192. *(sujet)* Quand un de tes lots trouve preneur, un pigeon le leur porte. Et la nuit, Franck rapporte l'argent. 🆕
+193. *(sujet)* Regarde le panneau d'affichage : j'y épingle les demandes du jour. Ce qui est demandé part plus vite et rapporte plus. 🆕
+194. *(sujet (joueur))* Le prix juste ? 🆕
+195. *(sujet)* Les prix bougent tous les jours. Si tout le monde vend des œufs, les œufs baissent. 🆕
+196. *(sujet)* Je te dirai si ton prix est bon. Et le samedi, c'est jour de marché : il y a du monde ! 🆕
+197. *(conversation)* Bonjour toi ! N'hésite pas à passer au saloon.
+198. *(conversation)* Jade joue en haut. Je pense qu'elle prépare des bêtises.
 
 ## Jade
 
@@ -668,7 +668,7 @@
 461. *(« Le premier champ » : étape)* Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
 462. *(« Le premier champ » : étape)* Le lendemain, récolter tout le champ d’un coup à la faucille
 463. *(principale « Le premier étal » : titre)* Le premier étal
-464. *(« Le premier étal » : étape)* Rencontrer Suzie à l'étal de la place du panneau
+464. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau 🆕
 465. *(« Le premier étal » : étape)* Mettre un objet en vente à l'étal
 466. *(« Le premier étal » : étape)* Attendre que quelqu’un l’achète
 467. *(principale « La cuisine du chef » : titre)* La cuisine du chef

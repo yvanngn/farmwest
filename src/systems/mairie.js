@@ -4,9 +4,8 @@ import { ITEMS } from '../data/items.js';
 import { MAIRIE_TEXTS as TX } from '../data/mairietexts.js';
 import { add, has } from './inventory.js';
 import { catOf, collectionCount } from './collection.js';
-import { weekday } from './time.js';
+import { counterOpen } from './counters.js';
 const fill = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
-export const MAIRIE_HOURS = [8, 18];   // 💡 ouverte de 8 h à 18 h, fermée le dimanche
 export const CONCOURS_CAT = ['recoltes', 'poissons', 'cuisine', 'cueillette'];   // 💡 par saison (printemps, été, automne, hiver)
 export const CONCOURS_PRIZE = 3;   // 💡 prix = 3 × la valeur de l'objet gagnant
 export const PROJETS = [   // 💡 grands projets (récompense en argent ; effets visibles à venir)
@@ -17,7 +16,7 @@ export const PROJETS = [   // 💡 grands projets (récompense en argent ; effet
 ];
 const M = S => (S.mairie ||= { concours: null, rubans: [], projets: {}, faits: [] });
 export const mairie = M;
-export const mairieOpen = S => { const h = Math.floor((S.minute || 0) / 60), wd = weekday(S); return wd !== 6 && h >= MAIRIE_HOURS[0] && h < MAIRIE_HOURS[1]; };
+export const mairieOpen = S => counterOpen(S, 'mairie');   // 02/12 : 10 h – 16 h, fermée le dimanche (Luna au guichet)
 // ── Concours de saison ──
 const key = S => `${S.year}-${S.season}`;
 const hash = t => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 10000) / 10000; };

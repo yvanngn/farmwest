@@ -19,7 +19,7 @@ export const ROUTINES = {
     repos: [[660, 'place'], [1020, 'saloon'], [1200, 'absent']] },
   jojo: { travail: [[480, 'travail'], [720, 'place'], [780, 'travail'], [1200, 'saloon?'], [1290, 'absent']],
     repos: [[540, 'travail'], [900, 'dimanche'], [1140, 'absent']] },
-  luna: { travail: [[360, 'maison'], [420, 'travail'], [960, 'balade'], [1020, 'travail'], [1140, 'maison']],
+  luna: { travail: [[360, 'maison'], [576, 'mairie'], [960, 'balade'], [1020, 'travail'], [1140, 'maison']],   // 02/12 : au guichet de la mairie de 10 h à 16 h (counters.js)
     repos: [[360, 'maison'], [600, 'dimanche'], [960, 'balade'], [1080, 'maison']] },
   // 27/11 (nuit, lot 3) : les commerçants, en dehors des heures de leur comptoir (le comptoir passe avant : counters.js)
   gerald: { travail: [[1080, 'saloon?'], [1230, 'absent']],

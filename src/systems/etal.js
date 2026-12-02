@@ -56,24 +56,24 @@ export function etalSceneTick(g, dt) {
   if (E.step === 'pose') {   // de dos, elle installe ses pots de confiture
     if (E.t < .6) return 'pose';
     E.wait = true; E.jam = 3; g.bus.emit('sfx', 'ui');
-    sayAs(g, SUZIE, SUZIE.etalPose, () => then('client'));
+    sayAs(g, HAILEY, HAILEY.etalPose, () => then('client'));
     return 'pose';
   }
   if (E.step === 'client') {   // Hailey, à côté d'elle, demande le prix
     E.buyer.dir = 3; E.suzieDir = 2; E.wait = true;
-    const lines = SUZIE.etalVente;
-    sayAs(g, HAILEY, [lines[0]], () => sayAs(g, SUZIE, [lines[1]], () => sayAs(g, HAILEY, [lines[2]], () => {
+    const lines = HAILEY.etalVente;
+    sayAs(g, SUZIE, [lines[0]], () => sayAs(g, HAILEY, [lines[1]], () => sayAs(g, SUZIE, [lines[2]], () => {
       E.jam = 2; g.bus.emit('sfx', 'coin');
       then('apres', () => { E.suzieDir = 1; });
     })));
     return 'client';
   }
   if (E.step === 'apres') {   // Suzie commente sa vente
-    E.wait = true; sayAs(g, SUZIE, SUZIE.etalApres, () => then('voit')); return 'apres';
+    E.wait = true; sayAs(g, HAILEY, HAILEY.etalApres, () => then('voit')); return 'apres';
   }
   if (E.step === 'voit') {   // elle nous voit et nous montre comment faire
     E.suzieDir = toward(SUZIE_STAND, S); E.wait = true;
-    sayAs(g, SUZIE, SUZIE.etal, () => then('depart'));
+    sayAs(g, HAILEY, HAILEY.etal, () => then('depart'));
     return 'voit';
   }
   if (E.step === 'depart') {   // 25/11 (l'utilisateur) : Hailey reste là avec son pot (plus de longue sortie), l'étal s'ouvre

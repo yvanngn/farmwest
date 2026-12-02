@@ -203,14 +203,16 @@ export function routineSpot(n, k) {
   if (k === 'balade') { const w = (n.walks || [])[0]; return w ? { scene: w.scene, ...w.at } : routineSpot(n, 'place'); }
   if (k === 'place') return LEISURE_SAT[h % LEISURE_SAT.length];
   if (k === 'dimanche') return LEISURE_SUN[h % LEISURE_SUN.length];
+  if (k === 'mairie') return { scene: 'town', x: TOWN_B.W.x + 2.5, y: TOWN_B.W.y + TOWN_B.W.h + .7 };   // 02/12 : devant la porte de la mairie
   if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length] }; }
   return { scene: 'none' };
 }
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
-  if (n.id === 'suzie') { const sw = suzieWalking(S);   // 01/12 : elle vient de chez elle jusqu'à l'étal (et rentre le soir) à pied, sans apparaître d'un coup
+  if (n.id === 'hailey') { const sw = suzieWalking(S);   // 02/12 : c'est Hailey qui nous apprend l'étal (avant, Suzie)
+      // 01/12 : elle vient de chez elle jusqu'à l'étal (et rentre le soir) à pied, sans apparaître d'un coup
     if (sw) { const st = { scene: 'place', ...SUZIE_STAND }, home = { scene: n.home, ...n.inside }, w = sw.in ? walkBetween(home, st, sw.u) : walkBetween(st, home, sw.u);
       if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } } }
-  if (n.id === 'suzie' && suzieAtStand(S)) { n.scene = 'none'; return; }   // elle nous présente l'étal (dessinée sur la place)
+  if (n.id === 'hailey' && suzieAtStand(S)) { n.scene = 'none'; return; }   // elle nous présente l'étal (dessinée sur la place)
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
   if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);

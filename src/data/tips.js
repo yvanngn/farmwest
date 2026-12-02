@@ -8,7 +8,7 @@ export const TIPS = [
   'Un cadeau par jour et par habitant : regarde dans « Liens » ce que chacun aime.',
   'Le jour de son anniversaire, un habitant apprécie trois fois plus un cadeau qui lui plaît.',
   'En creusant les petits tas de terre avec la pelle, on trouve parfois une pépite d’or.',
-  'Les boutiques ouvrent de 9 h à 18 h, sauf le dimanche. La bibliothèque ouvre de midi à 23 h.',
+  'Chaque boutique a ses horaires (affichés quand elle est fermée) ; presque toutes ferment le dimanche, sauf la boulangerie le matin.',
   'Couche-toi avant 1 h du matin, sinon tu te réveilleras à l’infirmerie.',
   'Ton étal, sur la place du panneau, vend pour toi même quand tu n’es pas là.',
   'Quand il pleut, les habitants se retrouvent au saloon.',

@@ -31,16 +31,21 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 127. *(à la clinique (après un malaise))* Ah, tu te réveilles, le veilleur de nuit t'a ramené(e) chez moi.
 132. *(à la clinique, appelée pendant son jour de repos)* Je suis obligée d'appliquer le tarif max. Désolée.
 151. *(conversation)* Pense à dormir la nuit, hein. C'est important de travailler reposé(e).
+154. *(etalVente)* Bonjour Hailey ! Elles sont à combien, tes confitures ?
+156. *(etalVente)* Va pour un pot, avant d'ouvrir ma boulangerie. Merci !
+157. *(quête « Le premier étal »)* Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Hailey, l'infirmière.
+158. *(quête « Le premier étal »)* L'étal est à tout le monde : personne ne le tient, chacun y pose ce qu'il veut vendre. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.
+162. *(quête « Le premier étal »)* Tiens, prends ce morceau de bois et essaie. Moi, je file au dispensaire !
 
 ## Suzie
 
-179. *(sujet (joueur))* Les pigeons ?
-180. *(sujet)* Ce sont mes pigeons voyageurs ! Les gens n'ont pas le temps de passer à l'étal, alors je note ce qu'ils cherchent.
-181. *(sujet)* Quand un de tes lots trouve preneur, un pigeon le leur porte. Et la nuit, Franck rapporte l'argent.
-182. *(sujet)* Regarde le panneau d'affichage : j'y épingle les demandes du jour. Ce qui est demandé part plus vite et rapporte plus.
-183. *(sujet (joueur))* Le prix juste ?
-184. *(sujet)* Les prix bougent tous les jours. Si tout le monde vend des œufs, les œufs baissent.
-185. *(sujet)* Je te dirai si ton prix est bon. Et le samedi, c'est jour de marché : il y a du monde !
+190. *(sujet (joueur))* Les pigeons ?
+191. *(sujet)* Ce sont mes pigeons voyageurs ! Les gens n'ont pas le temps de passer à l'étal, alors je note ce qu'ils cherchent.
+192. *(sujet)* Quand un de tes lots trouve preneur, un pigeon le leur porte. Et la nuit, Franck rapporte l'argent.
+193. *(sujet)* Regarde le panneau d'affichage : j'y épingle les demandes du jour. Ce qui est demandé part plus vite et rapporte plus.
+194. *(sujet (joueur))* Le prix juste ?
+195. *(sujet)* Les prix bougent tous les jours. Si tout le monde vend des œufs, les œufs baissent.
+196. *(sujet)* Je te dirai si ton prix est bon. Et le samedi, c'est jour de marché : il y a du monde !
 
 ## Harry Fordson
 
@@ -158,6 +163,7 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 
 447. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)
 459. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres)
+464. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau
 479. *(secondaire « L’escalier de la carrière » : titre)* L’escalier de la carrière
 480. *(« L’escalier de la carrière » : étape)* Creuser les 20 marches de l’escalier, du plateau au fond de la carrière du haut (20 coups de pioche par marche)
 481. *(« L’escalier de la carrière » : étape)* Retourner voir Simplet dans la carrière

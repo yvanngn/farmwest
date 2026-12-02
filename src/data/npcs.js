@@ -183,7 +183,19 @@ export const HAILEY = {
   id: 'hailey', name: 'Hailey', de: "d'elle", color: '#7cc8c0', voice: 'voiceLuna',
   look: { planche: 'hailey_v3', folk: 'hailey', body: 'f', bottom: 'pant', skin: '#f3d0b4', hair: 1, curly: true, hairC: '#9a5a2a', shirt: '#f4f0e8', stetho: true, pants: '#3a5a8a', shoes: '#6a3a1e' },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'hailey', inside: { x: 3.5, y: 3.7 },
-  // Routine quotidienne (16/11, 💡 à adapter par l'utilisateur) : elle varie un peu chaque jour (voir docs/CARNET.md).
+
+  // 02/12 (l'utilisateur) : c'est Hailey qui nous apprend l'étal (Suzie reste boulangère et passe lui acheter un pot)
+  etalPose: ["Voyons… trois pots de confiture de mûres. Je les pose sur l'étalage de droite.", "Et le prix… pas trop cher. Comme ça, ils partiront vite."],
+  etalVente: ["Bonjour Hailey ! Elles sont à combien, tes confitures ?", "Huit dollars le pot.", "Va pour un pot, avant d'ouvrir ma boulangerie. Merci !"],
+  etalApres: ["Et d'un !"],
+  etal: [
+    "Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Hailey, l'infirmière.",
+    "L'étal est à tout le monde : personne ne le tient, chacun y pose ce qu'il veut vendre. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.",
+    "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.",
+    "Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun son argent.",
+    "Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain.",
+    "Tiens, prends ce morceau de bois et essaie. Moi, je file au dispensaire !"
+  ],  // Routine quotidienne (16/11, 💡 à adapter par l'utilisateur) : elle varie un peu chaque jour (voir docs/CARNET.md).
   // Lieux nommés, puis la journée : [heure de début, lieu]. Les variantes sont choisies selon le jour.
   places: {
     maison: { scene: 'hailey', x: 3.5, y: 3.7 }, clinique: { scene: 'clinique', x: 10, y: 4.6 },   /* 23/11 : derrière son bureau */
@@ -319,17 +331,6 @@ export const SUZIE = {
   chat: ["Bonjour toi ! N'hésite pas à passer au saloon.", "Jade joue en haut. Je pense qu'elle prépare des bêtises."],
   // 20/11 : quête « Le premier étal » — elle tient l'étal voisin et apprend à vendre
   // 22/11 : scène de l'étal — elle vend un pot à Hailey en commentant, puis nous voit et nous montre comment faire
-  etalPose: ["Voyons… trois pots de confiture de mûres. Je les pose sur l'étalage de droite.", "Et le prix… pas trop cher. Comme ça, ils partiront vite."],
-  etalVente: ["Bonjour Suzie ! Elles sont à combien, tes confitures ?", "Huit dollars le pot.", "Va pour un pot. Merci !"],
-  etalApres: ["Et d'un !"],
-  etal: [
-    "Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Suzie.",
-    "Tu as vu ? C'est simple. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.",
-    "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.",
-    "Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun son argent.",
-    "Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain.",
-    "Tiens, prends ce morceau de bois et essaie."
-  ],
   questions: []
 };
 export const JADE = {

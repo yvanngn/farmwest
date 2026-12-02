@@ -916,7 +916,7 @@ retarget('town', 'plage', 'route_plage', { x: 4.9, y: 1.8 });
 retarget('plage', 'town', 'route_plage', { x: 4.9, y: 42.2 });
 // 20/11 (demande de l'utilisateur) : on entre dans les magasins du centre-ville et on parle au vendeur, derrière son comptoir
 // (personne derrière tant que le personnage n'existe pas). Comptoir (K) : ouvre le magasin.
-export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara', bakery: 'suzie', butcher: 'gerald', fishmonger: 'mikou', general: 'michou', library: 'mary', sheriff: 'jojo' };   // 25/11 : Sara à l'animalerie ; 27/11 (lot 4, [6]) : choix de l'utilisateur
+export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara', bakery: 'suzie', butcher: 'gerald', fishmonger: 'mikou', general: 'michou', library: 'mary', sheriff: 'jojo', mairie: 'luna' };   // 02/12 : Luna tient le guichet de la mairie   // 25/11 : Sara à l'animalerie ; 27/11 (lot 4, [6]) : choix de l'utilisateur
 export const SHOP_OF = { G: 'forge', M: 'market', U: 'general', I: 'library', E: 'sheriff', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 export const SHOP_NAMES = { market: 'La halle du marché', forge: 'La forge d’Igor', general: 'Le magasin général de Michou', library: 'La bibliothèque', sheriff: 'Le bureau du shérif', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
 for (const [ch, ui] of Object.entries(SHOP_OF)) {

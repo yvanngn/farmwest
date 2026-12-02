@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.23** — 2026-12-02 14:50 — Horaires des boutiques, Luna à la mairie, Hailey à l'étal
 - **0.4.22** — 2026-12-02 14:27 — Test : la lettre W est la mairie
 - **0.4.21** — 2026-12-02 14:25 — Patch 0.5.0 : nouveau centre-ville et mairie
 - **0.4.20** — 2026-12-02 14:20 — Vagabond : corps de profil retournés

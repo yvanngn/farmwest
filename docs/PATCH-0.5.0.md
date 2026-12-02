@@ -12,7 +12,7 @@ Règles (comme 0.4.0) : CLAUDE.md, fin du carnet, seulement la section du lot ; 
 - Mettre à jour les portes, les routines et trajets des habitants (routines.js, npcwalk.js), la carte de la région, les tests de position.
 - ❓ Taille visée (ex. 1,5 × la ville actuelle) ? Quels bâtiments doivent rester à côté de quoi (gare, saloon, shérif…) ? La fontaine reste-t-elle au rond-point ou va-t-elle devant la mairie ?
 
-## Lot 2 — Intérieur de la mairie et employé du guichet ☐ (02/12 : en attendant, la mairie ouvre un panneau à onglets ; 8 h – 18 h, fermée le dimanche)
+## Lot 2 — Intérieur de la mairie et employé du guichet ⏸ (02/12 : Luna tient le guichet, 10 h – 16 h ; intérieur en suspens, fin de jeu)
 - Scène intérieure : guichet, registre, tableau des projets, affiches des fêtes.
 - Un employé de mairie (nouveau PNJ, routine 9 h – 17 h, planche Gemini à demander).
 - ❓ Nouveau personnage ou habitant existant ? Nom et caractère ?
@@ -21,7 +21,7 @@ Règles (comme 0.4.0) : CLAUDE.md, fin du carnet, seulement la section du lot ; 
 - Plaques des fermes (nom, date d'arrivée), records de la ville (meilleure vente à l'étal, plus gros poisson, plus belle récolte, collection la plus complète), courte histoire de Farmwest (textes 🆕).
 - Records partagés entre joueurs (serveur) ; en solo, ceux du joueur.
 
-## Lot 4 — Guichet des permis ☐
+## Lot 4 — Guichet des permis ⏸ (02/12 : en suspens, fin de jeu)
 - Les agrandissements payants passent par la mairie : nouvelles parcelles, bâtiments de la ferme, accès à certaines zones. Formulaire, prix, délai de chantier.
 - ❓ Quels déblocages existants passent au guichet (et lesquels restent où ils sont) ?
 
