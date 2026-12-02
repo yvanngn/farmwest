@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.29** — 2026-12-02 22:43 — Fanions remontés
 - **0.4.28** — 2026-12-02 22:38 — Fanions du jour de marché
 - **0.4.27** — 2026-12-02 22:36 — Objets : champignons
 - **0.4.26** — 2026-12-02 22:13 — Objets : lot 5

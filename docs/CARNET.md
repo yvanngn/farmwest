@@ -418,3 +418,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : objets lot 5 (7 légumes + 5 fleurs) intégrés ; reste 182.
 - 02/12 : champignons (8 espèces, objets-champignons.jpg) en trois tailles (_s 62 %, _m 80 %, _l 100 %, posés en bas d'un carré de 64) ; reste 158 objets.
 - 02/12 : fanions (`fanions`) sur la place le samedi (jour de marché), au-dessus du panneau, du calendrier et de l'étal.
+- 02/12 : fanions remontés derrière les panneaux (capture vérifiée).
