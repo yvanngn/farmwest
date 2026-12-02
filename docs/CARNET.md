@@ -420,3 +420,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : fanions (`fanions`) sur la place le samedi (jour de marché), au-dessus du panneau, du calendrier et de l'étal.
 - 02/12 : fanions remontés derrière les panneaux (capture vérifiée).
 - 02/12 : meubles et objets de la maison (16, objets-meubles.jpg) : icônes ; les 10 meubles posés sont dessinés d'après l'image (furniture.js, tapis à plat, les autres à la largeur de leur emprise, posés sur le bas). Reste 142 objets (dont 40 du musée, en attente).
+- 02/12 : poissons (12, objets-poissons.jpg) intégrés ; reste 130 objets (dont 40 du musée).
