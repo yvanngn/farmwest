@@ -404,3 +404,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : **bar d'Ed** (`bat_bar`, TOWN_BAT R) et **fontaine du rond-point** (`bat_fontaine`, TOWN_BAT F) dessinés de face (Gemini) ; DECOR_REV 13.
 - 02/12 : **Mikou : planche** (`mikou_v3`, tête de la case profil 2 retournée). Tous les habitants ont maintenant une planche.
 - 02/12 : **animaux en planche** : poule (`ani_chicken`) et lapin (`ani_rabbit`, 4e ligne en double ignorée, cadres et ombres effacés) ; `drawAnimalPlanche` (sprites.js) : face / dos / profil selon le déplacement, 5e colonne debout à l'arrêt ; le dessin par code reste pour les autres animaux.
+- 02/12 : cochon (`ani_pig`) et mouton (`ani_sheep`, profil 3 et 4 retournés) en planche animée.
