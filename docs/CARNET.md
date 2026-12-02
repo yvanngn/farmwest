@@ -425,3 +425,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : lot 6 (16 ressources, « SUGAR » effacé) ; reste 98 objets (dont 40 du musée).
 - 02/12 : maisons de Luna et Hailey dessinées (maison_luna / maison_hailey, westernHome de town.js : image si elle existe ; textes « Welcome » et pancarte effacés) ; capture du quartier vérifiée.
 - 02/12 : cuisine (16, objets-cuisine.png, étiquette du coca effacée) ; reste 82 objets (dont 40 du musée).
+- 02/12 : chevaux du ranch dessinés (bande `cheval` 6 images : 4 de pas, debout, broute ; robes `cheval_noir` / `cheval_clair` recolorées) ; la diligence garde ses chevaux par code. À venir : face et dos pour monter à cheval.
