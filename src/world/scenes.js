@@ -264,7 +264,7 @@ export const TOWN_B = {
   M: { x: 3, y: 4, w: 7, h: 3 }, O: { x: 13, y: 4, w: 5, h: 3 }, V: { x: 20, y: 4, w: 5, h: 3 }, Z: { x: 28, y: 4, w: 5, h: 3 },
   U: { x: 48, y: 4, w: 5, h: 3 }, A: { x: 56, y: 4, w: 5, h: 3 }, N: { x: 64, y: 4, w: 5, h: 3 },
   // au centre : la mairie et sa fontaine
-  W: { x: 39, y: 18, w: 5, h: 4 }, F: { x: 40, y: 25, w: 4, h: 3 },
+  W: { x: 39, y: 18, w: 5, h: 4 }, F: { x: 40, y: 26, w: 4, h: 3 },   // (4 cases libres devant la porte de la mairie)
   // l'artisanat, en bas à gauche (en quinconce)
   J: { x: 6, y: 22, w: 5, h: 3 }, G: { x: 16, y: 28, w: 5, h: 3 },
   // le shérif et la prison, en bas à droite
@@ -286,7 +286,7 @@ function buildTown() {
   pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue : grande rue → mairie → sortie sud (plage)
   pave0(TOWN_AVENUE[0] - 1, H - 6, TOWN_AVENUE[1] + 1, H - 2);   // (élargie devant la sortie de quatre cases)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x + .5 - R.cx, (y + .5 - R.cy) * 1.15); if (d >= R.r - 1 && d < R.r + 1) m[y][x] = '.'; }   // la promenade ronde
-  pave0(36, 22, 47, 24); pave0(37, 17, 46, 17); pave0(38, 28, 45, 29);   // le parvis de la mairie, autour de la fontaine
+  pave0(36, 22, 47, 25); pave0(37, 17, 46, 17); pave0(38, 29, 45, 30);   // le parvis de la mairie, autour de la fontaine
   pave0(4, TOWN_SHOPS_ROW[0], W - 6, TOWN_SHOPS_ROW[1]);   // rue du bas (artisanat ↔ shérif, par l'avenue)
   pave0(8, 49, 76, 49);   // rue du sud (bâtiments excentrés)
   for (const [k, b] of Object.entries(TOWN_B)) if (k !== 'F' && k !== 'W') pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h);   // trottoir devant chaque porte

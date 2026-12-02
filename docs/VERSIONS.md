@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.43** — 2026-12-03 00:02 — Fontaine reculée devant la mairie
 - **0.4.42** — 2026-12-03 00:00 — Centre-ville homogène, bâtiments ouverts, joystick
 - **0.4.41** — 2026-12-02 23:43 — Maisons d'Ed et Franck
 - **0.4.40** — 2026-12-02 23:37 — Objets : lot 7
