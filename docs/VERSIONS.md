@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.25** — 2026-12-02 14:58 — Hailey attend devant l'étal jusqu'à la présentation
 - **0.4.24** — 2026-12-02 14:52 — Horaires : tests et Hailey libre
 - **0.4.23** — 2026-12-02 14:50 — Horaires des boutiques, Luna à la mairie, Hailey à l'étal
 - **0.4.22** — 2026-12-02 14:27 — Test : la lettre W est la mairie

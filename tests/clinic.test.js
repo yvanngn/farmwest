@@ -47,7 +47,7 @@ test('déployer la tente loin de la cabane : refusé avec une explication', () =
 });
 
 test('Hailey travaille à la clinique du quartier de 7h à 23h', () => {
-  const { g, S } = makeGame({ state: { minute: 600 } });
+  const { g, S } = makeGame({ state: { minute: 600, quests: { etal: { met: true, day: 0 } } } });   // 02/12 : (avant la présentation de l'étal, elle attend devant l'étal)
   registerNPC(g, HAILEY); const n = g.npcs.hailey;
   placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'clinique');
   S.minute = 1400; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'hailey', 'le soir, elle rentre chez elle, dans le quartier');
@@ -82,4 +82,12 @@ test('16/11 : Hailey appelée pendant son jour de repos → tarif doublé et ré
   assert.equal(haileyOff(S), 'repos');
   toClinic(g); assert.equal(S.money, 800); assert.equal(ev[0].off, 'repos');
   S.day = 8; S.minute = 600; assert.equal(haileyOff(S), null, 'au travail : tarif normal');
+});
+
+test('02/12 : tant que l’étal n’est pas présenté, Hailey l’attend devant (sauf si on est soigné à la clinique)', () => {
+  const { g, S } = makeGame({ state: { minute: 600, quests: {} } });
+  registerNPC(g, HAILEY); const n = g.npcs.hailey;
+  placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'none', 'devant l’étal (dessinée sur la place)');
+  S.scene = 'clinique'; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'clinique', 'elle nous soigne');
+  S.scene = 'farm'; S.minute = 432; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.walking, true, 'elle va à l’étal à pied');
 });

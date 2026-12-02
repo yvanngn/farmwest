@@ -208,7 +208,18 @@ export function routineSpot(n, k) {
   return { scene: 'none' };
 }
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
-  // 02/12 : personne ne tient l'étal ; Hailey nous l'apprend le premier jour (dessinée là-bas pendant la présentation, etal.js), puis vit sa vie
+  // 02/12 (l'utilisateur) : personne ne tient l'étal. Tant que Hailey ne nous l'a pas présenté, elle l'attend devant (elle y va à
+  // pied le matin et rentre à pied le soir) ; seule exception : si on est soigné à la clinique, elle y est. Ensuite, elle vit sa vie.
+  if (n.id === 'hailey' && S.scene === 'clinique') n.backT = null;
+  if (n.id === 'hailey' && S.scene !== 'clinique' && suzieAtStand(S)) {   // revenue de la clinique : elle retourne à l'étal à pied
+    if (n.scene === 'clinique' && n.backT == null) n.backT = S.minute;
+    if (n.backT != null && S.minute - n.backT < WALK_MIN) { const w = walkBetween({ scene: 'clinique', x: n.x, y: n.y }, { scene: 'place', ...SUZIE_STAND }, (S.minute - n.backT) / WALK_MIN);
+      if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }
+    n.backT = null; }
+  if (n.id === 'hailey' && S.scene !== 'clinique') { const sw = suzieWalking(S);
+    if (sw) { const st = { scene: 'place', ...SUZIE_STAND }, home = { scene: n.home, ...n.inside }, w = sw.in ? walkBetween(home, st, sw.u) : walkBetween(st, home, sw.u);
+      if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }
+    if (suzieAtStand(S)) { n.scene = 'none'; return; } }   // (dessinée devant l'étal : renderer.js)
    // elle nous présente l'étal (dessinée sur la place)
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
   if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
