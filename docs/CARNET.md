@@ -419,3 +419,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : champignons (8 espèces, objets-champignons.jpg) en trois tailles (_s 62 %, _m 80 %, _l 100 %, posés en bas d'un carré de 64) ; reste 158 objets.
 - 02/12 : fanions (`fanions`) sur la place le samedi (jour de marché), au-dessus du panneau, du calendrier et de l'étal.
 - 02/12 : fanions remontés derrière les panneaux (capture vérifiée).
+- 02/12 : meubles et objets de la maison (16, objets-meubles.jpg) : icônes ; les 10 meubles posés sont dessinés d'après l'image (furniture.js, tapis à plat, les autres à la largeur de leur emprise, posés sur le bas). Reste 142 objets (dont 40 du musée, en attente).

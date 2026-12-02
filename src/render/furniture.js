@@ -1,10 +1,17 @@
 // 27/11 (soir) : dessin des meubles posés dans la maison (pixel art du code). r = rotation (0-3) ; vu du dessus, légère face.
 import { FURN } from '../data/furniture_data.js';
+import { itemArt } from './itemart.js';
 import { decor } from './decors.js';
 const T = 16;
 const sh = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`; };
+// 02/12 : les meubles dessinés (Gemini, objets-meubles.jpg) remplacent le dessin par le code quand l'image est chargée.
+const FIMG = {};
+const furnImg = id => { if (typeof Image === 'undefined') return null; let im = FIMG[id]; if (!im) { const u = itemArt(id); if (!u || !u.startsWith('assets/')) return null; im = FIMG[id] = new Image(); im.src = u; } return im.complete && im.naturalWidth ? im : null; };
 export function drawFurni(c, p, now = 0) {
   const f = FURN[p.id]; if (!f) return;
+  { const im = furnImg(p.id); if (im) { const [w, h] = (p.r || 0) % 2 ? [f.h, f.w] : [f.w, f.h], W = w * T, H = h * T, x = p.x * T, y = p.y * T;
+    if (f.walk) { c.drawImage(im, x, y, W, H); return; }   // tapis : posé à plat sur toute sa surface
+    const dw = W, dh = dw * im.naturalHeight / im.naturalWidth; c.fillStyle = 'rgba(30,15,5,.25)'; c.fillRect(x + 2, y + H - 2, W - 4, 3); c.drawImage(im, Math.round(x), Math.round(y + H - dh), Math.round(dw), Math.round(dh)); return; } }
   const [w, h] = (p.r || 0) % 2 ? [f.h, f.w] : [f.w, f.h], x = p.x * T, y = p.y * T, W = w * T, H = h * T, R = (a, b, ww, hh, col) => { c.fillStyle = col; c.fillRect(x + a, y + b, ww, hh); };
   const col = f.col, dk = sh(col, .7), lt = sh(col, 1.25);
   if (!f.walk) R(2, H - 2, W - 4, 3, 'rgba(30,15,5,.25)');   // ombre
