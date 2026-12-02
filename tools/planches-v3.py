@@ -20,7 +20,7 @@ PL = [
   dict(name='rouky_v3', path='docs/sprites/rouky-v3.jpg', H=42, flip=False, backfix={}, pflip=(3,)),   # 25/11 : Rouky, le vieux pêcheur (petit, trapu) ; profil case 4 tournée vers la droite → retournée
   dict(name='jojo_v3', path='docs/sprites/jojo-v3.jpg', H=44, flip=False, backfix={}, pflip=(2, 3)),   # 25/11 : Jojo, le shérif ; profil cases 3 et 4 tournées vers la droite → retournées
   dict(name='golgolas_v3', path='docs/sprites/golgolas-v3.jpg', H=42, flip=False, backfix={}, pflip=(2, 3), union=[(0, 2, 0), (0, 3, 0), (2, 1, 0)]),   # 25/11 : Golgolas ; profil 3-4 retournés ; bâton absent de face (cases 3-4) et de profil (case 2) → repris de la case 1
-  dict(name='raoul_v3', path='docs/sprites/raoul-v3.jpg', H=46, flip=False, backfix={}, demag=True, pflip=(2,)),   # 27/11 : Raoul le voyageur ; 02/12 : profil case 3 retournée (l'utilisateur) ; demag : fond magenta enfermé entre les jambes
+  dict(name='raoul_v3', path='docs/sprites/raoul-v3.jpg', H=46, flip=False, backfix={}, demag=True, pflip=(1, 2, 3)),   # 27/11 : Raoul le voyageur ; 02/12 : profil cases 2, 3 et 4 retournées (tout regarde à gauche) ; demag : fond magenta enfermé entre les jambes
   dict(name='sara_v3', path='docs/sprites/sara-v3.jpg', H=44, flip=True, backfix={}, pflip=(0,), demag=True),   # 27/11 : Sara, l'animalerie ; profil dessiné vers la droite (sauf case 1) → retourné
   dict(name='igor_v3', path='docs/sprites/igor-v3.jpg', H=46, flip=False, backfix={}, speck=21, pfix={3: 1}),   # 22/11 : le forgeron ; profil case 4 : corps à l'envers → pfix
   dict(name='cocher_v3', path='docs/sprites/cocher-v3.jpg', H=44, flip=False, backfix={}),   # 01/12 : le cocher (guichet de la gare, diligence) ; profil déjà vers la gauche
