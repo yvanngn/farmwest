@@ -33,6 +33,8 @@ PL = [
   dict(name='ani_rabbit', path='docs/sprites/lapin-v3.png', H=14, flip=False, backfix={}, pflip=(1, 2, 3)),   # 02/12 : lapin (Gemini, lapin-v3.jpg : 4e ligne en double, cadres et ombres effacés)
   dict(name='ani_pig', path='docs/sprites/cochon-v3.jpg', H=14, flip=False, backfix={}),   # 02/12 : cochon (Gemini) ; profil déjà vers la gauche
   dict(name='ani_sheep', path='docs/sprites/mouton-v3.jpg', H=16, flip=False, backfix={}, pflip=(2, 3)),   # 02/12 : mouton (Gemini) ; profil cases 3 et 4 tournées à droite → retournées
+  dict(name='ani_cat', path='docs/sprites/chat-v3.jpg', H=13, flip=False, backfix={}, pflip=(0, 1)),   # 02/12 : chat (Gemini) ; profil cases 1 et 2 tournées à droite → retournées
+  dict(name='ani_dog', path='docs/sprites/chien-v3.jpg', H=15, flip=False, backfix={}),   # 02/12 : chien (Gemini) ; profil déjà vers la gauche
 ]
 def defringe(c, n=3, keep=999):   # keep : au-dessus de cette clarté, le blanc est gardé (tablier blanc au bord du dessin)   # pixels gris clairs collés au fond (reste du blanc du JPEG) → transparents
     from scipy import ndimage
