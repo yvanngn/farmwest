@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.19** — 2026-12-02 14:11 — Pigeonnier, pigeons en vol, profil du vagabond
 - **0.4.18** — 2026-12-02 13:19 — Chat et chien à la même taille
 - **0.4.17** — 2026-12-02 13:10 — Chat plus grand, mécano debout de profil
 - **0.4.16** — 2026-12-02 12:52 — Chien et chat assis à l'arrêt

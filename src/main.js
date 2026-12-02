@@ -195,6 +195,7 @@ let playerMarket = null;
 function wireBus() {
   g.bus.on('toast', t => toast(genre(t, g.S)));   // 23/11 : accord au genre du héros
   g.bus.on('pop', p => g.fx.push({ ...p, life: 1 }));
+  g.bus.on('pigeon', () => { (g.pigeons ||= []).push({ t: performance.now() }); if (g.pigeons.length > 6) g.pigeons.shift(); });   // 02/12 : pigeons de l'étal (éphémère)
   g.bus.on('newDay', () => { renderer.initWeather(); audio.play('day'); doSave(false);
     for (const id in BIRTHDAYS) if (isBirthday(id, g.S) && g.npcs[id]) setTimeout(() => g.bus.emit('toast', BIRTHDAY.toast.replace('{nom}', g.npcs[id].name)), 2500); });   // 27/11 (nuit)
   g.bus.on('scene', () => { g.enemies.length = 0; g.haileyStay = null; });   // (Hailey, restée devant l'étal, repart quand on quitte la place)

@@ -6,7 +6,7 @@ export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', '
   'filon_cuivre', 'filon_etain', 'filon_argent', 'filon_fer', 'filon_or', 'filon_or2', 'filon_cobalt', 'filon_zinc', 'filon_nickel', 'saloon', 'fontaine',
   'diligence_gauche', 'diligence_face', 'diligence_dos', 'roue', 'diligence_caisse', 'diligence_trot',
   'train_sud', 'train_nord', 'train_est', 'train_ouest',
-  'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_boulangerie', 'bat_boucherie', 'bat_bibliotheque', 'bat_restaurant', 'bat_bar', 'bat_fontaine', 'ani_cat_sit_f', 'ani_cat_sit_b', 'ani_cat_sit_s', 'ani_dog_sit_f', 'ani_dog_sit_b', 'ani_dog_sit_s', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison', 'bat_animalerie', 'bat_poissonnerie', 'bat_halle', 'bat_veto', 'bat_ferme_maison', 'bat_ferme_grange', 'bat_poulailler', 'bat_porcherie', 'bat_bergerie', 'etal_panneau', 'bat_chenil'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
+  'bat_mairie', 'bat_sherif', 'bat_magasin', 'bat_boutique', 'bat_banque', 'bat_poste', 'bat_gare', 'bat_grange', 'bat_forge', 'bat_boulangerie', 'bat_boucherie', 'bat_bibliotheque', 'bat_restaurant', 'bat_bar', 'bat_fontaine', 'pigeonnier', 'pigeon_vol', 'ani_cat_sit_f', 'ani_cat_sit_b', 'ani_cat_sit_s', 'ani_dog_sit_f', 'ani_dog_sit_b', 'ani_dog_sit_s', 'bat_ecurie', 'bat_atelier', 'bat_maison', 'bat_cabane', 'bat_bureau', 'bat_mine', 'bat_prison', 'bat_animalerie', 'bat_poissonnerie', 'bat_halle', 'bat_veto', 'bat_ferme_maison', 'bat_ferme_grange', 'bat_poulailler', 'bat_porcherie', 'bat_bergerie', 'etal_panneau', 'bat_chenil'];   // 30/11 : 16 bâtiments de la planche (assets/decors/bat_*.png)
 // 30/11 : bâtiments de la planche posés sur les emplacements de la ville (slot du plan, nom affiché sur la façade, sprite)
 export const TOWN_BAT = {
   E: { sign: null, sprite: 'bat_sherif', px: 4 }, J: { sign: null, sprite: 'bat_atelier', px: 4 }, G: { sign: null, sprite: 'bat_forge', px: 4 }   /* 01/12 : nouveaux dessins de face avec le nom déjà dans l'image : pas de plaque */,
@@ -23,7 +23,7 @@ export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud 
 export const VEIN_DECOR = { copper: 'filon_cuivre', tin: 'filon_etain', silver: 'filon_argent', iron: 'filon_fer', gold: 'filon_or', cobalt: 'filon_cobalt', zinc: 'filon_zinc', nickel: 'filon_nickel' };
 const IM = {}, CACHE = new Map();
 let ready = 0;
-const DECOR_REV = 14;   // 01/12 (étal du panneau, rev 11) : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
+const DECOR_REV = 15;   // 01/12 (étal du panneau, rev 11) : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
 export function preloadDecors(base = 'assets/decors/') {
   return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.png?r=' + DECOR_REV; IM[n] = i; })));
 }

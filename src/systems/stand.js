@@ -154,7 +154,7 @@ function sell(g, l, i, quiet = false) {
   (st.pending ||= []).push(sale); noteSold(S, l.id, l.n, v);   // 01/12 : collection
   st.log.unshift(sale); st.log.length = Math.min(st.log.length, 20);
   M.sat[l.id] = (M.sat[l.id] || 0) + l.n; M.rep = (M.rep || 0) + l.n + (wasDem ? 5 : 0); if (dem) dem.done = true;
-  if (S.scene === 'place') g.bus.emit('pop', { t: '🕊️', x: 18, y: 5 });   // un pigeon de Suzie s'envole avec le lot
+  g.bus.emit('pigeon');   // un pigeon de Suzie s'envole avec le lot (02/12 : dessiné en vol sur la place, renderer.js)
   if (!quiet) { g.bus.emit('sfx', 'coin'); g.bus.emit('toast', fill(wasDem ? TX.venteDemande : TX.vente, { who, n: l.n, objet: ITEMS[l.id].n, v })); }
 }
 export const pendingTotal = S => (stand(S).pending || []).reduce((a, x) => a + x.v, 0);

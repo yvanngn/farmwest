@@ -280,7 +280,7 @@ export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   drawCell(c, heroKey(name, L), img, S, col, row, d, x, y);
   return true;
 }
-const PROFIL_OK = { hero_hv_n: 1 };   // 02/12 : mécano retirée (planche source corrigée, heroine-mecano-v2.png) ;   // vagabond et mécano de profil : les images 1 et 3 de la planche ont le torse tourné de dos
+const PROFIL_OK = {};   // 02/12 : vagabond aussi corrigé à la source (heros-vagabond-v2.png) ;   // 02/12 : mécano retirée (planche source corrigée, heroine-mecano-v2.png) ;   // vagabond et mécano de profil : les images 1 et 3 de la planche ont le torse tourné de dos
 // 29/11 : pour ces deux-là, le cycle de profil est : pas (image 0), passage, pas (image 2), passage. Le passage est l'image « debout »
 // (5e colonne : mêmes jambes jointes, même profil, bras le long du corps), levée d'un pixel. Tout vient de la planche d'origine.
 // 30/11 : dans l'image « debout » de ces deux planches, les pieds pointent vers l'arrière (le visage regarde à gauche, les bouts de

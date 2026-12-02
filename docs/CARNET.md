@@ -409,3 +409,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : chien et chat **assis à l'arrêt** (décors `ani_<type>_sit_s`, profil, retourné selon le regard ; poses de face et de dos découpées aussi : `_sit_f`, `_sit_b`).
 - 02/12 : chat agrandi (H 13 → 17, assis 17) ; mécano retirée de PROFIL_OK (sprites.js) : à l'arrêt de profil elle prend sa colonne debout corrigée, la marche de profil utilise ses 4 images.
 - 02/12 : chat et chien à la même taille (H 19 ; assis chien 18, chat 19) ; marche du chat plus rapide (110 ms par image).
+- 02/12 : **Vagabond, profil corrigé** (corps des cases 1 et 3 retourné, heros-vagabond-v2.png ; PROFIL_OK vide) ; ligne hero_fm_n de sheets.js remise à la main après la régénération. **Pigeonnier** à droite de l'étal et **pigeon en vol** (bande `pigeon_vol`, g.pigeons éphémère, évènement 'pigeon' de stand.js) à chaque vente.
