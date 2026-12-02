@@ -128,8 +128,8 @@ function model(id) {
 }
 
 // 01/12 : objets redessinés par l'utilisateur (Gemini) : une image par objet dans assets/items/ (tools/objets-from-planche.py), 64 × 64
-export const IMG_ITEMS = new Set(['radis', 'petits_pois', 'laitue', 'epinard', 'tomate', 'courgette', 'poivron', 'concombre', 'haricot', 'citrouille', 'pomme_de_terre', 'poireau', 'wood', 'stone', 'wheat', 'corn', 'carrot', 'egg', 'hay', 'wool', 'bread', 'flour', 'fish', 'berry', 'wheat_seed', 'corn_seed', 'carrot_seed', 'hay_seed', 'straw', 'croissant', 'beef', 'ham', 'sausage', 'shrimp', 'salmon', 'truffle', 'berry_cooked', 'mure', 'mure_grillee', 'chaudron', 'louche', 'bague_cuivre', 'potion_vie', 'tisane', 'bonnet', 'ragout', 'soupe_poisson', 'confiture_mures']);
-const ITEMS_REV = 2;   // à augmenter quand une image d'objet est redessinée sous le même nom
+export const IMG_ITEMS = new Set(['betterave', 'chou', 'navet', 'panais', 'oignon', 'ail', 'chou_frise', 'paquerette', 'violette', 'muguet', 'coquelicot', 'bleuet', 'radis', 'petits_pois', 'laitue', 'epinard', 'tomate', 'courgette', 'poivron', 'concombre', 'haricot', 'citrouille', 'pomme_de_terre', 'poireau', 'wood', 'stone', 'wheat', 'corn', 'carrot', 'egg', 'hay', 'wool', 'bread', 'flour', 'fish', 'berry', 'wheat_seed', 'corn_seed', 'carrot_seed', 'hay_seed', 'straw', 'croissant', 'beef', 'ham', 'sausage', 'shrimp', 'salmon', 'truffle', 'berry_cooked', 'mure', 'mure_grillee', 'chaudron', 'louche', 'bague_cuivre', 'potion_vie', 'tisane', 'bonnet', 'ragout', 'soupe_poisson', 'confiture_mures']);
+const ITEMS_REV = 3;   // à augmenter quand une image d'objet est redessinée sous le même nom
 const CACHE = new Map();
 // URL de l'icône 32 × 32, ou null si l'objet n'a pas de dessin moderne.
 export function itemArt(id) {
