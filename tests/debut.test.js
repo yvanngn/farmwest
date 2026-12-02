@@ -156,7 +156,7 @@ test('23/11 : plus d’accueil de Myst devant la cabane (le Maire accueille à l
   registerNPC(g, MYST); const n = g.npcs.myst;
   assert.equal(mystTick(g), false, 'il ne fait plus de discours');
   S.intro.myst = 'done'; S.minute = 1200; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'quartier', 'il sort le soir, devant chez lui au fond du quartier');
-  assert.ok(LAY.quartier[24].slice(3, 9) === 'XXXXXX' && LAY.quartier[20][4] === 'T', 'sa maison est tout en bas à gauche, à l’écart derrière une rangée d’arbres');
+  assert.ok(LAY.quartier[24].slice(3, 9) === 'XXXXXX' && LAY.quartier[19][4] === 'T' && LAY.quartier[20][1] === 'T', 'sa maison est tout en bas à gauche, à l’écart derrière une rangée d’arbres');   // 02/12 : la rangée remonte d'une case au-dessus du toit
   assert.equal(MYST.look.tall && MYST.look.coat, true, 'grand, long manteau');
 });
 test('lot 8 : plus de gare dans la ferme (falaise sur tout le bord ouest) ; plus de villa en ville (le Maire vit au ranch)', () => {

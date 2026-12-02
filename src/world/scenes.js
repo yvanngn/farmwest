@@ -414,7 +414,7 @@ LAYOUTS.quartier = (() => {
   // chemin de Myst : de sa porte (en bas), il longe le bas puis remonte jusqu'à la 2e rue
   const my = Q.myst; for (let x = my.door; x <= 14; x++) m[my.y + 4][x] = '.'; for (let y = 19; y <= my.y + 4; y++) m[y][14] = '.';   // 20/11 : juste sous sa porte, bien visible
   for (const id of MAILBOX_IDS) { const h = Q[id]; m[h.y + (h.porch ? 4 : 3)][h.door + (id === 'myst' ? -1 : 1)] = 'k'; }   // lot 8 : boîtes aux lettres (k), sans texte
-  for (let x = 1; x <= 12; x++) if (m[20][x] === 'g' && (x < Q.myst.x - 1 || x > Q.myst.x + Q.myst.w)) m[20][x] = 'T';   // rangée d'arbres : il vit à l'écart (02/12 : pas devant le toit de sa maison dessinée)
+  for (let x = 1; x <= 12; x++) { const above = x >= Q.myst.x - 1 && x <= Q.myst.x + Q.myst.w, y = above ? 19 : 20; if (m[y][x] === 'g') m[y][x] = 'T'; }   // rangée d'arbres : il vit à l'écart (02/12 : une rangée plus haut devant le toit de sa maison dessinée)
   for (let y = 21; y < H - 1; y++) for (const x of [11, 12]) if (m[y][x] === 'g' && Math.abs(y - (Q.myst.y + 4)) > 1) m[y][x] = 'T';   // 20/11 : trouée dans les arbres pour voir le chemin de Myst
   for (const [x, y] of [[3, 11], [15, 11], [31, 6], [38, 11], [36, 20], [24, 22], [30, 25], [20, 26]]) if (m[y][x] === 'g') m[y][x] = 'T';
   return m.map(r => r.join(''));

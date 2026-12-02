@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.39** — 2026-12-02 23:32 — Myst : rangée d'arbres remontée
 - **0.4.38** — 2026-12-02 23:30 — Maisons de Remy et Myst
 - **0.4.37** — 2026-12-02 23:22 — Planche du cheval sellé
 - **0.4.36** — 2026-12-02 23:16 — Chevaux du ranch dessinés
