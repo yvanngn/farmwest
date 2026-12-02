@@ -39,7 +39,7 @@ import { act } from '../src/systems/actions.js';
 import { isSolid } from '../src/world/map.js';
 
 function withLuna(state = {}) {
-  const t = makeGame({ state: { minute: 600, scene: 'quartier', ...state } });
+  const t = makeGame({ state: { minute: 1030, scene: 'quartier', ...state } });   // 02/12 : de 10 h à 16 h, Luna est au guichet de la mairie
   registerNPC(t.g, LUNA); placeNPC(t.g.npcs.luna, t.S, OUT_FROM, OUT_TO);
   const said = []; t.g.bus.on('say', d => said.push(...d.lines));
   return { ...t, said };

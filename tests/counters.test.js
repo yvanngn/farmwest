@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
 import { NPCS, HARRY, IGOR } from '../src/data/npcs.js';
 import { registerNPC, placeNPC } from '../src/systems/social.js';
-import { counterOpen, counterClosed, isSunday, COUNTER_FROM, COUNTER_TO } from '../src/systems/counters.js';
+import { counterOpen, counterClosed, isSunday, hoursOf, COUNTER_FROM, COUNTER_TO } from '../src/systems/counters.js';
 import { WALK_MIN } from '../src/systems/npcwalk.js';
 import { act } from '../src/systems/actions.js';
 import { readFileSync } from 'node:fs';
@@ -12,10 +12,11 @@ test('27/11 (lot 4, [4]) : un vendeur à son comptoir n’est nulle part ailleur
   const { g, S } = makeGame(); for (const n of [IGOR, HARRY, NPCS.sara]) registerNPC(g, n);
   for (let d = 1; d <= 7; d++) for (let m = 360; m < 1500; m += 10) {
     S.day = d; S.minute = m;
-    if (m < COUNTER_FROM + WALK_MIN || (m >= COUNTER_TO && m < COUNTER_TO + WALK_MIN)) continue;   // 01/12 : à l'ouverture et à la fermeture, il marche entre la porte et son comptoir
-    for (const id of ['igor', 'harry', 'sara']) { const n = g.npcs[id]; placeNPC(n, S, 480, 1140);
+    for (const [id, shop] of [['igor', 'forge'], ['harry', 'carpenter'], ['sara', 'animals']]) { const [a, b] = hoursOf(shop);   // 02/12 : chaque boutique a ses horaires
+      if ((m >= a && m < a + WALK_MIN) || (m >= b && m < b + WALK_MIN)) continue;   // 01/12 : à l'ouverture et à la fermeture, il marche entre la porte et son comptoir
+      const n = g.npcs[id]; placeNPC(n, S, 480, 1140);
       const atShop = String(n.scene).startsWith('shop_');
-      assert.equal(atShop, counterOpen(S), `${id}, jour ${d}, ${m} min`); }
+      assert.equal(atShop, counterOpen(S, shop), `${id}, jour ${d}, ${m} min`); }
   }
   const R = readFileSync(new URL('../src/render/renderer.js', import.meta.url), 'utf8');
   assert.ok(!R.includes('{ igor: IGOR, harry: HARRY }[SHOP_VENDOR'), 'plus de vendeur dessiné en double derrière le comptoir');
@@ -35,7 +36,7 @@ test('27/11 (lot 4, [6]) : chaque comptoir a son habitant, à ses heures (biblio
   // 27/11 (nuit) : hors des heures, un habitant qui a une routine n'est plus mis « nulle part » ici (sa routine le place) → « none »
   const at = (n, S, door) => { const c = { ...n }; placeAtCounter(c, S, door); return c.scene ?? 'none'; };
   const S = { day: 1, season: 0, year: 1, minute: 600, quests: {} }, door = { x: 40, y: 7 };
-  assert.equal(at(GERALD, S), 'shop_butcher'); assert.equal(at(MIKOU, S), 'shop_fishmonger'); assert.equal(at(SUZIE, S), 'shop_bakery');
+  S.minute = 660; assert.equal(at(GERALD, S), 'shop_butcher'); S.minute = 600;   // 02/12 : la boucherie ouvre à 10 h assert.equal(at(MIKOU, S), 'shop_fishmonger'); assert.equal(at(SUZIE, S), 'shop_bakery');
   assert.equal(at(IVAN, S), 'musee_int'); assert.equal(at(MARY, S), 'none', 'la bibliothèque ouvre à midi');
   S.minute = 20 * 60; assert.equal(at(MARY, S), 'shop_library'); assert.equal(at(IVAN, S), 'shop_library', 'le soir, Ivan lit à la bibliothèque'); assert.equal(at(GERALD, S), 'none');
   S.minute = 23 * 60 + 30; assert.equal(at(MARY, S), 'none');

@@ -185,7 +185,7 @@ test('Farmwest : ferme → rond-point → zone résidentielle, où habitent Luna
   assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'quartier', 'la zone résidentielle, au sud de la fontaine');
   assert.equal(act(g, 22, 0), 'door'); assert.equal(S.scene, 'rondpoint'); S.scene = 'quartier';
   assert.ok(LAY.quartier.some(r => r.includes('X')));
-  registerNPC(g, LUNA); placeNPC(g.npcs.luna, S, OUT_FROM, OUT_TO);
+  registerNPC(g, LUNA); S.minute = 1030; placeNPC(g.npcs.luna, S, OUT_FROM, OUT_TO);   // 02/12 : (10 h – 16 h : au guichet de la mairie)
   assert.equal(g.npcs.luna.scene, 'quartier', 'Luna sort dans le quartier');
   S.social.luna = { ...(S.social.luna || {}), points: 1250 };
   S.x = 8.5; S.y = 6.6; assert.equal(act(g, 8, 5), 'door'); assert.equal(S.scene, 'luna');
