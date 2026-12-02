@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.33** — 2026-12-02 22:58 — Objets : lot 6
 - **0.4.32** — 2026-12-02 22:55 — Minerais et ressources rares
 - **0.4.31** — 2026-12-02 22:51 — Poissons dessinés
 - **0.4.30** — 2026-12-02 22:47 — Meubles dessinés
