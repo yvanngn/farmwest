@@ -400,3 +400,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : profils retournés : Manu (cases 2 et 4), Raoul (case 3) — pflip dans planches-v3.py. Reste le Vagabond (torse de dos sur 1 et 3).
 - 02/12 : Raoul, profil : cases 2, 3 et 4 retournées (pflip=(1, 2, 3)), tout regarde à gauche.
 - 02/12 : Mécano, pose debout de profil : corps retourné à la main dans sheets.js (tête et corps vers la gauche). ⚠️ À refaire si hero2-sheets.py régénère hero_fm_n.
+- 02/12 : **objets lot 4** (12 légumes : radis → poireau) intégrés (objets-lot4.jpg, IMG_ITEMS, ITEMS_REV+1). Reste ≈ 194 objets sans image.
