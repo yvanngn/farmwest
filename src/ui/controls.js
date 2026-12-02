@@ -13,7 +13,9 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
   const DEAD = 0.22;
   const place = (x, y) => { stick.style.left = (x - R) + 'px'; stick.style.top = (y - R) + 'px'; stick.style.bottom = 'auto'; };
   const rest = () => { stick.style.left = stick.style.top = stick.style.bottom = ''; knob.style.transform = ''; stick.classList.remove('actif'); };
+  let lastX = -1e9, lastY = -1e9;   // 02/12 : dernière position du doigt sur le joystick
   function move(e) {
+    lastX = e.clientX; lastY = e.clientY;
     let dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy);
     if (d > R) { cx += dx / d * (d - R); cy += dy / d * (d - R); place(cx, cy); dx = e.clientX - cx; dy = e.clientY - cy; d = R; }   // le joystick suit le doigt
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
@@ -22,6 +24,9 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
     input.keys.ax = dx / d; input.keys.ay = dy / d; g.player.target = null;   // pleine vitesse, direction du doigt
   }
   const start = e => {
+    // 02/12 (bug signalé : en changeant de plan, le joystick se recentrait sous le doigt et le héros s'arrêtait) : si le même doigt
+    // « revient » (le navigateur a annulé puis relancé le toucher), on le reprend sans recentrer ni couper la direction.
+    if (id !== null && stick.classList.contains('actif') && Math.hypot(e.clientX - lastX, e.clientY - lastY) < (R || 60) * 1.5) { e.preventDefault(); id = e.pointerId; try { e.target.setPointerCapture(id); } catch (_) {} move(e); return; }
     e.preventDefault(); id = e.pointerId;   // 01/12 : un nouveau doigt reprend toujours le joystick (avant, un doigt « perdu » bloquait le suivant : il fallait réappuyer) try { e.target.setPointerCapture(id); } catch (_) {} g.joyMode = true;   // (une capture refusée ne doit pas bloquer le joystick)
     R = stick.getBoundingClientRect().width / 2 || 60; cx = e.clientX; cy = e.clientY; sx = cx; sy = cy; t0 = performance.now(); moved = false;
     place(cx, cy); stick.classList.add('actif'); knob.style.transform = ''; input.keys.ax = input.keys.ay = 0;
@@ -64,7 +69,14 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
     clearInterval(rep);
     if (walking()) { g.running = true; rep = setInterval(() => { if (walking()) g.running = true; else { g.running = false; onAct(false); } }, 340); return; }   // 01/12 : appui en marchant = on court ; dès qu'on s'arrête devant un arbre, la hache frappe (avant : rien ne se passait tant que le bouton restait maintenu)
     onAct(true); rep = setInterval(() => onAct(false), 340); });
-  bAct.addEventListener('pointerup', stop); bAct.addEventListener('pointercancel', stop); bAct.addEventListener('lostpointercapture', stop);
+  // 02/12 : un changement de plan peut « annuler » le doigt posé sur le bouton (pointercancel, capture perdue) : on ne coupe
+  // la course que quand ce doigt est vraiment levé (suivi par les événements tactiles).
+  let actTouch = null;
+  bAct.addEventListener('touchstart', e => { actTouch = e.changedTouches[0].identifier; }, { passive: true });
+  addEventListener('touchend', e => { if (actTouch != null && ![...e.touches].some(t => t.identifier === actTouch)) { actTouch = null; stop(); } });
+  addEventListener('touchcancel', e => { if (actTouch != null && ![...e.touches].some(t => t.identifier === actTouch)) { actTouch = null; stop(); } });
+  const soft = e => { if (e.pointerType === 'touch' && actTouch != null) return; stop(); };
+  bAct.addEventListener('pointerup', stop); bAct.addEventListener('pointercancel', soft); bAct.addEventListener('lostpointercapture', soft);
   $('#bItems').onclick = onItems;   // les outils sont dans la barre du bas (hotbar.js)
 
   return {

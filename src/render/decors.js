@@ -16,7 +16,7 @@ export const TOWN_BAT = {
 };
 export const BAT_W = 35;   // 30/11 (soir) : largeur affichée d'un bâtiment = BAT_W px par tuile de largeur du plan (était 28 : trop petits)
 // 01/12 : largeur affichée d'un bâtiment (px du jeu) : les dessins de face (px: 4) gardent tous la même échelle (1 px du jeu = 4 px de l'image) ; les autres tiennent dans BAT_W par tuile
-export const batWidth = (slot, b) => { const t = TOWN_BAT[slot], im = t && t.px && decor(t.sprite); return im ? Math.round(im.width / t.px) : b.w * BAT_W; };
+export const batWidth = (slot, b) => { const t = TOWN_BAT[slot], im = t && t.px && decor(t.sprite); return im ? Math.round((b.w + .6) * 16) : b.w * BAT_W; };   // 02/12 (soir) : largeur selon l'emprise (tailles homogènes), plus selon la taille de l'image
 export const batSprite = slot => { const b = TOWN_BAT[slot]; return b && decor(b.sprite) ? b.sprite : null; };
 // (fin 30/11)   // 21/11 : train (vues nord, est, ouest gardées pour plus tard)
 export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud (fraction depuis le haut)

@@ -162,3 +162,9 @@ test('25/11 : joystick — un « pointercancel » du navigateur ne remet plus le
   assert.match(src, /addEventListener\('touchmove', e => \{ if \(id !== TOUCH\) return;/);
   assert.match(src, /\{ passive: false \}/, 'le geste n’est pas pris pour un défilement');
 });
+
+test('02/12 : en changeant de plan, le joystick n’est pas recentré sous le doigt et la course continue', async () => {
+  const fs = await import('node:fs'), src = fs.readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
+  assert.match(src, /if \(id !== null && stick\.classList\.contains\('actif'\) && Math\.hypot\(e\.clientX - lastX, e\.clientY - lastY\)/, 'le même doigt est repris sans recentrer');
+  assert.match(src, /const soft = e => \{ if \(e\.pointerType === 'touch' && actTouch != null\) return; stop\(\); \};/, 'la course ne s’arrête que quand le doigt est levé');
+});

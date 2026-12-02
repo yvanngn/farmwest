@@ -1,4 +1,5 @@
 import { BAT_FERMES } from '../data/batiments.js';
+const BAT_BY_SHOP = { bank: 'B', post: 'N', prison: 'K' };
 import { mairieOpen } from './mairie.js';
 import { MAIRIE_TEXTS } from '../data/mairietexts.js';
 import { AIDE } from '../data/aide.js';
@@ -268,10 +269,10 @@ function act0(g, tx, ty) {
   if (sc === 'town') { const t = tileAt(sc, tx, ty), shop = SHOP_OF[t];
     if (shop) { enterScene(g, 'shop_' + shop, SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 20/11 : on entre dans le magasin
     if (BAT_FERMES[t]) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', BAT_FERMES[t].msg); return 'locked'; }
-    if (t === 'W' && !mairieOpen(g.S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MAIRIE_TEXTS.ferme); return 'closed'; }   // 02/12 : la mairie (8 h – 18 h, pas le dimanche)
     const ui = UI_TILES[t]; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } return 'none'; }
   if (SCENES[sc] && SCENES[sc].shop && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) {   // le comptoir (ou le vendeur derrière)
     const ui = SCENES[sc].shop, v = SHOP_VENDOR[ui] && (g.npcs[SHOP_VENDOR[ui]] || NPCS_ALL[SHOP_VENDOR[ui]]);
+    if (BAT_BY_SHOP[ui]) { g.bus.emit('sfx', 'ui'); g.bus.emit('toast', BAT_FERMES[BAT_BY_SHOP[ui]].msg); return 'look'; }   // 02/12 (soir) : banque, poste, prison : on entre, le guichet est fermé pour l'instant
     if (ui === 'market') { const r = raoulTalk(g); if (r) return r; }   // 25/11 : Raoul le voyageur (2 soirs par semaine)
     { const shut = counterClosed(g.S, ui, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } }   // 27/11 (lot 4, [4]) : 9 h – 18 h, fermé le dimanche, vendeur derrière
     if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)

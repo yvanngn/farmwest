@@ -13,7 +13,7 @@ export const isSunday = S => (dayN(S) - 1) % 7 === 6;
 export const hoursOf = shop => HOURS[shop] || [COUNTER_FROM, COUNTER_TO];
 export const counterOpen = (S, shop) => { const [a, b] = isSunday(S) && SUNDAY_OPEN[shop] ? SUNDAY_OPEN[shop] : hoursOf(shop); return (!isSunday(S) || !!SUNDAY_OPEN[shop]) && S.minute >= a && S.minute < b; };
 export const shopOfVendor = id => id === 'ivan' ? 'museum' : Object.keys(SHOP_VENDOR).find(k => SHOP_VENDOR[k] === id) || null;
-const sceneOfShop = shop => shop === 'museum' ? 'musee_int' : shop === 'mairie' ? 'none' : 'shop_' + shop;   // 02/12 : Luna au guichet de la mairie (pas encore d'intérieur)
+const sceneOfShop = shop => shop === 'museum' ? 'musee_int' : 'shop_' + shop;   // 02/12 (soir) : Luna derrière le guichet de la mairie (shop_mairie)
 const SPOT = { museum: { x: 10.5, y: 4.4 }, sheriff: { x: 6.5, y: 3.6 } };   // derrière le comptoir du musée ; Jojo devant son bureau
 export const IVAN_READ = { x: 2.5, y: 4.6 }, MARY_SPOT = { x: 4.5, y: 2.6 };   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
 // Michou : 3 jours par semaine, il joue du ukulélé devant sa boutique ; dès qu'il nous voit, il rentre (pour la journée).

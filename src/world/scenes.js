@@ -254,45 +254,47 @@ export const LAYOUTS = {
 // Coordonnées finales (cases). TOWN_SX / TOWN_SY ne servent plus qu'aux vieux repères exprimés sur le plan d'origine.
 export const TOWN_SX = 2.47, TOWN_SY = 2.2;
 export const tX = v => Math.round(v * TOWN_SX), tY = v => Math.round(v * TOWN_SY);
-export const TOWN_W = 84, TOWN_H = 70;
-export const TOWN_STREET = [13, 15], TOWN_AVENUE = [41, 42], TOWN_SHOPS_ROW = [52, 53];
-export const TOWN_RING = { cx: 41.5, cy: 28.5, r: 10 };   // promenade ronde autour de la mairie (anneau pavé de 2 cases)
-export const TOWN_PLAZA = [34, 21, 49, 36];   // le cœur pavé, dans l'anneau
+export const TOWN_W = 84, TOWN_H = 56;   // 02/12 (soir) : resserré (moins de vide entre le haut et le bas)
+export const TOWN_STREET = [11, 13], TOWN_AVENUE = [41, 42], TOWN_SHOPS_ROW = [38, 39];
+export const TOWN_RING = { cx: 41.5, cy: 24.5, r: 9 };   // promenade ronde autour de la mairie (anneau pavé de 2 cases)
+export const TOWN_PLAZA = [33, 17, 50, 32];   // le cœur pavé, dans l'anneau
+// 02/12 (soir, l'utilisateur) : tailles homogènes (boutiques 5 × 3, halle 7 × 3, mairie 5 × 4) et au moins 2 cases entre deux bâtiments.
 export const TOWN_B = {
-  // les marchés, en haut (portes sur le trottoir du nord, y 8)
-  M: { x: 5, y: 4, w: 7, h: 3 }, O: { x: 15, y: 4, w: 4, h: 3 }, V: { x: 22, y: 4, w: 4, h: 3 }, Z: { x: 29, y: 4, w: 4, h: 3 },
-  U: { x: 50, y: 4, w: 4, h: 3 }, A: { x: 58, y: 4, w: 3, h: 3 }, N: { x: 65, y: 4, w: 4, h: 3 },
+  // les marchés, en haut (portes sur le trottoir du nord, y 7)
+  M: { x: 3, y: 4, w: 7, h: 3 }, O: { x: 13, y: 4, w: 5, h: 3 }, V: { x: 20, y: 4, w: 5, h: 3 }, Z: { x: 28, y: 4, w: 5, h: 3 },
+  U: { x: 48, y: 4, w: 5, h: 3 }, A: { x: 56, y: 4, w: 5, h: 3 }, N: { x: 64, y: 4, w: 5, h: 3 },
   // au centre : la mairie et sa fontaine
-  W: { x: 39, y: 23, w: 5, h: 4 }, F: { x: 40, y: 30, w: 3, h: 3 },
-  // l'artisanat, en bas à gauche (disposé en quinconce)
-  J: { x: 7, y: 40, w: 4, h: 3 }, G: { x: 17, y: 44, w: 4, h: 3 },
+  W: { x: 39, y: 18, w: 5, h: 4 }, F: { x: 40, y: 25, w: 4, h: 3 },
+  // l'artisanat, en bas à gauche (en quinconce)
+  J: { x: 6, y: 22, w: 5, h: 3 }, G: { x: 16, y: 28, w: 5, h: 3 },
   // le shérif et la prison, en bas à droite
-  E: { x: 64, y: 40, w: 4, h: 3 }, K: { x: 72, y: 45, w: 4, h: 3 },
+  E: { x: 62, y: 22, w: 5, h: 3 }, K: { x: 72, y: 28, w: 5, h: 3 },
   // les autres, au sud (excentrés)
-  R: { x: 13, y: 56, w: 4, h: 3 }, Y: { x: 23, y: 58, w: 5, h: 3 }, I: { x: 51, y: 56, w: 4, h: 3 },
-  B: { x: 60, y: 58, w: 4, h: 3 }, P: { x: 69, y: 56, w: 4, h: 3 }
+  R: { x: 11, y: 42, w: 5, h: 3 }, Y: { x: 21, y: 44, w: 5, h: 3 }, I: { x: 52, y: 42, w: 5, h: 3 },
+  B: { x: 61, y: 44, w: 5, h: 3 }, P: { x: 70, y: 42, w: 4, h: 3 }
 };
-export const TOWN_BENCHES = [[37, 18], [46, 18], [31, 28], [52, 28], [37, 39], [46, 39]];   // sur la promenade (bancs « b »)
-export const TOWN_LAMPS = [[10, 9], [26, 9], [55, 9], [70, 9], [34, 20], [49, 20], [34, 37], [49, 37], [12, 49], [69, 49], [20, 62], [60, 62]];
+export const TOWN_BENCHES = [[36, 16], [47, 16], [32, 24], [51, 24], [36, 32], [47, 32]];   // sur la promenade (bancs « b »)
+export const TOWN_LAMPS = [[11, 8], [26, 8], [54, 8], [62, 8], [33, 15], [50, 15], [33, 33], [50, 33], [12, 36], [70, 36], [18, 50], [60, 50]];
 function buildTown() {
   const W = TOWN_W, H = TOWN_H, R = TOWN_RING;
   const m = Array.from({ length: H }, () => Array(W).fill('g'));
   const pave0 = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m[y] && m[y][x] != null) m[y][x] = '.'; };
   const put = (ch, x0, y0, w = 1, h = 1) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (m[y] && m[y][x] != null) m[y][x] = ch; };
   pave0(0, TOWN_STREET[0], W - 1, TOWN_STREET[1]);   // grande rue (gare à l'ouest → pont du rond-point à l'est)
-  pave0(3, 8, 72, 8);   // trottoir des marchés
-  for (const x of [13, 27, 47, 63]) pave0(x, 9, x + 1, TOWN_STREET[0] - 1);   // ruelles des marchés jusqu'à la grande rue
+  pave0(2, 7, 70, 7);   // trottoir des marchés
+  for (const x of [11, 26, 54, 62]) pave0(x, 8, x, TOWN_STREET[0] - 1);   // ruelles des marchés jusqu'à la grande rue
   pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue : grande rue → mairie → sortie sud (plage)
   pave0(TOWN_AVENUE[0] - 1, H - 6, TOWN_AVENUE[1] + 1, H - 2);   // (élargie devant la sortie de quatre cases)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x + .5 - R.cx, (y + .5 - R.cy) * 1.15); if (d >= R.r - 1 && d < R.r + 1) m[y][x] = '.'; }   // la promenade ronde
-  pave0(36, 27, 47, 29); pave0(37, 22, 46, 22); pave0(38, 33, 45, 34);   // le parvis de la mairie, autour de la fontaine
-  pave0(3, TOWN_SHOPS_ROW[0], W - 6, TOWN_SHOPS_ROW[1]);   // rue du bas (artisanat ↔ shérif, par l'avenue)
-  pave0(8, 62, 76, 62);   // rue du sud (bâtiments excentrés)
+  pave0(36, 22, 47, 24); pave0(37, 17, 46, 17); pave0(38, 28, 45, 29);   // le parvis de la mairie, autour de la fontaine
+  pave0(4, TOWN_SHOPS_ROW[0], W - 6, TOWN_SHOPS_ROW[1]);   // rue du bas (artisanat ↔ shérif, par l'avenue)
+  pave0(8, 49, 76, 49);   // rue du sud (bâtiments excentrés)
   for (const [k, b] of Object.entries(TOWN_B)) if (k !== 'F' && k !== 'W') pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h);   // trottoir devant chaque porte
   const link = (x, y0, y1) => pave0(x, Math.min(y0, y1), x, Math.max(y0, y1));
-  link(9, 43, 51); link(19, 47, 51); link(66, 43, 51); link(74, 48, 51);   // artisanat et shérif → rue du bas
-  link(15, 59, 62); link(25, 61, 62); link(53, 59, 62); link(62, 61, 62); link(71, 59, 62);   // le sud → rue du sud
-  link(8, 53, 62); link(76, 53, 62);   // la rue du sud rejoint la rue du bas aux deux bouts
+  link(8, 26, 37); link(18, 32, 37); link(64, 26, 37); link(74, 32, 37);   // artisanat et shérif → rue du bas
+  link(8, 14, 21); link(64, 14, 21);   // et → grande rue
+  link(13, 46, 49); link(23, 48, 49); link(54, 46, 49); link(63, 48, 49); link(72, 46, 49);   // le sud → rue du sud
+  link(5, 40, 49); link(77, 40, 49);   // la rue du sud rejoint la rue du bas aux deux bouts
   for (const [k, b] of Object.entries(TOWN_B)) put(k, b.x, b.y, b.w, b.h);
   put('D', TOWN_AVENUE[0], H - 1); put('D', TOWN_AVENUE[0] + 1, H - 1);
   put('D', 0, TOWN_STREET[0]); put('D', W - 1, TOWN_STREET[0]);
@@ -303,7 +305,7 @@ function buildTown() {
   // la nature entre les quartiers : arbres et jardinières sur la pelouse, jamais collés à une porte ni à un chemin
   const free = (x, y, r) => { for (let j = y - r; j <= y + r; j++) for (let i = x - r; i <= x + r; i++) if (!m[j] || m[j][i] !== 'g') return false; return true; };
   for (let y = 4; y < H - 4; y += 4) for (let x = 4 + ((y / 4) % 2) * 3; x < W - 4; x += 6) if (free(x, y, 1)) put((x + y) % 5 === 0 ? 'f' : 'T', x, y);
-  for (const [x, y] of [[36, 24], [47, 24], [36, 32], [47, 32], [33, 28], [50, 28]]) if (m[y][x] === 'g') put('f', x, y);   // fleurs dans l'anneau
+  for (const [x, y] of [[36, 20], [47, 20], [36, 27], [47, 27], [34, 24], [49, 24]]) if (m[y][x] === 'g') put('f', x, y);   // fleurs dans l'anneau
   // Farmwest (7b) : le centre-ville sur son plateau — falaise en terrasses au nord (^), rivière à l'est et au sud (w), ponts en bois (=)
   for (let x = 0; x < W; x++) { m[0][x] = '^'; m[1][x] = '^'; }
   for (let y = 2; y < H; y++) m[y][W - 2] = y === TOWN_STREET[0] ? '=' : 'w';
@@ -731,7 +733,7 @@ LAYOUTS.port = (() => {
 
 export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb%';   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
-export const UI_TILES = { W: 'mairie', $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
+export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 
 export const SCENES = {
   farm: { W: CFG.W, H: CFG.H, doors: [
@@ -917,8 +919,8 @@ retarget('plage', 'town', 'route_plage', { x: 4.9, y: 42.2 });
 // 20/11 (demande de l'utilisateur) : on entre dans les magasins du centre-ville et on parle au vendeur, derrière son comptoir
 // (personne derrière tant que le personnage n'existe pas). Comptoir (K) : ouvre le magasin.
 export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara', bakery: 'suzie', butcher: 'gerald', fishmonger: 'mikou', general: 'michou', library: 'mary', sheriff: 'jojo', mairie: 'luna' };   // 02/12 : Luna tient le guichet de la mairie   // 25/11 : Sara à l'animalerie ; 27/11 (lot 4, [6]) : choix de l'utilisateur
-export const SHOP_OF = { G: 'forge', M: 'market', U: 'general', I: 'library', E: 'sheriff', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
-export const SHOP_NAMES = { market: 'La halle du marché', forge: 'La forge d’Igor', general: 'Le magasin général de Michou', library: 'La bibliothèque', sheriff: 'Le bureau du shérif', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
+export const SHOP_OF = { G: 'forge', M: 'market', U: 'general', I: 'library', E: 'sheriff', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger', B: 'bank', N: 'post', K: 'prison', W: 'mairie' };   // 02/12 (soir) : tous les bâtiments s'entrent par la porte
+export const SHOP_NAMES = { bank: 'La banque', post: 'La poste', prison: 'La prison', mairie: 'La mairie', market: 'La halle du marché', forge: 'La forge d’Igor', general: 'Le magasin général de Michou', library: 'La bibliothèque', sheriff: 'Le bureau du shérif', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
 for (const [ch, ui] of Object.entries(SHOP_OF)) {
   const B = TOWN_B[ch], sc = 'shop_' + ui;
   LAYOUTS[sc] = ['##########', '#WWWWWWWW#', '#C......C#', '#.KKKKKK.#', '#........#', '#P......P#', '####DD####'];
@@ -931,7 +933,9 @@ LAYOUTS.shop_library = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', 
 LAYOUTS.shop_gare = ['##########', '#WWWWWWWW#', '#..KKKK..#', '#........#', '#BB....BB#', '#........#', '####DD####'];
 SCENES.shop_gare = { W: 10, H: 7, shop: null, gare: true, doors: [4, 5].map(x => ({ x, y: 6, to: 'gare', spawn: { x: 10, y: 5.8 } })) };
 LAYOUTS.shop_sheriff = ['##########', '#WWWWWWWW#', '#jjj..qq.#', '#jjj.....#', '#........#', '#P......P#', '####DD####'];
-SCENES.shop_sheriff.shop = null; SCENES.shop_sheriff.sheriff = true;   // pas un magasin : on y voit Jojo (et la cellule)
+SCENES.shop_sheriff.shop = null; SCENES.shop_sheriff.sheriff = true;
+LAYOUTS.shop_prison = ['##########', '#WWWWWWWW#', '#jjj..jjj#', '#jjj..jjj#', '#........#', '#P..KK..P#', '####DD####'];   // 02/12 (soir) : deux cellules, un petit bureau
+LAYOUTS.shop_mairie = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#P......P#', '####DD####'];   // 02/12 (soir) : le guichet de Luna (registre, fêtes, projets)   // pas un magasin : on y voit Jojo (et la cellule)
 export const SHOP_SPAWN = { x: 5, y: 5.2 };
 export const VENDOR_POS = { x: 4.5, y: 2.8 };
 // 20/11 (demande de l'utilisateur) : plus de chemins qui ne mènent à rien. Un chemin qui touche un bord sans sortie est
