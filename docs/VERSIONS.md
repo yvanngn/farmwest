@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.27** — 2026-12-02 22:36 — Objets : champignons
 - **0.4.26** — 2026-12-02 22:13 — Objets : lot 5
 - **0.4.25** — 2026-12-02 14:58 — Hailey attend devant l'étal jusqu'à la présentation
 - **0.4.24** — 2026-12-02 14:52 — Horaires : tests et Hailey libre
