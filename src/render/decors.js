@@ -11,7 +11,7 @@ export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', '
 export const TOWN_BAT = {
   E: { sign: null, sprite: 'bat_sherif', px: 4 }, J: { sign: null, sprite: 'bat_atelier', px: 4 }, G: { sign: null, sprite: 'bat_forge', px: 4 }   /* 01/12 : nouveaux dessins de face avec le nom déjà dans l'image : pas de plaque */,
   A: { sign: 'ANIMALERIE', sy: .40, sprite: 'bat_animalerie', px: 4 }, I: { sign: null, sprite: 'bat_bibliotheque', px: 4 }, O: { sign: null, sprite: 'bat_boulangerie', px: 4 },
-  V: { sign: null, sprite: 'bat_boucherie', px: 4 }, Y: { sign: null, sprite: 'bat_restaurant', px: 4 }, R: { sign: null, sprite: 'bat_bar', px: 4 }, F: { sign: null, sprite: 'bat_fontaine', px: 4 },   // 02/12 : bar d'Ed, fontaine du rond-point
+  V: { sign: null, sprite: 'bat_boucherie', px: 4 }, Y: { sign: null, sprite: 'bat_restaurant', px: 4 }, R: { sign: null, sprite: 'bat_bar', px: 4 }, W: { sign: null, sprite: 'bat_mairie', px: 4 }, F: { sign: null, sprite: 'bat_fontaine', px: 4 },   // 02/12 : bar d'Ed, fontaine du rond-point
   U: { sign: null, sprite: 'bat_magasin', px: 4 }, Z: { sign: 'POISSONNERIE', sy: .58, sprite: 'bat_poissonnerie', px: 4 }, P: { sign: 'VÉTÉRINAIRE', sy: .56, sprite: 'bat_veto', px: 4, when: S => !!(S.veto && S.veto.built) }, K: { sign: 'PRISON', sy: .50, sprite: 'bat_prison', px: 4 }, B: { sign: 'BANQUE', sy: .60, sprite: 'bat_banque', px: 4 }, N: { sign: 'POSTE', sy: .45, sprite: 'bat_poste', px: 4 }, M: { sign: 'MARCHÉ', sy: .52, sprite: 'bat_halle', px: 4 }
 };
 export const BAT_W = 35;   // 30/11 (soir) : largeur affichée d'un bâtiment = BAT_W px par tuile de largeur du plan (était 28 : trop petits)

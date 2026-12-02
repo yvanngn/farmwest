@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.21** — 2026-12-02 14:25 — Patch 0.5.0 : nouveau centre-ville et mairie
 - **0.4.20** — 2026-12-02 14:20 — Vagabond : corps de profil retournés
 - **0.4.19** — 2026-12-02 14:11 — Pigeonnier, pigeons en vol, profil du vagabond
 - **0.4.18** — 2026-12-02 13:19 — Chat et chien à la même taille

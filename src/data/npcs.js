@@ -187,7 +187,7 @@ export const HAILEY = {
   // Lieux nommés, puis la journée : [heure de début, lieu]. Les variantes sont choisies selon le jour.
   places: {
     maison: { scene: 'hailey', x: 3.5, y: 3.7 }, clinique: { scene: 'clinique', x: 10, y: 4.6 },   /* 23/11 : derrière son bureau */
-    perron: { scene: 'quartier', x: 25.5, y: 15.8 }, place: { scene: 'town', x: 13.5 * 1.9, y: 6.2 * 1.7 },   /* (01/12 : ville agrandie × 1,9 × 1,7) */
+    perron: { scene: 'quartier', x: 25.5, y: 15.8 }, place: { scene: 'town', x: 38.5, y: 34.5 },   /* (02/12 : devant la fontaine de la mairie, patch 0.5.0) */
     foret: { scene: 'foret', x: 19.5, y: 12.5 }
   },
   routine: {

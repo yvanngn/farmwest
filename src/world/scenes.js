@@ -248,62 +248,62 @@ export const LAYOUTS = {
 // une rue des commerces au sud (y24), une avenue (x20-21) qui descend jusqu'à la villa du maire.
 // 25/11 (demande de l'utilisateur) : centre-ville deux fois plus grand (× 1,5 en largeur, × 1,4 en hauteur) ; les bâtiments
 // gardent leur taille mais s'écartent (rues et places plus larges, on peut s'y promener). Plan d'origine ci-dessous, mis à l'échelle.
-export const TOWN_SX = 1.9, TOWN_SY = 1.7;   // 01/12 : centre-ville agrandi (était 1,5 × 1,4) pour espacer les bâtiments, devenus plus grands
+// 02/12 (patch 0.5.0, lot 1, demande de l'utilisateur) : centre-ville × 1,3 et réorganisé par quartiers : la MAIRIE au
+// milieu, entourée d'une promenade ronde, la fontaine devant elle ; les marchés en haut (le long de la rue du nord) ;
+// l'artisanat en bas à gauche, le shérif et la prison en bas à droite ; les autres bâtiments au sud, excentrés.
+// Coordonnées finales (cases). TOWN_SX / TOWN_SY ne servent plus qu'aux vieux repères exprimés sur le plan d'origine.
+export const TOWN_SX = 2.47, TOWN_SY = 2.2;
 export const tX = v => Math.round(v * TOWN_SX), tY = v => Math.round(v * TOWN_SY);
-const TOWN_B0 = {
-  M: { x: 3, y: 2, w: 7, h: 3 }, U: { x: 25, y: 2, w: 4, h: 3 },
-  F: { x: 15, y: 6, w: 3, h: 3 }, J: { x: 3, y: 13, w: 4, h: 3 }, A: { x: 27, y: 13, w: 3, h: 3 },
-  O: { x: 3, y: 20, w: 4, h: 3 }, V: { x: 13, y: 20, w: 4, h: 3 }, Z: { x: 28.5, y: 20, w: 4, h: 3 },
-  R: { x: 9, y: 13, w: 4, h: 3 },   // 16/11 : le bar d'Ed (porte x11)
-  E: { x: 3, y: 26, w: 4, h: 3 },   // Farmwest (7c) : bureau du shérif (décor)
-  G: { x: 23, y: 17, w: 4, h: 3 },   // 20/11 : la forge d'Igor
-  Y: { x: 13, y: 26, w: 5, h: 3 },   // Farmwest (lot 5) : le restaurant (porte x15), à la place de l'ancienne villa
-  I: { x: 8, y: 20, w: 4, h: 3 },   // 27/11 (lot 4, [6]) : la bibliothèque de Mary (le magasin d'amélioration est supprimé ; à sa place, U, le magasin général de Michou)
-  P: { x: 25, y: 26, w: 4, h: 3 }   // 25/11 (lettre P) : terrain réservé au cabinet vétérinaire de Myst (quête à 5 cœurs, src/systems/veto.js)
+export const TOWN_W = 84, TOWN_H = 70;
+export const TOWN_STREET = [13, 15], TOWN_AVENUE = [41, 42], TOWN_SHOPS_ROW = [52, 53];
+export const TOWN_RING = { cx: 41.5, cy: 28.5, r: 10 };   // promenade ronde autour de la mairie (anneau pavé de 2 cases)
+export const TOWN_PLAZA = [34, 21, 49, 36];   // le cœur pavé, dans l'anneau
+export const TOWN_B = {
+  // les marchés, en haut (portes sur le trottoir du nord, y 8)
+  M: { x: 5, y: 4, w: 7, h: 3 }, O: { x: 15, y: 4, w: 4, h: 3 }, V: { x: 22, y: 4, w: 4, h: 3 }, Z: { x: 29, y: 4, w: 4, h: 3 },
+  U: { x: 50, y: 4, w: 4, h: 3 }, A: { x: 58, y: 4, w: 3, h: 3 }, N: { x: 65, y: 4, w: 4, h: 3 },
+  // au centre : la mairie et sa fontaine
+  W: { x: 39, y: 23, w: 5, h: 4 }, F: { x: 40, y: 30, w: 3, h: 3 },
+  // l'artisanat, en bas à gauche (disposé en quinconce)
+  J: { x: 7, y: 40, w: 4, h: 3 }, G: { x: 17, y: 44, w: 4, h: 3 },
+  // le shérif et la prison, en bas à droite
+  E: { x: 64, y: 40, w: 4, h: 3 }, K: { x: 72, y: 45, w: 4, h: 3 },
+  // les autres, au sud (excentrés)
+  R: { x: 13, y: 56, w: 4, h: 3 }, Y: { x: 23, y: 58, w: 5, h: 3 }, I: { x: 51, y: 56, w: 4, h: 3 },
+  B: { x: 60, y: 58, w: 4, h: 3 }, P: { x: 69, y: 56, w: 4, h: 3 }
 };
-export const TOWN_B = Object.fromEntries(Object.entries(TOWN_B0).map(([k, b]) => [k, { ...b, x: tX(b.x), y: tY(b.y) }]));
-// 01/12 : la banque (B) et la poste (N), sur la rue des commerces, de part et d'autre de l'avenue (coordonnées finales)
-TOWN_B.P = { x: 47, y: 44, w: 4, h: 3 };   // 01/12 : le terrain à bâtir (cabinet vétérinaire) : en bas à droite du centre-ville, avec de l'espace libre autour (d'autres terrains pourront venir)
-TOWN_B.B = { x: 32, y: 22, w: 4, h: 3 }; TOWN_B.N = { x: 34, y: 3, w: 4, h: 3 };   // la poste au nord (avant : contre l'animalerie)
-TOWN_B.K = { x: 57, y: 48, w: 4, h: 3 };   // la prison, isolée au sud-est
-export const TOWN_LAMPS = [[10, 8], [23, 8], [8, 12], [23, 12], [10, 25], [24, 25]].map(([x, y]) => [tX(x), tY(y)]);
-export const TOWN_W = tX(34), TOWN_H = tY(32);
-export const TOWN_STREET = [tY(10), tY(12) - 1], TOWN_SHOPS_ROW = [tY(24), tY(25) - 1], TOWN_AVENUE = [tX(20), tX(22) - 1], TOWN_PLAZA = [tX(12), tY(5), tX(22) - 1, tY(10) - 1];
+export const TOWN_BENCHES = [[37, 18], [46, 18], [31, 28], [52, 28], [37, 39], [46, 39]];   // sur la promenade (bancs « b »)
+export const TOWN_LAMPS = [[10, 9], [26, 9], [55, 9], [70, 9], [34, 20], [49, 20], [34, 37], [49, 37], [12, 49], [69, 49], [20, 62], [60, 62]];
 function buildTown() {
-  const W = TOWN_W, H = TOWN_H;
+  const W = TOWN_W, H = TOWN_H, R = TOWN_RING;
   const m = Array.from({ length: H }, () => Array(W).fill('g'));
   const pave0 = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m[y] && m[y][x] != null) m[y][x] = '.'; };
-  const pave = (x0, y0, x1, y1) => pave0(x0 === 0 ? 0 : tX(x0), tY(y0), x1 === W - 1 ? W - 1 : tX(x1 + 1) - 1, tY(y1 + 1) - 1);   // (coordonnées du plan d'origine)
-  const put = (ch, x0, y0, w = 1, h = 1) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) m[y][x] = ch; };
-  pave0(0, TOWN_STREET[0], W - 1, TOWN_STREET[1]);   // grande rue (ouest → est)
-  pave(12, 5, 21, 9);                     // place de la fontaine
-  pave0(tX(2), TOWN_SHOPS_ROW[0], tX(32) - 1, TOWN_SHOPS_ROW[1]);   // rue des commerces
-  pave(18, 29, 19, 29);   // trottoir du restaurant jusqu'à l'avenue
-  pave(22, 29, 23, 29);   // 25/11 : trottoir du cabinet vétérinaire jusqu'à l'avenue
-  pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue jusqu'à la sortie sud (pont → station balnéaire) ; la villa du Maire est effacée (il vit au ranch)
-  for (const k of 'MUJAOVZRYEPIBNK') { const b = TOWN_B[k]; pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h); }
-  { const b = TOWN_B.I; pave0(b.x + 1, b.y + b.h, b.x + 2, TOWN_SHOPS_ROW[0] + 9); }   // 27/11 : allée de la bibliothèque jusqu'à la rue   // trottoir devant chaque porte
-  pave(6, 5, 6, 9); pave(26, 5, 26, 9);   // halle et magasin → grande rue
-  pave(7, 12, 7, 16); pave(30, 12, 30, 16); pave(4, 17, 4, 19); pave(28, 17, 28, 19); pave(15, 12, 15, 19);   // ruelles
+  const put = (ch, x0, y0, w = 1, h = 1) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (m[y] && m[y][x] != null) m[y][x] = ch; };
+  pave0(0, TOWN_STREET[0], W - 1, TOWN_STREET[1]);   // grande rue (gare à l'ouest → pont du rond-point à l'est)
+  pave0(3, 8, 72, 8);   // trottoir des marchés
+  for (const x of [13, 27, 47, 63]) pave0(x, 9, x + 1, TOWN_STREET[0] - 1);   // ruelles des marchés jusqu'à la grande rue
+  pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue : grande rue → mairie → sortie sud (plage)
+  pave0(TOWN_AVENUE[0] - 1, H - 6, TOWN_AVENUE[1] + 1, H - 2);   // (élargie devant la sortie de quatre cases)
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x + .5 - R.cx, (y + .5 - R.cy) * 1.15); if (d >= R.r - 1 && d < R.r + 1) m[y][x] = '.'; }   // la promenade ronde
+  pave0(36, 27, 47, 29); pave0(37, 22, 46, 22); pave0(38, 33, 45, 34);   // le parvis de la mairie, autour de la fontaine
+  pave0(3, TOWN_SHOPS_ROW[0], W - 6, TOWN_SHOPS_ROW[1]);   // rue du bas (artisanat ↔ shérif, par l'avenue)
+  pave0(8, 62, 76, 62);   // rue du sud (bâtiments excentrés)
+  for (const [k, b] of Object.entries(TOWN_B)) if (k !== 'F' && k !== 'W') pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h);   // trottoir devant chaque porte
+  const link = (x, y0, y1) => pave0(x, Math.min(y0, y1), x, Math.max(y0, y1));
+  link(9, 43, 51); link(19, 47, 51); link(66, 43, 51); link(74, 48, 51);   // artisanat et shérif → rue du bas
+  link(15, 59, 62); link(25, 61, 62); link(53, 59, 62); link(62, 61, 62); link(71, 59, 62);   // le sud → rue du sud
+  link(8, 53, 62); link(76, 53, 62);   // la rue du sud rejoint la rue du bas aux deux bouts
   for (const [k, b] of Object.entries(TOWN_B)) put(k, b.x, b.y, b.w, b.h);
-  put('D', TOWN_AVENUE[0], H - 1); put('D', TOWN_AVENUE[0] + 1, H - 1);   // au sud : le pont vers la station balnéaire
-  put('D', 0, TOWN_STREET[0]); put('D', W - 1, TOWN_STREET[0]);   // Farmwest : à l'ouest la gare, à l'est le pont vers le rond-point
+  put('D', TOWN_AVENUE[0], H - 1); put('D', TOWN_AVENUE[0] + 1, H - 1);
+  put('D', 0, TOWN_STREET[0]); put('D', W - 1, TOWN_STREET[0]);
   for (let y = 0; y < H; y++) for (const x of [0, W - 1]) if (m[y][x] === 'g' || (m[y][x] === '.' && y !== TOWN_STREET[0])) m[y][x] = y % 3 === 1 ? 'T' : 'h';   // bordures : arbres et haies
-  for (let x = 0; x < W; x++) for (const y of [0, H - 1]) if (m[y][x] === 'g' || (m[y][x] === '.' && m[y][x] !== 'D')) m[y][x] = x % 3 === 0 ? 'T' : 'h';
-  for (const [x, y] of [[9, 3], [23, 3], [10, 15], [24, 15], [9, 21], [23, 21], [8, 28], [26, 28], [12, 14], [18, 16], [16, 18], [7, 9], [27, 9], [19, 27]].map(([x, y]) => [tX(x), tY(y)])) if (m[y][x] === 'g') m[y][x] = 'T';   // (plus d'arbres : la ville est plus grande)
-  for (const [x, y] of TOWN_LAMPS) put('L', x, y);
-const SHOP_OF_LETTERS = { G: 1, M: 1, U: 1, I: 1, E: 1, J: 1, A: 1, O: 1, V: 1, Z: 1 };   // 01/12 : pas de buisson devant une porte de magasin
-  for (let [x, y] of [[13, 5], [19, 5], [12, 9], [20, 9], [16, 23], [9, 23]].map(([x, y]) => [tX(x), tY(y)])) { if (Object.keys(SHOP_OF_LETTERS).some(k => TOWN_B[k] && Math.abs(x - (TOWN_B[k].x + (TOWN_B[k].w >> 1))) <= 1 && y > TOWN_B[k].y && y <= TOWN_B[k].y + TOWN_B[k].h + 5)) x += 3; put('b', x, y); }
-  for (const [x, y] of [[11, 2], [22, 2], [2, 26], [31, 26], [12, 22], [24, 22], [8, 18], [25, 18]].map(([x, y]) => [tX(x), tY(y)])) if (m[y] && m[y][x] === 'g') put('f', x, y);
-  // 01/12 : petit square vert entre la banque et la rue du bas (arbres et fleurs), autre coin de pelouse derrière la poste
-  for (const [x, y] of [[31, 28], [36, 28], [31, 34], [36, 34], [44, 27], [50, 28], [46, 26]]) if (m[y][x] === 'g') put('T', x, y);
-  for (const [x, y] of [[32, 28], [35, 28], [32, 33], [35, 33], [45, 27], [49, 28], [47, 26], [43, 28]]) if (m[y][x] === 'g') put('f', x, y);
-  pave0(33, 26, 34, 27);   // allée du square
-  pave0(42, 47, 46, 47);   // 01/12 : du trottoir du terrain à bâtir jusqu'à l'avenue
-  pave0(36, 6, 36, 8);   // 01/12 : de la poste à la place
-  pave0(42, 51, 56, 51);   // 01/12 : chemin du sud jusqu'à la prison
-  for (const [x, y] of [[20, 4], [31, 4], [41, 5], [44, 7], [18, 3], [45, 3]]) if (m[y][x] === 'g') put('T', x, y);   // 01/12 : le nord du centre-ville, moins vide
-  for (const [x, y] of [[21, 5], [32, 6], [40, 6], [43, 4], [19, 5], [46, 6], [30, 3]]) if (m[y][x] === 'g') put('f', x, y);
+  for (let x = 0; x < W; x++) for (const y of [0, H - 1]) if (m[y][x] === 'g' || m[y][x] === '.') m[y][x] = x % 3 === 0 ? 'T' : 'h';
+  for (const [x, y] of TOWN_BENCHES) if (m[y][x] === '.' || m[y][x] === 'g') put('b', x, y);
+  for (const [x, y] of TOWN_LAMPS) if (m[y][x] === 'g' || m[y][x] === '.') put('L', x, y);
+  // la nature entre les quartiers : arbres et jardinières sur la pelouse, jamais collés à une porte ni à un chemin
+  const free = (x, y, r) => { for (let j = y - r; j <= y + r; j++) for (let i = x - r; i <= x + r; i++) if (!m[j] || m[j][i] !== 'g') return false; return true; };
+  for (let y = 4; y < H - 4; y += 4) for (let x = 4 + ((y / 4) % 2) * 3; x < W - 4; x += 6) if (free(x, y, 1)) put((x + y) % 5 === 0 ? 'f' : 'T', x, y);
+  for (const [x, y] of [[36, 24], [47, 24], [36, 32], [47, 32], [33, 28], [50, 28]]) if (m[y][x] === 'g') put('f', x, y);   // fleurs dans l'anneau
   // Farmwest (7b) : le centre-ville sur son plateau — falaise en terrasses au nord (^), rivière à l'est et au sud (w), ponts en bois (=)
   for (let x = 0; x < W; x++) { m[0][x] = '^'; m[1][x] = '^'; }
   for (let y = 2; y < H; y++) m[y][W - 2] = y === TOWN_STREET[0] ? '=' : 'w';
@@ -731,7 +731,7 @@ LAYOUTS.port = (() => {
 
 export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb%';   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
-export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
+export const UI_TILES = { W: 'mairie', $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 
 export const SCENES = {
   farm: { W: CFG.W, H: CFG.H, doors: [
@@ -1065,7 +1065,7 @@ for (const [sc, S] of Object.entries(SCENES)) { const L = LAYOUTS[sc]; if (!S.ou
     if (L[y][x] === 'T') setCell(sc, x, y, [L[y][x - 1], L[y][x + 1], L[y - 1][x], L[y + 1][x]].find(c => 'sg'.includes(c)) || 's'); }
 
 // 21/11 (demande de l'utilisateur) : plus de fontaine au centre-ville (la place pavée reste) ; seule la fontaine du rond-point (place de la cavalerie) est gardée.
-LAYOUTS.town = LAYOUTS.town.map(r => r.replace(/F/g, '.'));
+// 02/12 (patch 0.5.0) : la fontaine revient, devant la mairie (dessinée de face : TOWN_BAT.F, bat_fontaine).
 
 // 25/11 : chez un voisin, ses bâtiments (« house@2 »…) ont la même forme que les miens.
 for (const b of ['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']) for (let l = 0; l < 4; l++) {

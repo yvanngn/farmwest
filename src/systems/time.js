@@ -1,4 +1,5 @@
 import { genre } from '../core/genre.js';   // 25/11 : rêves accordés au genre du héros
+import { mairieNewDay } from './mairie.js';
 import { bump } from './stats.js';
 import { forecastNewDay } from './calendar.js';
 import { standNewDay } from './stand.js';
@@ -42,7 +43,7 @@ export function newDay(g, slept) {
   animalsNewDay(S);
   socialNewDay(S);
   regrow(g);
-  cropsNewDay(S); mailNewDay(g, levelOf(S.pxp || 0)); const paid = standNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
+  cropsNewDay(S); mailNewDay(g, levelOf(S.pxp || 0)); const paid = standNewDay(g); mairieNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
   if (!slept && paid) g.bus.emit('toast', `🌙 Franck, le coursier de nuit, t'a apporté ${paid.total} $ pour tes ventes à l'étal.`);   // 19/11 : l'étal vend pendant la nuit
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);

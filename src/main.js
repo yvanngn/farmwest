@@ -132,6 +132,7 @@ import { createSellPanel } from './ui/sellPanel.js';
 import { createBattleUI } from './ui/battle.js';
 import { tickBattle } from './systems/battle.js';
 import { createCalendarPanel } from './ui/calendarPanel.js';
+import { createMairiePanel } from './ui/mairiePanel.js';
 import { createPotPanel } from './ui/potPanel.js';
 import { etalTick, etalSceneTick } from './systems/etal.js';
 import { createStandPanel } from './ui/standPanel.js';
@@ -179,6 +180,7 @@ const battleUI = createBattleUI(g, audio);   // lot 30a : combat au tour par tou
 g.bus.on('net', m => mp && mp.send && mp.send(m.event, m.payload));   // lot 30c : messages des combats en équipe
 const standPanel = createStandPanel(g, audio);   // 19/11 : l'étal (sur la place du panneau)
 const calendarPanel = createCalendarPanel(g, audio);
+const mairiePanel = createMairiePanel(g, audio);   // 02/12 (patch 0.5.0)
 const potPanel = createPotPanel(g, audio);   // 20/11 : cuisine au chaudron   // 19/11 : le grand panneau (calendrier, météo)
 const chestPanel = createChestPanel(g, audio);
 createFishPanel(g, audio);
@@ -203,7 +205,7 @@ function wireBus() {
   g.bus.on('openChest', c => chestPanel.open(c));
   g.bus.on('showMap', () => { mapView.open(); toast('🗺️ Le plan est toujours là : bouton 🗺️ en haut à droite (ou touche M).'); });
   g.bus.on('clinic', e => { const h = NPCS.hailey, lines = e && e.off === 'repos' ? h.clinicRepos : e && e.off === 'nuit' ? h.clinicNuit : h.clinic; setTimeout(() => g.bus.emit('say', { name: h.name, color: h.color, voice: h.voice, lines }), 600); });
-  g.bus.on('open', what => what === 'texts' ? ouvrirTextesCommuns() : what === 'pot' ? potPanel.open() : what === 'settings' ? settingsPanel.open() : what === 'journal' ? menu.openJournal() : what === 'board' ? board.open() : what === 'sell' ? sellPanel.open() : what === 'dump' ? sellPanel.open('dump') : String(what).startsWith('sellTo:') ? sellPanel.open('shop:' + what.slice(7)) : what === 'stand' ? standPanel.open() : what === 'calendar' ? calendarPanel.open() : what === 'quests' ? menu.open('quests', true) : menu.open(what, true));
+  g.bus.on('open', what => what === 'texts' ? ouvrirTextesCommuns() : what === 'pot' ? potPanel.open() : what === 'settings' ? settingsPanel.open() : what === 'journal' ? menu.openJournal() : what === 'board' ? board.open() : what === 'sell' ? sellPanel.open() : what === 'dump' ? sellPanel.open('dump') : String(what).startsWith('sellTo:') ? sellPanel.open('shop:' + what.slice(7)) : what === 'stand' ? standPanel.open() : what === 'calendar' ? calendarPanel.open() : what === 'mairie' ? mairiePanel.open() : what === 'quests' ? menu.open('quests', true) : menu.open(what, true));
 }
 wireBus();
 

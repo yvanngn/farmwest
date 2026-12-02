@@ -1,4 +1,6 @@
 import { BAT_FERMES } from '../data/batiments.js';
+import { mairieOpen } from './mairie.js';
+import { MAIRIE_TEXTS } from '../data/mairietexts.js';
 import { AIDE } from '../data/aide.js';
 import { coopDeposit } from './coopjob.js';
 import { raoulTalk } from './raoul.js';
@@ -266,6 +268,7 @@ function act0(g, tx, ty) {
   if (sc === 'town') { const t = tileAt(sc, tx, ty), shop = SHOP_OF[t];
     if (shop) { enterScene(g, 'shop_' + shop, SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 20/11 : on entre dans le magasin
     if (BAT_FERMES[t]) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', BAT_FERMES[t].msg); return 'locked'; }
+    if (t === 'W' && !mairieOpen(g.S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MAIRIE_TEXTS.ferme); return 'closed'; }   // 02/12 : la mairie (8 h – 18 h, pas le dimanche)
     const ui = UI_TILES[t]; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } return 'none'; }
   if (SCENES[sc] && SCENES[sc].shop && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) {   // le comptoir (ou le vendeur derrière)
     const ui = SCENES[sc].shop, v = SHOP_VENDOR[ui] && (g.npcs[SHOP_VENDOR[ui]] || NPCS_ALL[SHOP_VENDOR[ui]]);
