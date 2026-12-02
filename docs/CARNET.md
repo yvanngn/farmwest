@@ -424,3 +424,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : minerais et ressources rares (16, objets-ressources.jpg) ; reste 114 objets (dont 40 du musée).
 - 02/12 : lot 6 (16 ressources, « SUGAR » effacé) ; reste 98 objets (dont 40 du musée).
 - 02/12 : maisons de Luna et Hailey dessinées (maison_luna / maison_hailey, westernHome de town.js : image si elle existe ; textes « Welcome » et pancarte effacés) ; capture du quartier vérifiée.
+- 02/12 : cuisine (16, objets-cuisine.png, étiquette du coca effacée) ; reste 82 objets (dont 40 du musée).

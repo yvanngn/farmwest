@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.35** — 2026-12-02 23:08 — Objets : cuisine
 - **0.4.34** — 2026-12-02 23:04 — Maisons de Luna et Hailey
 - **0.4.33** — 2026-12-02 22:58 — Objets : lot 6
 - **0.4.32** — 2026-12-02 22:55 — Minerais et ressources rares
