@@ -280,7 +280,7 @@ export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   drawCell(c, heroKey(name, L), img, S, col, row, d, x, y);
   return true;
 }
-const PROFIL_OK = { hero_hv_n: 1, hero_fm_n: 1 };   // vagabond et mécano de profil : les images 1 et 3 de la planche ont le torse tourné de dos
+const PROFIL_OK = { hero_hv_n: 1 };   // 02/12 : mécano retirée (planche source corrigée, heroine-mecano-v2.png) ;   // vagabond et mécano de profil : les images 1 et 3 de la planche ont le torse tourné de dos
 // 29/11 : pour ces deux-là, le cycle de profil est : pas (image 0), passage, pas (image 2), passage. Le passage est l'image « debout »
 // (5e colonne : mêmes jambes jointes, même profil, bras le long du corps), levée d'un pixel. Tout vient de la planche d'origine.
 // 30/11 : dans l'image « debout » de ces deux planches, les pieds pointent vers l'arrière (le visage regarde à gauche, les bouts de
@@ -791,7 +791,7 @@ function drawAnimalPlanche(c, a, now, def) {
   const col = a.moving ? Math.floor(now / (a.type === 'rabbit' ? 110 : 150)) % 4 : standCol(S);
   const px = Math.round(a.x * T), py = Math.round(a.y * T);
   const sit = !a.moving && (a.type === 'dog' || a.type === 'cat') ? 'ani_' + a.type + '_sit_s' : null, si = sit && decor(sit);   // 02/12 : assis à l'arrêt (profil)
-  if (si) { const H = a.type === 'dog' ? 14 : 13; groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2); drawDecor(c, sit, px, py + 6, H * si.naturalWidth / si.naturalHeight, !a.f); }
+  if (si) { const H = a.type === 'dog' ? 14 : 17; groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2); drawDecor(c, sit, px, py + 6, H * si.naturalWidth / si.naturalHeight, !a.f); }
   else {
   groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2);
   drawCell(c, name, img, S, col, row, d, Math.round(px - S.fw / 2), py + 6 - S.fh); }

@@ -407,3 +407,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 02/12 : cochon (`ani_pig`) et mouton (`ani_sheep`, profil 3 et 4 retournés) en planche animée.
 - 02/12 : chat (`ani_cat`, profil 1 et 2 retournés) et chien (`ani_dog`) en planche animée ; à l'arrêt ils se tiennent debout (plus de pose assise : 4e ligne à demander si voulu). Tous les animaux de la ferme ont leur planche.
 - 02/12 : chien et chat **assis à l'arrêt** (décors `ani_<type>_sit_s`, profil, retourné selon le regard ; poses de face et de dos découpées aussi : `_sit_f`, `_sit_b`).
+- 02/12 : chat agrandi (H 13 → 17, assis 17) ; mécano retirée de PROFIL_OK (sprites.js) : à l'arrêt de profil elle prend sa colonne debout corrigée, la marche de profil utilise ses 4 images.

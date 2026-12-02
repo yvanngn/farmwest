@@ -1,4 +1,4 @@
 // Version du jeu (semver horodaté). Fichier écrit par `node tools/version.mjs` : ne pas modifier à la main.
 // Patch = automatique à chaque publication ; mineure et majeure = seulement quand l'utilisateur le demande.
-export const VERSION = { major: 0, minor: 4, patch: 16, date: '2026-12-02T12:52' };
+export const VERSION = { major: 0, minor: 4, patch: 17, date: '2026-12-02T13:10' };
 export const versionLabel = (v = VERSION) => `v${v.major}.${v.minor}.${v.patch} · ${v.date.slice(8, 10)}/${v.date.slice(5, 7)}/${v.date.slice(0, 4)} ${v.date.slice(11, 16)}`;
