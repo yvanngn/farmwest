@@ -788,10 +788,10 @@ export function animalView(a) {
 function drawAnimalPlanche(c, a, now, def) {
   const name = 'ani_' + a.type, S = SHEETS[name], img = S && sheetImage(name); if (!img) return false;
   const v = animalView(a), row = v === 'front' ? 0 : v === 'back' ? 1 : 2, d = row < 2 ? row : (a.f ? 2 : 3);
-  const col = a.moving ? Math.floor(now / (a.type === 'rabbit' ? 110 : 150)) % 4 : standCol(S);
+  const col = a.moving ? Math.floor(now / (a.type === 'rabbit' || a.type === 'cat' ? 110 : 150)) % 4 : standCol(S);
   const px = Math.round(a.x * T), py = Math.round(a.y * T);
   const sit = !a.moving && (a.type === 'dog' || a.type === 'cat') ? 'ani_' + a.type + '_sit_s' : null, si = sit && decor(sit);   // 02/12 : assis à l'arrêt (profil)
-  if (si) { const H = a.type === 'dog' ? 14 : 17; groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2); drawDecor(c, sit, px, py + 6, H * si.naturalWidth / si.naturalHeight, !a.f); }
+  if (si) { const H = a.type === 'dog' ? 18 : 19; groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2); drawDecor(c, sit, px, py + 6, H * si.naturalWidth / si.naturalHeight, !a.f); }
   else {
   groundShadow(c, px, py + 5, Math.max(4, S.fw / 3 | 0), 2);
   drawCell(c, name, img, S, col, row, d, Math.round(px - S.fw / 2), py + 6 - S.fh); }
