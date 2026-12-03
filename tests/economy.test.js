@@ -139,7 +139,7 @@ test('bac de vente : on choisit quoi vendre et combien ; les ventes sont notées
   assert.equal(S.money, gain); assert.ok(gain > 0);
   assert.deepEqual(S.saleLog.map(x => [x.id, x.n]), [['wood', 4], ['berry', 3]]);
   const opened = []; g.bus.on('open', w => opened.push(w));
-  S.scene = 'place'; assert.equal(act(g, 17, 5), 'stand'); assert.equal(act(g, 12, 4), 'calendar'); assert.deepEqual(opened, ['stand', 'calendar'], '19/11 : l’étal et le grand panneau, sur la place');
+  S.scene = 'place'; assert.equal(act(g, 21, 5), 'stand'); assert.equal(act(g, 17, 4), 'calendar'); assert.deepEqual(opened, ['stand', 'calendar'], '19/11 : l’étal et le grand panneau, sur la place');
 });
 
 // 20/11 : la décharge (tout, 50 %) et la revente aux marchands (ce qu'ils vendent, 75 %)
