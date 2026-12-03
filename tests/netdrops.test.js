@@ -44,3 +44,14 @@ test('27/11 (lot 5, [1]) : chantier — en tout, reste à mettre, sur soi, pour 
   const { S } = makeGame({ state: { coopJob: { wood: 10, stone: 0 }, inv: { stone: 5 }, x: 24, y: 9 } });
   const site = coopNear(S); assert.ok(site); assert.equal(site.rows[1].bag, 5); assert.equal(site.rows[0].left, 290);
 });
+
+test('03/12 (patch 0.6.0, lot 1) : un objet réclamé sans réponse du serveur réapparaît et se réclame de nouveau', async () => {
+  const { dropVisible, PEND_MS } = await import('../src/systems/netdrops.js');
+  const { g } = makeGame({ net: true });
+  onNetDrop(g, { nid: 'b:1', x: 3, y: 3, id: 'wood', n: 1 }, g.S.scene || 'farm');
+  const d = netDropsIn(g, g.S.scene || 'farm')[0]; d.born = 0;
+  const asks = []; assert.equal(netPickAt(g, 3, 3, id => asks.push(id)), 1);
+  assert.equal(dropVisible(g, d), false, 'caché pendant la demande');
+  d.pendT = g.now() - PEND_MS - 1; assert.equal(dropVisible(g, d), true, 'réapparaît sans réponse');
+  assert.equal(netPickAt(g, 3, 3, id => asks.push(id)), 1, 'nouvelle demande');
+});

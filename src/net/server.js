@@ -25,7 +25,7 @@ export function serverUrl(loc = globalThis.location) {
 
 // Client : api.req(fn, args) → Promise ; api.joinRoom(game, meta) ; api.meta(meta) ; api.bc(ev, p) ; api.on(type, cb).
 export function createApi(url, { WS = globalThis.WebSocket, timeout = 8000 } = {}) {
-  let ws = null, seq = 0, ready = null, room = null, lastMeta = null;
+  let ws = null, seq = 0, ready = null, room = null, lastMeta = null, clockFn = null;   // 03/12 (lot 2) : clockFn → ma date, envoyée en rejoignant la salle
   const wait = new Map(), handlers = {};
   const emit = (t, ...a) => (handlers[t] || []).forEach(f => f(...a));
   function open() {
@@ -43,7 +43,7 @@ export function createApi(url, { WS = globalThis.WebSocket, timeout = 8000 } = {
     return ready;
   }
   async function reconnect() {   // le téléphone a coupé la connexion : on la rétablit, on se ré-identifie, on revient dans le salon
-    try { if (api.profile) await api.req('login', api.profile); else if (api.name) await api.hello(api.name); if (room) send({ t: 'room', game: room, meta: lastMeta }); emit('reconnect'); } catch { setTimeout(reconnect, 5000); }
+    try { if (api.profile) await api.req('login', api.profile); else if (api.name) await api.hello(api.name); if (room) send({ t: 'room', game: room, meta: lastMeta, ...(clockFn ? { clock: clockFn() } : {}) }); emit('reconnect'); } catch { setTimeout(reconnect, 5000); }
   }
   const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
   const api = {
@@ -54,7 +54,8 @@ export function createApi(url, { WS = globalThis.WebSocket, timeout = 8000 } = {
     },
     async hello(name) { const r = await api.req('hello', { name }); api.name = name; api.uid = r.uid; return r.uid; },   // s'identifier sous ce nom (on peut changer de nom : nouvelle identité)
     useProfile(p) { api.profile = { uid: p.uid, token: p.token }; api.uid = p.uid; api.name = null; return p.uid; },   // 28/11 : s'identifier par le profil de l'appareil
-    joinRoom(game, meta) { room = game; lastMeta = meta; send({ t: 'room', game, meta }); },
+    joinRoom(game, meta, clock) { room = game; lastMeta = meta; clockFn = clock || null; send({ t: 'room', game, meta, ...(clockFn ? { clock: clockFn() } : {}) }); },
+    sleep(on) { send({ t: 'sleep', on: !!on }); },   // 03/12 (lot 2) : au lit / levé (heure partagée)
     meta(meta) { lastMeta = meta; send({ t: 'meta', meta }); },
     bc(ev, p) { send({ t: 'bc', ev, p }); },
     claim(id) { send({ t: 'claim', id }); },   // 27/11 (lot 5) : ramasser un objet au sol partagé (réponse : « claimed »)

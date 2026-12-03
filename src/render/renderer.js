@@ -182,7 +182,7 @@ import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
 import { raoulHere } from '../systems/raoul.js';
 import { HORSES, horseAt } from '../systems/horses.js';
-import { netDropsIn } from '../systems/netdrops.js';
+import { netDropsIn, dropVisible } from '../systems/netdrops.js';
 import { ghostRect, canPlace } from '../systems/placement.js';
 import { freeToBuild, FOREST_BLOCK, GFORET_BLOCK } from '../world/map.js';
 import { EMO_CATS, drawEmoCat } from './emocats.js';
@@ -698,7 +698,7 @@ let swing = null;
       ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x + 3, y + 12, 10, 2);
       ctx.save(); ctx.translate(x + 8, y + 10 + b); ctx.rotate(-.6); ctx.fillStyle = '#5a3a22'; ctx.fillRect(-1, 2, 2, 4); ctx.fillStyle = '#e8c26a'; ctx.fillRect(-3, 1, 6, 1); ctx.fillStyle = '#d6dbe0'; ctx.fillRect(-1, -11, 2, 12); ctx.fillStyle = '#fff'; ctx.fillRect(-1, -11, 1, 11); ctx.restore();
     } });
-    for (const d of [...(S.drops || []).filter(d => d.scene === scene && !d.pending), ...netDropsIn(g, scene).filter(d => !d.pending)]) list.push({ z: d.y + .4, d: () => {   // 27/11 (lot 5) : avec les objets posés par les autres joueurs
+    for (const d of [...(S.drops || []).filter(d => d.scene === scene && dropVisible(g, d)), ...netDropsIn(g, scene).filter(d => dropVisible(g, d))]) list.push({ z: d.y + .4, d: () => {   // 27/11 (lot 5) : avec les objets posés par les autres joueurs
       const it = ITEMS[d.id], age = d.born ? g.now() - d.born : 1e9;
       // vol en cloche depuis l'objet cassé, puis petit rebond au sol
       const k = Math.min(1, age / SCATTER_MS), fly = k < 1, ox = fly ? (d.fx + (d.x - d.fx) * k) : d.x, oy = fly ? (d.fy + (d.y - d.fy) * k) : d.y;

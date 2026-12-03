@@ -18,8 +18,10 @@ const OPEN_FN = new Set(['profiles_pins', 'hello', 'ping', 'texts_get', 'prix_ge
 const nk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const BC_EVENTS = new Set(['drop', 'pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'stair', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
 
+import { makeClock, joinClock, stepClock, setSleep, clockMsg } from './clock.js';
 export function createServer({ db, port = PORT, host = HOST, log = console.log }) {
   const rooms = new Map();   // id de partie → Set de connexions
+  const clocks = new Map();  // 03/12 (patch 0.6.0, lot 2) : id de partie → horloge du jeu (la même pour tous)
   const claims = new Map();  // 27/11 : id de partie → objets au sol déjà ramassés (le premier qui réclame l'a)
   const wss = new WebSocketServer({ port, host, maxPayload: 4 * 1024 * 1024 });
   // Textes tenus par le service commun (COMMON_URL) : interrogé régulièrement, différences diffusées à tous.
@@ -44,8 +46,11 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
   }
   function leave(ws) {
     const r = ws.room; if (!r) return; const set = rooms.get(r); ws.room = null;
-    if (set) { set.delete(ws); if (!set.size) { rooms.delete(r); claims.delete(r); } else presence(r); }
+    if (set) { set.delete(ws); if (!set.size) { rooms.delete(r); claims.delete(r); clocks.delete(r); } else { presence(r); const k = clocks.get(r); if (k) { setSleep(k, ws.uid, false); tickClock(r); } } }
   }
+  function roomClock(r, k, why) { const msg = JSON.stringify(clockMsg(k, Date.now(), why)); for (const c of rooms.get(r) || []) if (c.readyState === 1) c.send(msg); }
+  function tickClock(r) { const k = clocks.get(r); if (!k) return; const uids = [...new Set([...(rooms.get(r) || [])].map(c => c.uid).filter(Boolean))], why = stepClock(k, uids, Date.now()); if (why) roomClock(r, k, why); }
+  const clockBeat = setInterval(() => { for (const [r, k] of clocks) { tickClock(r); roomClock(r, k); } }, 5000);   // ≤ 1 message / 5 s par partie
   const FN = {
     hello: async (ws, a) => { ws.uid = await db.hello(a.name); return { uid: ws.uid }; },   // 25/11 : par le nom du joueur
     ping: () => true,
@@ -93,7 +98,9 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
         leave(ws); ws.room = m.game; ws.meta = m.meta || {};
         if (!rooms.has(ws.room)) rooms.set(ws.room, new Set());
         rooms.get(ws.room).add(ws); presence(ws.room);
+        if (m.clock) { const k = clocks.get(ws.room); if (!k) clocks.set(ws.room, makeClock(m.clock, Date.now())); else if (joinClock(k, m.clock, Date.now())) { roomClock(ws.room, k, 'join'); } send(ws, clockMsg(clocks.get(ws.room), Date.now())); }   // 03/12 (lot 2)
       } else if (m.t === 'meta' && ws.room) { ws.meta = m.meta || {}; presence(ws.room); }
+      else if (m.t === 'sleep' && ws.room && ws.uid) { const k = clocks.get(ws.room); if (k) { setSleep(k, ws.uid, !!m.on); tickClock(ws.room); } }   // 03/12 (lot 2) : au lit / levé
       else if (m.t === 'claim' && ws.room && m.id) {   // 27/11 (lot 5) : objet au sol, le premier qui le réclame l'a
         const id = String(m.id).slice(0, 80), got = claims.get(ws.room) || claims.set(ws.room, new Set()).get(ws.room), ok = !got.has(id);
         if (ok) { got.add(id); if (got.size > 20000) got.delete(got.values().next().value); const msg = JSON.stringify({ t: 'bc', ev: 'dropTaken', p: { id, by: ws.uid } }); for (const c of rooms.get(ws.room) || []) if (c !== ws && c.readyState === 1) c.send(msg); }
@@ -108,8 +115,8 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     ws.on('close', () => leave(ws));
   });
   const beat = setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); } }, 30000);   // connexions mortes (téléphone en veille)
-  wss.on('close', () => { clearInterval(beat); communs?.arreter(); prixCommuns?.arreter(); });
-  return { wss, rooms, close: () => new Promise(r => { wss.close(r); for (const c of wss.clients) c.terminate(); }) };
+  wss.on('close', () => { clearInterval(beat); clearInterval(clockBeat); communs?.arreter(); prixCommuns?.arreter(); });
+  return { wss, rooms, clocks, close: () => new Promise(r => { wss.close(r); for (const c of wss.clients) c.terminate(); }) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

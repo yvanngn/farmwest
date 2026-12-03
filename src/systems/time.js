@@ -18,6 +18,7 @@ import { syncForest } from '../world/scenes.js';
 import { toClinic } from './clinic.js';
 import { DREAMS, FETE } from '../data/npcs.js';
 import { feteDue } from './fete.js';
+import { bedWait } from './netclock.js';
 
 export function tickTime(g, dtMs) {
   g.timeAcc += dtMs;
@@ -25,6 +26,7 @@ export function tickTime(g, dtMs) {
     g.timeAcc -= CFG.MS_PER_MIN;
     g.S.minute++;
     if (g.S.minute === CFG.SLEEP_FROM) remind18(g);
+    if (g.netClock && g.S.minute >= CFG.BED_LIMIT - 1) { g.S.minute = CFG.BED_LIMIT - 1; g.timeAcc = 0; return; }   // 03/12 (lot 2) : à plusieurs, le serveur change le jour
     if (g.S.minute >= CFG.BED_LIMIT) { newDay(g, false); toClinic(g, 'nuit'); return; }
   }
 }
@@ -67,6 +69,7 @@ export function nightTransition(g, from) {
 export function sleep(g) {
   // 01/12 (demande de l'utilisateur) : on peut dormir à toute heure (plus d'attente jusqu'à 18 h)
   if (feteDue(g.S)) { g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines: FETE.sleep }); return false; }   // 22/11 : d'abord se présenter au Maire
+  if (g.netClock && !g.clockNight) return bedWait(g, () => sleep(g));   // 03/12 (lot 2) : à plusieurs, on attend que tous soient au lit
   const from = g.S.energy;
   newDay(g, true);
   nightTransition(g, from);

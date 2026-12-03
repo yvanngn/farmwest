@@ -1,3 +1,4 @@
+import { bedWait } from './netclock.js';
 import { feteDue, feteDone, introDone } from './fete.js';
 import { FETE } from '../data/npcs.js';
 // Campement du début : la tente se pose à côté de la cabane ; y dormir ne rend que 50 % de l'énergie
@@ -38,6 +39,7 @@ export function foldTent(g) {
 export function sleepTent(g) {
   const S = g.S;
   if (feteDue(S)) { g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: FETE.sleep }); return false; }   // 22/11 : d'abord se présenter au Maire
+  if (g.netClock && !g.clockNight) return bedWait(g, () => sleepTent(g));   // 03/12 (lot 2) : à plusieurs, on attend que tous soient au lit
   const t = S.tent, from = S.energy;
   newDay(g, true);
   S.energy = Math.round(S.maxE * TENT_ENERGY); S.hp = S.maxHp;   // 27/11 (lot 1, [21]) : toute la vie aussi

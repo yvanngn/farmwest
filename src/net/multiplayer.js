@@ -9,6 +9,7 @@ import { onDuel } from '../systems/duel.js';
 import { onTrade } from '../systems/trade.js';
 import { receiveFarm, receiveFarmEdit, snapshotDue, versionWarnings, sceneTag, sceneHome } from '../systems/farmview.js';
 import { VERSION } from '../version.js';
+import { applyClock, clockOut, bedCheck } from '../systems/netclock.js';
 import { shareDrops, onNetDrop, onDropTaken, onClaimed, netPickAt } from '../systems/netdrops.js';
 export const VERSION_TAG = `${VERSION.major}.${VERSION.minor}.${VERSION.patch}`;
 
@@ -88,13 +89,17 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
         applyPresence(g.others, state, uid, Date.now());
         for (const w of versionWarnings(g.others, VERSION_TAG, seenV)) g.bus.emit('toast', `⚠️ ${w.name} joue avec la version ${w.v} et toi la ${VERSION_TAG} : recharge le jeu (ou demande-lui de le faire) pour jouer sur la même carte.`);
         for (const k in state) for (const m of state[k]) if (m && m.rock) mergeRockHits(g.S, m.rock); });
-      api.joinRoom(world, meta());
+      if (api.sleep && api.on) {   // 03/12 (patch 0.6.0, lot 2) : l'heure vient du serveur
+        g.netClock = true; g.sendSleep = v => api.sleep(v); api.on('clock', m => applyClock(g, m));
+        api.joinRoom(world, meta(), () => clockOut(g.S));
+      } else api.joinRoom(world, meta());
     },
     resendPos() { lastSent = ''; lastPosT = 0; },   // 26/11 : après un combat, on renvoie sa position tout de suite
     track() { if (on) api.meta(meta()); },
     tick(now) {
       if (!on || now - last < CFG.NET_MS) return;
       last = now;
+      bedCheck(g);   // 03/12 (lot 2) : levé du lit → plus en attente de la nuit
       const S = g.S, run = g.player.running ? 1 : 0, msg = posMessage(S, g.player.walkFrame, run);
       if (pendingSwing || posDue(msg, lastSent, now, lastPosT)) { lastSent = msg; lastPosT = now; api.bc('pos', { id: uid, x: +S.x.toFixed(2), y: +S.y.toFixed(2), d: S.dir, f: g.player.walkFrame, s: sceneOut(S.scene, S.farmLot), r: run, ...(pendingSwing ? { w: pendingSwing } : {}) }); pendingSwing = null; }
       shareDrops(g, uid, (ev, p) => api.bc(ev, p), sc => sceneOut(sc, S.farmLot));   // 27/11 (lot 5) : mes objets au sol, visibles par tous

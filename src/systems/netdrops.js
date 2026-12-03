@@ -24,11 +24,15 @@ export function netPickAt(g, x, y, claim) {
   const S = g.S, sc = S.scene || 'farm', mine = (S.drops || []).filter(d => d.nid && d.scene === sc && d.x === x && d.y === y), theirs = netDropsIn(g, sc).filter(d => d.x === x && d.y === y);
   let n = 0;
   for (const d of [...mine, ...theirs]) {
-    if (d.pending || (d.born && g.now() - d.born < SCATTER_MS) || room(S, d.id) < d.n) continue;   // encore en l'air ; sac trop plein : on le laisse (rien n'est réclamé)
-    d.pending = true; (g.dropAsk ||= {})[d.nid] = d; claim(d.nid); n++;
+    if ((d.pending && !stale(g, d)) || (d.born && g.now() - d.born < SCATTER_MS) || room(S, d.id) < d.n) continue;   // encore en l'air ; sac trop plein : on le laisse (rien n'est réclamé)
+    d.pending = true; d.pendT = g.now(); (g.dropAsk ||= {})[d.nid] = d; claim(d.nid); n++;
   }
   return n;
 }
+// 03/12 (patch 0.6.0, lot 1) : sans réponse du serveur (message perdu), l'objet ne reste pas caché : il réapparaît et se réclame de nouveau.
+export const PEND_MS = 3000;
+export const stale = (g, d) => !d.pendT || g.now() - d.pendT > PEND_MS;
+export const dropVisible = (g, d) => !d.pending || stale(g, d);
 // Réponse du serveur : ok → l'objet est à moi ; sinon un autre l'a eu.
 export function onClaimed(g, nid, ok) {
   const d = (g.dropAsk || {})[nid]; if (!d) return false; delete g.dropAsk[nid];
