@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.45** — 2026-12-03 07:26 — Graines et objets rares
 - **0.4.44** — 2026-12-03 07:10 — Clinique dessinée
 - **0.4.43** — 2026-12-03 00:02 — Fontaine reculée devant la mairie
 - **0.4.42** — 2026-12-03 00:00 — Centre-ville homogène, bâtiments ouverts, joystick
