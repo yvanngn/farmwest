@@ -3,7 +3,8 @@ import numpy as np, colorsys, json, sys
 from PIL import Image
 D='/tmp/claude-0/-home-claude/321c2fb6-8420-57b6-bdd7-a623f32a5537/scratchpad'
 HEROES={'hero_h_n':(27,42,31,48),'hero_f_n':(32,42,36,48),'hero_hv_n':(24,44,27,49),'hero_fm_n':(22,40,27,49)}
-ADJ=json.loads(sys.argv[1]) if len(sys.argv)>1 else {}
+ADJ={'hero_h_n': {'dy': -2, 'waist': .62}, 'hero_f_n': {'dy': -2, 'waist': .62}}   # réglages au cas par cas (03/12 : héros et héroïne classiques remontés)
+if len(sys.argv)>1: ADJ.update(json.loads(sys.argv[1]))
 HORSE_H=40   # hauteur du cheval monté, en pixels du jeu (le héros fait ~42)
 src=Image.open('docs/sprites/jambes-cavalier.jpg').convert('RGB'); a=np.array(src).astype(int); m=a.min(axis=2)<200
 rg=Image.fromarray(np.dstack([a,np.where(m,255,0)]).astype('uint8'),'RGBA'); W0=src.width
