@@ -163,7 +163,7 @@ function drawMuseum(R, g, S) {
   COLLECTIONS.forEach((C, k) => {
     const x = CASE_X[k][0] * t, y = 2 * t, w = 2 * t;
     R(x + 1, y + 10, w - 2, 6, '#6a4a32'); R(x + 1, y + 10, w - 2, 2, '#8a6a4a'); R(x + 2, y - 4, w - 4, 15, 'rgba(190,225,240,.45)'); R(x + 2, y - 4, w - 4, 1, '#ffffff');
-    C.items.forEach(([id], i) => { const ok = given.includes(id), cx = x + 5 + (i % 4) * 7, cy = y + (i < 4 ? 1 : 7);
+    C.items.forEach(([id], i) => { const ok = given.includes(id), cx = x + 4 + (i % 5) * 6, cy = y + (i < 5 ? 1 : 7);   // 03/12 : jusqu'à 10 pièces par vitrine
       R(cx - 2, cy, 5, 4, ok ? ['#f4efe4', '#e8c26a', '#c9c0b0', '#6bb33f', '#e0b040'][k] : 'rgba(60,50,40,.35)'); });
   });
   R(9 * t, 5 * t + 3, 4 * t, 11, '#6b4226'); R(9 * t, 5 * t + 3, 4 * t, 3, '#c9b28a');   // comptoir

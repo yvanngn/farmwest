@@ -3,7 +3,8 @@
 export const COLLECTIONS = [
   { id: 'trex', n: 'Le squelette de T-rex', i: '🦖', items: [
     ['rx_crane', 'Crâne de T-rex', '🦴'], ['rx_machoire', 'Mâchoire de T-rex', '🦴'], ['rx_dent', 'Dent de T-rex', '🦷'], ['rx_cotes', 'Côtes de T-rex', '🦴'],
-    ['rx_bras', 'Petit bras de T-rex', '🦴'], ['rx_patte', 'Patte de T-rex', '🦴'], ['rx_bassin', 'Bassin de T-rex', '🦴'], ['rx_queue', 'Queue de T-rex', '🦴']] },
+    ['rx_bras', 'Petit bras de T-rex', '🦴'], ['rx_patte', 'Patte de T-rex', '🦴'], ['rx_bassin', 'Bassin de T-rex', '🦴'], ['rx_queue', 'Queue de T-rex', '🦴'],
+    ['rx_cou', 'Vertèbres du cou de T-rex', '🦴'], ['rx_griffe', 'Griffe de T-rex', '🦴']] },   // 03/12 (l'utilisateur) : 10 pièces par collection
   { id: 'tableaux', n: 'Les tableaux', i: '🖼️', items: [
     ['tb_joconde', 'La Joconde qui louche', '🖼️'], ['tb_nuit', 'La Nuit étoilée… en plein jour', '🖼️'], ['tb_cri', 'Le Cri… qui rit', '🖼️'], ['tb_perle', 'La Jeune Fille au cornichon', '🖼️'],
     ['tb_venus', 'La Naissance de Vénus… en bouée', '🖼️'], ['tb_nympheas', 'Les Nymphéas… avec un canard', '🖼️'], ['tb_horloges', 'Les Montres molles… à l’heure', '🖼️'], ['tb_pipe', 'Ceci est une pipe', '🖼️']] },

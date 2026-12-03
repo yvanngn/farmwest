@@ -436,3 +436,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 03/12 : gelées (verte, bleue, roi) et bêtes de la forêt (cochon, sanglier, grand sanglier agrandi, marmotte) dessinées (bandes mob_*, MOB_IMG dans wild.js ; combats et monde). Reste le troll.
 - 03/12 : troll dessiné (mob_troll, de face, se balance) ; capture : sangliers et troll à bonne taille, regardent dans leur sens de marche.
 - 03/12 : chêne dessiné (chene_0..3, une image par saison ; KIND_SPRITE.oak) : 3 arbres distincts (chêne, sapin, cyprès) + le cerisier en décor de bordure ; 8 plantes du désert (cactus_0..7, ombres grises effacées) au lieu de 2.
+- 03/12 : musée : l'utilisateur veut 6 collections de 10 (squelette, tableaux western, sculptures western, métaux rares, Égypte, plantes rares) ; squelette porté à 10 (rx_cou, rx_griffe), vitrines à 5 par rangée. Les autres collections restent à réécrire.

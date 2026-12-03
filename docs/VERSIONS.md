@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.49** — 2026-12-03 07:55 — Musée : squelette à 10 pièces
 - **0.4.48** — 2026-12-03 07:50 — Chêne des saisons, plantes du désert
 - **0.4.47** — 2026-12-03 07:43 — Troll dessiné
 - **0.4.46** — 2026-12-03 07:32 — Monstres dessinés
