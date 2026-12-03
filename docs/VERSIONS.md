@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.61** — 2026-12-03 14:57 — Hache de l'Aventurière
 - **0.4.60** — 2026-12-03 14:10 — Patch 0.6.0 lots 3-6 : trajets des habitants, moins de chauffe, émojis, onglet Outils
 - **0.4.59** — 2026-12-03 14:02 — Lots 1-2 du patch 0.6.0 : objets au sol, heure du serveur
 - **0.4.58** — 2026-12-03 11:46 — Place dégagée, boîte aux lettres solide, demandes obtenables

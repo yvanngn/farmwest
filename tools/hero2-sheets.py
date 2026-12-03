@@ -22,6 +22,7 @@ TOOLS = [   # outils (3 × 3 : lever, frapper, après) : nom, image, cases de pr
     ('hero_hv_axe', 'docs/sprites/heros-vagabond-hache.jpg', ()),
     ('hero_hv_pick', 'docs/sprites/heros-vagabond-pioche.jpg', (0, 1, 2)),
     ('hero_fm_axe', 'docs/sprites/heroine-mecano-hache.jpg', (), (4, [[0, 1, 2], [0, 1, 2], [0, 1, 3]])),   # 27/11 : planche 3 × 4 (une case « debout » en trop par rangée) → on garde lever, frapper, après
+    ('hero_fa_axe', 'docs/sprites/heroine-aventuriere-hache.jpg', (0, 1, 2)),   # 03/12 : Gemini, fond blanc, profil tourné à droite → retourné
     ('hero_fm_pick', 'docs/sprites/heroine-mecano-pioche-v2.png', ()),   # 01/12 : face et dos de heroine-mecano-pioche.png (ChatGPT) + profil refait (heroine-mecano-pioche-profil.png), tourné à gauche
 ]
 def demag(c):   # fond magenta enfermé (entre les jambes) → transparent
