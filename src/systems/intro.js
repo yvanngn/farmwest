@@ -4,6 +4,7 @@
 // → choix (au rond-point, on choisit une des 4 fermes) → done (dépôt devant la ferme).
 import { INTRO_LINES, INTRO_MYST, CHEF } from '../data/npcs.js';   // 23/11 : le Maire accueille (plus Myst)
 import { FARM_LOTS } from '../data/buildings.js';
+import { isSolid } from '../world/map.js';
 import { VOY_P, VOY_RAIL, LAYOUTS } from '../world/scenes.js';
 
 export const TRAIN_MS = 3200, GARE_PAUSE = 1500;   // GARE_PAUSE : le train reste à quai un moment avant que le héros descende (💡)            // la locomotive entre en gare et s'arrête
@@ -163,13 +164,21 @@ export function skipIntro(g) {
   if (S.farmLot == null || S.intro.step !== 'fin') S.farmLot = homeLot(g);
   return finishIntro(g);
 }
+// 03/12 (l'utilisateur) : le marteau est posé sur le chemin de la cabane : 4 pas avant la porte (porte de la cabane en 5,4).
+export function hammerTile(S) {
+  const S0 = { ...S, scene: 'farm' }, W = 72, H = 54, K = (x, y) => x + ',' + y, from = { x: Math.floor(FARM_DROP.x), y: Math.floor(FARM_DROP.y) - 1 };
+  const goal = K(5, 5), prev = new Map([[K(from.x, from.y), null]]), q = [from];
+  while (q.length) { const c = q.shift(); if (K(c.x, c.y) === goal) { const path = []; for (let k = goal; k; k = prev.get(k)) path.unshift(k); const [x, y] = path[Math.max(0, path.length - 5)].split(',').map(Number); return { x, y }; }
+    for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) { const nx = c.x + dx, ny = c.y + dy, k = K(nx, ny); if (nx < 0 || ny < 0 || nx >= W || ny >= H || prev.has(k) || isSolid(S0, nx, ny)) continue; prev.set(k, K(c.x, c.y)); q.push({ x: nx, y: ny }); } }
+  return { x: 5, y: 6 };
+}
 export function finishIntro(g) {
   const S = g.S, I = S.intro;
   I.step = 'done'; I.arrived = true; I.myst = 'done';
   g.ride = null;
   S.scene = 'farm'; Object.assign(S, FARM_DROP); S.dir = 1;
   // 03/12 (l'utilisateur) : le marteau n'est plus dans le sac au départ : il est posé juste devant le héros, on le ramasse (tuto de l'outil)
-  if (S.tools && S.tools.hammer && !S.hammerPlaced) { delete S.tools.hammer; S.hammerPlaced = true; (S.drops ||= []).push({ scene: 'farm', x: Math.floor(S.x), y: Math.floor(S.y) - 1, id: 'hammer', n: 1 }); }
+  if (S.tools && S.tools.hammer && !S.hammerPlaced) { delete S.tools.hammer; S.hammerPlaced = true; const t = hammerTile(S); (S.drops ||= []).push({ scene: 'farm', x: t.x, y: t.y, id: 'hammer', n: 1, owner: S.farmLot != null ? S.farmLot : null }); }
   g.bus.emit('scene', 'farm'); g.bus.emit('sfx', 'door');   // 20/11 : la carte ne s'ouvre plus toute seule
   return true;
 }

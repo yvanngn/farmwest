@@ -55,3 +55,13 @@ test('03/12 (patch 0.6.0, lot 1) : un objet réclamé sans réponse du serveur r
   d.pendT = g.now() - PEND_MS - 1; assert.equal(dropVisible(g, d), true, 'réapparaît sans réponse');
   assert.equal(netPickAt(g, 3, 3, id => asks.push(id)), 1, 'nouvelle demande');
 });
+
+test('03/12 : un outil posé par un autre joueur ne se prend pas (avertissement) ; le propriétaire le récupère dans ses outils', async () => {
+  const { onClaimed } = await import('../src/systems/netdrops.js');
+  const { g } = makeGame({ net: true }); g.myUid = 'moi'; const toasts = []; g.bus.on('toast', t => toasts.push(t));
+  const sc = g.S.scene || 'farm';
+  onNetDrop(g, { nid: 'lui:1', x: 4, y: 4, id: 'hammer', n: 1, o: 'lui' }, sc); netDropsIn(g, sc)[0].born = 0;
+  const asks = []; assert.equal(netPickAt(g, 4, 4, id => asks.push(id)), 0); assert.equal(toasts.length, 1, 'avertissement');
+  onNetDrop(g, { nid: 'moi:1', x: 5, y: 5, id: 'axe', n: 1, o: 'moi' }, sc); netDropsIn(g, sc).find(d => d.nid === 'moi:1').born = 0;
+  assert.equal(netPickAt(g, 5, 5, id => asks.push(id)), 1); onClaimed(g, 'moi:1', true); assert.equal(g.S.tools.axe, 1);
+});
