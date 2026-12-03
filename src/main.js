@@ -527,7 +527,7 @@ function frame(now) {
     boostTick(g, dt * 1000);   // 25/11 : le coca
     statsTick(g, dt * 1000);   // 27/11 (lot 3) : temps de jeu, argent gagné et dépensé
     const wf = g.player.walkFrame; if (wf !== lastFrame && (wf === 1 || wf === 3)) audio.play('step'); lastFrame = wf;
-    if (!timePaused(g.S)) tickTime(g, dt * 1000);   // 22/11 : le temps est en pause pendant la fête d'accueil
+    if (!timePaused(g.S) && !(typeof document !== 'undefined' && document.getElementById('atelierEditeur'))) tickTime(g, dt * 1000);   // 03/12 (l'utilisateur) : temps en pause pendant l'édition des textes   // 22/11 : le temps est en pause pendant la fête d'accueil
     wander(g, dt);
     updateWild(g, dt); // les monstres ne vivent que dans les Caverne sombre
     updateDedale(g, dt);   // lot 30b : dédale profond (arbres, marmottes)
