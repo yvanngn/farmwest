@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.53** — 2026-12-03 08:48 — Musée : plantes, Égypte, sculptures
 - **0.4.52** — 2026-12-03 08:11 — Musée : six collections de dix
 - **0.4.51** — 2026-12-03 08:02 — Musée : squelette, tableaux, sculptures
 - **0.4.50** — 2026-12-03 08:01 — Musée : 10 tableaux western
