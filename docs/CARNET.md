@@ -444,3 +444,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 03/12 : chantier : légende « en tout · reste · sur toi » retirée ; objets au sol : image de l'objet (14 px) détourée en sombre, plus de pastille blanche (renderer.js, dropImg/dropOutline).
 - 03/12 : métaux rares = spécimens bruts aux métaux inventés (lunargent, braisium, givrite, verdacier, orichalque des sables) ; pas de lingots (réservés au jeu).
 - 03/12 : métaux rares dessinés : les 60 pièces du musée et tous les objets du jeu ont leur image.
+- 03/12 : deux nouveaux modèles : le ranchero (hero_hr_n, model 'r') et l'aventurière (hero_fa_n, model 'a') ; HERO_MODELS, état ; pas encore de planches hache / pioche.

@@ -55,7 +55,7 @@ export function toDoll(L) {   // 18/11 (soir) : héros en « pixel moderne » (s
     top: ['plaid', 'plain', 'knit', 'hoodie'].includes(L.top) ? L.top : (L.plaid === false ? 'plain' : 'plaid'), shirt: L.shirt || '#c0342e',
     extra: L.extra !== undefined ? L.extra : (L.overalls ? 'overalls' : ''), extraC: L.extraC || L.overalls || '#3f62a8', scarf: L.scarf || '',
     bottom: L.bottom === 'skirt' || L.bottom === 'robe' ? 'skirt' : 'pant', pants: L.pants || '#4a6aaa', shoes: L.shoes || '#6a3e22', backpack: 0,   // 27/11 (soir) : plus jamais de sac à dos
-    ...((L.body === 'f' ? L.model === 'm' : L.model === 'v') ? { model: L.model } : {}) };   // 27/11 : modèle du héros (v : le vagabond) ou de l'héroïne (m : la mécano), gardé à la sauvegarde
+    ...((L.body === 'f' ? ['m', 'a'].includes(L.model) : ['v', 'r'].includes(L.model)) ? { model: L.model } : {}) };   // 03/12 : + r (ranchero), a (aventurière)   // 27/11 : modèle du héros (v : le vagabond) ou de l'héroïne (m : la mécano), gardé à la sauvegarde
 }
 export function migrate(raw) {
   if (!raw || typeof raw !== 'object') return null;

@@ -6,7 +6,7 @@ import { HERO_OPTS } from '../render/folk.js';
 import { GRASS } from '../render/ground.js';
 
 const ROT_L = [2, 3, 1, 0], ROT_R = [3, 2, 0, 1];
-export const HERO_MODELS = { h: { '': 'Classique', v: 'Vagabond' }, f: { '': 'Classique', m: 'Mécano' } };   // 27/11 : modèles du héros et de l'héroïne (planches hero_<h|f><modèle>_n)
+export const HERO_MODELS = { h: { '': 'Classique', v: 'Vagabond', r: 'Ranchero' }, f: { '': 'Classique', m: 'Mécano', a: 'Aventurière' } };   // 03/12 : + ranchero, aventurière   // 27/11 : modèles du héros et de l'héroïne (planches hero_<h|f><modèle>_n)
 
 // 25/11 (demande de l'utilisateur) : Cloud Jimny pour l'homme, Cloudy Jimny pour la femme.
 export const DEFAULT_NAMES = ['Cloud Jimny', 'Cloudy Jimny'];

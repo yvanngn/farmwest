@@ -11,10 +11,12 @@ src = open(os.path.join(ROOT, 'tools/hero-sheets.py')).read().split('\nlines = [
 ns = {'__file__': os.path.join(ROOT, 'tools/hero-sheets.py')}; exec(src, ns)
 grid, pad, head_x, hair_mask, to_url, compose = ns['grid'], ns['pad'], ns['head_x'], ns['hair_mask'], ns['to_url'], ns['compose']
 HEADFIX = {}   # 27/11 (nuit) : plus de tête reprise (le corps restait tourné vers la droite) : les cases 2 et 4 du vagabond sont retournées en entier
-HS = {'hero_hv': 44, 'hero_fm': 40}   # 💡 vagabond un peu plus grand que le héros (42, grand et mince) ; mécano plus petite (décrite petite)
+HS = {'hero_hv': 44, 'hero_fm': 40, 'hero_hr': 44, 'hero_fa': 42}   # 03/12 : le ranchero (chapeau compris) et l'aventurière   # 💡 vagabond un peu plus grand que le héros (42, grand et mince) ; mécano plus petite (décrite petite)
 SHEETS = [   # nom, image, cases de profil dessinées vers la droite (→ retournées)
     ('hero_hv_n', 'docs/sprites/heros-vagabond-v2.png', (1, 3)),   # 02/12 : v2 = corps des cases 1 et 3 retourné (torse dans le sens de la tête) ;   # profil : cases 2 et 4 dessinées entièrement vers la droite → retournées (27/11 nuit, demande de l'utilisateur)
-    ('hero_fm_n', 'docs/sprites/heroine-mecano-v2.png', ()),   # 01/12 : heroine-mecano-v2.png = l'original dont la tête des cases 2 et 4 (tournée à droite, corps à gauche) est retournée : tout regarde à gauche   # 27/11 (soir) : cases 1 et 3 tournées vers la gauche, 2 et 4 vers la droite → on ne retourne que 2 et 4 (avant : tout, d'où une tête à l'envers une image sur deux)
+    ('hero_fm_n', 'docs/sprites/heroine-mecano-v2.png', ()),
+    ('hero_hr_n', 'docs/sprites/heros-ranchero.jpg', ()),   # 03/12 : nouveau héros, le ranchero
+    ('hero_fa_n', 'docs/sprites/heroine-aventuriere.jpg', ()),   # 03/12 : nouvelle héroïne, l'aventurière   # 01/12 : heroine-mecano-v2.png = l'original dont la tête des cases 2 et 4 (tournée à droite, corps à gauche) est retournée : tout regarde à gauche   # 27/11 (soir) : cases 1 et 3 tournées vers la gauche, 2 et 4 vers la droite → on ne retourne que 2 et 4 (avant : tout, d'où une tête à l'envers une image sur deux)
 ]
 TOOLS = [   # outils (3 × 3 : lever, frapper, après) : nom, image, cases de profil vers la droite. Les éclats de Gemini sont gardés (choix de l'utilisateur).
     ('hero_hv_axe', 'docs/sprites/heros-vagabond-hache.jpg', ()),
