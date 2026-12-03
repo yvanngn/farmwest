@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.12** — 2026-12-03 21:29 — Carte en haut à côté du menu, sans doublon
 - **0.6.11** — 2026-12-03 21:21 — Pioche et hache qui scintillent, rappel de la hache à 14 h
 - **0.6.10** — 2026-12-03 21:16 — Baies rouges, bouton carte visible, lettre du Maire avec la pioche et la hache
 - **0.6.9** — 2026-12-03 20:51 — Carte à côté des quêtes, smiley près des habitants, menu titre allégé

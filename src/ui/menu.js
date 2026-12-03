@@ -72,7 +72,7 @@ export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
   { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques'], ['collection', '🗃️', 'Collection']] },   // 27/11 (lot 3) : statistiques
-  { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['carte', '🗺️', 'Carte'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }
+  { id: 'partie', n: '👥 Partie', items: [['joueurs', '👥', 'Joueurs'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
 export function grimoire(S) {

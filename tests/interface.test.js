@@ -10,16 +10,16 @@ test('26/11 : menu en 4 rubriques — rien de perdu (tous les anciens onglets et
   // 27/11 (nuit, demande de l'utilisateur) : « Sac » quitte le menu (il est dans le bouton 🎒)
   assert.ok(!all.includes('sac'));
   assert.ok(!all.includes('quests'), '01/12 : les quêtes ne sont plus dans le menu (bouton ❗ seulement)');
-  for (const k of ['equip', 'recettes', 'forge', 'metiers', 'journal', 'social', 'histoire', 'poissons', 'joueurs', 'carte', 'textes', 'reglages']) assert.ok(all.includes(k), k);
+  for (const k of ['equip', 'recettes', 'forge', 'metiers', 'journal', 'social', 'histoire', 'poissons', 'joueurs', 'textes', 'reglages']) assert.ok(all.includes(k), k);
   assert.equal(new Set(all).size, all.length, 'pas de doublon'); assert.deepEqual(GROUPS.map(G => G.id), ['sac', 'fab', 'carnet', 'partie']);
   assert.equal(groupOf('histoire'), 'carnet'); assert.equal(groupOf('forge'), 'fab');
   const S = { game: { mode: 'solo' }, pxp: 0, inv: {}, tools: {} };
-  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['carte', 'textes', 'reglages'], 'solo : pas de Joueurs');
+  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['textes', 'reglages'], 'solo : pas de Joueurs');
   assert.ok(!tabShown(S, 'poissons') && tabShown({ ...S, tools: { rod: 1 } }, 'poissons'));
 });
-test('26/11 : à l’écran ☰, ❗ et 🎒, recettes dans le menu (03/12 : la carte revient à côté de ❗)', () => {
+test('26/11 : à l’écran ☰, ❗ et 🎒, recettes dans le menu (03/12 : la carte en haut, à côté du menu)', () => {
   const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8'), main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-  assert.match(css, /#bRecipes \{ display: none !important \}/); assert.match(css, /#bMap \{ right:/);
+  assert.match(css, /#bRecipes \{ display: none !important \}/); assert.match(css, /la carte en haut, à côté du menu/);
   assert.ok(main.includes("menu.open('quests', true);") && main.includes("g.bus.on('openMap', () => mapView.open())"));
 });
 test('26/11 : pastilles — ⭐ quand une quête avance, ☰ quand le menu a du nouveau ; disparaissent une fois vues', () => {
