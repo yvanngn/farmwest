@@ -24,7 +24,7 @@ test('semaine du Maire : 7 lettres, une par jour, un objectif déjà fait est co
 test('03/12 : suites « Les premières cultures » (grange retapée) et « Chez soi » (cabane retapée)', async () => {
   const { QUESTS } = await import('../src/systems/quests.js');
   const { g, S } = makeGame({ state: { day: 8 } });
-  assert.equal(QUESTS.agri.unlock(S), false); S.tools = { ...(S.tools || {}), shovel: 1 }; assert.ok(QUESTS.agri.unlock(S));
+  S.tools = {}; assert.equal(QUESTS.agri.unlock(S), false); S.tools = { shovel: 1 }; assert.ok(QUESTS.agri.unlock(S));
   bump(g, 'harvest', 1, 'wheat'); assert.ok(QUESTS.agri.steps.slice(0, 3).every(st => st.done(S)), 'récolte faite avant : cochée');
   assert.ok(QUESTS.maison.steps.length === 3);
 });
