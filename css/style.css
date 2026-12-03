@@ -861,3 +861,5 @@ body.intro #dlg.on { animation: none }
 #kbBar .kbRow { display: flex; gap: 6px; }
 #kbLab { color: #ffe9a8; font-size: 14px; font-weight: bold; }
 #kbLab[hidden] { display: none; }
+/* 03/12 : étape 3 (avatar) mise en avant après le code PIN */
+.pf-lab.pf-etape { color: #ffe9a8; font-weight: bold; font-size: 15px; }

@@ -37,7 +37,7 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
     } else if (view === 'create') {
       ov.innerHTML = `<div class="box pf"><h2>➕ Nouveau profil</h2>
         <input id="pfName" maxlength="14" placeholder="Ton pseudo" autocomplete="off" data-kb="${CLAVIER_TXT.pseudo}">
-        <p class="pf-lab">Ton avatar</p>
+        <p class="pf-lab" id="pfAvLab">Ton avatar</p>
         <div class="pf-avs"><button data-av="look" class="${choice === 'look' ? 'on' : ''}" title="Mon personnage">🧑‍🌾<small>Mon personnage</small></button>${AVATARS.map(a => `<button data-av="${a.id}" class="${choice === a.id ? 'on' : ''}">${a.e}</button>`).join('')}</div>
         <p class="pf-lab">Ton code PIN à 4 chiffres (demandé seulement sur un nouvel appareil)</p>
         <input id="pfNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 chiffres" required autocomplete="off" data-kb="${CLAVIER_TXT.pin}">${msg}
@@ -86,6 +86,9 @@ ${msg}
   ov.addEventListener('keydown', e => {
     if (e.key !== 'Enter') return;
     if (e.target && e.target.id === 'pfName') { e.preventDefault(); ov.querySelector('#pfNewPin')?.focus(); return; }   // 29/11 : Entrée sur le nom passe au code PIN, sans valider
+    if (e.target && e.target.id === 'pfNewPin') {   // 03/12 (l'utilisateur) : après le code, on choisit l'avatar (le clavier se ferme)
+      e.preventDefault(); e.target.blur(); const L = ov.querySelector('#pfAvLab'), A = ov.querySelector('.pf-avs');
+      if (L) { L.textContent = CLAVIER_TXT.avatar; L.classList.add('pf-etape'); } A?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     ov.querySelector('.primaire')?.click();
   });
   async function showPins(magic) {   // 29/11 : mode god : retrouver le code PIN d'un joueur qui l'a oublié
