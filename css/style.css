@@ -639,7 +639,8 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .pl-row { display: flex; flex-direction: column; gap: 2px } .pl-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px }
 
 /* 26/11 (refonte validée) : 3 boutons à l'écran (☰, ⭐, 🎒) ; carte et recettes passent dans le menu */
-#bMap, #bRecipes { display: none !important }
+#bRecipes { display: none !important }
+#bMap { right: calc(var(--act) * 1.08); bottom: calc(var(--act) * 1.44) }   /* 03/12 : la carte au-dessus des quêtes */
 #bQuests { right: calc(var(--act) * 1.08); bottom: calc(var(--act) * .78) }
 #bItems { right: calc(var(--act) * 1.08); bottom: calc(var(--act) * .12) }
 #bQuests.dot::after, #bBag.dot::after { content: attr(data-dot); position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; line-height: 20px; text-align: center; font-size: 13px; border-radius: 11px; background: #fff4d6; border: 2px solid #e5383b; box-sizing: border-box; padding: 0 2px }   /* 27/11 : icône de ce qui est nouveau */

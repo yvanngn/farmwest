@@ -15,7 +15,7 @@ const d = (S, b, k) => (k === 'talks' ? talks(S) : k === 'sold' ? (S.stand && S.
 
 // Les 7 lettres (🆕) : lignes, objectifs { t, done(S, base) }, récompense
 export const WEEK1 = [
-  { lines: ['« Bienvenue à Farmwest ! J’espère que la cabane ne t’a pas trop effrayé(e).', 'Pour ta première journée, installe-toi : la tente d’abord, puis trouve tes outils. Ce soir, je t’attends au ranch ! — Manu, le Maire »'],
+  { lines: ['« Bienvenue à Farmwest ! J’espère que la cabane ne t’a pas trop effrayé(e).', 'Pour ta première journée, installe-toi : la tente d’abord, puis trouve la pioche et la hache, quelque part sur ta ferme : la pioche n’est pas loin de la grange, la hache est au pied du grand arbre, au sud-ouest. Ce soir, je t’attends au ranch ! — Manu, le Maire »'],
     goals: [{ t: 'Déployer la tente à côté de la cabane', done: S => !!S.tent || isRepaired(S, 'house') }, { t: 'Trouver la pioche et la hache', done: S => !!(S.tools && S.tools.pick && S.tools.axe) }, { t: 'Aller à la fête du Maire, ce soir au ranch', done: S => !!(S.quests && S.quests.fete && S.quests.fete.attended) }],
     reward: { money: 30, items: { bread: 2 } } },
   { lines: ['« Bien dormi ? Aujourd’hui, du bois et des pierres : il en faudra beaucoup pour retaper ta cabane.', 'Et passe dire bonjour à quelques voisins, ils sont curieux de te connaître ! — Manu »'],
