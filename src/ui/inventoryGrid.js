@@ -6,23 +6,38 @@ import { slots, usedSlots, stackSize, orderedCells, moveItem, autoSort, catOf, S
 import { consume } from '../systems/player.js';
 import { deployTent } from '../systems/camp.js';
 import { iconHTML } from './icons.js';
+import { TOOLS } from '../data/items.js';
+import { OUTILS_TXT } from '../data/outils.js';
+import { toolsOwned } from '../systems/tooltuto.js';
+import { genre } from '../core/genre.js';
 
 export function createInventoryGrid(g, audio) {
   const ov = document.createElement('div');
   ov.id = 'ovInv'; ov.className = 'overlay';
   ov.innerHTML = `<div class="panel box inv-panel">
-    <div class="row" style="justify-content:space-between;margin:0"><h2>🎒 Sac</h2><button id="invClose" aria-label="Fermer">✕</button></div>
+    <div class="row" style="justify-content:space-between;margin:0"><h2>🎒 Sac</h2><div class="inv-tabs"><button data-v="obj">🎒 Objets</button><button data-v="outils">🛠️ Outils</button></div><button id="invClose" aria-label="Fermer">✕</button></div>
+    <div class="inv-tools" id="invTools" hidden></div>
     <div class="inv-main"><div class="inv-grid" id="invGrid"></div>
       <div class="inv-side"><button id="invSort" title="Ranger par type">🔀<br>Tri auto</button><small id="invInfo"></small></div></div>
     <div class="inv-detail" id="invDetail"></div></div>`;
   document.body.appendChild(ov);
   const grid = ov.querySelector('#invGrid'), detail = ov.querySelector('#invDetail');
-  let picked = null, drag = null;
+  let picked = null, drag = null, view = 'obj', focus = null;   // 03/12 (lot 6) : onglet Objets / Outils
+  const tools = ov.querySelector('#invTools'), main = ov.querySelector('.inv-main');
+  ov.querySelector('.inv-tabs').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (!v) return; audio.play('ui'); view = v; focus = null; render(); };
   const close = () => { ov.classList.remove('on'); picked = null; };
   ov.querySelector('#invClose').onclick = () => { audio.play('ui'); close(); };
   ov.querySelector('#invSort').onclick = () => { autoSort(g.S); audio.play('ui'); render(); };
 
+  function renderTools() {
+    const S = g.S, ids = toolsOwned(S);
+    tools.innerHTML = `<p class="info">${OUTILS_TXT.onglet}</p>` + ids.map(id => { const t = TOOLS.find(o => o.id === id) || { n: id, i: '🛠️' };
+      return `<div class="inv-tool${focus === id ? ' vu' : ''}"><span class="ic">${iconHTML(id) || t.i}</span><div><b>${t.n}</b><small>${genre(OUTILS_TXT.aide[id], S)}</small></div></div>`; }).join('');
+  }
   function render() {
+    ov.querySelectorAll('.inv-tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    tools.hidden = view !== 'outils'; main.hidden = view === 'outils'; detail.hidden = view === 'outils';
+    if (view === 'outils') return renderTools();
     const S = g.S, cells = orderedCells(S), n = Math.max(slots(S), cells.length);
     grid.innerHTML = Array.from({ length: n }, (_, i) => {
       const c = cells[i];
@@ -67,5 +82,5 @@ export function createInventoryGrid(g, audio) {
     render();
   });
   grid.addEventListener('pointercancel', () => { if (drag?.ghost) drag.ghost.remove(); drag = null; });
-  return { open() { picked = null; render(); ov.classList.add('on'); }, close, isOpen: () => ov.classList.contains('on') };
+  return { open(v, f) { picked = null; view = v || 'obj'; focus = f || null; render(); ov.classList.add('on'); }, close, isOpen: () => ov.classList.contains('on') };
 }

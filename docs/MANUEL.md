@@ -17,6 +17,9 @@ Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par 
 
 - **Quatre héros** au choix : le héros, l'héroïne, le **Ranchero** et l'**Aventurière** (cheveux recolorables). ⏳ Coups de hache et de pioche pour les deux nouveaux.
 
+- **À plusieurs** : l'heure est la même pour tous (donnée par le serveur) ; la nuit passe quand **tous les joueurs sont au lit** (sinon à 1 h, comme seul).
+- **Sac → 🛠️ Outils** : tes outils et comment t'en servir ; à chaque nouvel outil, un conseil l'explique et le sac s'ouvre sur cet onglet.
+
 ## 4. Équipement
 Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
 

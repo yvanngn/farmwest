@@ -27,6 +27,7 @@ export function defaultState() {
     village: { done: [], progress: 0 }, festival: null, caravan: { tokens: 0, unlocked: [] }, etal: null, seen: {}, sold: {}, mairie: null,   // 02/12 : la mairie (concours, projets, rubans)
       // 01/12 : collection (objets trouvés, ventes par objet)   // 01/12 (patch 0.4.0) : l'étal vivant (cours, demandes, réputation), créé à la première vente
     skills: { mining: { xp: 0 } }, jobs: {},   // métiers { forgeron: { xp } … }
+    toolTuto: {},                    // 03/12 (patch 0.6.0, lot 6) : outils déjà expliqués (tuto)
     tools: { hammer: 1 },            // seulement le marteau au départ (réparations) ; les autres outils se trouvent
     intro: { met: true, myst: 'wait', arrived: false, step: 'voyage' },   // 27/11 (soir) : le voyage en train d'abord   // Farmwest : train → Myst → diligence → choix de la ferme   // arrivée en train ; Myst attend sur le quai et accueille le joueur
     repair: { house: { wood: 0, stone: 0 }, grange: { wood: 0, stone: 0 } },   // cabane et grange délabrées au début
@@ -66,6 +67,7 @@ export function migrate(raw) {
   // Avant le lot 8, on avait tous les outils et pas d'accueil : on garde ça pour les anciennes parties.
   s.tools = raw.tools ? { ...raw.tools } : { axe: 1, pick: 1, sickle: 1, sword: 1 };
   if (!s.tools.hammer) s.tools.hammer = 1;   // tout le monde a un marteau
+  if (!raw.toolTuto) s.toolTuto = null;   // 03/12 (lot 6) : vieille partie : les outils déjà là ne seront pas réexpliqués (tooltuto.js)
   if (!raw.intro) s.intro = { met: true };
   // Avant la cabane à rafistoler : tout était déjà debout, Myst déjà passé.
   if (raw.bed === undefined) s.bed = true;   // anciennes parties : le lit existait déjà

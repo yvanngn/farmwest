@@ -353,8 +353,8 @@ let swing = null;
     // 19/11 (performances) : résolution plafonnée (2×, 1,5× en économie d'énergie) et au plus ~2,3 millions de pixels :
     // un écran de téléphone à 3× faisait dessiner 3 fois plus de pixels pour un rendu pixel art identique.
     const w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, getEco() ? 1.5 : 2);
-    if (w * h * dpr * dpr > 2.3e6) dpr = Math.sqrt(2.3e6 / (w * h));   // lot 8 : la scène s'arrête au-dessus de la bande d'outils
+    dpr = Math.min(window.devicePixelRatio || 1, getEco() ? 1.25 : 1.75);   // 03/12 (lot 4) : moins de pixels (téléphone qui chauffe)
+    if (w * h * dpr * dpr > 1.6e6) dpr = Math.sqrt(1.6e6 / (w * h));   // lot 8 : la scène s'arrête au-dessus de la bande d'outils
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     // ~12 tuiles sur le plus petit côté (réglable : Proche 9 / Normal 12 / Loin 15)
     scale = zoomScale(Math.min(cv.width, cv.height), getZoom(), T);   // 1 possible : « Très loin » sur petit écran
@@ -845,13 +845,18 @@ let swing = null;
     { const nowMs = Date.now(), bub = (b, x, y) => { if (!b || nowMs > b.until) return; list.push({ z: 1e6, d: () => {   // 25/11 : bulle d'émoji ou de chat au-dessus de la tête
         if (EMO_CATS[b.t]) { drawEmoCat(ctx, b.t, Math.round(x), Math.round(y - 10 + Math.sin(nowMs / 400) * 1.5), 1.5); return; }   // 27/11 (soir) : chat gris / chat blanc
         const emo = [...b.t].length <= 2;   // 26/11 (demande de l'utilisateur) : un smiley flotte sans fond blanc ; seul le chat garde sa bulle
-        if (emo) { ctx.font = '15px sans-serif'; ctx.textAlign = 'center'; const ey = Math.round(y - 3 + Math.sin(nowMs / 400) * 1.5);
-          ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillText(b.t, Math.round(x) + 1, ey + 1); ctx.fillStyle = '#fff'; ctx.fillText(b.t, Math.round(x), ey); ctx.textAlign = 'left'; return; }
+        if (emo) {   // 03/12 (patch 0.6.0, lot 5, l'utilisateur) : l'émoji dans une bulle, au-dessus de la tête (il ne colle plus au personnage)
+          const bw = 20, bh = 18, bx = Math.round(x - bw / 2), by = Math.round(y - bh - 2 + Math.sin(nowMs / 400) * 1.5);
+          ctx.fillStyle = '#3a2a1a'; ctx.beginPath(); ctx.roundRect(bx - 1, by - 1, bw + 2, bh + 2, 6); ctx.fill();
+          ctx.fillStyle = 'rgba(255,250,236,.97)'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 5); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(x - 3, by + bh - .5); ctx.lineTo(x + 3, by + bh - .5); ctx.lineTo(x, by + bh + 4); ctx.closePath(); ctx.fill();
+          ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.fillText(b.t, Math.round(x), by + bh / 2 + 1);
+          ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; return; }
         ctx.font = 'bold 6px Georgia'; const w = Math.min(120, Math.ceil(ctx.measureText(b.t).width)) + 8, h = 11, bx = Math.round(x - w / 2), by = Math.round(y - h);
         ctx.fillStyle = 'rgba(255,250,236,.95)'; ctx.fillRect(bx, by, w, h); ctx.fillStyle = '#3a2a1a'; ctx.fillRect(bx, by + h, w, 1); ctx.fillRect(Math.round(x) - 1, by + h, 3, 2);
         ctx.fillStyle = '#2a1a0a'; ctx.fillText(b.t, bx + 4, by + 8, 112); } }); };
-      for (const id in g.others) { const o = g.others[id]; if ((o.scene || 'farm') === scene) bub(o.bubble, o.x * T, o.y * T - 30); }
-      bub(g.selfBubble, S.x * T, S.y * T - 30); }
+      for (const id in g.others) { const o = g.others[id]; if ((o.scene || 'farm') === scene) bub(o.bubble, o.x * T, o.y * T - 46); }
+      bub(g.selfBubble, S.x * T, S.y * T - 46); }
     // 27/11 (lot 5, [1]) : les autres joueurs comme soi : plus de nom au-dessus de la tête ; course (rebond) ; leurs gestes
     for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => {
       const P = { x: o.x, y: o.y, dir: o.dir || 0, look: o.look }, sp = swingP(o, Date.now()), ox = Math.round(o.x * T - 6), oy = Math.round(o.y * T - 19) - runBob(o.run, o.f);

@@ -1,3 +1,4 @@
+import { placeSmooth } from './systems/npcwalk.js';
 import { letterTick } from './systems/golgolas.js';
 import { statsTick } from './systems/stats.js';
 import { rockLetterTick } from './systems/bigrock.js';
@@ -128,6 +129,7 @@ import { createSaveManager, localAdapter, serverAdapter, localKey , resetLocal }
 import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames , listOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
+import { nextToolTuto, toolTutoLines } from './systems/tooltuto.js';
 import { createSellPanel } from './ui/sellPanel.js';
 import { createBattleUI } from './ui/battle.js';
 import { tickBattle } from './systems/battle.js';
@@ -494,7 +496,7 @@ function fastNeeded(now) {
   if (getEco()) return false;
   return !started || !!g.player.walkFrame || !!g.player.target || !!g.fishing || !!g.parcGame || !!g.ride || introActive(g.S) || now - lastInput < 1500 || !!document.querySelector('.overlay.on #fishFight:not([hidden])');
 }
-let lastDraw = 0;
+let lastDraw = 0; const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 // 26/11 (demande de l'utilisateur : jeu qui ne répond plus) : la boucle redemande TOUJOURS l'image suivante d'abord. Avant,
 // une seule erreur dans une image arrêtait la boucle pour de bon (écran figé, plus rien ne répondait).
 function loop(now) {
@@ -502,7 +504,8 @@ function loop(now) {
   try { frame(now); } catch (e) { reportError(e, 'image'); }
 }
 function frame(now) {
-  if (!fastNeeded(now) && now - lastDraw < 31) return;
+  // 03/12 (patch 0.6.0, lot 4 : téléphone qui chauffe) : 20 images/s au repos (au lieu de 30), 45 au plus en mouvement sur écran tactile (au lieu de 60).
+  { const gap = now - lastDraw; if (fastNeeded(now) ? (TOUCH && gap < 21) : gap < 48) return; }
   lastDraw = now; setFarmLot(g.S.farmLot);   // 19/11 : emplacement de ma ferme (passages vers les voisines)
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (started) {
@@ -550,7 +553,7 @@ function frame(now) {
       if (g.dropAsked && g.dropAsked !== here) g.dropAsked = null; }
     rainBoost(g, dt);
     lerpOthers(g.others, dt);
-    for (const id in g.npcs) { const n = g.npcs[id]; placeNPC(n, g.S, OUT_FROM, OUT_TO); if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
+    for (const id in g.npcs) { const n = g.npcs[id]; placeSmooth(n, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4, () => placeNPC(n, g.S, OUT_FROM, OUT_TO)); /* 03/12 (lot 3) : pas de téléportation */ if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
     { const atFete = fetePlace(g); atFete || manuAtRanch(g); franckAtSaloon(g); atFete || jadeChase(g); }   // 24/11 : Jade court après Bynou   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
     mp && mp.tick(now);
     for (const k in g.S.objs) { const o = g.S.objs[k]; if (o.shake > 0) o.shake -= dt; }
@@ -559,7 +562,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

@@ -219,7 +219,7 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.id === 'hailey' && S.scene !== 'clinique') { const sw = suzieWalking(S);
     if (sw) { const st = { scene: 'place', ...SUZIE_STAND }, home = { scene: n.home, ...n.inside }, w = sw.in ? walkBetween(home, st, sw.u) : walkBetween(st, home, sw.u);
       if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }
-    if (suzieAtStand(S)) { n.scene = 'none'; return; } }   // (dessinée devant l'étal : renderer.js)
+    if (suzieAtStand(S)) { n.scene = 'none'; n._virt = { scene: 'place', ...SUZIE_STAND }; return; } }   // 03/12 (lot 3) : _virt : où on la voit (pour partir à pied)   // (dessinée devant l'étal : renderer.js)
    // elle nous présente l'étal (dessinée sur la place)
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
   if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche

@@ -31,3 +31,15 @@ test('26/11 : appli installée — le cache ne fait plus attendre indéfiniment 
 test('26/11 : on ne relance pas deux fois une partie en retouchant le bouton pendant la connexion', () => {
   const m = read('src/main.js'); assert.match(m, /if \(starting\) return; starting = true;/);
 });
+
+test('03/12 (patch 0.6.0, lot 4) : cadence réduite (20 images/s au repos, 45 en mouvement au doigt) et moins de pixels', async () => {
+  const { readFileSync: rf } = await import('node:fs');
+  const m = rf(new URL('../src/main.js', import.meta.url), 'utf8'), r = rf(new URL('../src/render/renderer.js', import.meta.url), 'utf8');
+  assert.match(m, /gap < 48/); assert.match(m, /TOUCH && gap < 21/); assert.match(r, /1\.6e6/);
+});
+
+test('03/12 (patch 0.6.0, lot 5) : émojis des boutons recadrés, émoji au-dessus de la tête dans une bulle', async () => {
+  const { readFileSync: rf } = await import('node:fs');
+  assert.match(rf(new URL('../css/style.css', import.meta.url), 'utf8'), /lot 5[^]*\.rond \{[^}]*line-height: 1/);
+  assert.match(rf(new URL('../src/render/renderer.js', import.meta.url), 'utf8'), /l'émoji dans une bulle/);
+});

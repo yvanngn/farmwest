@@ -61,3 +61,18 @@ export function walkBetween(from, to, u) {
   const door = doorOf(to.scene, from.scene); if (!door) return null;
   return { scene: to.scene, ...along(scenePath(to.scene, door, to), (u - .5) * 2) };
 }
+// 03/12 (patch 0.6.0, lot 3, demande de l'utilisateur) : plus de téléportation. Si un habitant changerait d'endroit d'un coup
+// (fin d'une scène, fin de l'étal, changement de routine sans trajet), il y va à pied, vite (GLIDE_MIN minutes de jeu).
+export const GLIDE_MIN = 8;   // 💡 ≈ 6 s
+export function placeSmooth(n, t, place) {
+  const prev = n._last; n._virt = null; place();
+  const cur = { scene: n.scene, x: n.x, y: n.y };
+  if (prev && !n.glide && !n.walking && prev.scene !== 'none' && t - prev.t >= 0 && t - prev.t < 5 &&
+      (prev.scene !== cur.scene || Math.hypot(prev.x - cur.x, prev.y - cur.y) > 2)) n.glide = { from: { scene: prev.scene, x: prev.x, y: prev.y }, t0: t };
+  if (n.glide) {
+    const w = t >= n.glide.t0 ? walkBetween(n.glide.from, cur, (t - n.glide.t0) / GLIDE_MIN) : null;
+    if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; }
+    else n.glide = null;
+  }
+  n._last = n.scene === 'none' && n._virt ? { ...n._virt, t } : { scene: n.scene, x: n.x, y: n.y, t };
+}

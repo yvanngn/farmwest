@@ -832,3 +832,15 @@ body.intro #dlg.on { animation: none }
 .col-cell small { opacity: .8; font-size: .85em }
 .col-cell.ombre img, .col-cell.ombre .ic, .col-cell.ombre > :first-child { filter: brightness(0) opacity(.45) }
 .col-cell.ombre b, .col-cell.ombre small { opacity: .5 }
+/* 03/12 (patch 0.6.0, lot 5) : émojis des boutons recadrés (ils ne débordent plus) */
+.rond { font-size: calc(var(--act) * .24); line-height: 1; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+#bQuests.dot::after, #bBag.dot::after { top: -1px; right: -1px; min-width: 17px; height: 17px; line-height: 15px; font-size: 9px; border-radius: 9px; overflow: hidden; }
+/* 03/12 (lot 6) : onglet Outils du sac */
+.inv-tabs { display: flex; gap: 4px; }
+.inv-tabs button { padding: 4px 8px; font-size: 13px; opacity: .7; }
+.inv-tabs button.on { opacity: 1; outline: 2px solid #e8c46a; }
+.inv-tools { display: grid; gap: 6px; max-height: 60vh; overflow: auto; }
+.inv-tool { display: flex; gap: 8px; align-items: center; padding: 6px; border-radius: 6px; background: rgba(0,0,0,.18); }
+.inv-tool.vu { outline: 2px solid #ffdf8a; }
+.inv-tool .ic { font-size: 22px; line-height: 1; width: 32px; text-align: center; }
+.inv-tool small { display: block; }
