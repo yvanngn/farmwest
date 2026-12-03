@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.16** — 2026-12-03 22:48 — Vagabond : frappe de dos, nom vide, menu Paramètres
 - **0.6.15** — 2026-12-03 22:36 — Hache du Ranchero : frappe de dos refaite
 - **0.6.14** — 2026-12-03 21:49 — Semaine du Maire allégée, suites Cultures et Chez soi
 - **0.6.13** — 2026-12-03 21:35 — Premiers pas cachée, la semaine du Maire suit le début

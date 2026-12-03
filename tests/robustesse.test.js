@@ -59,3 +59,10 @@ test('03/12 : bouton 🗺️ à côté des quêtes ; smiley près d’un habitan
   g.npcs.a.x = 20; assert.ok(!nearNpc(g));
   const { titleMenu } = await import('../src/ui/title.js'); assert.ok(!titleMenu(true).some(i => i.id === 'howto'));
 });
+
+test('03/12 : nom du héros vide au départ (plus de Cloud Jimny proposé) ; menu « ⚙ Paramètres » sans ouvrir les textes', async () => {
+  const { readFileSync: rf } = await import('node:fs');
+  assert.match(rf(new URL('../play.html', import.meta.url), 'utf8'), /id="iName"[^>]*value=""/);
+  const m = rf(new URL('../src/ui/menu.js', import.meta.url), 'utf8');
+  assert.match(m, /n: '⚙ Paramètres'/); assert.match(m, /b\.dataset\.g === 'partie'/);
+});

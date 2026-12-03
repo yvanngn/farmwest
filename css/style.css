@@ -854,3 +854,5 @@ body.intro #dlg.on { animation: none }
 #invOv .inv-main[hidden], #invOv .inv-detail[hidden], #invOv .inv-tools[hidden], .inv-main[hidden], .inv-detail[hidden], .inv-tools[hidden] { display: none !important; }
 /* 03/12 : un bouton rond caché reste caché (la règle .rond du lot 5 l'affichait) */
 .rond[hidden], #bEmote[hidden] { display: none !important; }
+/* 03/12 : nom à écrire (le champ clignote s'il est vide) */
+#iName.manque { border-color: #e05040 !important; box-shadow: 0 0 0 2px #e05040; }
