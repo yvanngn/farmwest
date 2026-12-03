@@ -13,7 +13,7 @@ export function createRepairPanel(g) {
   // 27/11 (lot 5, [1]) : pour chaque matériau : ce qu'il faut en tout, ce qu'il reste à mettre, ce qu'on a sur soi
   const rowsHTML = (rows, done) => rows.map(r => `<div class="rp-row"><span>${ICON[r.k]} ${NAME[r.k]}</span><div class="rp-bar"><i style="width:${r.put / r.need * 100}%"></i></div>`
     + `<span class="rp-n">${r.left ? `${r.put}/${r.need}` : '<em>✔</em>'}</span><span class="rp-rest" title="Reste à mettre">${r.left ? `reste ${r.left}` : ''}</span><span class="rp-sac" title="Sur toi">🎒 ${r.bag}</span></div>`).join('')
-    + (done ? '' : '<small class="rp-leg">en tout · reste à mettre · 🎒 sur toi</small>');
+    + '';   // 03/12 (l'utilisateur) : légende retirée (trop verbeuse)
   function render(id, done) {
     const R = REPAIRS[id], st = repairState(g.S, id);
     el.innerHTML = `<b>${done ? '✅ ' : '🔨 '}${(id === 'house' || id === 'grange') && isPlankPile(g.S) ? `Le tas de planches (${id === 'house' ? 'cabane' : 'grange'})` : R.n} ${done ? 'est réparée !' : ''}</b>`

@@ -1,4 +1,10 @@
 import { applyHome, homeKey } from '../systems/home.js';
+// 03/12 : image des objets lâchés au sol (et leur contour sombre, préparé une fois)
+const DROP_IM = {}, DROP_OL = {};
+function dropImg(id) { let im = DROP_IM[id]; if (im === undefined) { const u = itemArt(id); im = DROP_IM[id] = u && u.startsWith('assets/') ? Object.assign(new Image(), { src: u }) : null; } return im && im.complete && im.naturalWidth ? im : null; }
+function dropOutline(id, im) { let c = DROP_OL[id]; if (c) return c; const S = 32; c = document.createElement('canvas'); c.width = c.height = S + 4; const x = c.getContext('2d');
+  for (const [a, b] of [[0, 2], [4, 2], [2, 0], [2, 4], [0, 0], [4, 4], [0, 4], [4, 0]]) x.drawImage(im, a, b, S, S);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = '#2a2228'; x.fillRect(0, 0, S + 4, S + 4); return (DROP_OL[id] = c); }
 import { isMarketDay } from '../systems/stand.js';
 import { CHEST_COLORS } from '../systems/chests.js';
 import { signBoard } from './pixfont.js';
@@ -700,9 +706,11 @@ let swing = null;
       // bien visible : ombre, pastille claire cerclée, objet plein (opaque) et un peu plus grand
       ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(ox * T + 3, oy * T + 13, 10, 2);
       const cx = ox * T + 8, cy = oy * T + 7 + b;
-      ctx.fillStyle = '#2a2228'; ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, 7); ctx.fill();
+      const dim = dropImg(d.id);   // 03/12 (l'utilisateur) : l'objet dessiné, détouré, un peu plus grand, sans pastille blanche
+      if (dim) { const S2 = 14, x0 = Math.round(cx - S2 / 2), y0 = Math.round(cy - S2 / 2) - 1; ctx.drawImage(dropOutline(d.id, dim), x0 - 1, y0 - 1, S2 + 2, S2 + 2); ctx.drawImage(dim, x0, y0, S2, S2); }
+      else { ctx.fillStyle = '#2a2228'; ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, 7); ctx.fill();
       ctx.fillStyle = '#fff6e0'; ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, 7); ctx.fill();
-      ctx.font = '9px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.fillText(it ? it.i : '❔', cx, cy + .5); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'start';
+      ctx.font = '9px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.fillText(it ? it.i : '❔', cx, cy + .5); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'start'; }
       if (d.n > 1 && !fly) { ctx.font = 'bold 6px Georgia'; ctx.fillStyle = '#2a2228'; ctx.fillText(d.n, d.x * T + 12, d.y * T + 16); ctx.fillStyle = '#fff6e0'; ctx.fillText(d.n, d.x * T + 11, d.y * T + 15); }
     } });
     if (scene === 'grange') {
