@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.58** — 2026-12-03 11:46 — Place dégagée, boîte aux lettres solide, demandes obtenables
 - **0.4.57** — 2026-12-03 10:44 — Nouveaux héros : ranchero et aventurière
 - **0.4.56** — 2026-12-03 09:03 — Musée complet en images
 - **0.4.55** — 2026-12-03 08:59 — Musée : métaux rares inventés

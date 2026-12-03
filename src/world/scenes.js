@@ -700,13 +700,14 @@ for (let lot = 0; lot < 4; lot++) {
   LAYOUTS['farm:' + lot] = m.map(r => r.join(''));
 }
 export const NEIGHBOR = { W: 30, H: 22 };
-export const PLACE_BOARD = { x: 11, y: 4, w: 4, h: 2 }, STAND_POS = { x: 17, y: 5, w: 2 };
-export const PLACE_AVIS = { x: 6, y: 5, w: 4, h: 1 };   // 01/12 : le panneau d'affichage (demandes), à gauche du panneau du calendrier, sur la place au sud de la ferme (tuile « % »)
+export const PLACE_BOARD = { x: 16, y: 4, w: 4, h: 2 }, STAND_POS = { x: 21, y: 5, w: 2 };   // 03/12 : calendrier et étal à droite du chemin du nord (plus au milieu)
+export const PLACE_AVIS = { x: 5, y: 5, w: 4, h: 1 };   // 03/12 : à gauche du chemin du nord   // 01/12 : le panneau d'affichage (demandes), à gauche du panneau du calendrier, sur la place au sud de la ferme (tuile « % »)
 export const DUMP_POS = { x: 22, y: 13, w: 2 };   // 20/11 : coin d'herbe vide au sud-est de la place, à deux pas de la ferme
 LAYOUTS.place = (() => {
   const W = 26, H = 18, m = grid(W, H, 'g');
   for (let y = 0; y < H; y++) { m[y][12] = '.'; m[y][13] = '.'; } for (let x = 0; x < 14; x++) { m[8][x] = '.'; m[9][x] = '.'; }
   for (let y = 6; y <= 11; y++) for (let x = 8; x <= 17; x++) m[y][x] = '.';   // petite place en terre battue
+  for (let x = 3; x <= 22; x++) m[6][x] = '.';   // 03/12 : allée devant le panneau, le calendrier et l'étal
   for (let y = PLACE_BOARD.y; y < PLACE_BOARD.y + PLACE_BOARD.h; y++) for (let x = PLACE_BOARD.x; x < PLACE_BOARD.x + PLACE_BOARD.w; x++) m[y][x] = '!';   // grand panneau (calendrier)
   for (let x = PLACE_AVIS.x; x < PLACE_AVIS.x + PLACE_AVIS.w; x++) m[PLACE_AVIS.y][x] = '%';   // 01/12 : panneau d'affichage des demandes
   m[STAND_POS.y][STAND_POS.x] = '$'; m[STAND_POS.y][STAND_POS.x + 1] = '$';   // l'étal

@@ -72,3 +72,10 @@ test('01/12 (patch 0.4.0) : enchère rapide — l’offre monte, puis on accepte
   listItem(g, 'wood', 1, 1); const l2 = stand(S).lots[1]; l2.auction = { bidders: ['Ed', 'Luna'], start: 60, end: 0, final: 90, winner: 'Luna', done: true };
   assert.ok(answerAuction(g, 1, true)); assert.equal(stand(S).pending.at(-1).v, 90); assert.equal(stand(S).pending.at(-1).who, 'Luna');
 });
+
+test('03/12 : les demandes du jour ne portent que sur des objets déjà eus (donc obtenables)', async () => {
+  const { ensureMarket, demands } = await import('../src/systems/stand.js');
+  const { g, S } = makeGame({ state: { minute: 600, inv: { egg: 1 } } });
+  const M = ensureMarket(g); M.dem = [{ who: 'Ed', id: 'egg', n: 1, done: false }, { who: 'Ed', id: 'truffle', n: 1, done: false }];
+  S.seen = {}; assert.deepEqual(demands(S).map(d => d.id), ['egg']);
+});

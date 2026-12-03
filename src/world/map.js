@@ -83,7 +83,7 @@ export const VIEW_FURNI = {};   // 27/11 (nuit) : meubles d'un voisin, par scèn
 export function isSolid(S, x, y) {
   if (inForestBlock(S, x, y) || inGforetBlock(S, x, y)) return true;
   if (S.scene === 'gforet' && S.gforet && ((S.gforet.trees && S.gforet.trees[x + ',' + y]) || (S.gforet.troll && x === S.gforet.troll.x && y === S.gforet.troll.y))) return true;   // arbres et troll de la grande forêt
-  if ((S.scene || 'farm') === 'farm' && (isHedge(x, y) || isFarmFence(x, y) || isCliff(x, y))) return true;
+  if ((S.scene || 'farm') === 'farm' && (isHedge(x, y) || isFarmFence(x, y) || isCliff(x, y) || (x === 8 && y === 5))) return true;   // 03/12 : la boîte aux lettres de la ferme (8, 5) n'est plus traversable
   const N = S.nature && S.nature[S.scene || 'farm'];
   if (N && N.rocks && N.rocks[x + ',' + y]) return true;   // cailloux et filons
   if (S.tent && (S.scene || 'farm') === 'farm' && S.tent.x === x && S.tent.y === y) return true;   // tente

@@ -9,7 +9,7 @@ import { dayIndex } from './time.js';
 import { weekday } from './time.js';
 import { TASTES_PLUS } from '../data/tastes.js';
 import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
-import { noteSold } from './collection.js';
+import { noteSold, seenItem } from './collection.js';
 
 // 01/12 (patch 0.4.0, demande de l'utilisateur) : des étagères (une par lot, 10 objets au plus par lot) : 5 au départ, une de
 // plus par niveau de réputation de l'étal, 15 au plus. (Remplace les 10 objets + 2 au niveau 6.)
@@ -49,7 +49,7 @@ export const priceTip = mult => mult <= 1 ? TX.bonPrix : mult <= 2 ? TX.prixMoye
 // Les demandes du jour, d'après les goûts des habitants (2 ou 3 ; 4 le jour de marché).
 function rollDemands(g) {
   const S = g.S, M = MK(S), pairs = [];
-  for (const n of npcList(g)) for (const d of ['adore', 'aime']) for (const id of [...((n.taste || {})[d] || []), ...((TASTES_PLUS[n.id] || {})[d] || [])]) if (ITEMS[id] && sellable(id) && !ITEMS[id].seed) pairs.push({ who: n.name, id });
+  for (const n of npcList(g)) for (const d of ['adore', 'aime']) for (const id of [...((n.taste || {})[d] || []), ...((TASTES_PLUS[n.id] || {})[d] || [])]) if (ITEMS[id] && sellable(id) && !ITEMS[id].seed && seenItem(S, id)) pairs.push({ who: n.name, id });   // 03/12 (l'utilisateur) : seulement ce que le joueur a déjà eu en main (donc qu'il peut avoir ou faire)
   const k = isMarketDay(S) ? 4 : 2 + (g.rnd() < 0.5 ? 1 : 0), out = [];
   while (out.length < k && pairs.length) { const [p] = pairs.splice((g.rnd() * pairs.length) | 0, 1); if (!out.some(d => d.id === p.id)) out.push({ ...p, n: 1 + ((g.rnd() * 3) | 0), done: false }); }
   M.dem = out;
@@ -61,7 +61,7 @@ export function ensureMarket(g) {
   if (isMarketDay(S)) g.bus.emit('toast', TX.marche);
   return M;
 }
-export const demands = S => (S.etal && S.etal.dem) || [];
+export const demands = S => ((S.etal && S.etal.dem) || []).filter(d => d.done || seenItem(S, d.id));   // 03/12 : (anciennes demandes d'objets jamais vus : cachées)
 function pickBuyer(g, id) {
   const L = npcList(g), w = L.map(n => TW[tasteOf(n, id)]), tot = w.reduce((a, b) => a + b, 0);
   if (!tot) return BUYERS[(g.rnd() * BUYERS.length) | 0];
