@@ -43,3 +43,10 @@ test('03/12 (patch 0.6.0, lot 5) : émojis des boutons recadrés, émoji au-dess
   assert.match(rf(new URL('../css/style.css', import.meta.url), 'utf8'), /lot 5[^]*\.rond \{[^}]*line-height: 1/);
   assert.match(rf(new URL('../src/render/renderer.js', import.meta.url), 'utf8'), /l'émoji dans une bulle/);
 });
+
+test('03/12 : sur téléphone, barre au-dessus du clavier (copie du champ, Valider, fermer)', async () => {
+  const { readFileSync: rf } = await import('node:fs');
+  const k = rf(new URL('../src/ui/kbbar.js', import.meta.url), 'utf8');
+  assert.match(k, /visualViewport/); assert.match(k, /key: 'Enter'/); assert.match(k, /instanceof HTMLElement/);
+  assert.match(rf(new URL('../src/main.js', import.meta.url), 'utf8'), /initKbBar\(\)/);
+});

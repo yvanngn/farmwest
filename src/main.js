@@ -129,6 +129,7 @@ import { createSaveManager, localAdapter, serverAdapter, localKey , resetLocal }
 import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOnlineGame, readIndex, upsertIndex, mergeGames, localGame, createOnlineGame, joinOnlineGame, myOnlineGames , listOnlineGames } from './net/games.js';
 import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
+import { initKbBar } from './ui/kbbar.js';
 import { nextToolTuto, toolTutoLines } from './systems/tooltuto.js';
 import { createSellPanel } from './ui/sellPanel.js';
 import { createBattleUI } from './ui/battle.js';
@@ -192,6 +193,7 @@ const mapView = createMapView(g, renderer, audio);
 const arcade = createArcade(g); g.bus.on('arcade', kind => arcade.open(kind)); g.bus.on('ballDuel', peer => arcade.challenge(peer));   // 27/11 (soir) : défi depuis les émojis
 const board = createBoard(g, audio);
 const dialog = createDialog(g, audio);
+try { initKbBar(); } catch (e) { console.warn(e); }   // 03/12 : barre au-dessus du clavier
 const night = createNight({ audio, save: () => doSave(false) });
 let playerMarket = null;
 
