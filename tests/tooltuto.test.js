@@ -13,10 +13,9 @@ test('un tuto par nouvel outil, une seule fois ; vieille partie : rien de réexp
   old.tools.shovel = 1; assert.equal(nextToolTuto(old), 'shovel');
 });
 
-test('03/12 : « Premiers pas » lancée par la lettre du Maire', async () => {
+test('03/12 : « Premiers pas » cachée (doublon avec la semaine du Maire)', async () => {
   const { QUESTS } = await import('../src/systems/quests.js');
-  const T = defaultState(); T.week1 = { read: 0, got: 1 }; assert.equal(QUESTS.debut.unlock(T), false);
-  T.week1.read = 1; assert.equal(QUESTS.debut.unlock(T), true);
+  const T = defaultState(); T.week1 = { read: 1, got: 1 }; assert.equal(QUESTS.debut.unlock(T), false);
 });
 
 test('03/12 : rappel de la hache à 14 h le jour 1, une fois, seulement si on ne l’a pas', async () => {

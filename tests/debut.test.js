@@ -318,7 +318,7 @@ test('Farmwest lot 4 : quêtes principales (cabane, coffre, pioche, hache, pelle
   assert.ok(!ids.includes('coffre'), '18/11 : le coffre devient une quête secondaire'); assert.ok(QUESTS.coffre && !QUESTS.coffre.main);
   assert.ok(!ids.includes('cuisine') && !ids.includes('pelle'), 'confiture retirée ; pelle fusionnée avec la grange');
   const { g, S } = start({ repair: { house: { wood: 39, stone: 15 }, grange: { wood: 0, stone: 0 } }, inv: { wood: 5, stone: 5 }, sel: 'hammer' });
-  assert.equal(questVisible(S, 'coffre'), false, 'secondaire cachée'); S.week1 = { start: 1, got: 1, read: 1, base: {}, done: [] }; assert.ok(questVisible(S, 'debut'), '03/12 : visible après la lettre du Maire');
+  assert.equal(questVisible(S, 'coffre'), false, 'secondaire cachée'); assert.ok(!questVisible(S, 'debut'), '03/12 : cachée (la semaine du Maire la remplace)');
   for (let i = 0; i < 3 && !isRepaired(S, 'house'); i++) contribute(g, 'house'); assert.ok(isRepaired(S, 'house'));
   assert.ok(!S.recipes.includes('chest'), 'le coffre s’apprend auprès de Harry (lot 6)'); assert.ok(questVisible(S, 'coffre'));
 });
