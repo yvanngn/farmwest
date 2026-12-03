@@ -18,3 +18,12 @@ test('03/12 : « Premiers pas » lancée par la lettre du Maire', async () => {
   const T = defaultState(); T.week1 = { read: 0, got: 1 }; assert.equal(QUESTS.debut.unlock(T), false);
   T.week1.read = 1; assert.equal(QUESTS.debut.unlock(T), true);
 });
+
+test('03/12 : rappel de la hache à 14 h le jour 1, une fois, seulement si on ne l’a pas', async () => {
+  const { makeGame } = await import('./helpers.js');
+  const { axeHint } = await import('../src/systems/tooltuto.js');
+  const { g, S } = makeGame({ state: { minute: 800, day: 1, tools: { hammer: 1 } } }); S.intro = { step: 'done' };
+  assert.equal(axeHint(g, false), false);
+  S.minute = 845; assert.equal(axeHint(g, true), false, 'pas pendant une bulle'); assert.equal(axeHint(g, false), true); assert.equal(axeHint(g, false), false);
+  const b = makeGame({ state: { minute: 900, day: 1, tools: { axe: 1 } } }); b.S.intro = { step: 'done' }; assert.equal(axeHint(b.g, false), false);
+});

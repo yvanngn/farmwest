@@ -36,6 +36,7 @@ export function defaultState() {
     ui: {},                          // 26/11 : pastilles du menu (ce qu'on a déjà vu)   // 25/11 : la cachette de Manu
     farmLot: 0, game: null,          // partie en cours { id, code, mode: 'solo'|'multi' }                      // emplacement de ferme de ce joueur (multijoueur : un par joueur)
     hammerPlaced: false,             // 03/12 : (ancien) marteau posé au sol à l'arrivée
+    axeHint: false,                  // 03/12 : rappel de la hache (jour 1, 14 h) déjà donné
     igorVisit: 'done',               // 03/12 : visite d'Igor au jour 2 (igorvisit.js) ; 'wait' dès la fin de l'intro d'une nouvelle partie
     drops: [],                       // objets posés au sol (sac plein)
     workbench: false,                // établi de la maison, à faire réparer par le charpentier

@@ -130,7 +130,7 @@ import { buryGame, unburyGame, readTomb, visibleGames, removeFromIndex, deleteOn
 import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
 import { initKbBar } from './ui/kbbar.js';
-import { nextToolTuto, toolTutoLines } from './systems/tooltuto.js';
+import { nextToolTuto, toolTutoLines, axeHint } from './systems/tooltuto.js';
 import { igorTick, igorPlace } from './systems/igorvisit.js';
 import { createSellPanel } from './ui/sellPanel.js';
 import { createBattleUI } from './ui/battle.js';
@@ -567,7 +567,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {igorTick(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {igorTick(g, dialog.isOpen || invGrid.isOpen()); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

@@ -618,6 +618,12 @@ let swing = null;
       for (let k = 0; k < 11; k++) R(2 + k, Math.round(k * .55), 2, 2, k % 3 ? '#a8774a' : '#8a5a32');   // manche qui dépasse, un peu tombant
       R(12, 5, 2, 2, '#5b3a22');
     } });
+    if (scene === 'farm') for (const t of FIELD_TOOLS) if (fieldToolAt(S, t.x, t.y)) list.push({ z: 1e5, d: () => {   // 03/12 (l'utilisateur) : la pioche et la hache scintillent pour qu'on les trouve
+      const ms = performance.now(), cx = t.x * T + 8, cy = t.y * T + (t.tool === 'axe' ? -2 : 4);
+      for (let i = 0; i < 2; i++) { const p = ((ms / 900) + i * .5) % 1, a = Math.sin(p * Math.PI), r = 1 + a * 3.5, ox = i ? 5 : -4, oy = i ? -5 : 1;
+        ctx.globalAlpha = a; ctx.fillStyle = '#fff6c0'; ctx.fillRect(cx + ox - r, cy + oy - .5, r * 2, 1); ctx.fillRect(cx + ox - .5, cy + oy - r, 1, r * 2);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(cx + ox - .5, cy + oy - .5, 1, 1); }
+      ctx.globalAlpha = 1; } });
     if (scene === 'farm') for (const t of FIELD_TOOLS) if (t.tool !== 'axe' && fieldToolAt(S, t.x, t.y)) list.push({ z: t.y + .4, d: () => { // outil posé par terre
       const b = Math.round(Math.sin(now / 250 + t.x) * 1.5), x = t.x * T, y = t.y * T;
       ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x + 3, y + 12, 10, 2);
