@@ -2,7 +2,8 @@
 import { WEEK1 } from './week1.js';
 import { hearts } from './social.js';
 import { isRepaired } from './repair.js';
-import { XP } from './level.js';
+import { XP, level } from './level.js';
+import { stats } from './stats.js';
 import { vetoUnlocked, VETO_COST, VETO_HEARTS } from './veto.js';
 
 // 24/11 : est-on vraiment allé à la fête ? (les parties d'avant le 24/11 : on y a parlé à quelqu'un)
@@ -24,6 +25,24 @@ export const QUESTS = {
     steps: [
       { id: 'marteau', t: 'Recevoir le marteau d’Igor', done: S => !!(S.tools && S.tools.hammer) },
       { id: 'cabane', t: 'Retaper la cabane au marteau (bois et pierres)', done: S => isRepaired(S, 'house') },
+    ]
+  },
+  // 03/12 (l'utilisateur) : deux suites après la semaine du Maire. Un objectif déjà fait avant est coché d'office.
+  agri: {
+    n: 'Les premières cultures', i: '🌾', main: true, order: 7, unlock: S => !!(S.tools && S.tools.shovel),   // grange retapée (la pelle)
+    steps: [
+      { id: 'becher', t: 'Bêcher 6 carrés de terre (mode labour 🟫)', done: S => Object.keys(S.tilled || {}).length + Object.keys(S.plots || {}).length >= 6 || Object.values(stats(S).harvest || {}).some(n => n > 0) },
+      { id: 'semer', t: 'Semer des graines', done: S => Object.keys(S.plots || {}).length > 0 || Object.values(stats(S).harvest || {}).some(n => n > 0) },
+      { id: 'recolter', t: 'Récolter quelque chose', done: S => Object.values(stats(S).harvest || {}).some(n => n > 0) },
+      { id: 'vendre', t: 'Vendre 3 objets à l’étal', done: S => !!(S.stand && S.stand.log && S.stand.log.length >= 3) },
+    ]
+  },
+  maison: {
+    n: 'Chez soi', i: '🏠', main: true, order: 7.5, unlock: S => isRepaired(S, 'house'),   // cabane retapée
+    steps: [
+      { id: 'etabli', t: 'Fabriquer un objet à l’établi', done: S => Object.values(stats(S).crafted || {}).some(n => n > 0) },
+      { id: 'etal', t: 'Mettre un objet en vente à l’étal', done: S => !!(S.stand && ((S.stand.lots || []).length || (S.stand.log || []).length)) },
+      { id: 'niveau', t: 'Atteindre le niveau 4', done: S => level(S) >= 4 },
     ]
   },
   debut: {

@@ -1,7 +1,7 @@
 // 27/11 (lot 3 du patch 0.3.0, [8], demande de l'utilisateur) : statistiques du joueur (menu → 📊 Statistiques).
 // Tout est gardé dans S.stats ; chaque compteur avance par bump() (qui émet aussi « stat » sur le bus). Ce que le jeu garde
 // déjà ailleurs n'est pas recompté : poissons (S.fishLog), objets du musée (S.museum), jours passés (la date). Logique pure.
-export const defaultStats = () => ({ playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, gifts: 0, ballWin: 0, ballLose: 0, nights: 0 });
+export const defaultStats = () => ({ playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, gifts: 0, ballWin: 0, ballLose: 0, nights: 0, demandes: 0 });   // 03/12 : demandes remplies (panneau, habitants)
 export const stats = S => (S.stats = { ...defaultStats(), ...(S.stats || {}) });
 export function bump(g, k, n = 1, sub) {
   const T = stats(g.S);

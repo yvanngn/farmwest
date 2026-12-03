@@ -652,102 +652,102 @@
 445. *(principale « Reconstruire la cabane » : titre)* Reconstruire la cabane 🆕
 446. *(« Reconstruire la cabane » : étape)* Recevoir le marteau d’Igor 🆕
 447. *(« Reconstruire la cabane » : étape)* Retaper la cabane au marteau (bois et pierres) 🆕
-448. *(principale « Premiers pas » : titre)* Premiers pas
-449. *(« Premiers pas » : étape)* Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane
-450. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) 🆕
-451. *(« Premiers pas » : étape)* Trouver la pioche
-452. *(« Premiers pas » : étape)* Trouver la hache
-453. *(« Premiers pas » : étape)* Aider Rémy le cuistot à réparer son four
-454. *(« Premiers pas » : étape)* Rafistoler la grange
-455. *(principale « Se présenter au Maire » : titre)* Se présenter au Maire
-456. *(« Se présenter au Maire » : étape)* Ce soir, aller au ranch du Maire
-457. *(« Se présenter au Maire » : étape)* Faire connaissance avec les habitants
-458. *(« Se présenter au Maire » : étape)* Quitter le ranch quand tu veux : le temps reprendra
-459. *(principale « Le premier champ » : titre)* Le premier champ
-460. *(« Le premier champ » : étape)* Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)
-461. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) 🆕
-462. *(« Le premier champ » : étape)* Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme
-463. *(« Le premier champ » : étape)* Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
-464. *(« Le premier champ » : étape)* Le lendemain, récolter tout le champ d’un coup à la faucille
-465. *(principale « Le premier étal » : titre)* Le premier étal
-466. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau 🆕
-467. *(« Le premier étal » : étape)* Mettre un objet en vente à l'étal
-468. *(« Le premier étal » : étape)* Attendre que quelqu’un l’achète
-469. *(principale « La cuisine du chef » : titre)* La cuisine du chef
-470. *(« La cuisine du chef » : étape)* Passer voir Remy au restaurant : il veut t’apprendre à cuisiner
-471. *(« La cuisine du chef » : étape)* Fabriquer le chaudron
-472. *(« La cuisine du chef » : étape)* Le poser sur la ferme
-473. *(« La cuisine du chef » : étape)* Y faire cuire des baies ou des mûres
-474. *(principale « Le centre de Golgolas » : titre)* Le centre de Golgolas
-475. *(« Le centre de Golgolas » : étape)* Lire la lettre de Golgolas (boîte aux lettres de la ferme)
-476. *(« Le centre de Golgolas » : étape)* Casser la météorite devant son centre, au sud de la gare
-477. *(« Le centre de Golgolas » : étape)* Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
-478. *(secondaire « Le rocher du centre » : titre)* Le rocher du centre
-479. *(« Le rocher du centre » : étape)* Lire la lettre envoyée par Simplet, le mineur
-480. *(« Le rocher du centre » : étape)* Casser l'énorme rocher au centre de la carrière
-481. *(secondaire « Les pages égarées » : titre)* Les pages égarées 🆕
-482. *(« Les pages égarées » : étape)* Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle) 🆕
-483. *(principale « La forge d’Igor » : titre)* La forge d’Igor 🆕
-484. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme) 🆕
-485. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville 🆕
-486. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) 🆕
-487. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge 🆕
-488. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres) 🆕
-489. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
-490. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
-491. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
-492. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
-493. *(principale « La canne de Rouky » : titre)* La canne de Rouky
-494. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
-495. *(« La canne de Rouky » : étape)* Trouver un os pour Rox aide toi de la pelle 🪏
-496. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
-497. *(secondaire « Le poulailler » : titre)* Le poulailler 🆕
-498. *(« Le poulailler » : étape)* Apporter 300 bûches de bois au chantier du poulailler (Harry y est) 🆕
-499. *(« Le poulailler » : étape)* Apporter 200 pierres au chantier 🆕
-500. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville 🆕
-501. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
-502. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
-503. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit 🆕
-504. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! 🆕
-505. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison 🆕
-506. *(secondaire « Un vrai lit » : titre)* Un vrai lit
-507. *(« Un vrai lit » : étape)* Acheter le plan du lit chez Harry Fordson, le charpentier
-508. *(« Un vrai lit » : étape)* Fabriquer le lit
-509. *(« Un vrai lit » : étape)* L'installer dans la cabane
-510. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
-511. *(« Un coffre pour ranger » : étape)* Acheter le plan du coffre chez Harry Fordson, le charpentier
-512. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
-513. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
-514. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
-515. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
-516. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
-517. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
-518. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
-519. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
-520. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
-521. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
-522. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
-523. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
-524. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
-525. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
-526. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
-527. *(« La semaine du Maire — jour 3 » : étape)* Retaper la cabane
-528. *(« La semaine du Maire — jour 3 » : étape)* Passer voir Remy au restaurant 🆕
-529. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
-530. *(« La semaine du Maire — jour 4 » : étape)* Mettre un objet en vente à l’étal 🆕
-531. *(« La semaine du Maire — jour 4 » : étape)* Cueillir des baies ou des mûres 🆕
-532. *(« La semaine du Maire — jour 4 » : étape)* Faire cuire quelque chose au chaudron 🆕
-533. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
-534. *(« La semaine du Maire — jour 5 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
-535. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant 🆕
-536. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
-537. *(« La semaine du Maire — jour 6 » : étape)* Bêcher 6 carrés de terre (mode labour 🟫) 🆕
-538. *(« La semaine du Maire — jour 6 » : étape)* Semer des graines 🆕
-539. *(« La semaine du Maire — jour 6 » : étape)* Fabriquer un objet à l’établi 🆕
-540. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
-541. *(« La semaine du Maire — jour 7 » : étape)* Récolter quelque chose 🆕
-542. *(« La semaine du Maire — jour 7 » : étape)* Vendre 3 objets à l’étal 🆕
-543. *(« La semaine du Maire — jour 7 » : étape)* Atteindre le niveau 4 🆕
+448. *(principale « Les premières cultures » : titre)* Les premières cultures 🆕
+449. *(« Les premières cultures » : étape)* Bêcher 6 carrés de terre (mode labour 🟫) 🆕
+450. *(« Les premières cultures » : étape)* Semer des graines 🆕
+451. *(« Les premières cultures » : étape)* Récolter quelque chose 🆕
+452. *(« Les premières cultures » : étape)* Vendre 3 objets à l’étal 🆕
+453. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit 🆕
+454. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! 🆕
+455. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison 🆕
+456. *(principale « Premiers pas » : titre)* Premiers pas
+457. *(« Premiers pas » : étape)* Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane
+458. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) 🆕
+459. *(« Premiers pas » : étape)* Trouver la pioche
+460. *(« Premiers pas » : étape)* Trouver la hache
+461. *(« Premiers pas » : étape)* Aider Rémy le cuistot à réparer son four
+462. *(« Premiers pas » : étape)* Rafistoler la grange
+463. *(principale « Se présenter au Maire » : titre)* Se présenter au Maire
+464. *(« Se présenter au Maire » : étape)* Ce soir, aller au ranch du Maire
+465. *(« Se présenter au Maire » : étape)* Faire connaissance avec les habitants
+466. *(« Se présenter au Maire » : étape)* Quitter le ranch quand tu veux : le temps reprendra
+467. *(principale « Le premier champ » : titre)* Le premier champ
+468. *(« Le premier champ » : étape)* Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)
+469. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) 🆕
+470. *(« Le premier champ » : étape)* Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme
+471. *(« Le premier champ » : étape)* Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
+472. *(« Le premier champ » : étape)* Le lendemain, récolter tout le champ d’un coup à la faucille
+473. *(principale « Le premier étal » : titre)* Le premier étal
+474. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau 🆕
+475. *(« Le premier étal » : étape)* Mettre un objet en vente à l'étal
+476. *(« Le premier étal » : étape)* Attendre que quelqu’un l’achète
+477. *(principale « La cuisine du chef » : titre)* La cuisine du chef
+478. *(« La cuisine du chef » : étape)* Passer voir Remy au restaurant : il veut t’apprendre à cuisiner
+479. *(« La cuisine du chef » : étape)* Fabriquer le chaudron
+480. *(« La cuisine du chef » : étape)* Le poser sur la ferme
+481. *(« La cuisine du chef » : étape)* Y faire cuire des baies ou des mûres
+482. *(principale « Le centre de Golgolas » : titre)* Le centre de Golgolas
+483. *(« Le centre de Golgolas » : étape)* Lire la lettre de Golgolas (boîte aux lettres de la ferme)
+484. *(« Le centre de Golgolas » : étape)* Casser la météorite devant son centre, au sud de la gare
+485. *(« Le centre de Golgolas » : étape)* Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
+486. *(secondaire « Le rocher du centre » : titre)* Le rocher du centre
+487. *(« Le rocher du centre » : étape)* Lire la lettre envoyée par Simplet, le mineur
+488. *(« Le rocher du centre » : étape)* Casser l'énorme rocher au centre de la carrière
+489. *(secondaire « Les pages égarées » : titre)* Les pages égarées 🆕
+490. *(« Les pages égarées » : étape)* Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle) 🆕
+491. *(principale « La forge d’Igor » : titre)* La forge d’Igor 🆕
+492. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme) 🆕
+493. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville 🆕
+494. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) 🆕
+495. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge 🆕
+496. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres) 🆕
+497. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
+498. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
+499. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
+500. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
+501. *(principale « La canne de Rouky » : titre)* La canne de Rouky
+502. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
+503. *(« La canne de Rouky » : étape)* Trouver un os pour Rox aide toi de la pelle 🪏
+504. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
+505. *(secondaire « Le poulailler » : titre)* Le poulailler 🆕
+506. *(« Le poulailler » : étape)* Apporter 300 bûches de bois au chantier du poulailler (Harry y est) 🆕
+507. *(« Le poulailler » : étape)* Apporter 200 pierres au chantier 🆕
+508. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville 🆕
+509. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
+510. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
+511. *(secondaire « Un vrai lit » : titre)* Un vrai lit
+512. *(« Un vrai lit » : étape)* Acheter le plan du lit chez Harry Fordson, le charpentier
+513. *(« Un vrai lit » : étape)* Fabriquer le lit
+514. *(« Un vrai lit » : étape)* L'installer dans la cabane
+515. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
+516. *(« Un coffre pour ranger » : étape)* Acheter le plan du coffre chez Harry Fordson, le charpentier
+517. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
+518. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
+519. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
+520. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
+521. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
+522. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
+523. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
+524. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
+525. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
+526. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
+527. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
+528. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
+529. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
+530. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
+531. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
+532. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage 🆕
+533. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
+534. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant 🆕
+535. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four 🆕
+536. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
+537. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant 🆕
+538. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
+539. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron 🆕
+540. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron 🆕
+541. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
+542. *(« La semaine du Maire — jour 7 » : étape)* Retaper la cabane
+543. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
 
 ## Courrier (graines de blé et tuto du champ)
 

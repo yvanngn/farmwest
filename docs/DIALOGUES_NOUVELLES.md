@@ -164,53 +164,53 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 445. *(principale « Reconstruire la cabane » : titre)* Reconstruire la cabane
 446. *(« Reconstruire la cabane » : étape)* Recevoir le marteau d’Igor
 447. *(« Reconstruire la cabane » : étape)* Retaper la cabane au marteau (bois et pierres)
-450. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)
-461. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres)
-466. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau
-481. *(secondaire « Les pages égarées » : titre)* Les pages égarées
-482. *(« Les pages égarées » : étape)* Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)
-483. *(principale « La forge d’Igor » : titre)* La forge d’Igor
-484. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme)
-485. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville
-486. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois)
-487. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge
-488. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
-489. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne
-490. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme)
-491. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville
-492. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
-497. *(secondaire « Le poulailler » : titre)* Le poulailler
-498. *(« Le poulailler » : étape)* Apporter 300 bûches de bois au chantier du poulailler (Harry y est)
-499. *(« Le poulailler » : étape)* Apporter 200 pierres au chantier
-500. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville
-503. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit
-504. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !
-505. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
-518. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1
-519. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane
-520. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache
-521. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch
-522. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2
-523. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois
-524. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres
-525. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants
-526. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3
-528. *(« La semaine du Maire — jour 3 » : étape)* Passer voir Remy au restaurant
-529. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4
-530. *(« La semaine du Maire — jour 4 » : étape)* Mettre un objet en vente à l’étal
-531. *(« La semaine du Maire — jour 4 » : étape)* Cueillir des baies ou des mûres
-532. *(« La semaine du Maire — jour 4 » : étape)* Faire cuire quelque chose au chaudron
-533. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5
-534. *(« La semaine du Maire — jour 5 » : étape)* Rafistoler la grange (la pelle est dedans)
-535. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant
-536. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6
-537. *(« La semaine du Maire — jour 6 » : étape)* Bêcher 6 carrés de terre (mode labour 🟫)
-538. *(« La semaine du Maire — jour 6 » : étape)* Semer des graines
-539. *(« La semaine du Maire — jour 6 » : étape)* Fabriquer un objet à l’établi
-540. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7
-541. *(« La semaine du Maire — jour 7 » : étape)* Récolter quelque chose
-542. *(« La semaine du Maire — jour 7 » : étape)* Vendre 3 objets à l’étal
-543. *(« La semaine du Maire — jour 7 » : étape)* Atteindre le niveau 4
+448. *(principale « Les premières cultures » : titre)* Les premières cultures
+449. *(« Les premières cultures » : étape)* Bêcher 6 carrés de terre (mode labour 🟫)
+450. *(« Les premières cultures » : étape)* Semer des graines
+451. *(« Les premières cultures » : étape)* Récolter quelque chose
+452. *(« Les premières cultures » : étape)* Vendre 3 objets à l’étal
+453. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit
+454. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !
+455. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
+458. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)
+469. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres)
+474. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau
+489. *(secondaire « Les pages égarées » : titre)* Les pages égarées
+490. *(« Les pages égarées » : étape)* Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)
+491. *(principale « La forge d’Igor » : titre)* La forge d’Igor
+492. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme)
+493. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville
+494. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois)
+495. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge
+496. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
+497. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne
+498. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme)
+499. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville
+500. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
+505. *(secondaire « Le poulailler » : titre)* Le poulailler
+506. *(« Le poulailler » : étape)* Apporter 300 bûches de bois au chantier du poulailler (Harry y est)
+507. *(« Le poulailler » : étape)* Apporter 200 pierres au chantier
+508. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville
+523. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1
+524. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane
+525. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache
+526. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch
+527. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2
+528. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois
+529. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres
+530. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants
+531. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3
+532. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage
+533. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4
+534. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant
+535. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four
+536. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5
+537. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant
+538. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6
+539. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron
+540. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron
+541. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7
+543. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans)
 
 ## Courrier (graines de blé et tuto du champ)
 

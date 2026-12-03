@@ -1,3 +1,4 @@
+import { bump } from './stats.js';
 // Lot 9 : quêtes secondaires de fabrication. Les habitants (en discutant : « Une demande ? ») et le panneau d'affichage
 // demandent un objet que le joueur sait fabriquer : confitures et plats du chaudron, grillades au feu, objets des recettes.
 // Rythme (demande de l'utilisateur) : une demande par habitant et par semaine ; le panneau aussi, une par semaine.
@@ -43,7 +44,7 @@ export const craftReady = (S, q) => !!q && !q.done && has(S, q.item, q.qty);
 export function deliverCraft(g, who) {
   const S = g.S, q = S.craftQ && S.craftQ[who];
   if (!q || q.week !== weekNo(S) || !craftReady(S, q)) { g.bus.emit('sfx', 'denied'); return false; }
-  add(g, q.item, -q.qty); S.money += q.reward; q.done = true;
+  add(g, q.item, -q.qty); S.money += q.reward; q.done = true; bump(g, 'demandes');   // 03/12 : compté pour la semaine du Maire (jour 3)
   if (who !== BOARD && S.social[who]) S.social[who].points += CRAFT_HEART_PTS;
   gainPxp(g, XP.quest, 'craftQuest');
   g.bus.emit('sfx', 'coin');

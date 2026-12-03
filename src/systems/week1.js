@@ -8,6 +8,7 @@ import { gainPxp, level } from './level.js';
 
 export const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 const talks = S => Object.values(S.social || {}).reduce((a, r) => a + (r.talks || 0), 0);
+const tot = (S, k) => { const v = stats(S)[k]; return typeof v === 'object' ? sum(v) : (v || 0); };   // 03/12 : depuis le début de la partie (déjà fait = coché)
 const sum = o => Object.values(o || {}).reduce((a, n) => a + n, 0);
 // Compteurs relevés quand on lit la lettre (les objectifs comptent ce qu'on fait APRÈS l'avoir lue)
 export const snap = S => { const T = stats(S); return { wood: T.wood || 0, stone: T.stone || 0, talks: talks(S), gifts: T.gifts || 0, crafted: sum(T.crafted), harvest: sum(T.harvest), sold: (S.stand && S.stand.log ? S.stand.log.length : 0) }; };
@@ -19,22 +20,23 @@ export const WEEK1 = [
     goals: [{ t: 'Déployer la tente à côté de la cabane', done: S => !!S.tent || isRepaired(S, 'house') }, { t: 'Trouver la pioche et la hache', done: S => !!(S.tools && S.tools.pick && S.tools.axe) }, { t: 'Aller à la fête du Maire, ce soir au ranch', done: S => !!(S.quests && S.quests.fete && S.quests.fete.attended) }],
     reward: { money: 30, items: { bread: 2 } } },
   { lines: ['« Bien dormi ? Aujourd’hui, du bois et des pierres : il en faudra beaucoup pour retaper ta cabane.', 'Et passe dire bonjour à quelques voisins, ils sont curieux de te connaître ! — Manu »'],
-    goals: [{ t: 'Ramasser 20 bois', done: (S, b) => d(S, b, 'wood') >= 20 }, { t: 'Ramasser 10 pierres', done: (S, b) => d(S, b, 'stone') >= 10 }, { t: 'Discuter avec 3 habitants', done: (S, b) => d(S, b, 'talks') >= 3 }],
+    goals: [{ t: 'Ramasser 20 bois', done: S => tot(S, 'wood') >= 20 }, { t: 'Ramasser 10 pierres', done: S => tot(S, 'stone') >= 10 }, { t: 'Discuter avec 3 habitants', done: S => talks(S) >= 3 }],
     reward: { money: 40, items: { wood: 15 } } },
-  { lines: ['« Va voir Remy au restaurant : il cuisine comme personne. — Manu »'],
-    goals: [{ t: 'Retaper la cabane', done: S => isRepaired(S, 'house') }, { t: 'Passer voir Remy au restaurant', done: S => (S.recipes || []).includes('chaudron') || !!(S.social && S.social.cuistot && S.social.cuistot.talks) }],
+  // 03/12 (l'utilisateur) : semaine allégée, une chose à la fois ; un objectif déjà fait avant la lettre est coché d'office.
+  { lines: ['« Sur la place, le panneau d’affichage : les habitants y laissent leurs demandes.', 'Réponds à l’une d’elles, c’est la meilleure façon de te faire connaître. — Manu »'],
+    goals: [{ t: 'Répondre à une demande du panneau d’affichage', done: S => tot(S, 'demandes') >= 1 }],
     reward: { money: 50, items: { stone: 10 } } },
-  { lines: ['« L’étal de la place du panneau, ça te dit quelque chose ? Suzie t’expliquera.', 'Vends-y quelque chose, n’importe quoi : c’est comme ça qu’on gagne sa vie ici. — Manu »'],
-    goals: [{ t: 'Mettre un objet en vente à l’étal', done: S => !!(S.stand && (S.stand.lots.length || S.stand.log.length)) }, { t: 'Cueillir des baies ou des mûres', done: S => !!(S.bushes && Object.keys(S.bushes).length) }, { t: 'Faire cuire quelque chose au chaudron', done: (S, b) => (S.recipes || []).some(r => /^confiture/.test(r)) }],
+  { lines: ['« Remy, au restaurant, a un souci avec son four. Va le voir, il a sûrement besoin d’un coup de main ! — Manu »'],
+    goals: [{ t: 'Passer voir Remy au restaurant', done: S => (S.recipes || []).includes('chaudron') || !!(S.social && S.social.cuistot && S.social.cuistot.talks) || !!S.resto?.knife }, { t: 'Aider Remy à réparer son four', done: S => !!S.resto?.knife || !!S.tools?.knife }],
     reward: { money: 60, items: { carrot_seed: 5 } } },
-  { lines: ['« La grange, derrière ta cabane, cache de vieux outils. Rafistole-la !', 'Et prends le temps d’offrir un petit cadeau à quelqu’un : ici, on n’oublie jamais une attention. — Manu »'],
-    goals: [{ t: 'Rafistoler la grange (la pelle est dedans)', done: S => !!(S.tools && S.tools.shovel) }, { t: 'Offrir un cadeau à un habitant', done: (S, b) => d(S, b, 'gifts') >= 1 }],
+  { lines: ['« Ici, on n’oublie jamais une attention. Offre un petit cadeau à quelqu’un du village, tu verras ! — Manu »'],
+    goals: [{ t: 'Offrir un cadeau à un habitant', done: S => tot(S, 'gifts') >= 1 }],
     reward: { money: 60, items: { wood: 20 } } },
-  { lines: ['« Tu as reçu des graines ? Il est temps de cultiver !', 'Bêche quelques carrés, sème, et n’oublie pas de fabriquer quelque chose à ton établi. — Manu »'],
-    goals: [{ t: 'Bêcher 6 carrés de terre (mode labour 🟫)', done: S => Object.keys(S.tilled || {}).length + Object.keys(S.plots || {}).length >= 6 }, { t: 'Semer des graines', done: S => Object.keys(S.plots || {}).length > 0 }, { t: 'Fabriquer un objet à l’établi', done: (S, b) => d(S, b, 'crafted') >= 1 }],
+  { lines: ['« Remy t’a parlé du chaudron ? Fabrique-le, cueille quelques baies et fais-les cuire : rien de tel qu’une bonne confiture ! — Manu »'],
+    goals: [{ t: 'Récupérer le chaudron', done: S => (S.pots || []).length > 0 || ((S.inv || {}).chaudron || 0) > 0 }, { t: 'Faire cuire des baies au chaudron', done: S => (S.recipes || []).some(r => /^confiture/.test(r)) }],
     reward: { money: 80, items: { wheat_seed: 10 } } },
-  { lines: ['« Une semaine déjà ! Tout le village parle de toi.', 'Récolte ce que tu as semé, vends-le, et viens me raconter tout ça un de ces jours. Bienvenue chez toi. — Manu »'],
-    goals: [{ t: 'Récolter quelque chose', done: (S, b) => d(S, b, 'harvest') >= 1 }, { t: 'Vendre 3 objets à l’étal', done: (S, b) => d(S, b, 'sold') >= 3 }, { t: 'Atteindre le niveau 4', done: S => level(S) >= 4 }],
+  { lines: ['« Une semaine déjà ! Tout le village parle de toi.', 'Il est temps de retaper ta cabane et ta grange pour de bon. Bienvenue chez toi. — Manu »'],
+    goals: [{ t: 'Retaper la cabane', done: S => isRepaired(S, 'house') }, { t: 'Rafistoler la grange (la pelle est dedans)', done: S => !!(S.tools && S.tools.shovel) }],
     reward: { money: 150, items: { potion: 1 } } }
 ];
 export const W = S => (S.week1 ||= { start: null, got: 0, read: 0, base: {}, done: [] });
