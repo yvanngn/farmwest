@@ -1,3 +1,4 @@
+import { TOOLS } from '../data/items.js';
 import { COLLECTIONS } from '../data/relics.js';
 import { bump } from './stats.js';
 import { ITEMS } from '../data/items.js';
@@ -101,6 +102,7 @@ export function pickDrops(g, x, y) {
   for (const d of dropsAt(S, x, y)) {
     if (d.nid && g.netOn) continue;   // 27/11 (lot 5) : à plusieurs, un objet partagé se réclame au serveur (netdrops.js)
     if (d.born && g.now() - d.born < SCATTER_MS) continue;   // encore en l'air
+    if (TOOLS.some(t => t.id === d.id)) { (S.tools ||= {})[d.id] = 1; d.n = 0; g.bus.emit('sfx', 'pickup'); g.bus.emit('pop', { t: '+1 ' + (TOOLS.find(t => t.id === d.id).i || ''), x, y }); continue; }   // 03/12 : un outil au sol va dans les outils
     const k = Math.min(d.n, room(S, d.id));
     if (k > 0) { add(g, d.id, k); d.n -= k; g.bus.emit('sfx', pickSound(d.id)); g.bus.emit('pop', { t: `+${k} ${ITEMS[d.id] ? ITEMS[d.id].i : ''}`, x, y }); }
     if (d.n > 0) left.push(d);

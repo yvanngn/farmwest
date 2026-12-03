@@ -849,3 +849,5 @@ body.intro #dlg.on { animation: none }
 #kbBar[hidden] { display: none; }
 #kbBar input { flex: 1; min-width: 0; font-size: 16px; padding: 6px 8px; border-radius: 6px; border: 2px solid #e8c46a; background: #fff8e6; color: #2a1a0a; }
 #kbBar button { font-size: 15px; padding: 6px 12px; border-radius: 6px; }
+/* 03/12 : onglet Outils du sac : seulement les outils (la grille et le détail sont cachés) */
+#invOv .inv-main[hidden], #invOv .inv-detail[hidden], #invOv .inv-tools[hidden], .inv-main[hidden], .inv-detail[hidden], .inv-tools[hidden] { display: none !important; }

@@ -168,6 +168,8 @@ export function finishIntro(g) {
   I.step = 'done'; I.arrived = true; I.myst = 'done';
   g.ride = null;
   S.scene = 'farm'; Object.assign(S, FARM_DROP); S.dir = 1;
+  // 03/12 (l'utilisateur) : le marteau n'est plus dans le sac au départ : il est posé juste devant le héros, on le ramasse (tuto de l'outil)
+  if (S.tools && S.tools.hammer && !S.hammerPlaced) { delete S.tools.hammer; S.hammerPlaced = true; (S.drops ||= []).push({ scene: 'farm', x: Math.floor(S.x), y: Math.floor(S.y) - 1, id: 'hammer', n: 1 }); }
   g.bus.emit('scene', 'farm'); g.bus.emit('sfx', 'door');   // 20/11 : la carte ne s'ouvre plus toute seule
   return true;
 }

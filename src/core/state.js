@@ -35,6 +35,7 @@ export function defaultState() {
     cachette: { told: false, open: false, taken: false },
     ui: {},                          // 26/11 : pastilles du menu (ce qu'on a déjà vu)   // 25/11 : la cachette de Manu
     farmLot: 0, game: null,          // partie en cours { id, code, mode: 'solo'|'multi' }                      // emplacement de ferme de ce joueur (multijoueur : un par joueur)
+    hammerPlaced: false,             // 03/12 : marteau posé au sol à l'arrivée sur la ferme (intro.js)
     drops: [],                       // objets posés au sol (sac plein)
     workbench: false,                // établi de la maison, à faire réparer par le charpentier
     wildOpen: false, seaOpen: false, rodFound: false, wild: null, nature: {}, rainbow: null,     // Caverne sombre (zone de combat), fermées au début                      // cases du champ bêchées (à la pelle)           // accueil du chef du village
@@ -66,7 +67,7 @@ export function migrate(raw) {
   s.look = toDoll(Object.assign(base, raw.look || {}));   // le héros : poupée de sprites (choix ramenés aux options disponibles)
   // Avant le lot 8, on avait tous les outils et pas d'accueil : on garde ça pour les anciennes parties.
   s.tools = raw.tools ? { ...raw.tools } : { axe: 1, pick: 1, sickle: 1, sword: 1 };
-  if (!s.tools.hammer) s.tools.hammer = 1;   // tout le monde a un marteau
+  if (!s.tools.hammer && !s.hammerPlaced) s.tools.hammer = 1;   // tout le monde a un marteau (03/12 : sauf s'il est posé devant le héros à l'arrivée, intro.js)
   if (!raw.toolTuto) s.toolTuto = null;   // 03/12 (lot 6) : vieille partie : les outils déjà là ne seront pas réexpliqués (tooltuto.js)
   if (!raw.intro) s.intro = { met: true };
   // Avant la cabane à rafistoler : tout était déjà debout, Myst déjà passé.

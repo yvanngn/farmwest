@@ -19,7 +19,7 @@ export const QUESTS = {
     ]
   },
   debut: {
-    n: 'Premiers pas', i: '🌱', main: true, order: 9,   // Farmwest (lots 4-5) : cabane, coffre, pioche, hache, couteau (four du cuistot), grange + pelle
+    n: 'Premiers pas', i: '🌱', main: true, order: 9, unlock: S => !!(S.week1 && S.week1.read > 0) || !!S.tent || isRepaired(S, 'house'),   // 03/12 (l'utilisateur) : lancée par la lettre du Maire (boîte aux lettres) ; vieilles parties : déjà commencée   // Farmwest (lots 4-5) : cabane, coffre, pioche, hache, couteau (four du cuistot), grange + pelle
     steps: [
       { id: 'tente', t: 'Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane', done: S => !!S.tent || isRepaired(S, 'house') },
       { id: 'nuit', t: 'Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)', done: S => !!S.quests?.debut?.dormi || isRepaired(S, 'house') },
