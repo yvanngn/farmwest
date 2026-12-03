@@ -42,9 +42,9 @@ test('apparence : silhouette et bas par défaut, conservés au chargement', () =
 test('menu titre : Continuer seulement avec une sauvegarde', async () => {
   const { titleMenu } = await import('../src/ui/title.js');
   assert.deepEqual(titleMenu(false).map(i => i.id), ['new', 'howto', 'settings']);
-  assert.deepEqual(titleMenu(true).map(i => i.id), ['continue', 'new', 'howto', 'settings']);
-  assert.deepEqual(titleMenu(true, true).map(i => i.id), ['continue', 'games', 'new', 'howto', 'settings'], 'dès une partie : « Mes parties » (pour reprendre ou effacer)');
-  assert.equal(titleMenu(true).find(i => i.main).id, 'continue');
+  assert.deepEqual(titleMenu(true).map(i => i.id), ['games', 'new', 'howto', 'settings'], '03/12 : plus de « Continuer »');
+  assert.deepEqual(titleMenu(true, true).map(i => i.id), ['games', 'new', 'howto', 'settings'], 'dès une partie : « Mes parties » (pour reprendre ou effacer)');
+  assert.equal(titleMenu(true).find(i => i.main).id, 'games');
 });
 
 // ---- Décor : le héros commente ce qu'on ne peut pas prendre ----

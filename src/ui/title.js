@@ -6,8 +6,7 @@ import { $ } from './dom.js';
 // Entrées du menu selon qu'une sauvegarde existe (logique pure, testée).
 export function titleMenu(hasSave, many = false, profile = null) {   // 28/11 : profile = nom du profil de l'appareil (« Changer de profil »)
   return [
-    ...(hasSave ? [{ id: 'continue', label: 'Continuer', icon: '▶', main: true }] : []),
-    ...(many ? [{ id: 'games', label: 'Mes parties', icon: '📂' }] : []),
+    ...(hasSave ? [{ id: 'games', label: 'Mes parties', icon: '📂', main: true }] : []),   // 03/12 (l'utilisateur) : plus de « Continuer », on reprend par « Mes parties »
     { id: 'new', label: hasSave ? 'Nouvelle partie' : 'Commencer', icon: '🌱', main: !hasSave },
     { id: 'howto', label: 'Comment jouer', icon: '📖' },
     ...(profile ? [{ id: 'profile', label: `Profil : ${profile}`, icon: '👤' }] : []),

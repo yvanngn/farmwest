@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.5** — 2026-12-03 19:06 — Écran titre : Mes parties à la place de Continuer
 - **0.6.4** — 2026-12-03 19:05 — Barre au-dessus du clavier sur téléphone
 - **0.6.3** — 2026-12-03 18:52 — Pioche du Ranchero
 - **0.6.2** — 2026-12-03 18:48 — Pioche de l'Aventurière : dernière case de face corrigée

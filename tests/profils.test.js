@@ -16,8 +16,8 @@ test('le profil de l’appareil et les jetons des profils ouverts ici sont gard�
   forgetProfile(st); assert.equal(savedProfile(st), null); assert.equal(tokenOf(st, 'u1'), 't1');
 });
 test('menu du titre : « Profil : nom » seulement quand l’appareil a un profil, les anciennes entrées ne bougent pas', () => {
-  assert.deepEqual(titleMenu(true).map(i => i.id), ['continue', 'new', 'howto', 'settings']);
-  const m = titleMenu(true, false, 'Manu'); assert.deepEqual(m.map(i => i.id), ['continue', 'new', 'howto', 'profile', 'settings']);
+  assert.deepEqual(titleMenu(true).map(i => i.id), ['games', 'new', 'howto', 'settings']);
+  const m = titleMenu(true, false, 'Manu'); assert.deepEqual(m.map(i => i.id), ['games', 'new', 'howto', 'profile', 'settings']);
   assert.match(m.find(i => i.id === 'profile').label, /Manu/);
 });
 test('avatars : identifiants uniques ; « look » (le personnage) n’a pas d’emoji', () => {
