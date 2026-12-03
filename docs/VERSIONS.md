@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.18** — 2026-12-03 23:22 — Éditeur des textes : code à chiffres
 - **0.6.17** — 2026-12-03 23:12 — Temps en pause pendant l'édition des textes, clavier chiffres pour les codes
 - **0.6.16** — 2026-12-03 22:48 — Vagabond : frappe de dos, nom vide, menu Paramètres
 - **0.6.15** — 2026-12-03 22:36 — Hache du Ranchero : frappe de dos refaite
