@@ -5,9 +5,10 @@ export const COLLECTIONS = [
     ['rx_crane', 'Crâne de T-rex', '🦴'], ['rx_machoire', 'Mâchoire de T-rex', '🦴'], ['rx_dent', 'Dent de T-rex', '🦷'], ['rx_cotes', 'Côtes de T-rex', '🦴'],
     ['rx_bras', 'Petit bras de T-rex', '🦴'], ['rx_patte', 'Patte de T-rex', '🦴'], ['rx_bassin', 'Bassin de T-rex', '🦴'], ['rx_queue', 'Queue de T-rex', '🦴'],
     ['rx_cou', 'Vertèbres du cou de T-rex', '🦴'], ['rx_griffe', 'Griffe de T-rex', '🦴']] },   // 03/12 (l'utilisateur) : 10 pièces par collection
-  { id: 'tableaux', n: 'Les tableaux', i: '🖼️', items: [
-    ['tb_joconde', 'La Joconde qui louche', '🖼️'], ['tb_nuit', 'La Nuit étoilée… en plein jour', '🖼️'], ['tb_cri', 'Le Cri… qui rit', '🖼️'], ['tb_perle', 'La Jeune Fille au cornichon', '🖼️'],
-    ['tb_venus', 'La Naissance de Vénus… en bouée', '🖼️'], ['tb_nympheas', 'Les Nymphéas… avec un canard', '🖼️'], ['tb_horloges', 'Les Montres molles… à l’heure', '🖼️'], ['tb_pipe', 'Ceci est une pipe', '🖼️']] },
+  { id: 'tableaux', n: 'Les tableaux', i: '🖼️', items: [   // 03/12 (l'utilisateur) : 10 tableaux célèbres, version western
+    ['tb_joconde', 'La Joconde en cowgirl', '🖼️'], ['tb_nuit', 'La Nuit étoilée sur le désert', '🖼️'], ['tb_cri', 'Le Cri du coyote', '🖼️'], ['tb_perle', 'La Jeune Fille à l’étoile de shérif', '🖼️'],
+    ['tb_venus', 'La Naissance de Vénus dans l’abreuvoir', '🖼️'], ['tb_tournesols', 'Les Tournesols en pot de cactus', '🖼️'], ['tb_vague', 'La Grande Vague de sable', '🖼️'], ['tb_adam', 'La Création du lasso', '🖼️'],
+    ['tb_ronde', 'La Ronde de nuit du shérif', '🖼️'], ['tb_napoleon', 'Bonaparte franchissant le canyon', '🖼️']] },
   { id: 'statues', n: 'Les statues', i: '🗿', items: [
     ['st_penseur', 'Le Penseur qui bâille', '🗿'], ['st_venus', 'Vénus avec ses bras', '🗿'], ['st_david', 'David en chapeau de cowboy', '🗿'], ['st_cactus', 'Le Cactus d’or', '🌵'],
     ['st_moai', 'Petit moaï qui sourit', '🗿'], ['st_liberte', 'Statue de la Liberté… avec un cornet de glace', '🗽'], ['st_victoire', 'Victoire de Samothrace avec sa tête', '🗿'], ['st_lasso', 'Le Cowboy au lasso de bronze', '🤠']] },
