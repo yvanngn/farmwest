@@ -9,11 +9,11 @@ import { HERO_SKIN, HERO_EYE } from '../src/data/look.js';
 test('27/11 (soir) : moins de smileys, avec le lapin, un chat gris et un chat blanc', () => {
   assert.ok(EMOTES.length <= 9 && EMOTES.includes('🐰') && EMOTES.includes('catG') && EMOTES.includes('catW'));
 });
-test('26/11 : la bulle d’un smiley n’a plus de fond (seul le chat garde sa bulle)', () => {
+test('03/12 (remplace le 26/11) : le smiley est dans sa propre bulle arrondie, au-dessus de la tête', () => {
   const r = readFileSync(new URL('../src/render/renderer.js', import.meta.url), 'utf8');
-  const i = r.indexOf('const emo = [...b.t]'); const seg = r.slice(i, i + 700);
+  const i = r.indexOf('const emo = [...b.t]'); const seg = r.slice(i, i + 1400);
   assert.match(seg, /const emo = \[\.\.\.b\.t\]\.length <= 2/);
-  assert.ok(seg.includes('if (emo) {') && /if \(emo\)[\s\S]*?return;/.test(seg), 'un smiley est dessiné puis on sort avant le rectangle');
+  assert.ok(/if \(emo\)[\s\S]*?roundRect[\s\S]*?return;/.test(seg), 'bulle arrondie puis on sort avant le rectangle du chat');
 });
 test('26/11 : couleurs de peau et d’yeux proposées', () => {
   assert.ok(HERO_SKIN.length >= 4 && HERO_EYE.length >= 4);
