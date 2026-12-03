@@ -9,9 +9,10 @@ export const COLLECTIONS = [
     ['tb_joconde', 'La Joconde en cowgirl', '🖼️'], ['tb_nuit', 'La Nuit étoilée sur le désert', '🖼️'], ['tb_cri', 'Le Cri du coyote', '🖼️'], ['tb_perle', 'La Jeune Fille à l’étoile de shérif', '🖼️'],
     ['tb_venus', 'La Naissance de Vénus dans l’abreuvoir', '🖼️'], ['tb_tournesols', 'Les Tournesols en pot de cactus', '🖼️'], ['tb_vague', 'La Grande Vague de sable', '🖼️'], ['tb_adam', 'La Création du lasso', '🖼️'],
     ['tb_ronde', 'La Ronde de nuit du shérif', '🖼️'], ['tb_napoleon', 'Bonaparte franchissant le canyon', '🖼️']] },
-  { id: 'statues', n: 'Les statues', i: '🗿', items: [
-    ['st_penseur', 'Le Penseur qui bâille', '🗿'], ['st_venus', 'Vénus avec ses bras', '🗿'], ['st_david', 'David en chapeau de cowboy', '🗿'], ['st_cactus', 'Le Cactus d’or', '🌵'],
-    ['st_moai', 'Petit moaï qui sourit', '🗿'], ['st_liberte', 'Statue de la Liberté… avec un cornet de glace', '🗽'], ['st_victoire', 'Victoire de Samothrace avec sa tête', '🗿'], ['st_lasso', 'Le Cowboy au lasso de bronze', '🤠']] },
+  { id: 'statues', n: 'Les sculptures', i: '🗿', items: [   // 03/12 (l'utilisateur) : 10 sculptures célèbres, version western
+    ['st_penseur', 'Le Penseur sur sa selle', '🗿'], ['st_venus', 'La Vénus de Milo en poncho', '🗿'], ['st_david', 'David en chapeau de cowboy', '🗿'], ['st_victoire', 'La Victoire de Samothrace aux ailes de vautour', '🗿'],
+    ['st_moai', 'Le Moaï à moustache', '🗿'], ['st_liberte', 'La Statue de la Liberté au lasso', '🗽'], ['st_sphinx', 'Le Sphinx de Gizeh en sombrero', '🗿'], ['st_discobole', 'Le Discobole au fer à cheval', '🗿'],
+    ['st_pieta', 'Le Cheval de bronze de Marc Aurèle', '🗿'], ['st_nefertiti', 'Le Buste de Néfertiti au bandana', '🗿']] },
   { id: 'plantes', n: 'Les plantes rares', i: '🌿', items: [
     ['pl_rose', 'Rose de cristal', '🌹'], ['pl_cactus', 'Cactus lune', '🌵'], ['pl_orchidee', 'Orchidée fantôme', '🌸'], ['pl_fougere', 'Fougère millénaire', '🌿'],
     ['pl_lotus', 'Lotus d’or', '🪷'], ['pl_tournesol', 'Tournesol de nuit', '🌻'], ['pl_bonsai', 'Bonsaï de mille ans', '🌳'], ['pl_trefle', 'Trèfle à sept feuilles', '🍀']] },

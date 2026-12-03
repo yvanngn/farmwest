@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.51** — 2026-12-03 08:02 — Musée : squelette, tableaux, sculptures
 - **0.4.50** — 2026-12-03 08:01 — Musée : 10 tableaux western
 - **0.4.49** — 2026-12-03 07:55 — Musée : squelette à 10 pièces
 - **0.4.48** — 2026-12-03 07:50 — Chêne des saisons, plantes du désert
