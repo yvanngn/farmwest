@@ -851,3 +851,5 @@ body.intro #dlg.on { animation: none }
 #kbBar button { font-size: 15px; padding: 6px 12px; border-radius: 6px; }
 /* 03/12 : onglet Outils du sac : seulement les outils (la grille et le détail sont cachés) */
 #invOv .inv-main[hidden], #invOv .inv-detail[hidden], #invOv .inv-tools[hidden], .inv-main[hidden], .inv-detail[hidden], .inv-tools[hidden] { display: none !important; }
+/* 03/12 : un bouton rond caché reste caché (la règle .rond du lot 5 l'affichait) */
+.rond[hidden], #bEmote[hidden] { display: none !important; }

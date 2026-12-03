@@ -8,7 +8,6 @@ export function titleMenu(hasSave, many = false, profile = null) {   // 28/11 : 
   return [
     ...(hasSave ? [{ id: 'games', label: 'Mes parties', icon: '📂', main: true }] : []),   // 03/12 (l'utilisateur) : plus de « Continuer », on reprend par « Mes parties »
     { id: 'new', label: hasSave ? 'Nouvelle partie' : 'Commencer', icon: '🌱', main: !hasSave },
-    { id: 'howto', label: 'Comment jouer', icon: '📖' },
     ...(profile ? [{ id: 'profile', label: `Profil : ${profile}`, icon: '👤' }] : []),
     { id: 'settings', label: 'Réglages', icon: '⚙' }
   ];

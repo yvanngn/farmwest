@@ -41,9 +41,9 @@ test('apparence : silhouette et bas par défaut, conservés au chargement', () =
 
 test('menu titre : Continuer seulement avec une sauvegarde', async () => {
   const { titleMenu } = await import('../src/ui/title.js');
-  assert.deepEqual(titleMenu(false).map(i => i.id), ['new', 'howto', 'settings']);
-  assert.deepEqual(titleMenu(true).map(i => i.id), ['games', 'new', 'howto', 'settings'], '03/12 : plus de « Continuer »');
-  assert.deepEqual(titleMenu(true, true).map(i => i.id), ['games', 'new', 'howto', 'settings'], 'dès une partie : « Mes parties » (pour reprendre ou effacer)');
+  assert.deepEqual(titleMenu(false).map(i => i.id), ['new', 'settings']);
+  assert.deepEqual(titleMenu(true).map(i => i.id), ['games', 'new', 'settings'], '03/12 : plus de « Continuer »');
+  assert.deepEqual(titleMenu(true, true).map(i => i.id), ['games', 'new', 'settings'], 'dès une partie : « Mes parties » (pour reprendre ou effacer)');
   assert.equal(titleMenu(true).find(i => i.main).id, 'games');
 });
 

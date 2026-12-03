@@ -21,7 +21,7 @@ export const WEEK1 = [
   { lines: ['« Bien dormi ? Aujourd’hui, du bois et des pierres : il en faudra beaucoup pour retaper ta cabane.', 'Et passe dire bonjour à quelques voisins, ils sont curieux de te connaître ! — Manu »'],
     goals: [{ t: 'Ramasser 20 bois', done: (S, b) => d(S, b, 'wood') >= 20 }, { t: 'Ramasser 10 pierres', done: (S, b) => d(S, b, 'stone') >= 10 }, { t: 'Discuter avec 3 habitants', done: (S, b) => d(S, b, 'talks') >= 3 }],
     reward: { money: 40, items: { wood: 15 } } },
-  { lines: ['« Ta cabane fait peine à voir… Prends ton marteau et retape-la : 40 bois, 15 pierres.', 'Ensuite, va voir Remy au restaurant : il cuisine comme personne. — Manu »'],
+  { lines: ['« Va voir Remy au restaurant : il cuisine comme personne. — Manu »'],
     goals: [{ t: 'Retaper la cabane', done: S => isRepaired(S, 'house') }, { t: 'Passer voir Remy au restaurant', done: S => (S.recipes || []).includes('chaudron') || !!(S.social && S.social.cuistot && S.social.cuistot.talks) }],
     reward: { money: 50, items: { stone: 10 } } },
   { lines: ['« L’étal de la place du panneau, ça te dit quelque chose ? Suzie t’expliquera.', 'Vends-y quelque chose, n’importe quoi : c’est comme ça qu’on gagne sa vie ici. — Manu »'],

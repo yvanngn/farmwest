@@ -4,6 +4,7 @@
 export const EMOTES = ['👋', '😂', '😮', '😢', '❤️', '👍', '🐰', 'catG', 'catW'];   // 27/11 (soir) : moins d'émojis ; le lapin revient, et un chat gris et un chat blanc (dessinés)
 export const BUBBLE_MS = 5000, CHAT_MAX = 80, NEAR = 8;
 export const cleanChat = t => String(t || '').replace(/\s+/g, ' ').trim().slice(0, CHAT_MAX);
+export const nearNpc = g => Object.values(g.npcs || {}).some(n => n.scene === (g.S.scene || 'farm') && Math.hypot(n.x - g.S.x, n.y - g.S.y) < 2.5);
 export const nearPlayer = g => g.S.game && g.S.game.mode === 'multi' && Object.values(g.others || {}).some(o => (o.scene || 'farm') === (g.S.scene || 'farm') && Math.hypot(o.x - g.S.x, o.y - g.S.y) < NEAR);
 export const setBubble = (o, t, now = Date.now()) => { o.bubble = { t, until: now + BUBBLE_MS }; };
 
@@ -29,5 +30,6 @@ export function createEmotes({ g, send }) {
     if (e.target === ov) close();
   });
   form.addEventListener('submit', e => { e.preventDefault(); const t = cleanChat(input.value); input.value = ''; if (t) post('chat', t); close(); });
-  return { update() { const show = !!nearPlayer(g); if (btn.hidden === show) btn.hidden = !show; if (!show && ov.classList.contains('on') && form.hidden) close(); } };
+  return { update() { const show = !!nearPlayer(g) || nearNpc(g);   // 03/12 (l'utilisateur) : près d'un autre joueur ou d'un habitant
+    if (btn.hidden === show) btn.hidden = !show; if (!show && ov.classList.contains('on') && form.hidden) close(); } };
 }

@@ -437,6 +437,7 @@ $('#bRecipes').onclick = () => { audio.play('ui'); menu.open('recettes', true); 
 $('#bRotF').onclick = () => { audio.play('ui'); rotatePlace(g.S); };   // 27/11 (soir) : tourner le meuble
 $('#bCancelF').onclick = () => { audio.play('ui'); cancelPlace(g.S); syncDots(); g.bus.emit('toast', '🪑 Meuble gardé dans le sac.'); };
 $('#bTill').onclick = () => { audio.play('ui'); g.tillMode = !g.tillMode; $('#bTill').classList.toggle('on', g.tillMode); document.body.classList.toggle('labour', g.tillMode); g.bus.emit('toast', g.tillMode ? '🟫 Mode labour : glisse le doigt sur l’herbe pour tracer tes carrés. Touche encore 🟫 pour arrêter.' : '🟫 Fin du labour.'); };   // 27/11 (lot 7, [17])
+$('#bMap').onclick = () => { audio.play('ui'); g.bus.emit('openMap'); };   // 03/12 (l'utilisateur) : la carte à côté du bouton des quêtes
 $('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests', true); };   // 01/12 : les quêtes ne sont que derrière le bouton ❗ (plus dans le menu) ; 26/11 : ouvrait Carnet → Quêtes   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
 // Revenir au menu principal : on sauvegarde, puis on recharge le jeu sur l'écran titre (tout repart proprement, multijoueur compris).
 g.bus.on('toTitle', () => {

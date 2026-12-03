@@ -50,3 +50,12 @@ test('03/12 : sur téléphone, barre au-dessus du clavier (copie du champ, Valid
   assert.match(k, /visualViewport/); assert.match(k, /key: 'Enter'/); assert.match(k, /instanceof HTMLElement/);
   assert.match(rf(new URL('../src/main.js', import.meta.url), 'utf8'), /initKbBar\(\)/);
 });
+
+test('03/12 : bouton 🗺️ à côté des quêtes ; smiley près d’un habitant ; plus de « Comment jouer »', async () => {
+  const { readFileSync: rf } = await import('node:fs');
+  assert.match(rf(new URL('../play.html', import.meta.url), 'utf8'), /id="bMap"/);
+  const { nearNpc } = await import('../src/ui/emotes.js');
+  const g = { S: { scene: 'place', x: 5, y: 5 }, npcs: { a: { scene: 'place', x: 6, y: 5 } } }; assert.ok(nearNpc(g));
+  g.npcs.a.x = 20; assert.ok(!nearNpc(g));
+  const { titleMenu } = await import('../src/ui/title.js'); assert.ok(!titleMenu(true).some(i => i.id === 'howto'));
+});
