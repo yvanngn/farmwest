@@ -26,5 +26,5 @@ test('03/12 : suites « Les premières cultures » (grange retapée) et « Chez 
   const { g, S } = makeGame({ state: { day: 8 } });
   S.tools = {}; assert.equal(QUESTS.agri.unlock(S), false); S.tools = { shovel: 1 }; assert.ok(QUESTS.agri.unlock(S));
   bump(g, 'harvest', 1, 'wheat'); assert.ok(QUESTS.agri.steps.slice(0, 3).every(st => st.done(S)), 'récolte faite avant : cochée');
-  assert.ok(QUESTS.maison.steps.length === 3);
+  assert.equal(QUESTS.chezsoi.steps.length, 3); assert.ok(QUESTS.maison, 'l’autre quête « maison » existe toujours');
 });

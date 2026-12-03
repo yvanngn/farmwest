@@ -37,7 +37,7 @@ export const QUESTS = {
       { id: 'vendre', t: 'Vendre 3 objets à l’étal', done: S => !!(S.stand && S.stand.log && S.stand.log.length >= 3) },
     ]
   },
-  maison: {
+  chezsoi: {
     n: 'Chez soi', i: '🏠', main: true, order: 7.5, unlock: S => isRepaired(S, 'house'),   // cabane retapée
     steps: [
       { id: 'etabli', t: 'Fabriquer un objet à l’établi', done: S => Object.values(stats(S).crafted || {}).some(n => n > 0) },
