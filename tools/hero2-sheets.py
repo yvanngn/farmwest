@@ -25,6 +25,7 @@ TOOLS = [   # outils (3 × 3 : lever, frapper, après) : nom, image, cases de pr
     ('hero_fa_axe', 'docs/sprites/heroine-aventuriere-hache.jpg', (0, 1, 2)),   # 03/12 : Gemini, fond blanc, profil tourné à droite → retourné
     ('hero_fa_pick', 'docs/sprites/heroine-aventuriere-pioche.png', ()),   # 03/12 : Gemini (…-gemini.jpg), têtes de pioche de face et de dos refaites par Claude (vues de bout)
     ('hero_hr_axe', 'docs/sprites/heros-ranchero-hache.jpg', ()),   # 03/12 : Gemini, fond blanc, profil déjà vers la gauche
+    ('hero_hr_pick', 'docs/sprites/heros-ranchero-pioche.jpg', (0, 1, 2)),   # 03/12 : Gemini, profil tourné à droite → retourné
     ('hero_fm_pick', 'docs/sprites/heroine-mecano-pioche-v2.png', ()),   # 01/12 : face et dos de heroine-mecano-pioche.png (ChatGPT) + profil refait (heroine-mecano-pioche-profil.png), tourné à gauche
 ]
 def demag(c):   # fond magenta enfermé (entre les jambes) → transparent

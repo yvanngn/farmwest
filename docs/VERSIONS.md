@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.3** — 2026-12-03 18:52 — Pioche du Ranchero
 - **0.6.2** — 2026-12-03 18:48 — Pioche de l'Aventurière : dernière case de face corrigée
 - **0.6.1** — 2026-12-03 18:29 — Hache du Ranchero
 - **0.6.0** — 2026-12-03 15:53 — Patch 0.6.0 : multijoueur solide et début expliqué
