@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.4.47** — 2026-12-03 07:43 — Troll dessiné
 - **0.4.46** — 2026-12-03 07:32 — Monstres dessinés
 - **0.4.45** — 2026-12-03 07:26 — Graines et objets rares
 - **0.4.44** — 2026-12-03 07:10 — Clinique dessinée

@@ -184,6 +184,8 @@ export function drawCritter(c, a, now) {
   R(-4, -10, 2, 2, '#f0e0c0'); R(-6, -5, 2, 5 - step, '#6a4224'); R(-2, -5, 2, 5, '#6a4224'); R(1, -5, 2, 5 - (1 - step), '#6a4224'); R(3, -5, 2, 5, '#6a4224');
 }
 export function drawTroll(c, x, y, now) {
+  { const im = decor('mob_troll'); if (im) { const fw = im.naturalWidth / 4, fh = im.naturalHeight, h = 40, w = h * fw / fh, px = x * T + 8, py = y * T + 15, f = Math.floor(now / 450) % 4;   // 03/12 : troll dessiné (Gemini), de face, il se balance sur place
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 12, py - 1, 24, 3); c.drawImage(im, f * fw, 0, fw, fh, Math.round(px - w / 2), Math.round(py - h), Math.round(w), h); return; } }
   const px = x * T + 8, py = y * T + 14, b = Math.round(Math.sin(now / 400) * 1), R = (a, bb, w, h, col) => { c.fillStyle = col; c.fillRect(px + a, py + bb, w, h); };
   c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 11, py + 1, 22, 3);
   R(-9, -22 + b, 18, 18, '#6f8a52'); R(-9, -22 + b, 18, 3, '#86a464'); R(-7, -6, 5, 7, '#5a7040'); R(2, -6, 5, 7, '#5a7040');   // corps, jambes

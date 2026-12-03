@@ -434,3 +434,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 03/12 : clinique dessinée (maison_clinique) : tout le quartier est en images.
 - 03/12 : sacs de graines (19) et objets rares (7) intégrés : il ne reste que les 40 objets du musée.
 - 03/12 : gelées (verte, bleue, roi) et bêtes de la forêt (cochon, sanglier, grand sanglier agrandi, marmotte) dessinées (bandes mob_*, MOB_IMG dans wild.js ; combats et monde). Reste le troll.
+- 03/12 : troll dessiné (mob_troll, de face, se balance) ; capture : sangliers et troll à bonne taille, regardent dans leur sens de marche.
