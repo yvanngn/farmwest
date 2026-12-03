@@ -1,28 +1,33 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **27/11/2026 (v0.3.5)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **03/12/2026 (v0.4.58)**.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
-## 1. Le principe
+## 1. L'arrivée
+Le jeu commence dans le train qui traverse la campagne (vu du dessus) pendant les pensées du héros ; puis il arrive en gare, où le Maire l'accueille.
+
+## 2. Le principe
 Le héros arrive en train à Farmwest pour reprendre une cabane abandonnée que personne n'ose habiter à cause de la légende du fantôme. Il retape sa ferme, cultive, élève des animaux, cuisine, fabrique, se lie d'amitié avec les habitants, explore la région et combat dans les profondeurs.
 - **En solo**, on s'installe sur la **ferme principale**.
 - **À plusieurs**, chaque nouveau joueur est **affecté au hasard** à l'une des 4 fermes encore libres (une ferme par joueur).
 
-## 1 quater. À plusieurs
-Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des boutons d'action : il ouvre une roue d'émojis (👋 😀 😂 😮 😢 😡 ❤️ 👍) ; le dernier, **💬**, permet d'écrire un message (80 caractères). L'émoji ou le message s'affiche 5 secondes dans une bulle au-dessus de ta tête, chez tout le monde.
+## 3. Le personnage
+Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). **Ta partie est liée à ton nom** (sur zedtk.com) : sur un nouveau téléphone, « Nouvelle partie » → « Partie solo » avec le même nom, et ta ferme revient. Deux joueurs ne doivent donc pas prendre le même nom. Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
 
-## 1 ter bis. La première semaine
+- **Quatre héros** au choix : le héros, l'héroïne, le **Ranchero** et l'**Aventurière** (cheveux recolorables). ⏳ Coups de hache et de pioche pour les deux nouveaux.
+
+## 4. Équipement
+Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
+
+## 5. La première semaine
 Chaque matin, du jour 1 au jour 7, une **lettre du Maire** arrive dans la boîte aux lettres de la ferme : 2 ou 3 objectifs du jour (tente et outils, bois et pierres, voisins, cabane, étal, cuisine, grange, cadeau, champ, établi, récolte…), suivis dans ⭐ Quêtes (« La semaine du Maire — jour N »). Tout fait : de l'argent et un petit cadeau (💡 30 à 150 $). Les objectifs « ramasser », « discuter », « vendre »… comptent ce qu'on fait après avoir lu la lettre.
 Aux **niveaux 2, 3 et 4**, une lettre du Maire apporte un cadeau (💡 graines de carotte, 30 bois, une lanterne) et de nouveaux meubles s'ouvrent à l'établi.
 
-## 1 bis. Le personnage
-Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par défaut : **Cloud Jimny** pour l'homme, **Cloudy Jimny** pour la femme (on peut le changer). **Ta partie est liée à ton nom** (sur zedtk.com) : sur un nouveau téléphone, « Nouvelle partie » → « Partie solo » avec le même nom, et ta ferme revient. Deux joueurs ne doivent donc pas prendre le même nom. Les habitants et les textes du jeu s'accordent au choix (« pour un débutant » / « pour une débutante »).
+## 6. À plusieurs
+Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des boutons d'action : il ouvre une roue d'émojis (👋 😀 😂 😮 😢 😡 ❤️ 👍) ; le dernier, **💬**, permet d'écrire un message (80 caractères). L'émoji ou le message s'affiche 5 secondes dans une bulle au-dessus de ta tête, chez tout le monde.
 
-## 1 ter. Équipement
-Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
-
-## 2. Commandes
+## 7. Commandes
 - **Se déplacer** : joystick flottant (écran tactile) ou flèches / ZQSD / WASD. On ne traverse ni les habitants ni les animaux.
 - **Agir** : bouton ✋ ou espace (couper, casser, ramasser, parler, réparer, creuser…). **L'outil se choisit tout seul** selon ce qu'on vise (hache, pioche, marteau, pelle, faucille, canne, épée) ; l'icône du bouton le montre. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main (touches 1-8, Tab pour la roue).
 - **Courir** (26/11) : en marchant, garde le bouton ✋ appuyé (ou Maj au clavier) : on va 1,6 fois plus vite.
@@ -32,14 +37,14 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - **Cadre du haut** (argent, date, météo) toujours affiché ; **vie, énergie et barre d'XP** en haut à droite, et au-dessus du héros quand elles passent à l'orange. Sur téléphone, le jeu passe en paysage ; la caméra suit le héros jusqu'aux bords de chaque zone.
 - **Android** : sur https://zedtk.com/farmwest/ dans Chrome, « 📲 Installer Farmwest » sur l'écran titre ; le jeu s'ouvre en plein écran et marche sans réseau. Il se met à jour tout seul à chaque ouverture ; si une nouvelle version sort pendant que tu joues, un bandeau « 🆕 Nouvelle version » propose de sauvegarder et de recharger.
 
-## 3. Une journée
+## 8. Une journée
 - Une journée dure **environ 15 minutes** (6 h → 1 h du matin). La nuit tombe à 18 h.
 - Un mois (une saison) dure **30 jours** ; la semaine va du **lundi au dimanche**. Le week-end, les habitants se promènent en ville ou à la plage.
 - **Énergie** : chaque coup d'outil en coûte. Plus ton niveau monte, moins chaque effort coûte (−3 % par niveau, jusqu'à −30 %) et plus tu casses vite (−2 % de temps entre deux coups par niveau, jusqu'à −20 %). On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi un peu de vie.
 - **Pas couché à 1 h** : réveil à la clinique, et Hailey se fait payer.
 - **La nuit** : rêve ou prémonition, énergie qui remonte, sauvegarde automatique ; **Franck, le coursier de nuit**, apporte l'argent des ventes de l'étal.
 
-## 4. Outils
+## 9. Outils
 | Outil | Où on l'obtient | Sert à |
 |---|---|---|
 | Pioche | contre la grange de la ferme | casser cailloux, filons, rochers |
@@ -54,41 +59,41 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - **Pas de paliers d'outils** : ce sont les **compétences** (niveaux 1 à 10, menu → ⚒️) qui comptent. **Minage** (cailloux, filons) et **Bûcheron** (arbres, souches). Elles débloquent l'arbre tombé de la forêt (bûcheron 3) et les filons : cuivre 3, zinc 4, fer 5, cobalt 6, nickel 7, argent 8, or 10.
 - On n'a **jamais deux fois le même outil**, même à plusieurs.
 
-## 5. Ressources
+## 10. Ressources
 - **Arbres** (hache) → bois. Un arbre abattu laisse une **souche** : coupée, elle donne encore 1 à 2 bois ; laissée, elle repousse en 4 jours. Les arbres hors de la ferme repoussent à chaque saison ; un palmier donne parfois une noix de coco 🥥.
 - **Cailloux** : à la **carrière** (au nord de la ferme), plus sur la ferme.
 - **Filons** → minerai ; les filons rares scintillent.
 - **Fleurs et champignons** : couteau, en restant appuyé. **Baies et mûres** : buissons et ronces, repoussent en 2 jours.
 
-## 5 bis. La carrière
+## 11. Petits tas à creuser
+- Sur **ta ferme, en forêt, à la carrière et dans le dédale profond** ; ils reviennent chaque jour à de nouvelles places. Il faut la pelle (1 ⚡).
+- On y trouve : rien (10 %), des pierres (30 %), du bois (25 %), un champignon de saison (20 %), un **os** (15 %).
+
+## 12. La carrière
 - Au nord de la ferme : un grand **dédale** aux allées larges. Les cailloux repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons (5 filons au plus).
 - Au centre, l'**énorme rocher** : 10 000 coups de pioche (2 cailloux tous les 10 coups, parfois un minerai). À plusieurs, tout le monde tape le même. Une fois cassé, un trou s'ouvre.
 - **Simplet, le mineur**, attend à l'entrée ; au niveau 5, il t'envoie une lettre.
 
-## 5 ter. Le dédale profond
+## 13. Le dédale profond
 - Par le trou de l'énorme rocher : premier sous-sol, plus grand. L'échelle au centre remonte.
 - Arbres, **chênes** (bois de chêne), cailloux, filons plus fréquents, fleurs… et **marmottes à grandes griffes** (griffes rares, viande).
 
-## 5 bis bis. La forêt et la grande forêt
+## 14. La forêt et la grande forêt
 - Un **énorme arbre** barre la sortie est de la ferme : il faut une hache en cuivre.
 - **La forêt** (labyrinthe qui change à chaque saison) : à droite la caverne ; en haut, un autre gros arbre ouvre la **grande forêt**.
 - **La grande forêt** : clairières, sentiers, plusieurs essences d'arbres (qui repoussent), cerfs et lapins qui fuient, **sangliers** qui chargent (cuir, défenses), le **Grand Sanglier** dans sa clairière (cuirasse +5, revient 7 jours après) et parfois le **troll des bois** (un jour pair sur deux au plus) qui vend composants, fourrures, massue, potion de force et coca.
 
-## 5 ter bis. La caverne sombre
+## 15. La caverne sombre
 - Chaque salle (44 × 36) est **tirée au hasard** : monstres, pierre, arbres, boss (Roi des slimes), arbre ou rocher géant, labyrinthe au trésor (rare : maudit, avec monstres et gros trésor). À l'est, une salle plus profonde ; à l'ouest, celle d'avant (la forêt depuis la 1re). Une salle quittée est perdue.
 
-## 5 quater. Combat
+## 16. Combat
 - On voit les monstres ; les **toucher** ouvre le combat (3 monstres au plus).
 - **Tour par tour avec jauge** : chacun agit quand sa jauge est pleine ; le temps s'arrête pendant ton choix.
 - Actions : **⚔️ Attaquer**, **💥 Techniques** (Coup puissant 4 ⚡, Balayage 6 ⚡), **🍞 Objets**, **🛡️ Se défendre**, **💨 Fuir**.
 - Victoire : XP et butin. Défaite : réveil à la clinique.
 - **À plusieurs** : « ⚔️ Rejoindre le combat » près d'un autre joueur, 4 héros au plus.
 
-## 6. Petits tas à creuser
-- Sur **ta ferme, en forêt, à la carrière et dans le dédale profond** ; ils reviennent chaque jour à de nouvelles places. Il faut la pelle (1 ⚡).
-- On y trouve : rien (10 %), des pierres (30 %), du bois (25 %), un champignon de saison (20 %), un **os** (15 %).
-
-## 7. La ferme
+## 17. La ferme
 - **Tente** (dans le sac au départ) : à déployer à côté de la cabane pour les premières nuits.
 - **Journal** : menu ☰ → 📓 Carnet (ou la table de la cabane) : quêtes, activités, liens, histoire.
 - **Ferme** : 72 × 54 cases, de l'herbe partout. Aucun enclos imposé : on **place** soi-même le poulailler, la porcherie, la niche et la grange (achat chez Harry en bois et pierres, puis un cadre vert ou rouge montre où il se pose).
@@ -101,22 +106,33 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
   - **Maïs, carotte, foin** : graines au magasin général ; ils poussent en quelques minutes.
 - **Animaux** (marchand d'animaux) : poule (œufs), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
 
-## 8. Vendre
+## 18. Le poulailler avec Harry
+Une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper le poulailler. Il reste sur le chantier, marteau en main, jusqu’à la fin : apporte 300 bois et 200 pierres en touchant le chantier (en plusieurs fois). Ensuite, achète une poule à Sara.
+
+## 19. Sara et l’animalerie
+Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’animaux, végétarienne, elle vit dans la zone résidentielle (en bas à droite) avec ses 4 chats.
+
+
+## 20. Vendre
+- Sur la place : l'avis à gauche du chemin du nord, le **calendrier**, l'étal de Suzie et le pigeonnier à droite ; l'allée devant reste libre. Les **demandes du jour** ne portent que sur des produits que tu as déjà eus.
 - **L'étal** (place du panneau, façon Hay Day ; Suzie y tient son stand de 7 h à 19 h) : tout finit par se vendre ; **le prix ne décide que du délai** (temps de jeu) : × 0,25 → 10 s · × 0,75 → 10 min · × 1 → 30 min · × 1,5 → 1 h · × 2 → 4 h · × 3 → 8 h · × 3,5 → la nuit suivante. 10 objets en vente à la fois au début.
 - **L'étal vivant** (patch 0.4.0) : **5 étagères** au départ (3 objets par lot), une de plus par niveau de **réputation de l'étal** (15 au plus ; niveau visible dans le menu, Statistiques). **Suzie**, la messagère, note ce que les gens cherchent et épingle les **demandes du jour** sur le panneau d'affichage (plus rapide, +30 %, tampon « FAIT ») ; ses **pigeons** portent les lots aux acheteurs, choisis selon leurs goûts. Chaque produit a un **cours du jour** (↑ demandé, ↓ trop vendu) et Suzie commente ton prix. **Enchères rapides** sur les beaux lots (60 $ et plus), tous les 2 ou 3 jours : l'offre monte pendant une heure, puis tu acceptes ou refuses. **Samedi, jour de marché** : plus de demandes, ventes plus rapides. La nuit, Franck apporte l'argent avec le meilleur client et le produit star.
 - L'argent arrive **la nuit**, avec Franck. Les habitants y vendent aussi quelques objets, assez cher.
 - Les **marchands** du centre-ville rachètent tout de suite ce qui correspond à leur commerce, à **20 %** du prix. Il n'y a plus de décharge.
 
-## 9. Fabriquer et cuisiner
+## 21. Fabriquer et cuisiner
 - **Chaudron** : dès le jour 2, en allant voir Remy au restaurant, il donne le plan (10 pierres + 5 bois) (plus de quête dédiée depuis le 25/11). On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on découvre le plat (façon Breath of the Wild). 4 baies ou 3 mûres → confiture (+45 ⚡) ; avec 1 sucre → confiture sucrée (+60 ⚡). Chaque plat découvert va dans 📜 Recettes.
 - **Établi** de la cabane : objets. Les recettes se débloquent selon le niveau ; au niveau 3, un courrier annonce le patron de la tisane (magasin général).
 - **Métiers** (10 niveaux) : Forgeron, Alchimiste, Couturier, Joaillier, Cuisinier, Charpentier.
 
-## 10. Pêche
+## 22. L’alchimie (Luna, niveau 9)
+Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.
+
+## 23. Pêche
 - À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Au niveau 4, Rouky t'écrit ; aller le voir lance alors « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
 - 12 poissons (📜 → Poissons) : étang de la ferme, mer, lac gelé de la montagne.
 
-## 11. Niveaux et expérience
+## 24. Niveaux et expérience
 - **XP** (25/11) : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 25 par quête du jour ; 32 par quête secondaire ; 80 par quête principale (+8 par étape) ; la fête d'accueil 32.
 - **Niveaux 1 à 10** : 30, 160, 420, 700, 1 100, 1 600, 2 350, 3 300, 4 600, **6 300 XP**. Repères pour un joueur moyen : niveau 2 le 2e jour, 3 vers le 7e, 5 vers le 16e, **10 vers le 100e jour**.
 - **Ce que débloquent les niveaux** (25/11 ; chaque déblocage arrive par courrier, dans la boîte aux lettres de la ferme) :
@@ -127,21 +143,25 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
   - **6** : (01/12 : les étagères de l'étal viennent maintenant de la réputation de l'étal) ;
   - **7** : la lettre d'Igor → quête « La forge d'Igor » : bâtir le **gros four** au fond de sa forge (60 pierres, 30 bois, au marteau), acheter le patron du **pantalon de forgeron** à son comptoir (150 $), le forger (50 pierres, 10 **tissus** : butin rare des monstres). Le pantalon se porte (emplacement 👖 Jambes) et donne **+3 dégâts** ;
   - **10** : la **diligence** : un arrêt (panneau 🐴) place de la cavalerie, à la gare, dans la zone résidentielle, à l'entrée de la forêt, à la montagne, au port, à la cabane du pêcheur et à la carrière ; on touche le panneau et on choisit sa destination ;
-  - ⏳ 8 le musée · 9 l'alchimie (Luna) (voir le plan des niveaux).
 
-## 12. Habitants et amitié
+## 25. Niveaux 11 et 12
+Les niveaux 11 et 12 sont prêts (8 400 et 11 000 XP) mais **bloqués** : pour l'instant on ne dépasse pas le niveau 10. Au **niveau 11**, le Maire t’offre ses bottes de course par courrier : **+5 % de vitesse** de marche, pour toujours. Le niveau 12 (zoo) arrive bientôt.
+
+Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vitrine : T-rex, tableaux, sculptures, plantes rares, Égypte ancienne et **métaux rares**.
+
+## 26. Habitants et amitié
 - **Liens** (menu → 📓 Carnet) : les portraits des habitants, triés par amitié ; toucher un portrait ouvre sa fiche (cœurs, goûts découverts, ce qu'on sait de sa vie, bio).
 - On gagne de l'amitié en **parlant** (une discussion par jour, sauf quête) et en **offrant** (une fois par jour). 10 cœurs ; chaque palier dévoile un peu de leur vie. Les goûts se découvrent en offrant (📜 → Liens).
 - **Myst** : grand, long manteau noir, renfermé et timide, peu sûr de lui ; on l'entend dire qu'il a été abandonné petit. Il cherche du travail mais son allure effraie les patrons. Il aime les animaux. **À 5 cœurs**, il parle de son rêve : la quête « Le cabinet vétérinaire de Myst » demande de bâtir le **cabinet vétérinaire** sur le terrain réservé du centre-ville.
 - Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
 
-## 13. Quêtes
+## 27. Quêtes
 - Le menu ⭐ Quêtes a trois onglets : **Principales**, **Secondaires** (mis en avant quand il y en a en cours) et **Terminées**.
 - **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne) · « La forge d’Igor » (niveau 7).
 - **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet vétérinaire de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 1 200 bois + 600 pierres, puis l'annoncer à Myst).
 - **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
 
-## 14. La région
+## 28. La région
 - **Axe central, du nord au sud** : carrière → ferme principale → place du panneau → rond-point (place de la cavalerie, fontaine au cheval) → zone résidentielle → ranch du Maire.
 - **À l'est du ranch : la fête foraine** (entrée à l'ouest, ouverte à partir du dernier jour du premier mois).
 - **À l'ouest** : la ferme du Sud-Ouest (à l'ouest de la place), la ferme de l'Ouest (à l'ouest de la ferme principale), la ferme du Nord-Ouest (à l'ouest de la carrière). Elles ont des **tas de planches** : la cabane y coûte 80 bois + 30 pierres, la grange le prix normal.
@@ -150,37 +170,43 @@ Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds,
 - **Place du panneau** : calendrier (météo du jour et des 3 suivants, événements) et l'étal.
 - **Diligence** (niveau 10) : arrêts place de la cavalerie, gare, zone résidentielle, forêt, montagne, port, cabane du pêcheur, carrière. **20 $ le trajet.**
 
-## 15. Le centre-ville
+## 29. Le centre-ville
 Magasin général (graines, manteau), halle du marché, forge d'Igor, charpentier (Harry), marchand d'animaux, boulangerie, boucherie, poissonnerie, magasin d'amélioration, restaurant de Remy, bureau du shérif (Jojo), **saloon Baloon** d'Ed et le **terrain réservé au cabinet vétérinaire** (au sud-est, à côté du restaurant).
-Le centre-ville fait **51 × 45 cases** (deux fois plus grand qu'avant) : les bâtiments sont espacés, avec des arbres, des bancs et des bacs à fleurs entre eux.
+Le centre-ville fait **84 × 56 cases** (patch 0.5.0) : la **mairie** au centre, entourée d'une allée de promenade, la **fontaine** devant elle ; tous les bâtiments ont la même taille et sont rangés par quartiers (banque, poste, prison et mairie sont visitables). Horaires : boulangerie 7 h – 20 h (et le dimanche matin), boucherie 10 h – 19 h, magasin général 9 h – 20 h, animalerie 11 h – 18 h, shérif 10 h – 18 h, mairie 10 h – 16 h (Luna au guichet).
+- **Mairie** : registre de la ville (histoire, plaque de ta ferme, tes records), **concours de saison** (printemps légume, été poisson, automne plat, hiver cueillette ; prix 3 × la valeur) et **grands projets** (lanternes, kiosque, puits, marché couvert ; récompense en argent).
 - **Saloon Baloon** : Ed sert limonade (10 $, +15 ⚡), jus (15 $, +22 ⚡) et coca (20 $, +15 ⚡ et +50 % de vitesse pendant 5 min). Le soir (20 h – 23 h 30, sauf le dimanche), **black jack** avec Franck : 5 $ la partie en 5 manches, 10 $ si tu gagnes plus de manches ; **5 parties par jour** au plus. La cuisine du fond est fermée ⏳.
 - **Clinique** : salle d'attente et bureau de Hailey.
 
-## 16. La fête d'accueil (le premier soir)
+## 30. Le village
+- **Maison du Maire** : cuisine américaine, salon et bibliothèque (la cachette est derrière), et à l'étage deux chambres, une salle de bain avec spa et un mini-musée.
+- **Fontaine du rond-point** : 1 $ → une prédiction au hasard.
+- **Grand panneau** : onglet « L'année » : anniversaires des habitants, fêtes, et ses propres rendez-vous (on touche un jour pour noter ou effacer).
+- **Commerces** : ouverts de 9 h à 18 h (fermés le dimanche), le vendeur derrière son comptoir ; bibliothèque de Mary 12 h – 23 h ; Raoul à la halle ses soirs ; Michou (magasin général) joue du ukulélé 3 jours sur 7.
+- Multijoueur : les objets tombés au sol sont partagés (le premier qui les ramasse les garde) ; on voit les autres courir et utiliser leurs outils.
+
+## 31. La fête d'accueil (le premier soir)
 À 18 h, le Maire t'attend à son ranch. Tant que tu n'y es pas allé, tu ne peux aller que dans sa direction ni dormir ; à minuit il vient te chercher. Au ranch : banderole, buffet (3 plats à emporter), concert, **chifoumi** pour de petits cadeaux. Le temps s'arrête pendant la fête.
 
-## 17. Jade et Bynou
+## 32. Jade et Bynou
 Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat : 1 sucre, une fois par jour.
 
-## 18. Golgolas et le centre de l'elfe
+## 33. Golgolas et le centre de l'elfe
 - Au **niveau 5**, une lettre (boîte aux lettres de la ferme) ouvre le passage au **sud de la gare**.
 - Casser la **météorite** (5 000 coups, 1 pierre tous les 10 coups), puis apporter 500 bois, 500 pierres, 200 champignons pour le **centre niveau 1** : **piles de 15 objets**.
 
-## Niveau 9 — alchimie (Luna)
-Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.
-
-## Niveau 8 — le musée
+## 34. Le musée (niveau 8)
 Le **musée** existe dès le début, à l’est du ranch ; la fête foraine est maintenant à droite du musée, et une route monte au nord vers la montagne. Des voleurs ont tout emporté : à partir du niveau 8, chaque petit tas creusé a **1 % de chance** de cacher un objet volé, unique (jamais deux fois). Rapporte-le au comptoir du musée. Quatre vitrines : squelette de T-rex, tableaux « un peu différents », statues, plantes rares (4 pièces chacune). Récompenses : à venir.
 
-## Niveaux 11 et 12
-Les niveaux 11 et 12 sont prêts (8 400 et 11 000 XP) mais **bloqués** : pour l'instant on ne dépasse pas le niveau 10. Au **niveau 11**, le Maire t’offre ses bottes de course par courrier : **+5 % de vitesse** de marche, pour toujours. Le niveau 12 (zoo) arrive bientôt.
-
-Le musée compte maintenant **5 collections de 8 pièces** (40 objets) : T-rex, tableaux, statues, plantes rares et **Égypte ancienne**.
-
-## Niveau 12 — le zoo
+## 35. Le zoo (niveau 12)
 Au sud du musée. Fermé avant le niveau 12 ; une lettre du Maire annonce l’ouverture. Sept enclos : lion (viande de marmotte), girafe (carottes), éléphant (foin), singe (maïs), zèbre (blé), ours (baies), manchots (poisson). Touche la clôture avec la bonne nourriture dans le sac : une fois par jour et par animal, un peu d’XP et ❤️ d’affection.
 
-## Duel entre joueurs (multijoueur)
+## 36. Raoul le voyageur
+Deux soirs de suite par semaine (tirés au hasard, affichés sur le panneau d’affichage), de 18 h à 23 h, Raoul tient la halle du marché. Il vend 4 articles par soir : fruits exotiques (mangue, ananas, noix de coco, banane) et composants rares (vanille, cacao, soie, cuir fin, perle, pierre de lune, poudre d’étoile, mandragore) qui serviront à des fabrications plus tard. Une visite sur 4, il apporte aussi un objet unique (jamais deux fois). Hors de ses soirs, la halle s’ouvre comme avant. Pas encore de sprite.
+
+## 37. Borne d’arcade « Farm Ball » (saloon)
+La borne est à droite du saloon. 2 $ la partie, +4 $ si on gagne, remboursée en cas de match nul. **Avant la partie** : on choisit le mode (⚽ match 3 contre 3 ou ⚔️ duel, 3 KO) puis son personnage parmi « Toi » et les habitants qu'on connaît (Igor, Harry, Hailey, Luna, Remy, Jade, Myst, Ed, Suzie, Manu), chacun avec son rôle, son attaque et son super. Chrono de 3 min, puis 1 min de mort subite. 6 cartes (dont le canyon étroit, la ville fantôme et la prairie au ruisseau, où l'eau ralentit). **À deux** (partie à plusieurs) : choisis « 👥 Jouer à deux » ; dès qu'un autre joueur de la partie fait de même, le match commence, chacun avec 2 bots (chacun voit son équipe en bas et marque en haut). Foot à 3 contre 3 façon Brawl Ball : on joue en bas (bleus), on marque en haut ; 2 buts pour gagner. Caisses et hautes herbes pour se cacher. Glisser pour bouger ; 🔫 tire (ou ⚽ frappe le ballon quand on l’a : on ne tire plus) ; 💥 grosse attaque quand la jauge est pleine (4 touches). Le ballon frappé avance puis ralentit. Après un but, tout le monde revient à sa place. Clavier : flèches/ZQSD, Espace, E, Échap.
+
+## 38. Duel entre joueurs (multijoueur)
 La roue 😊 (près d'un autre joueur) : 👋 😂 😮 😢 ❤️ 👍 🐰, un chat gris, un chat blanc, ⚔️ (duel de combat), 🕹️ (défi au Farm Ball : l'autre accepte, puis chacun choisit son personnage) et 💬 (message).
 Près d’un autre joueur, la roue 😊 a un bouton ⚔️ : il propose un duel. Si l’autre accepte, le combat de la caverne s’ouvre, l’un contre l’autre. Les deux commencent avec leurs PV au max ; à la fin, chacun retrouve ses vrais PV (pas de clinique, pas de butin). Fuir = abandonner.
 
@@ -190,30 +216,7 @@ Récompense du musée : la première collection complète agrandit les piles d�
 
 Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques (×1,2). Duel : 100 PV pour chacun, mêmes dégâts pour tous (12), ni objet ni potion ; c’est le joueur touché qui calcule les dégâts et vérifie le rythme des coups et la recharge des techniques (anti-triche).
 
-## Raoul le voyageur
-Deux soirs de suite par semaine (tirés au hasard, affichés sur le panneau d’affichage), de 18 h à 23 h, Raoul tient la halle du marché. Il vend 4 articles par soir : fruits exotiques (mangue, ananas, noix de coco, banane) et composants rares (vanille, cacao, soie, cuir fin, perle, pierre de lune, poudre d’étoile, mandragore) qui serviront à des fabrications plus tard. Une visite sur 4, il apporte aussi un objet unique (jamais deux fois). Hors de ses soirs, la halle s’ouvre comme avant. Pas encore de sprite.
-
-## Borne d’arcade « Farm Ball » (saloon)
-La borne est à droite du saloon. 2 $ la partie, +4 $ si on gagne, remboursée en cas de match nul. **Avant la partie** : on choisit le mode (⚽ match 3 contre 3 ou ⚔️ duel, 3 KO) puis son personnage parmi « Toi » et les habitants qu'on connaît (Igor, Harry, Hailey, Luna, Remy, Jade, Myst, Ed, Suzie, Manu), chacun avec son rôle, son attaque et son super. Chrono de 3 min, puis 1 min de mort subite. 6 cartes (dont le canyon étroit, la ville fantôme et la prairie au ruisseau, où l'eau ralentit). **À deux** (partie à plusieurs) : choisis « 👥 Jouer à deux » ; dès qu'un autre joueur de la partie fait de même, le match commence, chacun avec 2 bots (chacun voit son équipe en bas et marque en haut). Foot à 3 contre 3 façon Brawl Ball : on joue en bas (bleus), on marque en haut ; 2 buts pour gagner. Caisses et hautes herbes pour se cacher. Glisser pour bouger ; 🔫 tire (ou ⚽ frappe le ballon quand on l’a : on ne tire plus) ; 💥 grosse attaque quand la jauge est pleine (4 touches). Le ballon frappé avance puis ralentit. Après un but, tout le monde revient à sa place. Clavier : flèches/ZQSD, Espace, E, Échap.
-
-## Le poulailler avec Harry
-Une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper le poulailler. Il reste sur le chantier, marteau en main, jusqu’à la fin : apporte 300 bois et 200 pierres en touchant le chantier (en plusieurs fois). Ensuite, achète une poule à Sara.
-
-## Sara et l’animalerie
-Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’animaux, végétarienne, elle vit dans la zone résidentielle (en bas à droite) avec ses 4 chats.
-
-
-## Le village (patch 0.3.0)
-- **Maison du Maire** : cuisine américaine, salon et bibliothèque (la cachette est derrière), et à l'étage deux chambres, une salle de bain avec spa et un mini-musée.
-- **Fontaine du rond-point** : 1 $ → une prédiction au hasard.
-- **Grand panneau** : onglet « L'année » : anniversaires des habitants, fêtes, et ses propres rendez-vous (on touche un jour pour noter ou effacer).
-- **Commerces** : ouverts de 9 h à 18 h (fermés le dimanche), le vendeur derrière son comptoir ; bibliothèque de Mary 12 h – 23 h ; Raoul à la halle ses soirs ; Michou (magasin général) joue du ukulélé 3 jours sur 7.
-- Multijoueur : les objets tombés au sol sont partagés (le premier qui les ramasse les garde) ; on voit les autres courir et utiliser leurs outils.
-
-## Mode god et éditeur des textes (pour Yvan)
+## 39. Mode god et éditeur des textes (pour Yvan)
 - **Réglages ⚙ → Mode god** : taper « yvan » (sur n'importe quel compte) l'active, pour la séance seulement (il n'est pas remis au prochain lancement) ; « Désactiver » l'enlève. Outils et passages ouverts, vitesse ×3, menu 🧭 (téléportation, argent, niveau, heure).
 - **✏️ Éditer les textes du jeu** (menu 🧭 ou Réglages) : chaque personnage (présentation, conversations, phrase d'attente, histoire, sujets, questions, réactions aux cadeaux, goûts, traits, bio) et les autres textes (courriers, quêtes, intro, fontaine, décor…). « 💾 Enregistrer » envoie en base : tous les joueurs ont le nouveau texte tout de suite, sans nouvelle version. « ↩️ Texte d'origine » annule. « 📊 Résumé » compte les répliques de chacun (⚠️ = pas assez). **« 🆕 À valider »** (bouton jaune) : tout ce que Claude a écrit et que tu n'as pas encore relu, surligné ; ✅ par ligne ou « ✅ Tout valider » (gardé en base).
 - **Répliques** : chaque habitant commence par sa présentation, puis ne dit chaque réplique qu'une fois ; quand il a tout dit, il répète sa phrase d'attente.
-
-## L'arrivée
-Le jeu commence dans le train qui traverse la campagne (vu du dessus) pendant les pensées du héros ; puis il arrive en gare, où le Maire l'accueille.

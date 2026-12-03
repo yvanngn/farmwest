@@ -10,6 +10,20 @@ Les ❓ sont des questions à trancher par l'utilisateur **avant** de lancer le 
 
 ---
 
+## 📍 Où en sont les refontes graphiques (03/12, v0.4.58)
+Tout est maintenant dessiné d'après des images fournies (Gemini / ChatGPT), qualité d'origine gardée.
+- [x] Personnages : tous les habitants à planche (Manu, Luna, Hailey, Harry, Remy, Myst, Ed, Igor, Jade, Suzie, Simplet, l'esprit) ; Franck, Rouky, Golgolas en « pixel moderne ».
+- [x] Héros : héros et héroïne (marche, hache, pioche, cheveux recolorables) ; **Ranchero** et **Aventurière** ajoutés (marche).
+- [x] Objets, animaux, chevaux, monstres, maisons, bâtiments du centre-ville (tailles harmonisées, mairie au centre), décors de la place (pigeonnier, pigeon, fanions).
+- [x] Musée : 6 collections × 10 pièces, toutes les images.
+- [ ] Hache et pioche du Ranchero et de l'Aventurière : planches à générer par l'utilisateur (prompts donnés).
+- [ ] Cavalier : essai de montage validé en partie (`tools/cavalier-essai.py`) ; à brancher avec le plan de l'équitation.
+- [ ] Plus tard : parc d'attractions, zoo, intérieur de la mairie (lot 2 du patch 0.5.0, en suspens).
+- Patchs : 0.4.0 (étal vivant) ☑ ; 0.5.0 : lots 1, 3, 5, 6 ☑, lots 2 et 4 ⏸.
+
+---
+
+
 ## Lot 0 — Renommage ✅ (17/11/2026)
 - [x] Nom du jeu : Farm'tastic → **Farmwest** (titre de la page, logo de l'écran titre, Réglages, outils, documents).
 - [x] Sous-titre de l'écran titre : « ✦ une ferme au Far West ✦ ».
