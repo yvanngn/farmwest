@@ -536,8 +536,11 @@ function viaDecor(orig, name, w) {
   };
 }
 export const treeSprite = viaDecor(treeSprite0, 'arbre_fleurs', 34), pineSprite = viaDecor(pineSprite0, 'sapin', 26), birchSprite = viaDecor(birchSprite0, 'cypres', 14);
-export const KIND_SPRITE = { oak: treeSprite, pine: pineSprite, birch: birchSprite };
-const TREE_DECOR = { pine: 'sapin', cypres: 'cypres', fleurs: 'arbre_fleurs', oak: 'arbre_fleurs', birch: 'cypres' }, TREE_W = { sapin: 26, cypres: 14, arbre_fleurs: 34 };
+// 03/12 : le chêne a enfin son image (une par saison) ; le cerisier en fleurs reste un arbre de décor
+const OAKS = [0, 1, 2, 3].map(s => viaDecor(treeSprite0, 'chene_' + s, 34));
+export const oakSprite = (season, v) => OAKS[(season | 0) % 4](season, v);
+export const KIND_SPRITE = { oak: oakSprite, pine: pineSprite, birch: birchSprite };
+const TREE_DECOR = { pine: 'sapin', cypres: 'cypres', fleurs: 'arbre_fleurs', oak: 'chene_0', birch: 'cypres' }, TREE_W = { sapin: 26, cypres: 14, arbre_fleurs: 34, chene_0: 34 };
 const KIND_IDS = ['oak', 'pine', 'birch'];
 // Jeune arbre : pousse (jour 0), arbuste (jour 1), petit arbre (jour 2), puis adulte.
 function saplingSprite(kind, stage, season) {

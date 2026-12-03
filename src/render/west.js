@@ -1,4 +1,5 @@
 import { zoneTreeAt } from '../world/zonetrees.js';
+const CACTUS_W = { cactus_0: 13, cactus_1: 9, cactus_2: 12, cactus_3: 9, cactus_4: 12, cactus_5: 11, cactus_6: 10, cactus_7: 13, broussaille: 13 };   // 03/12 : largeur des plantes du désert
 import { decor, drawDecor } from './decors.js';
 // Farmwest (lot 2) : décors pré-rendus des nouvelles zones — rond-point, ranch du Maire, zone portuaire.
 // Style de docs/carte-region-farmwest.jpg : terre ocre, chemins de sable, planches, eau bleue. Dessiné une fois par saison.
@@ -11,7 +12,7 @@ import { signBoard } from './pixfont.js';
 import { ENCLOS } from '../data/zoo.js';
 import { autotile, canopy, paintRiver, dress, roofFor, softPatches } from './terrain.js';
 import { GRASS } from './ground.js';
-import { treeSprite, pineSprite, cactusSprite, pebbleSprite } from './sprites.js';
+import { treeSprite, oakSprite, pineSprite, cactusSprite, pebbleSprite } from './sprites.js';
 
 const T = CFG.T;
 // Panneaux du rond-point : position → texte (vers quelle zone mène la sortie la plus proche)
@@ -132,7 +133,7 @@ export function buildWest(name, season) {
   if (DESERT.includes(name)) for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (at(x, y) === 'g' && r() < .035) g.drawImage(pebbleSprite((x + y) % 2), x * T + (r() * 6 | 0), y * T + 4 + (r() * 4 | 0));
   // 5 ter (lot 32) : cactus et broussailles un peu partout sur la terre ocre et l'herbe (décor, sans collision)
   { const spots = []; for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { const ch = at(x, y); if ((ch === 's' || ch === 'g') && at(x, y - 1) !== '.' && at(x, y + 1) !== '.' && at(x - 1, y) !== '.' && at(x + 1, y) !== '.' && ((x * 31 + y * 17) % (DESERT.includes(name) ? 19 : 41)) === 0) spots.push([x, y]); }
-    for (const [x, y] of spots) { const k = (x * 7 + y) % 5, n = k < 2 ? 'broussaille' : k < 4 ? 'cactus_petit' : 'cactus_grand'; drawDecor(g, n, x * T + 8, y * T + 15, n === 'broussaille' ? 13 : n === 'cactus_petit' ? 9 : 12); } }
+    for (const [x, y] of spots) { const k = (x * 7 + y) % 5, n = k < 2 ? 'broussaille' : 'cactus_' + ((x * 13 + y * 7) % 8); drawDecor(g, n, x * T + 8, y * T + 15, CACTUS_W[n] || 13); } }   // 03/12 : 8 plantes du désert
   // 6. arbres (bords et bosquets), triés de haut en bas
   const nearDoor = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => at(x + a, y + b) === 'D');   // 21/11 : rien qui déborde sur une sortie
   canopy(g, W, H, (x, y) => (L[y] || '')[x] === 'T' && !nearDoor(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => (L[y + b] || '')[x + a] === 'T').length >= 2, season);   // lot 11b : canopée continue
@@ -141,8 +142,8 @@ export function buildWest(name, season) {
     const v = (x * 7 + y * 3) % 4;
     if (nearDoor(x, y)) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; }
     // 7d : côté désert (gare, rond-point, ranch), des cactus se mêlent aux arbres de bordure
-    if (DESERT.includes(name) && (x * 5 + y * 3) % 4 === 0) { if (drawDecor(g, (x + y) % 3 ? 'cactus_grand' : 'cactus_petit', x * T + 8, y * T + 15, (x + y) % 3 ? 13 : 9)) continue; g.drawImage(cactusSprite(season, v), x * T - 3, y * T - 18); continue; }
-    const im = (x + y) % 2 ? pineSprite(season, v) : treeSprite(season, v);
+    if (DESERT.includes(name) && (x * 5 + y * 3) % 4 === 0) { { const n = 'cactus_' + ((x * 5 + y * 11) % 8); if (drawDecor(g, n, x * T + 8, y * T + 15, CACTUS_W[n])) continue; } g.drawImage(cactusSprite(season, v), x * T - 3, y * T - 18); continue; }
+    const k3 = (x * 3 + y * 5) % 3, im = k3 === 0 ? pineSprite(season, v) : k3 === 1 ? oakSprite(season, v) : treeSprite(season, v);   // 03/12 : sapin, chêne, cerisier
     g.drawImage(im, x * T - 9, y * T - 26);
   }
   // 7. décor : chevaux dans l'enclos, abreuvoir, voiliers au port
