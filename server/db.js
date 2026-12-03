@@ -21,8 +21,9 @@ export function checkText(k, v, magic) {
 // 25/11 (demande de l'utilisateur) : tous les joueurs recommencent leur partie (solo et multi). Au démarrage, si ce
 // repère n'a pas encore été appliqué, les parties, fermes, sauvegardes et annonces du marché sont effacées (les noms des
 // joueurs restent). Changer ce repère = une nouvelle remise à zéro au prochain déploiement.
-export const PROFILES_EPOCH = '2026-11-29-profils';   // 28/11 (demande de l'utilisateur) : tous les profils (et leurs parties) repartent de zéro, avec PIN obligatoire
-export const RESET_EPOCH = '2026-12-01-etal';   // 01/12 (demande de l'utilisateur) : étal vivant, moins d'arbres, collection → toutes les parties repartent de zéro
+export const MASTER_DELETE_PIN = '00000';   // 03/12 (l'utilisateur) : code spécial pour supprimer les profils des autres pendant les tests
+export const PROFILES_EPOCH = '2026-12-03-profils';   // 03/12 (l'utilisateur) : tous les profils et parties effacés ;   // 28/11 (demande de l'utilisateur) : tous les profils (et leurs parties) repartent de zéro, avec PIN obligatoire
+export const RESET_EPOCH = '2026-12-03-zero';   // 03/12 (l'utilisateur) : tout repart de zéro ;   // 01/12 (demande de l'utilisateur) : étal vivant, moins d'arbres, collection → toutes les parties repartent de zéro
 
 export function createDb(url) {
   const pool = new pg.Pool({ connectionString: url, max: 10 });
@@ -95,7 +96,7 @@ export function createDb(url) {
       const acc = uid && /^[0-9a-f-]{36}$/.test(String(uid)) ? await one('select id, pin_hash from ferme_players_acc where id = $1', [uid]) : null;
       if (!acc) throw new GameError('Profil introuvable');
       if (tooManyTries(acc.id)) throw new GameError('Trop d’essais : réessaie dans quelques minutes.');
-      if (!acc.pin_hash || hashToken('pin:' + acc.id + ':' + String(pin || '')) !== acc.pin_hash) { failPin(acc.id); throw new GameError('Code PIN incorrect'); }
+      if (String(pin) !== MASTER_DELETE_PIN && (!acc.pin_hash || hashToken('pin:' + acc.id + ':' + String(pin || '')) !== acc.pin_hash)) { failPin(acc.id); throw new GameError('Code PIN incorrect'); }   // 03/12 : 00000 supprime n'importe quel profil (nettoyage des tests, l'utilisateur)
       await q('delete from ferme_players_acc where id = $1', [acc.id]); return true;
     },
     async profileSet(uid, { avatar, pin }) {   // avatar et nouveau code PIN

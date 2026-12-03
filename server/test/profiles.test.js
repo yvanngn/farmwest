@@ -49,6 +49,9 @@ test('profils : liste, création, PIN sur nouvel appareil seulement', { skip: !U
     await assert.rejects(mk().req('profile_delete', { uid: zo.uid, pin: '0000' }), /PIN incorrect/);
     assert.equal(await mk().req('profile_delete', { uid: zo.uid, pin: '1111' }), true);
     assert.ok(!(await mk().req('profiles_list')).some(p => p.name === 'Zed'), 'profil supprimé');
+    const Y = mk(); const yo = await Y.req('profile_create', { name: 'Yop', pin: '2222' });   // 03/12 : 00000 supprime n'importe quel profil
+    assert.equal(await mk().req('profile_delete', { uid: yo.uid, pin: '00000' }), true);
+    assert.ok(!(await mk().req('profiles_list')).some(p => p.name === 'Yop'));
     // mode god : retrouver les codes PIN (mot magique obligatoire)
     await assert.rejects(mk().req('profiles_pins', { magic: 'faux' }), /mode god/);
     const pins = await mk().req('profiles_pins', { magic: 'Yvan' });

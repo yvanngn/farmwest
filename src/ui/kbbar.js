@@ -7,7 +7,7 @@ const isText = el => el instanceof HTMLElement && (el.tagName === 'TEXTAREA' || 
 export function initKbBar() {
   if (!TOUCH || typeof document === 'undefined') return;
   const bar = document.createElement('div'); bar.id = 'kbBar'; bar.hidden = true;
-  bar.innerHTML = `<input id="kbIn" autocomplete="off"><button id="kbOk"></button><button id="kbX"></button>`;
+  bar.innerHTML = `<div id="kbLab"></div><div class="kbRow"><input id="kbIn" autocomplete="off"><button id="kbOk"></button><button id="kbX"></button></div>`;   // 03/12 : une consigne au-dessus (ce qu'on doit écrire)
   document.body.appendChild(bar);
   const inp = bar.querySelector('#kbIn'), ok = bar.querySelector('#kbOk'), x = bar.querySelector('#kbX');
   ok.textContent = CLAVIER_TXT.valider; x.textContent = CLAVIER_TXT.fermer;
@@ -17,7 +17,8 @@ export function initKbBar() {
   const sync = () => { if (!src) return; src.value = inp.value; src.dispatchEvent(new Event('input', { bubbles: true })); };
   document.addEventListener('focusin', e => {
     const el = e.target; if (!isText(el) || el === inp) return;
-    src = el; inp.value = el.value; inp.maxLength = el.maxLength > 0 ? el.maxLength : 524288; inp.placeholder = el.placeholder || '';
+    src = el; inp.value = el.value;
+    { const lab = bar.querySelector('#kbLab'), L = (el.dataset && el.dataset.kb) || (el.id && document.querySelector(`label[for="${el.id}"]`)?.textContent) || el.placeholder || ''; lab.textContent = L; lab.hidden = !L; } inp.maxLength = el.maxLength > 0 ? el.maxLength : 524288; inp.placeholder = el.placeholder || '';
     inp.type = el.type === 'password' ? 'password' : el.type === 'number' ? 'number' : 'text';   // 03/12 : même clavier que le vrai champ (code PIN : chiffres)
     inp.inputMode = el.inputMode || ''; if (el.pattern) inp.pattern = el.pattern; else inp.removeAttribute('pattern');
     bar.hidden = false; place(); setTimeout(() => { inp.focus(); inp.setSelectionRange && inp.type === 'text' && !inp.inputMode && inp.setSelectionRange(inp.value.length, inp.value.length); }, 0);

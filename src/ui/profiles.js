@@ -1,3 +1,4 @@
+import { CLAVIER_TXT } from '../data/clavier.js';
 // 28/11 : écran « Qui joue ? » (profils façon Netflix). Le profil EST le compte : nom + avatar + code PIN (obligatoire, choisi à la création), sur le serveur.
 // - Les profils existants sont listés pour tous (plus de code famille).
 // - Un ami sans code peut créer son profil et jouer.
@@ -24,7 +25,7 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
     const msg = err ? `<p class="pf-err">${esc(err)}</p>` : '';
     if (view === 'del') {
       ov.innerHTML = `<div class="box pf"><h2>🗑️ Supprimer le profil</h2><p>Supprimer <b>${esc(pinFor.name)}</b> efface aussi ses parties, sa ferme et ses sauvegardes. Entre son code PIN pour confirmer.</p>
-        <input id="pfPinDel" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">${msg}
+        <input id="pfPinDel" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off">${msg}
         <div class="pf-row"><button class="primaire" id="pfDelOk">Supprimer définitivement</button><button id="pfBack">Annuler</button></div></div>`;
     } else if (view === 'pins') {
       ov.innerHTML = `<div class="box pf"><h2>🔑 Codes PIN</h2>${pins ? `<div class="pf-pins">${pins.map(x => `<p><b>${esc(x.name)}</b> : ${x.pin ? esc(x.pin) : '—'}</p>`).join('') || '<p>Aucun profil.</p>'}</div>` : '<p>⏳ Recherche…</p>'}${msg}
@@ -35,11 +36,11 @@ export function createProfiles({ getApi, storage = globalThis.localStorage, onCh
         <div class="pf-row"><button class="primaire" id="pfOk">Entrer</button><button id="pfBack">Retour</button></div><p><button id="pfDel">🗑️ Supprimer ce profil</button></p></div>`;
     } else if (view === 'create') {
       ov.innerHTML = `<div class="box pf"><h2>➕ Nouveau profil</h2>
-        <input id="pfName" maxlength="14" placeholder="Ton nom" autocomplete="off">
+        <input id="pfName" maxlength="14" placeholder="Ton pseudo" autocomplete="off" data-kb="${CLAVIER_TXT.pseudo}">
         <p class="pf-lab">Ton avatar</p>
         <div class="pf-avs"><button data-av="look" class="${choice === 'look' ? 'on' : ''}" title="Mon personnage">🧑‍🌾<small>Mon personnage</small></button>${AVATARS.map(a => `<button data-av="${a.id}" class="${choice === a.id ? 'on' : ''}">${a.e}</button>`).join('')}</div>
         <p class="pf-lab">Ton code PIN à 4 chiffres (demandé seulement sur un nouvel appareil)</p>
-        <input id="pfNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 chiffres" required autocomplete="off">${msg}
+        <input id="pfNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 chiffres" required autocomplete="off" data-kb="${CLAVIER_TXT.pin}">${msg}
         <div class="pf-row"><button class="primaire" id="pfCreate">Créer et jouer</button><button id="pfBack">Retour</button></div></div>`;
     } else {
       ov.innerHTML = `<div class="box pf"><h2>Qui joue ?</h2>

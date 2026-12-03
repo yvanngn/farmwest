@@ -856,3 +856,8 @@ body.intro #dlg.on { animation: none }
 .rond[hidden], #bEmote[hidden] { display: none !important; }
 /* 03/12 : nom à écrire (le champ clignote s'il est vide) */
 #iName.manque { border-color: #e05040 !important; box-shadow: 0 0 0 2px #e05040; }
+/* 03/12 : consigne au-dessus du champ de la barre du clavier */
+#kbBar { flex-direction: column; }
+#kbBar .kbRow { display: flex; gap: 6px; }
+#kbLab { color: #ffe9a8; font-size: 14px; font-weight: bold; }
+#kbLab[hidden] { display: none; }
