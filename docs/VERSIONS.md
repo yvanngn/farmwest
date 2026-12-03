@@ -2,6 +2,8 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.0** — 2026-12-03 15:53 — Patch 0.6.0 : multijoueur solide et début expliqué
+- **0.5.0** — 2026-12-03 15:53 — Patch 0.5.0 : la mairie au cœur de la ville
 - **0.4.62** — 2026-12-03 15:17 — Pioche de l'Aventurière
 - **0.4.61** — 2026-12-03 14:57 — Hache de l'Aventurière
 - **0.4.60** — 2026-12-03 14:10 — Patch 0.6.0 lots 3-6 : trajets des habitants, moins de chauffe, émojis, onglet Outils

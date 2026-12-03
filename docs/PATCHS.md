@@ -3,6 +3,20 @@
 Une section par patch (le plus récent en haut). Chaque patch a aussi son plan de travail par lots : `docs/PATCH-x.y.z.md`.
 Ce fichier se remplit au fil des lots ; il est complété et relu au dernier lot du patch.
 
+## 0.6.0 (03/12/2026) — Multijoueur solide et début expliqué
+- **À plusieurs, la même heure pour tous** : le serveur donne l'heure ; la nuit passe quand tous les joueurs sont au lit.
+- Les objets tombés au sol ne disparaissent plus ; les habitants marchent d'un lieu à l'autre au lieu d'apparaître d'un coup.
+- Le téléphone chauffe moins (moins d'images par seconde au repos).
+- Émojis recadrés ; les smileys au-dessus de la tête sont dans une bulle.
+- **Sac → 🛠️ Outils** : chaque outil et comment s'en servir ; un conseil à chaque nouvel outil.
+- L'Aventurière a sa hache et sa pioche.
+
+## 0.5.0 (02/12/2026) — La mairie au cœur de la ville
+- **Centre-ville agrandi** autour de la **mairie**, fontaine devant ; Luna tient le guichet (10 h – 16 h).
+- **Registre de la ville** (histoire, plaque de ta ferme, tes records), **concours de saison** et **grands projets** (lanternes, kiosque, puits, marché couvert).
+- Place réorganisée (chemins dégagés), demandes du jour limitées aux produits que tu as déjà eus.
+- Plus tard : intérieur de la mairie, guichet des permis.
+
 ## 0.4.0 (01/12/2026) — L'étal vivant
 - **Suzie devient la messagère de l'étal** : elle note ce que les habitants cherchent et ses pigeons voyageurs leur portent tes lots. Les habitants gardent leurs habitudes.
 - **Demandes du jour** sur le panneau d'affichage (maintenant sur la place, à côté du calendrier et de l'étal) : un lot qui y répond part plus vite et rapporte 30 % de plus.
