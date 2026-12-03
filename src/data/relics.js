@@ -22,8 +22,8 @@ export const COLLECTIONS = [
     ['eg_papyrus', 'Papyrus du Livre des morts', '📜'], ['eg_chat', 'Statuette de chat Bastet', '🐈'], ['eg_sphinx', 'Petit sphinx avec son nez', '🗿'], ['eg_momie', 'Momie de crocodile', '🐊'], ['eg_obelisque', 'Obélisque miniature', '🗿'], ['eg_oeil', 'Œil d’Horus en lapis-lazuli', '🧿']] }
 ];
 // 03/12 (l'utilisateur) : sixième collection, les métaux uniques et rares
-COLLECTIONS.push({ id: 'metaux', n: 'Les métaux rares', i: '⚙️', items: [
-  ['mt_meteorite', 'Météorite de fer', '☄️'], ['mt_pepite', 'Pépite d’or géante', '🪙'], ['mt_argent', 'Arbre d’argent natif', '🥈'], ['mt_cuivre', 'Cuivre natif en dendrite', '🟠'],
-  ['mt_platine', 'Lingot de platine', '⬜'], ['mt_electrum', 'Électrum du roi', '🟡'], ['mt_bismuth', 'Cristal de bismuth', '🌈'], ['mt_orichalque', 'Orichalque de l’Atlantide', '🟤'],
-  ['mt_mithril', 'Mithril des nains', '🔷'], ['mt_ruee', 'Premier lingot de la ruée vers l’or', '🥇']] });
+COLLECTIONS.push({ id: 'metaux', n: 'Les métaux rares', i: '⚙️', items: [   // 03/12 : spécimens bruts, métaux inventés (les lingots seront ceux du jeu)
+  ['mt_meteorite', 'Météorite d’étoile filante', '☄️'], ['mt_pepite', 'Pépite d’or géante', '🪙'], ['mt_argent', 'Arbre d’argent natif', '🥈'], ['mt_cuivre', 'Fougère de cuivre natif', '🟠'],
+  ['mt_bismuth', 'Cristal de bismuth', '🌈'], ['mt_lunargent', 'Lunargent', '🌙'], ['mt_braisium', 'Braisium', '🔥'], ['mt_givrite', 'Givrite', '❄️'],
+  ['mt_verdacier', 'Verdacier', '🟢'], ['mt_orichalque', 'Orichalque des sables', '🟤']] });
 export const RELICS = Object.fromEntries(COLLECTIONS.flatMap(c => c.items.map(([id, n, i]) => [id, { n, i, col: c.id }])));
