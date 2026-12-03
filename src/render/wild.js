@@ -1,4 +1,5 @@
 import { paintGrass, canopy, CANOPY } from './terrain.js';
+import { decor } from './decors.js';
 // Terres sauvages pré-rendues : herbe plus sombre et touffue, arbres serrés en bordure,
 // rochers, sortie vers la ferme. Reconstruites à chaque saison.
 import { CFG } from '../config.js';
@@ -83,7 +84,14 @@ export function drawForestTree(c, x, y, season, cut) {
   c.fillStyle = 'rgba(20,30,10,.3)'; c.fillRect(x * T, y * T + 13, T, 3);
   d(px, py + 1, 9, shade(P[0], .8)); d(px, py, 8, P[0]); d(px - 2 + v, py - 2, 6, P[1]); d(px - 3, py - 4, 3, P[2]); c.fillStyle = P[2]; c.fillRect(px + 3, py - 1, 2, 2); c.fillRect(px - 5 + v, py + 2, 1, 1);
 }
+// 03/12 : bêtes dessinées (Gemini) : bande de 4 images (profil gauche pour les bêtes, rebond de face pour les gelées)
+const MOB_IMG = { pig: ['mob_pig', 16], sanglier: ['mob_sanglier', 22], grand_sanglier: ['mob_sanglier', 38], marmotte: ['mob_marmotte', 16], slime_v: ['mob_slime_v', 16], slime_b: ['mob_slime_b', 16], roi_slime: ['mob_roi_slime', 34] };
 export function drawMob(c, e, now) {
+  { const M = MOB_IMG[e.type], im = M && decor(M[0]);
+    if (im) { const fw = im.naturalWidth / 4, fh = im.naturalHeight, w = M[1] * fw / fh, h = M[1], px = Math.round(e.x * T), py = Math.round(e.y * T), slime = e.type.includes('slime'), f = Math.floor(now / (slime ? 160 : 130) + e.x) % 4;
+      c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px - w / 3, py + 2, w * 2 / 3, 2);
+      c.save(); c.translate(px, 0); if (!slime && (e.vx > 0 || e.dir === 'right')) c.scale(-1, 1); if (e.hit > 0) c.filter = 'brightness(3)';
+      c.drawImage(im, f * fw, 0, fw, fh, -w / 2, py + 3 - h, w, h); c.restore(); return; } }
   const px = Math.round(e.x * T), py = Math.round(e.y * T), R = (a, b, w, h, col) => { c.fillStyle = col; c.fillRect(px + a, py + b, w, h); };
   if (e.type === 'marmotte') {   // lot 30b : la marmotte à grandes griffes (dressée, grosses griffes claires)
     const f = e.hit > 0 ? '#ffffff' : '#8a5a34', d = '#5e3a20', l = '#c89a68', bob = Math.round(Math.sin(now / 180 + e.x) * 1);
