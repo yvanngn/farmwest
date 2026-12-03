@@ -131,6 +131,7 @@ import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
 import { initKbBar } from './ui/kbbar.js';
 import { nextToolTuto, toolTutoLines } from './systems/tooltuto.js';
+import { igorTick, igorPlace } from './systems/igorvisit.js';
 import { createSellPanel } from './ui/sellPanel.js';
 import { createBattleUI } from './ui/battle.js';
 import { tickBattle } from './systems/battle.js';
@@ -556,6 +557,7 @@ function frame(now) {
     rainBoost(g, dt);
     lerpOthers(g.others, dt);
     for (const id in g.npcs) { const n = g.npcs[id]; placeSmooth(n, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4, () => placeNPC(n, g.S, OUT_FROM, OUT_TO)); /* 03/12 (lot 3) : pas de téléportation */ if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
+    igorPlace(g, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4);   // 03/12 : Igor à côté du héros pendant sa visite
     { const atFete = fetePlace(g); atFete || manuAtRanch(g); franckAtSaloon(g); atFete || jadeChase(g); }   // 24/11 : Jade court après Bynou   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
     mp && mp.tick(now);
     for (const k in g.S.objs) { const o = g.S.objs[k]; if (o.shake > 0) o.shake -= dt; }
@@ -564,7 +566,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) { if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {igorTick(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

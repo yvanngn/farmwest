@@ -13,16 +13,8 @@ test('un tuto par nouvel outil, une seule fois ; vieille partie : rien de réexp
   old.tools.shovel = 1; assert.equal(nextToolTuto(old), 'shovel');
 });
 
-test('03/12 : marteau posé devant le héros à l’arrivée (ramassé = outil), « Premiers pas » lancée par la lettre du Maire', async () => {
-  const { makeGame } = await import('./helpers.js');
-  const { finishIntro } = await import('../src/systems/intro.js');
-  const { pickDrops } = await import('../src/systems/inventory.js');
+test('03/12 : « Premiers pas » lancée par la lettre du Maire', async () => {
   const { QUESTS } = await import('../src/systems/quests.js');
-  const { g, S } = makeGame({ state: { intro: { step: 'fin' }, scene: 'gare' } });
-  S.tools = { hammer: 1 }; S.hammerPlaced = false; S.drops = [];
-  finishIntro(g);
-  assert.ok(!S.tools.hammer, 'plus dans le sac'); const d = S.drops.find(x => x.id === 'hammer'); assert.ok(d);
-  pickDrops(g, d.x, d.y); assert.equal(S.tools.hammer, 1); assert.ok(!S.drops.some(x => x.id === 'hammer'));
   const T = defaultState(); T.week1 = { read: 0, got: 1 }; assert.equal(QUESTS.debut.unlock(T), false);
   T.week1.read = 1; assert.equal(QUESTS.debut.unlock(T), true);
 });

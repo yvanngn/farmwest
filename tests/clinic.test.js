@@ -38,7 +38,7 @@ test('quête « Premiers pas » : déployer la tente depuis le sac, puis dormir,
   assert.equal(questProgress(S, 'debut').cur, 2);
   S.tools = { pick: 1 }; assert.equal(questProgress(S, 'debut').cur, 3, 'la pioche, puis la hache');
   S.tools = { pick: 1, axe: 1 }; assert.equal(questProgress(S, 'debut').cur, 4);
-  assert.equal(questProgress(S, 'debut').steps ? 0 : questProgress(S, 'debut').q.steps[questProgress(S, 'debut').cur].id, 'cabane', 'ensuite : retaper la cabane');
+  assert.equal(questProgress(S, 'debut').steps ? 0 : questProgress(S, 'debut').q.steps[questProgress(S, 'debut').cur].id, 'four', '03/12 : la cabane est une quête à part (Igor, jour 2) ; ensuite : le four');
 });
 
 test('déployer la tente loin de la cabane : refusé avec une explication', () => {

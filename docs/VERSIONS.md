@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.8** — 2026-12-03 20:44 — Igor apporte le marteau au jour 2, quête de la cabane, escalier sans quête
 - **0.6.7** — 2026-12-03 20:34 — Marteau sur le chemin de la cabane, outils des autres joueurs protégés
 - **0.6.6** — 2026-12-03 19:26 — Marteau au sol, Premiers pas après la lettre du Maire, onglet Outils
 - **0.6.5** — 2026-12-03 19:06 — Écran titre : Mes parties à la place de Continuer

@@ -11,7 +11,8 @@ import { HAUT_STAIR_X, HAUT_STAIR_Y } from '../world/scenes.js';
 export const STAIR_STEPS = 20, STAIR_HITS = 20, STAIR_XP = 150;
 const R = S => (S.stair ||= { on: false, hits: Array(STAIR_STEPS).fill(0), paid: false });
 export const stair = S => S.stair || { on: false, hits: Array(STAIR_STEPS).fill(0), paid: false };
-export const stepDone = (S, i) => (stair(S).hits[i] || 0) >= STAIR_HITS;
+export const STAIR_BUILT = true;   // 03/12 (l'utilisateur) : l'escalier est déjà construit ; plus de quête de Simplet
+export const stepDone = (S, i) => STAIR_BUILT || (stair(S).hits[i] || 0) >= STAIR_HITS;
 export const stepsDone = S => stair(S).hits.filter(h => h >= STAIR_HITS).length;
 export const stairDone = S => stepsDone(S) >= STAIR_STEPS;
 // La marche (0 = côté plateau, 19 = côté fond) dont la case (x, y) fait partie, ou -1.
@@ -29,7 +30,8 @@ export function mergeStair(S, hits) {
 // Parler à Simplet : l'escalier (proposé à la première rencontre, puis un mot d'encouragement, puis un merci). Vrai = il a parlé.
 export function stairTalk(g, n) {
   const S = g.S, st = R(S);
-  if (!st.on) { st.on = true; g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: [...n.intro, ...n.stairIntro] }); g.bus.emit('toast', '📜 Nouvelle quête : L’escalier de la carrière'); return true; }
+  if (!st.on) { st.on = true; if (STAIR_BUILT) { g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.intro }); st.paid = st.waitSeen = st.doneSeen = true; return true; } }   // 03/12 : seulement sa présentation
+  if (STAIR_BUILT) return false;
   if (!stairDone(S) && !st.waitSeen) { st.waitSeen = true; g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.stairWait }); return true; }
   if (stairDone(S) && !st.doneSeen) { st.doneSeen = true; g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.stairDone }); return true; }
   return false;

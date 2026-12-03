@@ -314,7 +314,7 @@ test('Farmwest lot 4 : quêtes principales (cabane, coffre, pioche, hache, pelle
   const { QUESTS, questVisible } = await import('../src/systems/quests.js');
   const { contribute } = await import('../src/systems/repair.js');
   assert.ok(!QUESTS.igor, 'la quête du bijou est supprimée');
-  const ids = QUESTS.debut.steps.map(s => s.id); for (const k of ['cabane', 'pioche', 'hache', 'four', 'grange']) assert.ok(ids.includes(k), k);
+  const ids = QUESTS.debut.steps.map(s => s.id); for (const k of ['pioche', 'hache', 'four', 'grange']) assert.ok(ids.includes(k), k); assert.ok(QUESTS.cabane.steps.some(s => s.id === 'cabane'), '03/12 : la cabane est sa propre quête');
   assert.ok(!ids.includes('coffre'), '18/11 : le coffre devient une quête secondaire'); assert.ok(QUESTS.coffre && !QUESTS.coffre.main);
   assert.ok(!ids.includes('cuisine') && !ids.includes('pelle'), 'confiture retirée ; pelle fusionnée avec la grange');
   const { g, S } = start({ repair: { house: { wood: 39, stone: 15 }, grange: { wood: 0, stone: 0 } }, inv: { wood: 5, stone: 5 }, sel: 'hammer' });

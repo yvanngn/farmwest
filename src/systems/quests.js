@@ -18,6 +18,14 @@ export const QUESTS = {
       { id: 'parler', t: "Trouver un moyen de lui parler (objet à venir)", done: S => !!S.quests?.ghost?.talked, locked: true }
     ]
   },
+  // 03/12 (l'utilisateur) : au jour 2, Igor apporte le marteau et apprend à retaper la cabane (igorvisit.js)
+  cabane: {
+    n: 'Reconstruire la cabane', i: '🔨', main: true, order: 8, unlock: S => S.igorVisit === 'done' && (!!(S.tools && S.tools.hammer) || isRepaired(S, 'house')),
+    steps: [
+      { id: 'marteau', t: 'Recevoir le marteau d’Igor', done: S => !!(S.tools && S.tools.hammer) },
+      { id: 'cabane', t: 'Retaper la cabane au marteau (bois et pierres)', done: S => isRepaired(S, 'house') },
+    ]
+  },
   debut: {
     n: 'Premiers pas', i: '🌱', main: true, order: 9, unlock: S => !!(S.week1 && S.week1.read > 0) || !!S.tent || isRepaired(S, 'house'),   // 03/12 (l'utilisateur) : lancée par la lettre du Maire (boîte aux lettres) ; vieilles parties : déjà commencée   // Farmwest (lots 4-5) : cabane, coffre, pioche, hache, couteau (four du cuistot), grange + pelle
     steps: [
@@ -25,7 +33,6 @@ export const QUESTS = {
       { id: 'nuit', t: 'Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin)', done: S => !!S.quests?.debut?.dormi || isRepaired(S, 'house') },
       { id: 'pioche', t: 'Trouver la pioche', done: S => !!S.tools?.pick },
       { id: 'hache', t: 'Trouver la hache', done: S => !!S.tools?.axe },
-      { id: 'cabane', t: 'Retaper la cabane', done: S => isRepaired(S, 'house') },
       { id: 'four', t: 'Aider Rémy le cuistot à réparer son four', done: S => !!S.resto?.knife || !!S.tools?.knife },
       { id: 'grange', t: 'Rafistoler la grange', done: S => !!S.tools?.shovel }
     ]
@@ -87,14 +94,8 @@ export const QUESTS = {
       { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière", done: S => (S.bigRock?.hits || 0) >= 10000 }
     ]
   },
-  // 29/11 : l'escalier de la carrière (proposé par Simplet à la première rencontre)
-  escalier: {
-    n: 'L’escalier de la carrière', i: '🪜', unlock: S => !!S.stair?.on,
-    steps: [
-      { id: 'creuser', t: 'Creuser les 20 marches de l’escalier, du plateau au fond de la carrière du haut (20 coups de pioche par marche)', done: S => (S.stair?.hits || []).filter(h => h >= 20).length >= 20 },
-      { id: 'simplet', t: 'Retourner voir Simplet dans la carrière', done: S => !!S.stair?.doneSeen }
-    ]
-  },
+  // 03/12 (l'utilisateur) : quête de l'escalier retirée (l'escalier est déjà là, stair.js)
+
   // 29/11 : le livre de la cabane : 100 pages égarées dans les trous (2 % par tas creusé)
   pages: {
     n: 'Les pages égarées', i: '📖', unlock: S => !!S.pages?.on,

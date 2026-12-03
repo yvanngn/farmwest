@@ -1,3 +1,4 @@
+import { IGOR_VISIT } from '../data/igorvisit.js';
 import { CLAVIER_TXT } from '../data/clavier.js';
 import { OUTILS_TXT } from '../data/outils.js';
 import { NETCLOCK_TXT } from '../data/netclock.js';
@@ -41,7 +42,7 @@ const NAMEISH = new Set(['name', 'title', 'n', 't', 'q', 'r']);
 const isText = (k, v) => typeof v === 'string' && v.trim() !== '' && (NAMEISH.has(k) || (/\s/.test(v) && /[a-zà-ÿ]/i.test(v)));
 export const PERSOS = Object.values(N).filter(o => o && typeof o === 'object' && !Array.isArray(o) && o.id && o.name && o.look);
 const AUTRES = {   // textes hors des habitants : groupe → racine
-  'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
+  'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (jour 2)': { IGOR_VISIT }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
   'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
   'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Pages égarées (livre de la cabane)': { PAGES_LINES, PAGES_TEXTES }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },

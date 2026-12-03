@@ -9,7 +9,6 @@ export const QUEST_INFO = {
   ghost: { niv: null, quand: 'Premier hululement du fantôme, la nuit (ghost).' },
   golgolas: { niv: null, quand: 'Lire la lettre de Golgolas dans la boîte aux lettres.' },
   grosrocher: { niv: null, quand: 'Lire la lettre de Simplet (le rocher du centre).' },
-  escalier: { niv: null, quand: 'Un habitant parle de l’escalier de la carrière (stair.js).' },
   pages: { niv: null, quand: 'Ouvrir le vieux livre de la cabane.' },
   rouky: { niv: 4, quand: 'Courrier de Rouky au niveau 4, puis le rencontrer.' },
   monstres: { niv: 5, quand: 'Lettre du shérif au niveau 5, lue dans la boîte aux lettres.' },
