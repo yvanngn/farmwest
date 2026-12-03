@@ -15,9 +15,15 @@ export const COLLECTIONS = [
     ['st_pieta', 'Le Cheval de bronze de Marc Aurèle', '🗿'], ['st_nefertiti', 'Le Buste de Néfertiti au bandana', '🗿']] },
   { id: 'plantes', n: 'Les plantes rares', i: '🌿', items: [
     ['pl_rose', 'Rose de cristal', '🌹'], ['pl_cactus', 'Cactus lune', '🌵'], ['pl_orchidee', 'Orchidée fantôme', '🌸'], ['pl_fougere', 'Fougère millénaire', '🌿'],
-    ['pl_lotus', 'Lotus d’or', '🪷'], ['pl_tournesol', 'Tournesol de nuit', '🌻'], ['pl_bonsai', 'Bonsaï de mille ans', '🌳'], ['pl_trefle', 'Trèfle à sept feuilles', '🍀']] },
+    ['pl_lotus', 'Lotus d’or', '🪷'], ['pl_tournesol', 'Tournesol de nuit', '🌻'], ['pl_bonsai', 'Bonsaï de mille ans', '🌳'], ['pl_trefle', 'Trèfle à sept feuilles', '🍀'],
+    ['pl_dionee', 'Dionée géante', '🌱'], ['pl_champi', 'Champignon lumineux', '🍄']] },   // 03/12 : 10 pièces
   { id: 'egypte', n: 'L’Égypte ancienne', i: '🏺', items: [
     ['eg_masque', 'Masque d’or du pharaon', '👑'], ['eg_scarabee', 'Scarabée de jade', '🪲'], ['eg_canope', 'Vase canope', '🏺'], ['eg_ankh', 'Croix ânkh', '☥'],
-    ['eg_papyrus', 'Papyrus du Livre des morts', '📜'], ['eg_chat', 'Statuette de chat Bastet', '🐈'], ['eg_sphinx', 'Petit sphinx avec son nez', '🗿'], ['eg_momie', 'Momie de crocodile', '🐊']] }
+    ['eg_papyrus', 'Papyrus du Livre des morts', '📜'], ['eg_chat', 'Statuette de chat Bastet', '🐈'], ['eg_sphinx', 'Petit sphinx avec son nez', '🗿'], ['eg_momie', 'Momie de crocodile', '🐊'], ['eg_obelisque', 'Obélisque miniature', '🗿'], ['eg_oeil', 'Œil d’Horus en lapis-lazuli', '🧿']] }
 ];
+// 03/12 (l'utilisateur) : sixième collection, les métaux uniques et rares
+COLLECTIONS.push({ id: 'metaux', n: 'Les métaux rares', i: '⚙️', items: [
+  ['mt_meteorite', 'Météorite de fer', '☄️'], ['mt_pepite', 'Pépite d’or géante', '🪙'], ['mt_argent', 'Arbre d’argent natif', '🥈'], ['mt_cuivre', 'Cuivre natif en dendrite', '🟠'],
+  ['mt_platine', 'Lingot de platine', '⬜'], ['mt_electrum', 'Électrum du roi', '🟡'], ['mt_bismuth', 'Cristal de bismuth', '🌈'], ['mt_orichalque', 'Orichalque de l’Atlantide', '🟤'],
+  ['mt_mithril', 'Mithril des nains', '🔷'], ['mt_ruee', 'Premier lingot de la ruée vers l’or', '🥇']] });
 export const RELICS = Object.fromEntries(COLLECTIONS.flatMap(c => c.items.map(([id, n, i]) => [id, { n, i, col: c.id }])));

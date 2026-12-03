@@ -439,3 +439,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 03/12 : musée : l'utilisateur veut 6 collections de 10 (squelette, tableaux western, sculptures western, métaux rares, Égypte, plantes rares) ; squelette porté à 10 (rx_cou, rx_griffe), vitrines à 5 par rangée. Les autres collections restent à réécrire.
 - 03/12 : collection des tableaux réécrite : 10 tableaux célèbres (domaine public) en version western (relics.js, noms 🆕).
 - 03/12 : squelette (10) et tableaux (10) dessinés ; sculptures réécrites (10, western).
+- 03/12 : musée à 6 collections de 10 (métaux rares ajoutés ; plantes et Égypte complétées ; 6 vitrines, CASE_X).

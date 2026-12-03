@@ -886,7 +886,7 @@ openDoors('musee', [[0, 11], [0, 12]], 'ranch', { x: 41.4, y: 21.9 });
 openDoors('musee', [[29, 11], [29, 12]], 'parc', { x: 1.6, y: 9.5 });
 openDoors('musee', [[22, 0], [23, 0]], 'montagne', { x: 29, y: 21.8 });
 openDoors('musee', [[7, 8], [8, 8]], 'musee_int', { x: 11, y: 6.2 });
-LAYOUTS.musee_int = ['######################', '#WWWWWWWWWWWWWWWWWWWW#', '#.xx..xx..xx..xx..xx.#', '#....................#', '#....................#', '#........KKKK........#', '#....................#', '##########DD##########'];
+LAYOUTS.musee_int = ['######################', '#WWWWWWWWWWWWWWWWWWWW#', '#xx.xx.xx....xx.xx.xx#', '#....................#', '#....................#', '#........KKKK........#', '#....................#', '##########DD##########'];
 SCENES.voyage = { W: VOY_W, H: VOY_H, outdoor: true, doors: [] };   // 27/11 (soir) : dehors → même nuit qu'à l'arrivée en gare   // 27/11 (soir) : le voyage en train de l'intro (pas une zone où l'on marche)
 SCENES.musee_int = { W: 22, H: 8, doors: [10, 11].map(x => ({ x, y: 7, to: 'musee', spawn: { x: 8, y: 9.8 } })) };
 retarget('ranch', 'parc', 'musee', { x: 1.6, y: 11.9 });

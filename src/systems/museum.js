@@ -32,7 +32,7 @@ export function giveRelics(g) {
   return 'give';
 }
 // Vitrines (2 cases de large chacune) → collections 0 à 4.
-export const CASE_X = [[2, 3], [6, 7], [10, 11], [14, 15], [18, 19]];
+export const CASE_X = [[1, 2], [4, 5], [7, 8], [13, 14], [16, 17], [19, 20]];   // 03/12 : six vitrines
 export function showCase(g, tx) {
   const k = CASE_X.findIndex(([a, b]) => tx >= a && tx <= b); if (k < 0) return null;
   const C = COLLECTIONS[k], M = museum(g.S), n = C.items.filter(([id]) => M.given.includes(id)).length;
