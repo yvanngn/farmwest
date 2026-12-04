@@ -30,7 +30,11 @@ Base commune : le banc d'essai du chantier 1 (`tools/lib/banc.mjs` : vrai serveu
   - **clavier du téléphone** : un champ de saisie (nom, texte, prix) caché par le clavier une fois ouvert.
 - [ ] Planche de captures par écran (`docs/ecrans/`) et liste des défauts, du plus gênant au moins gênant.
 
-## Lot U3 — Captures de chaque zone à plusieurs heures
+## Lot U3 — Captures de chaque zone à plusieurs heures ✅ outil prêt (04/12)
+- [x] `tools/zones.mjs [zone…]` → `docs/ZONES.md` ; captures dans `sorties/zones/` (hors dépôt). 61 zones × 4 heures (8 h, 13 h, 19 h, 23 h), ≈ 4 min.
+- [x] Chemins calculés avec la grille de collisions du joueur, depuis la porte d'entrée : **aucune sortie ni aucun habitant inatteignable**. Fermés exprès et reconnus comme tels : le gros arbre de la grande forêt, les planches et éboulis de la grange.
+- [x] Nuit : luminosité à 23 h entre 64 et 82 / 255 partout : on voit où aller.
+- [ ] Reste (à l'œil, sur les planches de captures) : chevauchements de décors ; saisons (l'outil ne change pas encore la saison).
 - [ ] **`tools/zones.mjs`** : chaque zone (via la téléportation du mode god) capturée à 8 h, 13 h, 19 h et 23 h, et par saison
   si la saison change le décor.
 - [ ] Détecteurs :

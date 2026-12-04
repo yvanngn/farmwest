@@ -81,7 +81,7 @@ async function uneTaille(ch, srv, key) {
   await auditer(tab, T, 'Jeu (sans panneau)', dir, res);
   // 1) panneaux ouverts par le bus du jeu
   for (const p of ['quests', 'journal', 'settings', 'calendar', 'board', 'sell', 'stand', 'mairie', 'pot', 'sac']) {
-    await fermer(tab); await tab.ev(`window.__g.bus.emit('open', ${JSON.stringify(p)})`).catch(() => {}); await auditer(tab, T, 'Panneau ' + p, dir, res);
+    await fermer(tab); await tab.ev(`window.__g.bus.emit('sayClose')`); await tab.ev(`window.__g.bus.emit('open', ${JSON.stringify(p)})`).catch(() => {}); await auditer(tab, T, 'Panneau ' + p, dir, res);
   }
   // 2) chaque bouton visible du jeu qui ouvre un panneau, puis les onglets de ce panneau (jamais un bouton qui agit : DANGER)
   await fermer(tab); await sleep(300);

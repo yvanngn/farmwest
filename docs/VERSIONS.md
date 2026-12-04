@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.32** — 2026-12-04 17:49
 - **0.6.31** — 2026-12-04 17:20
 - **0.6.30** — 2026-12-04 16:34
 - **0.6.29** — 2026-12-04 15:14 — Équilibrage : énergie 120 au niveau 5, plats, carrière, poulailler 1 500 $, poules, tisseur, sac en toile
