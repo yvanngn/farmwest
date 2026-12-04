@@ -29,7 +29,11 @@ test('couper puis remonter le curseur réactive le son', () => {
 });
 
 test('une musique par ambiance', () => {
-  assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0 }), 'day');
+  assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0 }), 'printemps');   // 04/12 (I7) : un thème par saison
+  assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 1 }), 'ete'); assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 2 }), 'automne');
+  assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0, scene: 'dedale' }), 'mine'); assert.equal(pickTrack({ minute: 1300, weather: 'sun', season: 0, scene: 'bar' }), 'saloon');
+  assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0, scene: 'shop_bank' }), 'ville'); assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0, scene: 'port' }), 'mer');
+  assert.equal(pickAmbience({ minute: 600, weather: 'sun', season: 0, scene: 'montagne' }), 'vent'); assert.equal(pickAmbience({ minute: 600, weather: 'sun', season: 0, scene: 'plage' }), 'mer');
   assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 3 }), 'winter');
   assert.equal(pickTrack({ minute: 1300, weather: 'sun', season: 0 }), 'night');
   assert.equal(pickTrack({ minute: 600, weather: 'storm', season: 1 }), 'rain');
@@ -47,5 +51,5 @@ test('les actions émettent leurs bruitages', () => {
 test('écran titre : musique dédiée, pas d’ambiance', () => {
   assert.equal(pickTrack({ minute: 1300, weather: 'rain', season: 0 }, 'title'), 'title');
   assert.equal(pickAmbience({ minute: 1300, weather: 'rain', season: 0 }, 'title'), null);
-  assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0 }, null), 'day');
+  assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0 }, null), 'printemps');
 });

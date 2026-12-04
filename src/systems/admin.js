@@ -39,6 +39,21 @@ export const CHEATS = {
   morning: g => { g.S.minute = 480; return '🌅 8 h'; },
   evening: g => { g.S.minute = 1200; return '🌙 20 h'; }
 };
+// 04/12 (chantier 5, I10) : « partie rapide » pour tester la fin du jeu : sauter au jour N avec tout débloqué (niveau 10,
+// tous les outils, argent, bois et pierres, passages de la forêt ouverts, cabane et grange retapées). La partie d'avant est
+// mise de côté par l'interface (⚙ → Version de secours) : on la retrouve d'un toucher.
+export function partieRapide(g, jour = 60) {
+  if (!ADMIN.on || !isTester(g.S)) return null;
+  const S = g.S, j = Math.max(1, Math.min(480, jour | 0));
+  S.year = 1 + Math.floor((j - 1) / 120); S.season = Math.floor(((j - 1) % 120) / 30); S.day = 1 + ((j - 1) % 30); S.minute = 480;
+  S.pxp = LEVELS[Math.min(MAX_LEVEL, LEVEL_CAP)]; S.money = (S.money || 0) + 20000;
+  S.tools = { ...(S.tools || {}) }; for (const t of ['axe', 'pick', 'shovel', 'sickle', 'hammer', 'knife', 'rod', 'sword']) S.tools[t] = Math.max(1, S.tools[t] || 0);
+  S.inv = { ...(S.inv || {}) }; S.inv.wood = (S.inv.wood || 0) + 999; S.inv.stone = (S.inv.stone || 0) + 999;
+  S.flags = { ...(S.flags || {}), foretTree: true, gforetTree: true };
+  S.repair = { ...(S.repair || {}) }; for (const b of ['house', 'grange']) S.repair[b] = { wood: 9999, stone: 9999 };   // (réparés : isRepaired)
+  S.energy = S.maxE = Math.max(S.maxE || 100, 120); S.hp = S.maxHp;
+  g.bus.emit('inv'); return `⏩ Jour ${j}, niveau ${Math.min(MAX_LEVEL, LEVEL_CAP)}, tout débloqué`;
+}
 export function cheat(g, id) { if (!ADMIN.on || !isTester(g.S) || !CHEATS[id]) return null; return CHEATS[id](g); }
 export function teleport(g, scene, enter) {
   if (!ADMIN.on || !isTester(g.S) || !SCENES[scene]) return false;

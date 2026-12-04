@@ -4,7 +4,7 @@ import { suzieAtStand, suzieWalking, SUZIE_STAND } from './etal.js';
 import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
-import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES } from '../world/scenes.js';
+import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES } from '../world/scenes.js';
 import { ROUTINES, SALOON_SEATS } from '../data/routines.js';
 import { TASTES_PLUS, BIRTHDAY_MULT, BIRTHDAY } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
@@ -202,8 +202,13 @@ export function routineSpot(n, k) {
   if (k === 'maison') return n.home ? { scene: n.home, ...(n.inside || { x: 3.5, y: 4.6 }) } : { scene: 'none' };
   if (k === 'travail') return n.worker ? { scene: n.worker.scene, ...n.worker.at } : n.day ? { scene: n.outScene || n.dayScene || 'town', ...n.day } : { scene: 'none' };
   if (k === 'balade') { const w = (n.walks || [])[0]; return w ? { scene: w.scene, ...w.at } : routineSpot(n, 'place'); }
-  if (k === 'place') return LEISURE_SAT[h % LEISURE_SAT.length];
-  if (k === 'dimanche') return LEISURE_SUN[h % LEISURE_SUN.length];
+  // 04/12 (I9, tools/routines.mjs) : deux habitants tiraient parfois le même point de balade (l'un dans l'autre) : petit décalage selon le nom
+  const ix = Math.max(0, Object.keys(ROUTINES).indexOf(n.id));   // (un rang par habitant : jamais le même décalage)
+  const ecart = p => { const C = [[0, 0], [1, 0], [-1, 0], [0, 1], [2, 0], [-2, 0], [1, 1], [-1, 1], [0, -1], [2, 1], [-2, 1], [1, -1], [-1, -1]];
+    const ok = ([a, b]) => { const t = tileAt(p.scene, Math.floor(p.x + a), Math.floor(p.y + b)); return t != null && !SOLID_TILES.includes(t); };
+    const libres = C.filter(ok); const [a, b] = libres.length ? libres[ix % libres.length] : [0, 0]; return { ...p, x: p.x + a, y: p.y + b }; };
+  if (k === 'place') return ecart(LEISURE_SAT[h % LEISURE_SAT.length]);
+  if (k === 'dimanche') return ecart(LEISURE_SUN[h % LEISURE_SUN.length]);
   if (k === 'mairie') return { scene: 'town', x: TOWN_B.W.x + 2.5, y: TOWN_B.W.y + TOWN_B.W.h + .7 };   // 02/12 : devant la porte de la mairie
   if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length] }; }
   return { scene: 'none' };

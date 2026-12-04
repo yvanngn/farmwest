@@ -69,3 +69,46 @@ create table if not exists ferme_texts (
   by_name text,
   at  timestamptz not null default now()
 );
+-- 04/12 (chantier 5) : rapports des joueurs pour l'administrateur (mode god → 📊 Tableau de bord)
+create table if not exists ferme_bugs (                   -- « 🐞 Signaler un bug » : texte du joueur, capture, position, état
+  id         bigserial primary key,
+  player_id  uuid references ferme_players_acc(id) on delete set null,
+  name       text not null default '',
+  version    text,
+  texte      text not null default '',
+  info       jsonb not null default '{}'::jsonb,           -- zone, position, jour, niveau, dernières erreurs…
+  capture    text,                                       -- image JPEG réduite (data URL)
+  fait       boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create table if not exists ferme_erreurs (                -- erreurs des téléphones, regroupées par empreinte (message + endroit)
+  empreinte  text primary key,
+  msg        text not null,
+  ou         text,
+  version    text,
+  nb         int not null default 1,
+  joueurs    int not null default 1,
+  premier_at timestamptz not null default now(),
+  dernier_at timestamptz not null default now()
+);
+create table if not exists ferme_stats_jour (             -- statistiques ANONYMES : un résumé par journée de jeu (pas de nom, pas d'identifiant)
+  id         bigserial primary key,
+  anon       text not null,                              -- empreinte salée du joueur : relie ses journées entre elles, sans dire qui il est
+  version    text,
+  jour       int,
+  info       jsonb not null default '{}'::jsonb,           -- niveau, minutes par activité, étapes de quêtes, zone
+  created_at timestamptz not null default now()
+);
+create index if not exists ferme_stats_jour_anon_idx on ferme_stats_jour(anon, jour);
+-- 04/12 (chantier 5, lot I5, choix de l'utilisateur : 5 versions) : historique des sauvegardes, une par journée de jeu,
+-- les 5 dernières journées gardées par joueur et par partie ; on peut revenir à l'une d'elles.
+create table if not exists ferme_saves_hist (
+  id        bigserial primary key,
+  game_id   uuid not null references ferme_games(id) on delete cascade,
+  player_id uuid not null references ferme_players_acc(id) on delete cascade,
+  jour      int not null,
+  data      jsonb not null,
+  version   text,
+  saved_at  timestamptz not null default now(),
+  unique (game_id, player_id, jour)
+);

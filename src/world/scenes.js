@@ -493,13 +493,14 @@ const fillRoute = () => { FOREST_ROUTE.clear(); for (const t of ['29,9', '27,0',
 fillRoute();
 // Lot 11 : à chaque saison, un nouveau labyrinthe tiré au hasard (graine = année et saison : le même pour tous les joueurs
 // d'une partie). Toujours un chemin vers la caverne, la trouée et le coffre (labyrinthe « parfait » + vérification).
-export const forestSeed = (year, season) => 8086 + (year || 1) * 7919 + (season || 0) * 104729;
+export const forestSeed = (year, season, semaine = 0) => 8086 + (year || 1) * 7919 + (season || 0) * 104729 + (semaine || 0) * 15485863;   // 04/12 (chantier 5, I8, choix de l'utilisateur) : un nouveau labyrinthe chaque SEMAINE
 export let forestKey = '1-0';
-export function setForestSeason(year, season) {
-  const key = (year || 1) + '-' + (season || 0);
+export const semaineDe = day => Math.floor(((day || 1) - 1) / 7);   // semaines 0 à 4 d'une saison de 30 jours (la 5e = jours 29-30)
+export function setForestSeason(year, season, semaine = 0) {
+  const key = (year || 1) + '-' + (season || 0) + (semaine ? '-' + semaine : '');
   if (key === forestKey) return false;
   for (let k = 0; k < 20; k++) {   // (par sécurité : on retire une graine si un chemin manquait)
-    LAYOUTS.foret = forestLayout(forestSeed(year, season) + k * 31);
+    LAYOUTS.foret = forestLayout(forestSeed(year, season, semaine) + k * 31);
     Object.assign(FOREST_CHEST, farthest()); fillRoute();
     if (forestPath('0,9', '29,9') && forestPath('0,9', '27,0') && FOREST_CHEST.x > 0) break;
   }
@@ -510,13 +511,30 @@ setForestSeason(1, 0);
 // et les cailloux de la forêt (ils repoussent dans le nouveau labyrinthe, jamais sur le chemin).
 export function syncForest(S) {
   if (!S) return;
-  setForestSeason(S.year, S.season);
+  setForestSeason(S.year, S.season, semaineDe(S.day));
   const F = S.foret || (S.foret = { day: null, shrooms: {} });
   if (F.layout === forestKey) return;
   const first = F.layout === undefined && !F.cut && !F.hits;
   F.layout = forestKey; F.cut = {}; F.hits = {}; F.shrooms = {}; F.day = null;
   if (S.nature && S.nature.foret && !first) delete S.nature.foret;
   if (S.scene === 'foret') { const t = (LAYOUTS.foret[Math.floor(S.y)] || '')[Math.floor(S.x)]; if (t !== '.' && t !== 'D') { S.x = 1.6; S.y = 9.6; } }   // jamais coincé dans un mur
+}
+// 04/12 (I8) : carrière à la saison, dédale profond à la semaine (graines = date : les mêmes pour tous les joueurs d'une partie).
+// Au changement, on oublie les cailloux, filons et arbres de l'ancien tracé (ils repoussent dans le nouveau), et on remet le
+// joueur à l'entrée s'il se trouvait dans la zone.
+export const zoneKeys = { carriere: '1-0', dedale: '1-0-0' };
+export function syncZones(S) {
+  if (!S) return false;
+  const kc = (S.year || 1) + '-' + (S.season || 0), kd = kc + '-' + semaineDe(S.day); let changed = false;
+  if (zoneKeys.carriere !== kc) { LAYOUTS.carriere = genCarriere(20111 + ((S.year || 1) - 1) * 4 * 7919 + (S.season || 0) * 7919); zoneKeys.carriere = kc; changed = true; }
+  if (zoneKeys.dedale !== kd) { LAYOUTS.dedale = genDedale(30217 + (((S.year || 1) - 1) * 20 + (S.season || 0) * 5 + semaineDe(S.day)) * 104729); zoneKeys.dedale = kd; changed = true; }
+  const Z = S.zones || (S.zones = {});
+  for (const sc of ['carriere', 'dedale']) if (Z[sc] !== zoneKeys[sc]) {
+    const first = Z[sc] === undefined; Z[sc] = zoneKeys[sc];
+    if (!first) { if (S.nature) delete S.nature[sc]; if (sc === 'dedale' && S.dedale) S.dedale.trees = {}; }
+    if (!first && S.scene === sc) { const d = (SCENES[sc].doors || [])[0]; if (d && d.spawn) { /* l'entrée de la zone */ } const t = (LAYOUTS[sc][Math.floor(S.y)] || '')[Math.floor(S.x)]; if (t !== '.' && t !== 'D') { if (sc === 'carriere') { S.x = QUARRY_DOOR_S + .5; S.y = QUARRY_H - 2.2; } else { S.x = DEDALE_LADDER.x + .5; S.y = DEDALE_LADDER.y + 1.6; } } }
+  }
+  return changed;
 }
 // ---------- Farmwest, lot 2 : nouvelles zones (d'après docs/carte-region-farmwest.jpg) ----------
 // s terre ocre, g herbe, . chemin, D sortie, T arbre, F fontaine, P panneau, f clôture, H maison du ranch, B grange du ranch,
@@ -564,9 +582,12 @@ export const QUARRY_DOOR_S = qx(4), QUARRY_DOOR_W = qy(4);          // milieu de
 export const BIG_ROCK = { x: 24, y: 19, w: 4, h: 3 }; // l'énorme rocher, au centre de la place
 export const QUARRY_RICH = [[0, 0, 2, 2], [7, 0, 3, 2], [0, 6, 2, 2], [8, 6, 2, 2]].map(([i, j, w, h]) => ({ x0: 2 + i * QUARRY_CELL, y0: 2 + j * QUARRY_CELL, x1: 2 + (i + w) * QUARRY_CELL - 3, y1: 2 + (j + h) * QUARRY_CELL - 3 }));
 export const QUARRY_ROUTE = new Set();
-LAYOUTS.carriere = (() => {
+// 04/12 (chantier 5, I8, choix de l'utilisateur) : la carrière change à chaque SAISON (graine 20111 = la carrière d'avant,
+// au printemps de l'an 1). Dédale « parfait » : toujours un chemin de l'entrée à la place du rocher (vérifié par un test).
+export function genCarriere(graine = 20111) {
+  QUARRY_ROUTE.clear();
   const W = QUARRY_W, H = QUARRY_H, C = QUARRY_CELL, m = grid(W, H, '^');
-  let seed = 20111;   const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let seed = graine;   const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const open = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y][x] = '.'; };
   const cell = (i, j) => open(qx(i) - 1, qy(j) - 1, qx(i) + 1, qy(j) + 1);
   const route = (x0, y0, x1, y1) => { for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) QUARRY_ROUTE.add(x + ',' + y); };
@@ -597,8 +618,9 @@ LAYOUTS.carriere = (() => {
     const ways = [[x + 2, y], [x - 2, y], [x, y + 2], [x, y - 2]].filter(([a, b]) => m[b] && m[b][a] === '.').length;
     if (ways === 1 && !QUARRY_RICH.some(R => x >= R.x0 && x <= R.x1 && y >= R.y0 && y <= R.y1)) m[y][x] = 'o';
   }
-  return m.map(r => r.join(''));
-})();
+  return chamfer(m.map(r => r.join('')), '^', '.', 911 + graine - 20111);
+}
+LAYOUTS.carriere = genCarriere();
 // 29/11 (demande de l'utilisateur) : la VRAIE carrière, au nord de la ferme principale (seul chemin : la porte nord de la ferme).
 // 29/11 (2e version) : on arrive par un petit chemin (arbres, cailloux, arrêt de la diligence) jusqu'au bord de la fosse ; de là,
 // une route ROUNDE (pas d'angles droits) descend en tournant autour de la fosse jusqu'à un grand fond rond plein de cailloux et
@@ -627,9 +649,11 @@ const dx_ = i => 2 + i * 5 + 1, dy_ = j => 2 + j * 5 + 1;
 export const DEDALE_LADDER = { x: dx_(5) + 3, y: dy_(4) + 3 };
 export const DEDALE_ROUTE = new Set();
 export const DEDALE_RICH = [[0, 0, 2, 2], [9, 0, 3, 2], [0, 7, 3, 3], [9, 7, 3, 3], [5, 0, 2, 1]].map(([i, j, w, h]) => ({ x0: 2 + i * 5, y0: 2 + j * 5, x1: 2 + (i + w) * 5 - 3, y1: 2 + (j + h) * 5 - 3 }));
-LAYOUTS.dedale = (() => {
+// 04/12 (I8) : le dédale profond change chaque SEMAINE (graine 30217 = celui d'avant). Toujours relié à l'échelle (dédale parfait).
+export function genDedale(graine = 30217) {
+  DEDALE_ROUTE.clear();
   const W = DEDALE_W, H = DEDALE_H, m = grid(W, H, '^');
-  let seed = 30217; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  let seed = graine; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const open = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y][x] = '.'; };
   const route = (x0, y0, x1, y1) => { for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) DEDALE_ROUTE.add(x + ',' + y); };
   const link = (i, j, k, l) => { open(Math.min(dx_(i), dx_(k)) - 1, Math.min(dy_(j), dy_(l)) - 1, Math.max(dx_(i), dx_(k)) + 1, Math.max(dy_(j), dy_(l)) + 1); route(dx_(i), dy_(j), dx_(k), dy_(l)); };
@@ -648,8 +672,9 @@ LAYOUTS.dedale = (() => {
   for (const R of DEDALE_RICH) open(R.x0, R.y0, R.x1, R.y1);
   open(dx_(5) - 1, dy_(4) - 1, dx_(6) + 1, dy_(5) + 1);   // la salle de l'échelle, au centre
   m[DEDALE_LADDER.y][DEDALE_LADDER.x] = 'D';
-  return m.map(r => r.join(''));
-})();
+  return chamfer(m.map(r => r.join('')), '^', '.', 913 + graine - 30217);
+}
+LAYOUTS.dedale = genDedale();
 LAYOUTS.rondpoint = (() => {
   const W = 26, H = 18, m = grid(W, H, 's');
   for (let y = 0; y < H; y++) { m[y][12] = '.'; m[y][13] = '.'; } for (let x = 0; x < W; x++) { m[8][x] = '.'; m[9][x] = '.'; }
@@ -1004,8 +1029,7 @@ export function widenRoads(sc) {
   LAYOUTS[sc] = L.map(r => r.join(''));
 }
 for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && !WIDE_SKIP.has(sc)) widenRoads(sc);
-LAYOUTS.carriere = chamfer(LAYOUTS.carriere, '^', '.', 911);   // 27/11 (lot 9, [23]) : virages arrondis
-LAYOUTS.dedale = chamfer(LAYOUTS.dedale, '^', '.', 913);
+// (27/11, lot 9 : virages arrondis de la carrière et du dédale : faits dans genCarriere / genDedale)
 
 // ---------------------------------------------------------------------------------------------------------------
 // 27/11 (lot 9 du patch 0.3.0, [25]) : la grande forêt, au nord de la première salle de la forêt (derrière un gros arbre).

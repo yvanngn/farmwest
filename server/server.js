@@ -14,7 +14,7 @@ import { createDb, GameError } from './db.js';
 import { suivreTextesCommuns } from './textesCommuns.js';
 
 const PORT = +(process.env.PORT || 3000), HOST = process.env.HOST || '127.0.0.1';
-const OPEN_FN = new Set(['profiles_pins', 'hello', 'ping', 'texts_get', 'prix_get', 'profiles_list', 'profile_create', 'profile_open', 'profile_delete', 'login']);   // 28/11 : possibles avant d'être identifié
+const OPEN_FN = new Set(['bug_report', 'err_report', 'admin_stats', 'bug_fait', 'profiles_pins', 'hello', 'ping', 'texts_get', 'prix_get', 'profiles_list', 'profile_create', 'profile_open', 'profile_delete', 'login']);   // 28/11 : possibles avant d'être identifié
 const nk = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const BC_EVENTS = new Set(['drop', 'pos', 'battle', 'battleJoin', 'battleAct', 'rock', 'stair', 'emote', 'chat', 'duel', 'farm', 'farmEdit', 'arcade']);   // 25/11 : 'farm' = l'état de la ferme d'un joueur, pour ceux qui la visitent   // 25/11 : émojis et chat   // évènements relayés entre joueurs
 
@@ -54,6 +54,14 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
   const FN = {
     hello: async (ws, a) => { ws.uid = await db.hello(a.name); return { uid: ws.uid }; },   // 25/11 : par le nom du joueur
     ping: () => true,
+    // 04/12 (chantier 5) : rapports des joueurs. Possibles avant la connexion (une erreur peut arriver au chargement) ;
+    // limités par connexion (pas d'inondation de la base). Le tableau de bord est réservé au mode god.
+    bug_report: (ws, a) => { if ((ws.nbBugs = (ws.nbBugs || 0) + 1) > 5) throw new GameError('Merci, assez de rapports pour cette fois'); return db.bugReport(ws.uid, a || {}); },
+    err_report: (ws, a) => { if ((ws.nbErr = (ws.nbErr || 0) + 1) > 30) return false; return db.errReport(ws.uid, a && a.list); },
+    stats_jour: (ws, a) => { if ((ws.nbStats = (ws.nbStats || 0) + 1) > 200) return false; return db.statsJour(ws.uid, a || {}); },
+    admin_stats: async (ws, a) => { if (nk(a && a.magic) !== 'yvan') throw new GameError('Réservé au mode god'); const r = await db.adminStats();
+      r.enLigne = [...wss.clients].filter(c => c.uid).length; r.salons = [...rooms.entries()].map(([id, set]) => ({ id: id.slice(0, 8), joueurs: set.size })); return r; },
+    bug_fait: (ws, a) => { if (nk(a && a.magic) !== 'yvan') throw new GameError('Réservé au mode god'); return db.bugFait(a.id); },
     // 28/11 : « Qui joue ? » : liste des profils, création, ouverture
     profiles_pins: async (ws, a) => { if (nk(a && a.magic) !== 'yvan') throw new GameError('Réservé au mode god'); return db.profilesPins(); },   // 29/11 : retrouver un code PIN oublié
     profiles_list: async (ws, a) => { return db.profilesList(); },
@@ -73,6 +81,8 @@ export function createServer({ db, port = PORT, host = HOST, log = console.log }
     delete_game: (ws, a) => db.deleteGame(ws.uid, a),
     save_read: (ws, a) => db.saveRead(ws.uid, a),
     save_write: (ws, a) => db.saveWrite(ws.uid, a),
+    save_hist: (ws, a) => db.saveHist(ws.uid, a),   // 04/12 (I5) : les 5 dernières journées
+    save_hist_read: (ws, a) => db.saveHistRead(ws.uid, a),
     market_list: () => db.marketList(),
     market_mine: ws => db.marketMine(ws.uid),
     market_sell: (ws, a) => db.marketSell(ws.uid, a),

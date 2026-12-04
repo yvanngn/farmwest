@@ -209,7 +209,7 @@ import { PICKUPS, isBroken } from '../systems/grange.js';
 import { applyCave, caveKey } from '../systems/cave.js';
 import { buildWild, drawBigCave, drawMob, drawZRock, drawShroom, drawForestTree, drawCritter, drawTroll } from './wild.js';
 import { MUSHROOMS } from '../data/items.js';
-import { LAYOUTS, FOREST_CHEST, syncForest, forestKey } from '../world/scenes.js';
+import { LAYOUTS, FOREST_CHEST, syncForest, forestKey, syncZones, zoneKeys } from '../world/scenes.js';
 import { toolIcon, drawToolPix, heroSheetName } from './sprites.js';
 import { zoneTrees } from '../world/zonetrees.js';
 import { MOUND_ZONES } from '../systems/mounds.js';
@@ -315,7 +315,7 @@ const GRANGE_LIGHTS = [[2, 1], [7, 1], [12, 1], [17, 5], [12, 7]].map(([x, y]) =
 
 export function createRenderer(cv, g) {
   const ctx = cv.getContext('2d');
-  let scale = 3, dpr = 1, cache = null, cacheSeason = -1, cacheScene = '', cacheForest = '';
+  let scale = 3, dpr = 1, cache = null, cacheSeason = -1, cacheScene = '', cacheForest = '', cacheZone = '';
   const interiors = {};
   let farm = null, farmSeason = -1;
   const gpuCopy = src => { const k = document.createElement('canvas'); k.width = src.width; k.height = src.height; k.getContext('2d').drawImage(src, 0, 0); return k; };
@@ -449,12 +449,13 @@ let swing = null;
     if (/^maison/.test(scene)) applyHome(S);   // 27/11 (lot 8) : plan de la maison (aussi au chargement d'une partie)
     if ((scene === 'house' || /^maison/.test(scene)) && cacheScene === scene && cache !== interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S) + (LAYOUTS[scene] ? LAYOUTS[scene][0].length : '')]) cacheScene = ''; // établi réparé
     if (scene === 'foret') syncForest(S);
+    if (scene === 'carriere' || scene === 'dedale') syncZones(S);   // 04/12 (I8)
     if (scene === 'town' && cacheScene === 'town' && cache !== interiors['town' + S.season + !!(S.veto && S.veto.built)]) cacheScene = '';   // 25/11 : cabinet vétérinaire bâti
     if (scene === 'musee_int' && cacheScene === 'musee_int' && cache !== interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)]) cacheScene = '';   // niveau 8 : nouvel objet en vitrine
-    if (cacheSeason !== S.season || cacheScene !== scene || (scene === 'foret' && cacheForest !== forestKey)) {   // lot 11 : nouveau labyrinthe
-      cacheForest = forestKey;
+    if (cacheSeason !== S.season || cacheScene !== scene || (scene === 'foret' && cacheForest !== forestKey) || ((scene === 'carriere' || scene === 'dedale') && cacheZone !== zoneKeys[scene])) {   // lot 11 : nouveau labyrinthe
+      cacheForest = forestKey; cacheZone = zoneKeys[scene];
       SIGN_SINK.list = [];
-      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale' || scene === 'carriere_haut') ? (interiors[scene + S.season] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || scene === 'voyage' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S) + (LAYOUTS[scene] ? LAYOUTS[scene][0].length : '')] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
+      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale' || scene === 'carriere_haut') ? (interiors[scene + S.season + (zoneKeys[scene] || '')] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || scene === 'voyage' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S) + (LAYOUTS[scene] ? LAYOUTS[scene][0].length : '')] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
       if (!cache.__signs) cache.__signs = SIGN_SINK.list; SIGN_SINK.list = null;   // enseignes de ce décor
       if (cacheSeason !== S.season) initWeather();
       cacheSeason = S.season; cacheScene = scene;

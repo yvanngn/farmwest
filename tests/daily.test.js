@@ -8,7 +8,7 @@ test('lot 3 : quête du jour dès le 2e jour, simple au début, une par jour', (
   assert.equal(dailyQuest(g), null, 'rien le 1er jour');
   S.day = 2; const q = dailyQuest(g);
   assert.equal(q.item, 'wood'); assert.equal(q.qty, 10);
-  assert.equal(deliverDaily(g), true); assert.equal(S.money, 60); assert.equal(S.inv.wood, 2);
+  assert.equal(deliverDaily(g), true); assert.equal(S.money, 50);   // 04/12 : récompenses du panneau × 0,8 assert.equal(S.inv.wood, 2);
   assert.equal(deliverDaily(g), false, 'une seule fois par jour');
   S.day = 3; assert.equal(dailyQuest(g).done, false, 'nouvelle quête le lendemain');
 });

@@ -20,6 +20,24 @@ const TRACKS = {
   // 22/11 : la fête d'accueil — air de bluegrass enlevé (banjo pincé au galop, guitare, caisse)
   fete: { bpm: 138, steps: 32, roots: [0, 5, 7, 0], inst: 'twang', gallop: true,
     mel: [12, 14, 16, null, 19, null, 16, 14, 12, null, 16, null, 19, 21, 19, null, 17, null, 21, null, 19, 17, 16, 14, 12, 14, 16, 19, 12, null, null, null] },
+  // 04/12 (chantier 5, I7, choix de l'utilisateur : « on complète, style western et harmonica ») : un thème par saison et par
+  // grand lieu, tous synthétisés (aucun fichier). Saisons : printemps, été, automne (l'hiver garde son thème).
+  printemps: { bpm: 104, steps: 32, roots: [0, 5, 0, 7], inst: 'harmonica', gallop: true,
+    mel: [12, null, 14, 16, 19, null, 16, null, 14, 12, null, 14, 16, null, null, null, 19, null, 21, 19, 16, null, 14, null, 12, null, 14, null, 12, null, null, null] },
+  ete: { bpm: 122, steps: 32, roots: [0, -2, 0, 5], inst: 'twang', gallop: true,
+    mel: [12, null, 12, 15, 17, null, 19, null, 22, 19, 17, null, 15, null, 12, null, 10, null, 12, null, 15, 17, 15, null, 12, null, null, 10, 12, null, null, null] },
+  automne: { bpm: 88, steps: 32, roots: [0, -2, 5, -5], inst: 'harmonica',
+    mel: [19, null, null, 17, 16, null, 14, null, 12, null, null, null, 10, null, 12, null, 14, null, 16, null, 14, 12, null, 10, 12, null, null, null, null, null, null, null] },
+  ville: { bpm: 100, steps: 32, roots: [0, 5, 7, 0], inst: 'harmonica', gallop: true,
+    mel: [16, null, 19, null, 21, 19, 16, null, 14, null, 16, 14, 12, null, null, null, 12, 14, 16, null, 19, null, 21, null, 24, null, 21, 19, 16, null, null, null] },
+  saloon: { bpm: 126, steps: 32, roots: [0, 5, 7, 5], inst: 'epiano', gallop: true,   // piano de saloon un peu bancal
+    mel: [24, 23, 24, null, 19, null, 16, null, 17, 16, 17, null, 21, null, 19, null, 24, null, 26, 24, 22, null, 19, null, 17, 19, 21, null, 24, null, null, null] },
+  mine: { bpm: 70, steps: 32, roots: [-3, -5, -3, 0], inst: 'harmonica', minor: true,   // carrière, dédale, caverne : sourd et lent
+    mel: [9, null, null, null, 12, null, 10, null, 9, null, null, null, 5, null, null, null, 9, null, 12, null, 14, null, 12, 10, 9, null, null, null, null, null, null, null] },
+  foret: { bpm: 78, steps: 32, roots: [0, -3, 5, -2], inst: 'twang', minor: true,
+    mel: [12, null, 15, null, 17, null, null, 15, 12, null, null, null, 10, null, 12, null, 15, null, 17, null, 19, null, 17, 15, 12, null, null, null, null, null, null, null] },
+  mer: { bpm: 84, steps: 32, roots: [0, 5, -2, 5], inst: 'twang',   // plage et port : nonchalant
+    mel: [16, null, null, 14, 12, null, null, null, 9, null, 12, null, 14, null, null, null, 16, null, 19, null, 16, null, 14, null, 12, null, null, null, null, null, null, null] },
   rain: { bpm: 74, steps: 32, roots: [2, 7, 0, -3], inst: 'epiano', minor: true,
     mel: [null, null, 17, null, 16, null, 14, null, 12, null, null, null, null, null, null, null, null, null, 19, null, 17, null, 16, null, 14, null, null, null, null, null, null, null] }
 };
@@ -162,12 +180,18 @@ export function createAudio(g, storage) {
     if (name === ambience) return;
     ambience = name;
     if (rainNode) { const n = rainNode; n.g.gain.setTargetAtTime(0.0001, ac.currentTime, 0.6); setTimeout(() => n.src.stop(), 3000); rainNode = null; }
-    if (name === 'rain') {
+    // 04/12 (I7) : ambiances en bruit filtré : pluie, vent (souffle qui monte et descend), rivière (clapotis aigu),
+    // mer (houle lente), saloon (brouhaha sourd). Une seule à la fois, en fondu.
+    const AMB = { rain: ['lowpass', 1400, g.S.weather === 'storm' ? 0.22 : 0.13, 0], vent: ['bandpass', 500, 0.09, 0.07], riviere: ['bandpass', 2600, 0.05, 0.9],
+      mer: ['lowpass', 700, 0.12, 0.09], saloon: ['bandpass', 380, 0.06, 0.6] };
+    const A = AMB[name];
+    if (A) {
       const src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
-      const gn = ac.createGain(); gn.gain.value = 0.0001; gn.gain.setTargetAtTime(g.S.weather === 'storm' ? 0.22 : 0.13, ac.currentTime, 0.8);
+      const lp = ac.createBiquadFilter(); lp.type = A[0]; lp.frequency.value = A[1]; if (A[0] === 'bandpass') lp.Q.value = 0.8;
+      const gn = ac.createGain(); gn.gain.value = 0.0001; gn.gain.setTargetAtTime(A[2], ac.currentTime, 0.8);
       src.connect(lp); lp.connect(gn); gn.connect(sfxBus); src.start();
-      rainNode = { src, g: gn };
+      let lfo = null; if (A[3]) { lfo = ac.createOscillator(); const lg = ac.createGain(); lfo.frequency.value = A[3]; lg.gain.value = A[2] * 0.6; lfo.connect(lg); lg.connect(gn.gain); lfo.start(); }   // le vent souffle, la mer respire
+      rainNode = { src: { stop: () => { src.stop(); if (lfo) lfo.stop(); } }, g: gn };
     }
   }
   function cricket() {

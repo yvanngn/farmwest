@@ -34,6 +34,7 @@ function setAutoTools(g, v) { try { localStorage.setItem(AUTO_KEY, v ? '1' : '0'
 function setEco(v) { try { localStorage.setItem(ECO_KEY, v ? '1' : '0'); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 function setZoom(v) { try { localStorage.setItem(ZOOM_KEY, v); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 import { versionLabel } from '../version.js';
+import { getStatsAnon, setStatsAnon } from '../net/rapports.js';   // 04/12 (chantier 5)
 import { TAILLES_TEXTE, getTexte, setTexte, getVib, setVib, getAnimReduites, setAnimReduites } from './confort.js';   // 04/12 (chantier 4, U4)
 import { localKey } from '../net/save.js';
 export function createSettingsPanel(audio, g) {
@@ -59,7 +60,12 @@ export function createSettingsPanel(audio, g) {
       <div class="ecran"><b>♿ Confort</b>
         <div class="row"><span>🔠 Taille du texte</span>${Object.entries(TAILLES_TEXTE).map(([k, v]) => `<button data-texte="${k}" class="${getTexte() === k ? 'on' : ''}">${v}</button>`).join('')}</div>
         <div class="row"><span>📳 Vibrations</span><button data-vib="1" class="${getVib() ? 'on' : ''}">Oui</button><button data-vib="0" class="${getVib() ? '' : 'on'}">Non</button></div>
-        <div class="row"><span>🎞️ Animations réduites</span><button data-anim="1" class="${getAnimReduites() ? 'on' : ''}">Oui</button><button data-anim="0" class="${getAnimReduites() ? '' : 'on'}">Non</button></div></div>
+        <div class="row"><span>🎞️ Animations réduites</span><button data-anim="1" class="${getAnimReduites() ? 'on' : ''}">Oui</button><button data-anim="0" class="${getAnimReduites() ? '' : 'on'}">Non</button></div>
+        <div class="row"><span>📊 Statistiques anonymes (pour équilibrer le jeu)</span><button data-stan="1" class="${getStatsAnon() ? 'on' : ''}">Oui</button><button data-stan="0" class="${getStatsAnon() ? '' : 'on'}">Non</button></div></div>
+      ${g.inGame ? `<div class="ecran"><b>💾 Sauvegardes</b><small>Le serveur garde les 5 dernières journées de ta partie : tu peux revenir à l’une d’elles (la version actuelle est mise de côté). Tu peux aussi exporter ta partie dans un fichier.</small>
+        <div class="row"><button data-hist="1">🕘 Anciennes versions</button><button data-export="1">📤 Exporter ma partie</button>${g.S.game && g.S.game.mode === 'multi' ? '' : '<label class="bouton" style="cursor:pointer">📥 Importer<input type="file" accept=".json,application/json" data-import="1" hidden></label>'}</div><div id="histList"></div></div>` : ''}
+      ${g.inGame ? `<div class="ecran"><b>🐞 Signaler un bug</b><small>Dis ce qui s’est passé : une capture de l’écran, l’endroit où tu es et l’état de la partie partent avec ton message.</small>
+        <textarea id="bugTxt" rows="3" maxlength="2000" style="width:100%;margin:6px 0" placeholder="Ce qui ne va pas…"></textarea><div class="row"><button data-bug="1" class="primaire">🐞 Envoyer</button><span id="bugMsg" class="info"></span></div></div>` : ''}
       ${(() => { try { return g.S.game && localStorage.getItem(localKey(g.S.game.id) + ':conflit') ? `<div class="ecran"><b>📥 Version de secours</b><div class="row"><span>Une autre version de ta partie a été mise de côté (jouée hors ligne ici et ailleurs).</span><button data-conflit="1">Récupérer</button></div></div>` : ''; } catch { return ''; } })()}
       <div class="ecran"><b>👤 Mon profil</b><div class="row"><span>Supprime ton profil, ses parties et sa ferme (confirmation par ton code PIN).</span><button data-delprof="1">🗑️ Supprimer mon profil</button></div></div>
       <div class="ecran"><b>🛠️ Mode god</b>
@@ -73,6 +79,11 @@ export function createSettingsPanel(audio, g) {
     row.querySelector('.pct').textContent = Math.round(s.vol * 100) + ' %';
     row.querySelector('button').textContent = s.on && s.vol > 0 ? c.on : c.off;
   });
+  // 04/12 (I5) : importer une partie exportée (solo seulement : à plusieurs, la partie appartient à tous)
+  body.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.import && e.target.files && e.target.files[0]; if (!f) return;
+    f.text().then(t => { const o = JSON.parse(t); if (!o || o.farmwest !== 1 || !o.S || typeof o.S !== 'object') throw new Error('fichier inconnu');
+      if (confirm('Charger cette partie (' + (o.S.name || '?') + ', ' + (o.at || '').slice(0, 10) + ') ? La partie actuelle sera mise de côté.')) g.bus.emit('chargerPartie', o.S); })
+      .catch(err => toast('⚠️ Import impossible : ' + (err.message || 'fichier illisible'))); });
   body.addEventListener('click', async e => {
     const d = e.target.dataset;
     if (d.orient) { setOrient(d.orient); audio.play('ui'); if (document.fullscreenElement) toast(await goFullscreen(d.orient)); render(); return; }
@@ -86,6 +97,16 @@ export function createSettingsPanel(audio, g) {
     if (d.texte) { setTexte(d.texte); audio.play('ui'); render(); return; }
     if (d.vib != null) { setVib(d.vib === '1'); audio.play('ui'); render(); return; }
     if (d.anim != null) { setAnimReduites(d.anim === '1'); audio.play('ui'); render(); return; }
+    if (d.hist) { const api = g.getApi && g.getApi(), L = body.querySelector('#histList'); if (!api || !g.S.game) { L.innerHTML = '<p class="info">Hors ligne : l’historique est sur le serveur.</p>'; return; }
+      L.innerHTML = '<p class="info">…</p>'; api.req('save_hist', { game: g.S.game.id }).then(H => { L.innerHTML = H.length ? H.map(h => `<div class="row"><span>Jour ${h.jour} · ${new Date(h.saved_at).toLocaleString('fr-FR')}</span><button data-histid="${h.id}">↩️ Revenir</button></div>`).join('') : '<p class="info">Pas encore d’historique.</p>'; }).catch(e => { L.innerHTML = '<p class="info">' + (e.message || 'erreur') + '</p>'; }); return; }
+    if (d.histid) { if (!confirm('Revenir à cette version ? La version actuelle sera mise de côté (⚙ → Version de secours).')) return;
+      g.getApi().req('save_hist_read', { game: g.S.game.id, id: +d.histid }).then(data => g.bus.emit('chargerPartie', data)).catch(e => toast('⚠️ ' + (e.message || 'erreur'))); return; }
+    if (d.export) { try { const blob = new Blob([JSON.stringify({ farmwest: 1, version: versionLabel(), at: new Date().toISOString(), S: g.S })], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'farmwest-' + String(g.S.name || 'partie').replace(/[^a-zA-Z0-9À-ÿ_-]+/g, '_') + '-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch { toast('⚠️ Export impossible'); } return; }
+    if (d.stan != null) { setStatsAnon(d.stan === '1'); audio.play('ui'); render(); return; }
+    if (d.bug) { const t = body.querySelector('#bugTxt'), m = body.querySelector('#bugMsg'); if (!t || !t.value.trim()) { m.textContent = 'Écris d’abord ce qui ne va pas.'; return; }
+      audio.play('ui'); m.textContent = 'Envoi…'; $('#ovSet').classList.remove('on'); g.bus.emit('close-menu');   // panneau fermé pendant la capture : on voit le jeu
+      setTimeout(() => (g.rapports ? g.rapports.bug(t.value) : Promise.reject(new Error('hors ligne'))).then(() => { t.value = ''; toast('🐞 Merci ! Le rapport est parti.'); }).catch(e => toast('🐞 Pas envoyé (' + (e.message || 'hors ligne') + ') : réessaie connecté.')), 150); return; }
     if (d.fs === '1') { toast(await goFullscreen()); render(); return; }
     if (d.fs === '0') { exitFullscreen(); setTimeout(render, 200); return; }
     if (d.conflit) { if (confirm('Récupérer l’autre version de ta partie ? La version actuelle sera mise de côté à sa place.')) { $('#ovSet').classList.remove('on'); g.bus.emit('restoreConflit'); } return; }

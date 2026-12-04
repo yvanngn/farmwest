@@ -22,6 +22,7 @@ import { levelMails } from './systems/mail.js';
 import { week1Tick, week1Rewards } from './systems/week1.js';
 import { rotatePlace, cancelPlace } from './systems/furniture.js';
 import { levelOf } from './systems/level.js';
+import { creerRapports } from './net/rapports.js';   // 04/12 (chantier 5)
 import { hasTool } from './systems/skills.js';
 autoLandscape();   // 20/11 : paysage automatique sur téléphone
 setupInstall();   // 24/11 : bouton « Installer Farmwest » (Android) et voile « paysage » en portrait
@@ -68,7 +69,7 @@ import { isBirthday } from './systems/social.js';
 import { autoPickup } from './systems/grange.js';
 import { pickTestSword } from './systems/wild.js';
 import { ensureNature, rainbowTick, pickFlower, digTreasure } from './systems/nature.js';
-import { doorAt } from './world/scenes.js';
+import { doorAt, syncForest, syncZones } from './world/scenes.js';   // 04/12 (I8) : syncForest, syncZones
 import { pickDrops, dropsAt, swapDrop, stackSize } from './systems/inventory.js';
 import { netDropsIn } from './systems/netdrops.js';
 import { updateWild } from './systems/wild.js';
@@ -162,18 +163,23 @@ journalHook(g);   // 19/11 : le journal note chaque activité
 const ERR_KEY = 'ferme_erreurs'; let errToastT = 0;
 function reportError(e, where) {
   const msg = String((e && (e.stack || e.message)) || e).slice(0, 400);
-  try { console.error('[Farmwest]', where, e); const L = JSON.parse(store && store.getItem(ERR_KEY) || '[]'); L.push({ t: Date.now(), where, v: versionLabel(), msg }); store && store.setItem(ERR_KEY, JSON.stringify(L.slice(-20))); } catch { /* rien */ }
+  try { console.error('[Farmwest]', where, e); const L = JSON.parse(store && store.getItem(ERR_KEY) || '[]'); L.push({ t: Date.now(), where, v: versionLabel(), msg }); store && store.setItem(ERR_KEY, JSON.stringify(L.slice(-20))); if (g.rapports) g.rapports.erreur(msg, where); } catch { /* rien */ }   // 04/12 : erreurs aussi remontées au serveur (g.rapports)
   const now = Date.now(); if (now - errToastT > 15000) { errToastT = now; try { toast('⚠️ Petit souci, le jeu continue. (Si ça bloque : ⚙ → ♻️ Recharger le jeu.)'); } catch { /* rien */ } }
 }
 addEventListener('error', e => reportError(e.error || e.message, 'page'));
 addEventListener('unhandledrejection', e => reportError(e.reason, 'promesse'));
 let started = false, net = { sb: null, uid: null }, mp = null, games = [], game = null, pending = null;
+
 const cv = $('#game');
 const renderer = createRenderer(cv, g);
 g.bus.on('lot', () => mp && mp.track());   // 25/11 : ferme choisie → annoncée aux autres joueurs
 preloadSheets();   // planches des personnages chargées dès l'écran titre
 preloadDecors().then(() => g.bus.emit('decors'));   // lot 32 : décors d'après les planches fournies (cactus, cailloux, filons, arbres, saloon, fontaine, diligence)
 let store = null; try { store = localStorage; } catch { /* stockage bloqué */ }
+// 04/12 (chantier 5) : erreurs, bugs signalés et statistiques anonymes envoyés au serveur (src/net/rapports.js)
+const rapports = creerRapports({ g, getApi: () => (net && net.sb) || null, store, version: versionLabel(), canvas: document.getElementById('game'), niveau: () => levelOf(g.S.pxp || 0) });
+g.rapports = rapports; g.getApi = () => (net && net.sb) || null;   // (tableau de bord du mode god)
+g.bus.on('newDay', () => { rapports.jourFini(); });
 resetLocal(store);   // 25/11 : tout le monde recommence sa partie (une fois)
 const audio = createAudio(g, store);
 const settingsPanel = createSettingsPanel(audio, g);
@@ -335,6 +341,14 @@ g.bus.on('restoreConflit', async () => {
   const cur = g.S; try { store.setItem(k, JSON.stringify({ from: 'actuelle', at: Date.now(), S: cur })); } catch { /* rien */ }
   g.S = migrate(b.S); g.S.rev = Math.max(cur.rev || 0, b.S.rev || 0); g.S.game = cur.game; await doSave(false); location.reload();
 });
+// 04/12 (chantier 5, I5) : revenir à une ancienne version (historique du serveur) ou charger une partie exportée.
+// La version actuelle va dans la copie de secours (« Version de secours » dans ⚙) : rien n'est perdu.
+g.bus.on('miseDeCote', () => { if (store && game) try { store.setItem(localKey(game.id) + ':conflit', JSON.stringify({ from: 'avant la partie rapide', at: Date.now(), S: JSON.parse(JSON.stringify(g.S)) })); } catch { /* rien */ } });   // 04/12 (I10)
+g.bus.on('chargerPartie', async data => {
+  if (!started || !data || typeof data !== 'object') return;
+  const cur = g.S; if (store && game) try { store.setItem(localKey(game.id) + ':conflit', JSON.stringify({ from: 'actuelle', at: Date.now(), S: cur })); } catch { /* rien */ }
+  g.S = migrate(data); g.S.rev = Math.max(cur.rev || 0, data.rev || 0) + 1; g.S.game = cur.game; g.S.farmLot = cur.farmLot; await doSave(false); location.reload();
+});
 async function deleteGame(gm) {   // lot 8 : solo ou à plusieurs (validation dans la fenêtre des parties)
   try { store && store.removeItem(localKey(gm.id)); } catch { /* rien */ }
   if (store) { removeFromIndex(store, gm.id); buryGame(store, gm.id); }   // retenue comme effacée : elle ne revient pas au rechargement
@@ -485,6 +499,7 @@ async function begin() {
     setTimeout(() => g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { g.S.intro.arrived = true; } }), 2600);
   }
   if (!g.S.xpQuests) seedQuestXp(g.S, QUESTS);   // lot 8 : ce qui est déjà fait ne rapporte pas d'XP d'un coup
+  syncForest(g.S); syncZones(g.S);   // 04/12 (I8) : tracés de la semaine et de la saison dès le chargement
   started = true; g.inGame = true; custom.close(); hud.show(); hotbar.show(); renderer.initWeather(); ensureOrders(g); levelMails(g, levelOf(g.S.pxp || 0));   /* 25/11 : parties déjà au niveau 3 */
   if (net.sb && net.uid) { playerMarket = createPlayerMarket(net.sb, net.uid, g); await upsertProfile(net.sb, net.uid, g.S); if (game && game.mode === 'multi') { g.uid = net.uid; const gid = game.id, api = net.sb; g.lotApi = { list: () => api.req('game_lots', { game: gid }), claim: lot => api.req('claim_lot', { game: gid, lot }) }; mp = createMultiplayer({ sb: net.sb, uid: net.uid, g, world: game.id }); mp.join(); } }
   doSave(false);
@@ -531,7 +546,7 @@ function frame(now) {
       if (g.battle) tickBattle(g, dt); }   // lot 30a : pendant un combat, seules les jauges avancent   // pendant un dialogue ou l'arrivée, on ne bouge pas
     else updatePlayer(g, dt, input.keys, (tx, ty) => act(g, tx, ty));
     boostTick(g, dt * 1000);   // 25/11 : le coca
-    statsTick(g, dt * 1000);   // 27/11 (lot 3) : temps de jeu, argent gagné et dépensé
+    statsTick(g, dt * 1000); rapports.tick(dt * 1000);   // 27/11 (lot 3) : temps de jeu, argent gagné et dépensé
     const wf = g.player.walkFrame; if (wf !== lastFrame && (wf === 1 || wf === 3)) audio.play('step'); lastFrame = wf;
     if (!timePaused(g.S) && !(typeof document !== 'undefined' && document.getElementById('atelierEditeur'))) tickTime(g, dt * 1000);   // 03/12 (l'utilisateur) : temps en pause pendant l'édition des textes   // 22/11 : le temps est en pause pendant la fête d'accueil
     wander(g, dt);

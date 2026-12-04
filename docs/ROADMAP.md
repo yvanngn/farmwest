@@ -10,6 +10,41 @@ Les ❓ sont des questions à trancher par l'utilisateur **avant** de lancer le 
 
 ---
 
+## 🗺️ Feuille de route : patchs 0.7, 0.8 et 0.9 (réorganisée le 04/12, v0.6.37)
+
+Où on en est : chantiers 1 (qualité), 2 (équilibrage), 4 (ergonomie) et 5 (idées en plus) faits ; le chantier 3 est mis de côté.
+Chaque patch = des lots courts, livrés un par un ; les ❓ sont à trancher **avant** le lot. Le détail des lots d'avant est plus bas.
+
+### Patch 0.7 — « Le deuxième mois » (le vrai manque mesuré par les simulations : presque rien de nouveau après le 1er mois)
+- **0.7.1 Un rendez-vous par semaine** : fête de saison, marché du samedi plus riche, concours de la mairie mis en avant, visite d'un marchand.
+  ❓ Lesquels en premier ? Une fête par saison (4 fêtes) ou un rendez-vous chaque semaine ?
+- **0.7.2 Des paliers visibles du niveau 6 au niveau 10** : chaque niveau débloque une zone, une recette, un bâtiment ou un habitant (aujourd'hui les niveaux 6 à 9 débloquent peu).
+  ❓ Le **zoo** (prévu au niveau 12, inaccessible tant que les niveaux s'arrêtent à 10) : l'ouvrir au niveau 8, 9 ou 10 ?
+- **0.7.3 Scènes de cœurs (3, 5, 8)** réparties dans les mois 2 et 3, une par habitant principal. ❓ Quels habitants d'abord ?
+- **0.7.4 Objectifs mis en avant** : pêche (12 poissons), musée (vitrines), collection, dans ⭐ Quêtes comme des « carnets » à remplir.
+- **0.7.5 Le dédale profond comme zone de fin du niveau 10** : y accéder autrement que par 10 000 coups de pioche. ❓ Comment (quête de Simplet ? échelle achetée ?)
+
+### Patch 0.8 — « Personnages et combats »
+- **0.8.1 Tenues pour tous** : mannequins Gemini de l'héroïne et du héros (même prompt que le vagabond), puis choix de la tenue à la création du personnage.
+- **0.8.2 Accessoires dessinés** : chapeaux, casques, armure, épée en petites planches Gemini (à la place des dessins en code) ; gestes de pioche et de hache en tenue.
+  ❓ Les vêtements du tisseur deviennent-ils portables (bonnet, chapeau, foulard, gilet) ?
+- **0.8.3 Refonte des combats** (le chantier 3) : épée, force des monstres (2 défaites sur 3 à la caverne aujourd'hui), techniques, butin.
+  ❓ À préparer ensemble : combat plus simple, ou plus riche (magie, équipement) ?
+- **0.8.4 Marchands** (proposition H) : rachat à 20 % aujourd'hui (presque inutile). ❓ 30 % ? 40 % ? seulement certains objets ?
+
+### Patch 0.9 — « Finitions »
+- **0.9.1 Ce qui attend depuis longtemps** : l'objet pour parler à l'esprit (Ghostbuster), le centre de Golgolas niveau 2, la quête du créancier de Franck (❓ qui, comment enquêter), le cocher en habitant, l'équitation (essai de cavalier prêt).
+- **0.9.2 Multijoueur** : voir l'état réel de la ferme d'un autre joueur quand on la visite.
+- **0.9.3 Textes** : tous les textes 🆕 relus et validés dans l'éditeur ; dialogues des habitants complétés (⚠️ du « Résumé »).
+- **0.9.4 Vérification finale** : tous les outils d'audit relancés (écrans, zones, tutoriel, routines, perf, fuzz), manuel et complétion à jour, partie rapide jusqu'au jour 120.
+
+### Outils à disposition pour ces patchs
+Robot joueur et simulations (équilibrage d'un contenu nouveau), `tools/ecrans.mjs` et `tools/zones.mjs` (chaque nouvel écran ou zone),
+`tools/routines.mjs` (chaque nouvel habitant), tableau de bord du mode god (bugs et erreurs des vrais joueurs, où ils s'arrêtent),
+⏩ partie rapide (contenus de fin de jeu). Voir `docs/TECHNIQUE.md`.
+
+---
+
 ## 📍 Où en sont les refontes graphiques (03/12, v0.4.58)
 Tout est maintenant dessiné d'après des images fournies (Gemini / ChatGPT), qualité d'origine gardée.
 - [x] Personnages : tous les habitants à planche (Manu, Luna, Hailey, Harry, Remy, Myst, Ed, Igor, Jade, Suzie, Simplet, l'esprit) ; Franck, Rouky, Golgolas en « pixel moderne ».

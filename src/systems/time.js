@@ -14,7 +14,7 @@ import { rollRainbow } from './nature.js';
 import { animalsNewDay } from './animals.js';
 import { socialNewDay } from './social.js';
 import { regrow, seasonRestock } from './resources.js';
-import { syncForest } from '../world/scenes.js';
+import { syncForest, syncZones } from '../world/scenes.js';
 import { toClinic } from './clinic.js';
 import { DREAMS, FETE } from '../data/npcs.js';
 import { feteDue } from './fete.js';
@@ -40,6 +40,7 @@ export function newDay(g, slept) {
   if (S.day > CFG.MONTH_DAYS) { S.day = 1; S.season = (S.season + 1) % 4; if (S.season === 0) S.year++; newSeason = true; }   // 19/11 : un mois (une saison) = 30 jours
   S.minute = CFG.DAY_START;
   g.timeAcc = 0;
+  syncForest(S); syncZones(S);   // 04/12 (I8, choix de l'utilisateur) : forêt et dédale profond chaque semaine, carrière chaque saison (avant la repousse)
   if (slept) { S.energy = S.maxE; S.hp = S.maxHp; bump(g, 'nights'); }   // (statistiques : nuits dormies, lit ou tente)   // 27/11 (lot 1, [21]) : une nuit de sommeil rend toute la vie et toute l'énergie
   else g.bus.emit('toast', MSG.time.nuitPasseeDehors);   // l'énergie reste comme elle était
   S.weather = rollWeather(S.season, g.rnd()); forecastNewDay(g);   // 19/11 : la météo prévue sur le panneau de la place
@@ -51,7 +52,7 @@ export function newDay(g, slept) {
   if (!slept && paid) g.bus.emit('toast', fill(MSG.time.franckCoursierNuit, { total: paid.total }));   // 19/11 : l'étal vend pendant la nuit
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);
-  if (newSeason) syncForest(S);   // lot 11 : nouveau labyrinthe dans la forêt   // lot 8 : la nature reprend ses droits à chaque saison
+  // (lot 11 / 04/12 I8 : forêt, carrière et dédale synchronisés plus haut, avant la repousse)   // lot 8 : la nature reprend ses droits à chaque saison
   clearDrops(g);
   g.enemies.length = 0;
   g.bus.emit('newDay', { slept });

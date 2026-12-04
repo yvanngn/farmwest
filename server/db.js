@@ -3,6 +3,7 @@ import pg from 'pg';
 import { createHash, randomInt, randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
+export const SAVES_GARDEES = 5;   // 04/12 (I5, choix de l'utilisateur)
 export const hashToken = t => createHash('sha256').update(String(t)).digest('hex');
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const newCode = () => 'FERME-' + Array.from({ length: 4 }, () => ALPHA[randomInt(ALPHA.length)]).join('');
@@ -55,6 +56,36 @@ export function createDb(url) {
     },
     // 25/11 (choix de l'utilisateur) : le joueur est reconnu par son NOM (sans mot de passe pour l'instant) :
     // « Yvan » sur un autre téléphone retrouve les parties d'Yvan. Majuscules, accents et espaces en trop ne comptent pas.
+    // 04/12 (chantier 5) : rapports des joueurs (bugs, erreurs, statistiques anonymes) et tableau de bord de l'administrateur
+    async bugReport(uid, { name, version, texte, info, capture }) {
+      const cap = typeof capture === 'string' && capture.startsWith('data:image/') && capture.length < 600000 ? capture : null;
+      await q('insert into ferme_bugs (player_id, name, version, texte, info, capture) values ($1, $2, $3, $4, $5, $6)', [uid || null, clean(name || ''), String(version || '').slice(0, 40), String(texte || '').slice(0, 2000), info && typeof info === 'object' ? info : {}, cap]);
+      return true;
+    },
+    async errReport(uid, list) {
+      for (const e of (Array.isArray(list) ? list : []).slice(0, 20)) {
+        const msg = String(e.msg || '').slice(0, 400), ou = String(e.ou || '').slice(0, 40), v = String(e.v || '').slice(0, 40);
+        const emp = createHash('sha1').update(msg.split('\n')[0] + '|' + ou).digest('hex').slice(0, 20);
+        await q(`insert into ferme_erreurs (empreinte, msg, ou, version, nb) values ($1, $2, $3, $4, $5)
+          on conflict (empreinte) do update set nb = ferme_erreurs.nb + $5, version = $4, dernier_at = now(), joueurs = ferme_erreurs.joueurs + (case when $6 then 1 else 0 end)`, [emp, msg, ou, v, Math.max(1, Math.min(1000, +e.nb || 1)), !!e.nouveau]);
+      }
+      return true;
+    },
+    async statsJour(uid, { version, jour, info }) {
+      const anon = createHash('sha256').update(String(uid) + '|' + (process.env.STATS_SEL || 'farmwest')).digest('hex').slice(0, 16);
+      await q('insert into ferme_stats_jour (anon, version, jour, info) values ($1, $2, $3, $4)', [anon, String(version || '').slice(0, 40), +jour || 0, info && typeof info === 'object' ? info : {}]);
+      return true;
+    },
+    async adminStats() {
+      const n = async t => +((await one(t)) || {}).n || 0;
+      const bugs = (await q('select id, name, version, texte, info, capture, fait, created_at from ferme_bugs order by created_at desc limit 30')).rows;
+      const erreurs = (await q('select msg, ou, version, nb, joueurs, premier_at, dernier_at from ferme_erreurs order by dernier_at desc limit 40')).rows;
+      const derniers = (await q(`select distinct on (anon) anon, jour, info from ferme_stats_jour order by anon, jour desc`)).rows;   // dernière journée connue de chaque joueur
+      const minutes = {}; for (const r of (await q("select info from ferme_stats_jour where created_at > now() - interval '30 days'")).rows) for (const [k, v] of Object.entries((r.info && r.info.min) || {})) minutes[k] = (minutes[k] || 0) + (+v || 0);
+      return { joueurs: await n('select count(*) n from ferme_players_acc'), parties: await n('select count(*) n from ferme_games'), sauvegardes7j: await n("select count(*) n from ferme_saves where saved_at > now() - interval '7 days'"),
+        bugs, erreurs, derniers, minutes };
+    },
+    async bugFait(id) { await q('update ferme_bugs set fait = true where id = $1', [+id]); return true; },
     async hello(name) {
       const key = nameKey(name); if (!key) throw new GameError('Nom requis');
       const prot = await one('select pin_hash from ferme_players_acc where token_hash = $1', [hashToken('nom:' + key)]);
@@ -197,8 +228,15 @@ export function createDb(url) {
       if (!(await member(game, uid))) throw new GameError('Pas membre de cette partie');
       await q(`insert into ferme_saves (game_id, player_id, data, version, saved_at) values ($1, $2, $3, $4, now())
         on conflict (game_id, player_id) do update set data = excluded.data, version = excluded.version, saved_at = now()`, [game, uid, data, String(version || '')]);
+      // 04/12 (I5) : historique, une version par journée de jeu (la dernière de la journée), 5 journées gardées
+      const jour = data && typeof data === 'object' ? ((+data.year || 1) - 1) * 120 + (+data.season || 0) * 30 + (+data.day || 1) : 0;
+      await q(`insert into ferme_saves_hist (game_id, player_id, jour, data, version) values ($1, $2, $3, $4, $5)
+        on conflict (game_id, player_id, jour) do update set data = excluded.data, version = excluded.version, saved_at = now()`, [game, uid, jour, data, String(version || '')]);
+      await q(`delete from ferme_saves_hist where game_id = $1 and player_id = $2 and id not in (select id from ferme_saves_hist where game_id = $1 and player_id = $2 order by jour desc limit ${SAVES_GARDEES})`, [game, uid]);
       return true;
     },
+    async saveHist(uid, { game }) { return (await q('select id, jour, version, saved_at from ferme_saves_hist where game_id = $1 and player_id = $2 order by jour desc', [game, uid])).rows; },
+    async saveHistRead(uid, { game, id }) { const r = await one('select data from ferme_saves_hist where id = $1 and game_id = $2 and player_id = $3', [+id, game, uid]); if (!r) throw new GameError('Version introuvable'); return r.data; },
     // 27/11 (soir) : textes du jeu (éditeur du mode god). Lecture libre ; écriture avec le mot magique (choix de l'utilisateur).
     async textsAll() { const out = {}; for (const r of (await q('select k, v from ferme_texts')).rows) out[r.k] = r.v; return out; },
     async textsSet(uid, { k, v, magic }) {

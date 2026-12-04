@@ -301,7 +301,8 @@ export const INTRO_LINES = [
 export const ED = {
   id: 'ed', name: 'Ed', de: 'de lui', color: '#e0a84a', voice: 'voiceChef',
   look: { planche: 'ed_v3', folk: 'ed', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#5a3a22', hat: 'cap', beard: '#6a3a1e', shirt: '#9a9aa0', suspenders: '#6a4426', towel: true, pants: '#6a4a2a', shoes: '#5a3a22', stout: true, tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
-  home: 'ed', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'bar', at: { x: 10.5, y: 2.9 }, from: 660, to: 1410 },   // 💡 au bar de 11 h à 23 h 30
+  home: 'ed', inside: { x: 5.5, y: 4.6 },   // 04/12 (I9) : plus debout sur la table (3, 4)
+  worker: { scene: 'bar', at: { x: 10.5, y: 2.9 }, from: 660, to: 1410 },   // 💡 au bar de 11 h à 23 h 30
   traits: ['Barman du saloon', 'Ancien chauffeur routier', 'Aime le contact des gens', 'Rêve d’ouvrir un magasin en ville', 'Mari de Suzie, papa de Jade', 'Le chat de la famille s’appelle Bynou'],
   taste: { adore: [], aime: ['berry_cooked', 'confiture_baies'], naime: ['slime'], deteste: [] },   // 💡 en attendant les boissons
   story: [
@@ -419,7 +420,8 @@ export const INTRO_MYST = {
 export const CUISTOT = {
   id: 'cuistot', name: 'Remy Gusto', title: 'cuistot', de: 'de lui', color: '#f2a03a', voice: 'voiceFranck',
   look: { planche: 'remy_v3', folk: 'remy', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#3a2a20', hat: 'toque', shirt: '#f4f4f0', buttons: true, bandana: '#c0392b', beard: '#a8582a', checkPants: true, pants: '#4a4a56', shoes: '#2a2a2a', stout: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
-  home: 'remy', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'resto', at: { x: 11.5, y: 4.6 }, from: 420, to: 1320 },   // 💡 en cuisine de 7 h à 22 h
+  home: 'remy', inside: { x: 6.5, y: 4.6 },   // 04/12 (I9) : plus sur la table
+  worker: { scene: 'resto', at: { x: 11.5, y: 4.6 }, from: 420, to: 1320 },   // 💡 en cuisine de 7 h à 22 h
   traits: ['Cuisinier du restaurant', 'Fils abandonné d’un cuisinier renommé', 'On ne voyait en lui que « le fils de »', 'Vit de sa passion, loin de tout', 'Déteste son père'],
   taste: { adore: [], aime: ['confiture_baies', 'confiture_mures'], naime: ['slime'], deteste: [] },   // 💡
   story: [
@@ -480,7 +482,8 @@ export const HARRY = {
 export const ROUKY = {
   id: 'rouky', name: 'Rouky', title: 'pêcheur', de: 'de lui', color: '#7aa6c8', voice: 'voiceChef',
   look: { planche: 'rouky_v3', folk: 'rouky', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#e8e4dc', beard: '#e8e4dc', hat: 'cap', shirt: '#5a7aa8', overalls: '#6a5a3a', pants: '#6a5a3a', shoes: '#4a3a2a', stout: true },
-  home: 'rouky', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'plage', at: { x: 16.5, y: 4.6 }, from: 360, to: 1080 }, napping: true,   // dort dehors le jour, chez lui le soir
+  home: 'rouky', inside: { x: 5.5, y: 4.6 },   // 04/12 (I9) : plus sur la table
+  worker: { scene: 'plage', at: { x: 16.5, y: 4.6 }, from: 360, to: 1080 }, napping: true,   // dort dehors le jour, chez lui le soir
   traits: ['Vieux pêcheur, vit de la pêche', 'Son chien s’appelle Rox', 'Semble être né ici', 'A travaillé dans les chemins de fer', 'Peu de gens viennent le voir'],
   taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },   // 💡 à décrire
   story: [

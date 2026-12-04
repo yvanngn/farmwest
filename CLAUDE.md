@@ -76,3 +76,8 @@
 - **Manuel** : après toute modification de `docs/MANUEL.md`, lancer `node tools/manuel-jeu.mjs` (onglet ❓ Aide du jeu) ; après un changement de quêtes, outils, bâtiments, animaux, poissons ou métiers, lancer `node tools/completion.mjs`. Les tests refusent un fichier en retard.
 - Un conseil qui dit « appuie sur ✋ » ou « glisse le doigt » dit aussi quoi faire au clavier (Espace) et à la souris (clic maintenu) : `tools/tuto.mjs` les compte.
 - Réglages de confort : `src/ui/confort.js` (taille du texte, vibrations activées par défaut, animations réduites).
+
+## Rapports des joueurs (chantier 5, 04/12)
+- `src/net/rapports.js` : erreurs du téléphone (regroupées, envoyées toutes les minutes), « 🐞 Signaler un bug » (⚙), statistiques anonymes par journée (réglage, activées par défaut). Serveur : `bug_report`, `err_report`, `stats_jour`, `admin_stats` / `bug_fait` (mode god) ; tables `ferme_bugs`, `ferme_erreurs`, `ferme_stats_jour` (créées au démarrage).
+- Tableau de bord : mode god → 🧭 → 📊. Plan et questions : `docs/CHANTIER-IDEES.md`.
+- ⚠️ Dans `main.js`, tout ce qui utilise `store` ou `net` se crée APRÈS leur déclaration (une erreur à cet endroit empêche le jeu de démarrer).
