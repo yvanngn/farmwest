@@ -18,22 +18,31 @@ const TAILLES = {
   tablette: { w: 1024, h: 768, mobile: true, n: 'Tablette 1024 × 768' },
   ordi: { w: 1440, h: 900, mobile: false, n: 'Ordinateur 1440 × 900' },
 };
-const GRAVITE = { 'hors écran': 3, 'caché': 3, 'clavier': 3, 'trop grand': 2, 'texte coupé': 2, 'petit': 1 };
+const GRAVITE = { 'contraste': 2, 'hors écran': 3, 'caché': 3, 'clavier': 3, 'trop grand': 2, 'texte coupé': 2, 'petit': 1 };
 const DANGER = /supprim|effac|recommenc|quitter|déconn|réinitial|vendre|achet|jeter|donner|envoyer|valider|nouvelle partie|charger|rejoindre/i;
 
 // Code envoyé dans la page : audit de ce qui est visible à l'écran (racine = panneau ouvert, ou tout le document)
-const AUDIT = `(${function (petitBouton) {
+const AUDIT = `(${function (petitBouton, contraste) {
   const vw = innerWidth, vh = innerHeight, out = [];
+  const rgba = c => { const m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return null; const v = m[1].split(',').map(x => parseFloat(x)); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
+  const lumi = c => { const f = x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+  // contraste WCAG du texte sur le premier fond uni opaque en dessous ; null si le fond est une image ou un dégradé (pas mesurable ainsi)
+  const contrasteDe = e => { const s = getComputedStyle(e), fg = rgba(s.color); if (!fg || fg.a < .5) return null;
+    for (let p = e; p; p = p.parentElement) { const ps = getComputedStyle(p); if (ps.backgroundImage && ps.backgroundImage !== 'none') return null; const bg = rgba(ps.backgroundColor); if (bg && bg.a >= .9) {
+      const L1 = lumi(fg), L2 = lumi(bg), r = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05), px = parseFloat(s.fontSize), gras = +s.fontWeight >= 700;
+      return { r, min: px >= 24 || (gras && px >= 18.6) ? 3 : 4.5 }; } }
+    return null; };
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
   const nom = e => (e.getAttribute('aria-label') || e.title || e.textContent || e.id || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 50);
   const scroller = e => { for (let p = e.parentElement; p; p = p.parentElement) { const s = getComputedStyle(p); if (/(auto|scroll)/.test(s.overflowY + s.overflowX) && (p.scrollHeight > p.clientHeight + 2 || p.scrollWidth > p.clientWidth + 2)) return p; } return null; };
-  const ovs = [...document.querySelectorAll('.overlay.on')].filter(vis), root = ovs[ovs.length - 1] || document.body;
+  const ovs0 = [...document.querySelectorAll('.overlay.on')].filter(vis), dessus = document.elementFromPoint(vw / 2, vh / 2), haut = ovs0.find(o => o.contains(dessus)), ovs = haut ? [...ovs0.filter(o => o !== haut), haut] : ovs0, root = ovs[ovs.length - 1] || document.body;   // le panneau du dessus (deux peuvent être ouverts l'un sur l'autre)
   for (const e of root.querySelectorAll('*')) {
     if (!vis(e)) continue;
     const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     const texte = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1);
     if (texte && e.scrollWidth > e.clientWidth + 2 && !/(auto|scroll)/.test(s.overflowX) && s.overflowX !== 'visible') out.push(['texte coupé', nom(e)]);
     if (texte && s.overflowX === 'visible' && e.clientWidth && e.scrollWidth > e.clientWidth + 6 && s.whiteSpace === 'nowrap') out.push(['texte coupé', nom(e) + ' (déborde de sa boîte)']);
+    if (texte && contraste) { const c = contrasteDe(e); if (c && c.r < c.min) out.push(['contraste', nom(e) + ` (${c.r.toFixed(1)} : 1, il faut ${c.min})`]); }
     if (!e.matches('button, a[href], input, select, textarea, [role=button]')) continue;
     const sc = scroller(e);
     if (!sc && (r.right > vw + 1 || r.bottom > vh + 1 || r.left < -1 || r.top < -1)) { out.push(['hors écran', nom(e)]); continue; }
@@ -58,7 +67,7 @@ const fermer = tab => tab.ev(`document.querySelectorAll('.overlay.on').forEach(o
 
 async function auditer(tab, T, nom, dir, res) {
   await sleep(350);
-  const a = await tab.ev(`${AUDIT}(${T.mobile})`); if (!a) return;
+  const a = await tab.ev(`${AUDIT}(${T.mobile}, true)`); if (!a) return;
   const clef = nom + (a.panneau ? ' [' + a.panneau + ']' : '');
   if (res.vus.has(clef)) return; res.vus.add(clef);
   const f = join(dir, res.vus.size.toString().padStart(2, '0') + '-' + nom.replace(/[^a-zA-Z0-9àâéèêëîïôûùç]+/g, '_').slice(0, 40) + '.png'); await shot(tab, f);
@@ -74,14 +83,30 @@ async function uneTaille(ch, srv, key) {
   // écran titre et création du personnage, avant la partie
   await tab.send('Runtime.enable'); await tab.send('Page.enable');
   await tab.send('Page.navigate', { url: `http://127.0.0.1:${srv.port}/play.html?debug` }); await sleep(3500);
-  await tab.ev('localStorage.clear()'); await tab.send('Page.reload'); await sleep(2500);
+  await tab.ev('localStorage.clear()'); if (TEXTE) await tab.ev(`localStorage.setItem('ferme_texte', ${JSON.stringify(TEXTE)})`); await tab.send('Page.reload'); await sleep(2500);
   await auditer(tab, T, 'Écran titre', dir, res);
   const zones = await newSoloGame(tab, srv.port); if (!zones) { console.log(key, ': partie impossible à lancer'); return res; }
+  if (TEXTE) await tab.ev(`(async()=>{ localStorage.setItem('ferme_texte', ${JSON.stringify(TEXTE)}); (await import('./src/ui/confort.js')).appliquerConfort(); })()`);   // (la nouvelle partie a vidé le stockage)
   await fermer(tab); await sleep(500);
   await auditer(tab, T, 'Jeu (sans panneau)', dir, res);
+  if (key === 'grand') {   // 04/12 (U4) : daltonisme simulé par Chrome, pour repérer à l'œil ce qui n'est dit QUE par la couleur
+    const dd = join(ROOT, 'sorties/daltonisme'); rmSync(dd, { recursive: true, force: true }); mkdirSync(dd, { recursive: true });
+    for (const [vue, ouvrir] of [['jeu', ''], ['sac', `window.__g.bus.emit('open','sac')`], ['quetes', `window.__g.bus.emit('open','quests')`]]) {
+      await fermer(tab); if (ouvrir) await tab.ev(ouvrir).catch(() => {}); await sleep(400);
+      for (const t of ['none', 'deuteranopia', 'protanopia', 'tritanopia']) { await tab.send('Emulation.setEmulatedVisionDeficiency', { type: t }); await sleep(250); await shot(tab, join(dd, `${vue}-${t === 'none' ? 'normal' : t}.png`)); }
+      await tab.send('Emulation.setEmulatedVisionDeficiency', { type: 'none' });
+    }
+    await fermer(tab);
+  }
   // 1) panneaux ouverts par le bus du jeu
   for (const p of ['quests', 'journal', 'settings', 'calendar', 'board', 'sell', 'stand', 'mairie', 'pot', 'sac']) {
     await fermer(tab); await tab.ev(`window.__g.bus.emit('sayClose')`); await tab.ev(`window.__g.bus.emit('open', ${JSON.stringify(p)})`).catch(() => {}); await auditer(tab, T, 'Panneau ' + p, dir, res);
+  }
+  // 1 bis) les tuiles du menu ☰ (dont ❓ Aide, ajoutée le 04/12)
+  for (const t of ['aide', 'recettes', 'social', 'stats', 'reglages']) {
+    await fermer(tab); await tab.ev(`window.__g.bus.emit('sayClose')`); await tab.ev(`(()=>{ document.querySelector('#bBag')?.click(); })()`).catch(() => {}); await sleep(300);
+    await tab.ev(`(()=>{ const b=document.querySelector('[data-t="${t}"]'); if(b){ b.click(); return; } const G={aide:'partie',reglages:'partie',recettes:'fab',social:'carnet',stats:'carnet'}['${t}']; document.querySelector('[data-g="'+G+'"]')?.click(); setTimeout(()=>document.querySelector('[data-t="${t}"]')?.click(),100); })()`).catch(() => {}); await sleep(400);
+    await auditer(tab, T, 'Menu › ' + t, dir, res);
   }
   // 2) chaque bouton visible du jeu qui ouvre un panneau, puis les onglets de ce panneau (jamais un bouton qui agit : DANGER)
   await fermer(tab); await sleep(300);
@@ -104,9 +129,10 @@ async function uneTaille(ch, srv, key) {
   return res;
 }
 
+const ti = process.argv.indexOf('--texte'), TEXTE = ti > 0 ? process.argv[ti + 1] : null;   // 04/12 (U4) : --texte grand|tres : tout l'audit avec le texte agrandi
 const ch = await launchChrome(); if (!ch) { console.log('Chrome introuvable'); process.exit(0); }
 const srv = serveGame();
-const quelles = process.argv.slice(2).filter(k => TAILLES[k]); const cles = quelles.length ? quelles : Object.keys(TAILLES);
+const quelles = process.argv.slice(2).filter((k, i, A) => TAILLES[k] && A[i - 1] !== '--texte'); const cles = quelles.length ? quelles : Object.keys(TAILLES);
 const tout = [];
 try { for (const k of cles) { const r = await uneTaille(ch, srv, k); tout.push([k, r]); } }
 finally { ch.close(); srv.close(); }
@@ -115,7 +141,7 @@ finally { ch.close(); srv.close(); }
 const grp = new Map();
 for (const [, r] of tout) for (const d of r.defauts) { d.ecran = d.ecran.split(' › ')[0]; const k = d.k + '|' + d.ecran + '|' + d.t; const x = grp.get(k) || { ...d, tailles: [] }; if (!x.tailles.includes(d.taille)) x.tailles.push(d.taille); grp.set(k, x); }
 const L = [...grp.values()].sort((a, b) => (GRAVITE[b.k] - GRAVITE[a.k]) || a.ecran.localeCompare(b.ecran));
-const md = ['# Audit des écrans (chantier 4, lot U2)', '', `Généré par \`node tools/ecrans.mjs\` le ${new Date().toLocaleDateString('fr-FR')}. Paysage uniquement (décision de l'utilisateur) ; captures dans \`sorties/ecrans/\`.`, '',
+const md = ['# Audit des écrans (chantier 4, lots U2 et U4)', '', `Généré par \`node tools/ecrans.mjs${TEXTE ? ' --texte ' + TEXTE : ''}\` le ${new Date().toLocaleDateString('fr-FR')}. Paysage uniquement (décision de l'utilisateur) ; captures dans \`sorties/ecrans/\`.`, '',
   '| Taille | Écrans vus | Défauts |', '|---|---|---|', ...tout.map(([k, r]) => `| ${TAILLES[k].n} | ${r.vus.size} | ${r.defauts.length} |`), '',
   '## Défauts (du plus gênant au moins gênant)', '', ...(L.length ? ['| Gravité | Écran | Défaut | Tailles |', '|---|---|---|---|', ...L.map(d => `| ${'●'.repeat(GRAVITE[d.k])} ${d.k} | ${d.ecran} | ${d.t.replace(/\|/g, '/')} | ${d.tailles.map(t => t.split(' ')[0] + (t.includes('Petit') || t.includes('Grand') ? ' tél.' : '')).join(', ')} |`)] : ['Aucun.']),
   '', '## Écrans vus', '', ...tout.map(([k, r]) => `- **${TAILLES[k].n}** : ${[...r.vus].join(' · ')}`)];

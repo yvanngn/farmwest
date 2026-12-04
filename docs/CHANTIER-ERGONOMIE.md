@@ -6,7 +6,12 @@ chemin bloqué), corrigés directement et listés dans le compte rendu.
 Base commune : le banc d'essai du chantier 1 (`tools/lib/banc.mjs` : vrai serveur, vrai jeu dans Chrome) et le robot joueur
 (`tools/lib/joueur-core.mjs`), qui sait déjà amener une partie à n'importe quel moment du jeu.
 
-## Lot U1 — Tutoriel vérifié étape par étape
+## Lot U1 — Tutoriel vérifié étape par étape ✅ outil prêt (04/12)
+- [x] `tools/tuto.mjs [parties] [jours]` → `docs/TUTORIEL.md` (robot joueur, vrais systèmes, 3 profils × 5 parties × 21 jours, ≈ 1 min). Le robot accepte maintenant deux écoutes (`ecoute(g)`, `chaqueJour(g, jour)`), sans rien changer à ses parties.
+- [x] **Outils** : chaque outil obtenu a son conseil (8 sur 8). **Semaine du Maire** : les 7 lettres se finissent (tranquille et moyen), jour 1 à 7, sauf « Rafistoler la grange » (jour 13 en médiane : le bois et les pierres manquent).
+- [x] **Conseils** : 14 textes ne parlaient que du doigt (« appuie sur ✋ », « glisse le doigt ») ; ils disent maintenant aussi quoi faire au clavier (Espace, déjà branché) et à la souris (clic maintenu). Textes 🆕 à valider.
+- [x] **Grange** : 100 bois / 60 pierres → **60 / 30** (accord du 04/12) : rafistolée au jour 7 au lieu du jour 13 (médiane), la pelle et le premier champ arrivent avec la semaine du Maire.
+- Les quêtes à 0 % (Premiers pas, Le premier étal, La cuisine du chef, Ghostbuster) sont remplacées par la semaine du Maire ou pas encore jouées par le robot (prototypes, décision du 04/12).
 - [ ] **Inventaire des « premières fois »** tiré du code (pas recopié à la main) : semaine du Maire (`week1.js`), conseils d'outil
   (`tooltuto.js`), quêtes, lettres, premières ouvertures de chaque interface (sac, étal, forge, cuisine, carte, menu, échanges…).
 - [ ] **`tools/tuto.mjs`** : une partie neuve jouée dans le vrai jeu, pas à pas ; à chaque « première fois », une capture et un relevé :
@@ -44,7 +49,10 @@ Base commune : le banc d'essai du chantier 1 (`tools/lib/banc.mjs` : vrai serveu
   - nuit trop sombre pour voir où aller ; éclairages manquants.
 - [ ] Mosaïque par zone (`docs/zones/`) pour un coup d'œil humain, en plus des détecteurs.
 
-## Lot U4 — Accessibilité
+## Lot U4 — Accessibilité ✅ (04/12)
+- [x] **⚙ Réglages → ♿ Confort** (`src/ui/confort.js`, mémorisé sur l'appareil) : taille du texte (normal, grand ×1,15, très grand ×1,3, panneaux et dialogues bornés à l'écran), **vibrations activées par défaut** (coup reçu, récolte, poisson pris, refus, niveau ; rien sur un appareil qui ne vibre pas), animations réduites (suit aussi le réglage du téléphone).
+- [x] `tools/ecrans.mjs` mesure aussi les **contrastes** (WCAG 4,5 : 1, 3 : 1 pour le gros texte) : aucun défaut sur les fonds unis ; `--texte grand|tres` refait tout l'audit avec le texte agrandi : 2 défauts trouvés (panneaux calendrier et mairie qui sortaient de l'écran, dialogue sur le bouton Menu), corrigés → 0.
+- [x] **Daltonisme** : captures simulées par Chrome (deutéranopie, protanopie, tritanopie) du jeu, du sac et des quêtes dans `sorties/daltonisme/`. Les 3 jauges (vie, XP, énergie) se confondent en couleur mais ont chacune leur icône : rien n'est dit seulement par la couleur sur ces écrans. ❓ À revoir à l'œil : champ mûr ou pas.
 - [ ] **Taille du texte** : réglage (normal, grand, très grand) appliqué aux panneaux et dialogues ; vérifié par l'outil du lot U2
   (rien ne doit casser en très grand).
 - [ ] **Contrastes** : mesure automatique (norme WCAG : 4,5 pour le texte courant) sur tous les écrans capturés.
@@ -54,7 +62,10 @@ Base commune : le banc d'essai du chantier 1 (`tools/lib/banc.mjs` : vrai serveu
   couper ; rien quand le téléphone ne sait pas vibrer.
 - [ ] Autres réglages courants à proposer : réduire les animations, son et musique séparés, gaucher (commandes inversées).
 
-## Lot U5 — Manuel du joueur et liste de complétion
+## Lot U5 — Manuel du joueur et liste de complétion ✅ (04/12)
+- [x] `docs/MANUEL.md` remis à jour pour la v0.6.34 (commandes et confort, énergie 120 au niveau 5, plats qui rendent de la vie, buissons 3-5, carrière 6/jour, grange 60/30, bâtiments en argent, poules, tisseur, sac en toile, niveaux, objets au sol la nuit, tenues).
+- [x] `docs/COMPLETION.md` : quêtes, outils, bâtiments, animaux, poissons et métiers **tirés des données** (`node tools/completion.mjs`) ; un test refuse une liste en retard.
+- [x] **❓ Aide dans le jeu** (menu → ⚙ Paramètres → ❓ Aide) : le manuel, rubrique par rubrique (sans le mode god), généré depuis `docs/MANUEL.md` (`node tools/manuel-jeu.mjs`) ; un test refuse un manuel du jeu en retard.
 - [ ] `docs/MANUEL.md` (dernière mise à jour : v0.4.58) et `docs/COMPLETION.md` (v0.3.5) **remis à jour pour la v0.6.x** :
   poulailler à 1 500 $, tisseur, tenues, énergie 120, carrière, sac en toile, etc.
 - [ ] Une partie générée par un outil (listes d'objets, recettes, quêtes, niveaux, prix, tirées des fichiers de données) pour ne

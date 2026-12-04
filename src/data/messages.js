@@ -108,7 +108,7 @@ export const MSG = {
     rienChoisiVendre: 'Rien de choisi à vendre',
     estPasSaison: '🌱 Ce n’est pas la saison de ces graines.',
     sacPlein: 'Sac plein 🎒',
-    harryPrepareSur: '{b} Harry prépare {un}. Va sur ta ferme et regarde l\'endroit voulu (la porte devant toi), puis appuie sur ✋.',
+    harryPrepareSur: '{b} Harry prépare {un}. Va sur ta ferme et regarde l\'endroit voulu (la porte devant toi), puis appuie sur ✋ (Espace au clavier).',
     etabliMaisonEst: 'L\'établi de la maison est réparé ! 🛠️',
   },
   equip: {
@@ -267,7 +267,7 @@ export const MSG = {
     jeunePousseEncore: 'Ce jeune {y} pousse encore ({left} j) 🌱',
   },
   resto: {
-    recuCouteauFleurs: '🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé).',
+    recuCouteauFleurs: '🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé sur ✋, ou Espace au clavier).',
     nouvelleRecetteChaudron: '📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes',
     fourChauffeCuistot: '🔥 Le four chauffe. Le cuistot est ravi.',
     fourEstFissure: 'Le four est fissuré… Il faudrait le marteau 🔨 pour le réparer.',
@@ -352,6 +352,6 @@ export const MSG = {
     nouvellePieceConstruite: '✅ Nouvelle pièce construite ({dataset}) !',
   },
   inventoryGrid: {
-    toucheUneCase: '📍 Touche une case libre juste à côté de toi pour le poser.',
+    toucheUneCase: '📍 Touche (ou clique) une case libre juste à côté de toi pour le poser.',
   },
 };

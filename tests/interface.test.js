@@ -14,7 +14,7 @@ test('26/11 : menu en 4 rubriques — rien de perdu (tous les anciens onglets et
   assert.equal(new Set(all).size, all.length, 'pas de doublon'); assert.deepEqual(GROUPS.map(G => G.id), ['sac', 'fab', 'carnet', 'partie']);
   assert.equal(groupOf('histoire'), 'carnet'); assert.equal(groupOf('forge'), 'fab');
   const S = { game: { mode: 'solo' }, pxp: 0, inv: {}, tools: {} };
-  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['textes', 'reglages'], 'solo : pas de Joueurs');
+  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['aide', 'textes', 'reglages'], 'solo : pas de Joueurs (04/12 : ❓ Aide, le manuel du joueur)');
   assert.ok(!tabShown(S, 'poissons') && tabShown({ ...S, tools: { rod: 1 } }, 'poissons'));
 });
 test('26/11 : à l’écran ☰, ❗ et 🎒, recettes dans le menu (03/12 : la carte en haut, à côté du menu)', () => {

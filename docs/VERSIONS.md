@@ -2,6 +2,8 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.34** — 2026-12-04 19:18
+- **0.6.33** — 2026-12-04 18:51
 - **0.6.32** — 2026-12-04 17:49
 - **0.6.31** — 2026-12-04 17:20
 - **0.6.30** — 2026-12-04 16:34

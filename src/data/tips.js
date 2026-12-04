@@ -2,8 +2,8 @@
 // Textes 🆕 à valider (éditeur des textes, groupe « Astuces du jeu »).
 export const TIPS = [
   'Maintiens le bouton d’action en marchant pour courir.',
-  'Le bouton 🟫 active le mode labour : glisse le doigt sur l’herbe pour préparer plusieurs carrés d’un coup.',
-  'Avec des graines en main, glisse le doigt sur tes carrés pour tout semer d’un geste.',
+  'Le bouton 🟫 active le mode labour : glisse le doigt (ou la souris, clic maintenu) sur l’herbe pour préparer plusieurs carrés d’un coup.',
+  'Avec des graines en main, glisse le doigt (ou la souris, clic maintenu) sur tes carrés pour tout semer d’un geste.',
   'La pluie fait pousser les cultures plus vite.',
   'Un cadeau par jour et par habitant : regarde dans « Liens » ce que chacun aime.',
   'Le jour de son anniversaire, un habitant apprécie trois fois plus un cadeau qui lui plaît.',

@@ -34,6 +34,7 @@ function setAutoTools(g, v) { try { localStorage.setItem(AUTO_KEY, v ? '1' : '0'
 function setEco(v) { try { localStorage.setItem(ECO_KEY, v ? '1' : '0'); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 function setZoom(v) { try { localStorage.setItem(ZOOM_KEY, v); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 import { versionLabel } from '../version.js';
+import { TAILLES_TEXTE, getTexte, setTexte, getVib, setVib, getAnimReduites, setAnimReduites } from './confort.js';   // 04/12 (chantier 4, U4)
 import { localKey } from '../net/save.js';
 export function createSettingsPanel(audio, g) {
   const body = $('#setBody');
@@ -55,6 +56,10 @@ export function createSettingsPanel(audio, g) {
         <div class="row"><span>🔋 Économie d'énergie</span><button data-eco="1" class="${getEco() ? 'on' : ''}">Oui</button><button data-eco="0" class="${getEco() ? '' : 'on'}">Non</button></div>
         <div class="row"><span>🔍 Zoom</span>${Object.entries(ZOOMS).map(([k, v]) => `<button data-zoom="${k}" class="${getZoom() === +k ? 'on' : ''}">${v}</button>`).join('')}</div>
         <small>${AIDE.orientNote}</small></div>
+      <div class="ecran"><b>♿ Confort</b>
+        <div class="row"><span>🔠 Taille du texte</span>${Object.entries(TAILLES_TEXTE).map(([k, v]) => `<button data-texte="${k}" class="${getTexte() === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+        <div class="row"><span>📳 Vibrations</span><button data-vib="1" class="${getVib() ? 'on' : ''}">Oui</button><button data-vib="0" class="${getVib() ? '' : 'on'}">Non</button></div>
+        <div class="row"><span>🎞️ Animations réduites</span><button data-anim="1" class="${getAnimReduites() ? 'on' : ''}">Oui</button><button data-anim="0" class="${getAnimReduites() ? '' : 'on'}">Non</button></div></div>
       ${(() => { try { return g.S.game && localStorage.getItem(localKey(g.S.game.id) + ':conflit') ? `<div class="ecran"><b>📥 Version de secours</b><div class="row"><span>Une autre version de ta partie a été mise de côté (jouée hors ligne ici et ailleurs).</span><button data-conflit="1">Récupérer</button></div></div>` : ''; } catch { return ''; } })()}
       <div class="ecran"><b>👤 Mon profil</b><div class="row"><span>Supprime ton profil, ses parties et sa ferme (confirmation par ton code PIN).</span><button data-delprof="1">🗑️ Supprimer mon profil</button></div></div>
       <div class="ecran"><b>🛠️ Mode god</b>
@@ -78,6 +83,9 @@ export function createSettingsPanel(audio, g) {
     if (d.zoom) { setZoom(+d.zoom); audio.play('ui'); render(); return; }
     if (d.auto != null) { setAutoTools(g, d.auto === '1'); audio.play('ui'); render(); return; }
     if (d.eco != null) { setEco(d.eco === '1'); audio.play('ui'); render(); return; }
+    if (d.texte) { setTexte(d.texte); audio.play('ui'); render(); return; }
+    if (d.vib != null) { setVib(d.vib === '1'); audio.play('ui'); render(); return; }
+    if (d.anim != null) { setAnimReduites(d.anim === '1'); audio.play('ui'); render(); return; }
     if (d.fs === '1') { toast(await goFullscreen()); render(); return; }
     if (d.fs === '0') { exitFullscreen(); setTimeout(render, 200); return; }
     if (d.conflit) { if (confirm('Récupérer l’autre version de ta partie ? La version actuelle sera mise de côté à sa place.')) { $('#ovSet').classList.remove('on'); g.bus.emit('restoreConflit'); } return; }

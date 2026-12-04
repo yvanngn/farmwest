@@ -132,6 +132,8 @@ import { createGamesPanel } from './ui/gamesPanel.js';
 import { createInventoryGrid } from './ui/inventoryGrid.js';
 import { initKbBar } from './ui/kbbar.js';
 import { nextToolTuto, toolTutoLines, axeHint } from './systems/tooltuto.js';
+import { appliquerConfort, vibrer } from './ui/confort.js';   // 04/12 (chantier 4, U4) : taille du texte, vibrations, animations
+appliquerConfort();
 import { igorTick, igorPlace } from './systems/igorvisit.js';
 import { createSellPanel } from './ui/sellPanel.js';
 import { createBattleUI } from './ui/battle.js';
@@ -201,7 +203,10 @@ let playerMarket = null;
 
 // Branchements bus → UI
 function wireBus() {
-  g.bus.on('toast', t => toast(genre(t, g.S)));   // 23/11 : accord au genre du héros
+  g.bus.on('toast', t => toast(genre(t, g.S)));
+// 04/12 (chantier 4, U4) : vibrations aux moments utiles (activées par défaut, coupables dans ⚙ Paramètres → Confort)
+{ const VIB = { hurt: 'coup', hit: 'coup', harvest: 'recolte', denied: 'refus' };
+  g.bus.on('sfx', n => { if (VIB[n]) vibrer(VIB[n]); }); g.bus.on('fishEnd', ok => { if (ok) vibrer('poisson'); }); g.bus.on('levelUp', () => vibrer('niveau')); }   // 23/11 : accord au genre du héros
   g.bus.on('pop', p => g.fx.push({ ...p, life: 1 }));
   g.bus.on('pigeon', () => { (g.pigeons ||= []).push({ t: performance.now() }); if (g.pigeons.length > 6) g.pigeons.shift(); });   // 02/12 : pigeons de l'étal (éphémère)
   g.bus.on('newDay', () => { renderer.initWeather(); audio.play('day'); doSave(false);

@@ -1,6 +1,6 @@
 # Manuel de Farmwest
 
-Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **03/12/2026 (v0.4.58)**.
+Le manuel du joueur : ce qu'on peut faire dans le jeu et comment. À jour au **04/12/2026 (v0.6.34)**. Dans le jeu : menu ☰ → 👥 Partie → ❓ Aide.
 Légende : ⏳ = décidé, pas encore dans le jeu · 💡 = valeur proposée par Claude, à valider.
 Pour la liste à cocher de tout ce qu'on peut accomplir : `docs/COMPLETION.md`.
 
@@ -32,8 +32,10 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 
 ## 7. Commandes
 - **Se déplacer** : joystick flottant (écran tactile) ou flèches / ZQSD / WASD. On ne traverse ni les habitants ni les animaux.
-- **Agir** : bouton ✋ ou espace (couper, casser, ramasser, parler, réparer, creuser…). **L'outil se choisit tout seul** selon ce qu'on vise (hache, pioche, marteau, pelle, faucille, canne, épée) ; l'icône du bouton le montre. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main (touches 1-8, Tab pour la roue).
-- **Courir** (26/11) : en marchant, garde le bouton ✋ appuyé (ou Maj au clavier) : on va 1,6 fois plus vite.
+- **Agir** : bouton ✋, **Espace** au clavier, ou clic sur la case visée (couper, casser, ramasser, parler, réparer, creuser…). **L'outil se choisit tout seul** selon ce qu'on vise (hache, pioche, marteau, pelle, faucille, canne, épée) ; l'icône du bouton le montre. Réglages ⚙ → « Outil choisi tout seul : Non » pour revenir au choix à la main (touches 1-8, Tab pour la roue).
+- **Courir** (26/11) : en marchant, garde le bouton ✋ appuyé (ou Maj au clavier) : on va 1,8 fois plus vite.
+- **Glisser** (labourer, semer) : le doigt, ou la souris clic maintenu.
+- **♿ Confort** (⚙ Réglages) : taille du texte (normal, grand, très grand), **vibrations** (activées au départ ; coup reçu, récolte, poisson pris, refus, niveau) et animations réduites.
 - **Barre rapide** (en bas) : les objets choisis dans le sac (« ☆ Barre rapide », 8 au plus). Un plat se mange d'un toucher ; une graine ou un objet à poser se prend en main. « ＋ » ouvre le sac.
 - **Magasins** (centre-ville) : on entre et on s'adresse au comptoir.
 - **Menus** (26/11) : à l'écran, ☰ (le menu), ⭐ (les quêtes) et 🎒 (le sac) ; une pastille rouge signale du nouveau. Le menu ☰ monte du bas (glisser vers le bas pour le fermer) et a 4 rubriques en tuiles : **🎒 Sac** (sac, équipement), **🛠️ Fabriquer** (recettes, forge, métiers), **📓 Carnet** (quêtes, activités, liens, histoire, poissons), **👥 Partie** (joueurs en multi, carte, réglages). Pêche, équipement et forge apparaissent quand ils servent. Carte : aussi la touche M.
@@ -43,9 +45,9 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 ## 8. Une journée
 - Une journée dure **environ 15 minutes** (6 h → 1 h du matin). La nuit tombe à 18 h.
 - Un mois (une saison) dure **30 jours** ; la semaine va du **lundi au dimanche**. Le week-end, les habitants se promènent en ville ou à la plage.
-- **Énergie** : chaque coup d'outil en coûte. Plus ton niveau monte, moins chaque effort coûte (−3 % par niveau, jusqu'à −30 %) et plus tu casses vite (−2 % de temps entre deux coups par niveau, jusqu'à −20 %). On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi un peu de vie.
+- **Énergie** : chaque coup d'outil en coûte. Plus ton niveau monte, moins chaque effort coûte (−3 % par niveau, jusqu'à −30 %) et plus tu casses vite (−2 % de temps entre deux coups par niveau, jusqu'à −20 %). On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi de la vie. **Énergie maximale : 100, puis 120 au niveau 5** (cadeau par courrier).
 - **Pas couché à 1 h** : réveil à la clinique, et Hailey se fait payer.
-- **La nuit** : rêve ou prémonition, énergie qui remonte, sauvegarde automatique ; **Franck, le coursier de nuit**, apporte l'argent des ventes de l'étal.
+- **La nuit** : les objets laissés au sol disparaissent (les outils, eux, sont gardés) ; rêve ou prémonition, énergie qui remonte, sauvegarde automatique ; **Franck, le coursier de nuit**, apporte l'argent des ventes de l'étal.
 
 ## 9. Outils
 | Outil | Où on l'obtient | Sert à |
@@ -66,14 +68,14 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **Arbres** (hache) → bois. Un arbre abattu laisse une **souche** : coupée, elle donne encore 1 à 2 bois ; laissée, elle repousse en 4 jours. Les arbres hors de la ferme repoussent à chaque saison ; un palmier donne parfois une noix de coco 🥥.
 - **Cailloux** : à la **carrière** (au nord de la ferme), plus sur la ferme.
 - **Filons** → minerai ; les filons rares scintillent.
-- **Fleurs et champignons** : couteau, en restant appuyé. **Baies et mûres** : buissons et ronces, repoussent en 2 jours.
+- **Fleurs et champignons** : couteau, en restant appuyé. **Baies et mûres** : buissons (3 à 5 baies) et ronces, repoussent en 2 jours. Les champignons rendent aussi un peu de vie.
 
 ## 11. Petits tas à creuser
 - Sur **ta ferme, en forêt, à la carrière et dans le dédale profond** ; ils reviennent chaque jour à de nouvelles places. Il faut la pelle (1 ⚡).
 - On y trouve : rien (10 %), des pierres (30 %), du bois (25 %), un champignon de saison (20 %), un **os** (15 %).
 
 ## 12. La carrière
-- Au nord de la ferme : un grand **dédale** aux allées larges. Les cailloux repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons (5 filons au plus).
+- Au nord de la ferme : un grand **dédale** aux allées larges. **6 cailloux** repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons (5 filons au plus).
 - Au centre, l'**énorme rocher** : 10 000 coups de pioche (2 cailloux tous les 10 coups, parfois un minerai). À plusieurs, tout le monde tape le même. Une fois cassé, un trou s'ouvre.
 - **Simplet, le mineur**, attend à l'entrée ; au niveau 5, il t'envoie une lettre.
 
@@ -99,18 +101,18 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 ## 17. La ferme
 - **Tente** (dans le sac au départ) : à déployer à côté de la cabane pour les premières nuits.
 - **Journal** : menu ☰ → 📓 Carnet (ou la table de la cabane) : quêtes, activités, liens, histoire.
-- **Ferme** : 72 × 54 cases, de l'herbe partout. Aucun enclos imposé : on **place** soi-même le poulailler, la porcherie, la niche et la grange (achat chez Harry en bois et pierres, puis un cadre vert ou rouge montre où il se pose).
+- **Ferme** : 72 × 54 cases, de l'herbe partout. Aucun enclos imposé : on **place** soi-même les bâtiments, **achetés chez Harry en argent** : **chenil 1 000 $ et poulailler 1 500 $ (dès le niveau 3)**, porcherie 2 500 $ (niveau 4), grange d'élevage 3 500 $ (niveau 5) ; un cadre vert ou rouge montre où il se pose.
 - **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres). Ensuite la **maison grandit** au marteau devant elle, niveau par niveau (💡 bois 60 + 30 × niveau, pierres 25 + 15 × niveau) : chaque niveau ajoute une pièce dont on choisit la forme (carrée, en L, en T, couloir). Étage au niveau 5, cave au niveau 10 ; dehors, la maison change aussi (paillasson et jardinière, lanterne, lucarne de l'étage, deuxième cheminée, trappe de la cave).
 - **Meubles** : ils se **fabriquent à l'établi** (bois, pierres, paille) — tabouret, caisse, plante (niveau 1), table, chaise (2), armoire, étagère, tapis de paille (3), lanterne, cheminée (4). Dans le sac : « 🪑 Poser », puis face à l'endroit voulu : ✋ pose (cadre vert = possible), ↻ tourne, ✕ annule. ✋ sur un meuble posé le reprend. Un meuble peut aller sur un tapis. Chez un voisin, on voit ses pièces et ses meubles.
 - **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
-- **Grange** : rafistoler (100 bois + 60 pierres) ; on y trouve la pelle.
+- **Grange** : rafistoler (**60 bois + 30 pierres**) ; on y trouve la pelle et la faucille.
 - **Champ** : au **niveau 3**, un **courrier** apporte **20 graines de blé**. Avec la pelle, on active le **mode labour 🟫** et on glisse sur l'herbe pour bêcher (1 ⚡ par carré), puis on choisit les graines et on glisse pour semer.
   - **Blé** : pousse en 1 jour ; 2 blés et 3 pailles par carré ; la faucille récolte tout le champ d'un coup.
   - **Maïs, carotte, foin** : graines au magasin général ; ils poussent en quelques minutes.
-- **Animaux** (marchand d'animaux) : poule (œufs), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
+- **Animaux** (marchand d'animaux) : poule (œufs, **150 $, 3 au plus**), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
 
 ## 18. Le poulailler avec Harry
-Une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper le poulailler. Il reste sur le chantier, marteau en main, jusqu’à la fin : apporte 300 bois et 200 pierres en touchant le chantier (en plusieurs fois). Ensuite, achète une poule à Sara.
+Dès le **niveau 3**, Harry (charpentier et menuisier) propose le poulailler : **1 500 $**, posé où tu veux sur la ferme. Ensuite, achète tes poules à Sara (150 $, 3 au plus).
 
 ## 19. Sara et l’animalerie
 Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’animaux, végétarienne, elle vit dans la zone résidentielle (en bas à droite) avec ses 4 chats.
@@ -124,9 +126,10 @@ Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’
 - Les **marchands** du centre-ville rachètent tout de suite ce qui correspond à leur commerce, à **20 %** du prix. Il n'y a plus de décharge.
 
 ## 21. Fabriquer et cuisiner
-- **Chaudron** : dès le jour 2, en allant voir Remy au restaurant, il donne le plan (10 pierres + 5 bois) (plus de quête dédiée depuis le 25/11). On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on découvre le plat (façon Breath of the Wild). 4 baies ou 3 mûres → confiture (+45 ⚡) ; avec 1 sucre → confiture sucrée (+60 ⚡). Chaque plat découvert va dans 📜 Recettes.
+- **Chaudron** : dès le jour 2, en allant voir Remy au restaurant, il donne le plan (10 pierres + 5 bois) (plus de quête dédiée depuis le 25/11). On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on découvre le plat (façon Breath of the Wild). 4 baies ou 3 mûres → confiture (+58 ⚡, +19 ❤️) ; avec 1 sucre → confiture sucrée (+78 ⚡, +26 ❤️). Les plats rendent de l'énergie **et de la vie**. Chaque plat découvert va dans 📜 Recettes.
 - **Établi** de la cabane : objets. Les recettes se débloquent selon le niveau ; au niveau 3, un courrier annonce le patron de la tisane (magasin général).
-- **Métiers** (10 niveaux) : Forgeron, Alchimiste, Couturier, Joaillier, Cuisinier, Charpentier.
+- **Métiers** (10 niveaux) : Forgeron, Alchimiste, **Tisseur** (il fabrique des vêtements pour les vendre : bonnet, chapeau, foulard, gilet ; ils ne se portent pas), Joaillier, Cuisinier, Charpentier.
+- **Sac en toile** (niveau 6) : un courrier apporte son patron ; fabriqué une fois, il ajoute **2 cases** au sac.
 
 ## 22. L’alchimie (Luna, niveau 9)
 Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.
@@ -137,18 +140,18 @@ Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion d
 
 ## 24. Niveaux et expérience
 - **XP** (25/11) : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 25 par quête du jour ; 32 par quête secondaire ; 80 par quête principale (+8 par étape) ; la fête d'accueil 32.
-- **Niveaux 1 à 10** : 30, 160, 420, 700, 1 100, 1 600, 2 350, 3 300, 4 600, **6 300 XP**. Repères pour un joueur moyen : niveau 2 le 2e jour, 3 vers le 7e, 5 vers le 16e, **10 vers le 100e jour**.
+- **Niveaux 1 à 10** : 30, 160, 420, 700, 1 100, 1 520, 2 120, 2 880, 3 920, **5 280 XP**. Repères pour un joueur moyen (simulations du 04/12) : niveau 5 vers le 7e jour, **10 vers le 92e jour**.
 - **Ce que débloquent les niveaux** (25/11 ; chaque déblocage arrive par courrier, dans la boîte aux lettres de la ferme) :
   - **2** : le patron de la tisane, au magasin général ;
   - **3** : les graines de blé et la quête « Le premier champ » (elle dit d'abord où trouver la pelle et la faucille : dans la grange) ;
   - **4** : la lettre de Rouky, qui t'invite à la cabane du pêcheur (avant, il ne parle pas de sa canne) ;
-  - **5** : la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
-  - **6** : (01/12 : les étagères de l'étal viennent maintenant de la réputation de l'étal) ;
+  - **5** : **+20 d'énergie maximale (120)** par courrier ; la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
+  - **6** : le patron du **sac en toile** (+2 cases) ;
   - **7** : la lettre d'Igor → quête « La forge d'Igor » : bâtir le **gros four** au fond de sa forge (60 pierres, 30 bois, au marteau), acheter le patron du **pantalon de forgeron** à son comptoir (150 $), le forger (50 pierres, 10 **tissus** : butin rare des monstres). Le pantalon se porte (emplacement 👖 Jambes) et donne **+3 dégâts** ;
   - **10** : la **diligence** : un arrêt (panneau 🐴) place de la cavalerie, à la gare, dans la zone résidentielle, à l'entrée de la forêt, à la montagne, au port, à la cabane du pêcheur et à la carrière ; on touche le panneau et on choisit sa destination ;
 
 ## 25. Niveaux 11 et 12
-Les niveaux 11 et 12 sont prêts (8 400 et 11 000 XP) mais **bloqués** : pour l'instant on ne dépasse pas le niveau 10. Au **niveau 11**, le Maire t’offre ses bottes de course par courrier : **+5 % de vitesse** de marche, pour toujours. Le niveau 12 (zoo) arrive bientôt.
+Les niveaux 11 et 12 sont prêts (7 380 et 9 980 XP) mais **bloqués** : pour l'instant on ne dépasse pas le niveau 10. Au **niveau 11**, le Maire t’offre ses bottes de course par courrier : **+5 % de vitesse** de marche, pour toujours. Le niveau 12 (zoo) arrive bientôt.
 
 Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vitrine : T-rex, tableaux, sculptures, plantes rares, Égypte ancienne et **métaux rares**.
 
@@ -222,4 +225,5 @@ Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques 
 ## 39. Mode god et éditeur des textes (pour Yvan)
 - **Réglages ⚙ → Mode god** : taper « yvan » (sur n'importe quel compte) l'active, pour la séance seulement (il n'est pas remis au prochain lancement) ; « Désactiver » l'enlève. Outils et passages ouverts, vitesse ×3, menu 🧭 (téléportation, argent, niveau, heure).
 - **✏️ Éditer les textes du jeu** (menu 🧭 ou Réglages) : chaque personnage (présentation, conversations, phrase d'attente, histoire, sujets, questions, réactions aux cadeaux, goûts, traits, bio) et les autres textes (courriers, quêtes, intro, fontaine, décor…). « 💾 Enregistrer » envoie en base : tous les joueurs ont le nouveau texte tout de suite, sans nouvelle version. « ↩️ Texte d'origine » annule. « 📊 Résumé » compte les répliques de chacun (⚠️ = pas assez). **« 🆕 À valider »** (bouton jaune) : tout ce que Claude a écrit et que tu n'as pas encore relu, surligné ; ✅ par ligne ou « ✅ Tout valider » (gardé en base).
+- **👕 Tenue (essai)** (menu 🧭) : essayer les tenues sur son personnage (couleurs par zone, chapeau, objet en main) ; atelier complet sur zedtk.com/farmwest/atelier.html.
 - **Répliques** : chaque habitant commence par sa présentation, puis ne dit chaque réplique qu'une fois ; quand il a tout dit, il répète sa phrase d'attente.

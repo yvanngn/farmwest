@@ -1,42 +1,66 @@
 # Liste de complétion de Farmwest
 
-Tout ce qu'un joueur peut accomplir, à cocher. À jour au **27/11/2026 (v0.3.5)**. ⏳ = décidé, pas encore dans le jeu.
+Tout ce qu'un joueur peut accomplir, à cocher. À jour au **04/12/2026 (v0.6.34)** ; quêtes, outils, bâtiments, animaux, poissons et métiers sont tirés des données du jeu (`node tools/completion.mjs`). ⏳ = décidé, pas encore dans le jeu.
 Le détail de chaque point est dans `docs/MANUEL.md`.
 
-## Quêtes principales
-- [ ] **Premiers pas** : tente · première nuit · pioche · hache · cabane retapée · four de Remy (couteau) · grange et pelle
-- [ ] **Se présenter au Maire** : aller à la fête du premier soir · faire connaissance · quitter le ranch
-- [ ] **Le premier étal** : rencontrer Suzie · mettre un objet en vente · première vente
-- [ ] **Le premier champ** : lire le courrier · bêcher des carrés · semer le blé · tout récolter à la faucille
-- [ ] **La canne de Rouky** : aller voir Rouky · trouver un os · le donner à Rox · recevoir la canne à pêche sommaire
-- [ ] **Ghostbuster** : 3 nuits · approcher l'esprit · ⏳ lui parler (objet à venir)
-- [ ] **Le centre de Golgolas** : lire la lettre · casser la météorite · centre niveau 1 (piles de 15)
-- [ ] **Des monstres à la caverne** (niveau 5) : lettre du shérif · épée et clé de Jojo · entrer dans la caverne
-- [ ] **La forge d’Igor** (niveau 7) : lettre · voir Igor · bâtir le gros four · patron du pantalon · forger le pantalon de forgeron
+<!-- auto:debut : généré par node tools/completion.mjs depuis les données du jeu, ne pas modifier à la main -->
 
-- [ ] **La semaine du Maire** : les 7 lettres et tous leurs objectifs
+## Quêtes principales
+- [ ] **Ghostbuster** : Un hululement dans la nuit… · Un « hoooou » la nuit suivante · La 3e nuit, aller voir sur la ferme · S'approcher de l'esprit de la vieille femme · Trouver un moyen de lui parler (objet à venir)
+- [ ] **Reconstruire la cabane** : Recevoir le marteau d’Igor · Retaper la cabane au marteau (bois et pierres)
+- [ ] **Les premières cultures** : Bêcher 6 carrés de terre (mode labour 🟫) · Semer des graines · Récolter quelque chose · Vendre 3 objets à l’étal
+- [ ] **Chez soi** : Fabriquer un objet à l’établi · Mettre un objet en vente à l’étal · Atteindre le niveau 4
+- [ ] **Premiers pas** : Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane · Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) · Trouver la pioche · Trouver la hache · Aider Rémy le cuistot à réparer son four · Rafistoler la grange
+- [ ] **Se présenter au Maire** : Ce soir, aller au ranch du Maire · Faire connaissance avec les habitants · Quitter le ranch quand tu veux : le temps reprendra
+- [ ] **Le premier champ** : Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe) · Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) · Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme · Choisir les graines de blé dans le sac et glisser sur les carrés pour semer · Le lendemain, récolter tout le champ d’un coup à la faucille
+- [ ] **Le premier étal** : Rencontrer Hailey à l'étal de la place du panneau · Mettre un objet en vente à l'étal · Attendre que quelqu’un l’achète
+- [ ] **La cuisine du chef** : Passer voir Remy au restaurant : il veut t’apprendre à cuisiner · Fabriquer le chaudron · Le poser sur la ferme · Y faire cuire des baies ou des mûres
+- [ ] **Le centre de Golgolas** : Lire la lettre de Golgolas (boîte aux lettres de la ferme) · Casser la météorite devant son centre, au sud de la gare · Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
+- [ ] **La forge d’Igor** : Lire la lettre d’Igor (boîte aux lettres de la ferme) · Aller voir Igor à son comptoir, dans la forge du centre-ville · Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) · Acheter le patron du pantalon de forgeron au comptoir de la forge · Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
+- [ ] **Des monstres à la caverne** : Lire la lettre du shérif (boîte aux lettres de la ferme) · Aller voir Jojo, devant son bureau au sud-ouest du centre-ville · Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
+- [ ] **La canne de Rouky** : Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur · Trouver un os pour Rox aide toi de la pelle 🪏 · Donner l'os à Rox : il te donnera sa canne à pêche
+- [ ] **La semaine du Maire — jour 1** : Déployer la tente à côté de la cabane · Trouver la pioche et la hache · Aller à la fête du Maire, ce soir au ranch
+- [ ] **La semaine du Maire — jour 2** : Ramasser 20 bois · Ramasser 10 pierres · Discuter avec 3 habitants
+- [ ] **La semaine du Maire — jour 3** : Répondre à une demande du panneau d’affichage
+- [ ] **La semaine du Maire — jour 4** : Passer voir Remy au restaurant · Aider Remy à réparer son four
+- [ ] **La semaine du Maire — jour 5** : Offrir un cadeau à un habitant
+- [ ] **La semaine du Maire — jour 6** : Récupérer le chaudron · Faire cuire des baies au chaudron
+- [ ] **La semaine du Maire — jour 7** : Retaper la cabane · Rafistoler la grange (la pelle est dedans)
 
 ## Quêtes secondaires
-- [ ] **Agrandir la cabane** (80 bois + 30 pierres)
-- [ ] **La maison qui grandit** : niveau 5 (étage) · niveau 10 (cave) · une pièce de chaque forme
-- [ ] **Un vrai lit** : plan chez Harry · fabriquer · installer
-- [ ] **Un coffre pour ranger** : plan chez Harry · fabriquer
-- [ ] **Le rocher du centre** : lire la lettre de Simplet · casser l'énorme rocher (10 000 coups)
-- [ ] **Le cabinet vétérinaire de Myst** : 5 cœurs avec Myst · l'écouter · bâtir le cabinet (1 200 bois + 600 pierres) · le lui annoncer
-- [ ] Quêtes du jour du panneau (une par jour)
-- [ ] Demandes de fabrication (une par habitant et par semaine)
+- [ ] **Le rocher du centre** : Lire la lettre envoyée par Simplet, le mineur · Casser l'énorme rocher au centre de la carrière
+- [ ] **Les pages égarées** : Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)
+- [ ] **Le poulailler** : Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) · Acheter une poule à Sara, à l’animalerie du centre-ville
+- [ ] **Agrandir la cabane** : L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
+- [ ] **La maison qui grandit** : Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! · Continuer jusqu'au niveau 10 : une cave sous la maison
+- [ ] **Un vrai lit** : Acheter le plan du lit chez Harry Fordson, le charpentier · Fabriquer le lit · L'installer dans la cabane
+- [ ] **Un coffre pour ranger** : Acheter le plan du coffre chez Harry Fordson, le charpentier · Fabriquer un coffre
+- [ ] **Le cabinet vétérinaire de Myst** : Devenir ami avec Myst (5 cœurs) · Écouter Myst : il rêve de soigner les animaux · Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres) · Annoncer la nouvelle à Myst
+- [ ] Quêtes du jour du panneau · demandes de fabrication (une par habitant et par semaine)
 
 ## Outils
-- [ ] Pioche · Hache · Marteau · Couteau · Pelle · Faucille · Canne à pêche sommaire · Épée (Jojo, niveau 5)
+- [ ] Hache · Pioche · Pelle · Faucille · Marteau · Couteau · Canne à pêche · Épée
 - [ ] Minage niveau 10 · Bûcheron niveau 10
+
+## Bâtiments et animaux
+- [ ] Poulailler (1 500 $, niveau 3) · Porcherie (2 500 $, niveau 4) · Chenil (1 000 $, niveau 3) · Bergerie (3 500 $, niveau 5)
+- [ ] Un animal de chaque espèce : Poule (150 $, 3 au plus) · Lapin (800 $) · Cochon (1 200 $) · Mouton (1 500 $) · Chien (600 $) · Chat (300 $)
+
+## Pêche
+- [ ] Les 12 poissons : Gardon · Carpe · Brochet · Anguille · Sardine · Maquereau · Dorade · Thon · Pieuvre · Omble des glaces · Truite givrée · Lotte bleue
+
+## Métiers
+- [ ] Chaque métier au niveau 10 : Forgeron · Alchimiste · Tisseur · Joaillier · Cuisinier · Charpentier
+
+<!-- auto:fin -->
 
 ## Ferme et élevage
 - [ ] Consulter le grand panneau de la place (calendrier, météo) · noter un rendez-vous dans l'année
-- [ ] Placer le poulailler, la porcherie, la niche et la grange
+- [ ] Placer chaque bâtiment (liste plus haut)
 - [ ] Fabriquer et poser chaque meuble (10) · une pièce de chaque forme · maison niveau 10
 - [ ] Cabane retapée · Cabane agrandie · Lit installé · Grange rafistolée · Premier coffre · Chaudron posé
 - [ ] Récolter du blé · du maïs · des carottes · du foin
-- [ ] Un animal de chaque espèce (poule, lapin, cochon, mouton, chien, chat) · un produit de chacun (œuf, laine de lapin, truffe, laine)
+- [ ] Un produit de chaque animal (œuf, laine de lapin, truffe, laine)
 
 ## Ramassage, minage et creusage
 - [ ] Bois, pierres, fleurs, champignons, baies, mûres, noix de coco
@@ -56,15 +80,12 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] Vendre à l'étal · vendre au prix fort (× 3,5) · revendre à un marchand
 - [ ] Boire chaque boisson du saloon Baloon · jeter une pièce dans la fontaine · gagner au Farm Ball avec chaque personnage · gagner un duel · gagner une partie de black jack contre Franck
 
-## Pêche
-- [ ] Premier poisson · Les 12 poissons
-
 ## Fabrication et cuisine
 - [ ] Une confiture · une confiture sucrée (sucre de Jade) · toutes les recettes de chaque niveau
-- [ ] Chaque métier au niveau 10 : Forgeron · Alchimiste · Couturier · Joaillier · Cuisinier · Charpentier
+- [ ] Fabriquer chaque vêtement du tisseur (bonnet, chapeau, foulard, gilet) · le sac en toile (+2 cases)
 
 ## Niveaux et zones
-- [ ] Niveau 2 (tisane) · 3 (premier champ) · 4 (lettre de Rouky) · 5 (épée, caverne, Golgolas, Simplet) · 6 (caisse d'étal, 12 objets) · 10 (diligence)
+- [ ] Niveau 2 (tisane) · 3 (premier champ) · 4 (lettre de Rouky) · 5 (épée, caverne, Golgolas, Simplet) · 5 (énergie 120) · 6 (sac en toile) · 10 (diligence)
 - [ ] Visiter chaque zone : gare · centre-ville · rond-point · zone résidentielle · ranch · fête foraine · cabane du pêcheur · port · forêt (coffre du labyrinthe) · montagne · caverne · clairière de Golgolas · carrière · dédale profond · les 4 fermes
 - [ ] Aller à la fête d'accueil du Maire · gagner un chifoumi contre chacun des 5 joueurs
 - [ ] Attraper Bynou pour Jade

@@ -98,11 +98,11 @@ export const PROFILS = {
   decouvreur: { food: 3, stopE: 0.2, bed: 22 * 60, eat: true, quests: false, realPerDay: 4, label: 'Découvreur (ignore les quêtes)' },
 };
 
-export function playGame({ days: DAYS = 21, seed: SEED = 1, profil = 'moyen', reglages = null } = {}) {
+export function playGame({ days: DAYS = 21, seed: SEED = 1, profil = 'moyen', reglages = null, ecoute = null, chaqueJour = null } = {}) {   // 04/12 (U1) : ecoute(g) au début, chaqueJour(g, jour) chaque soir
   const undoReglages = applyReglages(reglages || {});
-  try { return playGame0({ DAYS, SEED, profil, reglages: reglages || {} }); } finally { undoReglages(); }
+  try { return playGame0({ DAYS, SEED, profil, reglages: reglages || {}, ecoute, chaqueJour }); } finally { undoReglages(); }
 }
-function playGame0({ DAYS, SEED, profil, reglages }) {
+function playGame0({ DAYS, SEED, profil, reglages, ecoute, chaqueJour }) {
   const P = PROFILS[profil] || PROFILS.moyen;
 let seed = SEED; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 const clock = { t: 1e12 };
@@ -120,6 +120,7 @@ const toasts = [], crashes = [];
 let sayDepth = 0;
 g.bus.on('say', d => { if (sayDepth > 5) return; sayDepth++; try { d && d.onEnd && d.onEnd(); } finally { sayDepth--; } });
 g.bus.on('toast', t => toasts.push({ day: day(), t: String(t) }));
+if (ecoute) ecoute(g);
 g.enterScene = (to, sp) => enterScene(g, to, sp || spawnIn(g.S, to));
 const day = () => T.dayIndex(g.S);
 const safe = (what, f) => { try { return f(); } catch (e) { crashes.push({ day: day(), what, err: (e.stack || String(e)).split('\n').slice(0, 3).join(' ← ').replace(/file:\/\/\S*?\/farmwest\//g, '') }); return false; } };
@@ -386,6 +387,7 @@ for (let d = 0; d < DAYS; d++) {
   log.push({ day: today, did: [...new Set(did)], wood: inv('wood'), stone: inv('stone'), money: g.S.money, energy: Math.round(g.S.energy), level: g.S.pxp,
     lvl: levelOf(g.S.pxp || 0), xp: (g.S.pxp || 0) - xp0, earned: (st1.earned || 0) - (st0.earned || 0), spent: (st1.spent || 0) - (st0.spent || 0), dMoney: g.S.money - m0,
     outAt, eatE: Math.round(g.eatE || 0), food: foodStock(), news: [...news, ...steps], actMin });
+  if (chaqueJour) safe('chaqueJour', () => chaqueJour(g, today));
 }
 
 if (process.env.DEBUG) { console.log('baies', inv('berries'), 'mûres', inv('mures'), 'pots', JSON.stringify(g.S.pots), 'recettes', g.S.recipes); console.log(toasts.filter(t => /baie|chaudron|🍲|mûre|cuis/i.test(t.t)).slice(-12).map(t => 'j' + t.day + ' ' + t.t).join('\n')); console.log('outils', g.S.tools, 'énergie', g.S.energy, 'bois voulu', wantWood(), 'pierres voulues', wantStone(), 'grange', need('grange'), 'repair', JSON.stringify(g.S.repair));

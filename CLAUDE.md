@@ -70,3 +70,9 @@
 - Moteur unique : `src/render/tenue.js` (recoloration qui garde les ombres, chapeau et outil accrochés, planche composée une fois par tenue). Utilisé par le jeu (`L.tenue` dans le look, dessiné par `drawHeroPlanche`) et par `atelier.html` (lien dans le mode god → 👕 Tenue).
 - Le look voyage déjà en entier en multi et dans la sauvegarde : rien d'autre à faire pour qu'une tenue soit vue des autres.
 - Outils de préparation : `tools/persos/zones.py` (zones et accroches), `tools/persos/composer.py` (aperçus).
+
+## Ergonomie (chantier 4, 04/12)
+- Audits hors jeu : `node tools/ecrans.mjs [tailles] [--texte grand|tres]` (écrans, paysage, contrastes, daltonisme → `docs/ECRANS.md`), `node tools/zones.mjs` (zones et chemins → `docs/ZONES.md`), `node tools/tuto.mjs` (premières fois → `docs/TUTORIEL.md`). Captures dans `sorties/` (hors dépôt).
+- **Manuel** : après toute modification de `docs/MANUEL.md`, lancer `node tools/manuel-jeu.mjs` (onglet ❓ Aide du jeu) ; après un changement de quêtes, outils, bâtiments, animaux, poissons ou métiers, lancer `node tools/completion.mjs`. Les tests refusent un fichier en retard.
+- Un conseil qui dit « appuie sur ✋ » ou « glisse le doigt » dit aussi quoi faire au clavier (Espace) et à la souris (clic maintenu) : `tools/tuto.mjs` les compte.
+- Réglages de confort : `src/ui/confort.js` (taille du texte, vibrations activées par défaut, animations réduites).
