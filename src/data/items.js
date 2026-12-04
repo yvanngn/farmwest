@@ -16,8 +16,8 @@ export const ITEMS = {
   hay: { n: 'Foin', p: 1, i: '🟨', buy: 40, keep: true },   // cher exprès : mieux vaut le cultiver (graines 4 $ → 3 foins)
   wool: { n: 'Laine', p: 120, i: '🧶' },
   rabbit_wool: { n: 'Laine de lapin', p: 90, i: '🤍' },
-  bread: { n: 'Pain', p: 20, i: '🍞', buy: 40, eat: { e: 25 } },
-  croissant: { n: 'Croissant', p: 30, i: '🥐', buy: 60, eat: { e: 35, h: 5 } },
+  bread: { n: 'Pain', p: 20, i: '🍞', buy: 40, eat: { e: 32 } },
+  croissant: { n: 'Croissant', p: 30, i: '🥐', buy: 60, eat: { e: 46, h: 6 } },
   flour: { n: 'Farine', p: 15, i: '🥣', buy: 30 },
   beef: { n: 'Bœuf', p: 60, i: '🥩', buy: 120 },
   ham: { n: 'Jambon', p: 45, i: '🍖', buy: 90 },
@@ -36,11 +36,16 @@ export const ITEMS = {
   bague_cuivre: { n: 'Bague de cuivre', p: 90, i: '💍' },
   potion_vie: { n: 'Potion de vie', p: 90, i: '🧪', eat: { e: 5, h: 10 }, potion: true },   // 25/11 : niveau 9 (Luna) — 💡 prix
   tisane: { n: 'Tisane fleurie', p: 30, i: '🍵', eat: { e: 15, h: 10 } },
-  bonnet: { n: 'Bonnet de laine', p: 200, i: '🧢' },
-  ragout: { n: 'Ragoût', p: 160, i: '🍲', eat: { e: 60, h: 10 } },
-  soupe_poisson: { n: 'Soupe de poisson', p: 90, i: '🥣', eat: { e: 45 } },
-  confiture_mures: { n: 'Confiture de mûres', p: 30, i: '🍯', eat: { e: 45 } },   // 16/11 : confitures (avant : soupes)
-  confiture_baies: { n: 'Confiture de baies', p: 25, i: '🍯', eat: { e: 45 } },
+  bonnet: { n: 'Bonnet de laine', p: 300, i: '🧢', cloth: true },   // 04/12 : 300 $ (2 laines valent 240 $) 💡
+  // 04/12 (décision de l'utilisateur) : vêtements du tisseur, à vendre (on ne les porte pas) 💡 prix
+  chapeau_paille: { n: 'Chapeau de paille', p: 30, i: '👒', cloth: true },
+  foulard: { n: 'Foulard', p: 60, i: '🧣', cloth: true },
+  gilet_laine: { n: 'Gilet de laine', p: 700, i: '🦺', cloth: true },
+  sac_toile: { n: 'Sac en toile (+2 places)', p: 0, i: '👜' },
+  ragout: { n: 'Ragoût', p: 160, i: '🍲', eat: { e: 78, h: 13 } },
+  soupe_poisson: { n: 'Soupe de poisson', p: 90, i: '🥣', eat: { e: 58 } },
+  confiture_mures: { n: 'Confiture de mûres', p: 30, i: '🍯', eat: { e: 58 } },   // 16/11 : confitures (avant : soupes)
+  confiture_baies: { n: 'Confiture de baies', p: 25, i: '🍯', eat: { e: 58 } },
   // 24/11 (demande de l'utilisateur) : le sucre, donné par Jade quand on attrape Bynou ; avec des baies ou des mûres,
   // une confiture sucrée qui rend un peu plus d'énergie (💡 +60 au lieu de +45).
   sucre: { n: 'Sucre', p: 6, i: '🍬' },
@@ -48,15 +53,15 @@ export const ITEMS = {
   shell_spiral: { n: 'Coquillage spirale', p: 12, i: '🐚' },
   shell_fan: { n: 'Coquille en éventail', p: 15, i: '🦪' },
   crab: { n: 'Crabe', p: 30, i: '🦀' },
-  crab_cooked: { n: 'Crabe grillé', p: 55, i: '🦞', eat: { e: 40 } },
+  crab_cooked: { n: 'Crabe grillé', p: 55, i: '🦞', eat: { e: 52 } },
   coconut: { n: 'Noix de coco', p: 18, i: '🥥', eat: { e: 20 } },   // 25/11 : tombe rarement des palmiers de la plage 💡
   // 25/11 (demande de l'utilisateur) : boissons d'Ed au saloon Baloon. Le coca est un peu plus cher mais donne un petit coup
   // de vitesse (+50 %) pendant 5 minutes réelles de jeu. 💡 prix et énergie.
   limonade: { n: 'Limonade', p: 5, i: '🍋', buy: 10, eat: { e: 15 } },
   jus: { n: 'Jus de fruits', p: 7, i: '🧃', buy: 15, eat: { e: 22 } },
   coca: { n: 'Coca', p: 10, i: '🥤', buy: 20, eat: { e: 15 }, boost: { speed: 0.5, ms: 5 * 60 * 1000 } },
-  confiture_baies_sucree: { n: 'Confiture de baies sucrée', p: 40, i: '🍯', eat: { e: 60 } },
-  confiture_mures_sucree: { n: 'Confiture de mûres sucrée', p: 45, i: '🍯', eat: { e: 60 } },
+  confiture_baies_sucree: { n: 'Confiture de baies sucrée', p: 40, i: '🍯', eat: { e: 78 } },
+  confiture_mures_sucree: { n: 'Confiture de mûres sucrée', p: 45, i: '🍯', eat: { e: 78 } },
   chest: { n: 'Coffre', p: 0, i: '📦', keep: true },
   chest_gold: { n: 'Coffre en or', p: 1500, i: '🧰', keep: true },   // 25/11 : la cachette de Manu ; se pose comme un coffre, se vend cher (💡 1500 $)             // appris auprès d'Igor ; à poser plus tard
   bed: { n: 'Lit', p: 0, i: '🛏️', keep: true },                 // 18/11 : plan acheté chez Harry, s'installe dans la cabane
@@ -92,6 +97,7 @@ export const ITEMS = {
 
 // Champignons de saison (forêt) : une espèce courante et une rare par saison, en 3 tailles.
 // Le gros est rare et vaut bien plus ; l'espèce rare est chère. (💡 espèces et prix proposés par Claude)
+// 04/12 (décision de l'utilisateur) : plats × 1,3 (énergie et vie) ; les champignons se mangent et rendent un peu de vie.
 export const MUSHROOMS = [
   [{ id: 'mousseron', n: 'Mousseron', p: 15, c: '#e8dcc0' }, { id: 'morille', n: 'Morille', p: 80, c: '#8a6a4a', rare: true }],
   [{ id: 'girolle', n: 'Girolle', p: 20, c: '#f2b33a' }, { id: 'oronge', n: 'Oronge', p: 90, c: '#e8602a', rare: true }],
@@ -100,7 +106,7 @@ export const MUSHROOMS = [
 ];
 export const SIZES = { s: { n: 'petit', k: 1 }, m: { n: 'moyen', k: 1.6 }, l: { n: 'gros', k: 3 } };
 for (const season of MUSHROOMS) for (const m of season) for (const [sz, S] of Object.entries(SIZES))
-  ITEMS[`${m.id}_${sz}`] = { n: `${m.n} (${S.n})`, p: Math.round(m.p * S.k), i: '🍄', mush: m.id };
+  ITEMS[`${m.id}_${sz}`] = { n: `${m.n} (${S.n})`, p: Math.round(m.p * S.k), i: '🍄', mush: m.id, eat: { e: 2, h: Math.round(4 * S.k) } };   // 04/12 : un peu de vie (4 / 6 / 12) 💡
 
 export const TOOLS = [
   { id: 'hand', n: 'Main', i: '✋' },

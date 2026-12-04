@@ -8,7 +8,10 @@ export const PATTERNS = {
   p_chaudron: { n: 'Patron du chaudron', recipe: 'chaudron', price: 50, shop: 'forge', job: 'forgeron', soon: true },   // 20/11 : c'est Remy qui le donne (quête « La cuisine du chef »)
   p_bague: { n: 'Patron : bague de cuivre', recipe: 'bague_cuivre', price: 120, shop: 'forge', job: 'joaillier', soon: true },
   p_tisane: { n: 'Patron : tisane fleurie', recipe: 'tisane', price: 60, shop: 'stall', job: 'alchimiste', lvl: 2 },   // 25/11 : en vente au niveau 2 (courrier)
-  p_bonnet: { n: 'Patron : bonnet de laine', recipe: 'bonnet', price: 80, shop: 'stall', job: 'couturier', soon: true },
+  p_bonnet: { n: 'Patron : bonnet de laine', recipe: 'bonnet', price: 80, shop: 'stall', job: 'couturier', lvl: 4 },   // 04/12 : en vente (tisseur)
+  p_chapeau: { n: 'Patron : chapeau de paille', recipe: 'chapeau_paille', price: 50, shop: 'stall', job: 'couturier', lvl: 3 },   // 04/12 : tisseur 💡 prix
+  p_foulard: { n: 'Patron : foulard', recipe: 'foulard', price: 120, shop: 'stall', job: 'couturier', lvl: 5 },
+  p_gilet: { n: 'Patron : gilet de laine', recipe: 'gilet_laine', price: 300, shop: 'stall', job: 'couturier', lvl: 7 },
   p_pain: { n: 'Patron : pain maison', recipe: 'pain', price: 40, shop: 'bakery', job: 'cuisinier', pot: true, soon: true },
   p_ragout: { n: 'Patron : ragoût', recipe: 'ragout', price: 90, shop: 'butcher', job: 'cuisinier', pot: true, soon: true },
   p_soupe_poisson: { n: 'Patron : soupe de poisson', recipe: 'soupe_poisson', price: 90, shop: 'fishmonger', job: 'cuisinier', pot: true, soon: true }

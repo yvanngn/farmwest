@@ -54,7 +54,8 @@ s'il n'apporte plus rien (❓ à trancher en fin de chantier).
 - E3 : `tools/reglages.mjs` → `docs/PROPOSITIONS-REGLAGES.md` (8 scénarios, réglages d'essai en mémoire) ; constats et propositions : **`docs/RAPPORT-EQUILIBRAGE.md`**.
 - E4 : économie par activité ($ par ⚡, $ par heure) ; multi : économies indépendantes (sauf échanges et marché).
 - E5 : `docs/PARCOURS.md` refait en entier.
-- ❓ **À décider par l'utilisateur** : propositions A à H du rapport (énergie, nourriture, carrière, sac, monstres, XP, panneau, marchands) et pistes de contenu pour le 2e-4e mois (zoo au niveau 12 inaccessible).
+- ✅ 04/12 (v0.6.29) : décisions appliquées (énergie 120 au niveau 5, plats × 1,3, buissons 3-5, champignons, carrière 6/j, niveaux 6-10 × 0,8, poulailler 1 500 $ au niveau 3, bâtiments en argent, poules 150 $ × 3, tisseur, sac en toile au niveau 6) : voir le rapport.
+- ❓ Restent : monstres, panneau (G), marchands (H), contenu du 2e-4e mois ; propositions A à H du rapport (énergie, nourriture, carrière, sac, monstres, XP, panneau, marchands) et pistes de contenu pour le 2e-4e mois (zoo au niveau 12 inaccessible).
 
 ## Lot E3 — Courbe de progression
 - [ ] **Jour 1 → 30** (premier mois) et **jour 30 → 120** (une année) : frise « quand débloque-t-on quoi » (zones, outils, recettes, bâtiments, quêtes, niveaux 1-10, compétences, réputation de l'étal), par profil, avec la dispersion.

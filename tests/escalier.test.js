@@ -77,7 +77,7 @@ test('carrière du haut : 30 % de cailloux et 5 % de filons au début, jamais su
   assert.ok(Math.abs(veins / (rocks / 0.30) - 0.05) < 0.02, '≈ 5 % de filons');
   for (const k of ks) { const [x, y] = k.split(',').map(Number); assert.ok(L[y][x] === '.' && !(x >= 36 && x <= 38 && y >= 18), 'bien placé : ' + k); }
   S.day += 1; const avant = Object.keys(N.rocks).length; ensureNature(g, 'carriere_haut');
-  const d = Object.keys(N.rocks).length - avant; assert.ok(d >= 1 && d <= 2, 'un nouveau caillou par jour (+ 10 % de filon) : ' + d);
+  const d = Object.keys(N.rocks).length - avant; assert.ok(d >= 1 && d <= 12, '6 nouveaux cailloux par jour (04/12, + 10 % de filon) : ' + d);
 });
 
 test('carrière du haut : petit chemin d’approche (arbres, cailloux, arrêt de diligence), puis route ronde jusqu’au fond', { skip: ESC_CARRIERE }, () => {

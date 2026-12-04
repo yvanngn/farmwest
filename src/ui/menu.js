@@ -160,12 +160,12 @@ export function createMenu(g, opts) {
         + Object.entries(NEED.vein).filter(([v]) => v !== 'tin').map(([v, n]) => row(VEINS[v].n, 'mining', n)).join('') + '</ul>';
     },
     carpenter(S) {
-      const why = { money: "Pas assez d'argent", wood: 'Pas assez de bois', stone: 'Pas assez de pierre' };
+      const why = { money: "Pas assez d'argent", wood: 'Pas assez de bois', stone: 'Pas assez de pierre', level: 'Niveau insuffisant' };
       return sellBtn('carpenter') + patternGrid(S, 'carpenter') + '<p class="info">Les bâtiments se construisent au nord de l\'enclos, sur leur emplacement balisé.</p><div class="grid">' + Object.entries(BUILDINGS).map(([id, b]) => {
         const r = canBuild(S, id), c = b.cost;
         return card(`<div class="t">${b.i} <b>${b.n}</b></div><div>Pour les ${b.for} · ${b.cap} places</div>`
           + (S.built && S.built[id] ? '<div>Construit ✔</div>'
-            : `<div>${c.money} $ · ${c.wood} 🪵 <small>(${S.inv.wood || 0})</small> · ${c.stone} 🪨 <small>(${S.inv.stone || 0})</small></div><button data-build="${id}" ${r.ok ? '' : 'disabled'}>Construire</button>${r.ok ? '' : `<small>${why[r.why] || ''}</small>`}`));
+            : `<div>${c.money} $${c.wood ? ` · ${c.wood} 🪵 <small>(${S.inv.wood || 0})</small>` : ''}${c.stone ? ` · ${c.stone} 🪨 <small>(${S.inv.stone || 0})</small>` : ''}${b.lvl ? ` · niveau ${b.lvl}` : ''}</div><button data-build="${id}" ${r.ok ? '' : 'disabled'}>Construire</button>${r.ok ? '' : `<small>${why[r.why] || ''}</small>`}`));
       }).join('') + (() => {
         const r = canRepairBench(S), c = WORKBENCH.cost;
         return card(`<div class="t">${WORKBENCH.i} <b>${WORKBENCH.n}</b></div><div>L'établi de ta maison, pour fabriquer des objets</div>`
@@ -175,7 +175,7 @@ export function createMenu(g, opts) {
     animals(S) {
       return sellBtn('feed') + shopGrid(S, 'feed') + '<h3>🐾 Animaux</h3><div class="grid">' + Object.entries(ANIMALS).filter(([id]) => isUnlocked(S, id)).map(([id, a]) => {
         const r = canBuyAnimal(S, id), home = a.home && BUILDINGS[a.home];
-        const why = { home: `Il faut d'abord ${home ? home.un : ''} (charpentier)`, full: home ? home.plein : '', money: "Pas assez d'argent" };
+        const why = { home: `Il faut d'abord ${home ? home.un : ''} (charpentier)`, full: home ? home.plein : '', money: "Pas assez d'argent", max: 'Pas plus pour l’instant' };
         return card(`<div class="t">${a.i} <b>${a.n}</b></div><div>${a.buy} $${a.prod ? ` · ${iconHTML(a.prod)} tous les ${a.every} j` : ' · compagnon'}</div>`
           + (home ? `<small>${home.i} ${home.n} : ${homeCount(S, a.home)}/${home.cap}</small>` : '<small>Vit en liberté</small>')
           + `<button data-animal="${id}" ${r.ok ? '' : 'disabled'}>Acheter</button>${r.ok ? '' : `<small>${why[r.why]}</small>`}`);

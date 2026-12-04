@@ -153,8 +153,7 @@ export const QUESTS = {
   poulailler: {
     n: 'Le poulailler', i: '🐔', unlock: S => !!S.coopJob,
     steps: [
-      { id: 'bois', t: 'Apporter 300 bûches de bois au chantier du poulailler (Harry y est)', done: S => (S.coopJob?.wood || 0) >= 300 },
-      { id: 'pierre', t: 'Apporter 200 pierres au chantier', done: S => (S.coopJob?.stone || 0) >= 200 },
+      { id: 'acheter', t: 'Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $)', done: S => !!(S.built && S.built.coop) },   // 04/12 (décision de l'utilisateur)
       { id: 'poule', t: 'Acheter une poule à Sara, à l’animalerie du centre-ville', done: S => (S.animals || []).some(a => a.type === 'chicken') }
     ]
   },

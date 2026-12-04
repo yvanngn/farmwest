@@ -96,6 +96,7 @@ export function migrate(raw) {
   for (const [o, n] of [['soupe_baies', 'confiture_baies'], ['soupe_mures', 'confiture_mures']]) if (s.inv && s.inv[o]) { s.inv[n] = (s.inv[n] || 0) + s.inv[o]; delete s.inv[o]; }   // 16/11 : soupes → confitures
   if (s.scene === 'carriere2') { s.scene = 'carriere'; s.x = 23.5; s.y = 38.6; }   // 21/11 : l'ancienne carrière profonde n'existe plus
   if (s.nature) delete s.nature.carriere2;
+  if (s.coopJob && !s.coopJob.done && (s.coopJob.wood || s.coopJob.stone)) { s.inv = { ...s.inv, wood: (s.inv.wood || 0) + (s.coopJob.wood || 0), stone: (s.inv.stone || 0) + (s.coopJob.stone || 0) }; s.coopJob = { ...s.coopJob, wood: 0, stone: 0 }; }   // 04/12 : plus de chantier : ce qui avait été déposé est rendu
   if (s.look) s.look.backpack = 0;   // 21/11 : plus de sac à dos sur le héros
   s.v = CFG.VERSION;
   return s;

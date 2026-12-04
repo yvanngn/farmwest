@@ -7,7 +7,12 @@ export const HAND_RECIPES = {
   chaudron: { out: 'chaudron', q: 1, in: { stone: 10, wood: 5 }, cat: 'feu', job: 'forgeron', lvl: 1 },   // 💡 patron acheté à la forge
   bague_cuivre: { out: 'bague_cuivre', q: 1, in: { copper_ore: 3, stone: 2 }, cat: 'bijoux', job: 'joaillier', lvl: 4 },
   tisane: { out: 'tisane', q: 1, in: { berry: 2, paquerette: 2 }, cat: 'potions', job: 'alchimiste', lvl: 2 },   // 25/11 : patron au magasin général dès le niveau 3
-  bonnet: { out: 'bonnet', q: 1, in: { wool: 2 }, cat: 'couture', job: 'couturier', lvl: 3 }
+  bonnet: { out: 'bonnet', q: 1, in: { wool: 2 }, cat: 'couture', job: 'couturier', lvl: 3 },
+  // 04/12 (décision de l'utilisateur) : métier de tisseur 💡 ingrédients
+  chapeau_paille: { out: 'chapeau_paille', q: 1, in: { straw: 12 }, cat: 'couture', job: 'couturier', lvl: 3 },
+  foulard: { out: 'foulard', q: 1, in: { tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 5 },
+  gilet_laine: { out: 'gilet_laine', q: 1, in: { wool: 4, tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 7 },
+  sac_toile: { out: 'sac_toile', q: 1, in: { straw: 20, tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 6, once: true }   // patron offert au niveau 6 : +2 places, une seule fois
 };
 export const START_RECIPES = [];   // 20/11 : plus de feu de camp (la cuisine se fait au chaudron)
 // Onglets des recettes, par type d'objet (les autres types viendront avec les nouvelles recettes).
@@ -19,7 +24,7 @@ export const COOK_MS = 5000;
 // 3e valeur : 'mure' = ronce à mûres (sinon baies). 16/11 : plus de buissons et des mûres (demande de l'utilisateur, 💡 emplacements).
 export const BUSHES = [[8, 16], [12, 17], [4, 27], [11, 34], [13, 29], [21, 22], [26, 17], [6, 15], [18, 26], [29, 22], [31, 15],
   [14, 32, 'mure'], [27, 32, 'mure'], [20, 30, 'mure'], [33, 27, 'mure'], [6, 22, 'mure']];
-export const BERRY_DAYS = 2, BERRY_PICK = [2, 4];
+export const BERRY_DAYS = 2, BERRY_PICK = [3, 5];   // 04/12 (décision de l'utilisateur) : 3 à 5 fruits par buisson (avant 2 à 4)
 export const MAX_FIRES = 3;
 import { FURN } from './furniture_data.js';
 export const RECIPES = [

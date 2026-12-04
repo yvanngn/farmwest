@@ -7,6 +7,23 @@ D'après des centaines de parties jouées par le robot avec les **vrais système
 Une journée de jeu ≈ 15 min réelles. Joueur tranquille : 30 min par jour réel (≈ 2 journées de jeu) ; moyen : 1 h (≈ 4).
 Limite à garder en tête : le robot joue tout le jeu actuel sauf le dédale profond (derrière l'énorme rocher de 10 000 coups), le zoo et le chantier du poulailler qu'il n'atteint pas (300 bois + 200 pierres).
 
+## ✅ Décisions de l'utilisateur appliquées (04/12, v0.6.29)
+| Décision | Avant → maintenant |
+|---|---|
+| Énergie max : **récompense du niveau 5** (lettre du Maire) | 100 → **120** |
+| Plats (énergie et vie) | × **1,3** (confiture 45 → 58 ⚡, ragoût 60 → 78, pain 25 → 32…) |
+| Buissons | 2-4 → **3-5** fruits |
+| Champignons | se mangent : **+2 ⚡ et un peu de vie** (4 / 6 / 12 selon la taille) 💡 |
+| Carrière (et carrière du haut) | 1 → **6** cailloux par jour |
+| XP à gagner pour les niveaux 6 à 10 | × **0,8** (niveau 10 : 6 300 → 5 280 XP) ; 11 et 12 gardent leurs écarts |
+| Poulailler | chantier 300 bois + 200 pierres → **1 500 $ chez Harry, dès le niveau 3** (matériaux déjà déposés rendus) |
+| Autres bâtiments | en argent 💡 : chenil 1 000 $ (niv 3), porcherie 2 500 $ (niv 4), bergerie 3 500 $ (niv 5) |
+| Poules | 400 $ → **150 $**, **3 au plus** |
+| **Métier de tisseur** (ancien couturier) | chapeau de paille (12 pailles), bonnet (2 laines), foulard (2 tissus), gilet de laine (4 laines + 2 tissus) ; patrons au magasin général (50 à 300 $) ; vêtements vendus (pas portés) 💡 prix |
+| Niveau 6 | **patron du sac en toile** (20 pailles + 2 tissus) : **+2 places**, une fois |
+- Effet mesuré (100 parties de 120 jours) : **niveau 10 vers le jour 92 pour le joueur moyen** (avant : 12 % des parties) ; tranquille : niveau 9 vers le jour 77 (niveau 10 : 28 %). Poulailler acheté dans 56 % des parties (moyen) ; l'argent se dépense enfin (≈ 400 $ restants au jour 120 au lieu de 4 000).
+- Toujours à traiter : **le contenu du 2e au 4e mois** (l'ennui ne bouge pas avec les chiffres) ; monstres (question ouverte, voir la réponse à l'utilisateur).
+
 ## 1. Courbe de progression (E3)
 | | Niveau 5 | Niveau 7 | Niveau 8 | Niveau 9 | Niveau 10 |
 |---|---|---|---|---|---|

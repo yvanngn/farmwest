@@ -6,26 +6,28 @@ import { add } from './inventory.js';
 import { isRepaired } from './repair.js';
 import { gainPxp, XP } from './level.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { level } from './level.js';
 export const COOP_NEED = { wood: 300, stone: 200 };
-export const COOP_OFFER = [
-  "Dis donc, ta cabane a fière allure ! Ça te dirait, un poulailler ?",
-  "Il y en a un vieux, tout effondré, au nord de ton enclos. On le retape ensemble : je viens sur place avec mon marteau.",
-  "Il faudra pas mal de matériaux : 300 bûches de bois et 200 pierres. Apporte-les au chantier, petit à petit."
+export const COOP_OFFER = [   // 04/12 (décision de l'utilisateur) : dès le niveau 3, le poulailler s'achète chez Harry (1 500 $)
+  "Dis donc, tu t'installes bien ! Ça te dirait, un poulailler ?",
+  "Il y en a un vieux, tout effondré, au nord de ton enclos. Je peux te le reconstruire : passe à mon atelier, au centre-ville.",
+  "Ça te coûtera 1 500 $, tout compris. Ensuite, Sara te vendra des poules à l'animalerie."
 ];
 export const COOP_DONE = ["Et voilà le travail ! Un poulailler tout neuf. Tes futures poules vont être bien logées.", "Passe voir Sara à l'animalerie, au centre-ville : elle vend des poules."];
 export const coopJob = S => S.coopJob || null;
-export const harryOnSite = S => !!(S.coopJob && !S.coopJob.done);
+export const harryOnSite = () => false;   // 04/12 : plus de chantier (le poulailler s'achète)
 export const coopSite = () => { const b = BUILDINGS.coop; return { x0: b.x0, x1: b.x1, y0: BUILD_Y0, y1: BUILD_Y1 + 1 }; };
 export function coopTalk(g, n) {
   const S = g.S;
-  if (S.coopJob || (S.built && S.built.coop) || !isRepaired(S, 'house')) return false;
+  if (S.coopJob || (S.built && S.built.coop) || level(S) < BUILDINGS.coop.lvl) return false;   // 04/12 : dès le niveau 3
   S.coopJob = { wood: 0, stone: 0, done: false };
   g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: COOP_OFFER, onEnd: () => g.bus.emit('toast', MSG.coopjob.nouvelleQuetePoulailler) });
   return true;
 }
 // Toucher le chantier : on dépose ce qu'on a (jusqu'à ce qu'il en faille).
 export function coopDeposit(g, x, y) {
-  const S = g.S, J = S.coopJob, c = coopSite();
+  return null;   // 04/12 : plus de chantier à remplir (le poulailler s'achète chez Harry)
+  const S = g.S, J = S.coopJob, c = coopSite();   // eslint-disable-line no-unreachable
   if ((S.scene || 'farm') !== 'farm' || !J || J.done || x < c.x0 || x > c.x1 || y < c.y0 || y > c.y1) return null;
   let put = 0;
   for (const k of ['wood', 'stone']) { const n = Math.min(S.inv[k] || 0, COOP_NEED[k] - J[k]); if (n > 0) { add(g, k, -n); J[k] += n; put += n; } }

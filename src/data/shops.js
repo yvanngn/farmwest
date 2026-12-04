@@ -23,7 +23,7 @@ export const SHOP_BUYS = {
   bakery: id => ['wheat', 'flour', 'bread', 'croissant', 'corn'].includes(id),                                   // grains et pains
   butcher: id => ['beef', 'ham', 'sausage', 'bone', 'ragout'].includes(id),                                     // viandes
   fishmonger: (id, it) => !!it.fishItem || ['fish', 'shrimp', 'salmon', 'soupe_poisson'].includes(id),         // poissons
-  stall: (id, it) => !!it.seed || !!it.veg || id === 'wood' || id === 'stone' || MUSH.test(id) || FLOWERS.includes(id) || ['carrot', 'corn', 'berry', 'berry_cooked', 'mure', 'mure_grillee', 'confiture_mures', 'confiture_baies', 'tisane', 'truffle', 'barbe_papa', 'bonnet'].includes(id),   // magasin général : graines et produits de la terre
+  stall: (id, it) => !!it.cloth || !!it.seed || !!it.veg || id === 'wood' || id === 'stone' || MUSH.test(id) || FLOWERS.includes(id) || ['carrot', 'corn', 'berry', 'berry_cooked', 'mure', 'mure_grillee', 'confiture_mures', 'confiture_baies', 'tisane', 'truffle', 'barbe_papa', 'bonnet'].includes(id),   // magasin général : graines et produits de la terre
   forge: id => id === 'stone' || /_ore$/.test(id) || ['ruby', 'emerald', 'bague_cuivre'].includes(id),         // pierre, minerais, pierres précieuses
   feed: id => ['straw', 'wool', 'rabbit_wool', 'egg', 'slime'].includes(id),                                    // marchand d'animaux : produits des bêtes
   carpenter: id => ['wood', 'fence'].includes(id),                                                              // charpentier : bois

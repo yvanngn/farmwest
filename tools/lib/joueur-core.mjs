@@ -30,7 +30,7 @@ import { tileAt } from '../../src/world/scenes.js';
 import { dailyQuest, deliverDaily } from '../../src/systems/daily.js';
 import { gift } from '../../src/systems/social.js';
 import { add } from '../../src/systems/inventory.js';
-import { craftHand, pickBush } from '../../src/systems/cooking.js';
+import { craftHand, pickBush, canCraftHand as canCraftHandR } from '../../src/systems/cooking.js';
 import { placePot, cookPot, usePot } from '../../src/systems/pots.js';
 import { BUSHES } from '../../src/data/recipes.js';
 import { FETE_FROM } from '../../src/systems/fete.js';
@@ -54,7 +54,9 @@ import { SCENES } from '../../src/world/scenes.js';
 import { jojoTalk, updateWild, caveDoor } from '../../src/systems/wild.js';
 import { startBattle, tickBattle, heroAct, closeBattle } from '../../src/systems/battle.js';
 import { coopTalk, coopDeposit, coopSite, COOP_NEED } from '../../src/systems/coopjob.js';
-import { buyAnimal, canBuyAnimal } from '../../src/systems/economy.js';
+import { buyAnimal, canBuyAnimal, build, buy as buyItem } from '../../src/systems/economy.js';
+import { act } from '../../src/systems/actions.js';
+import { levelOf as lvlOf } from '../../src/systems/level.js';
 import { feedAll, interactAnimal } from '../../src/systems/animals.js';
 import { giveRelics } from '../../src/systems/museum.js';
 import { RELICS } from '../../src/data/relics.js';
@@ -264,7 +266,7 @@ const STRATS = [
     go('farm'); if (!n) return 'rien à acheter'; } },
   { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
     g.roomDay = day();   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
-    const keepN = id => RELICS[id] ? Infinity : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
+    const keepN = id => RELICS[id] ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille' || r === 'sac_toile') ? 40 : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
     go('town');
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - k; } if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     go('place'); for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && ITEMS[id].p) safe('étal', () => listItem(g, id, g.S.inv[id] - k, 1)); }
@@ -299,14 +301,24 @@ const STRATS = [
     g.golgoDay = day(); go('farm'); safe('lettre de Golgolas', () => readLetter(g)); go('golgolas'); g.S.sel = 'pick';
     for (let i = 0; i < 150 && !tired(); i++) { const r = safe('météorite', () => hitMeteor(g)); if (r === 'done' || r === 'nopick' || r === 'tired') break; pass(); }
     safe('dons au centre', () => contributeCenter(g)); collect(); go('farm'); } },
-  { n: 'poulailler', serves: ['poulailler.bois', 'poulailler.pierre', 'poulailler.poule'], want: () => isRepaired(g.S, 'grange') && !(g.S.built && g.S.built.coop) && (!g.S.coopJob || inv('wood') > wantWood() + 20 || inv('stone') > wantStone() + 10) && g.coopDay !== day(), run: () => {
-    g.coopDay = day(); go('farm'); if (!g.S.coopJob) safe('Harry', () => coopTalk(g, g.npcs.harry));
-    const c = coopSite(), keepW = wantWood() - coopLeft('wood'), keepS = wantStone() - coopLeft('stone'), hw = Math.min(inv('wood'), keepW), hs = Math.min(inv('stone'), keepS);   // on garde ce qu'il faut ailleurs
-    g.S.inv.wood = inv('wood') - hw; g.S.inv.stone = inv('stone') - hs; g.S.x = c.x0 + .5; g.S.y = c.y1 + .5;
-    try { safe('chantier du poulailler', () => coopDeposit(g, c.x0, c.y0)); } finally { g.S.inv.wood = inv('wood') + hw; g.S.inv.stone = inv('stone') + hs; } pass(); } },
+  { n: 'poulailler', serves: ['poulailler.acheter', 'poulailler.poule'], want: () => lvlOf(g.S.pxp || 0) >= 3 && !(g.S.built && g.S.built.coop) && g.S.money >= 1500 + 100 && g.coopDay !== day(), run: () => {
+    g.coopDay = day(); go('town'); if (!g.S.coopJob) safe('Harry', () => coopTalk(g, g.npcs.harry));   // 04/12 : le poulailler s'achète chez Harry (1 500 $, niveau 3)
+    if (!safe('acheter le poulailler', () => build(g, 'coop'))) { go('farm'); return 'pas pu l’acheter'; }
+    go('farm');   // on le pose sur la ferme : on essaie quelques places au nord de l'enclos
+    for (const [x, y] of [[30, 13], [26, 13], [22, 13], [34, 13], [18, 13], [30, 17], [24, 17]]) { if (!g.S.toPlace) break; g.S.x = x + .5; g.S.y = y + 1.8; safe('placer', () => act(g, x, y)); }
+    pass(); if (g.S.toPlace) return 'pas de place trouvée'; } },
   { n: 'animaux', serves: ['poulailler.poule'], want: () => g.S.built && g.S.built.coop && g.animalDay !== day(), run: () => {
-    g.animalDay = day(); if ((g.S.animals || []).length < 4 && g.S.money > 400 && safe('', () => canBuyAnimal(g.S, 'chicken').ok)) { go('town'); safe('acheter une poule', () => buyAnimal(g, 'chicken')); }
+    g.animalDay = day();   // 04/12 : 3 poules au plus (150 $) ; du foin pour les nourrir ; on ramasse les œufs
+    if ((g.S.animals || []).filter(a => a.type === 'chicken').length < 3 && g.S.money > 300 && safe('', () => canBuyAnimal(g.S, 'chicken').ok)) { go('town'); safe('acheter une poule', () => buyAnimal(g, 'chicken')); }
+    if (inv('hay') < (g.S.animals || []).length && g.S.money > 50) { go('town'); safe('acheter du foin', () => buyItem(g, 'hay', 5)); }
     go('farm'); safe('nourrir', () => feedAll(g)); for (const a of g.S.animals || []) { safe('s’occuper', () => interactAnimal(g, a)); pass(200); } } },
+  { n: 'tisser', serves: [], want: () => g.weaveDay !== day() && lvlOf(g.S.pxp || 0) >= 3, run: () => {
+    g.weaveDay = day(); let n = 0;   // 04/12 : métier de tisseur : patrons au magasin général, vêtements à vendre, sac en toile (+2 places)
+    for (const id of ['p_chapeau', 'p_bonnet', 'p_foulard', 'p_gilet']) { const P = PATTERNS[id]; if (P && !(g.S.recipes || []).includes(P.recipe) && (P.lvl || 0) <= lvlOf(g.S.pxp || 0) && g.S.money > P.price + 300) { go('town'); safe('patron', () => buyPattern(g, id)); } }
+    for (const id of ['sac_toile', 'gilet_laine', 'foulard', 'bonnet', 'chapeau_paille']) for (let k = 0; k < 5 && safe('', () => canCraftHandR(g.S, id)); k++) { if (safe('tisser ' + id, () => craftHand(g, id))) n++; pass(); }
+    const clothes = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].cloth);
+    if (clothes.length) { go('place'); for (const id of clothes) safe('étal', () => listItem(g, id, g.S.inv[id], 1.2)); go('farm'); }
+    if (!n && !clothes.length) return 'rien à tisser'; } },
   { n: 'musée', serves: [], want: () => g.museumDay == null || day() - g.museumDay >= 7, run: () => {
     g.museumDay = day(); go('musee_int'); safe('musée', () => giveRelics(g)); pass(); go('farm'); } },
   { n: 'forger', serves: ['forge.forger'], want: () => g.S.forge && g.S.forge.four && (g.S.recipes || []).includes('pantalon_force') && !inv('pantalon_force') && g.forgeItemDay !== day(), run: () => {

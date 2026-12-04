@@ -7,7 +7,7 @@ import { ZOO_MAIL } from './zoo.js';
 import { readLetter, golgo } from './golgolas.js';
 import { bigRock, readRockLetter } from './bigrock.js';
 import { week1Unread, readWeek1 } from './week1.js';
-import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const SEED_GIFT = 20;   // 💡 graines de blé jointes au courrier
 export const SEED_MAIL = [
@@ -54,7 +54,9 @@ export const BOTTES_MAIL = [
 export const LEVEL_GIFTS = {
   2: { items: { carrot_seed: 10 }, lines: ['« Niveau 2 ! Bravo, tu prends tes marques.', 'Voici des graines de carotte pour ton potager. Et regarde ton établi : tu sais maintenant fabriquer une table et des chaises. — Manu »'] },
   3: { items: { wood: 30 }, lines: ['« Niveau 3 ! La ville entière est fière de toi.', 'Je t’envoie du bois. Ton établi sait maintenant faire une armoire, une étagère et un tapis de paille : à toi de décorer ! — Manu »'] },
-  4: { items: { lanterne: 1 }, lines: ['« Niveau 4 ! Une vraie fermière, un vrai fermier de Farmwest.', 'Voici une lanterne pour égayer tes soirées. Tu peux aussi fabriquer une cheminée, pour l’hiver. — Manu »'] }
+  4: { items: { lanterne: 1 }, lines: ['« Niveau 4 ! Une vraie fermière, un vrai fermier de Farmwest.', 'Voici une lanterne pour égayer tes soirées. Tu peux aussi fabriquer une cheminée, pour l’hiver. — Manu »'] },
+  5: { items: {}, maxE: 120, lines: ['« Niveau 5 ! Tu travailles si dur que tout Farmwest en parle.', 'Remy t’a préparé un fortifiant de sa recette : tu te sentiras plus endurant(e) à partir d’aujourd’hui. — Manu »'] },   // 04/12 (décision de l'utilisateur) : énergie max 100 → 120
+  6: { items: {}, recipe: 'sac_toile', lines: ['« Niveau 6 ! Voici un patron trouvé au grenier de la mairie : un sac en toile, à coudre toi-même.', 'Il te donnera deux places de plus dans ton sac (20 pailles et 2 tissus). — Manu »'] },   // 04/12 : patron du sac +2 places
 };
 const M = S => (S.mail ||= {});
 export const seedMail = S => S.mail || {};
@@ -93,7 +95,10 @@ export function openMailbox(g) {
   if (m.luna && !m.lunaRead) { m.lunaRead = true; g.bus.emit('say', { name: 'Lettre de Luna', color: '#c9a0ff', lines: LUNA_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQueteAlchimie); return 'luna'; }   // niveau 9
   for (const L of Object.keys(LEVEL_GIFTS)) if (m['cadeau' + L] && !m['cadeau' + L + 'Read']) { m['cadeau' + L + 'Read'] = true; const G = LEVEL_GIFTS[L];   // 27/11 (soir) : cadeau du niveau
     for (const [k, q] of Object.entries(G.items)) add(g, k, q);
-    g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: [...G.lines, '📎 Pièce jointe : ' + Object.entries(G.items).map(([k, q]) => q + ' × ' + k).join(', ')] }); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return 'cadeau'; }   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
+    if (G.maxE && (S.maxE || 100) < G.maxE) { S.energy = Math.min(G.maxE, (S.energy || 0) + G.maxE - (S.maxE || 100)); S.maxE = G.maxE; g.bus.emit('toast', fill(MSG.mail.energieMax, { maxE: G.maxE })); }   // 04/12 : niveau 5
+    if (G.recipe && !(S.recipes || []).includes(G.recipe)) { S.recipes = [...(S.recipes || []), G.recipe]; g.bus.emit('toast', MSG.mail.patronSac); }   // 04/12 : niveau 6
+    const pj = Object.entries(G.items).map(([k, q]) => q + ' × ' + k).join(', ');
+    g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: pj ? [...G.lines, '📎 Pièce jointe : ' + pj] : G.lines }); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return 'cadeau'; }   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
   if (B.letter && !B.read && !(G.letter && !G.read)) return readRockLetter(g);
   if (!G.letter && B.letter) return readRockLetter(g);
   return readLetter(g);

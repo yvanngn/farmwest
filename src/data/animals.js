@@ -2,7 +2,8 @@
 // food = objet qui nourrit (null = pas besoin). roam = se promène librement (sinon enclos).
 export const ANIMALS = {
 // home = bâtiment nécessaire (vendu par le charpentier) ; null = vit librement.
-  chicken: { n: 'Poule', prod: 'egg', every: 1, food: 'hay', buy: 400, i: '🐔', sound: 'cluck', home: 'coop' },
+  // 04/12 (décision de l'utilisateur) : poule à 150 $, 3 au plus (max)
+  chicken: { n: 'Poule', prod: 'egg', every: 1, food: 'hay', buy: 150, max: 3, i: '🐔', sound: 'cluck', home: 'coop' },
   rabbit: { n: 'Lapin', prod: 'rabbit_wool', every: 2, food: 'hay', buy: 800, i: '🐰', sound: 'squeak', home: 'coop' },
   pig: { n: 'Cochon', prod: 'truffle', every: 2, food: 'hay', buy: 1200, i: '🐷', sound: 'oink', home: 'pigsty' },
   sheep: { n: 'Mouton', prod: 'wool', every: 3, food: 'hay', buy: 1500, i: '🐑', sound: 'baa', home: 'barn' },

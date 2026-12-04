@@ -11,7 +11,7 @@ import { tileAt } from '../src/world/scenes.js';
 
 test('25/11 : niveau 7 — lettre d’Igor, gros four à bâtir, patron, pantalon de forgeron (+3 dégâts)', () => {
   const read = { tisane: true, tisaneRead: true, seeds: true, seedsRead: true, rouky: true, roukyRead: true, monstres: true, monstresRead: true };
-  const { g, S } = makeGame({ state: { money: 1000, mail: { cadeau2: true, cadeau2Read: true, cadeau3: true, cadeau3Read: true, cadeau4: true, cadeau4Read: true,  ...read }, inv: { stone: 110, wood: 30, tissu: 3 }, recipes: [], scene: 'shop_forge' } });
+  const { g, S } = makeGame({ state: { money: 1000, mail: { cadeau2: true, cadeau2Read: true, cadeau3: true, cadeau3Read: true, cadeau4: true, cadeau4Read: true, cadeau5: true, cadeau5Read: true, cadeau6: true, cadeau6Read: true, ...read }, inv: { stone: 110, wood: 30, tissu: 3 }, recipes: [], scene: 'shop_forge' } });
   const n = { name: 'Igor', color: '#e0884a' };
   assert.equal(tileAt('shop_forge', 7, 4), 'O', 'le gros four est dans la forge');
   assert.equal(igorForgeTalk(g, n), false, 'avant la lettre : rien'); assert.equal(useFour(g), 'ruine');

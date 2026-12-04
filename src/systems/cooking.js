@@ -5,16 +5,18 @@ import { isSolid, isPath, key } from '../world/map.js';
 import { add, has, canAdd, scatter } from './inventory.js';
 import { gainJob } from './jobs.js';
 import { gainPxp, XP, recipeOpen } from './level.js';
+import { CFG } from '../config.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 const dayNo = S => (S.year - 1) * 120 + S.season * 30 + S.day;
 export const knows = (S, id) => (S.recipes || []).includes(id);
-export const canCraftHand = (S, id) => knows(S, id) && recipeOpen(S, HAND_RECIPES[id]) && Object.entries(HAND_RECIPES[id].in).every(([k, n]) => has(S, k, n));
+export const canCraftHand = (S, id) => knows(S, id) && !(HAND_RECIPES[id].once && S.bagToile) && recipeOpen(S, HAND_RECIPES[id]) && Object.entries(HAND_RECIPES[id].in).every(([k, n]) => has(S, k, n));
 
 export function craftHand(g, id) {
   const S = g.S, r = HAND_RECIPES[id];
   if (!r || !canCraftHand(S, id)) { g.bus.emit('sfx', 'denied'); return false; }
   for (const [k, n] of Object.entries(r.in)) add(g, k, -n);
+  if (r.out === 'sac_toile') { S.bagToile = true; S.invSlots = (S.invSlots || CFG.INV_SLOTS) + 2; bump(g, 'crafted', 1, r.out); if (r.job) gainJob(g, r.job); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.cooking.sacToile, { n: S.invSlots })); g.bus.emit('inv'); return true; }   // 04/12 : +2 places, une fois
   add(g, r.out, r.q); bump(g, 'crafted', 1, r.out);   // 27/11 : statistiques
   if (r.job) gainJob(g, r.job);
   gainPxp(g, XP.craft, 'craft');   // lot 8 : 5 XP par objet fabriqué

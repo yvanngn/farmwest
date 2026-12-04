@@ -2,7 +2,7 @@
 export const JOBS = {
   forgeron: { n: 'Forgeron', i: '⚒️' },
   alchimiste: { n: 'Alchimiste', i: '⚗️' },
-  couturier: { n: 'Couturier', i: '🧵' },
+  couturier: { n: 'Tisseur', i: '🧶' },   // 04/12 (décision de l'utilisateur) : métier de tisseur (vêtements à fabriquer et vendre ; clé gardée pour les sauvegardes)
   joaillier: { n: 'Joaillier', i: '💍' },
   cuisinier: { n: 'Cuisinier', i: '🍳' },
   charpentier: { n: 'Charpentier', i: '🪚' }   // Farmwest (lot 6) : coffre, réparations au marteau

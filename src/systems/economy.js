@@ -10,7 +10,7 @@ import { BUILDINGS, WORKBENCH } from '../data/buildings.js';
 import { isUnlocked } from './market.js';
 import { add, has, slots, canAdd, stackSize, STACKS } from './inventory.js';
 import { CFG } from '../config.js';
-import { gainPxp, XP, recipeOpen } from './level.js';
+import { gainPxp, XP, recipeOpen, level } from './level.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const BAG_STEP = 6;
@@ -93,6 +93,7 @@ export function canBuild(S, id) {
   if (!b) return { ok: false, why: 'unknown' };
   if (S.built && S.built[id]) return { ok: false, why: 'built' };
   if (S.toPlace) return { ok: false, why: 'placing' };   // 27/11 (lot 7) : un bâtiment attend déjà sa place
+  if (b.lvl && level(S) < b.lvl) return { ok: false, why: 'level' };   // 04/12 : niveau requis
   if (S.money < b.cost.money) return { ok: false, why: 'money' };
   if (!has(S, 'wood', b.cost.wood)) return { ok: false, why: 'wood' };
   if (!has(S, 'stone', b.cost.stone)) return { ok: false, why: 'stone' };
@@ -103,6 +104,7 @@ export function build(g, id) {
   if (!r.ok) { g.bus.emit('sfx', 'denied'); return false; }
   const b = BUILDINGS[id];
   S.money -= b.cost.money; add(g, 'wood', -b.cost.wood); add(g, 'stone', -b.cost.stone);
+  if (id === 'coop' && S.coopJob) S.coopJob.done = true;   // 04/12 : le poulailler s'achète (plus de chantier)
   S.toPlace = id;   // 27/11 (lot 7) : on choisit ensuite sa place sur la ferme (placement.js)
   g.bus.emit('sfx', 'craft'); g.bus.emit('toast', fill(MSG.economy.harryPrepareSur, { b: b.i, un: b.un }));
   return true;
@@ -134,6 +136,7 @@ export function canBuyAnimal(S, type) {
   if (!isUnlocked(S, type)) return { ok: false, why: 'locked' };
   if (def.home && !(S.built && S.built[def.home])) return { ok: false, why: 'home' };
   if (def.home && homeCount(S, def.home) >= BUILDINGS[def.home].cap) return { ok: false, why: 'full' };
+  if (def.max && S.animals.filter(a => a.type === type).length >= def.max) return { ok: false, why: 'max' };   // 04/12 : 3 poules au plus
   if (S.money < def.buy) return { ok: false, why: 'money' };
   return { ok: true };
 }

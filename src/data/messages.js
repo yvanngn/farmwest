@@ -74,6 +74,7 @@ export const MSG = {
     brrFaitGlacial: '🥶 Brr… il fait glacial ! Sans manteau d’hiver, ta vie baisse doucement.',
   },
   cooking: {
+    sacToile: '👜 Sac en toile cousu : ton sac a maintenant {n} places !',
     fabrique: 'Fabriqué : {objet}',
     objetFeu: 'un feu de camp 🔥 (prends-le en main et pose-le)',
     objetCoffre: 'un coffre 📦',
@@ -188,6 +189,8 @@ export const MSG = {
     niveau: '⭐ Niveau {l} !',
   },
   mail: {
+    energieMax: '💪 Énergie maximale : {maxE} !',
+    patronSac: '🧵 Nouveau patron : sac en toile (+2 places) — onglet 📜 Recettes',
     courrierAttendDans: '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !',
     nouvelleQuetePrincipale: '📜 Nouvelle quête principale : Le premier champ',
     nouvelleQuetePrincipale2: '📜 Nouvelle quête principale : La forge d’Igor',

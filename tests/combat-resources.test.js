@@ -63,7 +63,7 @@ test('20/11 : toute nourriture rend de l’énergie et de la vie (la potion ne c
   assert.equal(ITEMS.egg.eat.h, 5, 'les valeurs déjà prévues restent');
   assert.equal(ITEMS.potion.eat.e, undefined, 'la potion reste un remède');
   const { g, S } = makeGame({ state: { energy: 50, hp: 50, inv: { bread: 1 } } });
-  assert.equal(consume(g, 'bread'), true); assert.equal(S.energy, 75); assert.equal(S.hp, 58);
+  assert.equal(consume(g, 'bread'), true); assert.equal(S.energy, 50 + ITEMS.bread.eat.e); assert.equal(S.hp, 50 + ITEMS.bread.eat.h);   // 04/12 : plats × 1,3 (pain 25 → 32 ⚡)
 });
 
 // ---- Lot 3 : bois de l'est ----

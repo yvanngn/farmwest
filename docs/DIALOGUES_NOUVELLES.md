@@ -189,81 +189,80 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 500. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville
 501. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
 506. *(secondaire « Le poulailler » : titre)* Le poulailler
-507. *(« Le poulailler » : étape)* Apporter 300 bûches de bois au chantier du poulailler (Harry y est)
-508. *(« Le poulailler » : étape)* Apporter 200 pierres au chantier
-509. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville
-512. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit
-513. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !
-514. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
-527. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1
-528. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane
-529. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache
-530. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch
-531. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2
-532. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois
-533. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres
-534. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants
-535. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3
-536. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage
-537. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4
-538. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant
-539. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four
-540. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5
-541. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant
-542. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6
-543. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron
-544. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron
-545. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7
-547. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans)
+507. *(« Le poulailler » : étape)* Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $)
+508. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville
+511. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit
+512. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !
+513. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
+526. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1
+527. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane
+528. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache
+529. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch
+530. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2
+531. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois
+532. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres
+533. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants
+534. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3
+535. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage
+536. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4
+537. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant
+538. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four
+539. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5
+540. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant
+541. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6
+542. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron
+543. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron
+544. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7
+546. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans)
 
 ## Courrier (graines de blé et tuto du champ)
 
-548. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver.
-552. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡.
+547. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver.
+551. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡.
 
 ## Courrier du niveau 2 (tisane)
 
-556. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie.
-557. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général »
+555. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie.
+556. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général »
 
 ## Courrier du niveau 4 (Rouky)
 
-558. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.
-559. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »
+557. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.
+558. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »
 
 ## Courrier du niveau 5 (le shérif)
 
-560. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest.
-561. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne.
-562. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo »
+559. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest.
+560. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne.
+561. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo »
 
 ## Courrier du niveau 7 (Igor)
 
-563. *(courrier)* « Salut ! C'est Igor, le forgeron.
-564. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor »
+562. *(courrier)* « Salut ! C'est Igor, le forgeron.
+563. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor »
 
 ## Igor (la forge)
 
-565. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement.
-566. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau.
-567. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres.
-568. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger.
+564. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement.
+565. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau.
+566. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres.
+567. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger.
 
 ## Jojo (épée et clé de la caverne)
 
-569. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille.
-570. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière.
-571. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied.
+568. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille.
+569. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière.
+570. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied.
 
 ## Courrier (lettre de Golgolas)
 
-572. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.
+571. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.
 
 ## Messages à l’écran
 
-575. *(main.js)* 🪑 Meuble gardé dans le sac.
-576. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres !
+574. *(main.js)* 🪑 Meuble gardé dans le sac.
+575. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres !
 
 ## Décor (le héros commente)
 
-619. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.
+618. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.

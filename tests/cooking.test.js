@@ -60,7 +60,7 @@ test('16/11 : mûres sur les ronces, confiture de baies à +45 ⚡, plus de cons
   const { add } = await import('../src/systems/inventory.js');
   const { g, S } = (await import('./helpers.js')).makeGame({ state: { scene: 'farm', bushes: {}, tips: { berry: true }, inv: {} } });
   const [x, y] = BUSHES.find(b => b[2] === 'mure'); assert.ok(pickBush(g, x, y) > 0); (await import('./helpers.js')).ramasse(g); assert.ok(S.inv.mure > 0);
-  assert.equal(ITEMS.confiture_baies.eat.e, 45);
+  assert.equal(ITEMS.confiture_baies.eat.e, 58);   // 04/12 : plats × 1,3 (45 → 58)
   const said = []; g.bus.on('say', d => said.push(d));
   add(g, 'wood', 3); add(g, 'stone', 1);
   assert.equal(said.length, 0, '29/11 : plus de conseil sur la vente du bois et de la pierre (la présentation de l’étal suffit)');

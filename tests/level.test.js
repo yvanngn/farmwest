@@ -16,7 +16,7 @@ test('lot 8 : niveau 1 vite, puis courbe exponentielle, niveau 10 maximum', () =
   assert.equal(LEVELS[2], 160); assert.equal(LEVELS[3], 420);
   for (let n = 4; n < MAX_LEVEL; n++) assert.ok(LEVELS[n + 1] - LEVELS[n] > LEVELS[n] - LEVELS[n - 1], 'chaque niveau demande plus que le précédent');
   // 25/11 : niveau 10 vers le 100e jour d'un joueur moyen (tools/simulate.mjs)
-  assert.ok(LEVELS[10] >= 6000 && LEVELS[10] <= 6600, 'niveau 10 vers le 100e jour (25/11)');
+  assert.ok(LEVELS[10] >= 5000 && LEVELS[10] <= 5600, '04/12 (décision de l’utilisateur) : XP des niveaux 6 à 10 × 0,8 → niveau 10 à 5 280 XP');
   assert.equal(levelOf(0), 0); assert.equal(levelOf(29), 0); assert.equal(levelOf(30), 1); assert.equal(levelOf(1e9), 10, '25/11 : bloqué au niveau 10 pour l’instant');
   assert.deepEqual(xpBar({ pxp: 1e9 }).p, 1);
 });
@@ -87,4 +87,17 @@ test('24/11 : l’XP de la fête seulement si on y est allé', async () => {
   questXpTick(t.g, QUESTS); const y0 = t.S.pxp || 0;
   (t.S.quests ||= {}).fete = { invited: true }; startFete(t.g); t.S.quests.fete.met = ['a', 'b', 'c', 'd', 'e']; t.S.scene = 'farm'; endFete(t.g);
   questXpTick(t.g, QUESTS); assert.equal(t.S.pxp - y0, 3 * XP.step + XP.fete, 'à la fête : 3 étapes + 40 XP');
+});
+
+// 04/12 (décisions de l'utilisateur) : niveau 5 → énergie max 120 ; niveau 6 → patron du sac en toile (+2 places, une fois)
+test('04/12 : cadeaux des niveaux 5 (énergie max 120) et 6 (patron du sac en toile, +2 places une seule fois)', async () => {
+  const { makeGame } = await import('./helpers.js'), { levelMails, openMailbox } = await import('../src/systems/mail.js'), { craftHand } = await import('../src/systems/cooking.js');
+  const done = { tisane: true, tisaneRead: true, seeds: true, seedsRead: true, rouky: true, roukyRead: true, monstres: true, monstresRead: true, cadeau2: true, cadeau2Read: true, cadeau3: true, cadeau3Read: true, cadeau4: true, cadeau4Read: true };
+  const { g, S } = makeGame({ state: { maxE: 100, energy: 50, invSlots: 12, recipes: [], mail: { ...done }, inv: { straw: 40, tissu: 4 } } });
+  levelMails(g, 5); for (let i = 0; i < 5 && !(S.mail.cadeau5Read); i++) openMailbox(g);
+  assert.equal(S.maxE, 120); assert.equal(S.energy, 70, 'les 20 points gagnés tout de suite');
+  levelMails(g, 6); for (let i = 0; i < 5 && !(S.mail.cadeau6Read); i++) openMailbox(g);
+  assert.ok(S.recipes.includes('sac_toile'));
+  assert.ok(craftHand(g, 'sac_toile')); assert.equal(S.invSlots, 14); assert.equal(S.inv.sac_toile || 0, 0);
+  assert.equal(craftHand(g, 'sac_toile'), false, 'une seule fois'); assert.equal(S.invSlots, 14);
 });

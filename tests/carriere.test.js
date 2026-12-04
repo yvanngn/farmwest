@@ -34,7 +34,7 @@ test('lot 29 : les cailloux repoussent chaque jour sans jamais boucher le milieu
   assert.ok(veins >= libres * 0.03 && veins <= libres * 0.07, '≈ 5 % de filons : ' + veins);
   for (const k of rocks) if (!N.rocks[k].border) assert.ok(!QUARRY_ROUTE.has(k), 'pas sur le chemin : ' + k);
   S.day += 1; const avant = Object.keys(N.rocks).length; ensureNature(g, 'carriere');
-  const apres = Object.values(N.rocks); assert.ok(apres.length - avant >= 1 && apres.length - avant <= 2, 'chaque jour : 1 nouveau caillou (et au plus 1 filon)');
+  const apres = Object.values(N.rocks); assert.ok(apres.length - avant >= 1 && apres.length - avant <= 12, 'chaque jour : 6 nouveaux cailloux (04/12 : décision de l’utilisateur, avant 1)');
   assert.equal(freeSpot(S, 'carriere', ...[...QUARRY_ROUTE][5].split(',').map(Number)), false);
 });
 test('lot 29 : l’énorme rocher — 10 000 coups, 2 cailloux tous les 10, puis un trou', () => {
