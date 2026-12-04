@@ -227,3 +227,18 @@ Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques 
 - **✏️ Éditer les textes du jeu** (menu 🧭 ou Réglages) : chaque personnage (présentation, conversations, phrase d'attente, histoire, sujets, questions, réactions aux cadeaux, goûts, traits, bio) et les autres textes (courriers, quêtes, intro, fontaine, décor…). « 💾 Enregistrer » envoie en base : tous les joueurs ont le nouveau texte tout de suite, sans nouvelle version. « ↩️ Texte d'origine » annule. « 📊 Résumé » compte les répliques de chacun (⚠️ = pas assez). **« 🆕 À valider »** (bouton jaune) : tout ce que Claude a écrit et que tu n'as pas encore relu, surligné ; ✅ par ligne ou « ✅ Tout valider » (gardé en base).
 - **👕 Tenue (essai)** (menu 🧭) : essayer les tenues sur son personnage (couleurs par zone, chapeau, objet en main) ; atelier complet sur zedtk.com/farmwest/atelier.html.
 - **Répliques** : chaque habitant commence par sa présentation, puis ne dit chaque réplique qu'une fois ; quand il a tout dit, il répète sa phrase d'attente.
+
+## 40. Les fêtes de l'année
+Chaque année, une fête à la fin de chaque saison (le Maire explique la règle en arrivant ; jeux, concours et monstres changent d'une année à l'autre) :
+- **Fête de la plage** (28 de l'été, à la plage) : inscris-toi auprès du Maire aux concours de l'année ; chaque concours gagné rapporte une **pochette surprise** 🎁.
+- **Halloween** (30 de l'automne, le soir au centre-ville) : cinq monstres se promènent. Parle à un monstre et devine quel habitant se cache dessous : des **bonbons** 🍬 à chaque bonne réponse (+100 énergie et vie), la pochette surprise pour les cinq.
+- **Noël** (25 de l'hiver, au ranch) : défie chaque habitant à l'un des deux jeux de l'année ; un petit cadeau par victoire, et la pochette surprise avec 100 $ si tu bats tout le monde.
+- **Pochette surprise** : dans le sac, « 🎁 Ouvrir » : 100 $ et quatre objets.
+- **Fête des fleurs** (28 du printemps, au centre-ville, au ranch et dans la zone résidentielle) : concert au ranch ; une centaine de trous à fouiller (✋ dessus) : la plupart sont vides, certains cachent un petit lot, un seul le gros lot (300 $, deux pochettes, une potion de vie) ; et Jade joue à cache-cache : elle dépasse un peu de sa cachette, trouve-la (parle-lui) pour une pochette surprise.
+- **Halloween** : un seul essai par monstre.
+
+## 41. Le sentier du nord et le cimetière
+Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimetière** (à droite, voir le panneau). La nuit, un fantôme y erre : le voir lance la quête « Le fantôme du cimetière ». Pour lui parler, il faut un **Ghostbuster** : Igor le fabrique dès le niveau 6 (5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes). Le fantôme cherche son corps : interroge les habitants (sujet « 👻 Le fantôme du cimetière ? »)… Le reste est à découvrir.
+
+## 42. L'année 2
+Au début de la deuxième année, un nouveau venu arrive à Farmwest…

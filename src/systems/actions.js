@@ -1,4 +1,6 @@
 import { BAT_FERMES } from '../data/batiments.js';
+import { fantomeAct } from './fantome.js';   // 04/12
+import { creuserTrou } from './fetes.js';
 const BAT_BY_SHOP = { bank: 'B', post: 'N', prison: 'K' };
 import { mairieOpen } from './mairie.js';
 import { MAIRIE_TEXTS } from '../data/mairietexts.js';
@@ -84,6 +86,7 @@ export function enterScene(g, to, spawn) {
   if (S.placingF && !/^maison|^house/.test(to)) S.placingF = null;   // 27/11 (soir) : on sort : plus de meuble en main
   if (/^maison/.test(to)) applyHome(S);   // 27/11 (lot 8) : le plan de la maison suit ses niveaux
   S.scene = to; S.x = spawn.x; S.y = spawn.y;
+  if (S.vus) S.vus[String(to).split(/[:@]/)[0]] = 1;   // 04/12 : lieux découverts (l'onglet ❓ Aide s'ouvre au fur et à mesure)
   g.player.target = null;
   g.bus.emit('sfx', to === 'bar' || from === 'bar' ? 'saloon' : 'door');   // Farmwest : portes battantes du saloon
   g.bus.emit('scene', to);
@@ -127,7 +130,7 @@ export function autoTool(g, tx, ty) {
   if (sc === 'dedale' && dedaleTree(S, tx, ty)) return 'axe';
   if (sc === 'foret' && (forestTreeAt(S, tx, ty) || forestStump(S, tx, ty))) return 'axe';
   if (zoneTreeAlive(S, sc, tx, ty)) return 'axe';   // 25/11 : arbres du centre-ville, du ranch, palmiers
-  { const d = doorAt(sc, tx, ty); if ((d && d.to === 'foret' && !forestOpen(S)) || inForestBlock(S, tx, ty) || inGforetBlock(S, tx, ty) || (d && d.to === 'gforet' && !gforetOpen(S))) return 'axe'; }
+  { const d = doorAt(sc, tx, ty); if ((d && (d.to === 'foret' || (d.to === 'clairiere' && sc !== 'foret')) && !forestOpen(S)) || inForestBlock(S, tx, ty) || inGforetBlock(S, tx, ty) || (d && d.to === 'gforet' && !gforetOpen(S))) return 'axe'; }
   if (sc === 'gforet' && gforetTree(S, tx, ty)) return 'axe';   // 27/11 (lot 9) : + le tronc lui-même   // le gros arbre qui barre la forêt
   if (sc === 'grange') { const t = tileAt('grange', tx, ty); if (t === 'p') return 'axe'; if (t === 'r') return 'pick'; }
   if (sc === 'farm') {
@@ -146,6 +149,7 @@ export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
 function actHere(g, tx, ty) {
   if (g.S.toPlace && (g.S.scene || 'farm') === 'farm' && !g.inView) return placeBuilding(g, tx, ty, (x, y) => freeToBuild(g.S, x, y)) ? 'placed' : 'blocked';   // 27/11 (lot 7) : mode placement
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
+  { const f = fantomeAct(g, tx, ty) || creuserTrou(g, tx, ty); if (f) return f; }   // (+ trous de la fête des fleurs)   // 04/12 : quête du fantôme (panneau du sentier, fantôme, abri de Rouky, mausolée)
   { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty) || coopDeposit(g, tx, ty); if (m) return m; }   // 25/11 : chantier du poulailler   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
   if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)
@@ -211,8 +215,8 @@ function act0(g, tx, ty) {
     else { const who = Object.values(g.others || {}).find(o => o.farmLot === fd.lot); enterScene(g, fd.to, fd.spawn); if (fd.to !== 'farm') g.bus.emit('toast', `🏡 ${fd.name} — ${who ? 'la ferme de ' + who.name : 'personne n’y habite pour l’instant'}`); return 'door'; } } }
   if (d && d.to === 'zoo' && !zooOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.actions.zooEstEncore, { ZOO_LEVEL })); return 'locked'; }   // 25/11 : niveau 12
   if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.feteForaineEst); return 'locked'; }   // 20/11
-  if (d && d.to === 'foret' && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
-  if (d && d.to !== 'foret' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
+  if (d && (d.to === 'foret' || (d.to === 'clairiere' && sc !== 'foret')) && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
+  if (d && d.to !== 'foret' && d.to !== 'clairiere' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
   if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.grilleCaverneEst); return 'locked'; }
   if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', fill(MSG.actions.profondeur, { type: TYPE_NAMES[S.wild.type] })); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
   if (d && d.to === 'wild:next' || d && d.to === 'wild:prev') { if (caveDoor(g, d.to.slice(5)) === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)

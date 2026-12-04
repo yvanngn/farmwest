@@ -6,7 +6,6 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 <!-- auto:debut : généré par node tools/completion.mjs depuis les données du jeu, ne pas modifier à la main -->
 
 ## Quêtes principales
-- [ ] **Ghostbuster** : Un hululement dans la nuit… · Un « hoooou » la nuit suivante · La 3e nuit, aller voir sur la ferme · S'approcher de l'esprit de la vieille femme · Trouver un moyen de lui parler (objet à venir)
 - [ ] **Reconstruire la cabane** : Recevoir le marteau d’Igor · Retaper la cabane au marteau (bois et pierres)
 - [ ] **Les premières cultures** : Bêcher 6 carrés de terre (mode labour 🟫) · Semer des graines · Récolter quelque chose · Vendre 3 objets à l’étal
 - [ ] **Chez soi** : Fabriquer un objet à l’établi · Mettre un objet en vente à l’étal · Atteindre le niveau 4
@@ -28,6 +27,8 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **La semaine du Maire — jour 7** : Retaper la cabane · Rafistoler la grange (la pelle est dedans)
 
 ## Quêtes secondaires
+- [ ] **Red Rhum, le nouveau venu** : Un jeune homme attend sur ta ferme : aller lui parler · Red Rhum s’est installé dans la zone résidentielle… et il t’en veut · Des rumeurs courent sur toi au village · Le train est saboté : il reste à quai · Red Rhum est désormais ton rival… méfie-toi de lui
+- [ ] **Le fantôme du cimetière** : Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier) · Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes · Parler au fantôme avec le Ghostbuster · Interroger les habitants : qui sait où repose son corps ? · Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) · Rapporter le squelette au fantôme · Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
 - [ ] **Le rocher du centre** : Lire la lettre envoyée par Simplet, le mineur · Casser l'énorme rocher au centre de la carrière
 - [ ] **Les pages égarées** : Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)
 - [ ] **Le poulailler** : Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) · Acheter une poule à Sara, à l’animalerie du centre-ville

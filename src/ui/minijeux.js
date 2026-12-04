@@ -1,0 +1,175 @@
+// 04/12 (patch 0.7, fêtes de l'année) : les mini-jeux des fêtes, dans un panneau. Noël : chifoumi, morpion, puissance 4, pendu
+// (⏳ pong, picross) ; plage : réflexe, plus gros mangeur (⏳ pêche, beauté, course, lancer de coquillage). Au doigt et à la souris.
+// ouvrirMiniJeu({ jeu, titre, contre, onFin(gagne) }) ; fermer le panneau = abandonner (perdu).
+const MOTS = ['DILIGENCE', 'SALOON', 'SHERIF', 'CACTUS', 'RANCH', 'LASSO', 'CHAPEAU', 'HARMONICA', 'DESERT', 'BISON', 'COWBOY', 'POULAILLER', 'CITROUILLE', 'SAPIN', 'TRAINEAU', 'BOTTES', 'MOULIN', 'FORGE', 'LANTERNE', 'COQUILLAGE'];
+let ov = null;
+function panneau() {
+  if (ov) return ov;
+  ov = document.createElement('div'); ov.id = 'ovMiniJeu'; ov.className = 'overlay';
+  ov.innerHTML = '<div class="panel box" style="max-width:520px"><div class="row" style="justify-content:space-between;margin:0"><h2 id="mjTitre"></h2><button id="mjFermer" aria-label="Abandonner">✕</button></div><p class="info" id="mjInfo"></p><div id="mjZone" style="display:flex;flex-direction:column;align-items:center;gap:8px"></div></div>';
+  document.body.appendChild(ov); return ov;
+}
+const H = (t, a = {}) => { const e = document.createElement(t); Object.assign(e, a); return e; };
+
+export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = () => {}, rnd = Math.random }) {
+  const o = panneau(), Z = o.querySelector('#mjZone'), info = o.querySelector('#mjInfo'); let fini = false, timers = [];
+  o.querySelector('#mjTitre').textContent = titre || jeu; Z.innerHTML = ''; o.classList.add('on');
+  const fin = gagne => { if (fini) return; fini = true; timers.forEach(clearInterval); timers = [];
+    info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, 1300); };
+  o.querySelector('#mjFermer').onclick = () => { if (!fini) { fini = true; timers.forEach(clearInterval); o.classList.remove('on'); onFin(false); } };
+  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage }[jeu];
+  if (!J) { info.textContent = 'Ce jeu arrive bientôt.'; setTimeout(() => fin(false), 900); return; }
+  J({ Z, info, fin, rnd, contre, t: f => timers.push(f) });
+}
+
+function chifoumi({ Z, info, fin, rnd, contre }) {
+  let moi = 0, lui = 0; const M = ['✊', '✋', '✌️'], bat = (a, b) => (a === 0 && b === 2) || (a === 1 && b === 0) || (a === 2 && b === 1);
+  info.textContent = 'Le premier à 2 manches gagne.'; const res = H('p', { className: 'info' }), row = H('div', { className: 'row' });
+  M.forEach((m, i) => { const b = H('button', { textContent: m, style: 'font-size:32px;min-width:64px;min-height:56px' }); b.onclick = () => { const j = (rnd() * 3) | 0;
+    if (bat(i, j)) moi++; else if (bat(j, i)) lui++; res.textContent = `${m} contre ${M[j]} — toi ${moi} · ${contre} ${lui}`; if (moi === 2) fin(true); else if (lui === 2) fin(false); }; row.appendChild(b); });
+  Z.append(row, res);
+}
+// Morpion et puissance 4 : l'adversaire gagne s'il peut, bloque s'il voit le danger, sinon joue un peu au hasard (battable)
+function morpion({ Z, info, fin, rnd }) {
+  const g = Array(9).fill(''), L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  const gagnant = p => L.some(l => l.every(i => g[i] === p)), libres = () => g.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  const grille = H('div', { style: 'display:grid;grid-template-columns:repeat(3,64px);gap:4px' }), cases = [];
+  info.textContent = 'Tu joues ⭕. Aligne 3 symboles. (Match nul : on rejoue.)';
+  const coupIA = () => { for (const p of ['❌', '⭕']) for (const i of libres()) { g[i] = p; const w = gagnant(p); g[i] = ''; if (w && rnd() < (p === '❌' ? .95 : .7)) return i; } const l = libres(); return g[4] === '' && rnd() < .5 ? 4 : l[(rnd() * l.length) | 0]; };
+  const maj = () => g.forEach((v, i) => { cases[i].textContent = v; });
+  for (let i = 0; i < 9; i++) { const b = H('button', { style: 'width:64px;height:64px;font-size:30px' }); b.onclick = () => { if (g[i]) return; g[i] = '⭕'; maj();
+    if (gagnant('⭕')) return fin(true); if (!libres().length) { g.fill(''); maj(); info.textContent = 'Match nul : on rejoue !'; return; }
+    g[coupIA()] = '❌'; maj(); if (gagnant('❌')) return fin(false); if (!libres().length) { g.fill(''); maj(); info.textContent = 'Match nul : on rejoue !'; } }; cases.push(b); grille.appendChild(b); }
+  Z.appendChild(grille);
+}
+function puissance4({ Z, info, fin, rnd }) {
+  const C = 7, R = 6, g = Array.from({ length: R }, () => Array(C).fill(0));
+  const pose = (c, p) => { for (let r = R - 1; r >= 0; r--) if (!g[r][c]) { g[r][c] = p; return r; } return -1; };
+  const aligne = p => { for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) for (const [a, b] of [[0, 1], [1, 0], [1, 1], [1, -1]]) { let k = 0; while (k < 4 && g[r + a * k] && g[r + a * k][c + b * k] === p) k++; if (k === 4) return true; } return false; };
+  const ok = c => !g[0][c], cols = () => [...Array(C).keys()].filter(ok);
+  const coupIA = () => { for (const p of [2, 1]) for (const c of cols()) { const r = pose(c, p), w = aligne(p); g[r][c] = 0; if (w && rnd() < (p === 2 ? .95 : .75)) return c; } const l = cols(); return rnd() < .4 && ok(3) ? 3 : l[(rnd() * l.length) | 0]; };
+  info.textContent = 'Tu joues 🔴. Aligne 4 jetons (ligne, colonne ou diagonale).';
+  const T = H('div', { style: 'display:grid;grid-template-columns:repeat(7,40px);gap:3px' }), cell = [];
+  const maj = () => { for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) cell[r * C + c].textContent = ['⚪', '🔴', '🟡'][g[r][c]]; };
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const b = H('button', { style: 'width:40px;height:40px;font-size:20px;padding:0' }); b.onclick = () => { if (!ok(c)) return; pose(c, 1); maj();
+      if (aligne(1)) return fin(true); if (!cols().length) return fin(false); pose(coupIA(), 2); maj(); if (aligne(2)) return fin(false); if (!cols().length) fin(false); }; cell.push(b); T.appendChild(b); }
+  maj(); Z.appendChild(T);
+}
+function pendu({ Z, info, fin, rnd }) {
+  const mot = MOTS[(rnd() * MOTS.length) | 0], vus = new Set(); let erreurs = 0; const MAX = 7;
+  const aff = H('p', { style: 'font-size:26px;letter-spacing:6px;font-weight:700' }), vies = H('p', { className: 'info' }), cl = H('div', { className: 'row', style: 'flex-wrap:wrap;gap:4px;justify-content:center;max-width:460px' });
+  const maj = () => { aff.textContent = [...mot].map(l => vus.has(l) ? l : '_').join(' '); vies.textContent = '❤️'.repeat(MAX - erreurs) + '🖤'.repeat(erreurs); };
+  info.textContent = 'Devine le mot (thème : le Far West et les fêtes). 7 erreurs au plus.';
+  for (const l of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') { const b = H('button', { textContent: l, style: 'min-width:36px;min-height:36px;padding:2px' }); b.onclick = () => { if (vus.has(l)) return; vus.add(l); b.disabled = true;
+    if (!mot.includes(l)) erreurs++; maj(); if ([...mot].every(x => vus.has(x))) fin(true); else if (erreurs >= MAX) { aff.textContent = mot; fin(false); } }; cl.appendChild(b); }
+  maj(); Z.append(aff, vies, cl);
+}
+// Réflexe : un curseur va et vient à une vitesse au hasard ; l'arrêter dans la zone verte (3 essais, 2 réussites pour gagner)
+function reflexe({ Z, info, fin, rnd, t }) {
+  const W = 300, barre = H('div', { style: `position:relative;width:${W}px;height:28px;background:#5a3a2a;border-radius:8px;overflow:hidden` }), zone = H('div'), cur = H('div', { style: 'position:absolute;top:0;width:6px;height:28px;background:#fff' });
+  let x = 0, v = 0, essais = 0, bons = 0, z0 = 0, zw = 0;
+  const tirer = () => { zw = 34 + rnd() * 20; z0 = 20 + rnd() * (W - 40 - zw); v = (3.5 + rnd() * 5) * (rnd() < .5 ? 1 : -1); zone.style.cssText = `position:absolute;top:0;left:${z0}px;width:${zw}px;height:28px;background:#6fbf4a`; };
+  const res = H('p', { className: 'info' }), stop = H('button', { textContent: '✋ STOP', className: 'primaire', style: 'min-width:140px;min-height:52px;font-size:20px' });
+  info.textContent = 'Arrête le curseur dans la zone verte. 3 essais : 2 réussites pour gagner.'; tirer();
+  t(setInterval(() => { x += v; if (x < 0 || x > W - 6) { v = -v; x = Math.max(0, Math.min(W - 6, x)); } cur.style.left = x + 'px'; }, 16));
+  stop.onclick = () => { essais++; const ok = x + 3 >= z0 && x + 3 <= z0 + zw; if (ok) bons++; res.textContent = `${ok ? '✅' : '❌'} ${bons} réussite(s) sur ${essais}`;
+    if (bons >= 2) return fin(true); if (essais - bons >= 2) return fin(false); tirer(); };
+  barre.append(zone, cur); Z.append(barre, stop, res);
+}
+// Plus gros mangeur : 10 burgers. Ta barre d'endurance monte à une vitesse au hasard : « Manger » quand elle est dans le vert ;
+// dans le rouge, tu t'étouffes (1 seconde perdue). L'adversaire mange à son rythme. Le premier qui finit gagne.
+function mangeur({ Z, info, fin, rnd, t, contre }) {
+  const N = 10; let moi = N, lui = N, e = 0, ve = 1 + rnd() * 1.5, bloque = 0;
+  const ligne = (n, qui) => `${qui} : ${'🍔'.repeat(n)}${'·'.repeat(N - n)}`, a = H('p'), b = H('p'), barre = H('div', { style: 'position:relative;width:260px;height:22px;background:linear-gradient(90deg,#6fbf4a 0 55%,#e8c46a 55% 75%,#c0392b 75%);border-radius:6px' }), cur = H('div', { style: 'position:absolute;top:-3px;width:5px;height:28px;background:#fff' });
+  const go = H('button', { textContent: '😋 Manger', className: 'primaire', style: 'min-width:140px;min-height:52px;font-size:20px' }), maj = () => { a.textContent = ligne(moi, 'Toi'); b.textContent = ligne(lui, contre); };
+  info.textContent = 'Mange quand la barre est dans le vert ; dans le rouge, tu t’étouffes !';
+  t(setInterval(() => { if (bloque > 0) { bloque -= 50; return; } e = Math.min(100, e + ve); cur.style.left = (e * 2.55) + 'px'; if (e >= 100) { bloque = 900; e = 0; ve = 1 + rnd() * 1.5; } }, 50));
+  t(setInterval(() => { if (rnd() < .42) { lui--; maj(); if (lui <= 0) fin(false); } }, 700));
+  go.onclick = () => { if (bloque > 0) return; if (e <= 75) { moi--; e = Math.max(0, e - 30); ve = 1 + rnd() * 1.5; maj(); if (moi <= 0) fin(true); } else { bloque = 1000; e = 0; info.textContent = '😵 Étouffé ! Attends un peu…'; } };
+  maj(); barre.appendChild(cur); Z.append(a, b, barre, go);
+}
+
+// ---------- 04/12 : les jeux qui manquaient ----------
+// Pong : ta raquette en bas (doigt, souris ou ← →), celle de l'adversaire en haut (il suit la balle, pas parfaitement). 3 points.
+function pong({ Z, info, fin, rnd, t }) {
+  const W = 300, H = 200, cv = H_('canvas', { width: W, height: H }), c = cv.getContext('2d'); cv.style.cssText = 'background:#1e2a1a;border-radius:8px;touch-action:none;max-width:100%';
+  let px = W / 2, ax = W / 2, bx = W / 2, by = H / 2, vx = 2.2 * (rnd() < .5 ? 1 : -1), vy = 2.6, moi = 0, lui = 0, gauche = false, droite = false;
+  const res = H_('p', { className: 'info' }); info.textContent = 'Ta raquette est en bas. 3 points pour gagner.';
+  const bouge = e => { const r = cv.getBoundingClientRect(); px = Math.max(25, Math.min(W - 25, (e.clientX - r.left) * W / r.width)); };
+  cv.addEventListener('pointermove', bouge); cv.addEventListener('pointerdown', bouge);
+  const kd = e => { if (e.key === 'ArrowLeft') gauche = true; if (e.key === 'ArrowRight') droite = true; }, ku = e => { if (e.key === 'ArrowLeft') gauche = false; if (e.key === 'ArrowRight') droite = false; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  const relance = dir => { bx = W / 2; by = H / 2; vx = (1.8 + rnd() * 1.4) * (rnd() < .5 ? 1 : -1); vy = 2.6 * dir; };
+  t(setInterval(() => {
+    if (gauche) px = Math.max(25, px - 5); if (droite) px = Math.min(W - 25, px + 5);
+    ax += Math.max(-2.6, Math.min(2.6, (bx - ax) * .09 + (rnd() - .5) * 1.5)); bx += vx; by += vy;
+    if (bx < 4 || bx > W - 4) vx = -vx;
+    if (by > H - 16 && by < H - 8 && Math.abs(bx - px) < 28 && vy > 0) { vy = -Math.min(5.5, Math.abs(vy) * 1.06); vx += (bx - px) * .06; }
+    if (by < 16 && by > 8 && Math.abs(bx - ax) < 28 && vy < 0) { vy = Math.min(5.5, Math.abs(vy) * 1.06); vx += (bx - ax) * .05; }
+    if (by > H) { lui++; relance(-1); } if (by < 0) { moi++; relance(1); }
+    res.textContent = `Toi ${moi} · ${lui}`; if (moi >= 3 || lui >= 3) { removeEventListener('keydown', kd); removeEventListener('keyup', ku); fin(moi >= 3); }
+    c.fillStyle = '#1e2a1a'; c.fillRect(0, 0, W, H); c.fillStyle = '#f4e0b4'; c.fillRect(px - 25, H - 12, 50, 6); c.fillStyle = '#e8c46a'; c.fillRect(ax - 25, 6, 50, 6); c.beginPath(); c.arc(bx, by, 5, 0, 7); c.fillStyle = '#fff'; c.fill();
+  }, 16));
+  Z.append(cv, res);
+}
+// Picross 5 × 5 : remplis les cases d'après les nombres (lignes et colonnes) ; 3 vérifications.
+function picross({ Z, info, fin, rnd }) {
+  const N = 5, sol = Array.from({ length: N * N }, () => rnd() < .55), g = Array(N * N).fill(false); let essais = 3;
+  const indice = cases => { const out = []; let n = 0; for (const v of cases) { if (v) n++; else if (n) { out.push(n); n = 0; } } if (n) out.push(n); return out.length ? out.join(' ') : '0'; };
+  const ligne = r => sol.slice(r * N, r * N + N), col = c => sol.filter((_, i) => i % N === c);
+  info.textContent = 'Remplis les cases : les nombres disent combien de cases pleines se suivent, ligne par ligne et colonne par colonne.';
+  const T = H_('div', { style: `display:grid;grid-template-columns:54px repeat(${N},36px);gap:2px;align-items:center` });
+  T.appendChild(H_('span'));
+  for (let c = 0; c < N; c++) T.appendChild(H_('span', { textContent: indice(col(c)).split(' ').join('\n'), style: 'white-space:pre;text-align:center;font-size:12px;font-weight:700' }));
+  for (let r = 0; r < N; r++) { T.appendChild(H_('span', { textContent: indice(ligne(r)), style: 'text-align:right;font-size:12px;font-weight:700;padding-right:4px' }));
+    for (let c = 0; c < N; c++) { const i = r * N + c, b = H_('button', { style: 'width:36px;height:36px;padding:0' }); b.onclick = () => { g[i] = !g[i]; b.style.background = g[i] ? '#5a3a2a' : ''; }; T.appendChild(b); } }
+  const res = H_('p', { className: 'info' }), v = H_('button', { textContent: '✔ Vérifier', className: 'primaire' });
+  v.onclick = () => { const bon = r => ligne(r).every((x, c) => x === g[r * N + c]); if ([...Array(N).keys()].every(bon) || [...Array(N).keys()].every(r => indice(ligne(r).map((_, c) => g[r * N + c])) === indice(ligne(r))) && [...Array(N).keys()].every(c => indice(g.filter((_, i) => i % N === c)) === indice(col(c)))) return fin(true);
+    essais--; res.textContent = essais ? `Pas encore… ${essais} vérification(s) restante(s).` : 'Raté !'; if (!essais) fin(false); };
+  Z.append(T, v, res);
+}
+// Concours de pêche : 5 touches ; tire quand le bouchon plonge (dans la demi-seconde). L'adversaire en prend 2 à 4.
+function peche({ Z, info, fin, rnd, t, contre }) {
+  let pris = 0, lances = 0, mord = false, attente = 0; const lui = 2 + ((rnd() * 3) | 0), b = H_('div', { textContent: '🎣', style: 'font-size:56px;transition:transform .1s' }), go = H_('button', { textContent: '🪝 Ferrer !', className: 'primaire', style: 'min-width:140px;min-height:52px;font-size:20px' }), res = H_('p', { className: 'info' });
+  info.textContent = `5 lancers : ferre quand le bouchon plonge (🐟). ${contre} attrapera ${lui} poissons.`;
+  const lancer = () => { if (lances >= 5) return fin(pris > lui); lances++; mord = false; attente = 700 + rnd() * 2200; b.textContent = '🎣'; };
+  t(setInterval(() => { if (attente > 0) { attente -= 50; if (attente <= 0) { mord = true; b.textContent = '🐟'; setTimeout(() => { if (mord) { mord = false; res.textContent = `Trop tard ! ${pris} poisson(s)`; lancer(); } }, 520); } } }, 50));
+  go.onclick = () => { if (mord) { mord = false; pris++; res.textContent = `🐟 Pris ! ${pris} poisson(s)`; lancer(); } else if (attente > 0) { attente = 0; res.textContent = `Trop tôt, il s’est sauvé… ${pris} poisson(s)`; lancer(); } };
+  lancer(); Z.append(b, go, res);
+}
+// Concours de beauté : le jury annonce un thème ; choisis la tenue, l'accessoire et la pose qui y vont le mieux.
+function beaute({ Z, info, fin, rnd }) {
+  const themes = ['western', 'plage', 'soirée', 'fleurs'], th = themes[(rnd() * themes.length) | 0];
+  const Q = [['Tenue', [['Chemise à carreaux', 'western'], ['Maillot rayé', 'plage'], ['Costume chic', 'soirée'], ['Robe fleurie', 'fleurs']]],
+    ['Accessoire', [['Chapeau de cow-boy', 'western'], ['Lunettes de soleil', 'plage'], ['Nœud papillon', 'soirée'], ['Couronne de fleurs', 'fleurs']]],
+    ['Pose', [['Pouces dans la ceinture', 'western'], ['Sourire au soleil', 'plage'], ['Révérence', 'soirée'], ['Tourbillon', 'fleurs']]]];
+  let k = 0, pts = 0; info.textContent = `Thème du jury : « ${th} ». Fais les bons choix (2 bons sur 3 pour gagner).`;
+  const box = H_('div', { className: 'row', style: 'flex-wrap:wrap;gap:6px;justify-content:center' }), q = H_('p', { style: 'font-weight:700' });
+  const montre = () => { if (k >= Q.length) return fin(pts >= 2); q.textContent = Q[k][0]; box.innerHTML = ''; for (const [n, tag] of [...Q[k][1]].sort(() => rnd() - .5)) { const b = H_('button', { textContent: n }); b.onclick = () => { if (tag === th) pts++; k++; montre(); }; box.appendChild(b); } };
+  montre(); Z.append(q, box);
+}
+// Course (façon Track & Field) : appuie vite et en alternance sur ◀ et ▶ (ou les flèches) pour courir 100 m avant l'adversaire.
+function course({ Z, info, fin, rnd, t, contre }) {
+  let moi = 0, lui = 0, der = null; const v = 0.75 + rnd() * .3, pis = H_('div', { style: 'width:280px;font-size:20px' }), row = H_('div', { className: 'row' });
+  info.textContent = 'Alterne ◀ ▶ le plus vite possible (ou les flèches du clavier) !';
+  const pas = c => { if (c !== der) { moi += 2.2; der = c; } if (moi >= 100) fin(true); };
+  const bg = H_('button', { textContent: '◀', style: 'min-width:90px;min-height:60px;font-size:26px' }), bd = H_('button', { textContent: '▶', style: 'min-width:90px;min-height:60px;font-size:26px' });
+  bg.onclick = () => pas('g'); bd.onclick = () => pas('d'); const kd = e => { if (e.key === 'ArrowLeft') pas('g'); if (e.key === 'ArrowRight') pas('d'); }; addEventListener('keydown', kd);
+  t(setInterval(() => { lui += v * (0.8 + rnd() * .4); if (lui >= 100) { removeEventListener('keydown', kd); fin(false); }
+    const piste = p => '·'.repeat(Math.min(20, p / 5 | 0)) + '🏃' + '·'.repeat(Math.max(0, 20 - (p / 5 | 0))) + '🏁'; pis.innerHTML = `Toi : ${piste(moi)}<br>${contre} : ${piste(lui)}`; if (moi >= 100) removeEventListener('keydown', kd); }, 100));
+  row.append(bg, bd); Z.append(pis, row);
+}
+// Lancer de coquillage (Track & Field) : élan en alternant ◀ ▶ pendant 3 secondes, puis « Lancer » au bon angle (l'aiguille oscille).
+function coquillage({ Z, info, fin, rnd, t, contre }) {
+  let elan = 0, der = null, phase = 'elan', angle = 0, sens = 1, temps = 3000; const record = 18 + rnd() * 12;
+  const aff = H_('p', { style: 'font-size:18px' }), row = H_('div', { className: 'row' }), go = H_('button', { textContent: '🐚 Lancer !', className: 'primaire', style: 'min-width:140px;min-height:52px;font-size:20px' });
+  info.textContent = `Prends de l’élan (◀ ▶ en alternance, 3 s), puis lance quand l’aiguille est près de 45°. Record de ${contre} : ${record.toFixed(1)} m.`;
+  const pas = c => { if (phase !== 'elan') return; if (c !== der) { elan = Math.min(100, elan + 4); der = c; } };
+  const bg = H_('button', { textContent: '◀', style: 'min-width:80px;min-height:56px;font-size:24px' }), bd = H_('button', { textContent: '▶', style: 'min-width:80px;min-height:56px;font-size:24px' });
+  bg.onclick = () => pas('g'); bd.onclick = () => pas('d');
+  t(setInterval(() => { if (phase === 'elan') { temps -= 50; elan = Math.max(0, elan - .6); aff.textContent = `Élan : ${'▮'.repeat(elan / 10 | 0)}${'▯'.repeat(10 - (elan / 10 | 0))}  (${Math.ceil(temps / 1000)} s)`; if (temps <= 0) phase = 'angle'; }
+    else if (phase === 'angle') { angle += 2.2 * sens; if (angle > 85 || angle < 5) sens = -sens; aff.textContent = `Angle : ${angle.toFixed(0)}°  ${'—'.repeat(angle / 9 | 0)}🐚`; } }, 50));
+  go.onclick = () => { if (phase !== 'angle') return; phase = 'fini'; const d = (elan / 100) * 40 * Math.sin(2 * angle * Math.PI / 180); aff.textContent = `🐚 ${d.toFixed(1)} m !`; setTimeout(() => fin(d > record), 600); };
+  row.append(bg, bd); Z.append(aff, row, go);
+}
+const H_ = H;

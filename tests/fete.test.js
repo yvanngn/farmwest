@@ -73,7 +73,7 @@ import { cuistotTalk } from '../src/systems/resto.js';
 test('fête : on en parle avant ; Remy donne le chaudron le lendemain ; Ghostbuster caché jusqu’au hululement', () => {
   const { g, S, said } = setup();
   talk(g, 'luna'); assert.match(said.at(-1).lines[0], /ce soir/i, 'Luna parle de la fête');
-  assert.equal(questVisible(S, 'ghost'), false); S.quests.ghost = { n1: 1 }; assert.equal(questVisible(S, 'ghost'), true);
+  assert.equal(questVisible(S, 'ghost'), false); S.quests.ghost = { vu: 1 }; assert.equal(questVisible(S, 'ghost'), true);   // 04/12 : lancée en voyant le fantôme au cimetière
   assert.equal(questVisible(S, 'cuisine'), false);
   feteQ(S).done = true; assert.equal(questVisible(S, 'cuisine'), false, '25/11 : quête de la cuisine retirée de la liste');
   cuistotTalk(g, g.npcs.cuistot); assert.ok(S.recipes.includes('chaudron'), 'le plan du chaudron, sans le four');

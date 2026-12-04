@@ -2,6 +2,7 @@
 // niveau 10, on touche le panneau et on choisit sa destination : on y arrive aussitôt. Logique pure.
 import { levelOf } from './level.js';
 import { HAUT_STOP } from '../world/scenes.js';
+import { trainSabote } from './redrhum.js';   // 04/12
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const COACH_LEVEL = 10, COACH_PRICE = 20;   // 25/11 (l'utilisateur) : 20 $ le trajet
@@ -21,6 +22,7 @@ export const coachOpen = S => levelOf(S.pxp || 0) >= COACH_LEVEL;
 export function useStop(g, enter) {
   const S = g.S, here = S.scene === 'shop_gare' ? 'gare' : S.scene;   // 01/12 : au guichet de la gare
   if (!coachOpen(S)) { g.bus.emit('toast', fill(MSG.coach.arretDiligenceService, { COACH_LEVEL })); return 'closed'; }
+  if (here === 'gare' && trainSabote(S)) { g.bus.emit('toast', MSG.redrhum.trainPanne); g.bus.emit('sfx', 'denied'); return 'sabote'; }   // 04/12 : sabotage de Red Rhum
   const dest = Object.keys(STOPS).filter(k => k !== here);
   g.bus.emit('say', { name: 'Le cocher', color: '#c8a060', lines: ['Où est-ce qu’on va ?'], choices: [...dest.map(k => `🐴 ${STOPS[k].n} (${COACH_PRICE} $)`), 'Nulle part.'], onChoose: i => dest[i] && travel(g, dest[i], enter) });
   return 'menu';

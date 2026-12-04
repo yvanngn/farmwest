@@ -35,9 +35,21 @@ export function scenePath(sc, a, b) {
   CACHE.set(ck, out); return out;
 }
 // Porte de la zone sc pour aller vers (ou venir de) la zone other.
+// 04/12 (l'utilisateur : Hailey allait vers la ferme, disparaissait et revenait devant l'étal) : quand les deux zones ne se
+// touchent pas, on prenait la 1re porte (celle de la ferme pour la place). On cherche maintenant, dans le réseau des zones, la
+// porte qui mène vers l'autre zone (chemin le plus court en nombre de zones).
+const voisins = sc => [...new Set(((SCENES[sc] && SCENES[sc].doors) || []).map(d => d.to).filter(t => t && SCENES[t]))];
+const VERS = new Map();
+export function porteVers(sc, other) {
+  const k = sc + '>' + other; if (VERS.has(k)) return VERS.get(k);
+  const prev = new Map([[sc, null]]), q = [sc]; let hop = null;
+  while (q.length && !hop) { const z = q.shift(); for (const v of voisins(z)) { if (prev.has(v)) continue; prev.set(v, z); if (v === other) { let x = v; while (prev.get(x) !== sc) x = prev.get(x); hop = x; break; } q.push(v); } }
+  VERS.set(k, hop); return hop;
+}
 export function doorOf(sc, other) {
   const D = (SCENES[sc] && SCENES[sc].doors) || []; if (!D.length) return null;
-  const d = D.find(o => o.to === other) || D[0], sz = sizeOf(sc);
+  const hop = D.some(o => o.to === other) ? other : porteVers(sc, other);
+  const d = D.find(o => o.to === other) || (hop && D.find(o => o.to === hop)) || D[0], sz = sizeOf(sc);
   return { x: Math.min(d.x, sz ? sz[0] - 1 : d.x) + .5, y: Math.min(d.y, sz ? sz[1] - 1 : d.y) + .5 };
 }
 function along(pts, t) {

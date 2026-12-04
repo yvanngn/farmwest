@@ -83,7 +83,8 @@ for (const f of files) {
   s = lines.join('\n');
   if (WRITE) writeFileSync(f, s);
 }
-const q1 = v => '\'' + String(v).replace(/\\/g, '\\\\').replace(/'/g, '\\\'').replace(/\n/g, '\\n') + '\'';
+const q0 = v => '\'' + String(v).replace(/\\/g, '\\\\').replace(/'/g, '\\\'').replace(/\n/g, '\\n') + '\'';
+const q1 = v => Array.isArray(v) ? '[' + v.map(q0).join(', ') + ']' : q0(v);   // 04/12 : une réplique en plusieurs lignes (tableau) reste un tableau (avant : aplatie en une seule chaîne)
 const ALL = JSON.parse(JSON.stringify(OLD));
 for (const [sys, kv] of Object.entries(MSG)) for (const [k, v] of kv) (ALL[sys] ||= {})[k] = Function('return ' + v)();
 const body = Object.entries(ALL).map(([sys, o]) => `  ${sys}: {\n${Object.entries(o).map(([k, v]) => `    ${k}: ${q1(v)},`).join('\n')}\n  },`).join('\n');

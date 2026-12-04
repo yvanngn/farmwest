@@ -12,6 +12,7 @@ export function defaultState() {
       stair: { on: false, hits: Array(20).fill(0), paid: false },   // 29/11 : l'escalier de la carrière du haut (20 marches × 20 coups)   // lot 29 : l'énorme rocher de la carrière
       // nom par défaut (modifiable à la création)
     look: { doll: true, body: 'h', skin: '#f4c8a0', eye: '', hair: 'messy', hairC: '#8a4f28', beard: '', hat: '', hatC: '#8a4a26', top: 'plaid', shirt: '#c0342e', extra: 'overalls', extraC: '#3f62a8', scarf: '', bottom: 'pant', pants: '#4a6aaa', shoes: '#6a3e22', backpack: 0 },   // héros en poupée de sprites (src/render/heroDoll.js)   // hero : dessiné depuis la planche de sprites, recolorée selon la personnalisation   // planche docs/personnages-reference.jpg : salopette bleue, chemise à carreaux, sac à dos
+    vus: { farm: 1 },   // 04/12 : lieux découverts (Aide progressive) ; une vieille partie reçoit { '*': 1 } (tout découvert)
     money: 200, energy: 100, maxE: 100, hp: 100, maxHp: 100,
     stats: { playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, gifts: 0, ballWin: 0, ballLose: 0, nights: 0 },   // 27/11 (lot 3) : statistiques (src/systems/stats.js)
     day: 1, season: 0, year: 1, minute: CFG.DAY_START, weather: 'sun',
@@ -64,6 +65,7 @@ export function toDoll(L) {   // 18/11 (soir) : héros en « pixel moderne » (s
 export function migrate(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const s = Object.assign(defaultState(), raw);
+  if (!raw.vus) s.vus = { '*': 1 };   // 04/12 : partie d'avant l'Aide progressive : ses joueurs ont déjà exploré
   const d = defaultState();
   const base = { ...d.look }; if (raw.look && raw.look.extra === undefined) { delete base.extra; delete base.extraC; }   // ancien format : la salopette venait de look.overalls
   s.look = toDoll(Object.assign(base, raw.look || {}));   // le héros : poupée de sprites (choix ramenés aux options disponibles)

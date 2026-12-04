@@ -9,14 +9,29 @@ import { vetoUnlocked, VETO_COST, VETO_HEARTS } from './veto.js';
 // 24/11 : est-on vraiment allé à la fête ? (les parties d'avant le 24/11 : on y a parlé à quelqu'un)
 const feteWent = S => { const q = S.quests?.fete; return !!q && (!!q.attended || (!!q.done && (q.met || []).length > 0)); };
 export const QUESTS = {
-  ghost: {
-    n: 'Ghostbuster', i: '👻', main: true, unlock: S => !!S.quests?.ghost?.n1,   // 23/11 : visible au 1er hululement seulement
+  // 04/12 (demande de l'utilisateur) : Red Rhum, l'année 2 (src/systems/redrhum.js)
+  redrhum: {
+    n: 'Red Rhum, le nouveau venu', i: '🧣', unlock: S => (S.year || 1) >= 2,
     steps: [
-      { id: 'n1', t: 'Un hululement dans la nuit…', done: S => !!S.quests?.ghost?.n1 },
-      { id: 'n2', t: 'Un « hoooou » la nuit suivante', done: S => !!S.quests?.ghost?.n2 },
-      { id: 'n3', t: 'La 3e nuit, aller voir sur la ferme', done: S => !!S.quests?.ghost?.seen },
-      { id: 'vanish', t: "S'approcher de l'esprit de la vieille femme", done: S => !!S.quests?.ghost?.vanish },
-      { id: 'parler', t: "Trouver un moyen de lui parler (objet à venir)", done: S => !!S.quests?.ghost?.talked, locked: true }
+      { id: 'rencontre', t: 'Un jeune homme attend sur ta ferme : aller lui parler', done: S => !!S.quests?.redrhum?.envoye },
+      { id: 'mepris', t: 'Red Rhum s’est installé dans la zone résidentielle… et il t’en veut', done: S => !!S.quests?.redrhum?.envoye },
+      { id: 'rumeurs', t: 'Des rumeurs courent sur toi au village', done: S => !!S.quests?.redrhum?.envoye && ((S.year - 1) * 120 + S.season * 30 + S.day) - S.quests.redrhum.envoye >= 7 },
+      { id: 'sabotage', t: 'Le train est saboté : il reste à quai', done: S => !!S.quests?.redrhum?.sabotage },
+      { id: 'rival', t: 'Red Rhum est désormais ton rival… méfie-toi de lui', done: S => !!S.quests?.redrhum?.sabotage }   // 04/12 (l'utilisateur) : pas de réconciliation pour l'instant
+    ]
+  },
+  // 04/12 (demande de l'utilisateur) : la quête du fantôme refaite (src/systems/fantome.js) : quête secondaire, lancée en voyant
+  // le fantôme au cimetière (au nord de la ferme, par le sentier).
+  ghost: {
+    n: 'Le fantôme du cimetière', i: '👻', unlock: S => !!S.quests?.ghost?.vu,
+    steps: [
+      { id: 'vu', t: 'Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier)', done: S => !!S.quests?.ghost?.vu },
+      { id: 'gb', t: 'Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes', done: S => !!S.quests?.ghost?.parle || !!(S.inv && S.inv.ghostbuster) },
+      { id: 'parle', t: 'Parler au fantôme avec le Ghostbuster', done: S => !!S.quests?.ghost?.parle },
+      { id: 'indice', t: 'Interroger les habitants : qui sait où repose son corps ?', done: S => !!S.quests?.ghost?.indice },
+      { id: 'abri', t: 'Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups)', done: S => !!S.quests?.ghost?.abriCasse },
+      { id: 'rendu', t: 'Rapporter le squelette au fantôme', done: S => !!S.quests?.ghost?.rendu },
+      { id: 'mausolee', t: 'Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)', done: S => !!S.quests?.ghost?.mausolee }
     ]
   },
   // 03/12 (l'utilisateur) : au jour 2, Igor apporte le marteau et apprend à retaper la cabane (igorvisit.js)

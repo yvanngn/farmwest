@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
+import { SCENES as SCENES_C } from '../src/world/scenes.js';
 import { genObjects, isSolid, isPlot, isFence } from '../src/world/map.js';
 import { tryMove } from '../src/systems/movement.js';
 import { act } from '../src/systems/actions.js';
@@ -63,11 +64,12 @@ test('chaque joueur a sa ferme : on ne voit sur la sienne que ceux du même empl
 
 test('Farmwest 2d : ferme → forêt (à l’est) → caverne (fermée)', async () => {
   const { SCENES } = await import('../src/world/scenes.js');
-  const { FARM_LINKS } = await import('../src/data/buildings.js'); assert.equal(FARM_LINKS[0].E, 'foret', '19/11 : la forêt à l’est de la ferme principale');
+  const { FARM_LINKS } = await import('../src/data/buildings.js'); assert.equal(FARM_LINKS[0].E, 'clairiere', '04/12 : la clairière à l’est de la ferme principale, puis la forêt'); assert.equal(SCENES_C.clairiere.doors.at(-1).to, 'foret');
   assert.equal(SCENES.farm.doors.some(d => d.to === 'town' || d.to === 'wild'), false);
-  assert.ok(SCENES.foret.doors.some(d => d.to === 'lot' && d.lot === 0) && SCENES.foret.doors.some(d => d.to === 'wild'));
+  assert.ok(SCENES.foret.doors.some(d => d.to === 'clairiere') && SCENES.clairiere.doors.some(d => d.to === 'lot' && d.lot === 0) && SCENES.foret.doors.some(d => d.to === 'wild'));
   const { g, S } = makeGame({ state: { scene: 'foret' } });
   assert.equal(act(g, 29, 9), 'locked', 'la caverne est fermée');
+  assert.equal(act(g, 0, 9), 'door'); assert.equal(S.scene, 'clairiere');
   assert.equal(act(g, 0, 9), 'door'); assert.equal(S.scene, 'farm');
 });
 

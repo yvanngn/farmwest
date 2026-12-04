@@ -15,3 +15,13 @@ test('04/12 : l’onglet ❓ Aide suit docs/MANUEL.md (sinon : node tools/manuel
   assert.equal(genManuelJeu(md), gen, 'manuel du jeu en retard : lancer node tools/manuel-jeu.mjs');
   assert.ok(!/mode god/i.test(gen), 'le mode god n’est pas dans l’aide du joueur');
 });
+
+test('04/12 : l’aide s’ouvre petit à petit (nouvelle partie : l’essentiel ; partie d’avant : tout)', async () => {
+  const { aideVisible, RUBRIQUES_AIDE } = await import('../src/data/aide-deblocage.js');
+  const { MANUEL } = await import('../src/data/manuel.gen.js'); const { defaultState, migrate } = await import('../src/core/state.js');
+  for (const d of RUBRIQUES_AIDE) assert.ok(MANUEL.some(x => x.t.startsWith(d)), 'rubrique inconnue dans le manuel : ' + d);
+  const neuf = defaultState(), ouv = MANUEL.filter(x => aideVisible(neuf, x.t)).map(x => x.t);
+  assert.ok(ouv.includes('Commandes') && ouv.includes('La ferme') && !ouv.some(t => /zoo|caverne|musée|Golgolas/i.test(t)), ouv.join(', '));
+  neuf.vus.zoo = 1; assert.ok(aideVisible(neuf, 'Le zoo (niveau 12)'));
+  const vieux = migrate({ name: 'x' }); assert.ok(MANUEL.every(x => aideVisible(vieux, x.t) || /plusieurs|Duel|Équipement|Ressources|Petits|Combat|poulailler|alchimie|Pêche|Niveaux|Habitants|fêtes|année/.test(x.t)));
+});

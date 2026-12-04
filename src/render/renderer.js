@@ -202,6 +202,10 @@ import { drawHorse } from './west.js';
 import { RAOUL_LOOK, RAOUL_AT } from '../data/raoul.js';
 import { harryOnSite, coopSite } from '../systems/coopjob.js';
 import { npcPose, shownDir } from '../systems/social.js';
+import { decorsIci, costumeDe, jadeCachee } from '../systems/fetes.js';
+import { decorsFantome, fantomeIci } from '../systems/fantome.js';   // 04/12
+import { decorsRed } from '../systems/redrhum.js';
+import { fleursClairiere } from '../systems/clairiere.js';   // 04/12 (patch 0.7)
 import { bynouPos } from '../systems/bynou.js';
 import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
@@ -455,7 +459,7 @@ let swing = null;
     if (cacheSeason !== S.season || cacheScene !== scene || (scene === 'foret' && cacheForest !== forestKey) || ((scene === 'carriere' || scene === 'dedale') && cacheZone !== zoneKeys[scene])) {   // lot 11 : nouveau labyrinthe
       cacheForest = forestKey; cacheZone = zoneKeys[scene];
       SIGN_SINK.list = [];
-      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale' || scene === 'carriere_haut') ? (interiors[scene + S.season + (zoneKeys[scene] || '')] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || scene === 'voyage' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S) + (LAYOUTS[scene] ? LAYOUTS[scene][0].length : '')] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
+      cache = outside ? farmGround() : scene === 'wild' ? (applyCave(S), interiors['wild' + caveKey(S)] ||= buildWild(S.season)) : scene === 'foret' ? (interiors['foret' + forestKey + ':' + S.season] ||= buildWild(S.season, 'foret')) : scene === 'gforet' ? (interiors['gforet' + S.season] ||= buildWild(S.season, 'gforet')) : scene === 'town' ? (interiors['town' + S.season + !!(S.veto && S.veto.built)] ||= buildTown(S.season, !!(S.veto && S.veto.built))) : scene === 'quartier' ? (interiors['quartier' + S.season] ||= buildQuartier(S.season)) : (scene === 'montagne' || scene === 'plage') ? (interiors[scene] ||= buildBiome(scene, S.season)) : scene === 'parc' ? (interiors['parc' + S.season] ||= buildParc(S.season)) : (scene === 'carriere' || scene === 'dedale' || scene === 'carriere_haut') ? (interiors[scene + S.season + (zoneKeys[scene] || '')] ||= buildQuarry(scene, S.season)) : (scene === 'rondpoint' || scene === 'place' || scene === 'route' || scene === 'route_ville' || scene === 'route_plage' || scene === 'ranch' || scene === 'musee' || scene === 'zoo' || scene === 'port' || scene === 'gare' || scene === 'golgolas' || scene === 'voyage' || scene === 'sentier' || scene === 'cimetiere' || scene === 'clairiere' || /^farm:\d$/.test(scene)) ? (interiors[scene + S.season] ||= buildWest(scene, S.season)) : (scene === 'resto' ? (interiors['resto' + !!(S.resto && S.resto.oven)] ||= buildInterior(scene, S)) : (scene === 'house' || /^maison/.test(scene)) ? (interiors[scene + !!S.workbench + (S.bed !== false) + homeKey(S) + (LAYOUTS[scene] ? LAYOUTS[scene][0].length : '')] ||= buildInterior(scene, S)) : (scene === 'musee_int' ? (interiors['musee_int' + ((S.museum && S.museum.given.length) || 0)] ||= buildInterior(scene, S)) : (interiors[scene] ||= buildInterior(scene, S))));
       if (!cache.__signs) cache.__signs = SIGN_SINK.list; SIGN_SINK.list = null;   // enseignes de ce décor
       if (cacheSeason !== S.season) initWeather();
       cacheSeason = S.season; cacheScene = scene;
@@ -743,7 +747,13 @@ let swing = null;
         } });
       }));
     }
-    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; list.push({ z: n.y, d: () => { drawChar(ctx, Math.round(n.x * T - 6), Math.round(n.y * T - 19), n.look, shownDir(g, id, n) || 0, npcPose(n, now, g.talking ? g.talkWith : null), now);   // lot 8 : plus de nom au-dessus des PNJ
+    // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
+    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
+    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => { ctx.save(); ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(cos.split(' ').pop(), n.x * T, n.y * T + 4); ctx.restore(); } }); continue; }
+      if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
+        ctx.save(); ctx.beginPath(); ctx.rect(bx - 12, by - 30, 40, 12); ctx.clip();   // (le haut de la tête seulement) drawChar(ctx, bx, by, n.look, 0, 0, now); ctx.restore();
+        ctx.save(); ctx.font = '30px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('🌳', n.x * T, n.y * T + 6); ctx.restore(); } }); continue; }
+      list.push({ z: n.y, d: () => { drawChar(ctx, Math.round(n.x * T - 6), Math.round(n.y * T - 19), n.look, shownDir(g, id, n) || 0, npcPose(n, now, g.talking ? g.talkWith : null), now);   // lot 8 : plus de nom au-dessus des PNJ
         if (n.ukulele) { ctx.fillStyle = '#ffe08a'; ctx.font = 'bold 9px serif'; const k = (now / 400) % 1; ctx.globalAlpha = 1 - k; ctx.fillText(k < .5 ? '♪' : '♫', Math.round(n.x * T + 4 + k * 6), Math.round(n.y * T - 26 - k * 10)); ctx.globalAlpha = 1; }   // 27/11 : Michou joue du ukulélé devant sa boutique
       if (n.sleeping) { const t = now / 600; ctx.fillStyle = '#e8f0ff'; ctx.font = 'bold 7px Nunito, sans-serif'; ctx.fillText('z', n.x * T + 6 + (t % 1) * 3, n.y * T - 30 - (t % 1) * 6); ctx.font = 'bold 9px Nunito, sans-serif'; ctx.fillText('Z', n.x * T + 10 + ((t + .5) % 1) * 3, n.y * T - 34 - ((t + .5) % 1) * 7); } } }); }
     if (scene === 'golgolas') {   // lot 13 : le centre de Golgolas (en ruine puis réparé) et la météorite qui rétrécit
@@ -956,6 +966,7 @@ let swing = null;
       lc.globalCompositeOperation = 'destination-out';
       const holes = LIGHTS_HERE.map(l => [...toScreen(l.x, l.y), l.r * scale]);
       holes.push([...toScreen(S.x * T, S.y * T - 8), 44 * scale]); // le joueur reste lisible
+      { const f = fantomeIci(S); if (f) holes.push([...toScreen(f.x * T + 8, f.y * T), 34 * scale]); }   // 04/12 : le fantôme luit dans la nuit
       for (const f of worldFx) if (f.k === 'fly') holes.push([...toScreen(f.x, f.y), 6 * scale]);
       for (let [x, y, rad] of holes) {
         x /= LQ; y /= LQ; rad /= LQ;

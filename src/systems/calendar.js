@@ -2,6 +2,7 @@
 import { CFG } from '../config.js';
 import { rollWeather } from './weather.js';
 import { FESTIVALS } from '../data/requests.js';
+import { FETES } from './fetes.js';   // 04/12 (patch 0.7)
 import { BIRTHDAYS, NAMES } from '../data/birthdays.js';
 export const FORECAST_DAYS = 3;
 const DE = ['du printemps', "de l'été", "de l'automne", "de l'hiver"];
@@ -31,7 +32,7 @@ export function upcoming(S, span = 14) {
     if (d.day === 1 && n > 0) out.push({ n, d, ic: '🍂', t: 'Début ' + DE[d.season] });
     if (d.day === M()) out.push({ n, d, ic: '🎉', t: `${FESTIVALS[d.season]} : dernier jour pour les commandes de la fête` });   // 💡
     if (d.wd === 5) out.push({ n, d, ic: '🛌', t: 'Week-end : les habitants ne travaillent pas' });
-    for (const e of dayEvents(S, d.season, d.day, d.year)) if (e.ic === '🎂' || e.mine) out.push({ n, d, ...e });   // 27/11 (lot 12) : anniversaires et rendez-vous
+    for (const e of dayEvents(S, d.season, d.day, d.year)) if (e.ic === '🎂' || e.mine || Object.values(FETES).some(F => F.i === e.ic)) out.push({ n, d, ...e });   // 27/11 (lot 12) : anniversaires et rendez-vous
   }
   return out;
 }
@@ -43,6 +44,7 @@ export function dayEvents(S, season, day, year = S.year || 1) {
   for (const [id, [s0, d0]] of Object.entries(BIRTHDAYS)) if (s0 === season && d0 === day) out.push({ ic: '🎂', t: 'Anniversaire de ' + NAMES[id] });
   if (day === 1) out.push({ ic: '🍂', t: 'Début ' + DE[season] });
   if (day === M()) out.push({ ic: '🎉', t: FESTIVALS[season] });
+  for (const F of Object.values(FETES)) if (F.pret && F.saison === season && F.jour === day) out.push({ ic: F.i, t: F.n });   // 04/12 (patch 0.7) : fêtes de l'année
   (S.agenda || []).forEach((a, i) => { if (a.season === season && a.day === day && (!a.year || a.year === year)) out.push({ ic: '📌', t: a.t, mine: true, i }); });
   return out;
 }

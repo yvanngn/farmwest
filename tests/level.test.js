@@ -43,7 +43,7 @@ test('lot 8 : passage de niveau annoncé ; 19/11 : forêt barrée par un gros ar
   S.scene = 'farm'; S.farmLot = 0; S.sel = 'axe';
   assert.equal(act(g, 71, 27), 'locked'); assert.match(toasts().at(-1), /bûcheron niveau 3/); assert.equal(S.scene, 'farm');
   S.skills.wood = { xp: 160 }; for (let i = 0; i < 20 && S.scene === 'farm'; i++) { act(g, 71, 27); clock.t += 1000; }
-  assert.equal(S.scene, 'foret', 'arbre abattu à la hache en cuivre : le chemin est ouvert');
+  assert.equal(S.scene, 'clairiere', 'arbre abattu à la hache en cuivre : le chemin est ouvert');
   assert.equal(zoneOpen({ pxp: LEVELS[4] }, 'wild'), false); assert.equal(zoneOpen({ pxp: LEVELS[5] }, 'wild'), true);
   for (const id of ['campfire', 'chest', 'chaudron']) assert.equal(HAND_RECIPES[id].lvl, 1, 'recettes du début : niveau 1');
   for (const id of ['confiture_baies', 'confiture_mures']) assert.equal(POT_RECIPES[id].lvl, 1);

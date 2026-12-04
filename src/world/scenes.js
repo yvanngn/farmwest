@@ -536,6 +536,48 @@ export function syncZones(S) {
   }
   return changed;
 }
+// 04/12 (demande de l'utilisateur, quête du fantôme) : au nord de la ferme principale, un SENTIER avant la carrière, avec un
+// panneau (↑ la carrière, → le cimetière) ; à l'est, le CIMETIÈRE, où erre le fantôme. Q = tombe (solide), P = panneau.
+LAYOUTS.sentier = [
+  'TTTTTTTTTTT...TTTTTTTTTT',
+  'TsssTsssssg...gsssTssssT',
+  'TssssssTssg...ggssssTssT',
+  'TsTssssssgg...gggssssssT',
+  'TssssTsssgg...gggsTsssTT',
+  'TssTssssssg...Pgssssssss',
+  'Tssssssssgg...........gs',
+  'TsssssTssgg............D',
+  'TssTssssssg............D',
+  'TsssssssssgP..........gD',
+  'TssssTsssgg...gggssTsssT',
+  'TsssssssssgTg..ggsssssTT',
+  'TsTssssssgg...ggssTssssT',
+  'TssssssTssg...gsssssssTT',
+  'TssssssssTg...gsTssssssT',
+  'TsssTssssgg...gssssTsssT',
+  'TssssssssTg...gggsssssTT',
+  'TTTTTTTTTTT...TTTTTTTTTT',
+];
+LAYOUTS.cimetiere = (() => {   // 30 × 19 : clôture, allée centrale vers l'ouest, quatre rangées de tombes
+  const W = 30, H = 19, m = Array.from({ length: H }, () => Array(W).fill('g'));
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (x === 0 || y === 0 || x === W - 1 || y === H - 1) m[y][x] = 'T'; else if (x === 1 || y === 1 || x === W - 2 || y === H - 2) m[y][x] = 'f'; }
+  for (let x = 0; x < W - 2; x++) for (const y of [8, 9, 10]) m[y][x] = '.';
+  for (const y of [8, 9, 10]) m[y][0] = 'D';
+  return m.map(r => r.join(''));
+})();
+// 04/12 (demande de l'utilisateur) : la GRANDE CLAIRIÈRE, fixe (elle ne change jamais), entre la ferme et la forêt-labyrinthe :
+// une prairie fleurie bordée d'arbres, l'allée d'est en ouest. (Fleurs dessinées : src/systems/clairiere.js)
+LAYOUTS.clairiere = (() => {
+  const W = 30, H = 19, m = Array.from({ length: H }, () => Array(W).fill('g'));
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (x === 0 || y === 0 || x === W - 1 || y === H - 1 || ((x < 3 || x > W - 4 || y < 2 || y > H - 3) && (x * 7 + y * 13) % 5 < 2)) m[y][x] = 'T';
+  for (const [x, y] of [[7, 4], [12, 3], [20, 4], [24, 13], [9, 14], [16, 15], [5, 12], [22, 6]]) m[y][x] = 'T';   // quelques beaux arbres dans la prairie
+  for (let x = 0; x < W; x++) for (const y of [8, 9, 10]) m[y][x] = '.';
+  for (const y of [8, 9, 10]) { m[y][0] = 'D'; m[y][W - 1] = 'D'; }
+  return m.map(r => r.join(''));
+})();
+export const SENTIER_PANNEAU = [{ x: 14, y: 5 }, { x: 11, y: 9 }];
+export const TOMBES = [3, 5, 13, 15].flatMap(y => Array.from({ length: 8 }, (_, i) => ({ x: 3 + i * 3, y })));   // 04/12 : tombes (obstacles et dessin : fantome.js)
+export const GHOST_CIM = { x: 20, y: 9 };      // où erre le fantôme, au milieu du cimetière
 // ---------- Farmwest, lot 2 : nouvelles zones (d'après docs/carte-region-farmwest.jpg) ----------
 // s terre ocre, g herbe, . chemin, D sortie, T arbre, F fontaine, P panneau, f clôture, H maison du ranch, B grange du ranch,
 // E entrepôt du port, = planches (quai, ponton), w eau
@@ -803,14 +845,17 @@ export const SCENES = {
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 8.9 } }] },
   // Forêt : à l'est du centre-ville ; au-delà (est), la zone de la Caverne sombre (fermée pour l'instant).
   parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
-  foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'lot', lot: 0, dir: 'W' }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },
+  foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'clairiere', spawn: { x: 27.5, y: 9.6 } }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },   // 04/12 : à l'ouest, la grande clairière (avant : la ferme)
   wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]) },   // 27/11 (lot 10) : salles tirées au hasard
   grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 12.5, y: 5.6 } }] },
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
-  carriere_haut: { W: HAUT_W, H: HAUT_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: HAUT_DOOR_X + d, y: HAUT_H - 1, to: 'lot', lot: 0, dir: 'S' })),
+  clairiere: { W: 30, H: 19, outdoor: true, doors: [...[8, 9, 10].map(y => ({ x: 0, y, to: 'lot', lot: 0, dir: 'W' })), ...[8, 9, 10].map(y => ({ x: 29, y, to: 'foret', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12 : la grande clairière
+  sentier: { W: 24, H: 18, outdoor: true, doors: [...[11, 12, 13].map(x => ({ x, y: 17, to: 'lot', lot: 0, dir: 'S' })), ...[11, 12, 13].map(x => ({ x, y: 0, to: 'carriere_haut', spawn: { x: HAUT_DOOR_X + .5, y: HAUT_H - 2.6 } })), ...[7, 8, 9].map(y => ({ x: 23, y, to: 'cimetiere', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12
+  cimetiere: { W: 30, H: 19, outdoor: true, doors: [8, 9, 10].map(y => ({ x: 0, y, to: 'sentier', spawn: { x: 22, y: 8.6 } })) },   // 04/12 : le cimetière (quête du fantôme)
+  carriere_haut: { W: HAUT_W, H: HAUT_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: HAUT_DOOR_X + d, y: HAUT_H - 1, to: 'sentier', spawn: { x: 12.5, y: 1.8 } })),   // 04/12 : le sentier du nord (carrière ↑, cimetière →) entre la ferme et la carrière
     ...Array.from({ length: HAUT_HOLE.w * HAUT_HOLE.h }, (_, i) => ({ x: HAUT_HOLE.x + i % HAUT_HOLE.w, y: HAUT_HOLE.y + (i / HAUT_HOLE.w | 0), to: 'carriere', spawn: { x: QUARRY_DOOR_S + .5, y: QUARRY_H - 2.6 } }))] },   // 29/11 : la carrière du haut
   carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'carriere_haut', spawn: { x: HAUT_SPAWN.x, y: HAUT_SPAWN.y } })) },   // 29/11 : premier sous-sol : l'escalier remonte au fond de la carrière du haut
   ...Object.fromEntries([0, 1, 2, 3].map(lot => { const D = [];   // 26/11 : mêmes sorties que la ferme vue par son propriétaire
@@ -994,7 +1039,7 @@ for (const sc of Object.keys(SCENES)) if (SCENES[sc].outdoor && LAYOUTS[sc] && s
 // 21/11 (lot 31, demande de l'utilisateur) : routes plus larges partout, pour bien voir les passages. Chaque route (« . »)
 // déborde d'une case de chaque côté sur l'herbe / le sable (2 cases → 4) ; les passages entre zones s'élargissent avec
 // (les cases de bord voisines d'une porte deviennent la même porte). Pas dans la carrière, le dédale ni le labyrinthe.
-export const WIDE_SKIP = new Set(['foret', 'carriere', 'carriere_haut', 'dedale', 'parc', 'gforet']);
+export const WIDE_SKIP = new Set(['foret', 'carriere', 'carriere_haut', 'dedale', 'parc', 'gforet', 'sentier', 'cimetiere', 'clairiere']);   // 04/12 : sentier et cimetière dessinés à la main
 export const WIDE_GROUND = 'gsn';
 export function widenRoads(sc) {
   const L0 = LAYOUTS[sc], H = L0.length, W = L0[0].length, L = L0.map(r => r.split('')), D = SCENES[sc].doors || [];

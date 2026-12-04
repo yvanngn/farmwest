@@ -1,5 +1,6 @@
 import { playerRows } from '../systems/players.js';
-import { MANUEL } from '../data/manuel.gen.js';   // 04/12 (U5) : onglet ❓ Aide
+import { MANUEL } from '../data/manuel.gen.js';
+import { aideVisible } from '../data/aide-deblocage.js';   // 04/12 (U5) : onglet ❓ Aide
 import { museumCount, museum } from '../systems/museum.js';
 import { statLines } from '../systems/stats.js';
 import { seasonSeeds } from '../data/veggies.js';
@@ -100,7 +101,8 @@ export function createMenu(g, opts) {
       return card(`<div class="t">📜 <b>${p.n}</b></div><div>${o.i} ${o.n} : ${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}`).join(' ')}</div><div>${p.price} $ · ${JOBS[p.job].i} ${JOBS[p.job].n}${p.pot ? ' · chaudron 🍲' : ''}</div>${own ? '<small>✅ Déjà appris</small>' : p.soon ? '<button disabled>⏳ Bientôt</button>' : p.lvl && level(S) < p.lvl ? `<button disabled>🔒 Niveau ${p.lvl}</button>` : `<button data-pattern="${id}" ${S.money >= p.price ? '' : 'disabled'}>Acheter le patron</button>`}`); }).join('') + '</div>'; };
   const sellBtn = shop => `<p class="row" style="margin:4px 0"><button data-sellto="${shop}">💰 Vendre ici (${SELL_RATE.shop * 100} % du prix)</button></p>`;   // 20/11
   const views = {
-    aide: () => `<div class="manuel">${MANUEL.map(x => `<details class="card"><summary><b>${x.t}</b></summary>${x.h}</details>`).join('')}</div>`,   // 04/12 (U5) : manuel du joueur (docs/MANUEL.md, tools/manuel-jeu.mjs)
+    aide: S => { const ouv = MANUEL.filter(x => aideVisible(S, x.t)), n = MANUEL.length - ouv.length;   // 04/12 : l'aide s'ouvre au fil de la découverte
+      return `<div class="manuel">${ouv.map(x => `<details class="card"><summary><b>${x.t}</b></summary>${x.h}</details>`).join('')}${n ? `<p class="info">🔒 ${n} rubrique${n > 1 ? 's' : ''} s’ouvriront au fil de tes découvertes.</p>` : ''}</div>`; },   // 04/12 (U5) : manuel du joueur (docs/MANUEL.md, tools/manuel-jeu.mjs)
     joueurs: S => `<p class="info">👥 Les joueurs de la partie${S.game && S.game.code ? ' (code ' + esc(S.game.code) + ')' : ''}. Dernière connexion : dernière sauvegarde.</p><div id="plList"><p class="info">⏳ Chargement…</p></div>`,
     trollShop: S => `<p class="info">Le troll a étalé sa marchandise sur une souche. Il ne repassera pas avant un moment…</p>${shopGrid(S, 'troll')}`,   // 27/11 (lot 9)
     saloonShop: S => `<p class="info">Les boissons d’Ed : elles rendent de l’énergie. Le coca donne en plus un coup de vitesse (+50 %) pendant 5 minutes.</p>${shopGrid(S, 'saloon')}`,   // 25/11

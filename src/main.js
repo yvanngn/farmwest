@@ -22,6 +22,9 @@ import { levelMails } from './systems/mail.js';
 import { week1Tick, week1Rewards } from './systems/week1.js';
 import { rotatePlace, cancelPlace } from './systems/furniture.js';
 import { levelOf } from './systems/level.js';
+import { ouvrirMiniJeu } from './ui/minijeux.js';   // 04/12 (patch 0.7)
+import { regleDuMaire, annonceFete } from './systems/fetes.js';
+import { fantomeTick } from './systems/fantome.js';   // 04/12 : quête du fantôme
 import { creerRapports } from './net/rapports.js';   // 04/12 (chantier 5)
 import { hasTool } from './systems/skills.js';
 autoLandscape();   // 20/11 : paysage automatique sur téléphone
@@ -343,6 +346,10 @@ g.bus.on('restoreConflit', async () => {
 });
 // 04/12 (chantier 5, I5) : revenir à une ancienne version (historique du serveur) ou charger une partie exportée.
 // La version actuelle va dans la copie de secours (« Version de secours » dans ⚙) : rien n'est perdu.
+// 04/12 (patch 0.7) : fêtes de l'année : mini-jeux, règle expliquée par le Maire en arrivant, annonce le matin
+g.bus.on('minijeu', o => ouvrirMiniJeu({ ...o, rnd: Math.random }));
+g.bus.on('newDay', () => { const a = annonceFete(g.S); if (a) setTimeout(() => g.bus.emit('toast', a), 1500); });
+setInterval(() => { if (!started || !g.S) return; const L = regleDuMaire(g); if (L) { const m = g.npcs.chef; g.bus.emit('say', { name: (m && m.name) || 'Le Maire', color: m && m.color, voice: m && m.voice, lines: L }); } }, 1000);
 g.bus.on('miseDeCote', () => { if (store && game) try { store.setItem(localKey(game.id) + ':conflit', JSON.stringify({ from: 'avant la partie rapide', at: Date.now(), S: JSON.parse(JSON.stringify(g.S)) })); } catch { /* rien */ } });   // 04/12 (I10)
 g.bus.on('chargerPartie', async data => {
   if (!started || !data || typeof data !== 'object') return;
@@ -591,7 +598,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {igorTick(g, dialog.isOpen || invGrid.isOpen()); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

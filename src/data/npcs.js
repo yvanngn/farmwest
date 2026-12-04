@@ -669,6 +669,18 @@ export const MICHOU = {
   react: { aime: 'Oh, merci, c’est trop gentil !', neutre: 'Merci beaucoup !', naime: 'Ah… merci quand même, hein !', deteste: 'Oh non, ça je ne peux pas…' },
   questions: []
 };
+// 04/12 (demande de l'utilisateur) : Red Rhum arrive l'année 2 (quête src/systems/redrhum.js). Jeune homme plein de vie,
+// blond aux cheveux longs, yeux clairs, foulard ; il voulait s'installer sur notre ferme, nous en veut et cherche à nous chasser.
+export const REDRHUM = {
+  id: 'redrhum', name: 'Red Rhum', title: 'nouveau venu', de: 'de lui', color: '#e0b850', voice: 'voiceFranck',
+  look: { folk: 'redrhum', body: 'h', bottom: 'pant', skin: '#f2cfae', hair: 2, hairC: '#f0d070', shirt: '#f4ecd8', vest: '#5a7a4a', pants: '#4a5a7a', shoes: '#6a4a2a' },
+  home: null, offDuty: 'none',
+  traits: ['Jeune et plein de vie', 'Cherche une vie rustique', 'Rancunier', 'Arrivé l’année 2'],
+  taste: { adore: [], aime: ['coca'], naime: [], deteste: ['tisane'] },   // 💡
+  chat: ['…', 'Qu’est-ce que tu veux, toi ?'],
+  react: { aime: 'Ouais… merci, j’imagine.', neutre: 'Hmpf.', naime: 'Garde ça.', deteste: 'Tu te moques de moi ?' },
+  questions: []
+};
 export const IVAN = {
   id: 'ivan', name: 'Ivan', title: 'musée', de: 'de lui', color: '#8a7ac8', voice: 'voiceFranck',
   look: { planche: 'ivan_v3', folk: 'ivan', body: 'h', bottom: 'pant', skin: '#f0d0b0', hair: 0, hairC: '#4a3a2a', shirt: '#5a6a8a', vest: '#3a3a4a', pants: '#3a3a44', shoes: '#2a2220' },
@@ -690,3 +702,4 @@ export const MARY = {
   questions: []
 };
 Object.assign(NPCS, { gerald: GERALD, mikou: MIKOU, michou: MICHOU, ivan: IVAN, mary: MARY });
+Object.assign(NPCS, { redrhum: REDRHUM });   // 04/12 : Red Rhum (année 2)

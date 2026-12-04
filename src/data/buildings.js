@@ -27,7 +27,7 @@ export const FARM_LOTS = [
 ];
 // 19/11 : sorties de chaque ferme (N, S, E, O) : n° de ferme voisine ou zone ; absent = fermé (haie, barrière, falaise)
 export const FARM_LINKS = {
-  0: { N: 'carriere_haut', S: 'place', E: 'foret', W: 2 },
+  0: { N: 'sentier', S: 'place', E: 'clairiere', W: 2 },   // 04/12 : à l'est, la grande clairière (puis la forêt)   // 04/12 : au nord, le sentier (carrière et cimetière)
   1: { N: 2, E: 'place' },
   2: { N: 3, S: 1, E: 0 },
   3: { S: 2 }   // 29/11 : plus de porte vers la carrière : le seul chemin part du nord de la ferme principale

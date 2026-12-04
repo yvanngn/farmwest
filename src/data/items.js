@@ -17,6 +17,11 @@ export const ITEMS = {
   wool: { n: 'Laine', p: 120, i: '🧶' },
   rabbit_wool: { n: 'Laine de lapin', p: 90, i: '🤍' },
   bread: { n: 'Pain', p: 20, i: '🍞', buy: 40, eat: { e: 32 } },
+  // 04/12 (patch 0.7, fêtes de l'année) : la pochette surprise (s'ouvre dans le sac : 100 $ et 4 objets) et les bonbons d'Halloween
+  ghostbuster: { n: 'Ghostbuster', p: 0, i: '📡', unique: true },   // 04/12 : fabriqué par Igor (quête du fantôme)
+  squelette: { n: 'Squelette du fantôme', p: 0, i: '💀', unique: true },
+  pochette_surprise: { n: 'Pochette surprise', p: 50, i: '🎁', pochette: true },
+  bonbons: { n: 'Bonbons d’Halloween', p: 40, i: '🍬', eat: { e: 100, h: 100 } },
   croissant: { n: 'Croissant', p: 30, i: '🥐', buy: 60, eat: { e: 46, h: 6 } },
   flour: { n: 'Farine', p: 15, i: '🥣', buy: 30 },
   beef: { n: 'Bœuf', p: 60, i: '🥩', buy: 120 },

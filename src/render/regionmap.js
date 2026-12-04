@@ -15,7 +15,7 @@ export const RW = 88, RH = 48, RT = 16;
 const FARM_AT = { 0: { x: 44, y: 10, w: 7, h: 6 }, 1: { x: 30, y: 12, w: 6, h: 4 }, 2: { x: 36, y: 10, w: 6, h: 5 }, 3: { x: 36, y: 3, w: 6, h: 5 } };
 export const FARM_RECT = l => FARM_AT[l.id] || FARM_AT[0];
 export const REGION_POS = {
-  gare: [9, 18], voyage: [4, 8], golgolas: [8, 27], carriere: [55, 4], carriere_haut: [55, 4], dedale: [55, 4], place: [39, 16], town: [24, 22], resto: [24, 22], bar: [24, 22], rondpoint: [44, 19], quartier: [51, 23], ranch: [50, 29],
+  gare: [9, 18], voyage: [4, 8], golgolas: [8, 27], carriere: [55, 4], carriere_haut: [55, 4], sentier: [55, 7], cimetiere: [59, 7], clairiere: [58, 14], dedale: [55, 4], place: [39, 16], town: [24, 22], resto: [24, 22], bar: [24, 22], rondpoint: [44, 19], quartier: [51, 23], ranch: [50, 29],
   musee: [67, 20], zoo: [67, 35], parc: [80, 25], plage: [27, 40], port: [74, 41], foret: [61, 14], gforet: [61, 7], wild: [79, 5], montagne: [79, 17], route: [62, 16], route_ville: [34, 20], route_plage: [24, 32]
 };
 export function regionPos(S) {

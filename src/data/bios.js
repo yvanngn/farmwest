@@ -22,6 +22,7 @@ export const BIOS = {
   mikou: ['', '', '', '', '', '', '', '', '', ''],   // Mikou
   michou: ['', '', '', '', '', '', '', '', '', ''],   // Michou
   ivan: ['', '', '', '', '', '', '', '', '', ''],   // Ivan
+  redrhum: ['', '', '', '', '', '', '', '', '', ''],   // 04/12 : Red Rhum (année 2), à écrire
   mary: ['', '', '', '', '', '', '', '', '', ''],   // Mary
 };
 // Morceaux de bio débloqués (non vides) pour un nombre de cœurs donné.

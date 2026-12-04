@@ -1,5 +1,6 @@
 // Réglages audio (purs, testables) + choix de l'ambiance selon l'état du jeu.
 import { isWet } from '../systems/weather.js';
+import { feteEnCours } from '../systems/fetes.js';
 
 const KEY = 'ferme_audio_v1';
 export const DEFAULTS = { music: { vol: 0.5, on: true }, sfx: { vol: 0.8, on: true } };
@@ -26,6 +27,7 @@ export function pickTrack(S, screen) {
   if (S.quests && S.quests.fete && S.quests.fete.on && (S.scene === 'ranch')) return 'fete';   // 22/11 : le concert de la fête d'accueil
   if (isWet(S.weather)) return 'rain';
   const z = String(S.scene || 'farm').split(/[:@]/)[0];
+  if (z === 'ranch' && feteEnCours(S) === 'fleurs') return 'fete';   // 04/12 : le concert de la fête des fleurs
   if (z === 'bar') return 'saloon';   // 04/12 (I7) : le saloon a son piano, même la nuit
   if (S.minute >= 1200 || S.minute < 360) return 'night';
   if (MINE.has(z)) return 'mine';

@@ -196,7 +196,7 @@ test('Farmwest : ferme → rond-point → zone résidentielle, où habitent Luna
 test('Farmwest 2d : la route de l’est mène à la forêt ; le centre-ville est à l’ouest du rond-point', () => {
   const { g, S } = start({ flags: { foretTree: true } });   // 19/11 : la forêt est à l'est de la ferme principale
   for (let x = 2; x <= 70; x++) assert.equal(ground(x, 27), 'path', '20/11 : au milieu');
-  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'foret');
+  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'clairiere');   // 04/12 : la clairière, puis la forêt
   assert.ok(SCENES.town.doors.some(d => d.x === SCENES.town.W - 1 && d.to === 'route_ville'), 'à l’est du centre-ville : la route vers le rond-point');
   assert.ok(SCENES.rondpoint.doors.some(d => d.x === 0 && d.to === 'route_ville') && SCENES.route_ville.doors.some(d => d.to === 'town'));
 });

@@ -25,7 +25,10 @@ import { jojoTalk } from './wild.js';
 import { lunaTalk } from './alchemy.js';
 import { igorForgeTalk } from './forge.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
-import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { MSG, fill } from '../data/messages.js';
+import { placeFete, fetesTalk } from './fetes.js';
+import { igorGhostbuster, sujetFantome, rumeur } from './fantome.js';   // 04/12
+import { rrPlace, rrTalk, rumeurRed } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. Une discussion et un cadeau par jour.
 export const POINTS_PER_HEART = 250;
@@ -76,12 +79,15 @@ export function talk(g, id) {
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
     say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
+  if (id === 'redrhum' && rrTalk(g, n)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 04/12
+  if (fetesTalk(g, id, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 04/12 (patch 0.7) : fêtes de l'année (Noël, Halloween, plage)
   if (id === 'chef' && manuCacheTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : au max d'amitié, le livre de la bibliothèque
   if (id === 'harry' && coopTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le poulailler
   if (id === 'harry' && harryTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // le coffre (lot 6)
   if (id === 'golgolas' && golgolasTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 13
   if (id === 'mineur' && minerTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 29
   if (id === 'rouky' && roukyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 12 : la canne de Rouky
+  if (id === 'igor' && igorGhostbuster(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 04/12 : le Ghostbuster (quête du fantôme, niveau 6)
   if (id === 'igor' && igorForgeTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : la forge (niveau 7)
   if (id === 'luna' && lunaTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // niveau 9 : l'alchimie
   if (id === 'jojo' && jojoTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : épée et clé de la caverne
@@ -93,14 +99,15 @@ export function talk(g, id) {
   // une question de temps en temps (1 discussion sur 3), une seule fois chacune
   const q = !r.talked && r.talks % 3 === 2 && (n.questions || []).find(x => !r.asked.includes(x.id) && x.h <= hearts(r));
   const before = !q && introDone(g.S) && !feteDone(g.S) && FETE.avant && FETE.avant[id];   // 23/11 : avant la fête, chacun en parle
-  const line = q ? q.q : before || nextLine(g, id);
+  const rr = !q && rumeurRed(g.S, id); if (rr) r.points = Math.max(0, r.points - 10);   // 04/12 : les rumeurs de Red Rhum (l'amitié baisse un peu)
+  const line = q ? q.q : rr || before || nextLine(g, id);
   if (!r.talked) { r.points += 20; r.talked = true; r.talks++; }
   if (q) { say([q.q], { choices: q.a.map(a => a.t), onChoose: i => answer(g, id, q.id, i) }); return q.q; }
   // Comme dans Witch'rok : la réplique reste en tête, puis on choisit un sujet ou « Rien. »
-  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r));
+  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const f = sujetFantome(g.S, id); if (f) topics.unshift(f); }   // 04/12 : rumeurs sur le fantôme
   const ask = { t: '🛠️ Une demande ?', craft: true };   // lot 9 : demande de fabrication de la semaine
   const all = [...topics, ask];
-  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
+  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.fantome) rumeur(g, id, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
   return line;
 }
 
@@ -214,6 +221,8 @@ export function routineSpot(n, k) {
   return { scene: 'none' };
 }
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
+  if (n.id === 'redrhum') { const p = rrPlace(S); n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.sleeping = false; return; }   // 04/12 : Red Rhum (année 2)
+  { const p = placeFete(S, n.id); if (p) { n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; n.sleeping = false; n.dir = 0; return; } }   // 04/12 (patch 0.7) : tout le monde à la fête
   // 02/12 (l'utilisateur) : personne ne tient l'étal. Tant que Hailey ne nous l'a pas présenté, elle l'attend devant (elle y va à
   // pied le matin et rentre à pied le soir) ; seule exception : si on est soigné à la clinique, elle y est. Ensuite, elle vit sa vie.
   if (n.id === 'hailey' && S.scene === 'clinique') n.backT = null;
@@ -225,7 +234,7 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.id === 'hailey' && S.scene !== 'clinique') { const sw = suzieWalking(S);
     if (sw) { const st = { scene: 'place', ...SUZIE_STAND }, home = { scene: n.home, ...n.inside }, w = sw.in ? walkBetween(home, st, sw.u) : walkBetween(st, home, sw.u);
       if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }
-    if (suzieAtStand(S)) { n.scene = 'none'; n._virt = { scene: 'place', ...SUZIE_STAND }; return; } }   // 03/12 (lot 3) : _virt : où on la voit (pour partir à pied)   // (dessinée devant l'étal : renderer.js)
+    if (suzieAtStand(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; n._virt = { scene: 'place', ...SUZIE_STAND }; return; } }   // 04/12 : arrivée, elle ne « marche » plus   // 03/12 (lot 3) : _virt : où on la voit (pour partir à pied)   // (dessinée devant l'étal : renderer.js)
    // elle nous présente l'étal (dessinée sur la place)
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
   if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
