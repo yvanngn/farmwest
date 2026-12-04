@@ -69,6 +69,7 @@ button.on { background: linear-gradient(180deg, rgba(255, 223, 138, .45), rgba(2
   position: fixed; top: calc(var(--sa-t) + var(--pad) * 2 + clamp(40px, 11vmin, 52px)); left: 50%; transform: translateX(-50%);
   padding: .55em 1.1em; z-index: 50; font-weight: 700; font-size: clamp(13px, 3.4vmin, 16px); max-width: 86vw; text-align: center; display: none;
   animation: monteC .2s ease-out;
+  pointer-events: none;   /* 04/12 (chantier 4, U2) : le message passait sur les onglets du menu et bloquait le doigt */
 }
 #toast[hidden] { display: none }
 
@@ -863,3 +864,6 @@ body.intro #dlg.on { animation: none }
 #kbLab[hidden] { display: none; }
 /* 03/12 : étape 3 (avatar) mise en avant après le code PIN */
 .pf-lab.pf-etape { color: #ffe9a8; font-weight: bold; font-size: 15px; }
+
+/* 04/12 (chantier 4, U2 : tools/ecrans.mjs) : au doigt, les petits boutons des onglets du menu et du sac font au moins 36 px de haut */
+@media (pointer: coarse) { .m-seg button, .m-tile, .inv-tabs button, .inv-acts button, .card button { min-height: 36px } }

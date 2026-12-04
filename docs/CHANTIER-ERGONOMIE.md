@@ -1,0 +1,68 @@
+# Chantier 4 — Ergonomie et prise en main (préparé le 04/12/2026)
+
+**Règles reprises des chantiers 1 et 2** : les outils tournent hors du jeu (aucun coût pour le joueur) ; ce qu'ils trouvent est
+listé, et rien ne change dans le jeu sans l'accord de l'utilisateur, sauf les bugs francs (texte coupé, bouton inatteignable,
+chemin bloqué), corrigés directement et listés dans le compte rendu.
+Base commune : le banc d'essai du chantier 1 (`tools/lib/banc.mjs` : vrai serveur, vrai jeu dans Chrome) et le robot joueur
+(`tools/lib/joueur-core.mjs`), qui sait déjà amener une partie à n'importe quel moment du jeu.
+
+## Lot U1 — Tutoriel vérifié étape par étape
+- [ ] **Inventaire des « premières fois »** tiré du code (pas recopié à la main) : semaine du Maire (`week1.js`), conseils d'outil
+  (`tooltuto.js`), quêtes, lettres, premières ouvertures de chaque interface (sac, étal, forge, cuisine, carte, menu, échanges…).
+- [ ] **`tools/tuto.mjs`** : une partie neuve jouée dans le vrai jeu, pas à pas ; à chaque « première fois », une capture et un relevé :
+  - le joueur est-il prévenu (conseil, lettre, quête) **avant** d'en avoir besoin ?
+  - le conseil est-il juste (bon bouton, bon geste sur téléphone et au clavier) ?
+  - peut-on rester bloqué (objectif impossible, objet manquant, zone fermée, plus d'argent ou d'énergie) ?
+- [ ] Rapport `docs/TUTORIEL.md` : la frise des premières fois, ce qui manque, ce qui arrive trop tard, ce qui se répète.
+
+## Lot U2 — Audit téléphone ✅ outil prêt (04/12)
+- [x] `tools/ecrans.mjs [petit grand tablette ordi]` → `docs/ECRANS.md` ; captures dans `sorties/ecrans/` (hors dépôt). 4 tailles en paysage, 40 écrans chacune, ≈ 2 min par taille.
+- [x] **Corrigé** (défauts francs) : le message du haut (« ⭐ Niveau 1 ! », conseils) passait sur les onglets du menu et bloquait le doigt → il laisse passer les touchers ; boutons de 28-30 px de haut (onglets du menu, du sac, boutons des fiches) → 36 px au doigt. Résultat : **0 défaut** sur les 4 tailles.
+- [ ] Reste : l'écran de création du personnage et les panneaux qu'on n'ouvre qu'en jeu avancé (forge, cuisine, échanges, marchands) ne sont pas encore visités.
+- [ ] **`tools/ecrans.mjs`** : chaque écran et panneau ouvert tour à tour (menu, sac, étal, marchands, forge, cuisine, carte,
+  réglages, quêtes, journal, dialogues, échanges, mode god…) dans plusieurs tailles :
+  petit téléphone (360 × 640), grand téléphone (412 × 915), tablette (768 × 1024), ordinateur, **en portrait et en paysage**.
+- [ ] Détecteurs automatiques :
+  - texte coupé ou qui déborde (largeur du texte > largeur de sa boîte) ;
+  - bouton trop petit pour un doigt (< 40 px) ou hors de l'écran ;
+  - éléments qui se chevauchent (un bouton sous un autre, sous la barre d'outils ou les commandes tactiles) ;
+  - panneau plus grand que l'écran sans défilement ;
+  - **clavier du téléphone** : un champ de saisie (nom, texte, prix) caché par le clavier une fois ouvert.
+- [ ] Planche de captures par écran (`docs/ecrans/`) et liste des défauts, du plus gênant au moins gênant.
+
+## Lot U3 — Captures de chaque zone à plusieurs heures
+- [ ] **`tools/zones.mjs`** : chaque zone (via la téléportation du mode god) capturée à 8 h, 13 h, 19 h et 23 h, et par saison
+  si la saison change le décor.
+- [ ] Détecteurs :
+  - décor qui **bloque un chemin** : on calcule si chaque sortie, porte et personnage important reste atteignable à pied
+    (recherche de chemin sur la grille de collisions) ;
+  - décors ou personnages qui **se chevauchent** mal (personnage dans un mur, arbre sur une porte, objet hors de la carte) ;
+  - nuit trop sombre pour voir où aller ; éclairages manquants.
+- [ ] Mosaïque par zone (`docs/zones/`) pour un coup d'œil humain, en plus des détecteurs.
+
+## Lot U4 — Accessibilité
+- [ ] **Taille du texte** : réglage (normal, grand, très grand) appliqué aux panneaux et dialogues ; vérifié par l'outil du lot U2
+  (rien ne doit casser en très grand).
+- [ ] **Contrastes** : mesure automatique (norme WCAG : 4,5 pour le texte courant) sur tous les écrans capturés.
+- [ ] **Daltonisme** : captures simulées (deutéranopie, protanopie, tritanopie) ; on cherche les informations portées seulement par
+  la couleur (cultures mûres, jauges, pastilles, cases du sac, alertes) et on propose un second signe (icône, forme, texte).
+- [ ] **Vibrations** : courtes, aux moments utiles (coup reçu, récolte, prise de poisson, achat refusé), avec un réglage pour les
+  couper ; rien quand le téléphone ne sait pas vibrer.
+- [ ] Autres réglages courants à proposer : réduire les animations, son et musique séparés, gaucher (commandes inversées).
+
+## Lot U5 — Manuel du joueur et liste de complétion
+- [ ] `docs/MANUEL.md` (dernière mise à jour : v0.4.58) et `docs/COMPLETION.md` (v0.3.5) **remis à jour pour la v0.6.x** :
+  poulailler à 1 500 $, tisseur, tenues, énergie 120, carrière, sac en toile, etc.
+- [ ] Une partie générée par un outil (listes d'objets, recettes, quêtes, niveaux, prix, tirées des fichiers de données) pour ne
+  plus prendre de retard ; un test signale un manuel en retard sur les données.
+- [ ] ❓ Manuel aussi **dans le jeu** (onglet « Aide ») ?
+
+## Ordre proposé
+U2 et U3 d'abord (les outils de capture servent aussi à U1 et U4) → U1 → U4 → U5. Un compte rendu à la fin de chaque lot.
+
+## Réponses de l'utilisateur (04/12)
+- **Paysage uniquement** sur téléphone, et le navigateur d'ordinateur (écran, clavier et souris). Pas de portrait : les tailles
+  testées sont petit téléphone 640 × 360, grand téléphone 915 × 412, tablette 1024 × 768, ordinateur 1440 × 900.
+- **Défauts francs corrigés directement** (texte coupé, bouton hors de l'écran, chemin bloqué), le reste soumis : ✅.
+- **Manuel dans le jeu** (onglet « Aide ») : ✅ oui.
+- **Vibrations activées par défaut** (pour voir), avec un réglage pour les couper.
