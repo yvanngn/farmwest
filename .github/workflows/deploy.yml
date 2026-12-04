@@ -111,7 +111,7 @@ jobs:
           mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/deploy_key -o BatchMode=yes deploy@"$HOST" true || { echo "::error::Connexion SSH refusée pour deploy@$HOST (clé publique sur le VPS ? port 22 ouvert ?)"; exit 1; }
           rsync -az --delete -e "ssh -i ~/deploy_key" \
-            index.html manifest.webmanifest sw.js css src assets icons \
+            index.html atelier.html manifest.webmanifest sw.js css src assets icons \
             deploy@"$HOST":/var/www/zedtk/farmwest/
       - name: Serveur de jeu (WebSocket + PostgreSQL)
         env:

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier des personnages</title>
+<!-- 04/12 (demande de l'utilisateur) : atelier des tenues, lien dans le mode god. Même moteur que le jeu : src/render/tenue.js -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier de couturier d'un jeu de ferme, chaleureux et pratique
+   IDEA: l'établi du tailleur : le personnage sur un socle, les étoffes à côté
+   PICTURE: le personnage qui marche, en grand, au centre
+   COLOUR and TYPE: bois clair, toile verte, accent cuivre ; Pixelify Sans + Inter
+   LAYOUT: socle à gauche, réglages à droite, planche complète en bas */
+:root{color-scheme:light dark;--bg:light-dark(#f3ead8,#1d1912);--card:light-dark(#fffaf0,#2a241a);--ink:light-dark(#2b2116,#f1e6d2);--mute:light-dark(#7a6a55,#b5a68e);--line:light-dark(#e0d2b8,#3d3426);--acc:#c4672b;--stage:light-dark(#8fb46a,#3f5a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Pixelify Sans',Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+button,select,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:clamp(30px,4vw,44px)}.top p{margin:0;color:var(--mute)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--stage);border-radius:14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;min-height:420px}
+.stage canvas{image-rendering:pixelated;width:min(100%,330px);height:auto}
+.stage .sol{width:60%;height:14px;border-radius:50%;background:#0003;margin-top:-18px}
+.dirs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.pill[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.pill:focus-visible,.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.panel h2{font-size:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.zone{display:grid;grid-template-columns:7.5em minmax(0,1fr) 44px;align-items:center;gap:10px}
+.zone label{font-weight:600;font-size:15px}
+.sws{display:flex;gap:5px;flex-wrap:wrap}
+.sw{width:26px;height:26px;border-radius:6px;border:2px solid #0002;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--card)}
+.small{font-size:13px;color:var(--mute);margin:0}
+</style>
+<section class="band">
+ <div class="top"><h1>Atelier des personnages</h1><p>Choisis les étoffes, un chapeau, un outil : le personnage se recolore en gardant ses ombres.</p></div>
+ <div class="wrap">
+  <div class="stage">
+   <canvas id="big" width="47" height="69" aria-label="Aperçu du personnage qui marche"></canvas><div class="sol"></div>
+   <div class="dirs" id="dirs"></div>
+  </div>
+  <div class="panel">
+   <div><h2>Tenues toutes prêtes</h2><div class="row" id="presets" style="margin-top:10px"></div></div>
+   <div><h2>Couleurs</h2><div id="zones" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div></div>
+   <div><h2>Accessoires</h2>
+    <div class="row" id="hats" style="margin-top:10px"></div>
+    <div class="row" id="tools" style="margin-top:8px"></div>
+    <div class="zone" style="margin-top:10px"><label for="accc">Couleur accessoire</label><span class="small">bonnet, ruban du chapeau</span><input type="color" id="accc" value="#3b6fb0"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<style>
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sheet .scroll{background:var(--stage);border-radius:10px;padding:10px}
+.sheet canvas{image-rendering:pixelated;display:block}
+.out{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;max-height:140px;margin:10px 0 0;white-space:pre-wrap;word-break:break-all}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="sheet">
+  <h2 style="font-size:20px;margin-bottom:10px">Planche complète : face, dos, profil</h2>
+  <div class="scroll"><canvas id="sheet"></canvas></div>
+  <div class="out"><button class="pill" id="copy">Copier le réglage</button><span class="small" id="msg">À me coller dans la conversation pour l'intégrer au jeu.</span></div>
+  <pre id="json"></pre>
+  <p class="small" style="margin-top:10px">Base : mannequin Gemini du vagabond (planche mq_hv_n). Même moteur que le jeu (src/render/tenue.js). Le chapeau et les outils sont dessinés en code pour l'essai.</p>
+ </div>
+</section>
+<script type="module">
+import { SHEETS } from './src/render/sheets.gen.js';
+import { TENUES, TENUE_ZONES, TENUE_LABELS, TENUE_NUANCIER, TENUE_CHAPEAUX, TENUE_OUTILS, MANNEQUIN, composeTenue } from './src/render/tenue.js';
+const S0 = SHEETS[MANNEQUIN];
+const PRE = { ...TENUES, mannequin: { n: 'Mannequin', c: null, chapeau: 'aucun', outil: 'aucun' } };
+const DIRS = [['Face', 0], ['Dos', 1], ['Profil', 2]];
+let T = { c: { ...TENUES.vagabond.c }, chapeau: 'aucun', outil: 'aucun', acc: '#3b6fb0' }, row = 0, f = 0, R = null;
+const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+const [base, zones] = await Promise.all([load(S0.url), load(S0.zones)]);
+const big = document.getElementById('big'), bx = big.getContext('2d');
+function redo() {
+  R = composeTenue(T, base, zones); const S = R.S;
+  big.width = S.sw; big.height = S.sh;
+  const c = document.getElementById('sheet'), k = 3; c.width = R.img.width * k; c.height = R.img.height * k;
+  const y = c.getContext('2d'); y.imageSmoothingEnabled = false; y.drawImage(R.img, 0, 0, c.width, c.height);
+  document.getElementById('json').textContent = JSON.stringify(T); tick();
+}
+function tick() { if (!R) return; const S = R.S; bx.clearRect(0, 0, big.width, big.height); bx.drawImage(R.img, (f % 4) * S.sw, row * S.sh, S.sw, S.sh, 0, 0, S.sw, S.sh); f++; }
+setInterval(tick, 150);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+function pills(id, obj, cur, on) { const e = document.getElementById(id); e.innerHTML = ''; for (const k in obj) { const b = el('button', 'pill', obj[k]); b.setAttribute('aria-pressed', cur === k); b.onclick = () => { on(k); ui(); redo(); }; e.appendChild(b); } }
+function ui() {
+  const p = document.getElementById('presets'); p.innerHTML = '';
+  for (const k in PRE) { const b = el('button', 'pill', PRE[k].n); b.onclick = () => { const v = PRE[k]; T = { c: v.c ? { ...v.c } : null, chapeau: v.chapeau, outil: v.outil, acc: v.acc || T.acc }; ui(); redo(); }; p.appendChild(b); }
+  const d = document.getElementById('dirs'); d.innerHTML = '';
+  DIRS.forEach(([n, r]) => { const b = el('button', 'pill', n); b.setAttribute('aria-pressed', row === r); b.onclick = () => { row = r; ui(); }; d.appendChild(b); });
+  pills('hats', TENUE_CHAPEAUX, T.chapeau, k => T.chapeau = k); pills('tools', TENUE_OUTILS, T.outil, k => T.outil = k);
+  const z = document.getElementById('zones'); z.innerHTML = ''; const cur = T.c || TENUES.vagabond.c;
+  for (const nm of TENUE_ZONES) {
+    const r = el('div', 'zone'), lb = el('label', null, TENUE_LABELS[nm]); lb.htmlFor = 'c-' + nm;
+    const sws = el('div', 'sws'), inp = el('input'); inp.type = 'color'; inp.id = 'c-' + nm; inp.value = cur[nm];
+    TENUE_NUANCIER[nm].forEach(h => { const b = el('button', 'sw'); b.style.background = h; b.title = h; b.setAttribute('aria-label', TENUE_LABELS[nm] + ' ' + h); b.setAttribute('aria-pressed', !!T.c && T.c[nm] === h); b.onclick = () => set(nm, h); sws.appendChild(b); });
+    inp.oninput = e => set(nm, e.target.value, true); r.append(lb, sws, inp); z.appendChild(r);
+  }
+  document.getElementById('accc').value = T.acc;
+}
+function set(nm, h, keep) { if (!T.c) T.c = { ...TENUES.vagabond.c }; T.c[nm] = h; redo(); if (!keep) ui(); }
+document.getElementById('accc').oninput = e => { T.acc = e.target.value; redo(); };
+document.getElementById('copy').onclick = async () => { const m = document.getElementById('msg'); try { await navigator.clipboard.writeText(document.getElementById('json').textContent); m.textContent = 'Copié.'; } catch { m.textContent = 'Copie refusée : sélectionne le texte ci-dessous.'; } };
+ui(); redo();
+</script>
+</body></html>

@@ -5,7 +5,8 @@ import { CROPS } from '../data/crops.js';
 import { cropProgress } from '../systems/farming.js';
 import { shade, disc, canvas, outline, makeCache, groundShadow, hex6, harmonize } from './pixel.js';
 import { rng } from '../world/map.js';
-import { SHEETS } from './sheets.gen.js';   // 04/12 : planches en fichiers WebP (sheets.js = source des outils)
+import { SHEETS } from './sheets.gen.js';
+import { tenueSheet } from './tenue.js';   // 04/12 : personnages en tenue (mannequin recoloré + chapeau + outil)   // 04/12 : planches en fichiers WebP (sheets.js = source des outils)
 import { drawDoll } from './heroDoll.js';
 import { drawPaperDoll } from './paperdoll.js';
 import { drawFolk } from './folk.js';
@@ -272,7 +273,8 @@ function heroSheetImage(name, L = {}) {
 }
 const heroKey = (name, L) => { const C = heroColors(L); return name + C.hairC + C.skin + C.shirt + C.overalls + C.eye; };
 // 19/11 : coup de pioche dessiné d'après la planche fournie (héroïne pour l'instant) : levée haute, levée, frappe.
-export const heroToolSheet = (L, tool = 'pick') => { const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + (L.model || '') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 27/11 : un autre modèle sans sa planche d'outil → outil dessiné par le code (jamais le geste de l'autre personnage)   // 19/11 : pioche, hache
+export const heroToolSheet = (L, tool = 'pick') => { if (L.tenue) return null;   // 04/12 : en tenue, pas de geste dessiné pour l'instant (outil dessiné par le code)
+  const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + (L.model || '') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 27/11 : un autre modèle sans sa planche d'outil → outil dessiné par le code (jamais le geste de l'autre personnage)   // 19/11 : pioche, hache
 export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   const name = heroToolSheet(L, tool), S = SHEETS[name], img = name && heroSheetImage(name, L); if (!img) return false;
   const col = p < .3 ? 0 : p < .55 ? 1 : 2, row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
@@ -299,6 +301,9 @@ function standFixed(name, key, img, S) {
   STAND_FIXED.set(key, out); return out;
 }
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
+  if (L.tenue) { const R = tenueSheet(L.tenue);   // 04/12 : tenue personnalisée ; tant que le mannequin charge, planche habituelle
+    if (R) { const row = d === 0 ? 0 : d === 1 ? 1 : 2, col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(R.S);
+      drawCell(c, R.key, R.img, R.S, col, row, d, Math.round(ox + 6 - R.S.fw / 2), oy + 20 - R.S.fh); return true; } }
   const name = heroSheetName(L), S = SHEETS[name]; if (!S) return false;
   const img = heroSheetImage(name, L); if (!img) return false;
   const row = d === 0 ? 0 : d === 1 ? 1 : 2, cut = row === 2 && PROFIL_OK[name], x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh, key = heroKey(name, L);

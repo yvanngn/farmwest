@@ -41,6 +41,7 @@ export const SHEETS = {
   ani_cat: { fw: 26, fh: 19, sw: 74, sh: 55, n: 4, stand: 4, url: 'assets/sheets/ani_cat.webp?h=efc06fd9' },
   ani_dog: { fw: 21, fh: 19, sw: 46, sh: 41, n: 4, stand: 4, url: 'assets/sheets/ani_dog.webp?h=31b1b9c9' },
   ani_horse: { fw: 45, fh: 30, sw: 63, sh: 42, n: 4, stand: 4, url: 'assets/sheets/ani_horse.webp?h=04d1b446' },
+  mq_hv_n: { fw: 24, fh: 44, sw: 27, sh: 49, n: 4, stand: 4, mannequin: 1, accroches: [[13, 1, 22, 35], [13, 1, 23, 31], [13, 1, 22, 35], [14, 1, 22, 35], [13, 1, 22, 35], [13, 2, 21, 35], [13, 2, 23, 31], [14, 2, 22, 36], [14, 2, 22, 36], [13, 2, 21, 35], [14, 2, 7, 33], [14, 2, 11, 30], [14, 2, 7, 33], [14, 2, 13, 35], [14, 2, 13, 35]], url: 'assets/sheets/mq_hv_n.webp?h=da835c8a', zones: 'assets/sheets/mq_hv_n.zones.webp?h=c9843b48' },   // 04/12 : mannequin du vagabond (Gemini), zones en niveaux de gris (1 peau … 7 ceinture, 8 fixe) : src/render/tenue.js
   hero_hv_n: { fw: 24, fh: 44, sw: 27, sh: 49, n: 4, stand: 4, url: 'assets/sheets/hero_hv_n.webp?h=23d0d102', mask: 'assets/sheets/hero_hv_n.mask.webp?h=c1f4fbff' },
   hero_fm_n: { fw: 22, fh: 40, sw: 27, sh: 49, n: 4, stand: 4, url: 'assets/sheets/hero_fm_n.webp?h=268286e3', mask: 'assets/sheets/hero_fm_n.mask.webp?h=db13fbd0' },
   hero_hr_n: { fw: 26, fh: 44, sw: 29, sh: 50, n: 4, stand: 4, url: 'assets/sheets/hero_hr_n.webp?h=34e94e37', mask: 'assets/sheets/hero_hr_n.mask.webp?h=5af62238' },

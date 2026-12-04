@@ -5,7 +5,7 @@ import * as N from '../src/data/npcs.js';
 import { RAOUL_LOOK } from '../src/data/raoul.js';
 
 test('20/11 : chaque planche demandée existe, et sheets.js ne garde que les planches utilisées', () => {
-  const used = new Set(['esprit2', 'cocher_v3']);   // le fantôme (renderer.js, 21/11 : planche générée par l'utilisateur) ; 01/12 : le cocher (COCHER_LOOK, renderer.js)
+  const used = new Set(['esprit2', 'cocher_v3', 'mq_hv_n']);   // 04/12 : mannequin des tenues (src/render/tenue.js)   // le fantôme (renderer.js, 21/11 : planche générée par l'utilisateur) ; 01/12 : le cocher (COCHER_LOOK, renderer.js)
   for (const n of Object.values(N)) if (n && n.look && n.look.planche) { assert.ok(SHEETS[n.look.planche], `${n.name} : planche ${n.look.planche} absente`); used.add(n.look.planche); }
   assert.ok(SHEETS[RAOUL_LOOK.planche], 'Raoul : planche absente'); used.add(RAOUL_LOOK.planche);   // 27/11 : Raoul (src/data/raoul.js, pas dans NPCS)
   for (const k of Object.keys(SHEETS)) assert.ok(used.has(k) || k.startsWith('hero_') || k.startsWith('ani_'), `planche inutilisée dans sheets.js : ${k}`);
@@ -73,4 +73,14 @@ test('04/12 : sheets.gen.js à jour avec sheets.js (mêmes planches, mêmes cham
       assert.ok(existsSync(new URL('../' + G[k][f].split('?')[0], import.meta.url)), `${k}.${f} : fichier manquant`);
     } else assert.deepEqual(G[k][f], v, `${k}.${f}`);
   }
+});
+
+// 04/12 : tenues (mannequin recoloré) : chaque zone garde ses ombres, les pixels hors zones (contour, yeux) ne bougent pas
+test('04/12 : tenue : recoloration par zone qui garde les ombres', async () => {
+  const { recolorTenue, TENUES, MANNEQUIN, tenueKey } = await import('../src/render/tenue.js');
+  const S = SHEETS[MANNEQUIN]; assert.ok(S && S.zones && S.accroches.length === 15, 'mannequin, carte des zones et 15 accroches');
+  const d = new Uint8ClampedArray([100, 0, 0, 255, 200, 0, 0, 255, 10, 10, 10, 255]), z = new Uint8ClampedArray([3, 3, 3, 255, 3, 3, 3, 255, 8, 8, 8, 255]);
+  const o = recolorTenue(d, z, { haut: '#0000ff' });
+  assert.ok(o[2] < o[6], 'pixel sombre reste plus sombre'); assert.equal(o[0], 0); assert.deepEqual([...o.slice(8, 11)], [10, 10, 10], 'contour inchangé');
+  assert.notEqual(tenueKey(TENUES.fermier), tenueKey(TENUES.chevalier));
 });

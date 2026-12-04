@@ -64,3 +64,9 @@
 ## Équilibrage
 - Compte rendu **seulement quand l'utilisateur le demande** (skill « compte-rendu-equilibrage ») : `node tools/equilibrage.mjs [jours] [graines]` (3 profils × 3 parties) écrit les constats dans `docs/EQUILIBRAGE.md` et l'historique dans `docs/equilibrage/<date>.json` ; Claude complète « Analyse et recommandations ». Ne jamais changer une valeur du jeu sans l'accord de l'utilisateur.
 - Quand un système change (prix, XP, énergie, nouvelle activité), mettre à jour `tools/simulate.mjs` s'il le concerne.
+
+## Tenues (personnages personnalisables, 04/12)
+- Un **mannequin** (planche Gemini à zones de couleur franche, `docs/PROMPT_GEMINI_MANNEQUIN.md`) + sa **carte des zones** (`mq_hv_n` dans `sheets.js`, champ `zones`, id 1 peau … 7 ceinture dans le rouge) + ses **accroches** (tête, main, par image) suffisent pour toutes les tenues.
+- Moteur unique : `src/render/tenue.js` (recoloration qui garde les ombres, chapeau et outil accrochés, planche composée une fois par tenue). Utilisé par le jeu (`L.tenue` dans le look, dessiné par `drawHeroPlanche`) et par `atelier.html` (lien dans le mode god → 👕 Tenue).
+- Le look voyage déjà en entier en multi et dans la sauvegarde : rien d'autre à faire pour qu'une tenue soit vue des autres.
+- Outils de préparation : `tools/persos/zones.py` (zones et accroches), `tools/persos/composer.py` (aperçus).

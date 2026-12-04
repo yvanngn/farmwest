@@ -31,7 +31,7 @@ def repl_line(line):
         if not DRY: open(os.path.join(D, fn), 'wb').write(buf.getvalue())
         h = hashlib.md5(data.encode()).hexdigest()[:8]   # empreinte de la planche d'origine (même calcul dans tests/sheets.test.js)
         return f"{field}: 'assets/sheets/{fn}?h={h}'"
-    return re.sub(r"\b(url|mask): 'data:image/png;base64,([A-Za-z0-9+/=]+)'", one, line)
+    return re.sub(r"\b(url|mask|zones): 'data:image/png;base64,([A-Za-z0-9+/=]+)'", one, line)
 
 gen = '\n'.join(repl_line(l) for l in js.split('\n'))
 gen = ('// FICHIER GÉNÉRÉ par tools/sheets-externes.py depuis src/render/sheets.js : ne pas modifier à la main.\n'
