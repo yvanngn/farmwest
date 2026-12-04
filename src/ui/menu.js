@@ -2,6 +2,7 @@ import { playerRows } from '../systems/players.js';
 import { MANUEL } from '../data/manuel.gen.js';
 import { aideVisible } from '../data/aide-deblocage.js';   // 04/12 (U5) : onglet ❓ Aide
 import { museumCount, museum } from '../systems/museum.js';
+import { COLLECTIONS, RELICS } from '../data/relics.js';   // 05/12 : carnet du musée
 import { statLines } from '../systems/stats.js';
 import { seasonSeeds } from '../data/veggies.js';
 import { bioParts } from '../data/bios.js';
@@ -64,7 +65,8 @@ const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', p
 export function tabShown(S, k) {
   if (k === 'poissons') return !!(S.tools && S.tools.rod) || Object.keys(S.fishLog || {}).length > 0;
   if (k === 'equip') return Object.values(S.equip || {}).some(Boolean) || Object.keys(S.inv || {}).some(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
-  if (k === 'pages') return pagesOn(S);   // 29/11 : le livre de la cabane
+  if (k === 'pages') return pagesOn(S);
+  if (k === 'musee') return levelOf(S.pxp || 0) >= 8 || !!(S.museum && (S.museum.found.length || S.museum.given.length));   // 05/12 : le musée ouvre au niveau 8   // 29/11 : le livre de la cabane
   if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
   if (k === 'aide' || k === 'carte' || k === 'reglages' || k === 'textes' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social') return true;
   if (k === 'joueurs') return !!(S.game && S.game.mode === 'multi');   // 26/11 : qui joue dans la partie
@@ -75,7 +77,7 @@ export function tabShown(S, k) {
 export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
-  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques'], ['collection', '🗃️', 'Collection'], ['succes', '🏆', 'Succès']] },   // 27/11 (lot 3) : statistiques
+  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques'], ['collection', '🗃️', 'Collection'], ['musee', '🏛️', 'Musée'], ['succes', '🏆', 'Succès']] },   // 27/11 (lot 3) : statistiques
   { id: 'partie', n: '⚙ Paramètres', items: [['joueurs', '👥', 'Joueurs'], ['aide', '❓', 'Aide'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }   // 04/12 (U5) : ❓ Aide = le manuel du joueur
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
@@ -86,7 +88,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { succes: '🏆 Succès', collection: '🗃️ Collection', pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { musee: '🏛️ Musée', succes: '🏆 Succès', collection: '🗃️ Collection', pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -129,6 +131,15 @@ export function createMenu(g, opts) {
         return ok ? `<div class="col-cell" title="${esc(ITEMS[id].n)}">${iconHTML(id)}<b>${esc(ITEMS[id].n)}</b><small>${e ? efill(CTX.vendus, { n: e.n }) + ' · ' + efill(CTX.prixMoyen, { v: av }) : CTX.jamaisVendu}</small></div>`
           : `<div class="col-cell ombre" title="${esc(CTX.inconnu)}">${iconHTML(id)}<b>???</b><small>${CTX.inconnu}</small></div>`; }).join('');
       return `<p class="info">${CTX.info} <b>${efill(CTX.compte, { n: collectionCount(S), total: all })}</b></p>${tabs}<div class="col-grid">${cells}</div>`;
+    },
+    musee(S) {   // 05/12 (0.7.4) : carnet du musée, par collection
+      const M = museum(S);
+      return `<p class="info">${CTX.museeInfo} <b>${M.given.length} / ${Object.keys(RELICS).length}</b></p>` + COLLECTIONS.map(c => {
+        const n = c.items.filter(([id]) => M.given.includes(id)).length;
+        return card(`<div class="t">${c.i} <b>${esc(c.n)}</b> <small>${n} / ${c.items.length}</small></div><div class="col-grid">` + c.items.map(([id, nom, ic]) => {
+          const don = M.given.includes(id), vu = M.found.includes(id);
+          return `<div class="col-cell${don ? '' : ' ombre'}" title="${esc(don || vu ? nom : CTX.inconnu)}">${don || vu ? iconHTML(id) : '❔'}<small>${esc(don ? nom : vu ? CTX.museeTrouve : CTX.inconnu)}</small></div>`; }).join('') + '</div>');
+      }).join('');
     },
     succes(S) {   // 04/12 (demande de l'utilisateur) : succès et trophées, par famille
       const E = etatSucces(S), n = E.filter(s => s.ok).length;
@@ -227,7 +238,12 @@ export function createMenu(g, opts) {
       const doneCard = id => card(`<div class="t">${QUESTS[id].i} <b>${QUESTS[id].n}</b> <small>✔ terminée</small></div>`);
       const pane = (k, list, f) => `<div class="qp qp-${k}">${list.map(f).join('') || '<p class="info">Aucune pour l’instant.</p>'}</div>`;
       const tab = (k, t, n, hot, on) => `<input type="radio" name="qtab" id="qt-${k}"${on ? ' checked' : ''}><label for="qt-${k}" class="${hot ? 'hot' : ''}">${t}${n ? ` <b>${n}</b>` : ''}</label>`;
-      return (level(S) >= 8 || (S.museum && S.museum.given.length) ? `<p class="info">${museumCount(S)}</p>` : '') + `<div class="qtabs">${tab('main', '📜 En cours', cours.length, false, true)}${tab('over', '✔ Terminées', over.length, false, false)}`
+      const barre = (t, n, tot, k) => `<div class="carnet"><span>${t}</span><progress max="${tot}" value="${n}"></progress><b>${n} / ${tot}</b><button data-carnet="${k}">${CTX.ouvrir}</button></div>`;   // 05/12 (0.7.4) : carnets mis en avant
+      const fl = S.fishLog || {}, carnets = card(`<div class="t"><b>${CTX.carnets}</b></div>`
+        + (S.tools && S.tools.rod || Object.keys(fl).length ? barre(CTX.carnetPeche, FISH.filter(f => fl[f.id]).length, FISH.length, 'poissons') : '')
+        + (level(S) >= 8 || museum(S).found.length ? barre(CTX.carnetMusee, museum(S).given.length, Object.keys(RELICS).length, 'musee') : '')
+        + barre(CTX.carnetCollection, collectionCount(S), Object.keys(ITEMS).length, 'collection'));
+      return carnets + `<div class="qtabs">${tab('main', '📜 En cours', cours.length, false, true)}${tab('over', '✔ Terminées', over.length, false, false)}`
         + `${pane('main', cours, one)}${pane('over', over, doneCard)}</div>`;
     },
     equip(S) {   // 19/11 : équipement
@@ -312,7 +328,8 @@ export function createMenu(g, opts) {
   }
   let socialSel = null;   // 27/11 (soir) : fiche ouverte dans « Liens »
   const handlers = {
-    colcat: v => { colCat = v; },   // 01/12 : onglets de la collection
+    colcat: v => { colCat = v; },
+    carnet: v => go(v),   // 05/12 : ouvrir un carnet depuis les quêtes   // 01/12 : onglets de la collection
     pnj: id => { socialSel = id || null; },
     furni: id => { if (startPlace(g, id)) close(); },   // 27/11 (soir) : poser un meuble chez soi
     use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide

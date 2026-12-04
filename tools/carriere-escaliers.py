@@ -1,32 +1,54 @@
-# Pose les 4 volées d'escalier (docs/sprites/carriere_escalier.jpg, fournie par l'utilisateur) sur l'image de la carrière du haut :
-# docs/sprites/carriere_haut-v3.png (image d'origine, hors du jeu) -> docs/sprites/carriere_haut-v4.png -> assets/carriere_haut.webp (celle que le jeu affiche).
-# Une volée par falaise traversée, sur 3 cases de large (x 36 à 38 de la grille 75 × 56, 1 case = 16 px du jeu). Échelle naturelle, volée rognée au centre.
-from PIL import Image, ImageEnhance, ImageDraw
-# 04/12 (l'utilisateur) : effet de profondeur. Plus la volée est basse (au fond de la fosse), plus elle est étroite et sombre,
-# avec l'ombre des parois sur les côtés ; les marches se resserrent aussi (perspective).
-S = Image.open('docs/sprites/carriere_escalier.jpg').convert('RGB')
+# Escaliers de la carrière du haut, dessinés (plus d'image collée) sur docs/sprites/carriere_haut-v3.png (original, hors du jeu)
+# -> docs/sprites/carriere_haut-v4.png (pleine qualité) -> assets/carriere_haut.webp (celle que le jeu affiche, 1200 × 896).
+# 05/12 (l'utilisateur : « compare avec de vrais escaliers ») : une volée qui DESCEND en s'éloignant, vue d'en haut, montre :
+#  - surtout les marches (le dessus), de plus en plus sombres et rapprochées en descendant (elles s'éloignent et s'enfoncent) ;
+#  - le nez de chaque marche éclairé, et une bande d'ombre juste après (la contremarche, cachée, tombe dans l'ombre) ;
+#  - deux joues de pierre de chaque côté, de plus en plus hautes (donc plus larges à l'écran) et sombres en descendant ;
+#  - un léger rétrécissement vers le bas (perspective).
+# Sur l'image, le haut est le FOND de la fosse : on descend vers le haut de l'écran. Une volée par falaise, 3 cases de large (x 36 à 38).
+from PIL import Image, ImageDraw
 B = Image.open('docs/sprites/carriere_haut-v3.png').convert('RGB')
 f = B.width / 1200
 T = 16 * f
-X0, X1 = 36 * T, 39 * T                         # 3 cases
-SX0, SX1 = 220, 404                              # marches + rampe dans l'image fournie
-s = (X1 - X0) / (SX1 - SX0)
-# (case du haut, case du bas exclue) de chaque falaise sur la colonne 37, puis centre de la volée dans l'image fournie
-VOLEES = [(27, 29, 285), (31, 33, 677), (34.8, 36.2, 1058), (38, 40, 1440)]
-# 05/12 : le haut de l'IMAGE est le FOND de la fosse (on descend vers le nord) : la 1re volée de la liste est la plus basse.
-LARG = [.55, .7, .85, 1.0]          # largeur relative (du fond de la fosse vers l'entrée)
-LUM = [.55, .7, .85, 1.0]           # luminosité : sombre au fond
-for k, (y0, y1, cy) in enumerate(VOLEES):
-    dy0, dy1 = round(y0 * T - 3), round(y1 * T + 3)
-    h = (dy1 - dy0) / s
-    w = round((X1 - X0) * LARG[k]); x0 = round((X0 + X1) / 2 - w / 2)
-    c = S.crop((SX0, round(cy - h / 2), SX1, round(cy + h / 2))).resize((w, dy1 - dy0), Image.LANCZOS)
-    c = ImageEnhance.Brightness(c).enhance(LUM[k])
-    B.paste(c, (x0, dy0))
-    d = ImageDraw.Draw(B, 'RGBA'); sh = max(3, round(w * .12))   # ombre des parois de part et d'autre de la volée
-    for i in range(sh):
-        a = round(110 * (1 - i / sh) * (1.0 - 0.4 * k / 3))
-        d.line([(x0 + i, dy0), (x0 + i, dy1)], fill=(20, 12, 6, a)); d.line([(x0 + w - 1 - i, dy0), (x0 + w - 1 - i, dy1)], fill=(20, 12, 6, a // 2))
-B.save('docs/sprites/carriere_haut-v4.png')   # source pleine qualité (hors du jeu)
+X0, X1 = 36 * T, 39 * T
+VOLEES = [(27, 29), (31, 33), (34.8, 36.2), (38, 40)]   # (case du haut, case du bas) de chaque falaise, du fond vers l'entrée
+d = ImageDraw.Draw(B, 'RGBA')
+mix = lambda a, b, t: tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+PIERRE, NEZ, OMBRE, JOUE = (198, 180, 142), (238, 224, 190), (46, 36, 28), (128, 120, 108)
+for k, (ya, yb) in enumerate(VOLEES):
+    prof = 1 - k / (len(VOLEES) - 1)          # 1 = volée la plus profonde (en haut de l'image), 0 = la première
+    top, bot = round(ya * T - 3), round(yb * T + 3)
+    h = bot - top
+    n = max(5, round(h / (5.5 * f)))          # nombre de marches
+    poids = [0.86 ** i for i in range(n)]      # i = 0 en bas (marche la plus haute, la plus proche) ; plus serrées en montant
+    tot = sum(poids); ys = [bot]
+    for p in poids: ys.append(ys[-1] - h * p / tot)
+    cx, w0 = (X0 + X1) / 2, X1 - X0
+    for i in range(n):
+        t = i / (n - 1)                        # 0 en haut de la volée, 1 en bas de la volée
+        y1, y2 = ys[i + 1], ys[i]              # y1 au-dessus (plus profond), y2 en dessous
+        w = w0 * (1 - 0.18 * t) * (1 - 0.08 * prof)
+        joue = w * (0.10 + 0.10 * t + 0.05 * prof)
+        lum = (1 - 0.45 * t) * (1 - 0.25 * prof)
+        xa, xb = cx - w / 2, cx + w / 2
+        # joues de pierre (parois de la tranchée), plus sombres vers le bas
+        for xs, xe, side in ((xa, xa + joue, 0), (xb - joue, xb, 1)):
+            d.rectangle([xs, y1, xe, y2], fill=mix(JOUE, OMBRE, 0.25 + 0.45 * t + 0.15 * prof) + (255,))
+            d.line([(xe if side == 0 else xs, y1), (xe if side == 0 else xs, y2)], fill=(20, 14, 10, 170), width=max(1, round(f)))
+        # le dessus de la marche
+        d.rectangle([xa + joue, y1, xb - joue, y2], fill=tuple(round(c * lum) for c in PIERRE) + (255,))
+        # grain de la pierre
+        for j in range(3):
+            gx = xa + joue + (w - 2 * joue) * ((i * 37 + j * 53 + k * 11) % 100) / 100
+            d.point((gx, y1 + (y2 - y1) * (0.3 + 0.2 * j)), fill=(70, 58, 44, 110))
+        # ombre en haut de la marche (la contremarche de la marche du dessus, côté loin), puis le nez éclairé en bas
+        sh = max(1.5 * f, (y2 - y1) * 0.32)
+        d.rectangle([xa + joue, y1, xb - joue, y1 + sh], fill=OMBRE + (round(150 + 60 * t),))
+        d.rectangle([xa + joue, y2 - max(1, f), xb - joue, y2], fill=mix(NEZ, PIERRE, 0.3 * t + 0.3 * prof) + (230,))
+    # ombre portée des parois de la falaise sur la volée (plus marquée au fond)
+    for i in range(round(4 * f)):
+        a = round((70 + 60 * prof) * (1 - i / (4 * f)))
+        d.line([(X0 - 1 + i, top), (X0 - 1 + i, bot)], fill=(18, 12, 8, a)); d.line([(X1 - i, top), (X1 - i, bot)], fill=(18, 12, 8, a // 2))
+B.save('docs/sprites/carriere_haut-v4.png')
 # 05/12 : le jeu charge un WebP à la taille de la grille (1200 × 896), qualité 90 : ~360 Ko au lieu de 2,8 Mo
 B.resize((1200, 896), Image.LANCZOS).save('assets/carriere_haut.webp', 'WEBP', quality=90, method=6)

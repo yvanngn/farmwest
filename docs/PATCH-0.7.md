@@ -47,8 +47,9 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 - ❓ À préciser : ses actions contre nous (rumeurs ? sabotages ? pétition à la mairie ?), comment ça se termine (réconciliation ? départ ?), son apparence (planche Gemini), sa maison.
 
 ## Ce qui reste du patch 0.7 (feuille de route)
-- 0.7.2 bis : paliers visibles des niveaux 6 à 10 ; ❓ zoo au niveau 8, 9 ou 10.
-- Scènes de cœurs (3, 5, 8) ; carnets pêche, musée, collection ; dédale profond comme zone de fin du niveau 10.
+- 0.7.2 bis : paliers visibles des niveaux 6 à 10. ✅ Zoo : niveau 12 (décision du 05/12), pas encore conçu.
+- Scènes de cœurs (3, 5, 8) ; dédale profond comme zone de fin du niveau 10 (❓ à préciser).
+- [x] Carnets pêche, musée, collection (05/12) : « 📚 Carnets à remplir » en tête des quêtes (avancée + Ouvrir), nouvel onglet 🏛️ Musée dans le Carnet (par collection, pièces trouvées / rapportées / inconnues).
 
 ## Lot 0.7.7 — Le fantôme du cimetière ✅ (v0.6.40)
 - [x] Au nord de la ferme, un **sentier** (panneau : ↑ la carrière, → le cimetière) ; le **cimetière** à l'est (tombes, allée). Les hululements des premières nuits mènent vers lui ; il n'apparaît plus sur la ferme.

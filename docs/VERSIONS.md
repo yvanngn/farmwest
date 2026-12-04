@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.49** — 2026-12-05 00:31 — Carnets pêche, musée et collection ; escaliers de la carrière en profondeur ; code de l'éditeur sans alerte de Chrome
 - **0.6.48** — 2026-12-05 00:17 — Carrière en WebP chargée à l'approche, plus d'alerte de Chrome sur le code PIN, textes au registre
 - **0.6.47** — 2026-12-05 00:12 — Diligence autour de la fontaine, un seul panneau au sentier, vibrations hache et pioche, escaliers de la carrière en profondeur
 - **0.6.46** — 2026-12-04 23:58 — Déploiement réparé (historique des sauvegardes dans la remise à zéro)

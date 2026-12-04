@@ -15,7 +15,7 @@ export function prechargerCarriere() {
   if (HAUT_IM || typeof Image === 'undefined') return;
   HAUT_IM = new Image();
   HAUT_IM.onload = () => { for (const c of enAttente.splice(0)) { c.getContext('2d').drawImage(HAUT_IM, 0, 0, c.width, c.height); c.__dug = {}; } };
-  HAUT_IM.src = 'assets/carriere_haut.webp?r=1';
+  HAUT_IM.src = 'assets/carriere_haut.webp?r=2';
 }
 function buildHautCanvas(L) {
   prechargerCarriere();
