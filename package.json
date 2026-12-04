@@ -1,6 +1,6 @@
 {
   "name": "moteur-ferme",
-  "version": "0.6.23",
+  "version": "0.6.24",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,10 @@
     "serve": "python3 -m http.server 8080",
     "simulate": "node tools/simulate.mjs",
     "carte": "node tools/world-map.mjs && python3 tools/world-map.py",
-    "equilibrage": "node tools/equilibrage.mjs"
+    "equilibrage": "node tools/equilibrage.mjs",
+    "audit": "node tools/audit-code.mjs",
+    "perf": "node tools/perf.mjs",
+    "robot": "node tools/robot.mjs"
   },
   "dependencies": {
     "pg": "^8.23.1",

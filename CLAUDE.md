@@ -47,6 +47,11 @@
 - **Remettre toutes les parties à zéro** (sur demande seulement) : changer `RESET_EPOCH` (`server/db.js`) et `LOCAL_RESET` (`src/net/save.js`), puis pousser. Le serveur efface parties, fermes, sauvegardes et marché à son démarrage ; chaque appareil efface ses sauvegardes locales ; les noms des joueurs restent.
 - **Application Android** : Farmwest s'installe comme application web (`manifest.webmanifest`, `icons/`, `sw.js`). Paysage par défaut ; iPhone non visé.
 
+## Outils qualité (04/12, chantier `docs/CHANTIER-QUALITE.md`)
+- Tous hors du jeu (aucun impact sur ses performances). Lanceur Chrome commun : `tools/lib/chrome.mjs` (3 essais, téléphone émulé, nouvelle partie en mode test) : tout nouvel outil navigateur s'en sert.
+- `npm run audit` (~4 s) → `docs/AUDIT-AUTO.md` : code mort, images inutilisées, gros fichiers, champs de sauvegarde hors `defaultState()`, règles d'architecture, systèmes sans test. Peut se lancer dans la séance.
+- `npm run perf` (~2 min) → `docs/PERF.md` + `docs/perf/<date>.json` : script % / CPU % / p95 par zone, téléphone ralenti × 4 ; compare à la mesure précédente de mêmes réglages. À lancer avant et après chaque optimisation.
+
 ## Équilibrage
 - Compte rendu **seulement quand l'utilisateur le demande** (skill « compte-rendu-equilibrage ») : `node tools/equilibrage.mjs [jours] [graines]` (3 profils × 3 parties) écrit les constats dans `docs/EQUILIBRAGE.md` et l'historique dans `docs/equilibrage/<date>.json` ; Claude complète « Analyse et recommandations ». Ne jamais changer une valeur du jeu sans l'accord de l'utilisateur.
 - Quand un système change (prix, XP, énergie, nouvelle activité), mettre à jour `tools/simulate.mjs` s'il le concerne.

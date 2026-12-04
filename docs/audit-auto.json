@@ -1,0 +1,1808 @@
+{
+ "date": "04/12/2026 09:56:50",
+ "version": "0.6.23",
+ "deadFiles": [
+  {
+   "file": "src/ui/textEditor.js",
+   "tests": false,
+   "tools": false
+  }
+ ],
+ "unusedExports": [
+  {
+   "file": "src/data/heartscenes.js",
+   "name": "HEART_LEVELS",
+   "tests": false
+  },
+  {
+   "file": "src/data/recipes.js",
+   "name": "START_RECIPES",
+   "tests": false
+  },
+  {
+   "file": "src/data/repairs.js",
+   "name": "ARRIVAL",
+   "tests": false
+  },
+  {
+   "file": "src/data/wild.js",
+   "name": "ROOM_W",
+   "tests": false
+  },
+  {
+   "file": "src/data/wild.js",
+   "name": "CAVE_FLOOR",
+   "tests": false
+  },
+  {
+   "file": "src/data/wild.js",
+   "name": "ROOM_MOBS",
+   "tests": false
+  },
+  {
+   "file": "src/data/wild.js",
+   "name": "ZROCK_COUNT",
+   "tests": false
+  },
+  {
+   "file": "src/net/server.js",
+   "name": "savedName",
+   "tests": true
+  },
+  {
+   "file": "src/render/decors.js",
+   "name": "decorsReady",
+   "tests": false
+  },
+  {
+   "file": "src/render/ground.js",
+   "name": "WATER",
+   "tests": false
+  },
+  {
+   "file": "src/render/heroDoll.js",
+   "name": "HAIR_LABELS",
+   "tests": false
+  },
+  {
+   "file": "src/render/heroDoll.js",
+   "name": "TOP_LABELS",
+   "tests": false
+  },
+  {
+   "file": "src/render/sprites.js",
+   "name": "heroPickSheet",
+   "tests": false
+  },
+  {
+   "file": "src/systems/actions.js",
+   "name": "smartTool",
+   "tests": false
+  },
+  {
+   "file": "src/systems/actions.js",
+   "name": "AUTO_TOOLS",
+   "tests": false
+  },
+  {
+   "file": "src/systems/blockers.js",
+   "name": "TOO_WEAK",
+   "tests": false
+  },
+  {
+   "file": "src/systems/cachette.js",
+   "name": "canEnterCache",
+   "tests": false
+  },
+  {
+   "file": "src/systems/equip.js",
+   "name": "wearing",
+   "tests": false
+  },
+  {
+   "file": "src/systems/etal.js",
+   "name": "BUYER_FROM",
+   "tests": false
+  },
+  {
+   "file": "src/systems/farms.js",
+   "name": "neighborLot",
+   "tests": true
+  },
+  {
+   "file": "src/systems/furniture.js",
+   "name": "blocksAt",
+   "tests": false
+  },
+  {
+   "file": "src/systems/home.js",
+   "name": "resetHomeCache",
+   "tests": false
+  },
+  {
+   "file": "src/systems/intro.js",
+   "name": "chooseFarm",
+   "tests": false
+  },
+  {
+   "file": "src/systems/intro.js",
+   "name": "hammerTile",
+   "tests": false
+  },
+  {
+   "file": "src/systems/mail.js",
+   "name": "tisaneMail",
+   "tests": true
+  },
+  {
+   "file": "src/systems/market.js",
+   "name": "BOTS",
+   "tests": false
+  },
+  {
+   "file": "src/systems/plage.js",
+   "name": "BEACH_NAMES",
+   "tests": false
+  },
+  {
+   "file": "src/systems/pots.js",
+   "name": "canCookPot",
+   "tests": false
+  },
+  {
+   "file": "src/systems/saloon.js",
+   "name": "KITCHEN",
+   "tests": false
+  },
+  {
+   "file": "src/systems/social.js",
+   "name": "routineKey",
+   "tests": true
+  },
+  {
+   "file": "src/systems/social.js",
+   "name": "MYST_WAKE",
+   "tests": false
+  },
+  {
+   "file": "src/systems/stair.js",
+   "name": "startStair",
+   "tests": false
+  },
+  {
+   "file": "src/systems/stand.js",
+   "name": "PRICE_STEPS",
+   "tests": false
+  },
+  {
+   "file": "src/systems/time.js",
+   "name": "isWeekend",
+   "tests": true
+  },
+  {
+   "file": "src/systems/wild.js",
+   "name": "openWild",
+   "tests": true
+  },
+  {
+   "file": "src/systems/wild.js",
+   "name": "ensureRocks",
+   "tests": false
+  },
+  {
+   "file": "src/ui/customize.js",
+   "name": "defaultName",
+   "tests": false
+  },
+  {
+   "file": "src/ui/dom.js",
+   "name": "$",
+   "tests": false
+  },
+  {
+   "file": "src/ui/hud.js",
+   "name": "selIcon",
+   "tests": false
+  },
+  {
+   "file": "src/ui/install.js",
+   "name": "installed",
+   "tests": true
+  },
+  {
+   "file": "src/ui/textEditor.js",
+   "name": "createTextEditor",
+   "tests": false
+  },
+  {
+   "file": "src/world/map.js",
+   "name": "isPen",
+   "tests": false
+  },
+  {
+   "file": "src/world/map.js",
+   "name": "isCoop",
+   "tests": false
+  },
+  {
+   "file": "src/world/map.js",
+   "name": "farmLotNow",
+   "tests": false
+  },
+  {
+   "file": "src/world/map.js",
+   "name": "lotCR",
+   "tests": false
+  },
+  {
+   "file": "src/world/map.js",
+   "name": "isStation",
+   "tests": true
+  },
+  {
+   "file": "src/world/map.js",
+   "name": "isPlatform",
+   "tests": true
+  },
+  {
+   "file": "src/world/scenes.js",
+   "name": "tX",
+   "tests": false
+  },
+  {
+   "file": "src/world/scenes.js",
+   "name": "NEIGHBOR",
+   "tests": false
+  }
+ ],
+ "unusedAssets": [
+  {
+   "file": "assets/carriere_haut-v3.png",
+   "kb": 2766,
+   "sure": false
+  },
+  {
+   "file": "assets/sprites/frames.json",
+   "kb": 0,
+   "sure": false
+  }
+ ],
+ "bigAssets": [
+  {
+   "file": "assets/carriere_haut-v4.png",
+   "kb": 2767
+  },
+  {
+   "file": "assets/carriere_haut-v3.png",
+   "kb": 2766
+  },
+  {
+   "file": "assets/decors/bat_bar.png",
+   "kb": 963
+  },
+  {
+   "file": "assets/decors/maison_remy.png",
+   "kb": 960
+  },
+  {
+   "file": "assets/decors/maison_hailey.png",
+   "kb": 881
+  },
+  {
+   "file": "assets/decors/bat_gare.png",
+   "kb": 864
+  },
+  {
+   "file": "assets/decors/maison_clinique.png",
+   "kb": 858
+  },
+  {
+   "file": "assets/decors/maison_ed.png",
+   "kb": 825
+  },
+  {
+   "file": "assets/decors/maison_luna.png",
+   "kb": 787
+  },
+  {
+   "file": "assets/decors/cheval_clair.png",
+   "kb": 776
+  },
+  {
+   "file": "assets/decors/etal_panneau.png",
+   "kb": 775
+  },
+  {
+   "file": "assets/decors/maison_myst.png",
+   "kb": 718
+  },
+  {
+   "file": "assets/decors/cheval.png",
+   "kb": 707
+  },
+  {
+   "file": "assets/decors/cheval_noir.png",
+   "kb": 589
+  },
+  {
+   "file": "assets/decors/bat_fontaine.png",
+   "kb": 510
+  },
+  {
+   "file": "assets/decors/bat_restaurant.png",
+   "kb": 493
+  },
+  {
+   "file": "assets/decors/maison_franck_ouvert.png",
+   "kb": 474
+  },
+  {
+   "file": "assets/decors/maison_franck.png",
+   "kb": 444
+  },
+  {
+   "file": "assets/decors/bat_bibliotheque.png",
+   "kb": 441
+  },
+  {
+   "file": "assets/decors/bat_animalerie.png",
+   "kb": 421
+  },
+  {
+   "file": "assets/decors/bat_poissonnerie.png",
+   "kb": 413
+  },
+  {
+   "file": "assets/decors/bat_boulangerie.png",
+   "kb": 403
+  },
+  {
+   "file": "assets/decors/bat_veto.png",
+   "kb": 382
+  },
+  {
+   "file": "assets/decors/bat_ferme_maison.png",
+   "kb": 380
+  },
+  {
+   "file": "assets/decors/bat_mairie.png",
+   "kb": 378
+  },
+  {
+   "file": "assets/decors/bat_sherif.png",
+   "kb": 377
+  },
+  {
+   "file": "assets/decors/fanions.png",
+   "kb": 359
+  },
+  {
+   "file": "assets/decors/bat_halle.png",
+   "kb": 353
+  },
+  {
+   "file": "assets/decors/bat_banque.png",
+   "kb": 348
+  },
+  {
+   "file": "assets/decors/saloon.png",
+   "kb": 339
+  },
+  {
+   "file": "assets/decors/bat_magasin.png",
+   "kb": 337
+  },
+  {
+   "file": "assets/decors/bat_atelier.png",
+   "kb": 319
+  },
+  {
+   "file": "assets/decors/pigeonnier.png",
+   "kb": 317
+  },
+  {
+   "file": "assets/decors/bat_boucherie.png",
+   "kb": 308
+  },
+  {
+   "file": "assets/decors/bat_bergerie.png",
+   "kb": 305
+  },
+  {
+   "file": "assets/decors/bat_ferme_grange.png",
+   "kb": 301
+  }
+ ],
+ "bigSrc": [
+  {
+   "file": "src/render/sheets.js",
+   "lines": 55,
+   "kb": 2446
+  },
+  {
+   "file": "src/render/mapimage.js",
+   "lines": 3,
+   "kb": 364
+  },
+  {
+   "file": "src/render/renderer.js",
+   "lines": 1070,
+   "kb": 112
+  },
+  {
+   "file": "src/world/scenes.js",
+   "lines": 1080,
+   "kb": 84
+  },
+  {
+   "file": "src/render/sprites.js",
+   "lines": 831,
+   "kb": 71
+  },
+  {
+   "file": "src/data/npcs.js",
+   "lines": 690,
+   "kb": 59
+  },
+  {
+   "file": "src/main.js",
+   "lines": 622,
+   "kb": 50
+  },
+  {
+   "file": "src/vendor/common.js",
+   "lines": 671,
+   "kb": 33
+  }
+ ],
+ "lostFields": [
+  {
+   "field": "agenda",
+   "files": [
+    "src/systems/calendar.js"
+   ]
+  },
+  {
+   "field": "blackjack",
+   "files": [
+    "src/systems/saloon.js"
+   ]
+  },
+  {
+   "field": "buffs",
+   "files": [
+    "src/systems/alchemy.js"
+   ]
+  },
+  {
+   "field": "bynou",
+   "files": [
+    "src/systems/bynou.js"
+   ]
+  },
+  {
+   "field": "coopJob",
+   "files": [
+    "src/systems/coopjob.js"
+   ]
+  },
+  {
+   "field": "daily",
+   "files": [
+    "src/systems/daily.js"
+   ]
+  },
+  {
+   "field": "dedale",
+   "files": [
+    "src/systems/dedale.js"
+   ]
+  },
+  {
+   "field": "equip",
+   "files": [
+    "src/systems/equip.js"
+   ]
+  },
+  {
+   "field": "flags",
+   "files": [
+    "src/systems/blockers.js"
+   ]
+  },
+  {
+   "field": "force",
+   "files": [
+    "src/systems/player.js"
+   ]
+  },
+  {
+   "field": "forecast",
+   "files": [
+    "src/systems/calendar.js"
+   ]
+  },
+  {
+   "field": "foret",
+   "files": [
+    "src/systems/foret.js",
+    "src/world/scenes.js"
+   ]
+  },
+  {
+   "field": "forge",
+   "files": [
+    "src/systems/forge.js"
+   ]
+  },
+  {
+   "field": "furni",
+   "files": [
+    "src/systems/furniture.js"
+   ]
+  },
+  {
+   "field": "gforet",
+   "files": [
+    "src/systems/battle.js",
+    "src/systems/gforet.js"
+   ]
+  },
+  {
+   "field": "golgo",
+   "files": [
+    "src/systems/golgolas.js"
+   ]
+  },
+  {
+   "field": "home",
+   "files": [
+    "src/systems/home.js"
+   ]
+  },
+  {
+   "field": "journal",
+   "files": [
+    "src/systems/journal.js"
+   ]
+  },
+  {
+   "field": "mail",
+   "files": [
+    "src/systems/mail.js"
+   ]
+  },
+  {
+   "field": "michouIn",
+   "files": [
+    "src/systems/counters.js"
+   ]
+  },
+  {
+   "field": "mounds",
+   "files": [
+    "src/systems/mounds.js"
+   ]
+  },
+  {
+   "field": "museum",
+   "files": [
+    "src/systems/museum.js"
+   ]
+  },
+  {
+   "field": "placingF",
+   "files": [
+    "src/systems/actions.js",
+    "src/systems/furniture.js"
+   ]
+  },
+  {
+   "field": "quests",
+   "files": [
+    "src/systems/camp.js",
+    "src/systems/etal.js",
+    "src/systems/farming.js",
+    "src/systems/fete.js",
+    "src/systems/ghost.js",
+    "src/systems/pots.js",
+    "src/systems/resto.js",
+    "src/systems/rouky.js",
+    "src/systems/time.js",
+    "src/systems/wild.js"
+   ]
+  },
+  {
+   "field": "quickAuto",
+   "files": [
+    "src/systems/inventory.js"
+   ]
+  },
+  {
+   "field": "raoul",
+   "files": [
+    "src/systems/raoul.js"
+   ]
+  },
+  {
+   "field": "resto",
+   "files": [
+    "src/systems/resto.js"
+   ]
+  },
+  {
+   "field": "stand",
+   "files": [
+    "src/systems/stand.js"
+   ]
+  },
+  {
+   "field": "toPlace",
+   "files": [
+    "src/systems/economy.js",
+    "src/systems/placement.js"
+   ]
+  },
+  {
+   "field": "treeSeed",
+   "files": [
+    "src/main.js"
+   ]
+  },
+  {
+   "field": "veto",
+   "files": [
+    "src/systems/veto.js"
+   ]
+  },
+  {
+   "field": "week1",
+   "files": [
+    "src/systems/week1.js"
+   ]
+  },
+  {
+   "field": "wishes",
+   "files": [
+    "src/systems/wishes.js"
+   ]
+  },
+  {
+   "field": "zoo",
+   "files": [
+    "src/systems/zoo.js"
+   ]
+  },
+  {
+   "field": "ztrees",
+   "files": [
+    "src/systems/zonetrees.js"
+   ]
+  }
+ ],
+ "ruleHits": [],
+ "later": {
+  "src/data/aide.js": 1,
+  "src/data/items.js": 2,
+  "src/data/npcs.js": 5,
+  "src/data/relics.js": 1,
+  "src/main.js": 1,
+  "src/render/decors.js": 1,
+  "src/render/mapimage.js": 1,
+  "src/render/sheets.js": 45,
+  "src/render/sprites.js": 1,
+  "src/render/trainimg.js": 1,
+  "src/systems/actions.js": 1,
+  "src/systems/alchemy.js": 1,
+  "src/systems/battle.js": 2,
+  "src/systems/brawl.js": 1,
+  "src/systems/camp.js": 1,
+  "src/systems/equip.js": 1,
+  "src/systems/fete.js": 2,
+  "src/systems/fishing.js": 1,
+  "src/systems/ghost.js": 1,
+  "src/systems/grange.js": 1,
+  "src/systems/inventory.js": 1,
+  "src/systems/level.js": 1,
+  "src/systems/rouky.js": 1,
+  "src/systems/saloon.js": 1,
+  "src/systems/zoo.js": 1,
+  "src/world/scenes.js": 5
+ },
+ "testMap": [
+  {
+   "file": "src/core/events.js",
+   "lines": 10,
+   "direct": [],
+   "indirect": 70
+  },
+  {
+   "file": "src/core/game.js",
+   "lines": 21,
+   "direct": [
+    "debut.test.js",
+    "helpers.js",
+    "jouable.test.js"
+   ],
+   "indirect": 67
+  },
+  {
+   "file": "src/core/genre.js",
+   "lines": 20,
+   "direct": [
+    "genre.test.js"
+   ],
+   "indirect": 89
+  },
+  {
+   "file": "src/core/hash.js",
+   "lines": 3,
+   "direct": [],
+   "indirect": 5
+  },
+  {
+   "file": "src/core/state.js",
+   "lines": 103,
+   "direct": [
+    "camp.test.js",
+    "carriere.test.js",
+    "cooking.test.js",
+    "debut.test.js",
+    "economy.test.js",
+    "ergonomie.test.js",
+    "examine.test.js",
+    "farming.test.js",
+    "farms.test.js",
+    "folk.test.js",
+    "helpers.js",
+    "interface.test.js",
+    "jouable.test.js",
+    "level.test.js",
+    "multi-maison.test.js",
+    "save.test.js",
+    "sheets.test.js",
+    "tooltuto.test.js",
+    "wild.test.js"
+   ],
+   "indirect": 56
+  },
+  {
+   "file": "src/net/games.js",
+   "lines": 52,
+   "direct": [
+    "farms.test.js",
+    "save.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/net/market.js",
+   "lines": 44,
+   "direct": [],
+   "indirect": 0
+  },
+  {
+   "file": "src/net/multiplayer.js",
+   "lines": 119,
+   "direct": [
+    "debut.test.js",
+    "duel.test.js",
+    "netdrops.test.js",
+    "world-animals-market.test.js",
+    "world-multiplayer.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/net/refCache.js",
+   "lines": 42,
+   "direct": [
+    "refCache.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/net/save.js",
+   "lines": 93,
+   "direct": [
+    "farmview.test.js",
+    "save.test.js"
+   ],
+   "indirect": 1
+  },
+  {
+   "file": "src/net/server.js",
+   "lines": 83,
+   "direct": [
+    "profils.test.js",
+    "save.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/actions.js",
+   "lines": 297,
+   "direct": [
+    "cachette.test.js",
+    "camp.test.js",
+    "carriere.test.js",
+    "cheat.test.js",
+    "chests.test.js",
+    "clinic.test.js",
+    "coach.test.js",
+    "cooking.test.js",
+    "counters.test.js",
+    "debut.test.js",
+    "dedale.test.js",
+    "economy.test.js",
+    "entree.test.js",
+    "ergonomie.test.js",
+    "escalier.test.js",
+    "farms.test.js",
+    "farmview.test.js",
+    "fete.test.js",
+    "fishing.test.js",
+    "furniture.test.js",
+    "golgolas.test.js",
+    "jouable.test.js",
+    "level.test.js",
+    "mounds.test.js",
+    "nature.test.js",
+    "nuit27.test.js",
+    "outils.test.js",
+    "parc.test.js",
+    "rouky.test.js",
+    "saloon.test.js",
+    "social.test.js",
+    "wild.test.js",
+    "world-animals-market.test.js",
+    "world-multiplayer.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/admin.js",
+   "lines": 47,
+   "direct": [
+    "cheat.test.js",
+    "debut.test.js"
+   ],
+   "indirect": 87
+  },
+  {
+   "file": "src/systems/alchemy.js",
+   "lines": 40,
+   "direct": [
+    "alchemy.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/animals.js",
+   "lines": 70,
+   "direct": [
+    "animals.test.js",
+    "world-animals-market.test.js"
+   ],
+   "indirect": 46
+  },
+  {
+   "file": "src/systems/battle.js",
+   "lines": 227,
+   "direct": [
+    "battle.test.js",
+    "dedale.test.js",
+    "duel.test.js",
+    "forge.test.js",
+    "wild.test.js"
+   ],
+   "indirect": 84
+  },
+  {
+   "file": "src/systems/bigrock.js",
+   "lines": 74,
+   "direct": [
+    "carriere.test.js",
+    "dedale.test.js"
+   ],
+   "indirect": 87
+  },
+  {
+   "file": "src/systems/blockers.js",
+   "lines": 40,
+   "direct": [],
+   "indirect": 35
+  },
+  {
+   "file": "src/systems/bodies.js",
+   "lines": 31,
+   "direct": [
+    "bodies.test.js"
+   ],
+   "indirect": 6
+  },
+  {
+   "file": "src/systems/brawl.js",
+   "lines": 264,
+   "direct": [
+    "arcade-duo.test.js",
+    "brawl.test.js",
+    "perso.test.js",
+    "stats.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/brawlchars.js",
+   "lines": 40,
+   "direct": [
+    "brawl.test.js",
+    "nuit27.test.js"
+   ],
+   "indirect": 7
+  },
+  {
+   "file": "src/systems/bynou.js",
+   "lines": 53,
+   "direct": [
+    "saloon.test.js"
+   ],
+   "indirect": 37
+  },
+  {
+   "file": "src/systems/cachette.js",
+   "lines": 36,
+   "direct": [
+    "cachette.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/calendar.js",
+   "lines": 56,
+   "direct": [
+    "village.test.js"
+   ],
+   "indirect": 47
+  },
+  {
+   "file": "src/systems/camp.js",
+   "lines": 90,
+   "direct": [
+    "camp.test.js",
+    "clinic.test.js"
+   ],
+   "indirect": 37
+  },
+  {
+   "file": "src/systems/cave.js",
+   "lines": 96,
+   "direct": [
+    "wild.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/chantier.js",
+   "lines": 13,
+   "direct": [
+    "netdrops.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/chests.js",
+   "lines": 55,
+   "direct": [
+    "cachette.test.js",
+    "chests.test.js",
+    "farmview.test.js"
+   ],
+   "indirect": 31
+  },
+  {
+   "file": "src/systems/clinic.js",
+   "lines": 29,
+   "direct": [
+    "clinic.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/coach.js",
+   "lines": 35,
+   "direct": [
+    "coach.test.js",
+    "escalier.test.js"
+   ],
+   "indirect": 32
+  },
+  {
+   "file": "src/systems/cold.js",
+   "lines": 14,
+   "direct": [
+    "equip.test.js",
+    "fishing.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/collection.js",
+   "lines": 23,
+   "direct": [
+    "collection.test.js",
+    "mairie.test.js"
+   ],
+   "indirect": 51
+  },
+  {
+   "file": "src/systems/combat.js",
+   "lines": 50,
+   "direct": [
+    "combat-resources.test.js",
+    "progression.test.js",
+    "wild.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/cooking.js",
+   "lines": 76,
+   "direct": [
+    "chests.test.js",
+    "cooking.test.js",
+    "debut.test.js",
+    "level.test.js",
+    "pots.test.js"
+   ],
+   "indirect": 84
+  },
+  {
+   "file": "src/systems/coopjob.js",
+   "lines": 41,
+   "direct": [
+    "coopjob.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/counters.js",
+   "lines": 56,
+   "direct": [
+    "counters.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/craftquests.js",
+   "lines": 55,
+   "direct": [
+    "craftquests.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/daily.js",
+   "lines": 26,
+   "direct": [
+    "daily.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/dedale.js",
+   "lines": 79,
+   "direct": [
+    "dedale.test.js"
+   ],
+   "indirect": 33
+  },
+  {
+   "file": "src/systems/duel.js",
+   "lines": 89,
+   "direct": [
+    "duel.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/economy.js",
+   "lines": 163,
+   "direct": [
+    "audio.test.js",
+    "collection.test.js",
+    "counters.test.js",
+    "debut.test.js",
+    "economy.test.js",
+    "museum.test.js",
+    "pots.test.js",
+    "progression.test.js",
+    "world-animals-market.test.js"
+   ],
+   "indirect": 43
+  },
+  {
+   "file": "src/systems/entree.js",
+   "lines": 26,
+   "direct": [
+    "batiments.test.js",
+    "entree.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/equip.js",
+   "lines": 30,
+   "direct": [
+    "economy.test.js",
+    "equip.test.js",
+    "forge.test.js"
+   ],
+   "indirect": 10
+  },
+  {
+   "file": "src/systems/etal.js",
+   "lines": 93,
+   "direct": [
+    "counters.test.js",
+    "quetes2011.test.js"
+   ],
+   "indirect": 87
+  },
+  {
+   "file": "src/systems/examine.js",
+   "lines": 45,
+   "direct": [
+    "examine.test.js"
+   ],
+   "indirect": 34
+  },
+  {
+   "file": "src/systems/farming.js",
+   "lines": 88,
+   "direct": [
+    "audio.test.js",
+    "champ.test.js",
+    "ergonomie.test.js",
+    "farming.test.js"
+   ],
+   "indirect": 49
+  },
+  {
+   "file": "src/systems/farms.js",
+   "lines": 36,
+   "direct": [
+    "acces.test.js",
+    "farms.test.js"
+   ],
+   "indirect": 33
+  },
+  {
+   "file": "src/systems/farmview.js",
+   "lines": 160,
+   "direct": [
+    "farmview.test.js",
+    "home.test.js",
+    "multi-maison.test.js"
+   ],
+   "indirect": 36
+  },
+  {
+   "file": "src/systems/fete.js",
+   "lines": 161,
+   "direct": [
+    "debut.test.js",
+    "fete.test.js",
+    "level.test.js",
+    "social.test.js"
+   ],
+   "indirect": 85
+  },
+  {
+   "file": "src/systems/fishing.js",
+   "lines": 90,
+   "direct": [
+    "fishing.test.js"
+   ],
+   "indirect": 33
+  },
+  {
+   "file": "src/systems/foret.js",
+   "lines": 110,
+   "direct": [
+    "debut.test.js",
+    "nature.test.js"
+   ],
+   "indirect": 33
+  },
+  {
+   "file": "src/systems/forge.js",
+   "lines": 60,
+   "direct": [
+    "forge.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/furniture.js",
+   "lines": 50,
+   "direct": [
+    "furniture.test.js"
+   ],
+   "indirect": 35
+  },
+  {
+   "file": "src/systems/gforet.js",
+   "lines": 114,
+   "direct": [
+    "gforet.test.js"
+   ],
+   "indirect": 37
+  },
+  {
+   "file": "src/systems/ghost.js",
+   "lines": 24,
+   "direct": [
+    "ghost.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/golgolas.js",
+   "lines": 84,
+   "direct": [
+    "golgolas.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/grange.js",
+   "lines": 52,
+   "direct": [
+    "debut.test.js"
+   ],
+   "indirect": 33
+  },
+  {
+   "file": "src/systems/home.js",
+   "lines": 95,
+   "direct": [
+    "home.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/horses.js",
+   "lines": 17,
+   "direct": [
+    "horses.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/igorvisit.js",
+   "lines": 26,
+   "direct": [
+    "igorvisit.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/intro.js",
+   "lines": 184,
+   "direct": [
+    "debut.test.js",
+    "farms.test.js",
+    "igorvisit.test.js",
+    "jouable.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/inventory.js",
+   "lines": 167,
+   "direct": [
+    "collection.test.js",
+    "combat-resources.test.js",
+    "cooking.test.js",
+    "economy.test.js",
+    "equip.test.js",
+    "golgolas.test.js",
+    "inventory.test.js",
+    "museum.test.js",
+    "netdrops.test.js",
+    "progression.test.js",
+    "social.test.js",
+    "stats.test.js"
+   ],
+   "indirect": 77
+  },
+  {
+   "file": "src/systems/jobs.js",
+   "lines": 15,
+   "direct": [
+    "debut.test.js",
+    "pots.test.js"
+   ],
+   "indirect": 87
+  },
+  {
+   "file": "src/systems/journal.js",
+   "lines": 34,
+   "direct": [],
+   "indirect": 4
+  },
+  {
+   "file": "src/systems/level.js",
+   "lines": 73,
+   "direct": [
+    "coach.test.js",
+    "combat-resources.test.js",
+    "craftquests.test.js",
+    "farms.test.js",
+    "level.test.js",
+    "zonetrees.test.js",
+    "zoo.test.js"
+   ],
+   "indirect": 83
+  },
+  {
+   "file": "src/systems/mail.js",
+   "lines": 100,
+   "direct": [
+    "alchemy.test.js",
+    "carriere.test.js",
+    "champ.test.js",
+    "forge.test.js",
+    "week1.test.js",
+    "wild.test.js",
+    "zonetrees.test.js"
+   ],
+   "indirect": 45
+  },
+  {
+   "file": "src/systems/mairie.js",
+   "lines": 65,
+   "direct": [
+    "mairie.test.js"
+   ],
+   "indirect": 47
+  },
+  {
+   "file": "src/systems/market.js",
+   "lines": 138,
+   "direct": [
+    "wild.test.js",
+    "world-animals-market.test.js"
+   ],
+   "indirect": 87
+  },
+  {
+   "file": "src/systems/mounds.js",
+   "lines": 78,
+   "direct": [
+    "mounds.test.js",
+    "multi-maison.test.js",
+    "outils.test.js",
+    "zonetrees.test.js"
+   ],
+   "indirect": 51
+  },
+  {
+   "file": "src/systems/movement.js",
+   "lines": 62,
+   "direct": [
+    "bodies.test.js",
+    "farms.test.js",
+    "farmview.test.js",
+    "jouable.test.js",
+    "nuit27.test.js",
+    "world-animals-market.test.js",
+    "world-multiplayer.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/museum.js",
+   "lines": 50,
+   "direct": [
+    "museum.test.js"
+   ],
+   "indirect": 55
+  },
+  {
+   "file": "src/systems/nature.js",
+   "lines": 184,
+   "direct": [
+    "carriere.test.js",
+    "debut.test.js",
+    "dedale.test.js",
+    "escalier.test.js",
+    "nature.test.js",
+    "outils.test.js"
+   ],
+   "indirect": 83
+  },
+  {
+   "file": "src/systems/netclock.js",
+   "lines": 37,
+   "direct": [
+    "netclock.test.js"
+   ],
+   "indirect": 46
+  },
+  {
+   "file": "src/systems/netdrops.js",
+   "lines": 50,
+   "direct": [
+    "netdrops.test.js"
+   ],
+   "indirect": 4
+  },
+  {
+   "file": "src/systems/npcwalk.js",
+   "lines": 79,
+   "direct": [
+    "counters.test.js",
+    "npcwalk.test.js",
+    "routines.test.js"
+   ],
+   "indirect": 86
+  },
+  {
+   "file": "src/systems/pages.js",
+   "lines": 24,
+   "direct": [
+    "pages.test.js"
+   ],
+   "indirect": 54
+  },
+  {
+   "file": "src/systems/parc.js",
+   "lines": 106,
+   "direct": [
+    "parc.test.js"
+   ],
+   "indirect": 33
+  },
+  {
+   "file": "src/systems/placement.js",
+   "lines": 33,
+   "direct": [],
+   "indirect": 89
+  },
+  {
+   "file": "src/systems/plage.js",
+   "lines": 33,
+   "direct": [
+    "plage.test.js"
+   ],
+   "indirect": 34
+  },
+  {
+   "file": "src/systems/player.js",
+   "lines": 72,
+   "direct": [
+    "clinic.test.js",
+    "combat-resources.test.js",
+    "cooking.test.js",
+    "economy.test.js",
+    "outils.test.js"
+   ],
+   "indirect": 84
+  },
+  {
+   "file": "src/systems/players.js",
+   "lines": 25,
+   "direct": [
+    "farms.test.js"
+   ],
+   "indirect": 3
+  },
+  {
+   "file": "src/systems/pots.js",
+   "lines": 77,
+   "direct": [
+    "debut.test.js",
+    "forge.test.js",
+    "pots.test.js",
+    "zonetrees.test.js"
+   ],
+   "indirect": 85
+  },
+  {
+   "file": "src/systems/prixCommun.js",
+   "lines": 18,
+   "direct": [
+    "prixCommun.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/quarry.js",
+   "lines": 26,
+   "direct": [],
+   "indirect": 89
+  },
+  {
+   "file": "src/systems/quests.js",
+   "lines": 217,
+   "direct": [
+    "carriere.test.js",
+    "champ.test.js",
+    "clinic.test.js",
+    "debut.test.js",
+    "escalier.test.js",
+    "fete.test.js",
+    "forge.test.js",
+    "ghost.test.js",
+    "golgolas.test.js",
+    "igorvisit.test.js",
+    "level.test.js",
+    "pages.test.js",
+    "quetes2011.test.js",
+    "rouky.test.js",
+    "social.test.js",
+    "tooltuto.test.js",
+    "veto.test.js",
+    "week1.test.js",
+    "wild.test.js"
+   ],
+   "indirect": 7
+  },
+  {
+   "file": "src/systems/raoul.js",
+   "lines": 48,
+   "direct": [
+    "raoul.test.js"
+   ],
+   "indirect": 34
+  },
+  {
+   "file": "src/systems/reach.js",
+   "lines": 47,
+   "direct": [
+    "acces.test.js",
+    "outils.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/registreCommun.js",
+   "lines": 34,
+   "direct": [
+    "registre-commun.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/repair.js",
+   "lines": 73,
+   "direct": [
+    "debut.test.js",
+    "farms.test.js",
+    "home.test.js"
+   ],
+   "indirect": 86
+  },
+  {
+   "file": "src/systems/resources.js",
+   "lines": 115,
+   "direct": [
+    "combat-resources.test.js",
+    "debut.test.js",
+    "ergonomie.test.js",
+    "level.test.js",
+    "progression.test.js"
+   ],
+   "indirect": 44
+  },
+  {
+   "file": "src/systems/resto.js",
+   "lines": 56,
+   "direct": [
+    "fete.test.js",
+    "quetes2011.test.js",
+    "social.test.js"
+   ],
+   "indirect": 86
+  },
+  {
+   "file": "src/systems/rouky.js",
+   "lines": 49,
+   "direct": [
+    "rouky.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/saloon.js",
+   "lines": 83,
+   "direct": [
+    "saloon.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/skills.js",
+   "lines": 58,
+   "direct": [
+    "debut.test.js",
+    "progression.test.js",
+    "world-animals-market.test.js"
+   ],
+   "indirect": 86
+  },
+  {
+   "file": "src/systems/social.js",
+   "lines": 359,
+   "direct": [
+    "cachette.test.js",
+    "carriere.test.js",
+    "clinic.test.js",
+    "counters.test.js",
+    "craftquests.test.js",
+    "debut.test.js",
+    "fete.test.js",
+    "rouky.test.js",
+    "routines.test.js",
+    "saloon.test.js",
+    "social.test.js",
+    "stats.test.js",
+    "week.test.js",
+    "world-animals-market.test.js"
+   ],
+   "indirect": 75
+  },
+  {
+   "file": "src/systems/stair.js",
+   "lines": 59,
+   "direct": [
+    "escalier.test.js",
+    "igorvisit.test.js"
+   ],
+   "indirect": 87
+  },
+  {
+   "file": "src/systems/stand.js",
+   "lines": 204,
+   "direct": [
+    "quetes2011.test.js",
+    "stand.test.js"
+   ],
+   "indirect": 45
+  },
+  {
+   "file": "src/systems/stats.js",
+   "lines": 38,
+   "direct": [
+    "stats.test.js",
+    "week1.test.js"
+   ],
+   "indirect": 89
+  },
+  {
+   "file": "src/systems/texts.js",
+   "lines": 131,
+   "direct": [
+    "nuit27.test.js",
+    "pages.test.js",
+    "registre-commun.test.js",
+    "social.test.js",
+    "texts.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/time.js",
+   "lines": 100,
+   "direct": [
+    "clinic.test.js",
+    "combat-resources.test.js",
+    "fete.test.js",
+    "netclock.test.js",
+    "stand.test.js",
+    "stats.test.js",
+    "time-weather.test.js",
+    "week.test.js"
+   ],
+   "indirect": 39
+  },
+  {
+   "file": "src/systems/tooltuto.js",
+   "lines": 19,
+   "direct": [
+    "tooltuto.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/trade.js",
+   "lines": 89,
+   "direct": [
+    "trade.test.js"
+   ],
+   "indirect": 8
+  },
+  {
+   "file": "src/systems/uidots.js",
+   "lines": 33,
+   "direct": [
+    "interface.test.js"
+   ],
+   "indirect": 0
+  },
+  {
+   "file": "src/systems/veto.js",
+   "lines": 43,
+   "direct": [
+    "veto.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/weather.js",
+   "lines": 34,
+   "direct": [
+    "time-weather.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/week1.js",
+   "lines": 71,
+   "direct": [
+    "week1.test.js"
+   ],
+   "indirect": 55
+  },
+  {
+   "file": "src/systems/wild.js",
+   "lines": 168,
+   "direct": [
+    "debut.test.js",
+    "wild.test.js"
+   ],
+   "indirect": 87
+  },
+  {
+   "file": "src/systems/wishes.js",
+   "lines": 24,
+   "direct": [
+    "texts.test.js",
+    "village.test.js"
+   ],
+   "indirect": 36
+  },
+  {
+   "file": "src/systems/zonetrees.js",
+   "lines": 38,
+   "direct": [
+    "zonetrees.test.js"
+   ],
+   "indirect": 88
+  },
+  {
+   "file": "src/systems/zoo.js",
+   "lines": 30,
+   "direct": [
+    "zoo.test.js"
+   ],
+   "indirect": 52
+  }
+ ],
+ "netHooks": [
+  "src/systems/actions.js",
+  "src/systems/bodies.js",
+  "src/systems/camp.js",
+  "src/systems/duel.js",
+  "src/systems/farmview.js",
+  "src/systems/intro.js",
+  "src/systems/inventory.js",
+  "src/systems/netclock.js",
+  "src/systems/netdrops.js",
+  "src/systems/players.js",
+  "src/systems/time.js",
+  "src/systems/trade.js"
+ ]
+}
