@@ -12,7 +12,7 @@ if (!isMainThread) {
     let r, err = null;
     try { r = playGame({ days: job.days, seed: job.seed, profil: job.profil }); } catch (e) { err = String(e && e.stack || e).split('\n').slice(0, 3).join(' ← '); }
     parentPort.postMessage(err ? { ...job, err } : {
-      ...job, crashes: r.crashes.length, crash1: r.crashes[0] || null,
+      ...job, crashes: r.crashes.length, crash1: r.crashes[0] || null, econ: r.econ, fights: r.fights, animals: (r.S.animals || []).length, coop: !!(r.S.built && r.S.built.coop), museum: (r.S.museum && r.S.museum.given.length) || 0, monsters: (r.S.stats && r.S.stats.monsters) || 0,
       days: r.log.map(l => ({ d: l.day, lvl: l.lvl, money: l.money, earned: l.earned, spent: l.spent, outAt: l.outAt, eatE: l.eatE || 0, food: l.food || 0, news: l.news, act: l.actMin })),
       steps: r.qDone, final: { money: r.S.money, xp: r.S.pxp || 0, wood: r.inv('wood'), stone: r.inv('stone') },
     });
@@ -66,6 +66,16 @@ for (const p of PROFILS) {
   L.push(`| ${p} | ${hh(med(out1))} (épuisée ${Math.round(100 * out1.filter(x => x != null).length / Math.max(1, out1.length))} % des jours) | ${fmt3(R.map(r => Math.round(r.days.reduce((a, d) => a + d.eatE, 0) / r.days.length)))} ⚡ | ${fmt3(R.map(r => med(r.days.map(d => d.food))))} | ${fmt3(e1)} $ | ${fmt3(e2)} $ | ${fmt3(R.map(r => (r.days.find(d => d.d >= 30) || {}).money))} $ | ${fmt3(R.map(r => r.final.money))} $ |`);
 }
 
+L.push('', '## Combats, animaux, musée (au jour ' + DAYS + ')', '', '| Profil | Combats | Gagnés | Perdus | Fuites | Ennemis par combat | Monstres battus | Poulailler bâti | Poules | Objets donnés au musée |', '|---|---|---|---|---|---|---|---|---|---|');
+for (const p of PROFILS) { const R = by[p], F = R.flatMap(r => r.fights || []), n = h => F.filter(f => f.how === h).length;
+  L.push(`| ${p} | ${F.length} | ${n('win')} | ${n('lose')} | ${n('fled')} | ${F.length ? (F.reduce((a, f) => a + f.foes, 0) / F.length).toFixed(1) : '—'} | ${fmt3(R.map(r => r.monsters))} | ${Math.round(100 * R.filter(r => r.coop).length / Math.max(1, R.length))} % | ${fmt3(R.map(r => r.animals))} | ${fmt3(R.map(r => r.museum))} |`); }
+L.push('', '## Économie : rentabilité de chaque activité (profil moyen, sur ' + DAYS + ' jours, médiane des parties)', '', 'Gain = argent encaissé + valeur des objets obtenus (au prix du jeu). Les ventes de l\'étal sont payées la nuit (ligne « nuit »).', '', '| Activité | Gain / jour | dont argent | Énergie / jour | $ par ⚡ | $ par heure de jeu |', '|---|---|---|---|---|---|');
+{ const R = by.moyen || by[PROFILS[0]], names = [...new Set(R.flatMap(r => Object.keys(r.econ || {})))], rows = [];
+  for (const nm of names) { const E = R.map(r => (r.econ || {})[nm] || { money: 0, value: 0, energy: 0, min: 0 }), d = R[0] ? R[0].days.length : DAYS;
+    const gain = med(E.map(e => (e.money + (e.value || 0)) / d)), money = med(E.map(e => e.money / d)), en = med(E.map(e => e.energy / d)), mins = med(E.map(e => e.min));
+    const gainT = med(E.map(e => e.money + (e.value || 0))), enT = med(E.map(e => e.energy));
+    if (Math.abs(gain) < 0.5 && en < 0.5) continue; rows.push([nm, gain, money, en, enT > 1 ? gainT / enT : null, mins > 30 ? gainT / (mins / 60) : null]); }
+  for (const [nm, gain, money, en, pe, ph] of rows.sort((a, b) => b[1] - a[1])) L.push(`| ${nm} | ${Math.round(gain)} $ | ${Math.round(money)} $ | ${Math.round(en)} ⚡ | ${pe == null ? '—' : pe.toFixed(1)} | ${ph == null ? '—' : Math.round(ph)} |`); }
 L.push('', '## Temps passé par activité (minutes de jeu par jour, médiane)', '');
 const acts = [...new Set(res.flatMap(r => (r.days || []).flatMap(d => Object.keys(d.act))))];
 L.push('| Activité | ' + PROFILS.join(' | ') + ' |', '|---|' + '---|'.repeat(PROFILS.length));

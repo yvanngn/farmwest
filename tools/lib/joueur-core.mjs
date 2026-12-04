@@ -51,6 +51,32 @@ import { PATTERNS } from '../../src/data/patterns.js';
 import { lacks } from '../../src/systems/skills.js';
 import { NEED } from '../../src/data/tools.js';
 import { SCENES } from '../../src/world/scenes.js';
+import { jojoTalk, updateWild, caveDoor } from '../../src/systems/wild.js';
+import { startBattle, tickBattle, heroAct, closeBattle } from '../../src/systems/battle.js';
+import { coopTalk, coopDeposit, coopSite, COOP_NEED } from '../../src/systems/coopjob.js';
+import { buyAnimal, canBuyAnimal } from '../../src/systems/economy.js';
+import { feedAll, interactAnimal } from '../../src/systems/animals.js';
+import { giveRelics } from '../../src/systems/museum.js';
+import { RELICS } from '../../src/data/relics.js';
+import { forge as forgeItem } from '../../src/systems/forge.js';
+import { NATURE } from '../../src/data/nature.js';
+import { MOBS } from '../../src/data/wild.js';
+import { BERRY_PICK } from '../../src/data/recipes.js';
+import { LEVELS } from '../../src/systems/level.js';
+
+// 04/12 (lot E3) : réglages d'ESSAI, appliqués en mémoire le temps d'une partie puis annulés (rien n'est écrit dans le jeu).
+//  maxE : énergie max ; slots : cases du sac ; food : × énergie rendue par les plats ; berry : [min, max] baies par buisson ;
+//  quarry : cailloux qui repoussent par jour à la carrière ; mobs : × points de vie et attaque des monstres ; levels : × XP demandée (niveaux 6 à 10)
+export function applyReglages(R = {}) {
+  const undo = [];
+  const set = (o, k, v) => { const old = o[k]; undo.push(() => { o[k] = old; }); o[k] = v; };
+  if (R.food) for (const it of Object.values(ITEMS)) if (it.eat && it.eat.e >= 20) set(it.eat, 'e', Math.round(it.eat.e * R.food));
+  if (R.berry) { set(BERRY_PICK, 0, R.berry[0]); set(BERRY_PICK, 1, R.berry[1]); }
+  if (R.quarry) for (const k of ['carriere', 'carriere_haut']) if (NATURE[k]) set(NATURE[k], 'rocksDay', R.quarry);
+  if (R.mobs) for (const m of Object.values(MOBS)) { set(m, 'hp', Math.round(m.hp * R.mobs)); if (m.atk) set(m, 'atk', Math.round(m.atk * R.mobs)); }
+  if (R.levels) for (let i = 6; i < LEVELS.length; i++) set(LEVELS, i, Math.round(LEVELS[i] * R.levels));
+  return () => { while (undo.length) undo.pop()(); };
+}
 import { pickFlower } from '../../src/systems/nature.js';
 import { ensureShrooms, pickShroom } from '../../src/systems/foret.js';
 import { POT_RECIPES } from '../../src/data/patterns.js';
@@ -70,7 +96,11 @@ export const PROFILS = {
   decouvreur: { food: 3, stopE: 0.2, bed: 22 * 60, eat: true, quests: false, realPerDay: 4, label: 'Découvreur (ignore les quêtes)' },
 };
 
-export function playGame({ days: DAYS = 21, seed: SEED = 1, profil = 'moyen' } = {}) {
+export function playGame({ days: DAYS = 21, seed: SEED = 1, profil = 'moyen', reglages = null } = {}) {
+  const undoReglages = applyReglages(reglages || {});
+  try { return playGame0({ DAYS, SEED, profil, reglages: reglages || {} }); } finally { undoReglages(); }
+}
+function playGame0({ DAYS, SEED, profil, reglages }) {
   const P = PROFILS[profil] || PROFILS.moyen;
 let seed = SEED; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 const clock = { t: 1e12 };
@@ -78,6 +108,8 @@ const clock = { t: 1e12 };
 // ── Partie neuve, juste après l'intro (comme « Passer l'intro ») ──
 const S = defaultState(); S.name = 'Robot'; S.treeSeed = SEED * 7919; S.objs = genObjects(S.treeSeed);
 Object.assign(S, { scene: 'farm', x: 16.5, y: 30, intro: { met: true, myst: 'done', arrived: true, step: 'done' } });
+if (reglages.maxE) { S.maxE = reglages.maxE; S.energy = reglages.maxE; }
+if (reglages.slots) S.invSlots = reglages.slots;
 const g = createGame({ state: S, rnd, now: () => clock.t });
 for (const id in NPCS) registerNPC(g, NPCS[id]);
 seedQuestXp(g.S, QUESTS);
@@ -109,13 +141,15 @@ function collect() {   // ramasser ce qui est tombé dans la zone
 }
 const need = id => { if (isRepaired(g.S, id)) return { wood: 0, stone: 0 }; const n = needOf(g.S, id) || {}, r = repairState(g.S, id); return { wood: Math.max(0, (n.wood || 0) - (r.wood || 0)), stone: Math.max(0, (n.stone || 0) - (r.stone || 0)) }; };
 const inv = id => g.S.inv[id] || 0;
+const invValue = () => Object.entries(g.S.inv).reduce((a, [id, n]) => a + (ITEMS[id] && ITEMS[id].p && Number.isFinite(n) ? ITEMS[id].p * n : 0), 0);   // valeur du sac au prix du jeu (lot E4)
 const foodStock = () => Object.keys(g.S.inv).reduce((a, id) => a + (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20 ? g.S.inv[id] || 0 : 0), 0);   // plats qui rendent vraiment de l'énergie
 const canCook = id => { const r = POT_RECIPES[id]; return r && safe('', () => recipeOpen(g.S, r)) && Object.entries(r.in).every(([k, n]) => inv(k) >= n); };
 const nextRecipe = fresh => Object.keys(POT_RECIPES).filter(id => canCook(id) && (!fresh || !(g.S.recipes || []).includes(id))).sort((a, b) => ((ITEMS[b] && ITEMS[b].eat && ITEMS[b].eat.e) || 0) - ((ITEMS[a] && ITEMS[a].eat && ITEMS[a].eat.e) || 0))[0];
 const potToMake = () => (g.S.recipes || []).includes('chaudron') && !(g.S.pots || []).length && !inv('chaudron');
-const wantWood = () => need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5;
+const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5;
 const fourToBuild = () => !!(g.S.mail && g.S.mail.forgeRead) && !(g.S.forge && g.S.forge.four);
-const wantStone = () => need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + 5;
+const coopLeft = k => isRepaired(g.S, 'grange') && g.S.coopJob && !g.S.coopJob.done ? Math.max(0, COOP_NEED[k] - (g.S.coopJob[k] || 0)) : 0;
+const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + 5;
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 const STRATS = [
@@ -169,6 +203,26 @@ const STRATS = [
     for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) if (BREAK_TOOL[tileAt('grange', x, y)]) { at(x, y); safe('grange', () => grangeAction(g, x, y)); }
     for (const p of PICKUPS) { at(p.x, p.y); safe('prendre un outil', () => grangeAction(g, p.x, p.y)); pass(); }
     go('farm'); } },
+  { n: 'Jojo (épée)', serves: ['monstres.lettre', 'monstres.jojo'], want: () => g.S.mail && g.S.mail.monstresRead && !g.S.wildOpen && g.jojoDay !== day(), run: () => {
+    g.jojoDay = day(); go('town'); safe('Jojo', () => jojoTalk(g, g.npcs.jojo)); pass(); go('farm'); } },
+  { n: 'caverne (combats)', serves: ['monstres.caverne'], want: () => g.S.wildOpen && (g.S.tools || {}).sword && g.caveDay !== day() && g.S.hp > 0.6 * (g.S.maxHp || 100) && !tired() && foodStock() >= 2 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {   // comme un joueur : avec de quoi manger, et pas le lendemain d'une défaite
+    g.caveDay = day(); go('wild'); safe('caverne', () => updateWild(g, 0.1)); let won = 0;
+    for (let fight = 0; fight < 4 && g.S.hp > 0.4 * (g.S.maxHp || 100) && !tired(); fight++) {
+      let e = (g.enemies || []).find(e => e.hp > 0);
+      for (let room = 0; !e && room < 6; room++) { safe('salle suivante', () => caveDoor(g, 'next')); safe('caverne', () => updateWild(g, 0.1)); pass(500); e = (g.enemies || []).find(e => e.hp > 0); }   // les monstres ne sont que dans certaines salles
+      if (!e) break;
+      safe('combat', () => startBattle(g, e, (g.enemies || []).filter(o => o !== e && o.hp > 0 && Math.hypot(o.x - e.x, o.y - e.y) < 4)));
+      for (let t = 0; t < 2000 && g.battle && !g.battle.over; t++) {   // tour par tour : on attend sa jauge, puis on agit
+        clock.t += 100; safe('combat', () => tickBattle(g, 0.1));
+        const B = g.battle; if (!B || !B.turn) continue;
+        const hp = g.S.hp / (g.S.maxHp || 100), food = Object.keys(g.S.inv).find(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && (ITEMS[id].eat.h || ITEMS[id].eat.e >= 20));
+        const a = hp < 0.35 && food ? { act: 'item', item: food } : hp < 0.2 ? { act: 'flee' } : { act: 'attack', target: 0 };
+        if (!safe('agir', () => heroAct(g, a))) safe('agir', () => heroAct(g, { act: 'attack', target: 0 }));
+      }
+      const how = g.battle && g.battle.over, foes = g.battle ? g.battle.foes.length : 0; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes, hp: Math.round(g.S.hp) }); if (how === 'win') won++; if (how === 'lose') { g.lostDay = day(); break; }
+      safe('caverne', () => updateWild(g, 0.1)); pass(1000);
+    }
+    collect(); go('farm'); if (!won) return 'aucun combat gagné'; } },
   { n: 'demande du panneau', serves: ['semaine3.g0'], want: () => { const q = safe('', () => dailyQuest(g)); return q && !q.done && inv(q.item) >= q.qty; }, run: () => {
     go('place'); safe('remettre la demande', () => deliverDaily(g)); pass(); go('farm'); } },
   { n: 'cadeau', serves: ['semaine5.g0'], want: () => !g.giftDay || g.giftDay !== day(), run: () => {
@@ -210,7 +264,7 @@ const STRATS = [
     go('farm'); if (!n) return 'rien à acheter'; } },
   { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
     g.roomDay = day();   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
-    const keepN = id => ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
+    const keepN = id => RELICS[id] ? Infinity : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
     go('town');
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - k; } if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     go('place'); for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && ITEMS[id].p) safe('étal', () => listItem(g, id, g.S.inv[id] - k, 1)); }
@@ -245,6 +299,18 @@ const STRATS = [
     g.golgoDay = day(); go('farm'); safe('lettre de Golgolas', () => readLetter(g)); go('golgolas'); g.S.sel = 'pick';
     for (let i = 0; i < 150 && !tired(); i++) { const r = safe('météorite', () => hitMeteor(g)); if (r === 'done' || r === 'nopick' || r === 'tired') break; pass(); }
     safe('dons au centre', () => contributeCenter(g)); collect(); go('farm'); } },
+  { n: 'poulailler', serves: ['poulailler.bois', 'poulailler.pierre', 'poulailler.poule'], want: () => isRepaired(g.S, 'grange') && !(g.S.built && g.S.built.coop) && (!g.S.coopJob || inv('wood') > wantWood() + 20 || inv('stone') > wantStone() + 10) && g.coopDay !== day(), run: () => {
+    g.coopDay = day(); go('farm'); if (!g.S.coopJob) safe('Harry', () => coopTalk(g, g.npcs.harry));
+    const c = coopSite(), keepW = wantWood() - coopLeft('wood'), keepS = wantStone() - coopLeft('stone'), hw = Math.min(inv('wood'), keepW), hs = Math.min(inv('stone'), keepS);   // on garde ce qu'il faut ailleurs
+    g.S.inv.wood = inv('wood') - hw; g.S.inv.stone = inv('stone') - hs; g.S.x = c.x0 + .5; g.S.y = c.y1 + .5;
+    try { safe('chantier du poulailler', () => coopDeposit(g, c.x0, c.y0)); } finally { g.S.inv.wood = inv('wood') + hw; g.S.inv.stone = inv('stone') + hs; } pass(); } },
+  { n: 'animaux', serves: ['poulailler.poule'], want: () => g.S.built && g.S.built.coop && g.animalDay !== day(), run: () => {
+    g.animalDay = day(); if ((g.S.animals || []).length < 4 && g.S.money > 400 && safe('', () => canBuyAnimal(g.S, 'chicken').ok)) { go('town'); safe('acheter une poule', () => buyAnimal(g, 'chicken')); }
+    go('farm'); safe('nourrir', () => feedAll(g)); for (const a of g.S.animals || []) { safe('s’occuper', () => interactAnimal(g, a)); pass(200); } } },
+  { n: 'musée', serves: [], want: () => g.museumDay == null || day() - g.museumDay >= 7, run: () => {
+    g.museumDay = day(); go('musee_int'); safe('musée', () => giveRelics(g)); pass(); go('farm'); } },
+  { n: 'forger', serves: ['forge.forger'], want: () => g.S.forge && g.S.forge.four && (g.S.recipes || []).includes('pantalon_force') && !inv('pantalon_force') && g.forgeItemDay !== day(), run: () => {
+    g.forgeItemDay = day(); go('shop_forge'); safe('forger', () => forgeItem(g, 'pantalon_force')); pass(); go('farm'); } },
   { n: 'explorer', serves: [], want: () => !P.quests && g.exploreDay !== day(), run: () => {
     g.exploreDay = day(); for (const z of ['place', 'town', 'rondpoint', 'quartier', 'ranch', 'plage', 'port', 'gare', 'carriere', 'foret']) { go(z); pass(2000); } go('farm'); } },
   { n: 'cueillette', serves: ['semaine6.g1', 'cuisine.cuire'], want: () => (g.S.tools || {}).knife && g.pickDay !== day(), run: () => {   // (cueillir ne coûte pas d'énergie : on le fait même fatigué)
@@ -269,7 +335,7 @@ const STRATS = [
   const QUEST_ONLY = new Set(['fête du Maire', 'four de Remy', 'demande du panneau', 'cadeau', 'chaudron', 'reprendre au chaudron', 'réparer cabane et grange', 'outils de la grange']);
   if (!P.quests) for (const s of STRATS) if (QUEST_ONLY.has(s.n)) s.want = () => false;
   // ── Une journée : on fait ce qui reste à faire jusqu'à la fatigue ou au soir, puis on dort ──
-const log = [], qDone = {};
+const log = [], qDone = {}, econ = {};
 const snapQuests = () => { for (const id of Object.keys(QUESTS)) { if (!questVisible(g.S, id)) continue; const { done } = questProgress(g.S, id); QUESTS[id].steps.forEach((s, i) => { const k = id + '.' + s.id; if (done[i] && !qDone[k]) qDone[k] = day(); }); } };
 // relevés : nouveautés du jour (outils, recettes, zones, objets, étapes de quêtes), argent, énergie, niveau, temps par activité
 const seenSet = () => new Set([...Object.keys(g.S.tools || {}).map(k => 'outil:' + k), ...(g.S.recipes || []).map(k => 'recette:' + k), ...[...visited].map(k => 'zone:' + k), ...Object.keys(g.S.seen || {}).map(k => 'objet:' + k), ...Object.keys(g.S.fishLog || {}).map(k => 'poisson:' + k)]);
@@ -285,7 +351,8 @@ for (let d = 0; d < DAYS; d++) {
     const order = inv('stone') / Math.max(1, wantStone()) <= inv('wood') / Math.max(1, wantWood()) ? [...STRATS].sort((a, b) => (b.n.startsWith('pierres') ? 1 : 0) - (a.n.startsWith('pierres') ? 1 : 0)) : STRATS;   // bois ou pierres d'abord ? celle dont il manque le plus (pierres si égalité)
     const s = order.find(s => (stuck[s.n] || 0) < 2 && safe('choix ' + s.n, () => s.want()));
     if (!s) break;
-    const k0 = key(), t0 = g.S.minute, st0 = inv('stone'), w0 = inv('wood'), r = safe(s.n, () => s.run());
+    const k0 = key(), t0 = g.S.minute, st0 = inv('stone'), w0 = inv('wood'), m0r = g.S.money, e0r = g.S.energy, v0r = invValue(), r = safe(s.n, () => s.run());
+    { const E = (econ[s.n] ||= { money: 0, energy: 0, min: 0 }); E.money += g.S.money - m0r; E.value = (E.value || 0) + invValue() - v0r; E.energy += Math.max(0, e0r - g.S.energy); E.min += Math.max(0, g.S.minute - t0); }   // (lot E4 : rentabilité de chaque activité)
     if (process.env.FLUX) { (g.flux ||= {})[s.n] ||= { stone: 0, wood: 0 }; g.flux[s.n].stone += inv('stone') - st0; g.flux[s.n].wood += inv('wood') - w0; }
     actMin[s.n] = (actMin[s.n] || 0) + Math.max(0, g.S.minute - t0);
     if (outAt == null && tired()) outAt = g.S.minute;
@@ -297,9 +364,10 @@ for (let d = 0; d < DAYS; d++) {
   // le soir : si la fête du Maire n'a pas encore eu lieu, on attend 18 h au lieu de se coucher (sinon jamais de fête)
   if (!(g.S.quests && g.S.quests.fete && g.S.quests.fete.done)) { go('farm'); for (let i = 0; i < 200 && g.S.minute < FETE_FROM; i++) pass(30_000); }
   if (feteDue(g.S)) STRATS.find(s => s.n === 'fête du Maire').run();
-  go('farm'); const before = day();
+  go('farm'); const before = day(), mNight = g.S.money;
   safe('dormir', () => g.S.tent ? sleepTent(g) : T.sleep(g));
   if (day() === before) { g.S.minute = CFG.BED_LIMIT - 1; for (let i = 0; i < 20 && day() === before; i++) pass(60_000); }   // pas pu dormir : la nuit tombe d'elle-même
+  (econ['nuit (étal, coursier)'] ||= { money: 0, energy: 0, min: 0 }).money += g.S.money - mNight;
   snapQuests();
   const now = seenSet(), news = [...now].filter(k => !known.has(k)), steps = Object.entries(qDone).filter(([, d]) => d === today).map(([k]) => 'quête:' + k); known = now;
   const st1 = statsOf(g.S);
@@ -314,5 +382,5 @@ if (process.env.DEBUG) { console.log('baies', inv('berries'), 'mûres', inv('mur
   for (const s of STRATS) console.log(s.n, safe('', () => s.want())); }
 
   if (process.env.FLUX) console.log(JSON.stringify(g.flux));
-  return { g, S: g.S, toasts, crashes, log, qDone, STRATS, day, inv, profil, P };
+  return { econ, fights: g.fights || [], g, S: g.S, toasts, crashes, log, qDone, STRATS, day, inv, profil, P };
 }

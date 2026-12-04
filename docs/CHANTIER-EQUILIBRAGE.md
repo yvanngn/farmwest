@@ -48,6 +48,14 @@ s'il n'apporte plus rien (❓ à trancher en fin de chantier).
   - *goulets de matériaux* : pierre (déjà vu : carrière vidée, 12 cailloux par jour), bois, minerais, composants ;
   - *murs* : une étape qui prend plus de X fois la médiane des étapes voisines.
 
+## ✅ Bilan du 04/12 (lots E1 à E5 faits)
+- E1 : robot complet (sauf dédale, zoo, poulailler non atteints) : caverne et combats, Jojo, poulailler, poules, musée, forge, cueillette, cuisine.
+- E2 : `tools/simu-massive.mjs` (combats, animaux, musée, économie par activité).
+- E3 : `tools/reglages.mjs` → `docs/PROPOSITIONS-REGLAGES.md` (8 scénarios, réglages d'essai en mémoire) ; constats et propositions : **`docs/RAPPORT-EQUILIBRAGE.md`**.
+- E4 : économie par activité ($ par ⚡, $ par heure) ; multi : économies indépendantes (sauf échanges et marché).
+- E5 : `docs/PARCOURS.md` refait en entier.
+- ❓ **À décider par l'utilisateur** : propositions A à H du rapport (énergie, nourriture, carrière, sac, monstres, XP, panneau, marchands) et pistes de contenu pour le 2e-4e mois (zoo au niveau 12 inaccessible).
+
 ## Lot E3 — Courbe de progression
 - [ ] **Jour 1 → 30** (premier mois) et **jour 30 → 120** (une année) : frise « quand débloque-t-on quoi » (zones, outils, recettes, bâtiments, quêtes, niveaux 1-10, compétences, réputation de l'étal), par profil, avec la dispersion.
 - [ ] Comparaison au rythme visé : ❓ **l'utilisateur donne ses repères** (ex. niveau 5 vers le jour X, ferme « installée » vers le jour Y, une nouveauté au moins tous les N jours).

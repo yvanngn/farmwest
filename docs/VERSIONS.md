@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.28** — 2026-12-04 14:36 — Garde-fou du sac (quantité invalide), outils d'équilibrage
 - **0.6.27** — 2026-12-04 14:02 — Objets laissés au sol nettoyés la nuit (outils gardés)
 - **0.6.26** — 2026-12-04 12:49 — Messages modifiables dans l'éditeur, planches des personnages plus légères
 - **0.6.25** — 2026-12-04 11:03 — Chantier qualité : sauvegardes plus solides, objets d'un autre joueur ramassables, forêt plus légère

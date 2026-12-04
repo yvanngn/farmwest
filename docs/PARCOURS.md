@@ -1,101 +1,65 @@
-# Parcours du début de Farmwest
+# Parcours du joueur dans Farmwest
 
-Ce qu'on peut faire, ce qu'on doit faire et combien de temps ça prend, de l'arrivée en train à la grange réparée.
+Ce qu'on peut faire, ce qu'on doit faire et combien de temps ça prend, de l'arrivée en train à la fin de la première année.
 **But : que le joueur ait toujours quelque chose à faire, sans trop de choses en même temps.**
-À jour au **23/11/2026 (v0.1.133)**, d'après le code. On le met à jour avec le skill `parcours-debut`.
+À jour au **04/12/2026 (v0.6.27)**, refait en entier d'après le code et les simulations du robot joueur (vrais systèmes du jeu :
+`tools/joueur.mjs`, `tools/simu-massive.mjs`). Les jours indiqués sont des **médianes** sur 25 parties du profil *moyen* (1 h de jeu
+par jour réel) ; détail et dispersion : `docs/EQUILIBRAGE-MASSIF.md` ; constats et propositions : `docs/RAPPORT-EQUILIBRAGE.md`.
+Pour le remettre à jour : relancer `node tools/simu-massive.mjs 25 120` et reporter les jours de la frise.
 
 ## Les repères de temps
-- **Une journée** (6 h → 1 h du matin) dure environ **15 min réelles** (1 min de jeu = 0,78 s).
-- **L'énergie** : 100. La tente rend 100 % par nuit. Pas couché à 1 h → clinique (−10 % d'argent).
-- **Un coup** de hache ou de pioche coûte **0,65 ⚡**. Un arbre : 8 coups, 3 à 5 bois. Un caillou : 6 coups, 1 pierre. Un gros caillou : 9 coups, 2 pierres.
-  → 100 ⚡ ≈ 154 coups ≈ **19 arbres (≈ 75 bois)** ou **≈ 26 pierres**. En moyenne : **1 bois ≈ 1,3 ⚡**, **1 pierre ≈ 3,9 ⚡**.
-- **Un coup de marteau** (réparations) pose 1 bois et 1 pierre et coûte **0,2 ⚡** : un tout petit peu.
-- **L'argent de l'étal** arrive **la nuit** (coursier de nuit), pas tout de suite.
+- **Une journée** (6 h → 1 h du matin) ≈ **15 min réelles** (1 min de jeu = 0,78 s). Un mois (une saison) = 30 jours ; une année = 120 jours.
+- **Joueur tranquille** : 30 min par jour réel ≈ 2 journées de jeu. **Moyen** : 1 h ≈ 4 journées. **Acharné** : 2 h ≈ 8 journées.
+- **L'énergie** : 100. La nuit (lit ou tente) la rend en entier. Pas couché à 1 h → clinique (−10 % d'argent).
+- **Un coup** de hache ou de pioche coûte **0,65 ⚡** (0,4 dès le fer). Un arbre : 8 coups ; un caillou : 6 coups (gros : 9, rocher : 14).
+- **En pratique, l'énergie est épuisée vers 9 h du matin** (≈ 3 h de jeu actif) : le reste de la journée sert à cueillir, cuisiner, manger, pêcher, parler, vendre.
+- **Un coup de marteau** (réparations) coûte 0,2 ⚡ ; cueillir (couteau), parler, vendre et cuisiner ne coûtent rien.
+- **L'argent de l'étal** arrive la nuit (coursier). **Les objets laissés au sol disparaissent la nuit** (sauf les outils).
 
-## La cuisine : le coefficient de récupération d'énergie
-Dès le **jour 2**, Remy (rencontré à la fête) donne le plan du **chaudron** : 10 pierres + 5 bois (≈ 45 ⚡, une seule fois).
-On cueille les **baies** (11 buissons) et les **mûres** (5 ronces), 2 à 4 fruits chacun, qui repoussent en 2 jours ; on les fait cuire au chaudron.
+## Semaine 1 : la semaine du Maire (un guide, pas une obligation)
+Une lettre du Maire chaque matin dans la boîte aux lettres, avec 1 à 3 objectifs et une récompense. Le joueur moyen la finit **vers le jour 7 à 10** (la pierre freine les réparations).
 
-| Plat | Ingrédients | Énergie | Temps (cueillette + cuisson) |
-|---|---|---|---|
-| Confiture de baies | 4 baies | **+45 ⚡** | ≈ 1 min |
-| Confiture de mûres | 3 mûres | **+45 ⚡** | ≈ 1 min |
-| (baies crues, pour comparer) | 1 baie | +1 ⚡ | — |
+| Jour | Ce qui se passe (jour médian de la 1re fois) |
+|---|---|
+| 1 | Arrivée devant la ferme ; **tente** ; **pioche** (contre la grange) et **hache** (dans le grand arbre) ; carrière, centre-ville, place, ranch ; bois et pierres. |
+| 2 | **Igor apporte le marteau** (jour 1 ou 2) ; **fête du Maire** au ranch le soir (on y rencontre les habitants) ; **couteau** (Remy, four réparé : 30 pierres + 15 bois) ; plan du **chaudron** ; fleurs. |
+| 3 | **Chaudron** fabriqué (10 pierres + 5 bois) et posé ; 1re **demande du panneau**. |
+| 4 | **Cabane retapée** (40 bois + 15 pierres au marteau) ; 1re **confiture** ; 1er objet à l'**étal** ; établi. |
+| 5 | Niveau 4 ; **courrier des graines** (niveau 3) ; 1er cadeau à un habitant. |
+| 6 | **Plage** et **Rouky** (lettre au niveau 4) ; champignons. |
+| 7 | **Grange rafistolée** (100 bois + 60 pierres) → **faucille** et **pelle** ; lettres de **Golgolas** et du **gros rocher** (niveau 5). |
 
-Par jour, les buissons donnent en moyenne ≈ 16 baies et 7 mûres, soit **6 confitures au plus (≈ +270 ⚡)**.
+## Jours 8 à 30 : le premier mois
+- **Jour 8** : lettre du shérif (niveau 5) → **épée** chez Jojo → **caverne** (combats au tour par tour). Le joueur perd souvent (voir le rapport) : y aller bien nourri.
+- **Jour 8** : **champ** (bêcher à la pelle, semer, récolter à la faucille le lendemain) ; c'est l'activité la plus rentable par énergie.
+- **Jour 9** : zone de **Golgolas** (météorite de 5 000 coups de pioche, puis 500 bois, 500 pierres, 200 champignons).
+- **Jour 13** : 1re récolte de blé ; **jour 14** : **canne à pêche** (os trouvé dans un petit tas, donné à Rox) → pêche.
+- Chaque jour : demande du panneau (la meilleure source d'argent), cueillette, cuisine, tas à creuser, carrière, bois.
+- **Niveaux** (moyen) : 5 au jour 7, 6 au jour 14.
 
-**Coefficient de récupération** = énergie utilisable dans la journée ÷ 100 (la tente seule).
-| Joueur | Ce qu'il fait | Coefficient | Énergie par jour |
-|---|---|---|---|
-| Sans cuisine | dort, c'est tout | **× 1** | 100 ⚡ |
-| **Lambda** | 1 confiture par jour, avec ce qu'il ramasse en passant | **× 1,45** | 145 ⚡ |
-| Appliqué | 3 confitures, 3-4 min de cueillette | **× 2,35** | 235 ⚡ |
-| Maximum | toutes les baies et mûres, ≈ 6 min | **× 3,7** | 370 ⚡ |
-Repère simple : **1 minute de cueillette et de cuisine ≈ +45 ⚡, soit presque une demi-journée d'énergie.**
+## Jours 31 à 120 : le reste de l'année
+- **Jour 33** (niveau 7) : lettre d'**Igor** → **forge** (gros four : 60 pierres + 30 bois ; patron du pantalon de forgeron : 150 $ ; tissu des monstres).
+- Niveau 8 (jour 57) : le **musée** accepte les objets trouvés dans les tas.
+- Niveau 9 (jour 89) ; niveau 10 rarement avant le jour 120 (12 % des parties).
+- **Peu de nouveautés** dans cette période (≈ 10 à 20 en 90 jours) : c'est le creux relevé par le rapport d'équilibrage.
+- Non atteints par le joueur moyen en 120 jours : **poulailler** et animaux (300 bois + 200 pierres), **dédale profond** (énorme rocher de 10 000 coups), **zoo** (niveau 12, au-delà du plafond actuel de 10).
 
-## Le premier jour, dans l'ordre (on prend ses marques)
-| Moment | Ce qui se passe | Temps moyen |
-|---|---|---|
-| Intro | train, Myst sur le quai, diligence (légende, centre-ville, place et étal) ; Myst annonce la fête du Maire | 3-4 min (accélérable, passable) |
-| 6 h | Premiers pas : tente, pioche (contre la grange), hache (grand arbre) | 3-5 min |
-| Matinée | couper du bois, casser des pierres (carrière au nord) ; les habitants parlent de la fête | toute l'énergie |
-| En passant par la place | **scène de l'étal** : Suzie vend à Hailey, explique, donne un bois | 1-2 min |
-| 18 h | **invitation du Maire** : on ne peut aller que vers le ranch (et pas dormir) | 2 min de marche |
-| Le soir | **fête d'accueil** au ranch, temps en pause : 13 habitants, buffet, concert, chifoumi ; Remy propose d'apprendre à cuisiner | 5-10 min |
-| Minuit | si on n'y est pas allé, le Maire vient nous chercher | — |
-| Après la fête | retour à la tente, dormir ; 22 h : 1er hululement (Ghostbuster apparaît) si on veut | — |
+## L'énergie et la nourriture
+- Énergie : 100 par jour, épuisée vers 9 h en jouant (≈ 150 coups d'outil).
+- Nourriture : confiture de baies (4 baies) ou de mûres (3 mûres) = **+45 ⚡** ; 11 buissons et 5 ronces (2 à 4 fruits, repoussent en 2 jours).
+- En pratique, **5 à 12 ⚡ regagnés par jour** en mangeant : la nourriture rallonge peu la journée.
 
-## Le jour 2 : la cuisine
-| Ce qu'on fait | Énergie | Temps |
-|---|---|---|
-| Aller voir Remy au restaurant (plan du chaudron) | 0 | 2-3 min (aller-retour) |
-| Fabriquer le chaudron (10 pierres + 5 bois) et le poser sur la ferme | ≈ 45 ⚡ | 2 min |
-| Cueillir baies et mûres, faire 1 à 3 confitures | +45 à +135 ⚡ | 1 à 3 min |
-→ dès le jour 2, la journée vaut **145 à 235 ⚡** au lieu de 100.
+## L'argent
+| Source (joueur moyen) | Par jour |
+|---|---|
+| Demande du panneau (× 2,5 à 4 la valeur des objets) | ≈ 20-30 $ |
+| Cueillette (valeur des fruits, fleurs, champignons) | ≈ 13 $ |
+| Bois et pierres (servent surtout aux réparations) | ≈ 7 $ |
+| Étal, marchands (rachat à 20 %) | ≈ 1-2 $ |
+≈ 60 $ par jour le 1er mois, ≈ 30 $ ensuite ; 4 000 à 5 500 $ au jour 120, peu de dépenses.
 
-## Ce qu'on DOIT faire (quête « Premiers pas » : on ne voit que les 3 prochaines étapes)
-| Étape | Ce qu'il faut | Énergie | Temps moyen (joueur lambda, × 1,45) |
-|---|---|---|---|
-| Déployer la tente | sac → tente → Déployer | 0 | 1 min |
-| Trouver la pioche et la hache | marcher | 0 | 3-5 min |
-| Dormir dès 18 h | (après la fête, le 1er soir) | — | — |
-| Retaper la cabane | 40 bois + 15 pierres (40 coups de marteau) | ≈ 120 ⚡ | jour 1 + un peu du jour 2 |
-| Réparer le four de Remy (couteau) | 30 pierres + 15 bois | ≈ 145 ⚡ | ≈ 1 jour |
-| Rafistoler la grange (pelle) | 100 bois + 60 pierres | ≈ 385 ⚡ | ≈ 2 jours et demi |
-→ grange réparée vers le **jour 5** (joueur lambda), le **jour 4** en cuisinant beaucoup, le **jour 6** sans cuisine.
-Puis : la cuisine du chef (déjà commencée le jour 2), le premier champ (courrier des graines le lendemain de la pelle), la quête du jour au panneau (dès le jour 2 : 10 bois → 60 $).
-
-## Ce qu'on PEUT faire sans énergie
-- Parler aux habitants (+20 d'amitié par jour chacun) : on les a tous rencontrés à la fête.
-- Cueillir baies, mûres et fleurs ; cuisiner au chaudron (dès le jour 2).
-- Vendre à l'étal (argent la nuit) ou tout vendre à moitié prix à la décharge.
-- Explorer : centre-ville, quartier, ranch, port, plage ; la nuit, Ghostbuster.
-(Marteler la cabane, le four ou la grange coûte maintenant un tout petit peu : 0,2 ⚡ par coup.)
-
-## Cohérence (audit du 22/11, corrigé le 23/11)
-| Où | Le souci | Fait |
-|---|---|---|
-| Conseil de la récolte et courrier des graines | « au bac de vente » | ✅ « à l'étal ou à la décharge » |
-| Myst, sur la place (intro) | « c'est ton étal » | ✅ « c'est l'étal de la place » |
-| Intro → fête | personne n'en parlait | ✅ Myst l'annonce à la fin de l'intro ; avant la fête, les habitants en parlent |
-| Ghostbuster | visible dès la 1re minute | ✅ n'apparaît qu'au 1er hululement |
-| Toutes les quêtes | toutes les étapes affichées | ✅ « ✔ N étapes faites », puis les 3 prochaines, « … et N de plus » |
-| Commentaire du code de Manu | « ranch au sud du rond-point » | ✅ « à l'est » |
-
-## Trop de choses en même temps ?
-- **Jour 1** : chargé mais en ligne droite (outils → bois/pierre → étal en passant → fête). Ça va.
-- **Jour 2** : Remy et le chaudron donnent un vrai objectif nouveau ; la cuisine reste facultative mais aide beaucoup.
-- **Jours 3-5** : on n'affiche plus que 3 étapes par quête : le journal est plus lisible. L'énergie reste la seule vraie limite.
-
-## Les trous (là où le joueur s'ennuie)
-| Moment | Pourquoi | Pistes 💡 (à valider) |
-|---|---|---|
-| **Jours 3-5, après l'énergie** | four + grange ≈ 530 ⚡ ; même en cuisinant, il reste quelques minutes de journée | demandes des habitants rencontrés à la fête (petites livraisons), pêche sans énergie au début |
-| **Pas de champ avant la grange** | la pelle est dans la grange (jour 4-5) | une petite parcelle « d'essai » avec quelques graines dès la fête (cadeau de Luna ?) |
-| **Peu d'argent les premiers jours** | l'étal paie la nuit ; bois et pierre valent peu | les confitures se vendent 25-30 $ : la cuisine sert aussi à gagner de l'argent |
-| **Le soir (après 18 h)** | à part le fantôme, peu de choses dehors (la fête n'a lieu qu'une fois) | le saloon d'Ed le soir, pêche de nuit |
-
-## Historique des mises à jour
-- 16/11/2026 : première version (lots 1 à 4, Ghostbuster) ; puis cabane, grange, soupe, tente 100 %.
-- 22/11/2026 23h30 : refait en entier — nouvelle intro, coups à 0,65 ⚡, journée de 15 min, cabane 40/15, four de Remy, scène de l'étal, argent la nuit, fête d'accueil. Audit de cohérence.
-- 23/11/2026 : la cuisine dès le jour 2 (plan du chaudron par Remy le lendemain de la fête, chaudron 10 pierres + 5 bois), coefficient de récupération d'énergie, coût des réparations (0,2 ⚡ par coup), corrections de l'audit, 3 étapes affichées par quête.
+## À plusieurs
+- On rejoint une partie avec un **personnage neuf**, lié à cette partie (heure du serveur dès l'arrivée).
+- Même heure pour tous ; la nuit passe quand tous les joueurs sont couchés (ou à 1 h).
+- Objets au sol visibles par tous (le premier qui les ramasse les a), visites de fermes, duels, Farm Ball, échanges.
+- L'économie de chacun est indépendante (étal, panneau, cours) ; seuls les échanges et le marché entre joueurs relient les joueurs.

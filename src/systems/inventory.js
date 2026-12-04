@@ -24,6 +24,7 @@ export const usedSlots = S => { const st = stackSize(S); let u = 0; for (const i
 
 // Quantité de cet objet qu'on peut encore ranger.
 export function room(S, id) {
+  if (S.inv[id] !== undefined && !Number.isFinite(S.inv[id])) S.inv[id] = 0;   // 04/12 (garde-fou) : une quantité invalide (NaN) ne contamine plus le sac ni les statistiques
   const st = stackSize(S), cur = S.inv[id] || 0;
   const free = slots(S) - (usedSlots(S) - cells(cur, st));
   return Math.max(0, free * st - cur);

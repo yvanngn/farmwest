@@ -59,6 +59,7 @@
 
 - `node tools/joueur.mjs [jours] [graine]` (< 1 s) → `docs/JOUEUR.md` : robot qui joue avec des objectifs et signale les quêtes bloquées. Nouvelle quête principale → lui ajouter une stratégie (`STRATS`). `node tools/fuzz-sauvegarde.mjs` : sauvegardes anciennes ou abîmées.
 - `DATABASE_URL=… node tools/duo.mjs [minutes]` (~2 min) → `docs/DUO.md` : deux joueurs sur le vrai serveur (banc `tools/lib/banc.mjs`). Tourne dans l'Action (job « serveur »).
+- Équilibrage (chantier 2) : moteur `tools/lib/joueur-core.mjs` (`playGame({ days, seed, profil, reglages })`), `node tools/simu-massive.mjs [parties] [jours]` → `docs/EQUILIBRAGE-MASSIF.md`, `node tools/reglages.mjs` → `docs/PROPOSITIONS-REGLAGES.md` (réglages d'essai en mémoire, jamais écrits dans le jeu). Rapport : `docs/RAPPORT-EQUILIBRAGE.md`.
 
 ## Équilibrage
 - Compte rendu **seulement quand l'utilisateur le demande** (skill « compte-rendu-equilibrage ») : `node tools/equilibrage.mjs [jours] [graines]` (3 profils × 3 parties) écrit les constats dans `docs/EQUILIBRAGE.md` et l'historique dans `docs/equilibrage/<date>.json` ; Claude complète « Analyse et recommandations ». Ne jamais changer une valeur du jeu sans l'accord de l'utilisateur.
