@@ -40,6 +40,17 @@ import { isRipe } from '../../src/systems/farming.js';
 import { consume } from '../../src/systems/player.js';
 import { sellItems, buy } from '../../src/systems/economy.js';
 import { room } from '../../src/systems/inventory.js';
+import { ensureMounds, digMound } from '../../src/systems/mounds.js';
+import { roukyTalk, giveBone } from '../../src/systems/rouky.js';
+import { cast, hook, fishTick, land, zoneAt } from '../../src/systems/fishing.js';
+import { igorForgeTalk, useFour } from '../../src/systems/forge.js';
+import { readLetter, hitMeteor, contributeCenter, letterTick } from '../../src/systems/golgolas.js';
+import { rockLetterTick } from '../../src/systems/bigrock.js';
+import { buyPattern } from '../../src/systems/pots.js';
+import { PATTERNS } from '../../src/data/patterns.js';
+import { lacks } from '../../src/systems/skills.js';
+import { NEED } from '../../src/data/tools.js';
+import { SCENES } from '../../src/world/scenes.js';
 import { SHOP_BUYS } from '../../src/data/shops.js';
 import { ITEMS } from '../../src/data/items.js';
 import { levelOf } from '../../src/systems/level.js';
@@ -81,7 +92,7 @@ function pass(ms = 700) {
   safe('temps', () => tickTime(g, ms)); safe('statistiques', () => statsTick(g, ms));   // (argent gagné / dépensé, comme la boucle du jeu)
   // ce que la boucle du jeu fait 4 fois par seconde (main.js, hudT)
   safe('igor', () => igorTick(g, false)); safe('semaine', () => { week1Tick(g); week1Rewards(g); });
-  safe('xp quêtes', () => questXpTick(g, QUESTS)); safe('étal', () => { standTick(g); etalTick(g); }); safe('fête', () => feteTick(g));
+  safe('xp quêtes', () => questXpTick(g, QUESTS)); safe('étal', () => { standTick(g); etalTick(g); }); safe('fête', () => feteTick(g)); safe('lettres', () => { letterTick(g); rockLetterTick(g); });
 }
 const visited = new Set(['farm']);
   const go = (scene) => { visited.add(scene); if (g.S.scene !== scene) safe('changer de zone : ' + scene, () => enterScene(g, scene, spawnIn(g.S, scene))); pass(300); };   // point d'arrivée de la zone (comme la téléportation du mode test)
@@ -89,13 +100,15 @@ const at = (x, y) => { g.S.x = x + .5; g.S.y = y + 1.4; };   // juste en dessous
 const tired = () => g.S.energy < Math.max(6, P.stopE * (g.S.maxE || 100));
 function collect() {   // ramasser ce qui est tombé dans la zone
   clock.t += 2000;
-  for (const d of [...(g.S.drops || [])]) if ((d.scene || 'farm') === (g.S.scene || 'farm')) { g.S.x = d.x + .5; g.S.y = d.y + .5; safe('ramasser', () => pickDrops(g, d.x, d.y)); }
+  const sc = g.S.scene || 'farm', seen = new Set();   // seulement ce qui tient dans le sac (un joueur ne repasse pas sur ce qu'il ne peut pas prendre)
+  for (const d of [...(g.S.drops || [])]) { const k = d.x + ',' + d.y; if ((d.scene || 'farm') !== sc || seen.has(k) || room(g.S, d.id) <= 0) continue; seen.add(k); g.S.x = d.x + .5; g.S.y = d.y + .5; safe('ramasser', () => pickDrops(g, d.x, d.y)); }
 }
 const need = id => { if (isRepaired(g.S, id)) return { wood: 0, stone: 0 }; const n = needOf(g.S, id) || {}, r = repairState(g.S, id); return { wood: Math.max(0, (n.wood || 0) - (r.wood || 0)), stone: Math.max(0, (n.stone || 0) - (r.stone || 0)) }; };
 const inv = id => g.S.inv[id] || 0;
 const potToMake = () => (g.S.recipes || []).includes('chaudron') && !(g.S.pots || []).length && !inv('chaudron');
-const wantWood = () => need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + 5;
-const wantStone = () => need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + 5;
+const wantWood = () => need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5;
+const fourToBuild = () => !!(g.S.mail && g.S.mail.forgeRead) && !(g.S.forge && g.S.forge.four);
+const wantStone = () => need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + 5;
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 const STRATS = [
@@ -130,7 +143,8 @@ const STRATS = [
     const N = (g.S.nature || {}).carriere;
     for (const [k, o] of Object.entries((N && N.rocks) || {})) {   // on enchaîne les cailloux ; un caillou trop dur (niveau de minage) est sauté
       if (inv('stone') >= wantStone() || tired() || broke >= 8) break;
-      if (o.border || o.t === 'vein' || g.blockedRock?.[k] === day()) continue;
+      if (o.border || g.blockedRock?.[k] === day()) continue;
+      if (o.t === 'vein' && safe('', () => lacks(g.S, ['mining', NEED.vein[o.v] || 1]))) continue;   // filon trop dur pour son niveau de minage
       const [x, y] = k.split(',').map(Number); at(x, y);
       for (let i = 0; i < 20 && N.rocks[k] && !tired(); i++) { const r = safe('casser', () => hitNature(g, x, y)); if (r === false) { if (!tired()) (g.blockedRock ||= {})[k] = day(); break; } pass(); }
       if (!N.rocks[k]) broke++;
@@ -180,7 +194,7 @@ const STRATS = [
     g.shopDay = day(); go('town');
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) if ((g.S.inv[id] || 0) > 10 && ITEMS[id] && !ITEMS[id].tool && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - 10; if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     pass(); go('farm'); } },
-  { n: 'acheter des graines', serves: ['champ.semer', 'agri.semer'], want: () => (g.S.tools || {}).shovel && inv('wheat_seed') < 5 && g.S.money > 80 && g.seedDay !== day() && !Object.keys(g.S.plots || {}).length, run: () => {
+  { n: 'acheter des graines', serves: ['champ.semer', 'agri.semer'], want: () => (g.S.tools || {}).shovel && inv('wheat_seed') < 5 && g.S.money > 80 && g.seedDay !== day(), run: () => {
     g.seedDay = day(); go('town'); const ids = Object.keys(ITEMS).filter(id => ITEMS[id].seed && ITEMS[id].buy).sort((a, b) => ITEMS[a].buy - ITEMS[b].buy);
     let n = 0; for (const id of ids) { const k = Math.min(20, Math.floor((g.S.money * 0.3) / ITEMS[id].buy)); if (k > 0 && safe('acheter', () => buy(g, id, k))) { n += k; break; } }
     go('farm'); if (!n) return 'rien à acheter'; } },
@@ -190,6 +204,36 @@ const STRATS = [
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) if (!keep(id) && (g.S.inv[id] || 0) > KEEP && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - KEEP; if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     go('place'); for (const id of Object.keys(g.S.inv).filter(id => !keep(id) && (g.S.inv[id] || 0) > KEEP && ITEMS[id] && ITEMS[id].p)) safe('étal', () => listItem(g, id, g.S.inv[id] - KEEP, 1));
     go('farm'); } },
+  { n: 'creuser les tas', serves: ['rouky.os', 'pages.pages'], want: () => (g.S.tools || {}).shovel && g.digDay !== day() && !tired(), run: () => {
+    g.digDay = day(); let n = 0;
+    for (const sc of ['farm', 'foret', 'carriere']) { if (sc === 'foret' && !visited.has('foret') && !(g.S.flags && g.S.flags.foretTree)) continue; go(sc); const M = safe('', () => ensureMounds(g.S, sc)); g.S.sel = 'shovel';
+      for (const k of Object.keys((M && M.at) || {}).slice(0, 8)) { if (tired()) break; const [x, y] = k.split(',').map(Number); g.S.x = x + .5; g.S.y = y + .5; const r = safe('creuser', () => digMound(g, x, y)); pass(500); if (r && r !== 'tired' && r !== 'noshovel') n++; }
+      collect(); }
+    go('farm'); if (!n) return 'rien à creuser'; } },
+  { n: 'Rouky (canne à pêche)', serves: ['rouky.voir', 'rouky.os', 'rouky.donner'], want: () => !(g.S.tools || {}).rod && (g.S.mail && g.S.mail.roukyRead || (g.S.quests && g.S.quests.rouky)) && g.roukyDay !== day(), run: () => {
+    g.roukyDay = day(); go('plage'); const n = g.npcs.rouky; safe('Rouky', () => roukyTalk(g, n)); pass(); if (inv('bone') > 0) safe('donner l’os', () => giveBone(g)); pass(); go('farm'); } },
+  { n: 'pêcher', serves: [], want: () => (g.S.tools || {}).rod && g.fishDay !== day() && !tired(), run: () => {
+    g.fishDay = day(); go('plage'); g.S.sel = 'rod';
+    const W = (SCENES.plage && (SCENES.plage.w || 60)) || 60, H = (SCENES.plage && (SCENES.plage.h || 40)) || 40; let spot = g.fishSpot;
+    if (!spot) for (let y = 0; y < H && !spot; y++) for (let x = 0; x < W && !spot; x++) if (safe('', () => zoneAt(g.S, x, y))) spot = g.fishSpot = [x, y];
+    if (!spot) { go('farm'); return 'pas d’eau trouvée'; }
+    let caught = 0;
+    for (let i = 0; i < 6 && !tired(); i++) {   // le combat est joué comme un joueur qui le réussit (le ferrage et la remontée)
+      g.S.x = spot[0] + .5; g.S.y = spot[1] + 1.5; if (!safe('lancer', () => cast(g, spot[0], spot[1]))) break;
+      if (g.fishing && g.fishing.phase === 'wait' && Number.isFinite(g.fishing.bite)) { const w = Math.max(0, g.fishing.bite - clock.t); pass(Math.min(w, 120_000)); clock.t = Math.max(clock.t, g.fishing.bite); safe('', () => fishTick(g, .1)); }   // on attend la touche (le temps du jeu passe)
+      if (g.fishing && g.fishing.phase === 'bite') { safe('ferrer', () => hook(g)); if (g.fishing) { safe('remonter', () => land(g)); caught++; } }
+      g.fishing = null; pass(2000);
+    }
+    go('farm'); if (!caught) return 'rien pris'; } },
+  { n: 'forge d’Igor', serves: ['forge.lettre', 'forge.igor', 'forge.four', 'forge.patron'], want: () => g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four && g.forgeDone) && g.forgeDay !== day(), run: () => {
+    g.forgeDay = day(); go('shop_forge'); safe('Igor', () => igorForgeTalk(g, g.npcs.igor)); pass();
+    if (!(g.S.forge && g.S.forge.four) && inv('stone') >= 60 && inv('wood') >= 30) { g.S.sel = 'hammer'; safe('gros four', () => useFour(g)); pass(); }
+    if (g.S.forge && g.S.forge.four) { for (const id of Object.keys(PATTERNS)) if (PATTERNS[id].forge && g.S.money > PATTERNS[id].price + 100) safe('patron', () => buyPattern(g, id)); g.forgeDone = true; }
+    go('farm'); } },
+  { n: 'Golgolas', serves: ['golgolas.lettre', 'golgolas.meteorite', 'golgolas.materiaux'], want: () => g.S.golgo && g.S.golgo.letter && g.golgoDay !== day() && !tired(), run: () => {
+    g.golgoDay = day(); go('farm'); safe('lettre de Golgolas', () => readLetter(g)); go('golgolas'); g.S.sel = 'pick';
+    for (let i = 0; i < 150 && !tired(); i++) { const r = safe('météorite', () => hitMeteor(g)); if (r === 'done' || r === 'nopick' || r === 'tired') break; pass(); }
+    safe('dons au centre', () => contributeCenter(g)); collect(); go('farm'); } },
   { n: 'explorer', serves: [], want: () => !P.quests && g.exploreDay !== day(), run: () => {
     g.exploreDay = day(); for (const z of ['place', 'town', 'rondpoint', 'quartier', 'ranch', 'plage', 'port', 'gare', 'carriere', 'foret']) { go(z); pass(2000); } go('farm'); } },
   { n: 'vendre à l’étal', serves: ['etal.vendre', 'etal.vendu', 'agri.vendre', 'chezsoi.etal'], want: () => !g.soldDay || day() - g.soldDay >= 2, run: () => {
@@ -210,7 +254,7 @@ for (let d = 0; d < DAYS; d++) {
   const today = day(), did = [], st0 = { ...statsOf(g.S) }, m0 = g.S.money, xp0 = g.S.pxp || 0, actMin = {};
   let outAt = null;
   // une stratégie qui ne fait rien avancer deux fois de suite est laissée de côté jusqu'au lendemain
-  const key = () => JSON.stringify([g.S.inv, g.S.tools, g.S.tent, g.S.repair, g.S.resto, g.S.quests, g.S.week1, g.S.stand && g.S.stand.lots, g.S.scene === 'farm' ? 0 : 1]);
+  const key = () => JSON.stringify([g.S.inv, g.S.tools, g.S.tent, g.S.repair, g.S.resto, g.S.quests, g.S.week1, g.S.stand && g.S.stand.lots, g.S.golgo, g.S.forge, g.S.fishLog, g.S.mail, g.S.plots, g.S.scene === 'farm' ? 0 : 1]);   // (tout ce qu'une action peut faire avancer)
   const stuck = {};
   for (let step = 0; step < 120 && g.S.minute < Math.min(P.bed, CFG.BED_LIMIT - 30); step++) {
     // bois ou pierres d'abord ? celle dont il manque proportionnellement le plus (l'énergie ne suffit pas pour tout)

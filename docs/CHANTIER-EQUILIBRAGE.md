@@ -26,7 +26,13 @@ s'il n'apporte plus rien (❓ à trancher en fin de chantier).
 
 ## Lot E2 — Simulations massives ✅ outil prêt (04/12)
 - [x] `tools/simu-massive.mjs [parties par profil] [jours] [profils]` → `docs/EQUILIBRAGE-MASSIF.md` + `docs/equilibrage/massif-<date>.json` ; 100 parties de 120 jours en 3 min 36 (2 cœurs).
-- Première référence (robot encore limité) : niveau 5 vers le jour 7 (moyen) / 15 (tranquille), niveau 6 vers le jour 24-30, puis plus rien ; aucune nouveauté après le jour 14 ; énergie rarement épuisée (le robot manque d'activités, pas d'énergie).
+- Référence du 04/12 après (robot élargi : tas, Rouky et pêche, forge jusqu'au gros four, Golgolas et météorite, filons, replantation) — 100 parties de 120 jours :
+  - **Niveaux** (moyen) : 5 au jour 7, 6 au jour 12, 7 au jour 35, 8 au jour 62, 9 au jour 103, **10 jamais en 120 jours** ; tranquille : 8 au jour 89.
+  - **Énergie épuisée vers 9 h 30 presque tous les jours** (99 %) : ≈ 3 h 30 de jeu, soit ≈ 3 min réelles, puis plus rien d'utile. Moyen et acharné font exactement pareil : jouer plus longtemps ne sert à rien (constat déjà fait le 27/11).
+  - **Ennui** : ≈ 70 nouveautés les 30 premiers jours, ≈ 5 entre les jours 31 et 120 ; plus longue série sans nouveauté : ≈ 2 mois.
+  - **Argent** : ≈ 60 $ gagnés par jour au 1er mois, ≈ 13 $ ensuite.
+  - À lire avec la limite du robot : il ne joue pas encore les monstres et la caverne, le dédale profond, les animaux, la forge après le gros four, le zoo, le musée.
+- **Constat technique** : les objets laissés au sol ne disparaissent jamais (`S.drops`) : 1 150 objets après 40 jours pour le robot (sac plein), 104 Ko d'une sauvegarde de 154 Ko envoyée au serveur toutes les 30 s. ❓ À décider : les faire disparaître au bout de N jours, ou regrouper ceux d'une même case.
 - [ ] `tools/simu-massive.mjs` : **des centaines de parties** (4 profils × N graines × 120 jours), en parallèle sur les cœurs (worker_threads) ; objectif : < 5 min pour 400 parties.
 - [ ] Résultats agrégés : médiane et dispersion (10 % / 90 %) par jour, par profil → `docs/equilibrage/<date>.json` (historique) et `docs/EQUILIBRAGE.md` (constats).
 - [ ] **Détecteurs** :
