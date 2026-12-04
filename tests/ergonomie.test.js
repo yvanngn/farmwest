@@ -168,3 +168,11 @@ test('02/12 : en changeant de plan, le joystick n’est pas recentré sous le do
   assert.match(src, /if \(id !== null && stick\.classList\.contains\('actif'\) && Math\.hypot\(e\.clientX - lastX, e\.clientY - lastY\)/, 'le même doigt est repris sans recentrer');
   assert.match(src, /const soft = e => \{ if \(e\.pointerType === 'touch' && actTouch != null\) return; stop\(\); \};/, 'la course ne s’arrête que quand le doigt est levé');
 });
+
+test('05/12 : la hache et la pioche font vibrer le téléphone ; un seul panneau sur le sentier', async () => {
+  const { VIB_SONS } = await import('../src/ui/confort.js');
+  for (const son of ['chop', 'pick', 'break']) assert.equal(VIB_SONS[son], 'coup', son);
+  const { LAYOUTS, SENTIER_PANNEAU } = await import('../src/world/scenes.js');
+  assert.equal(LAYOUTS.sentier.join('').split('P').length - 1, 1);
+  assert.equal(SENTIER_PANNEAU.length, 1);
+});

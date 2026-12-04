@@ -462,3 +462,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 04/12 : HANDOFF fusionné dans CLAUDE.md puis supprimé. Déploiement réparé (remise à zéro : `ferme_saves_hist` manquait dans un truncate, le serveur ne démarrait pas dans les tests).
 
 - 05/12 : README réécrit ; images remplacées retirées (carrière v3 et escaliers avec leur outil : `assets/carriere_haut-v4.png` est maintenant l’original ; ancienne planche diligence, anciens héros). ❓ Carrière : passer l’image en WebP 1200 × 896 qualité 90 (≈ 360 Ko au lieu de 2,8 Mo) et la charger à l’approche ?
+
+- 05/12 : diligence de l’intro qui contourne la fontaine du rond-point (`rideY`) ; un seul panneau au sentier ; vibrations à la hache et à la pioche (`VIB_SONS`) ; escaliers de la carrière : perspective remise à l’endroit (large et clair à l’entrée, étroit et sombre au fond), outil et sources restaurés (v3 sert à les refaire : ne pas supprimer).

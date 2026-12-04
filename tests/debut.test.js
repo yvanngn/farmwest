@@ -458,3 +458,13 @@ test('26/11 : passer l’intro pendant qu’une bulle du Maire est ouverte ne bl
   for (let t = 0; t < 50; t++) I.introTick(g, 0.1);
   assert.equal(S.scene, 'farm'); assert.equal(g.ride, null); assert.equal(g.introWait, false); assert.equal(S.intro.step, 'done');
 });
+
+test('05/12 : à l’intro, la diligence contourne la fontaine du rond-point', async () => {
+  const { RIDE, rideY } = await import('../src/systems/intro.js');
+  const R = RIDE.rondpoint;
+  for (let x = R.from; x <= R.to; x += .25) {
+    const y = rideY(R, x);
+    if (x >= 10 && x <= 17) assert.ok(y >= 12, `trop près de la fontaine en x=${x} (y=${y})`);
+  }
+  assert.equal(rideY(R, R.from), R.y); assert.equal(rideY(R, R.to), R.y);
+});

@@ -24,6 +24,8 @@ export function appliquerConfort() {
 
 // Motifs courts (en millisecondes) : on sent l'événement sans que ce soit pénible.
 const MOTIFS = { coup: [60], recolte: [25], poisson: [40, 60, 40], refus: [20, 50, 20], niveau: [30, 40, 30, 40, 80], ok: [30] };
+// Bruitage du jeu → motif de vibration. chop = hache, pick = pioche, break = arbre ou caillou qui cède.
+export const VIB_SONS = { chop: 'coup', pick: 'coup', break: 'coup', hurt: 'coup', hit: 'coup', harvest: 'recolte', denied: 'refus' };
 export function vibrer(quoi) {
   if (!getVib() || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;   // téléphone qui ne vibre pas (iPhone, ordinateur) : rien
   try { return navigator.vibrate(MOTIFS[quoi] || MOTIFS.ok); } catch { return false; }

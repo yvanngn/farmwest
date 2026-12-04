@@ -18,7 +18,7 @@ export const RIDE = {
   gare: { y: 8.6, from: 8.4, to: 23.6 },   // 21/11 : la diligence attend à droite du train (elle ne le chevauche plus)   // lot 8 : le héros monte dans la diligence au bout du quai ; la locomotive repart
   town: { y: 10.6, from: -.5, to: 33.6 },
   route_ville: { y: 4.9, from: -.5, to: 39.6 },   // 20/11 : la route du centre-ville
-  rondpoint: { y: 9, from: -.5, to: 8.5 },
+  rondpoint: { y: 9, from: -.5, to: 25.5, via: [[6, 9], [11, 13], [16, 13], [21, 9]] },   // 05/12 : elle contourne la fontaine par le sud
   place: { y: 8.9, from: -.5, to: 24.6 }
 };
 export const FARM_DROP = { x: 16.5, y: 51.6 };   // devant l'entrée sud de la ferme (27/11 : ferme 72 × 54)
@@ -35,6 +35,13 @@ export const introActive = S => !!(S.intro && S.intro.step && S.intro.step !== '
 // 26/11 : une bulle encore ouverte quand on passe l'intro ne doit plus relancer la suite (diligence…) : jeton g.introTok.
 const myst = (g, lines, onEnd, extra = {}) => { const tok = g.introTok || 0; g.introWait = true; g.bus.emit('say', { name: CHEF.name, title: CHEF.title, color: CHEF.color, voice: CHEF.voice, lines, ...extra, ...(extra.onChoose ? { onChoose: i => { if ((g.introTok || 0) === tok) extra.onChoose(i); } } : {}), onEnd: () => { if ((g.introTok || 0) !== tok) return; g.introWait = false; onEnd && onEnd(); } }); };
 
+// Hauteur de la diligence à l'abscisse x : tout droit, ou le long des points de passage « via » (x croissants).
+export function rideY(R, x) {
+  if (!R.via) return R.y;
+  let [px, py] = [R.from, R.y];
+  for (const [nx, ny] of R.via) { if (x <= nx) return py + (ny - py) * Math.max(0, (x - px) / (nx - px)); [px, py] = [nx, ny]; }
+  return py;
+}
 function startRide(g, scene) {
   const S = g.S, R = RIDE[scene];
   S.scene = scene; S.x = R.from; S.y = R.y; S.dir = 3;
@@ -95,7 +102,7 @@ export function introTick(g, dt) {
     if (r.scene === 'place' && !r.said.place && r.x > 14) { r.said.place = true; myst(g, INTRO_MYST.place); return 'place'; }
     r.t += dt;
     if (r.scene === 'gare' && r.t < LOCO_LEAVE_S) return 'locomotive';   // la locomotive repart d'abord, sous les yeux du héros
-    r.x = Math.min(R.to, r.x + COACH_SPEED * dt); S.x = r.x; S.y = r.y;
+    r.x = Math.min(R.to, r.x + COACH_SPEED * dt); r.y = rideY(R, r.x); S.x = r.x; S.y = r.y;
     if (r.x < R.to) return 'roule';
     if (r.scene === 'gare') { startRide(g, 'town'); return 'route'; }
     if (r.scene === 'town') { startRide(g, 'route_ville'); return 'pont'; }

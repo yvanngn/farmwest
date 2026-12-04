@@ -544,7 +544,7 @@ LAYOUTS.sentier = [
   'TssssssTssg...ggssssTssT',
   'TsTssssssgg...gggssssssT',
   'TssssTsssgg...gggsTsssTT',
-  'TssTssssssg...Pgssssssss',
+  'TssTssssssg...ggssssssss',
   'Tssssssssgg...........gs',
   'TsssssTssgg............D',
   'TssTssssssg............D',
@@ -575,7 +575,7 @@ LAYOUTS.clairiere = (() => {
   for (const y of [8, 9, 10]) { m[y][0] = 'D'; m[y][W - 1] = 'D'; }
   return m.map(r => r.join(''));
 })();
-export const SENTIER_PANNEAU = [{ x: 14, y: 5 }, { x: 11, y: 9 }];
+export const SENTIER_PANNEAU = [{ x: 11, y: 9 }];   // 05/12 : un seul panneau
 export const TOMBES = [3, 5, 13, 15].flatMap(y => Array.from({ length: 8 }, (_, i) => ({ x: 3 + i * 3, y })));   // 04/12 : tombes (obstacles et dessin : fantome.js)
 export const GHOST_CIM = { x: 20, y: 9 };      // où erre le fantôme, au milieu du cimetière
 // ---------- Farmwest, lot 2 : nouvelles zones (d'après docs/carte-region-farmwest.jpg) ----------
