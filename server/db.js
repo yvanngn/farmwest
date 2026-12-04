@@ -50,7 +50,7 @@ export function createDb(url) {
         await t("insert into ferme_meta (k, v) values ('reset', $1) on conflict (k) do update set v = excluded.v", [RESET_EPOCH]);
       });
       if (!r || r.v !== RESET_EPOCH) await tx(async t => {
-        await t('truncate ferme_market_listings, ferme_saves, ferme_players, ferme_games');
+        await t('truncate ferme_market_listings, ferme_saves_hist, ferme_saves, ferme_players, ferme_games');
         await t("insert into ferme_meta (k, v) values ('reset', $1) on conflict (k) do update set v = excluded.v", [RESET_EPOCH]);
       });
     },

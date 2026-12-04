@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     # 04/12 (chantier qualité, Q8) : un envoi qui ne touche que la documentation ne relance ni les tests ni le déploiement
-    paths-ignore: ['docs/**', '**/*.md', 'HANDOFF.md']
+    paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
 # 28/11 : les séries de tests tournent en parallèle (jobs séparés) ; le déploiement attend qu'elles aient toutes réussi.
 # 04/12 : 5 jobs (jeu, serveur, test à deux, robot, Farm Ball) ; rien ne tourne si seule la documentation change.

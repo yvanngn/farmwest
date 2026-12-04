@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.46** — 2026-12-04 23:58 — Déploiement réparé (historique des sauvegardes dans la remise à zéro)
 - **0.6.45** — 2026-12-04 23:46
 - **0.6.44** — 2026-12-04 23:38
 - **0.6.43** — 2026-12-04 23:10

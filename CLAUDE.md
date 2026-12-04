@@ -1,5 +1,14 @@
 # Règles pour Claude — Farmwest (moteur Ferme)
 
+## Reprendre le projet (le HANDOFF a été fusionné ici le 04/12)
+« Reprends Farmwest » : ce fichier, puis la fin de `docs/CARNET.md` et le plan du patch en cours ; faire le point, puis demander la suite.
+- **Documents** (dans `docs/`) : `CARNET.md` (mémoire, questions ❓, idées 💡), `ROADMAP.md`, `PATCH-*.md` / `PATCHS.md`, `MANUEL.md`, `COMPLETION.md`, `DIALOGUES.md`, `VERSIONS.md`, `PARCOURS.md`, `AUDIT.md`, `SIMULATION.md`, `TECHNIQUE.md`, `PROMPTS_GEMINI.md`. Hébergement : `deploy/README.md`.
+
+## Règles de l'utilisateur sur le contenu
+- Pas d'histoire ni de PNJ inventés : seulement ce que l'utilisateur décrit ; les idées de Claude sont marquées 💡.
+- Jeu uniquement responsive (téléphone, tablette) ; pixel art niveau Stardew ou mieux.
+- Zip seulement sur demande. SQL : seulement la partie nouvelle.
+
 ## Économie, modèle, tests (règles de l'utilisateur : elles passent avant tout le reste, sans qu'il les redise)
 - **Économie maximale (26/11)** : réflexion courte, lire seulement les morceaux de fichiers utiles, **ne pas lancer les tests ici** (voir « Tests délégués à GitHub »), captures seulement si indispensables, pas de vérifications en double, réponses brèves.
 - **Fichiers longs : jamais en entier.** Ce fichier est chargé tout seul ; `README.md` seulement s'il est utile à la demande. `docs/CARNET.md` (≈ 88 Ko) : lire les dernières entrées (`tail -c 5000`) ou chercher avec `grep`, puis ajouter une entrée courte en fin de séance. Même chose pour `docs/ROADMAP.md` (≈ 57 Ko) : `grep` du lot concerné.
@@ -9,7 +18,7 @@
 
 ## Le projet
 - Le jeu s'appelle **Farmwest** (ancien nom : Farm'tastic), thème **Far West**. Dépôt `yvanngn/farmwest`. Le jeu des joueurs est celui du VPS (https://zedtk.com/farmwest/) ; la page claude.ai (`play.html`) et GitHub Pages ne sont que des copies de test, sans multijoueur.
-- **Patch en cours : `docs/PATCH-0.3.0.md`** (un lot par séance, dans l'ordre ; prioritaire sur la roadmap). Chaque patch a son plan `docs/PATCH-x.y.z.md` et son résumé pour les joueurs dans `docs/PATCHS.md` (une section par patch).
+- **Patch en cours : `docs/PATCH-0.7.md`** (un lot par séance, dans l'ordre ; prioritaire sur la roadmap). Chaque patch a son plan `docs/PATCH-<numéro>.md` et son résumé pour les joueurs dans `docs/PATCHS.md` (une section par patch).
 - **Feuille de route : `docs/ROADMAP.md`**. Un lot à la fois, dans l'ordre, sur demande ; poser d'abord les questions ❓ du lot. En fin de lot : cocher la roadmap, compléter le carnet, tenir à jour le manuel du joueur (`docs/MANUEL.md`) et la liste de complétion (`docs/COMPLETION.md`), signaler combien de textes 🆕 ont été ajoutés.
 - Carte de la région et style graphique visé : `docs/carte-region-farmwest.jpg`.
 - Ne pas renommer la clé de sauvegarde (`ferme_save_v1`) ni le préfixe des tables (`ferme_`, base du serveur de jeu) : les parties existantes seraient perdues.
@@ -20,7 +29,9 @@
 - Nouveau champ dans `S` → valeur par défaut dans `defaultState()` (la migration complète les vieilles sauvegardes). Changement incompatible → incrémenter `CFG.VERSION` et migrer dans `migrate()`.
 - Réseau : jamais d'écriture base à chaque frame. Positions = Broadcast (≤ 10 Hz, seulement si changement) ; identité = Presence ; base = sauvegarde (30 s) et objets partagés.
 - Rendu : sol statique pré-rendu, culling des tuiles visibles, HUD ≤ 4×/s. Ne jamais remettre `requestAnimationFrame(loop)` à la fin de la boucle (une erreur figerait le jeu). Dans une écoute globale (`addEventListener` sur window/document), vérifier que `e.target` est un élément.
-- Mode test et menu 🧭 : réservés au joueur « Yvan » (`isTester`, `src/systems/admin.js`).
+- Mode god et menu 🧭 : ouverts à qui tape le mot « yvan » dans les Réglages (`src/systems/admin.js`).
+- **Serveur de jeu** (`server/`, Node.js + `ws` + `pg`, base PostgreSQL) : WebSocket `wss://zedtk.com/farmwest/ws` (parties, sauvegardes, profils avec code PIN, marché, salon). Client : `src/net/server.js`. Sans serveur (GitHub Pages, claude.ai) : solo, sauvegarde de l'appareil. Plus de Supabase.
+- Toute nouvelle table qui référence une table vidée par une remise à zéro s'ajoute aux `truncate` de `server/db.js` (sinon le serveur ne démarre pas).
 
 ## Personnages et sprites
 - Les personnages sont affichés d'après des **planches fournies par l'utilisateur** (générées avec Gemini) : `look.planche` → `SHEETS` dans `src/render/sheets.js`, dessin par `drawNpcPlanche`. Concerne Manu, Luna, Hailey, Harry, Remy, Myst, Ed, Igor, Jade, Suzie, Simplet, l'esprit et les héros / héroïnes (`hero_*`, cheveux recolorables). Les outils de découpe sont dans `tools/` (`planches-v3.py`, `hero-sheets.py`, `hero2-sheets.py`…), les images d'origine dans `docs/sprites/`.
@@ -29,7 +40,7 @@
 - Toutes les planches sont **préchargées au démarrage** (`preloadSheets`, main.js) et le **profil droit est un miroir préparé une fois** (`mirrored`) : ne pas retourner les images à chaque frame. `sheets.js` ne garde que les planches utilisées (test `tests/sheets.test.js`) : retirer une planche abandonnée.
 - **Pose debout** : à l'arrêt, tout personnage se tient debout jambes droites. Après tout outil qui réécrit une planche, lancer `python3 -I tools/stand-frames.py` (5e colonne « debout », `stand: 4`). Les habitants immobiles ne suivent pas le héros du regard ; ils ne le regardent que pendant la discussion.
 - **Éclats de Gemini** : les petits éclats dessinés sur la frappe des coups d'outils sont gardés, pour tous les personnages ; on les demande dans les prompts d'outils.
-- Franck, Rouky et Golgolas n'ont pas de planche : style « pixel moderne » décrit par `CAST` dans `src/render/folk.js` (`look.folk` dans `src/data/npcs.js` ; les silhouettes, coiffures, chapeaux et vêtements disponibles sont listés dans `folk.js`). Style visé : `docs/personnages-reference.jpg`. Le dessin par code (`paperdoll.js`, `rawChar`) ne sert que de secours.
+- Franck, Rouky, Golgolas, Jojo et le cocher ont aussi leur planche ; le « pixel moderne » (`src/render/folk.js`) et `paperdoll.js` ne servent que de secours ou aux habitants sans planche.
 
 ## Décors en WebP (règle de l'utilisateur, 04/12)
 - **Les images de `assets/decors/` sont en WebP SANS PERTE, jamais en PNG ni en JPEG** (−40 % à télécharger, pixels identiques). Les outils de découpe produisent du PNG puis appellent tout seuls `tools/decors-webp.py` (conversion, vérification pixel par pixel, PNG supprimé). Tout autre outil qui écrit un décor : finir par `python3 -I tools/decors-webp.py`. `tests/decors.test.js` refuse tout autre format (et le WebP avec perte). Décor redessiné sous le même nom : augmenter `DECOR_REV` (`decors.js`).
