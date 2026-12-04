@@ -1,41 +1,41 @@
 # Farmwest
 
-Une ferme au Far West (anciennement Farm'tastic). Feuille de route : `docs/ROADMAP.md`.
+Une ferme au Far West (anciennement Farm'tastic) : jeu de ferme pixel art multijoueur (style Stardew Valley, cultures façon Hay Day), en JavaScript natif (modules ES), sans build.
 
-Moteur de jeu de ferme pixel art multijoueur (style Stardew Valley, cultures façon Hay Day), en JavaScript natif (modules ES), sans build.
+Jeu en ligne : https://zedtk.com/farmwest/
 
 ## Lancer
 - `npm run serve` puis http://localhost:8080 (les modules ES exigent un serveur, pas `file://`).
-- GitHub Pages fonctionne tel quel.
-
-## Supabase
-1. Authentication → activer **Anonymous sign-ins**.
-2. SQL Editor → exécuter `supabase_ferme.sql` (tables préfixées `ferme_` ; `supabase_schema.sql` est l'ancien schéma, non utilisé).
-3. Renseigner `SUPABASE_URL` et `SUPABASE_KEY` (clé anon) dans `src/config.js`.
-Sans configuration : jeu solo, sauvegarde locale.
+- Sans serveur de jeu (local, GitHub Pages) : solo, sauvegarde sur l'appareil.
 
 ## Arborescence
 ```
 src/
-  config.js         réglages (Supabase, temps, autosave, réseau)
-  data/             registres : items, crops, recipes, animals, look
-  core/             état sauvegardé (state), contexte de jeu (game), bus d'événements
-  world/map.js      zones, collisions, génération déterministe
-  systems/          logique pure, SANS DOM : farming, animals, resources, combat,
-                    economy, inventory, player, social, time, weather, movement, actions
-  net/              supabase (auth), save (adaptateurs local/cloud), multiplayer (Realtime)
-  render/           sprites procéduraux, sol pré-rendu, renderer (caméra, culling, tri Y)
-  ui/               hud, menu, customize, input, dom
-  main.js           assemble tout + boucle de jeu
-tests/              un fichier par système (node:test)
+  config.js    réglages (temps, autosave, réseau)
+  data/        contenu : objets, recettes, habitants, textes…
+  core/        état sauvegardé (state), contexte de jeu (game), bus d'événements
+  world/       cartes, collisions, génération
+  systems/     logique pure, SANS DOM
+  net/         serveur de jeu, sauvegardes, multijoueur
+  render/      sprites, décors, caméra
+  ui/          HUD, menus, panneaux, commandes
+  audio/       musiques et sons
+  main.js      assemble tout + boucle de jeu
+server/        serveur de jeu (Node.js, WebSocket, PostgreSQL)
+tests/         tests (node:test)
+tools/         découpe des images, audits, simulations
+assets/        images du jeu
+docs/          carnet, feuille de route, manuel, images d'origine
+deploy/        installation du VPS
 ```
 
-## Tests
-- Tout : `npm test`
-- Un système : `node --test tests/farming.test.js`
-- Les systèmes reçoivent `rnd` et `now` injectables (voir `tests/helpers.js`) → tests déterministes, sans navigateur.
+## Tests et mise en ligne
+- Tout : `npm test` ; un système : `node --test tests/farming.test.js`.
+- Un `git push` sur `main` lance les tests sur GitHub puis met le jeu en ligne s'ils passent.
+- `index.html` et `sw.js` sont générés depuis `play.html` (`node tools/build-index.mjs`).
 
 ## Étendre
-- Objet / culture / recette / animal : ajouter une entrée dans `src/data/`.
-- PNJ : `Engine.registerNPC({ id, name, look, x, y, dialog: [...], loves: [...] })`.
-- Nouveau système : fichier dans `src/systems/` (fonctions `(g, ...)`, événements via `g.bus`), appel dans la boucle de `main.js`, test dans `tests/`.
+- Objet, recette, animal, habitant : ajouter une entrée dans `src/data/`.
+- Nouveau système : fichier dans `src/systems/` (fonctions `(g, ...)`, événements via `g.bus`), appel dans `main.js`, test dans `tests/`.
+
+Règles du projet : `CLAUDE.md`. Feuille de route : `docs/ROADMAP.md`. Hébergement : `deploy/README.md`.

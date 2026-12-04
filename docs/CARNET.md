@@ -460,3 +460,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 04/12 (après-midi) : **décisions d'équilibrage appliquées** (v0.6.29) : énergie max 120 (cadeau du niveau 5), plats × 1,3, buissons 3-5, champignons mangeables, carrière 6/j, XP des niveaux 6-10 × 0,8 (11-12 gardent leurs écarts), poulailler 1 500 $ dès le niveau 3 (plus de chantier, matériaux rendus), bâtiments en argent, poules 150 $ × 3, métier de tisseur (ancien couturier : chapeau de paille, bonnet, foulard, gilet), patron du sac en toile (+2 places) au niveau 6. Bug trouvé par le robot et corrigé avant envoi : `fill` manquant dans mail.js.
 
 - 04/12 : HANDOFF fusionné dans CLAUDE.md puis supprimé. Déploiement réparé (remise à zéro : `ferme_saves_hist` manquait dans un truncate, le serveur ne démarrait pas dans les tests).
+
+- 05/12 : README réécrit ; images remplacées retirées (carrière v3 et escaliers avec leur outil : `assets/carriere_haut-v4.png` est maintenant l’original ; ancienne planche diligence, anciens héros). ❓ Carrière : passer l’image en WebP 1200 × 896 qualité 90 (≈ 360 Ko au lieu de 2,8 Mo) et la charger à l’approche ?
