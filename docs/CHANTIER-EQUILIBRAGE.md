@@ -11,7 +11,11 @@ jeu, il peut diverger sans le dire. `tools/joueur.mjs` (chantier 1) joue avec le
 → On étend le robot joueur : profils, nouvelles stratégies, relevés chiffrés. `simulate.mjs` reste pour comparer, puis sera retiré
 s'il n'apporte plus rien (❓ à trancher en fin de chantier).
 
-## Lot E1 — Le robot devient un « joueur-type » mesurable
+## Lot E1 — Le robot devient un « joueur-type » mesurable ✅ en partie (04/12)
+- [x] Moteur `tools/lib/joueur-core.mjs` (`playGame({ days, seed, profil })`) ; `tools/joueur.mjs [jours] [graine] [profil]` l'utilise (rapport identique à avant).
+- [x] 4 profils (`PROFILS`) ; relevés par jour : niveau, XP, argent gagné / dépensé, heure d'épuisement, nouveautés, minutes par activité.
+- [x] Nouvelles stratégies : champ (bêcher, semer, récolter), achat de graines, manger, vente aux marchands, place dans le sac (une pile par objet), exploration (découvreur).
+- [ ] **À faire avant de conclure** : le robot ne couvre que le début (≈ 14 premiers jours) ; il lui manque replanter en continu, forge, carrière profonde et minerais, Golgolas, monstres, pêche, animaux, agrandissements, enchères et demandes de l'étal. Sans elles, les chiffres au-delà du jour 20 mesurent le robot, pas le jeu.
 - [ ] **Profils** (hypothèses écrites en tête de fichier, modifiables) :
   - *Tranquille* : 30 min de jeu par jour réel, s'arrête à 60 % d'énergie, explore, parle beaucoup, vend peu.
   - *Moyen* : une journée de jeu entière, suit les quêtes, vend son surplus.
@@ -20,7 +24,9 @@ s'il n'apporte plus rien (❓ à trancher en fin de chantier).
 - [ ] **Stratégies manquantes** (sinon des pans entiers du jeu ne sont pas mesurés) : champ (bêcher, semer, arroser, récolter), pêche, cuisine pour l'énergie, animaux, marchands, forge, enchères, demandes de l'étal, cadeaux, carrière profonde.
 - [ ] **Relevés par jour** : argent (gagné, dépensé, d'où, pour quoi), énergie (quand elle s'épuise, à quelle heure), XP et niveau, objets produits / vendus / gardés, temps passé par activité, déblocages (jour du 1er accès à chaque zone, outil, recette, bâtiment, quête).
 
-## Lot E2 — Simulations massives
+## Lot E2 — Simulations massives ✅ outil prêt (04/12)
+- [x] `tools/simu-massive.mjs [parties par profil] [jours] [profils]` → `docs/EQUILIBRAGE-MASSIF.md` + `docs/equilibrage/massif-<date>.json` ; 100 parties de 120 jours en 3 min 36 (2 cœurs).
+- Première référence (robot encore limité) : niveau 5 vers le jour 7 (moyen) / 15 (tranquille), niveau 6 vers le jour 24-30, puis plus rien ; aucune nouveauté après le jour 14 ; énergie rarement épuisée (le robot manque d'activités, pas d'énergie).
 - [ ] `tools/simu-massive.mjs` : **des centaines de parties** (4 profils × N graines × 120 jours), en parallèle sur les cœurs (worker_threads) ; objectif : < 5 min pour 400 parties.
 - [ ] Résultats agrégés : médiane et dispersion (10 % / 90 %) par jour, par profil → `docs/equilibrage/<date>.json` (historique) et `docs/EQUILIBRAGE.md` (constats).
 - [ ] **Détecteurs** :
@@ -48,7 +54,8 @@ s'il n'apporte plus rien (❓ à trancher en fin de chantier).
 ## Ordre proposé
 E1 → E2 (outils) → E3 et E4 (analyses, propositions) → E5 (parcours). Un compte rendu à la fin de E2, puis de E3-E4, avec les propositions à valider.
 
-## Questions à trancher avant E3
-- ❓ Repères de rythme souhaités (niveau 10 vers quel jour pour le joueur moyen ? une nouveauté tous les combien de jours ?).
-- ❓ Combien de temps réel par jour joue le joueur-type « tranquille » ?
-- ❓ Le multi compte-t-il dans l'équilibrage (gains à plusieurs, marché commun) dès ce chantier, ou plus tard ?
+## Réponses de l'utilisateur (04/12)
+- **Rythme** : pas de jour cible. Le niveau 10 doit être atteignable **avant qu'on ait eu le temps de s'ennuyer**, et ressembler à une **première fin de partie** (d'autres zones se débloqueront plus tard). → Le lot E3 mesure l'ennui (moments creux, répétition, rien de nouveau depuis N jours) jusqu'au niveau 10, et propose de quoi le combler ou de raccourcir.
+- **Joueur tranquille** : **30 min de jeu réel par jour** (≈ 2 journées de jeu).
+- **Multi** : pris en compte **dès ce chantier** (gains à plusieurs, marché commun, cours partagés : 2 à 4 robots dans la même partie).
+- **Heure partagée** : réglé par la règle du jeu : **on ne rejoint une partie à plusieurs qu'avec un personnage neuf**, lié à cette partie : il se synchronise tout de suite sur l'heure du serveur. Le cas « joueur en avance sur le serveur » ne se présente donc pas (rien à changer).
