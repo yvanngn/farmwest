@@ -633,6 +633,8 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 .emo-roue::before { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: rgba(30,22,44,.55); border: 2px solid rgba(232,194,106,.5) }   /* 27/11 (soir) : le cercle, les boutons centrés sur son bord */
 .emo-roue button { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; font-size: 26px;
   transform: rotate(var(--a)) translateY(-90px) rotate(calc(-1 * var(--a))); background: rgba(40,30,60,.9); border: 2px solid var(--or, #e8c26a) }
+.emo-roue button { padding: 0; display: flex; align-items: center; justify-content: center; line-height: 1; text-align: center }   /* 04/12 (l'utilisateur) : smileys bien centrés dans leur cercle */
+.emo-roue button img { display: block }
 .emo-chat { position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; width: min(90vw, 420px) }
 .emo-chat input { flex: 1; font-size: 16px; padding: 8px 10px; border-radius: 10px }
 

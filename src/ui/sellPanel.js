@@ -16,10 +16,10 @@ export function createSellPanel(g, audio) {
   ov.querySelector('#sellClose').onclick = () => { audio.play('ui'); ov.classList.remove('on'); };
   function render() {
     const S = g.S, P = sellPlace(where), ids = invOrder(S).filter(P.accepts);
-    const total = ids.reduce((a, id) => a + (pick[id] || 0) * unitPrice(id, P.rate), 0);
+    const total = ids.reduce((a, id) => a + (pick[id] || 0) * unitPrice(id, P.rateOf(id)), 0);
     ov.querySelector('h2').textContent = P.name ? '💰 Vendre à ' + P.name : '📦 Bac de vente';
     const rows = ids.map(id => { const n = pick[id] || 0, it = ITEMS[id];
-      return `<div class="sell-row${n ? ' on' : ''}"><span class="sell-ic">${iconHTML(id)}</span><div class="sell-n"><b>${it.n}</b><small>×${S.inv[id]} · ${unitPrice(id, P.rate)} $/u</small></div>
+      return `<div class="sell-row${n ? ' on' : ''}"><span class="sell-ic">${iconHTML(id)}</span><div class="sell-n"><b>${it.n}</b><small>×${S.inv[id]} · ${unitPrice(id, P.rateOf(id))} $/u</small></div>
         <div class="sell-q"><button data-m="${id}" aria-label="moins">−</button><b>${n}</b><button data-p="${id}" aria-label="plus">+</button><button data-a="${id}" class="mini">Tout</button></div></div>`; }).join('');
     const log = (S.saleLog || []).map(x => `<li>${SEASONS[x.season]} j${x.day} : ${x.n} × ${ITEMS[x.id]?.n || x.id} → ${x.v} $</li>`).join('');
     body.innerHTML = `<div class="sell-tabs"><button data-t="0" class="${showLog ? '' : 'on'}">Vendre</button><button data-t="1" class="${showLog ? 'on' : ''}">📜 Ventes passées</button></div>`

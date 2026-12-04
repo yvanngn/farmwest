@@ -6,4 +6,7 @@ export const CROPS = {
   carrot: { grow: 120, yield: 2, c: '#ef7b2a' },
   hay: { grow: 90, yield: 3, c: '#c9b04a' }   // foin : nourriture des animaux
 };
-for (const v of VEGGIES) if (v.n) CROPS[v.id] = { grow: v.grow, yield: 2, c: v.c };   // 27/11 : légumes de saison (data/veggies.js)
+for (const v of VEGGIES) if (v.n) CROPS[v.id] = { grow: v.grow, yield: 2, c: v.c };
+CROPS.carrot.grow = VEGGIES.find(v => v.id === 'carrot').grow;   // 04/12 : la carotte suit la règle des niveaux d'agriculture
+// 04/12 : l'arbre fruitier (agriculture niveau 5) : 3 jours pour grandir, puis des pommes tous les 2 jours, sans le replanter
+CROPS.pommier = { grow: 3600, regrow: 2400, yield: 4, fruit: 'pomme', tree: true, c: '#3a8a3a' };   // 27/11 : légumes de saison (data/veggies.js)

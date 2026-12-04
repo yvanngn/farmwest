@@ -1,7 +1,8 @@
 // Coffres posés au sol (sur sa ferme) : on y range ce qu'on veut. Logique pure.
 import { isSolid, isPath, key } from '../world/map.js';
 import { add, canAdd, stackSize } from './inventory.js';
-import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { MSG } from '../data/messages.js';
+import { ITEMS } from '../data/items.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const CHEST_CELLS = 24;   // 💡 cases d'un coffre
 // 25/11 (demande de l'utilisateur) : chaque coffre a une couleur et un titre (« bois »…), en solo comme à plusieurs.
@@ -14,7 +15,7 @@ export function styleChest(c, { color, title } = {}) {
 }
 export const chestAt = (S, x, y) => (S.scene || 'farm') === 'farm' && (S.chests || []).find(c => c.x === x && c.y === y) || null;
 const cellsUsed = (c, st) => Object.values(c.items).reduce((a, n) => a + Math.ceil(n / st), 0);
-export const chestRoom = (S, c, id) => { const st = stackSize(S), n = c.items[id] || 0, free = CHEST_CELLS - cellsUsed(c, st); return free * st + (n % st ? st - (n % st) : 0); };
+export const chestRoom = (S, c, id) => { const st = stackSize(S), n = c.items[id] || 0, free = (c.cells || CHEST_CELLS) - cellsUsed(c, st); return free * st + (n % st ? st - (n % st) : 0); };
 
 export function placeChest(g, x, y, id = 'chest') {   // 25/11 : aussi le coffre en or (chest_gold)
   const S = g.S;
@@ -29,6 +30,7 @@ export function placeChest(g, x, y, id = 'chest') {   // 25/11 : aussi le coffre
 }
 // Ranger (sac → coffre) ou reprendre (coffre → sac) jusqu'à n objets ; renvoie le nombre déplacé.
 export function store(g, c, id, n) {
+  if (c.placard && !(ITEMS[id] && ITEMS[id].eat)) { g.bus.emit('toast', MSG.cuisine.queNourriture); return 0; }   // 04/12 : les placards de la cuisine
   const S = g.S, k = Math.min(n, S.inv[id] || 0, chestRoom(S, c, id));
   if (k <= 0) return 0;
   add(g, id, -k); c.items[id] = (c.items[id] || 0) + k;

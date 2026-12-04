@@ -9,7 +9,9 @@ import { levelOf } from './level.js';
 // Temps qui passe, jours, saisons, sommeil.
 import { CFG } from '../config.js';
 import { SPAWN } from '../world/map.js';
-import { rollWeather } from './weather.js';
+import { rollWeather, meteoCultures } from './weather.js';
+import { CROPS } from '../data/crops.js';
+import { VEGGIES } from '../data/veggies.js';
 import { rollRainbow } from './nature.js';
 import { animalsNewDay } from './animals.js';
 import { socialNewDay } from './social.js';
@@ -48,7 +50,8 @@ export function newDay(g, slept) {
   animalsNewDay(S);
   socialNewDay(S);
   regrow(g);
-  cropsNewDay(S); mailNewDay(g, levelOf(S.pxp || 0)); const paid = standNewDay(g); mairieNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
+  cropsNewDay(S); { const m = meteoCultures(g, CROPS, id => (VEGGIES.find(v => v.id === id) || {}).s); if (m && (m.avance || m.retard || m.perdues)) g.bus.emit('toast', fill(MSG.time['meteo_' + S.weather], m)); }   // 04/12 : météo vivante
+  mailNewDay(g, levelOf(S.pxp || 0)); const paid = standNewDay(g); mairieNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
   if (!slept && paid) g.bus.emit('toast', fill(MSG.time.franckCoursierNuit, { total: paid.total }));   // 19/11 : l'étal vend pendant la nuit
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);

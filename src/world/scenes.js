@@ -733,7 +733,7 @@ LAYOUTS.ranch = (() => {
   const W = 44, H = 28, m = grid(W, H, 's');
   for (let y = 0; y <= 13; y++) { m[y][15] = '.'; m[y][16] = '.'; }   // allée d'entrée (nord)
   for (let x = 15; x < W; x++) { m[12][x] = '.'; m[13][x] = '.'; } for (let y = 12; y <= 22; y++) { m[y][41] = '.'; m[y][42] = '.'; } m[21][43] = '.'; m[22][43] = '.';
-  for (let y = 2; y <= 5; y++) for (let x = 4; x <= 9; x++) m[y][x] = 'H';
+  for (let y = 1; y <= 5; y++) for (let x = 2; x <= 11; x++) m[y][x] = 'H';   // 04/12 (l'utilisateur) : la grande maison du Maire (le spa à l'étage) ; la mairie est au centre-ville
   for (let y = 2; y <= 6; y++) for (let x = 36; x <= 41; x++) m[y][x] = 'B';
   for (let x = 5; x <= 33; x++) { m[15][x] = 'f'; m[25][x] = 'f'; } for (let y = 15; y <= 25; y++) { m[y][5] = 'f'; m[y][33] = 'f'; }
   m[15][15] = '.'; m[15][16] = '.';   // portail de l'enclos
@@ -798,7 +798,7 @@ LAYOUTS.port = (() => {
   return m.map(r => r.join(''));
 })();
 
-export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb%';   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
+export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb%~';   // ~ : pont coupé (04/12)   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
 export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 
@@ -976,6 +976,18 @@ LAYOUTS.zoo = (() => {
 SCENES.zoo = { W: 34, H: 24, outdoor: true, doors: [] };
 openDoors('zoo', [[16, 0], [17, 0]], 'musee', { x: 15.9, y: 21.8 });
 openDoors('musee', [[15, 23], [16, 23]], 'zoo', { x: 16.9, y: 1.8 }, line(15, 13, 16, 22));
+// 04/12 (demande de l'utilisateur) : une rivière descend de l'ouest de la caverne sombre (montagne) jusqu'à la mer, au sud,
+// en passant à l'ouest du musée et du zoo. Un pont (=) partout où elle coupe un chemin ; vers le zoo, le pont est coupé (~)
+// pour le moment (le zoo ouvrira plus tard).
+export const RIVIERE = { montagne: [23, 24], musee: [1, 2], zoo: [2, 3] };
+for (const [sc, xs] of Object.entries(RIVIERE)) {
+  const L = LAYOUTS[sc];
+  for (let y = 0; y < L.length; y++) for (const x of xs) {
+    const t = L[y][x];
+    setCell(sc, x, y, t === '.' || t === 'D' ? (sc === 'zoo' ? '~' : '=') : 'w');
+  }
+}
+for (const y of [10, 11, 12, 13]) setCell('musee', 0, y, 'D');   // (les portes vers le ranch restent des portes)
 LAYOUTS.route_ville = roadLayout(40, 10, true);
 SCENES.route_ville = { W: 40, H: 10, outdoor: true, doors: [{ x: 0, y: 4, to: 'town', spawn: { x: 32.2, y: 10.6 } }, { x: 0, y: 5, to: 'town', spawn: { x: 32.2, y: 10.6 } },
   { x: 39, y: 4, to: 'rondpoint', spawn: { x: 1.6, y: 8.9 } }, { x: 39, y: 5, to: 'rondpoint', spawn: { x: 1.6, y: 8.9 } }] };

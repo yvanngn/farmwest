@@ -27,6 +27,9 @@ import { xpBar } from '../systems/level.js';
 import { SLOTS, equipped, equippable, equip, unequip } from '../systems/equip.js';
 import { isUnlocked } from '../systems/market.js';
 import { canRepairBench, repairBench } from '../systems/economy.js';
+import { etatSucces, FAMILLES } from '../systems/succes.js';   // 04/12
+import { MSG as MSGS, fill as mfill } from '../data/messages.js';
+import { peutConstruireCuisine, construireCuisine, CUISINE_COUT } from '../systems/cuisine.js';   // 04/12
 import { WORKBENCH } from '../data/buildings.js';
 import { craftHand, canCraftHand } from '../systems/cooking.js';
 import { buyPattern, hasPattern } from '../systems/pots.js';
@@ -50,7 +53,7 @@ import { planchePortrait } from '../render/sprites.js';
 import { hearts, POINTS_PER_HEART, DEGREES, DEGREE_NAMES, tasteOf } from '../systems/social.js';
 import { ITEMS as ALL_ITEMS } from '../data/items.js';
 import { slots, usedSlots, stackSize } from '../systems/inventory.js';
-import { canUpgrade, upgradeTool, miningLevel, nextXp, toolTier, hasTool, skillLevel } from '../systems/skills.js';
+import { canUpgrade, upgradeTool, miningLevel, nextXp, toolTier, hasTool, skillLevel, agriOk } from '../systems/skills.js';
 import { NEED, SKILL_NAMES, SKILL_MAX } from '../data/tools.js';
 import { VEINS } from '../data/nature.js';
 
@@ -72,7 +75,7 @@ export function tabShown(S, k) {
 export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
   { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
-  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques'], ['collection', '🗃️', 'Collection']] },   // 27/11 (lot 3) : statistiques
+  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques'], ['collection', '🗃️', 'Collection'], ['succes', '🏆', 'Succès']] },   // 27/11 (lot 3) : statistiques
   { id: 'partie', n: '⚙ Paramètres', items: [['joueurs', '👥', 'Joueurs'], ['aide', '❓', 'Aide'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }   // 04/12 (U5) : ❓ Aide = le manuel du joueur
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
@@ -83,7 +86,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { collection: '🗃️ Collection', pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { succes: '🏆 Succès', collection: '🗃️ Collection', pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -92,7 +95,7 @@ export function createMenu(g, opts) {
   let tab = 'sac', recCat = 'feu', recPage = 0, jmode = false;
   const card = (h, cls = '') => `<div class="card ${cls}">${h}</div>`;
   // grille d'achat d'un commerce (×1 et ×5)
-  const shopGrid = (S, id) => '<div class="grid">' + [...SHOPS[id].sells, ...(SHOPS[id].seasonal ? seasonSeeds(S.season || 0) : [])].filter(k => isUnlocked(S, k)).map(k => {   // 27/11 : + graines de saison
+  const shopGrid = (S, id) => '<div class="grid">' + [...SHOPS[id].sells, ...(SHOPS[id].seasonal ? seasonSeeds(S.season || 0) : [])].filter(k => isUnlocked(S, k) && agriOk(S, ITEMS[k])).map(k => {   // 27/11 : + graines de saison
     const x = it(k);
     return card(`<div class="t">${iconHTML(k)} <b>${x.n}</b></div><div>${x.buy} $${x.eat ? ' · se mange' : ''}</div><div class="row" style="margin:0"><button data-buy="${k}" ${S.money >= x.buy ? '' : 'disabled'}>Acheter</button><button data-buy5="${k}" ${S.money >= x.buy * 5 ? '' : 'disabled'}>×5</button></div>`); }).join('') + '</div>';
   const patternGrid = (S, shop) => { const ps = Object.entries(PATTERNS).filter(([, p]) => p.shop === shop && p.recipe !== 'chaudron');   // 20/11 : le chaudron vient de Remy
@@ -127,6 +130,11 @@ export function createMenu(g, opts) {
           : `<div class="col-cell ombre" title="${esc(CTX.inconnu)}">${iconHTML(id)}<b>???</b><small>${CTX.inconnu}</small></div>`; }).join('');
       return `<p class="info">${CTX.info} <b>${efill(CTX.compte, { n: collectionCount(S), total: all })}</b></p>${tabs}<div class="col-grid">${cells}</div>`;
     },
+    succes(S) {   // 04/12 (demande de l'utilisateur) : succès et trophées, par famille
+      const E = etatSucces(S), n = E.filter(s => s.ok).length;
+      return `<p class="info">${esc(mfill(MSGS.succes.info, { n, total: E.length }))}</p>` + Object.entries(FAMILLES).map(([f, titre]) => `<h3>${titre}</h3><div class="grid">` + E.filter(s => s.f === f).map(s =>
+        card(`<div class="t">${s.ok ? s.i : '🔒'} <b>${esc(s.n)}</b>${s.ok ? ' ✔' : ''}</div><div><small>${esc(s.d)}</small></div>${s.ok ? '' : `<div class="xp"><span>${s.cur.toLocaleString('fr-FR')} / ${s.but.toLocaleString('fr-FR')}</span><div class="bar"><i style="width:${Math.round(100 * s.cur / s.but)}%;background:linear-gradient(90deg,#c99a3a,#ffdf8a)"></i></div></div>`}`)).join('') + '</div>').join('');
+    },
     stats(S) {   // 27/11 (lot 3, [8], demande de l'utilisateur) : statistiques
       const FI = Object.fromEntries(FISH.map(f => [f.id, f])), rn = id => (ITEMS[id] ? ITEMS[id].i + ' ' + ITEMS[id].n : id);
       const rl = repLevel(S), rx = repXp(S), rn2 = repNext(S), rp = Math.round(100 * rx / rn2), full = standCap(S) >= STAND_MAX;   // 01/12 (patch 0.4.0) : réputation de l'étal (affichée ici seulement)
@@ -159,7 +167,7 @@ export function createMenu(g, opts) {
       const bar = sk => { const xp = ((S.skills || {})[sk] || { xp: 0 }).xp, lv = skillLevel(S, sk), nx = nextXp(xp), pct = nx ? Math.round(xp / nx * 100) : 100;
         return `<div class="xp"><b>${SKILL_NAMES[sk]} niveau ${lv}${lv >= SKILL_MAX ? ' (max)' : ''}</b><span>${xp}${nx ? ' / ' + nx : ''} XP</span><div class="bar"><i style="width:${pct}%;background:linear-gradient(90deg,#c99a3a,#ffdf8a)"></i></div></div>`; };
       const row = (t, sk, n) => `<li>${skillLevel(S, sk) >= n ? '✅' : '🔒'} ${t} — ${sk === 'wood' ? 'bûcheron' : 'minage'} ${n}</li>`;
-      return bar('mining') + bar('wood') + '<p class="info">Plus d’amélioration d’outils : ce sont tes compétences qui comptent. Casse des cailloux et coupe des arbres pour progresser (niveau 10 au maximum).</p><ul class="reqs">'
+      return bar('mining') + bar('wood') + bar('farm') + '<p class="info">Plus d’amélioration d’outils : ce sont tes compétences qui comptent. Casse des cailloux et coupe des arbres pour progresser (niveau 10 au maximum).</p><ul class="reqs">'
         + row('Arbre tombé qui barre la forêt', ...NEED.forestTree) + row('Gros cailloux de la carrière', ...NEED.boulder)
         + Object.entries(NEED.vein).filter(([v]) => v !== 'tin').map(([v, n]) => row(VEINS[v].n, 'mining', n)).join('') + '</ul>';
     },
@@ -174,6 +182,10 @@ export function createMenu(g, opts) {
         const r = canRepairBench(S), c = WORKBENCH.cost;
         return card(`<div class="t">${WORKBENCH.i} <b>${WORKBENCH.n}</b></div><div>L'établi de ta maison, pour fabriquer des objets</div>`
           + (S.workbench ? '<div>Réparé ✔</div>' : `<div>${c.money} $ · ${c.wood} 🪵 · ${c.stone} 🪨</div><button data-bench="1" ${r.ok ? '' : 'disabled'}>Réparer</button>${r.ok ? '' : `<small>${why[r.why] || ''}</small>`}`));
+      })() + (() => {   // 04/12 : la cuisine western (cabane retapée)
+        const r = peutConstruireCuisine(S), c = CUISINE_COUT, why = { cabane: 'Retape d’abord la cabane', money: "Pas assez d'argent", wood: 'Pas assez de bois', stone: 'Pas assez de pierre', tissu: 'Pas assez de tissu' };
+        return card(`<div class="t">🍳 <b>Cuisine western</b></div><div>Dans la cabane : un fourneau (plats plus rapides, plus d’énergie) et de grands placards pour la nourriture</div>`
+          + (S.cuisine ? '<div>Construite ✔</div>' : `<div>${c.money} $ · ${c.wood} 🪵 · ${c.stone} 🪨 · ${c.tissu} 🧵 <small>(${S.inv.tissu || 0})</small></div><button data-cuisine="1" ${r.ok ? '' : 'disabled'}>Construire</button>${r.ok ? '' : `<small>${why[r.why] || ''}</small>`}`));
       })() + '</div>';
     },
     animals(S) {
@@ -308,7 +320,7 @@ export function createMenu(g, opts) {
     // déployer la tente, acheter au magasin… ne faisaient plus rien. Une poignée par ligne désormais.
     deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; recPage = 0; }, rpage: d => { recPage = Math.max(0, recPage + +d); }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
     sellto: s => { document.getElementById('ovBag').classList.remove('on'); g.bus.emit('open', 'sellTo:' + s); }, equip: id => equip(g, id), unequip: k => unequip(g, k),
-    bag: () => buyBag(g), bench: () => repairBench(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
+    bag: () => buyBag(g), bench: () => repairBench(g), cuisine: () => construireCuisine(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };
   let selG = null;   // 27/11 (nuit) : rubrique ouverte sans écran (ex. « Partie » en solo : Carte et Réglages sont des boutons d'action)
   function render() {

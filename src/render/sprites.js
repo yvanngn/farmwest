@@ -642,6 +642,13 @@ export function drawRock(c, x, y, o, hard = false) {
 const STEM = '#3f7a28', LEAF = '#64ad3c', LEAF_L = '#8fd05a';
 export function drawCrop(c, x, y, p, now) {
   const pr = cropProgress(p, now), px = x * T, py = y * T, R = (a, b, w, h, col) => { c.fillStyle = col; c.fillRect(px + a, py + b, w, h); };
+  if (p.crop === 'pommier') {   // 04/12 : l'arbre fruitier (agriculture niveau 5) : jeune pousse, puis arbre ; pommes rouges quand c'est mûr (⏳ dessin Gemini)
+    const grand = pr >= 1 || p.adulte;
+    if (!grand && pr < .5) { R(7, 4, 2, 9, '#6a4a2a'); R(4, 2, 8, 5, LEAF); R(5, 1, 6, 2, LEAF_L); return; }
+    R(6, 4, 4, 10, '#6a4a2a'); R(0, -10, 16, 15, '#3a8a3a'); R(2, -12, 12, 4, '#4aa04a'); R(1, -8, 4, 3, LEAF_L);
+    if (pr >= 1) for (const [a2, b2] of [[3, -6], [10, -8], [6, -2], [12, -2], [4, 0]]) { R(a2, b2, 2, 2, '#d8342a'); R(a2, b2, 1, 1, '#f07a6a'); }
+    return;
+  }
   if (pr < .25) { R(5, 10, 6, 2, '#5e391e'); R(7, 9, 2, 1, '#94643a'); return; }
   if (pr < .6) { R(7, 7, 2, 5, STEM); R(4, 6, 3, 2, LEAF); R(9, 5, 3, 2, LEAF); R(4, 6, 1, 1, LEAF_L); return; }
   const ripe = pr >= 1, b = ripe && Math.sin(now / 220 + x * 1.7) > .8 ? -1 : 0;

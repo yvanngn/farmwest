@@ -13,7 +13,7 @@ import { ITEMS } from '../data/items.js';
 import { gainPxp, XP } from './level.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
-export const LETTER_LEVEL = 5;
+export const LETTER_LEVEL = 6;   // 04/12 (l'utilisateur) : niveau 5 → 6
 export const METEOR_HITS = 5000, STONE_EVERY = 10;
 export const CENTER_NEEDS = [{ wood: 500, stone: 500, mush: 200 }];   // niveau 2 : à définir par l'utilisateur
 export const CENTER_STACKS = [10, 15];                                 // piles du sac selon le niveau du centre

@@ -117,7 +117,21 @@ export const MSG = {
   etal: {
     suzieDonneMorceau: '🪵 Suzie t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.',
   },
+  succes: {
+    obtenu: '🏆 Succès obtenu : {i} {n} !',
+    info: 'Tes objectifs à long terme. Obtenus : {n} sur {total}.',
+  },
+  cuisine: {
+    construite: '🍳 Harry a monté ta cuisine western dans la cabane : un fourneau et de grands placards !',
+    titre: '🍳 La cuisine',
+    choix: 'Le fourneau chauffe, les placards attendent…',
+    fourneau: '🍳 Cuisiner au fourneau',
+    placards: '🗄️ Ouvrir les placards',
+    rien: 'Rien pour l’instant.',
+    queNourriture: '🗄️ Les placards, c’est pour la nourriture.'
+  },
   farming: {
+    fautNiveauAgriculture: '🌾 Il faut le niveau {niveau} d’agriculture pour semer ça.',
     impossibleBecherIci: 'Impossible de bêcher ici : il faut de l’herbe libre sur la ferme.',
     fautPelleDans: 'Il te faut la pelle (dans la grange) pour labourer.',
     carresRecoltesCoup: '🌾 {keys} carrés récoltés d\'un coup !',
@@ -135,6 +149,10 @@ export const MSG = {
     ratePoissonEst: 'Raté ! Le poisson s’est décroché. Touche vite quand le « ! » apparaît.',
     poissonEstEchappe: 'Le poisson s’est échappé…',
     sacPleinRelaches: 'Sac plein : tu relâches le poisson.',
+    tropTot: '🎣 Trop tôt ! Attends que le bouchon plonge… le poisson a filé.',
+    fausseTouche: '🎣 Ce n’était qu’une fausse touche : le poisson a eu peur.',
+    tropTard: '🎣 Trop tard ! Le poisson a décroché. Touche dès que le bouchon plonge.',
+    rienNeMord: 'Rien ne mord ici, à cette heure-ci… Essaie un autre endroit, une autre heure ou une autre saison.',
   },
   foret: {
     grosChampignon: 'Un gros champignon ! 🍄',
@@ -276,6 +294,11 @@ export const MSG = {
     nouvelleRecetteCoffre: '📦 Nouvelle recette : le coffre (80 bois + 20 pierres) — 📜 Recettes',
   },
   rouky: {
+    sujetPoissons: '🐟 Ta collection de poissons',
+    merciPoissons: 'Oh ! {liste}… Je ne l’avais pas encore dans ma collection ! Tiens, une petite pochette pour chacun.',
+    rienDeNeuf: 'Tu n’as rien que je n’aie déjà… Ramène-moi une sorte de poisson que je n’ai pas encore !',
+    ouEnEst: 'Ma collection : {n} sortes sur {total}. Chaque eau a ses poissons, et chaque saison les siens.',
+    collectionFinie: 'Toutes les sortes ! Ma collection est complète, grâce à toi. Merci, l’ami.',
     recuUneCanne: '🎣 Tu as reçu une canne à pêche sommaire ! Vise l’eau pour lancer.',
     nouvelleQuetePrincipale: '📜 Nouvelle quête principale : La canne de Rouky',
   },
@@ -299,6 +322,10 @@ export const MSG = {
     achete: '🛒 Acheté à {who} : {o} × {id} (−{price} $)',
   },
   time: {
+    meteo_rain: '🌧️ La pluie arrose tes cultures : elles prennent de l’avance.',
+    meteo_storm: '⛈️ Orage cette nuit ! La pluie fait pousser tes cultures… mais la grêle en a couché {perdues}.',
+    meteo_drought: '🏜️ Sécheresse : tes cultures souffrent de la chaleur et prennent du retard.',
+    meteo_snow: '❄️ Il neige : tes cultures qui ne sont pas d’hiver prennent du retard.',
     franckCoursierNuit: '🌙 Franck, le coursier de nuit, t\'a apporté {total} $ pour tes ventes à l\'étal.',
     bonneNuit: 'Bonne nuit… 🌙',
     n18hPenseAller: '🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !',

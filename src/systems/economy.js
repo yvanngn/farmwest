@@ -3,7 +3,7 @@ import { noteSold } from './collection.js';
 // Argent : vente, boutique, fabrication.
 import { ITEMS } from '../data/items.js';
 import { bump } from './stats.js';
-import { SELL_RATE, SHOP_BUYS, SHOP_NAMES } from '../data/shops.js';
+import { SELL_RATE, SHOP_BUYS, SHOP_NAMES, SHOP_RATE_ITEM } from '../data/shops.js';
 import { ANIMALS } from '../data/animals.js';
 import { RECIPES } from '../data/recipes.js';
 import { BUILDINGS, WORKBENCH } from '../data/buildings.js';
@@ -39,8 +39,8 @@ export { STACKS };
 export const sellable = id => !!ITEMS[id] && !ITEMS[id].keep && !ITEMS[id].relic;   // 25/11 : les objets volés du musée ne se vendent pas
 // où l'on vend : shop:<id> = un marchand (ce qu'il rachète, 20 % depuis le 25/11) ; sans lieu = prix plein. (Plus de décharge.)
 export function sellPlace(where) {
-  if (where && where.startsWith('shop:')) { const s = where.slice(5), f = SHOP_BUYS[s]; return { rate: SELL_RATE.shop, accepts: id => sellable(id) && !!f && f(id, ITEMS[id]), name: SHOP_NAMES[s] || s }; }
-  return { rate: 1, accepts: sellable, name: '' };
+  if (where && where.startsWith('shop:')) { const s = where.slice(5), f = SHOP_BUYS[s]; return { rate: SELL_RATE.shop, rateOf: id => (SHOP_RATE_ITEM[s] || {})[id] || SELL_RATE.shop, accepts: id => sellable(id) && !!f && f(id, ITEMS[id]), name: SHOP_NAMES[s] || s }; }
+  return { rate: 1, rateOf: () => 1, accepts: sellable, name: '' };
 }
 export const unitPrice = (id, rate = 1) => Math.max(1, Math.round(ITEMS[id].p * rate));
 export function sellItems(g, picks, where) {
@@ -49,7 +49,7 @@ export function sellItems(g, picks, where) {
   for (const [id, want] of Object.entries(picks)) {
     const n = Math.min(Math.floor(want) || 0, S.inv[id] || 0);
     if (n <= 0 || !P.accepts(id)) continue;
-    const v = unitPrice(id, P.rate) * n; gain += v;
+    const v = unitPrice(id, P.rateOf(id)) * n; gain += v;
     S.inv[id] -= n; if (S.inv[id] <= 0) { delete S.inv[id]; if (S.sel === id) S.sel = 'hand'; }
     sold.push({ id, n, v }); noteSold(S, id, n, v);   // 01/12 : collection
   }

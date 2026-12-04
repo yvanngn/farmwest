@@ -52,7 +52,7 @@ export const BOTTES_MAIL = [
 // 27/11 (soir, choix de l'utilisateur) : les niveaux 2, 3 et 4 offrent un objet (lettre du Maire, objet en pièce jointe) et
 // ouvrent de nouveaux meubles à l'établi (recettes : data/furniture_data.js). Textes 🆕, cadeaux 💡.
 export const LEVEL_GIFTS = {
-  2: { items: { carrot_seed: 10 }, lines: ['« Niveau 2 ! Bravo, tu prends tes marques.', 'Voici des graines de carotte pour ton potager. Et regarde ton établi : tu sais maintenant fabriquer une table et des chaises. — Manu »'] },
+  2: { items: { corn_seed: 10 }, lines: ['« Niveau 2 ! Bravo, tu prends tes marques.', 'Voici des graines de maïs pour ton potager. Et regarde ton établi : tu sais maintenant fabriquer une table et des chaises. — Manu »'] },
   3: { items: { wood: 30 }, lines: ['« Niveau 3 ! La ville entière est fière de toi.', 'Je t’envoie du bois. Ton établi sait maintenant faire une armoire, une étagère et un tapis de paille : à toi de décorer ! — Manu »'] },
   4: { items: { lanterne: 1 }, lines: ['« Niveau 4 ! Une vraie fermière, un vrai fermier de Farmwest.', 'Voici une lanterne pour égayer tes soirées. Tu peux aussi fabriquer une cheminée, pour l’hiver. — Manu »'] },
   5: { items: {}, maxE: 120, lines: ['« Niveau 5 ! Tu travailles si dur que tout Farmwest en parle.', 'Remy t’a préparé un fortifiant de sa recette : tu te sentiras plus endurant(e) à partir d’aujourd’hui. — Manu »'] },   // 04/12 (décision de l'utilisateur) : énergie max 100 → 120

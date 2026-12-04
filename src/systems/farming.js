@@ -8,7 +8,7 @@ import { moundAt } from './mounds.js';
 import { add, has } from './inventory.js';
 import { isWet } from './weather.js';
 import { useEnergy } from './player.js';
-import { hasTool } from './skills.js';
+import { hasTool, gainXp, agriOk, AGRI_XP } from './skills.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const cropProgress = (p, now) => Math.min(1, (now - p.t0) / 1000 / CROPS[p.crop].grow);
@@ -41,8 +41,10 @@ export function plant(g, x, y, seedId) {
   const S = g.S, k = key(x, y), it = ITEMS[seedId];
   if (!isTilled(S, x, y) && it && it.seed && canTill(S, x, y)) { g.bus.emit('toast', AIDE.needTill); return false; }
   if ((S.scene || 'farm') !== 'farm' || !isTilled(S, x, y) || S.plots[k] || !it || !it.seed || !has(S, seedId)) return false;
+  if (!agriOk(S, it)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.farming.fautNiveauAgriculture, { niveau: it.agri })); return false; }   // 04/12
   add(g, seedId, -1);
   S.plots[k] = { crop: it.seed, t0: g.now() };
+  gainXp(g, 'farm', AGRI_XP.semer);
   g.bus.emit('sfx', 'plant');
   if (it.seed === 'wheat') tip(g, 'plant', AIDE.plantTip);
   return true;
@@ -50,10 +52,10 @@ export function plant(g, x, y, seedId) {
 
 function harvestOne(g, k) {
   const S = g.S, p = S.plots[k], C = CROPS[p.crop], [x, y] = k.split(',').map(Number);
-  add(g, p.crop, C.yield); bump(g, 'harvest', 1, p.crop);   // 27/11 : statistiques
+  add(g, C.fruit || p.crop, C.yield); bump(g, 'harvest', 1, p.crop); gainXp(g, 'farm', AGRI_XP.recolter);   // 27/11 : statistiques
   if (C.extra) for (const id in C.extra) add(g, id, C.extra[id]);
-  delete S.plots[k];
-  g.bus.emit('pop', { t: '+' + C.yield + ' ' + ITEMS[p.crop].i, x, y });
+  if (C.regrow) { p.t0 = g.now() - (C.grow - C.regrow) * 1000; p.adulte = 1; } else delete S.plots[k];   // 04/12 : l'arbre fruitier reste et redonne des fruits
+  g.bus.emit('pop', { t: '+' + C.yield + ' ' + ITEMS[C.fruit || p.crop].i, x, y });
   return C;
 }
 // 18/11 : à la faucille, on récolte d'un coup tout ce qui est mûr, sans se déplacer ; à la main, case par case.

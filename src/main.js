@@ -56,8 +56,8 @@ import { placeNPC, orbitNPC, findNPCAt, mystTick } from './systems/social.js';
 import { pickFieldTool } from './systems/repair.js';
 import { cookTick } from './systems/cooking.js';
 import { fishTick } from './systems/fishing.js';
+import { succesTick } from './systems/succes.js';   // 04/12
 import { coldTick } from './systems/cold.js';
-import { createFishPanel } from './ui/fishPanel.js';
 import { createParcPanel } from './ui/parcPanel.js';
 import { createParcShow } from './ui/parcShow.js';
 import { nightTip } from './systems/camp.js';
@@ -199,7 +199,7 @@ const calendarPanel = createCalendarPanel(g, audio);
 const mairiePanel = createMairiePanel(g, audio);   // 02/12 (patch 0.5.0)
 const potPanel = createPotPanel(g, audio);   // 20/11 : cuisine au chaudron   // 19/11 : le grand panneau (calendrier, météo)
 const chestPanel = createChestPanel(g, audio);
-createFishPanel(g, audio);
+
 createParcPanel(g, audio);
 createParcShow(g);
 const mapView = createMapView(g, renderer, audio);
@@ -526,7 +526,7 @@ addEventListener('pointerdown', () => { lastInput = performance.now(); }, true);
 // 19/11 (performances) : 60 images/s quand on bouge ou qu'il se passe quelque chose, 30 au repos (ou toujours en économie d'énergie).
 function fastNeeded(now) {
   if (getEco()) return false;
-  return !started || !!g.player.walkFrame || !!g.player.target || !!g.fishing || !!g.parcGame || !!g.ride || introActive(g.S) || now - lastInput < 1500 || !!document.querySelector('.overlay.on #fishFight:not([hidden])');
+  return !started || !!g.player.walkFrame || !!g.player.target || !!g.fishing || !!g.parcGame || !!g.ride || introActive(g.S) || now - lastInput < 1500;
 }
 let lastDraw = 0; const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 // 26/11 (demande de l'utilisateur : jeu qui ne répond plus) : la boucle redemande TOUJOURS l'image suivante d'abord. Avant,
@@ -561,7 +561,7 @@ function frame(now) {
     updateDedale(g, dt);   // lot 30b : dédale profond (arbres, marmottes)
     updateGF(g, dt);   // 27/11 (lot 9) : grande forêt
     autoPickup(g);
-    pickTestSword(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); pickFieldTool(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); mystTick(g); cookTick(g); nightTip(g); ghostTick(g); fishTick(g, dt); coldTick(g, dt);
+    pickTestSword(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); pickFieldTool(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); mystTick(g); cookTick(g); if (!(g.succesT > now)) { g.succesT = now + 3000; succesTick(g); }   // 04/12 : succès (toutes les 3 s) nightTip(g); ghostTick(g); fishTick(g, dt); coldTick(g, dt);
     ensureNature(g, g.S.scene || 'farm'); ensureMounds(g.S, g.S.scene || 'farm'); rainbowTick(g);
     pickFlower(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); digTreasure(g, Math.floor(g.S.x), Math.floor(g.S.y - .2));
     if (g.S.scene === 'plage') { ensureBeach(g); pickBeach(g, Math.floor(g.S.x), Math.floor(g.S.y - .2)); }   // 29/11 : coquillages et crabes : on les ramasse en marchant dessus

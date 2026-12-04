@@ -82,7 +82,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | hash.js | 27/11 (soir) : empreinte courte d'un texte (pour savoir s'il a été validé par l'utilisateur sans garder tout le texte). | 1 | — |
 | state.js | État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre. | 3 | camp, carriere, completion, cooking … |
 
-### Systèmes (logique pure, testable) — `src/systems/` (103 fichiers)
+### Systèmes (logique pure, testable) — `src/systems/` (106 fichiers)
 
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
@@ -102,7 +102,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | camp.js | Campement du début : la tente se pose à côté de la cabane ; y dormir ne rend que 50 % de l'énergie | 12 | camp, clinic |
 | cave.js | 27/11 (lot 10 du patch 0.3.0, [9]) : la caverne sombre refaite. Chaque salle est environ 20 fois plus grande qu'avant | 17 | wild |
 | chantier.js | 27/11 (lot 5 du patch 0.3.0, [1], demande de l'utilisateur) : chaque chantier (cabane, grange, poulailler…) affiche, pour chaque | 2 | netdrops |
-| chests.js | Coffres posés au sol (sur sa ferme) : on y range ce qu'on veut. Logique pure. | 10 | cachette, chests, farmview |
+| chests.js | Coffres posés au sol (sur sa ferme) : on y range ce qu'on veut. Logique pure. | 10 | cachette, chests, farmview, patch07b |
 | clairiere.js | 04/12 (demande de l'utilisateur) : la grande clairière, zone FIXE entre la ferme et la forêt-labyrinthe : une prairie fleurie. | 1 | — |
 | clinic.js | À bout de forces (énergie à 0) : on se réveille à la clinique, soigné par Hailey, avec 10 % de frais. | 4 | clinic |
 | coach.js | 25/11 (niveau 10, demande de l'utilisateur) : la diligence. Un arrêt (panneau) dans chaque grande zone ; à partir du | 6 | coach, escalier |
@@ -111,8 +111,9 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | combat.js | — | 7 | combat-resources, progression, wild |
 | cooking.js | Recettes connues (fabriquées n'importe où), feux de camp, cuisson et buissons à baies. Logique pure. | 11 | chests, cooking, debut, level … |
 | coopjob.js | 25/11 (demande de l'utilisateur) : une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper le | 8 | coopjob |
-| counters.js | 27/11 (lot 4 du patch 0.3.0, [4] et [6], décisions de l'utilisateur) : les comptoirs. Un habitant à son comptoir n'est nulle | 13 | counters |
+| counters.js | 27/11 (lot 4 du patch 0.3.0, [4] et [6], décisions de l'utilisateur) : les comptoirs. Un habitant à son comptoir n'est nulle | 14 | counters |
 | craftquests.js | Lot 9 : quêtes secondaires de fabrication. Les habitants (en discutant : « Une demande ? ») et le panneau d'affichage | 9 | craftquests |
+| cuisine.js | 04/12 (demande de l'utilisateur) : la cuisine western de la cabane. Une fois la cabane retapée, Harry (le charpentier) | 10 | patch07b |
 | daily.js | Quête journalière du panneau : une par jour, dès le 2e jour. Logique pure. | 3 | daily |
 | dedale.js | Lot 30b (demande de l'utilisateur, 20–21/11) : le dédale profond, premier sous-sol, sous le trou de l'énorme rocher. | 10 | dedale |
 | duel.js | 25/11 (demande de l'utilisateur) : duel entre deux joueurs, pour le fun, avec le combat simple de la caverne. | 10 | duel |
@@ -122,19 +123,20 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | etal.js | 20/11 (demande de l'utilisateur) : quête « Le premier étal ». Logique pure. | 12 | counters, quetes2011 |
 | examine.js | Commentaire du héros sur un élément du décor qu'on ne peut pas prendre. | 1 | ergonomie, examine |
 | fantome.js | 04/12 (demande de l'utilisateur) : la quête du fantôme, refaite. Au nord de la ferme, le sentier (panneau : ↑ la carrière, | 22 | ghost |
-| farming.js | Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter. | 11 | audio, champ, ergonomie, farming |
+| farming.js | Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter. | 11 | agriculture, audio, champ, ergonomie … |
 | farms.js | 19/11 (demande de l'utilisateur) : les 4 fermes et leurs sorties. Disposition (voir FARM_LINKS dans world/map.js) : | 5 | acces, farms |
 | farmview.js | 25/11 (demande de l'utilisateur) : en multijoueur, on voit EXACTEMENT la ferme d'un autre joueur quand on la visite : | 19 | farmview, home, multi-maison |
 | fete.js | 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire. Logique pure (g.rnd, pas de DOM). | 33 | debut, fete, level, social |
-| fetes.js | 04/12 (demande de l'utilisateur, patch 0.7) : les fêtes de l'année. Chaque année, à la fin de la saison : | 40 | fetes |
-| fishing.js | Pêche : mélange Zelda (on lance, on voit l'ombre du poisson tourner autour du bouchon puis mordre) | 13 | fishing |
+| fetes.js | 04/12 (demande de l'utilisateur, patch 0.7) : les fêtes de l'année. Chaque année, à la fin de la saison : | 41 | fetes |
+| fishing.js | Pêche : mélange Zelda (on lance, on voit l'ombre du poisson tourner autour du bouchon puis mordre) | 11 | fishing |
 | foret.js | Forêt : chaque jour, des champignons de la saison poussent au pied des arbres. | 15 | debut, nature |
 | forge.js | 25/11 (niveau 7, demande de l'utilisateur) : la forge d'Igor. Un courrier invite à aller le voir ; il explique qu'il faut | 11 | forge |
 | furniture.js | 27/11 (soir, chantier « la maison », choix de l'utilisateur) : les meubles. Ils se fabriquent seulement (à l'établi), puis on | 13 | furniture |
 | gforet.js | 27/11 (lot 9 du patch 0.3.0, [25]) : la grande forêt. Arbres de plusieurs essences (objets qu'on coupe, ils repoussent), | 18 | gforet |
 | ghost.js | Quête « Ghostbuster » : 1re nuit un hululement, 2e nuit un « hoooou », 3e nuit on va voir sur la ferme : | 3 | ghost |
-| golgolas.js | Lot 13 (décrit par l'utilisateur le 18/11) : Golgolas, vieil elfe ermite, a un centre au sud de la gare (zone cachée, barrée au | 16 | golgolas |
+| golgolas.js | Lot 13 (décrit par l'utilisateur le 18/11) : Golgolas, vieil elfe ermite, a un centre au sud de la gare (zone cachée, barrée au | 16 | golgolas, patch07b |
 | grange.js | La grange de la maison : un ensemble de tunnels. On y trouve les outils de départ | 8 | debut |
+| grattage.js | 04/12 (demande de l'utilisateur) : le ticket à gratter, 10 $ chez Michou. On le gratte dans le sac. | 4 | fetes |
 | home.js | 27/11 (lot 8 du patch 0.3.0, [18]) : la maison qui grandit. Logique pure (pas de DOM). | 14 | home |
 | horses.js | 27/11 (lot 4 du patch 0.3.0, [13], demande de l'utilisateur) : les chevaux du ranch se déplacent naturellement : ils marchent, | 4 | horses |
 | igorvisit.js | 03/12 (demande de l'utilisateur) : plus de marteau au départ. Au réveil du jour 2, Igor vient sur la ferme, donne le marteau, | 4 | igorvisit |
@@ -159,7 +161,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | plage.js | 29/11 (demande de l'utilisateur) : la plage : chaque jour, des coquillages (2 sortes) et des crabes sur le sable ; on les ramasse | 4 | plage |
 | player.js | Manger / boire un objet consommable. | 10 | clinic, combat-resources, cooking, economy … |
 | players.js | 26/11 (demande de l'utilisateur) : en partie à plusieurs, qui joue sur cette carte — sa ferme, son argent, son XP, son | 3 | farms |
-| pots.js | Patrons (achetés en magasin → recette apprise) et chaudron : on le pose sur la ferme, on y met des ingrédients, | 11 | debut, forge, pots, zonetrees |
+| pots.js | Patrons (achetés en magasin → recette apprise) et chaudron : on le pose sur la ferme, on y met des ingrédients, | 12 | debut, forge, patch07b, pots … |
 | prixCommun.js | 30/11 (demande de l'utilisateur) : onglet « 💰 Prix » de l'éditeur commun (window.COMMON, option `prix`). Le service commun ne connaît pas | 4 | prixCommun |
 | quarry.js | 19/11 (demande de l'utilisateur) : la carrière, au nord des fermes, remplace les cailloux de la ferme. Ses cailloux et filons | 5 | — |
 | quests.js | Quêtes principales. Les étapes se déduisent de l'état de la partie (rien de plus à sauvegarder). | 3 | carriere, champ, clinic, debut … |
@@ -170,20 +172,21 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | repair.js | Réparation des bâtiments délabrés (cabane, grange) et outils trouvés dehors. Logique pure. | 11 | debut, farms, home, rapports |
 | resources.js | Bois et pierre. La puissance de l'outil (palier) retire autant de PV par coup | 8 | combat-resources, debut, ergonomie, level … |
 | resto.js | Farmwest (lot 5) : le restaurant du centre-ville. Le four du cuistot est en panne ; le réparer au marteau | 5 | fete, quetes2011, social |
-| rouky.js | Lot 12 : Rouky, le vieux pêcheur, et son chien Rox (cabane du pêcheur, ancienne station balnéaire). | 9 | rouky |
+| rouky.js | Lot 12 : Rouky, le vieux pêcheur, et son chien Rox (cabane du pêcheur, ancienne station balnéaire). | 14 | fishing, rouky |
 | saloon.js | 23/11 (demande de l'utilisateur) : le saloon d'Ed — bar, scène, table de jeu, cuisine (on y entrera plus tard). | 15 | saloon |
-| skills.js | Expérience de minage et amélioration des outils (forge). | 11 | debut, progression, world-animals-market |
+| skills.js | Expérience de minage et amélioration des outils (forge). | 14 | agriculture, debut, progression, world-animals-market |
 | social.js | Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour. | 33 | cachette, carriere, clinic, counters … |
 | stair.js | 29/11 (demande de l'utilisateur) : l'escalier de la carrière du haut. Simplet propose de creuser, en ligne droite, 20 marches | 12 | escalier, igorvisit |
 | stand.js | 19/11 (demande de l'utilisateur) : l'étal du centre-ville, à côté de la fontaine, remplace le bac de vente (façon Hay Day). | 41 | quetes2011, sauvegarde-fuzz, stand |
 | stats.js | 27/11 (lot 3 du patch 0.3.0, [8], demande de l'utilisateur) : statistiques du joueur (menu → 📊 Statistiques). | 5 | stats, week1 |
+| succes.js | 04/12 (demande de l'utilisateur) : succès et trophées. Des objectifs à long terme (collections, records, amitiés…), | 5 | patch07b |
 | texts.js | 27/11 (soir, demande de l'utilisateur) : tous les textes du jeu modifiables depuis le jeu (mode god), enregistrés en base et | 20 | nuit27, pages, registre-commun, social … |
 | time.js | Temps qui passe, jours, saisons, sommeil. | 12 | clinic, combat-resources, fete, netclock … |
 | tooltuto.js | 03/12 (patch 0.6.0, lot 6, demande de l'utilisateur) : à chaque nouvel outil, un conseil explique comment s'en servir et le | 4 | tooltuto |
 | trade.js | 27/11 (nuit, demande de l'utilisateur) : échange entre deux joueurs, « façon troc ». Logique pure (pas de DOM). | 7 | trade |
 | uidots.js | 26/11 (refonte validée par l'utilisateur) : pastilles — sur ⭐ quand une quête a avancé depuis la dernière fois qu'on a | 7 | interface |
 | veto.js | 25/11 (demande de l'utilisateur) : Myst, renfermé et timide, aime les animaux et finira par ouvrir le cabinet | 7 | veto |
-| weather.js | r ∈ [0,1) — injecté pour les tests. | 6 | time-weather |
+| weather.js | r ∈ [0,1) — injecté pour les tests. | 10 | patch07b, time-weather |
 | week1.js | 27/11 (soir, chantier « début du jeu », choix de l'utilisateur) : la première semaine. Chaque matin, du jour 1 au jour 7, | 9 | week1 |
 | wild.js | Zone de combat (Caverne sombre, la « mine ») : salles façon Zelda Game Boy, monstres par salle, | 16 | battle, debut, dedale, gforet … |
 | wishes.js | 27/11 (lot 12, [28]) : la fontaine du rond-point. On y jette 1 $ et elle murmure une prédiction au hasard. | 3 | texts, village |
@@ -205,11 +208,11 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | buildings.js | Bâtiments vendus par le charpentier. 27/11 (lot 7 du patch 0.3.0, choix de l'utilisateur) : plus d'emplacement imposé : on les | 5 | debut, economy, escalier, regionmap … |
 | clavier.js | 03/12 (demande de l'utilisateur) : barre au-dessus du clavier du téléphone (registre, groupe AUTRES). | 1 | — |
 | collectiontexts.js | 01/12 (demande de l'utilisateur) : la collection du carnet (objets trouvés, ombres pour ceux qui restent à trouver). | 1 | — |
-| crops.js | Cultures façon Hay Day : grow = secondes réelles, yield = quantité récoltée. | 1 | counters |
+| crops.js | Cultures façon Hay Day : grow = secondes réelles, yield = quantité récoltée. | 1 | agriculture, counters, patch07b |
 | daily.js | Quête journalière du panneau d'affichage (dès le 2e jour). Le 1er jour de quête est toujours simple. | 3 | daily |
 | etaltexts.js | 01/12 (patch 0.4.0, l'étal vivant) : textes de l'étal, de Suzie la messagère et de ses pigeons (éditeur de textes). | 2 | — |
 | examine.js | Textes quand on interagit avec un élément du décor qu'on ne peut pas prendre (le héros commente). | 1 | ergonomie, examine |
-| fish.js | Poissons (💡 espèces, prix, saisons, heures) : où (etang = étang de la ferme, mer = plage, lac = lac gelé de la montagne), | 2 | fishing |
+| fish.js | Poissons. 04/12 (demande de l'utilisateur) : chaque eau a ses poissons, et chaque saison les siens ; eau douce (étang de la | 3 | fishing |
 | forest.js | Zone de bois à l'est de la ferme : essences d'arbres, types de pierres, limites. | 7 | combat-resources, nature |
 | furniture_data.js | 27/11 (soir) : les meubles de la maison (voir src/systems/furniture.js). 💡 formes, coûts, niveaux. | 1 | multi-maison |
 | heartscenes.js | 27/11 (nuit, chantier « Habitants vivants », lot 5) : scènes de cœurs. Quand on parle à un habitant qui a atteint | 2 | — |
@@ -232,13 +235,13 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | repairs.js | Bâtiments délabrés au début : on les rafistole en déposant bois et pierres (jauges). | 6 | debut, farms |
 | requests.js | Lot 7 — demandes du panneau d'affichage, avec un code couleur par famille. | 6 | wild, world-animals-market |
 | routines.js | 27/11 (nuit, chantier « Habitants vivants », lot 1 : routines ; valeurs 💡 codées directement, à corriger par l'utilisateur). | 2 | routines |
-| shops.js | Commerces du village : ils ne vendent que les patrons (data/patterns.js) et les ingrédients de base. | 4 | counters, economy, farming, gforet … |
+| shops.js | Commerces du village : ils ne vendent que les patrons (data/patterns.js) et les ingrédients de base. | 5 | counters, economy, farming, fetes … |
 | tastes.js | 27/11 (nuit, chantier « Habitants vivants », lot 4) : goûts complétés 💡 (ceux qui n'en avaient pas, et un objet adoré | 3 | — |
 | tips.js | 27/11 (nuit, demande de l'utilisateur) : astuces du jeu, une au hasard dans le journal de la cabane. | 1 | — |
 | tools.js | Paliers d'outils et niveaux de minage. | 13 | combat-resources, progression |
 | tradetexts.js | 27/11 (nuit) : textes de l'échange entre joueurs (🆕, dans l'éditeur, groupe « Échange entre joueurs »). {nom} = l'autre joueur. | 2 | — |
 | valides.js | Généré par tools/export-dialogues.mjs : empreintes (src/core/hash.js) des textes validés par l’utilisateur. Ne pas modifier à la main. | 1 | — |
-| veggies.js | 27/11 (lot 4 du patch 0.3.0, [6], demande de l'utilisateur) : légumes de saison vendus en graines au magasin général de Michou | 3 | counters |
+| veggies.js | 27/11 (lot 4 du patch 0.3.0, [6], demande de l'utilisateur) : légumes de saison vendus en graines au magasin général de Michou | 5 | agriculture, counters |
 | wild.js | Zone de combat façon Zelda Game Boy : « la Caverne sombre » (la « mine »), étage 1. | 8 | battle, debut, dedale, gforet … |
 | zoo.js | 25/11 — niveau 12 : les enclos du zoo (données pures). | 1 | zoo |
 
@@ -249,7 +252,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | carriere_haut_layout.js | Plan de la carrière du haut : 75 × 56 tuiles de 16 px (1200 × 896 px, la taille exacte de l'image assets/carriere_haut.jpg). | 1 | — |
 | map.js | Bâtiment construit sur cette case (null sinon). built = S.built. | 48 | acces, camp, cheat, chests … |
 | quarrymouth.js | 19/11 : numéro du jour pour la carrière (les gros cailloux repoussent au bout de quelques jours). | 1 | — |
-| scenes.js | Scènes : la ferme (extérieur) et les intérieurs des bâtiments. | 78 | acces, batiments, bodies, carriere-plan … |
+| scenes.js | Scènes : la ferme (extérieur) et les intérieurs des bâtiments. | 79 | acces, batiments, bodies, carriere-plan … |
 | zonetrees.js | 25/11 (demande de l'utilisateur) : les arbres isolés du centre-ville et du ranch, et les palmiers de la plage, se coupent | 3 | zonetrees |
 
 ### Rendu (dessin) — `src/render/` (25 fichiers)
@@ -265,7 +268,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | interiors.js | Intérieurs pré-rendus (maison, poulailler, porcherie, bergerie) à partir des plans de world/scenes.js. | 1 | decors |
 | itemart.js | 19/11 : icônes d'objets refaites en « pixel moderne » (32 × 32, comme les personnages) : formes vectorielles rendues en pixels | 3 | — |
 | itemicons.js | Farmwest (7f) : icônes d'objets en pixel art (16×16, contour sombre), à la place des émojis dans le sac, les | 1 | — |
-| mapimage.js | 25/11 : carte v3 (musée, zoo, fête foraine à droite du musée) — docs/carte-region-v3.jpg, 1408 × 768 = 88 × 48 cases de 16 px. | 1 | regionmap |
+| mapimage.js | 04/12 : carte v4 (sentier, cimetière, grande clairière, forêt déplacée, mausolée, tente de Red Rhum) — docs/carte-region-v4.jpg, 1408 × 768 = 88 × 48  | 1 | regionmap |
 | paperdoll.js | Farmwest (18/11) : « poupée » des personnages dessinée par le code, dans le style validé sur Manu. | 6 | paperdoll |
 | pixel.js | Outils pixel art partagés : ombrage, disques pixelisés, contours, cache de sprites. | 13 | terrain |
 | pixfont.js | Petite police pixel (3 × 5) pour les enseignes et panneaux dessinés dans le décor : | 4 | ergonomie |
@@ -282,7 +285,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | west.js | Farmwest (lot 2) : décors pré-rendus des nouvelles zones — rond-point, ranch du Maire, zone portuaire. | 3 | — |
 | wild.js | Terres sauvages pré-rendues : herbe plus sombre et touffue, arbres serrés en bordure, | 8 | battle, debut, dedale, gforet … |
 
-### Interface — `src/ui/` (40 fichiers)
+### Interface — `src/ui/` (39 fichiers)
 
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
@@ -296,9 +299,8 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | controls.js | Commandes tactiles : joystick analogique (gauche), bouton d'action + accès aux roues (droite). | 1 | ergonomie, social, world-multiplayer |
 | customize.js | Écran de personnalisation du personnage. | 3 | — |
 | dialog.js | Bulle de dialogue en bas de l'écran (charte Witch'rok) : nom coloré en police de titre, | 1 | robustesse |
-| dom.js | — | 2 | — |
+| dom.js | 04/12 (l'utilisateur) : sur téléphone, la bulle de dialogue est en haut et le message passait dessus : on le pose juste dessous. | 2 | — |
 | emotes.js | 25/11 (demande de l'utilisateur) : en partie à plusieurs, quand un autre joueur est tout près, un bouton 😊 apparaît | 7 | perso, robustesse, save |
-| fishPanel.js | Combat de pêche (façon Stardew) : jauge verticale, zone verte qu'on fait monter en restant appuyé (clic, doigt, Espace), | 1 | — |
 | gamesPanel.js | Fenêtre des parties : nouvelle partie (solo, créer à plusieurs, rejoindre avec un code) et « Mes parties ». | 1 | farms |
 | homePanel.js | 27/11 (lot 8 du patch 0.3.0, [18]) : choix de la forme de la nouvelle pièce, sur une grille simple. | 1 | — |
 | hotbar.js | Barre d'outils toujours visible en bas de l'écran (comme Stardew) : un appui = l'outil en main. | 1 | — |

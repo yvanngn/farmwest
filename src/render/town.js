@@ -363,8 +363,9 @@ export function buildBiome(name, season) {
   const pal = { n: ['#eef3f8', '#e2eaf2', '#f8fbff'], s: ['#ecd9a4', '#e4cf94', '#f2e2b4'], a: ['#d2bc84', '#c8b078', '#dac690'], '.': ['#b08a5a', '#9c7848', '#bc966a'], T: null, D: null };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const ch = L[y][x], px = x * T, py = y * T;
+    if (ch === '=') { paintBridge(R, r, px, py, x, y, L); continue; }   // 04/12 : pont sur la rivière de la montagne
     if (ch === 'w') {
-      const lac = name === 'montagne';
+      const lac = name === 'montagne' && x < 20;   // 04/12 : à l'est, la rivière (qui ne gèle pas)
       const sea0 = name === 'plage' ? L.findIndex(row => row.includes('w')) : 0, dep = name === 'plage' ? Math.min(5, Math.floor((y - sea0) * 6 / Math.max(1, H - sea0))) : 0;   // 29/11 : la mer s'assombrit au large
       R(px, py, T, T, lac ? '#a8d4ec' : name === 'plage' ? ['#6ccae6', '#55b6e0', '#43a0d2', '#358ac0', '#2c78ae', '#25689c'][dep] : (y > H - 4 ? '#2f7ab8' : '#3f92cc'));
       for (let k = 0; k < 3; k++) R(px + (r() * 12 | 0), py + (r() * 14 | 0), 4, 1, lac ? '#d8eef8' : '#7cc0ec');

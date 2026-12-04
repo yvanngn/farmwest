@@ -1,5 +1,6 @@
 import { AIDE } from '../data/aide.js';
-import { ouvrirPochette } from '../systems/fetes.js';   // 04/12 (fêtes)
+import { ouvrirPochette } from '../systems/fetes.js';
+import { gratter } from '../systems/grattage.js';   // 04/12 : ticket à gratter   // 04/12 (fêtes)
 // Sac en cases (remplace la roue des objets) : on range à la main en faisant glisser une case sur une autre,
 // « Tri auto » range par type. Toucher une case : son nom et ses actions (prendre en main, utiliser, déployer).
 import { ITEMS } from '../data/items.js';
@@ -49,7 +50,7 @@ export function createInventoryGrid(g, audio) {
     ov.querySelector('#invInfo').textContent = `${usedSlots(S)}/${slots(S)} cases · piles de ${stackSize(S)}`;
     const it = picked && ITEMS[picked];
     detail.innerHTML = it ? `<div><strong>${it.n}</strong><small>×${S.inv[picked] || 0} · ${it.p} $/u · ${SORT_CATS[catOf(picked)]}</small></div>
-      <div class="inv-acts"><button data-a="hand">✋ En main</button>${it.eat ? '<button data-a="eat">😋 Manger</button>' : ''}${it.pochette ? '<button data-a="ouvrir" class="primaire">🎁 Ouvrir</button>' : ''}${it.tent ? '<button data-a="tent" class="primaire">⛺ Déployer</button>' : ''}${picked === 'chest' || picked === 'campfire' || picked === 'chaudron' ? '<button data-a="place" class="primaire">📍 Poser</button>' : ''}</div>`
+      <div class="inv-acts"><button data-a="hand">✋ En main</button>${it.eat ? '<button data-a="eat">😋 Manger</button>' : ''}${it.pochette ? '<button data-a="ouvrir" class="primaire">🎁 Ouvrir</button>' : ''}${it.gratter ? '<button data-a="gratter" class="primaire">🪙 Gratter</button>' : ''}${it.tent ? '<button data-a="tent" class="primaire">⛺ Déployer</button>' : ''}${picked === 'chest' || picked === 'campfire' || picked === 'chaudron' ? '<button data-a="place" class="primaire">📍 Poser</button>' : ''}</div>`
       : `<small>${AIDE.bagHint}</small>`;
   }
   detail.onclick = e => {
@@ -57,7 +58,8 @@ export function createInventoryGrid(g, audio) {
     audio.play('ui');
     if (a === 'hand') { g.S.sel = picked; g.bus.emit('inv'); close(); }
     else if (a === 'eat') { consume(g, picked); if (!g.S.inv[picked]) picked = null; render(); }
-    else if (a === 'ouvrir') { const r = ouvrirPochette(g, g.rnd); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🎁 ${r.argent} $ et ${r.objets.map(id => (ITEMS[id] && ITEMS[id].i) || '').join(' ')} !`); g.bus.emit('inv'); } if (!g.S.inv[picked]) picked = null; render(); }   // 04/12 : pochette surprise
+    else if (a === 'gratter') { const gain = gratter(g, g.rnd); if (gain != null) { g.bus.emit('inv'); g.bus.emit('minijeu', { jeu: 'grattage', titre: '🎟️ Ticket à gratter', gain, onFin: () => { if (gain) g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', gain ? `🎟️ Gagné : ${gain} $ !` : '🎟️ Perdu… la prochaine fois !'); } }); } if (!g.S.inv[picked]) picked = null; }
+    else if (a === 'ouvrir') { const r = ouvrirPochette(g, g.rnd, picked); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🎁 ${r.argent} $ et ${r.objets.map(id => (ITEMS[id] && ITEMS[id].i) || '').join(' ')} !`); g.bus.emit('inv'); } if (!g.S.inv[picked]) picked = null; render(); }   // 04/12 : pochette surprise
     else if (a === 'tent') { if (deployTent(g)) close(); }
     else if (a === 'place') { g.S.sel = picked; g.bus.emit('inv'); g.bus.emit('toast', MSG.inventoryGrid.toucheUneCase); close(); }
   };

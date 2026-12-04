@@ -17,9 +17,15 @@ export const ITEMS = {
   wool: { n: 'Laine', p: 120, i: '🧶' },
   rabbit_wool: { n: 'Laine de lapin', p: 90, i: '🤍' },
   bread: { n: 'Pain', p: 20, i: '🍞', buy: 40, eat: { e: 32 } },
+  pain_ble: { n: 'Pain de blé', p: 26, i: '🍞', eat: { e: 38, h: 4 } },   // 04/12 : fait soi-même au chaudron (3 blés)
+  pain_mais: { n: 'Pain de maïs', p: 40, i: '🫓', eat: { e: 44, h: 6 } },   // 04/12 : 2 maïs
+  poisson_grille: { n: 'Poisson grillé', p: 40, i: '🍢', eat: { e: 40, h: 25 } },   // 04/12 : n'importe quel poisson, au chaudron
+  popcorn: { n: 'Pop-corn', p: 30, i: '🍿', eat: { e: 26 } },   // 04/12 : 1 maïs, au chaudron
   // 04/12 (patch 0.7, fêtes de l'année) : la pochette surprise (s'ouvre dans le sac : 100 $ et 4 objets) et les bonbons d'Halloween
   ghostbuster: { n: 'Ghostbuster', p: 0, i: '📡', unique: true },   // 04/12 : fabriqué par Igor (quête du fantôme)
   squelette: { n: 'Squelette du fantôme', p: 0, i: '💀', unique: true },
+  ticket_gratter: { n: 'Ticket à gratter', p: 0, i: '🎟️', buy: 10, gratter: true },   // 04/12 : 10 $ chez Michou, se gratte dans le sac (systems/grattage.js)
+  petite_pochette: { n: 'Petite pochette surprise', p: 15, i: '🎁', pochette: true },   // 04/12 : Rouky, pour chaque nouveau poisson (30 $ dedans)
   pochette_surprise: { n: 'Pochette surprise', p: 50, i: '🎁', pochette: true },
   bonbons: { n: 'Bonbons d’Halloween', p: 40, i: '🍬', eat: { e: 100, h: 100 } },
   croissant: { n: 'Croissant', p: 30, i: '🥐', buy: 60, eat: { e: 46, h: 6 } },
@@ -140,6 +146,10 @@ for (const season of FLOWERS) for (const f of season) ITEMS[f.id] = { n: f.n, p:
 // 27/11 (lot 4, [6]) : légumes de saison et leurs graines (magasin général de Michou) ; bois, pierre et fleurs communes en vente
 for (const v of VEGGIES) if (v.n) { ITEMS[v.id] = { n: v.n, p: v.p, i: v.i, eat: { e: Math.round(v.p * 1.2) }, veg: true }; ITEMS[v.id + '_seed'] = { n: 'Graine : ' + v.n.toLowerCase(), p: Math.max(1, Math.round(v.buy / 3)), i: '🌱', seed: v.id, buy: v.buy, season: v.s }; }
 ITEMS.carrot_seed.season = 0;
+// 04/12 : l'arbre fruitier (agriculture niveau 5) et ses pommes
+ITEMS.pommier_jeune = { n: 'Jeune pommier', p: 60, i: '🌳', seed: 'pommier', buy: 200, agri: 5 };
+ITEMS.pomme = ITEMS.pomme || { n: 'Pomme', p: 12, i: '🍎', eat: { e: 14 }, veg: true };
+for (const v of VEGGIES) if (v.n || v.id === 'carrot') ITEMS[v.id + '_seed'].agri = v.lvl;
 Object.assign(ITEMS.wood, { buy: 6 }); Object.assign(ITEMS.stone, { buy: 6 });   // 💡 prix d'achat chez Michou
 for (const f of ['paquerette', 'coquelicot', 'bleuet']) if (ITEMS[f]) ITEMS[f].buy = ITEMS[f].p * 3;   // 💡 fleurs communes
 
@@ -156,7 +166,7 @@ Object.assign(ITEMS, {
 });
 
 import { FISH } from './fish.js';
-for (const f of FISH) ITEMS[f.id] = { n: f.n, p: f.p, i: f.i, eat: { e: Math.round(f.p / 8) }, fishItem: true };
+for (const f of FISH) ITEMS[f.id] = { n: f.n, p: f.p, i: f.i, eat: { e: Math.max(6, Math.round(f.p / 8)), h: Math.max(3, Math.round(f.p / 12)) }, fishItem: true };   // 04/12 : tout poisson rend de l'énergie et de la vie (cru ; cuit, bien plus)
 
 // 20/11 (demande de l'utilisateur) : toute nourriture rend un peu d'énergie ET un peu de vie. Un aliment qui ne rendait
 // que de l'énergie rend désormais aussi le tiers en vie (au moins 1). Les remèdes (potion : `keep`) ne changent pas.

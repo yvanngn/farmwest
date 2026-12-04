@@ -29,7 +29,9 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 ## Quêtes secondaires
 - [ ] **Red Rhum, le nouveau venu** : Un jeune homme attend sur ta ferme : aller lui parler · Red Rhum s’est installé dans la zone résidentielle… et il t’en veut · Des rumeurs courent sur toi au village · Le train est saboté : il reste à quai · Red Rhum est désormais ton rival… méfie-toi de lui
 - [ ] **Le fantôme du cimetière** : Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier) · Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes · Parler au fantôme avec le Ghostbuster · Interroger les habitants : qui sait où repose son corps ? · Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) · Rapporter le squelette au fantôme · Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
-- [ ] **Le rocher du centre** : Lire la lettre envoyée par Simplet, le mineur · Casser l'énorme rocher au centre de la carrière
+- [ ] **Mon premier poisson** : Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt
+- [ ] **La collection de Rouky** : Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens)
+- [ ] **Le rocher du centre** : Lire la lettre envoyée par Simplet, le mineur · Casser l'énorme rocher au centre de la carrière (un peu chaque jour, quand tu as le temps) · Descendre dans le dédale profond, sous le rocher
 - [ ] **Les pages égarées** : Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)
 - [ ] **Le poulailler** : Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) · Acheter une poule à Sara, à l’animalerie du centre-ville
 - [ ] **Agrandir la cabane** : L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
@@ -48,7 +50,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] Un animal de chaque espèce : Poule (150 $, 3 au plus) · Lapin (800 $) · Cochon (1 200 $) · Mouton (1 500 $) · Chien (600 $) · Chat (300 $)
 
 ## Pêche
-- [ ] Les 12 poissons : Gardon · Carpe · Brochet · Anguille · Sardine · Maquereau · Dorade · Thon · Pieuvre · Omble des glaces · Truite givrée · Lotte bleue
+- [ ] Les 32 poissons : Gardon · Carpe · Tanche · Perche · Brochet · Carpe koï dorée · Goujon · Truite · Ablette · Chevesne · Anguille · Saumon sauvage · Esturgeon · Omble des glaces · Corégone · Ombre arctique · Truite givrée · Cristivomer géant · Lotte bleue · Sardine · Maquereau · Dorade · Bar · Sole · Pieuvre · Hippocampe doré · Merlu · Cabillaud · Raie · Thon · Homard · Espadon
 
 ## Métiers
 - [ ] Chaque métier au niveau 10 : Forgeron · Alchimiste · Tisseur · Joaillier · Cuisinier · Charpentier

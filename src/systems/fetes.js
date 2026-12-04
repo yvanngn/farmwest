@@ -15,8 +15,8 @@ export const FETES = {
   noel: { n: 'Noël', i: '🎄', saison: 3, jour: 25, scene: 'ranch', de: 900, a: 1380, pret: true },
 };
 // Mini-jeux de Noël (2 tirés parmi ceux qui sont prêts) et concours de la plage (1 ou 2 tirés)
-export const JEUX_NOEL = { chifoumi: 'Chifoumi ✊', morpion: 'Morpion ⭕', puissance4: 'Puissance 4 🔴', pendu: 'Pendu 🪢', pong: 'Pong 🏓', picross: 'Picross 🧩' };
-export const JEUX_PRETS = ['chifoumi', 'morpion', 'puissance4', 'pendu', 'pong', 'picross'];   // 04/12 : les six jeux sont prêts
+export const JEUX_NOEL = { chifoumi: 'Chifoumi ✊', morpion: 'Morpion ⭕', puissance4: 'Puissance 4 🔴', pendu: 'Pendu 🪢', pong: 'Pong 🏓', picross: 'Picross 🧩', flechettes: 'Fléchettes 🎯' };
+export const JEUX_PRETS = ['chifoumi', 'morpion', 'puissance4', 'pendu', 'pong', 'picross', 'flechettes'];   // 04/12 : les six jeux sont prêts
 export const CONCOURS = { reflexe: 'Concours de réflexe ⏱️', mangeur: 'Concours du plus gros mangeur 🍔', peche: 'Concours de pêche 🎣', beaute: 'Concours de beauté 💃', course: 'Course 🏃', coquillage: 'Lancer de coquillage 🐚' };
 export const CONCOURS_PRETS = ['reflexe', 'mangeur', 'peche', 'beaute', 'course', 'coquillage'];   // 04/12 : les six concours sont prêts
 export const MONSTRES = { loupgarou: 'Loup-garou 🐺', vampire: 'Vampire 🧛', momie: 'Momie 🤕', meduse: 'Méduse 🐍', kraken: 'Kraken 🐙', zombie: 'Zombie 🧟', mortvivant: 'Mort-vivant 💀', squelette: 'Squelette ☠️', diable: 'Diable 😈', extraterrestre: 'Extraterrestre 👽', insecte: 'Insecte géant 🪲', gorille: 'Gorille 🦍' };
@@ -52,12 +52,15 @@ export const etat = (S, id) => { const k = anneeDe(S) + ':' + id, F = (S.fetes |
 export function petitLot(g, rnd = Math.random) { const id = PETITS_LOTS[(rnd() * PETITS_LOTS.length) | 0]; if (ITEMS[id]) add(g, id, 1); return id; }
 export function donnerPochette(g) { add(g, 'pochette_surprise', 1); return 'pochette_surprise'; }
 // Ouvrir une pochette surprise : de l'argent et quelques objets tirés parmi les petits lots et des objets un peu rares
-export function ouvrirPochette(g, rnd = Math.random) {
-  const S = g.S; if (!(S.inv && S.inv.pochette_surprise > 0)) return null;
-  add(g, 'pochette_surprise', -1); S.money += POCHETTE.argent;
-  const pool = [...PETITS_LOTS, 'potion_vie', 'coca', 'sucre', 'pearl', 'vanilla'].filter(id => ITEMS[id]), out = [];
-  for (let i = 0; i < POCHETTE.objets; i++) { const id = pool[(rnd() * pool.length) | 0]; add(g, id, 1); out.push(id); }
-  return { argent: POCHETTE.argent, objets: out };
+// 04/12 : la petite pochette (quête des poissons de Rouky) : 30 $ et un petit objet.
+export const PETITE_POCHETTE = { argent: 30, objets: 1 };
+export function ouvrirPochette(g, rnd = Math.random, id = 'pochette_surprise') {
+  const S = g.S; if (!(S.inv && S.inv[id] > 0)) return null;
+  const P = id === 'petite_pochette' ? PETITE_POCHETTE : POCHETTE;
+  add(g, id, -1); S.money += P.argent;
+  const pool = (id === 'petite_pochette' ? PETITS_LOTS : [...PETITS_LOTS, 'potion_vie', 'coca', 'sucre', 'pearl', 'vanilla']).filter(k => ITEMS[k]), out = [];
+  for (let i = 0; i < P.objets; i++) { const k = pool[(rnd() * pool.length) | 0]; add(g, k, 1); out.push(k); }
+  return { argent: P.argent, objets: out };
 }
 
 // NOËL : une partie contre un habitant (au jeu choisi). Gagner : un petit lot ; contre tout le monde : la pochette et 100 $.

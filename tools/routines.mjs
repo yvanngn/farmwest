@@ -43,7 +43,7 @@ for (const pluie of [false, true]) for (let d = 0; d < 7; d++) {
     const cases = new Map();
     for (const [id, n] of Object.entries(g.npcs)) {
       try { placeNPC(n, S, OUT_FROM, OUT_TO); } catch (e) { add(3, n.name || id, 'plantage : ' + e.message.slice(0, 80)); continue; }
-      const sc = n.scene; if (!sc || sc === 'none') { avant[id] = null; continue; }
+      const sc = n.scene; if (!sc || sc === 'none') { const p0 = avant[id]; if (p0 && !p0.w) add(2, n.name || id, `disparaît sur place (${p0.sc}) au lieu de partir par une porte`); avant[id] = null; continue; }   // 04/12 : le forgeron qui disparaissait
       if (!SCENES[sc]) { add(3, n.name || id, `zone inconnue « ${sc} »`); continue; }
       const Z = SCENES[sc];
       if (Z.W && (n.x < 0 || n.y < 0 || n.x >= Z.W || n.y >= Z.H)) add(3, n.name || id, `hors de la carte (${sc} ${n.x.toFixed(1)}, ${n.y.toFixed(1)})`);

@@ -1,4 +1,4 @@
-# Sauvegardes anciennes ou abîmées — 04/12/2026 22:16:12
+# Sauvegardes anciennes ou abîmées — 04/12/2026 23:39:00
 
 `node tools/fuzz-sauvegarde.mjs` : 338 variantes (champ absent, vidé, à null) chargées par `migrate()` puis 4 journées jouées dans Node. Version de sauvegarde 1.
 

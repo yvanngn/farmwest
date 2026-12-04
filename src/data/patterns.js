@@ -25,7 +25,13 @@ export const POT_RECIPES = {
   confiture_mures_sucree: { out: 'confiture_mures_sucree', q: 1, in: { mure: 3, sucre: 1 }, job: 'cuisinier', base: true, lvl: 1 },
   pain: { out: 'bread', q: 2, in: { flour: 2 }, job: 'cuisinier', lvl: 2 },   // lot 8 : 💡 niveaux
   ragout: { out: 'ragout', q: 1, in: { beef: 1, carrot: 1 }, job: 'cuisinier', lvl: 4 },
-  soupe_poisson: { out: 'soupe_poisson', q: 1, in: { fish: 1, berry: 2 }, job: 'cuisinier', lvl: 3 }
+  soupe_poisson: { out: 'soupe_poisson', q: 1, in: { fish: 1, berry: 2 }, job: 'cuisinier', lvl: 3 },
+  // 04/12 (demande de l'utilisateur) : son propre pain, et le pop-corn ; connus avec le chaudron. 💡 quantités
+  pain_ble: { out: 'pain_ble', q: 1, in: { wheat: 3 }, job: 'cuisinier', base: true, lvl: 1 },
+  pain_mais: { out: 'pain_mais', q: 1, in: { corn: 2 }, job: 'cuisinier', base: true, lvl: 1 },
+  popcorn: { out: 'popcorn', q: 1, in: { corn: 1 }, job: 'cuisinier', base: true, lvl: 1 },
+  // 04/12 : tout poisson se cuit (« fish » = n'importe quel poisson, voir pots.js)
+  poisson_grille: { out: 'poisson_grille', q: 1, in: { fish: 1 }, job: 'cuisinier', base: true, lvl: 1 }
 };
 export const POT_STIR = 0.1;     // jauge gagnée par coup de louche (10 coups)
 export const MAX_POTS = 3;

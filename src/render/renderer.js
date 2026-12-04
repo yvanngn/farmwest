@@ -204,6 +204,7 @@ import { harryOnSite, coopSite } from '../systems/coopjob.js';
 import { npcPose, shownDir } from '../systems/social.js';
 import { decorsIci, costumeDe, jadeCachee } from '../systems/fetes.js';
 import { decorsFantome, fantomeIci } from '../systems/fantome.js';   // 04/12
+import { nibbling } from '../systems/fishing.js';   // 04/12 : fausses touches
 import { decorsRed } from '../systems/redrhum.js';
 import { fleursClairiere } from '../systems/clairiere.js';   // 04/12 (patch 0.7)
 import { bynouPos } from '../systems/bynou.js';
@@ -319,7 +320,7 @@ const GRANGE_LIGHTS = [[2, 1], [7, 1], [12, 1], [17, 5], [12, 7]].map(([x, y]) =
 
 export function createRenderer(cv, g) {
   const ctx = cv.getContext('2d');
-  let scale = 3, dpr = 1, cache = null, cacheSeason = -1, cacheScene = '', cacheForest = '', cacheZone = '';
+  let scale = 3, baseScale = 3, dpr = 1, cache = null, cacheSeason = -1, cacheScene = '', cacheForest = '', cacheZone = '';
   const interiors = {};
   let farm = null, farmSeason = -1;
   const gpuCopy = src => { const k = document.createElement('canvas'); k.width = src.width; k.height = src.height; k.getContext('2d').drawImage(src, 0, 0); return k; };
@@ -366,7 +367,7 @@ let swing = null;
     if (w * h * dpr * dpr > 1.6e6) dpr = Math.sqrt(1.6e6 / (w * h));   // lot 8 : la scène s'arrête au-dessus de la bande d'outils
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     // ~12 tuiles sur le plus petit côté (réglable : Proche 9 / Normal 12 / Loin 15)
-    scale = zoomScale(Math.min(cv.width, cv.height), getZoom(), T);   // 1 possible : « Très loin » sur petit écran
+    baseScale = scale = zoomScale(Math.min(cv.width, cv.height), getZoom(), T);   // 1 possible : « Très loin » sur petit écran
     ctx.imageSmoothingEnabled = false;
     vignette = document.createElement('canvas'); vignette.width = cv.width; vignette.height = cv.height;
     const v = vignette.getContext('2d'), gr = v.createRadialGradient(cv.width / 2, cv.height / 2, Math.min(cv.width, cv.height) * .35, cv.width / 2, cv.height / 2, Math.hypot(cv.width, cv.height) / 2);
@@ -466,6 +467,7 @@ let swing = null;
     }
     if (outside) cache = farmGround(); // reconstruit si un bâtiment vient d'être construit
     if (scene === 'carriere_haut' && S.stair) paintDug(cache, S.stair.hits);   // 29/11 : marches creusées
+    scale = baseScale * (scene === 'carriere_haut' ? .78 : 1);   // 04/12 (l'utilisateur) : on recule un peu dans la carrière (image moins pixellisée)
     const vw = cv.width / scale, vh = cv.height / scale, MW = SC.W * T, MH = SC.H * T;
     // 21/11 : caméra façon Stardew Valley — centrée sur le héros, mais elle s'arrête aux bords de la zone (on ne voit jamais
     // le vide au-delà) ; une zone plus petite que l'écran est centrée. La caméra ne bouge pas quand un dialogue s'ouvre.
@@ -490,7 +492,7 @@ let swing = null;
     ctx.imageSmoothingEnabled = false;
     if (!cache.__pal) { const col = scene !== 'wild' && scene !== 'grange'; harmonize(cache, col); for (const o of cache.__over || []) { const k = document.createElement('canvas'); k.width = o.w; k.height = o.h; k.getContext('2d').drawImage(o.im, 0, 0); o.im = gpuCopy(harmonize(k, col) || k); } cache.__blit = gpuCopy(cache); }   // 21/11 : copie jamais relue → reste sur la carte graphique (sinon renvoyée en entier à chaque image)   // 19/11 : bâtiments retenus, mêmes couleurs que le décor   // lot 11g : palette unique + contours colorés (une fois par décor)
     { const B = cache.__blit || cache, sx = Math.max(0, Math.floor(camX) - 1), sy = Math.max(0, Math.floor(camY) - 1), sw = Math.min(B.width - sx, Math.ceil(vw) + 2), sh = Math.min(B.height - sy, Math.ceil(vh) + 2);
-      if (sw > 0 && sh > 0) ctx.drawImage(B, sx, sy, sw, sh, sx, sy, sw, sh); }   // 21/11 : seulement la partie visible du sol
+      if (sw > 0 && sh > 0) { if (scene === 'carriere_haut') ctx.imageSmoothingEnabled = true; ctx.drawImage(B, sx, sy, sw, sh, sx, sy, sw, sh); ctx.imageSmoothingEnabled = false; } }   // 04/12 : la carrière (une image peinte) est lissée, pas en gros pixels   // 21/11 : seulement la partie visible du sol
     if (scene === 'gare') {   // 21/11 : la gare est moins haute que l'écran : on prolonge sa première et sa dernière rangée (la voie ferrée continue)
       for (let y = -T; y > camY - T; y -= T) ctx.drawImage(cache.__blit || cache, 0, 0, MW, T, 0, y, MW, T);
       for (let y = MH; y < camY + vh + T; y += T) ctx.drawImage(cache.__blit || cache, 0, MH - T, MW, T, 0, y, MW, T);
@@ -686,13 +688,14 @@ let swing = null;
     }
     if (g.fishing) list.push({ z: 9996, d: () => { // ligne, bouchon, ombre du poisson qui tourne (façon Zelda) puis « ! »
       const F = g.fishing, bx = F.x * T + 8, by = F.y * T + 8, hx = S.x * T + (S.dir === 2 ? -6 : 6), hy = S.y * T - 18;
-      const t = now / 1000, bob = F.phase === 'bite' ? 3 : Math.round(Math.sin(t * 3) * 1);
+      const t = now / 1000, bob = F.phase === 'bite' ? 4 : nibbling(F, now) ? (Math.sin(now / 40) > 0 ? 2 : 0) : Math.round(Math.sin(t * 3) * 1);   // 04/12 : le bouchon plonge (touche) ou frémit (fausse touche)
       if (F.fish && F.phase === 'wait') { const left = Math.max(0, (F.bite - now) / 4000), ang = t * 1.6, rad = 6 + left * 22;   // l'ombre se rapproche en tournant
         ctx.fillStyle = 'rgba(10,20,40,.35)'; ctx.beginPath(); ctx.ellipse(bx + Math.cos(ang) * rad, by + Math.sin(ang) * rad * .6, 6, 3, ang + Math.PI / 2, 0, 7); ctx.fill(); }
       ctx.strokeStyle = 'rgba(240,240,250,.8)'; ctx.lineWidth = .6; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo((hx + bx) / 2, Math.min(hy, by) - 10, bx, by + bob); ctx.stroke();
       ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(bx - 4, by + 3, 8, 1);
       ctx.fillStyle = '#e8402a'; ctx.fillRect(bx - 2, by - 2 + bob, 4, 3); ctx.fillStyle = '#ffffff'; ctx.fillRect(bx - 2, by + 1 + bob, 4, 2);
-      if (F.phase === 'bite') { const s = 1 + Math.sin(now / 60) * .15; ctx.save(); ctx.translate(S.x * T, S.y * T - 34); ctx.scale(s, s);
+      if (F.phase === 'bite') { ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1; for (const r of [5, 9]) { ctx.beginPath(); ctx.ellipse(bx, by + 4, r + (now - F.biteAt) / 120, (r + (now - F.biteAt) / 120) * .45, 0, 0, 7); ctx.stroke(); }   // éclaboussure
+        const s = 1 + Math.sin(now / 60) * .15; ctx.save(); ctx.translate(S.x * T, S.y * T - 34); ctx.scale(s, s);
         ctx.fillStyle = '#ffdf3a'; ctx.strokeStyle = '#6a3a12'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#6a3a12'; ctx.fillRect(-1, -5, 2, 6); ctx.fillRect(-1, 3, 2, 2); ctx.restore(); }
     } });
@@ -958,6 +961,7 @@ let swing = null;
     }
     if (sky) { const [tr, tg, tb, ta] = timeTint(S.minute, S.weather); if (ta > .005) { ctx.fillStyle = `rgba(${tr},${tg},${tb},${ta})`; ctx.fillRect(0, 0, cv.width, cv.height); } }   // 7g : matin doré, soir orangé
     if (sky && (S.weather === 'rain' || S.weather === 'storm')) { ctx.fillStyle = 'rgba(70,95,160,.14)'; ctx.fillRect(0, 0, cv.width, cv.height); }
+    if (sky && S.weather === 'drought' && S.minute > 600 && S.minute < 1140) { ctx.fillStyle = `rgba(255,170,70,${.07 + .03 * Math.sin(now / 900)})`; ctx.fillRect(0, 0, cv.width, cv.height); }   // 04/12 : sécheresse, l'air qui tremble de chaleur
     if (sky && S.weather === 'snow') { ctx.fillStyle = 'rgba(200,220,255,.08)'; ctx.fillRect(0, 0, cv.width, cv.height); }
     if (dark > .02) {
       const lc = light.getContext('2d');

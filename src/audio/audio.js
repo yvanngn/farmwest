@@ -229,6 +229,7 @@ export function createAudio(g, storage) {
     hurt: t => blip(t, 'sawtooth', 320, 0.22, 0.15, 110),
     denied: t => { blip(t, 'square', 220, 0.08, 0.08); blip(t + 0.1, 'square', 165, 0.14, 0.08); },
     ui: t => blip(t, 'sine', 1200, 0.04, 0.08),
+    splash: t => { burst(t, 0.18, 'lowpass', 900, 0.35); blip(t, 'sine', 420, 0.12, 0.1, 180); },   // 04/12 : le bouchon plonge
     save: t => [0, 4, 7, 12].forEach((s, k) => blip(t + k * 0.07, 'sine', hz(24 + s), 0.6, 0.12)),
     sleep: t => [12, 7, 4, 0].forEach((s, k) => blip(t + k * 0.18, 'sine', hz(12 + s), 0.9, 0.1)),
     squeak: t => { blip(t, 'sine', 1800, 0.06, 0.08, 2400); blip(t + 0.08, 'sine', 2000, 0.05, 0.06, 2600); },

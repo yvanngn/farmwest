@@ -10,7 +10,7 @@ import { rng } from '../world/map.js';
 import { shade, disc } from './pixel.js';
 import { signBoard } from './pixfont.js';
 import { ENCLOS } from '../data/zoo.js';
-import { autotile, canopy, paintRiver, dress, roofFor, softPatches } from './terrain.js';
+import { autotile, canopy, paintRiver, paintBridge, dress, roofFor, softPatches } from './terrain.js';
 import { GRASS } from './ground.js';
 import { treeSprite, oakSprite, pineSprite, cactusSprite, pebbleSprite } from './sprites.js';
 
@@ -30,6 +30,13 @@ export function buildWest(name, season) {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const ch = at(x, y), px = x * T, py = y * T;
     if (ch === 'w') { paintRiver(R, r, px, py, x, y, L); continue; }   // lot 11d : mer (dégradé de profondeur, écume, reflets)
+    if (ch === '=' && name !== 'port') { paintBridge(R, r, px, py, x, y, L); continue; }   // 04/12 : pont sur la rivière
+    if (ch === '~') {   // 04/12 : pont coupé (vers le zoo) : la rivière, deux bouts de planches et un trou
+      paintRiver(R, r, px, py, x, y, L);
+      const bord = at(x - 1, y) !== '~';
+      R(bord ? px : px + 9, py + 3, 7, 10, '#a8774a'); R(bord ? px : px + 9, py + 3, 7, 1, '#c99560'); R(bord ? px + 6 : px + 9, py + 3, 1, 10, '#5b3a22');
+      continue;
+    }
     if (ch === '=') {   // planches du quai et des pontons
       R(px, py, T, T, '#a8774a');
       for (let k = 0; k < T; k += 4) { R(px, py + k, T, 1, '#7a5232'); R(px + ((y * 5 + k) % 12), py + k + 1, 1, 3, '#7a5232'); }
@@ -86,9 +93,10 @@ export function buildWest(name, season) {
   for (const [x0, y0, x1, y1] of block('H')) {   // maison du ranch : véranda, toit rouge
     const px = x0 * T, py = y0 * T, w = (x1 - x0 + 1) * T, h = (y1 - y0 + 1) * T;
     R(px - 2, py + h, w + 4, 3, 'rgba(30,15,5,.3)');
-    { const F = houseSprite({ w, h: h - 16, wall: '#c49060', trim: '#7a4a2a', roof: '#a8432f', roofH: 22, windows: [[10, 12], [w - 22, 12]], lit: true, porch: true, posts: [-2, w / 2 - 14, w / 2 + 12, w - 1], door: { x: w / 2 - 7, w: 14, h: 24 }, gableWin: true });
+    const grand = name === 'ranch';   // 04/12 : la grande maison du Maire, à étage (fenêtres en haut et en bas)
+    { const F = houseSprite({ w, h: h - 16, wall: '#c49060', trim: '#7a4a2a', roof: '#a8432f', roofH: 22, windows: grand ? [[10, 6], [w / 2 - 30, 6], [w / 2 + 20, 6], [w - 22, 6], [10, 30], [w - 22, 30], [w / 2 - 34, 30], [w / 2 + 24, 30]] : [[10, 12], [w - 22, 12]], lit: true, porch: true, posts: [-2, w / 2 - 14, w / 2 + 12, w - 1], door: { x: w / 2 - 7, w: 14, h: 24 }, gableWin: true });
       if (F) blit(g, F.im, px + F.ox, py + 16 + F.oy); }   // 18/11 (soir) : maison du ranch « pixel moderne »
-    if (!name.startsWith('farm:')) signBoard(R, px + w / 2, py + 17, 'MAIRIE');   // 19/11 : pas d'enseigne sur les fermes voisines
+    if (!name.startsWith('farm:')) signBoard(R, px + w / 2, py + 17, name === 'ranch' ? 'RANCH' : 'MAIRIE');   // 04/12 : chez le Maire, pas la mairie   // 19/11 : pas d'enseigne sur les fermes voisines
   }
   for (const [x0, y0, x1, y1] of block('Q')) {   // 25/11 : le musée (pierre claire, colonnes, toit bleu)
     const px = x0 * T, py = y0 * T, w = (x1 - x0 + 1) * T, h = (y1 - y0 + 1) * T;

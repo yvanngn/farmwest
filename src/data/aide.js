@@ -8,7 +8,7 @@ export const AIDE = {
   standHint: '👉 Choisis ton bois à gauche, puis touche la caisse vide pour le poser.',
   standInfo: 'Tout finit par se vendre : pas cher, ça part vite et la caisse se libère ; cher, il faut patienter, mais ça rapporte plus. L’argent arrive la nuit, avec Franck.',
   bagHint: 'Touche une case pour voir l’objet. Fais glisser une case sur une autre pour ranger.',
-  fishHint: 'Reste appuyé pour monter',
+  fishHint: 'Touche dès que le bouchon plonge (pas avant !)',
   orientNote: 'Le verrouillage de l’orientation marche en plein écran sur Android. Sur iPhone : Partager → « Sur l’écran d’accueil ».',
   needHammer: '🔨 Prends le marteau dans la roue des outils 🛠️ pour réparer.'
 };

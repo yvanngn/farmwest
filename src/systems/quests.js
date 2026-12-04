@@ -1,3 +1,4 @@
+import { FISH } from '../data/fish.js';   // 04/12 : la collection de Rouky
 // Quêtes principales. Les étapes se déduisent de l'état de la partie (rien de plus à sauvegarder).
 import { WEEK1 } from './week1.js';
 import { hearts } from './social.js';
@@ -120,12 +121,23 @@ export const QUESTS = {
       { id: 'materiaux', t: 'Apporter à Golgolas 500 bois, 500 pierres et 200 champignons', done: S => (S.golgo?.lvl || 0) >= 1 }
     ]
   },
-  // Lot 29 : la lettre de l'inconnu, envoyée par le mineur au niveau 5
+  // 04/12 (demande de l'utilisateur) : la pêche. Avec la canne de Rouky : attraper son premier poisson ; puis, sur le long terme,
+  // lui apporter un poisson de chaque sorte (série 1 ; chaque nouvelle sorte : une petite pochette surprise de 30 $).
+  premierpoisson: {
+    n: 'Mon premier poisson', i: '🎣', unlock: S => !!(S.tools && S.tools.rod),
+    steps: [{ id: 'premier', t: 'Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt', done: S => !!S.quests?.peche?.premier || Object.keys(S.fishLog || {}).length > 0 }]
+  },
+  collectionrouky: {
+    n: 'La collection de Rouky', i: '🐟', unlock: S => !!(S.tools && S.tools.rod),
+    steps: [{ id: 'tous', t: 'Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens)', done: S => (S.quests?.rouky?.poissons || []).length >= FISH.filter(f => f.serie === 1).length }]
+  },
+  // Lot 29 : la lettre de l'inconnu, envoyée par le mineur au niveau 5 (quête secondaire ; 04/12 : mène au dédale profond)
   grosrocher: {
     n: 'Le rocher du centre', i: '🪨', unlock: S => !!S.bigRock?.read,
     steps: [
       { id: 'lettre', t: 'Lire la lettre envoyée par Simplet, le mineur', done: S => !!S.bigRock?.read },
-      { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière", done: S => (S.bigRock?.hits || 0) >= 10000 }
+      { id: 'casser', t: "Casser l'énorme rocher au centre de la carrière (un peu chaque jour, quand tu as le temps)", done: S => (S.bigRock?.hits || 0) >= 10000 },
+      { id: 'dedale', t: 'Descendre dans le dédale profond, sous le rocher', done: S => !!S.dedale?.day }   // 04/12 : objectif secondaire de fin
     ]
   },
   // 03/12 (l'utilisateur) : quête de l'escalier retirée (l'escalier est déjà là, stair.js)

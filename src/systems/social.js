@@ -1,5 +1,5 @@
 import { manuCacheTalk } from './cachette.js';
-import { placeAtCounter, michouSees } from './counters.js';
+import { placeAtCounter, michouSees, vendorSpot } from './counters.js';
 import { suzieAtStand, suzieWalking, SUZIE_STAND } from './etal.js';
 import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
@@ -27,7 +27,8 @@ import { igorForgeTalk } from './forge.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
 import { MSG, fill } from '../data/messages.js';
 import { placeFete, fetesTalk } from './fetes.js';
-import { igorGhostbuster, sujetFantome, rumeur } from './fantome.js';   // 04/12
+import { igorGhostbuster, sujetFantome, rumeur } from './fantome.js';
+import { sujetPoissons, donnerPoissons } from './rouky.js';   // 04/12   // 04/12
 import { rrPlace, rrTalk, rumeurRed } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. Une discussion et un cadeau par jour.
@@ -104,10 +105,10 @@ export function talk(g, id) {
   if (!r.talked) { r.points += 20; r.talked = true; r.talks++; }
   if (q) { say([q.q], { choices: q.a.map(a => a.t), onChoose: i => answer(g, id, q.id, i) }); return q.q; }
   // Comme dans Witch'rok : la réplique reste en tête, puis on choisit un sujet ou « Rien. »
-  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const f = sujetFantome(g.S, id); if (f) topics.unshift(f); }   // 04/12 : rumeurs sur le fantôme
+  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const f = sujetFantome(g.S, id); if (f) topics.unshift(f); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); }   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
   const ask = { t: '🛠️ Une demande ?', craft: true };   // lot 9 : demande de fabrication de la semaine
   const all = [...topics, ask];
-  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.fantome) rumeur(g, id, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
+  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.fantome) rumeur(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
   return line;
 }
 
@@ -181,7 +182,7 @@ const LEISURE_SAT = TOWN_BENCHES.slice(0, 4).map(([x, y]) => ({ scene: 'town', x
 const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 45.5, y: 35.5 }];
 // 27/11 (nuit) : routine d'un habitant (src/data/routines.js) → le lieu du moment, puis l'endroit exact.
 const nameHash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
-const rainy = S => S.weather === 'rain' || S.weather === 'storm';
+const rainy = S => S.weather === 'rain' || S.weather === 'storm' || S.weather === 'snow';   // 04/12 : la neige aussi garde les habitants au chaud
 // Les étapes du jour (variantes et « ? » résolues), avec la pluie : [{ from, k }].
 export function routineSteps(id, S) {
   const R = ROUTINES[id]; if (!R) return null;
@@ -191,6 +192,8 @@ export function routineSteps(id, S) {
     if (place.endsWith('?')) { if ((d + k) % 2) return; place = place.slice(0, -1); }
     if (place === 'balade') { const N = NPC_WALKS[id]; if (N && N.every && S.day % N.every) place = 'travail'; }   // une promenade « tous les N jours »
     if (rainy(S) && (place === 'place' || place === 'dimanche' || place === 'balade')) place = from < 1260 ? 'saloon' : 'maison';
+    if (S.weather === 'storm' && place === 'saloon' && from >= 1080) place = 'maison';   // 04/12 : l'orage gronde, chacun rentre chez soi le soir
+    if (S.weather === 'drought' && (place === 'balade' || place === 'place') && from >= 720 && from < 1020) place = 'saloon';   // 04/12 : en pleine chaleur, à l'ombre du saloon
     if (out.length && out[out.length - 1].k === place) return;
     out.push({ from, k: place });
   });
@@ -207,7 +210,7 @@ export const NPC_WALKS = {};   // id → sa promenade (rempli par routineSpot / 
 export function routineSpot(n, k) {
   const h = nameHash(n.id);
   if (k === 'maison') return n.home ? { scene: n.home, ...(n.inside || { x: 3.5, y: 4.6 }) } : { scene: 'none' };
-  if (k === 'travail') return n.worker ? { scene: n.worker.scene, ...n.worker.at } : n.day ? { scene: n.outScene || n.dayScene || 'town', ...n.day } : { scene: 'none' };
+  if (k === 'travail') return n.worker ? { scene: n.worker.scene, ...n.worker.at } : n.day ? { scene: n.outScene || n.dayScene || 'town', ...n.day } : vendorSpot(n) || { scene: 'none' };   // 04/12 : un vendeur « au travail » est dans sa boutique
   if (k === 'balade') { const w = (n.walks || [])[0]; return w ? { scene: w.scene, ...w.at } : routineSpot(n, 'place'); }
   // 04/12 (I9, tools/routines.mjs) : deux habitants tiraient parfois le même point de balade (l'un dans l'autre) : petit décalage selon le nom
   const ix = Math.max(0, Object.keys(ROUTINES).indexOf(n.id));   // (un rang par habitant : jamais le même décalage)
@@ -237,7 +240,7 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
     if (suzieAtStand(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; n._virt = { scene: 'place', ...SUZIE_STAND }; return; } }   // 04/12 : arrivée, elle ne « marche » plus   // 03/12 (lot 3) : _virt : où on la voit (pour partir à pied)   // (dessinée devant l'étal : renderer.js)
    // elle nous présente l'étal (dessinée sur la place)
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
-  if (placeAtCounter(n, S, MICHOU_DOOR)) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
+  if (placeAtCounter(n, S, MICHOU_DOOR, () => routineSpot(n, routineKey(n.id, S) || 'maison'))) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
   if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0];
@@ -318,6 +321,9 @@ export function placeMyst(n, S) {
   }
   n.walking = false;
   const out = st === 'done' && S.minute >= n.night.from && S.minute < n.night.to;
+  { const spot = { scene: n.outScene, ...n.night.at }, none = { scene: 'none', x: 0, y: 0 }, m = S.minute, N = n.night;   // 04/12 : il arrive et repart par une porte (ne disparaît plus sur place)
+    const w = st !== 'done' ? null : m >= N.from && m < N.from + WALK_MIN ? walkBetween(none, spot, (m - N.from) / WALK_MIN) : m >= N.to && m < N.to + WALK_MIN ? walkBetween(spot, none, (m - N.to) / WALK_MIN) : null;
+    if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }
   n.scene = out ? n.outScene : 'none'; Object.assign(n, n.night.at);
   faceP(n, S);
 }

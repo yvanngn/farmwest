@@ -11,15 +11,15 @@ function panneau() {
 }
 const H = (t, a = {}) => { const e = document.createElement(t); Object.assign(e, a); return e; };
 
-export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = () => {}, rnd = Math.random }) {
+export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = () => {}, rnd = Math.random, gain = 0 }) {
   const o = panneau(), Z = o.querySelector('#mjZone'), info = o.querySelector('#mjInfo'); let fini = false, timers = [];
   o.querySelector('#mjTitre').textContent = titre || jeu; Z.innerHTML = ''; o.classList.add('on');
   const fin = gagne => { if (fini) return; fini = true; timers.forEach(clearInterval); timers = [];
-    info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, 1300); };
+    if (jeu !== 'grattage') info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, 1300); };
   o.querySelector('#mjFermer').onclick = () => { if (!fini) { fini = true; timers.forEach(clearInterval); o.classList.remove('on'); onFin(false); } };
-  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage }[jeu];
+  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage }[jeu];
   if (!J) { info.textContent = 'Ce jeu arrive bientôt.'; setTimeout(() => fin(false), 900); return; }
-  J({ Z, info, fin, rnd, contre, t: f => timers.push(f) });
+  J({ Z, info, fin, rnd, contre, gain, t: f => timers.push(f) });
 }
 
 function chifoumi({ Z, info, fin, rnd, contre }) {
@@ -173,3 +173,47 @@ function coquillage({ Z, info, fin, rnd, t, contre }) {
   row.append(bg, bd); Z.append(aff, row, go);
 }
 const H_ = H;
+
+// 04/12 : fléchettes. Le viseur se promène tout seul sur la cible ; on lance (3 fléchettes par tour) pour descendre de 101 à 0
+// tout juste : passer sous 0 annule le tour. L'adversaire joue ensuite. Le premier à 0 gagne (au bout de 8 tours : le plus bas).
+function flechettes({ Z, info, fin, rnd, t, contre }) {
+  const R = 90, cv = H('canvas', { width: 2 * R + 20, height: 2 * R + 20, style: 'touch-action:none;max-width:100%' }), c = cv.getContext('2d');
+  const ANN = [[9, 50], [23, 25], [41, 20], [60, 15], [78, 10], [R, 5]], pts = d => (ANN.find(([r]) => d <= r) || [0, 0])[1];
+  let moi = 101, lui = 101, debut = 101, lances = 0, tour = 1, x = 0, y = 0, vx = 0, vy = 0, trous = [], bloque = false;
+  const aff = H('p', { style: 'font-size:18px' }), go = H('button', { textContent: '🎯 Lancer', className: 'primaire', style: 'min-width:140px;min-height:52px;font-size:20px' });
+  info.textContent = 'Descends de 101 à 0 tout juste (3 fléchettes par tour). Le viseur bouge tout seul : lance au bon moment !';
+  const maj = () => { aff.textContent = `Toi : ${moi} · ${contre} : ${lui} · tour ${tour}/8 · fléchette ${lances + 1}/3`; };
+  const dessin = () => { c.clearRect(0, 0, cv.width, cv.height); const o = R + 10;
+    [...ANN].reverse().forEach(([r], i) => { c.fillStyle = i % 2 ? '#e8d8b0' : '#3a2a20'; c.beginPath(); c.arc(o, o, r, 0, 7); c.fill(); });
+    c.fillStyle = '#c0392b'; c.beginPath(); c.arc(o, o, 12, 0, 7); c.fill();
+    trous.forEach(([a, b]) => { c.fillStyle = '#4ab0e0'; c.beginPath(); c.arc(o + a, o + b, 4, 0, 7); c.fill(); });
+    c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.arc(o + x, o + y, 9, 0, 7); c.moveTo(o + x - 14, o + y); c.lineTo(o + x + 14, o + y); c.moveTo(o + x, o + y - 14); c.lineTo(o + x, o + y + 14); c.stroke(); };
+  t(setInterval(() => { vx += (rnd() - .5) * 1.6; vy += (rnd() - .5) * 1.6; vx *= .96; vy *= .96; x += vx; y += vy;
+    if (Math.hypot(x, y) > R) { x *= .97; y *= .97; vx = -vx * .6; vy = -vy * .6; } dessin(); }, 30));
+  const finTour = () => { lances = 0; trous = []; bloque = true;
+    let s = lui, d = 3;   // l'adversaire : vise ce qu'il lui faut, rate souvent un peu
+    while (d--) { const vise = Math.min(50, s), got = rnd() < .45 ? vise : [5, 10, 15, 20, 25, 0][(rnd() * 6) | 0]; if (s - got < 0) { s = lui; break; } s -= got; if (s === 0) break; }
+    lui = s; maj();
+    setTimeout(() => { bloque = false; if (lui === 0) return fin(false); if (++tour > 8) return fin(moi < lui); debut = moi; maj(); }, 700); };
+  go.onclick = () => { if (bloque) return; const p = pts(Math.hypot(x, y)); trous.push([x, y]); lances++;
+    if (moi - p < 0) { moi = debut; aff.textContent = `💥 ${p} : trop ! Le tour est annulé (${moi}).`; return setTimeout(finTour, 600); }
+    moi -= p; if (moi === 0) { maj(); return fin(true); }
+    if (lances >= 3) { maj(); return setTimeout(finTour, 400); } maj(); };
+  maj(); Z.append(cv, aff, go);
+}
+
+// 04/12 : ticket à gratter. Le gain est déjà tiré (systems/grattage.js) : on gratte au doigt pour le découvrir.
+function grattage({ Z, info, fin, gain }) {
+  const W = 260, Hh = 110, cv = H('canvas', { width: W, height: Hh, style: 'touch-action:none;border-radius:10px;background:#f4e4b0' }), c = cv.getContext('2d');
+  const dessous = H('div', { style: `position:relative;width:${W}px;height:${Hh}px` }), txt = H('div', { textContent: gain ? `${gain} $` : 'Perdu', style: `position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:bold;color:${gain >= 100 ? '#c0392b' : '#3a2a20'};background:#f4e4b0;border-radius:10px` });
+  cv.style.position = 'absolute'; cv.style.inset = '0'; cv.style.background = 'transparent';
+  c.fillStyle = '#9a9aa0'; c.fillRect(0, 0, W, Hh); c.fillStyle = '#7a7a80'; c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.fillText('🪙 GRATTE ICI 🪙', W / 2, Hh / 2 + 6);
+  info.textContent = 'Gratte la zone grise du doigt. Gains possibles : 5, 10, 30, 50, 100… et même 500 $ !';
+  let fini = false, appuye = false;
+  const vu = () => { const d = c.getImageData(0, 0, W, Hh).data; let n = 0; for (let i = 3; i < d.length; i += 16) if (d[i] < 50) n++; return n / (d.length / 16); };
+  const gr = e => { if (fini) return; const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc((p.clientX - r.left) * W / r.width, (p.clientY - r.top) * Hh / r.height, 16, 0, 7); c.fill();
+    if (vu() > .55) { fini = true; c.clearRect(0, 0, W, Hh); setTimeout(() => fin(gain > 0), 700); } };
+  cv.onpointerdown = e => { appuye = true; gr(e); }; cv.onpointermove = e => { if (appuye) gr(e); }; cv.onpointerup = cv.onpointerleave = () => { appuye = false; };
+  const tout = H('button', { textContent: 'Tout gratter' }); tout.onclick = () => { if (fini) return; fini = true; c.clearRect(0, 0, W, Hh); setTimeout(() => fin(gain > 0), 700); };
+  dessous.append(txt, cv); Z.append(dessous, tout);
+}

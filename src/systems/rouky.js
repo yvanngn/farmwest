@@ -1,7 +1,8 @@
 // Lot 12 : Rouky, le vieux pêcheur, et son chien Rox (cabane du pêcheur, ancienne station balnéaire).
 // Quête principale débloquée en allant le voir : trouver un os pour Rox → Rouky donne une canne à pêche sommaire. Logique pure.
 import { add } from './inventory.js';
-import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { MSG, fill } from '../data/messages.js';
+import { FISH } from '../data/fish.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const ROD_BASIC = 1;   // canne sommaire : plus lente, moins de poissons (améliorable plus tard)
 const Q = S => ((S.quests ||= {}).rouky ||= {});
@@ -46,4 +47,24 @@ export function roukyTalk(g, n) {
   if (hasRod(S)) return false;   // discussion normale
   if (S.inv.bone > 0) return giveBone(g);
   say(n.need); return true;
+}
+
+// 04/12 (demande de l'utilisateur) : la longue quête de Rouky : lui apporter un poisson de chaque sorte (série 1). Chaque
+// nouvelle sorte donnée (une fois par sorte) : une petite pochette surprise (30 $). Les poissons ajoutés plus tard auront
+// une autre série, donc une autre quête du même genre.
+export const SERIE_ROUKY = 1;
+export const poissonsSerie = (serie = SERIE_ROUKY) => FISH.filter(f => f.serie === serie);
+export const roukyDonnes = S => (Q(S).poissons ||= []);
+export const sujetPoissons = (S, id) => id === 'rouky' && hasRod(S) ? { t: MSG.rouky.sujetPoissons, poissons: true } : null;
+export function donnerPoissons(g, say) {
+  const S = g.S, faits = roukyDonnes(S), serie = poissonsSerie();
+  const neufs = serie.filter(f => !faits.includes(f.id) && (S.inv[f.id] || 0) > 0);
+  for (const f of neufs) { add(g, f.id, -1); faits.push(f.id); add(g, 'petite_pochette', 1); }
+  const lignes = neufs.length
+    ? [fill(MSG.rouky.merciPoissons, { liste: neufs.map(f => f.i + ' ' + f.n).join(', '), n: neufs.length })]
+    : [MSG.rouky.rienDeNeuf];
+  lignes.push(faits.length >= serie.length ? MSG.rouky.collectionFinie : fill(MSG.rouky.ouEnEst, { n: faits.length, total: serie.length }));
+  if (neufs.length) { g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); }
+  say(lignes);
+  return neufs.length;
 }

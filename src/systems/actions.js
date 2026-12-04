@@ -49,6 +49,7 @@ import { pitchTent, tentAt, useTent } from './camp.js';
 import { cast, hook, zoneAt } from './fishing.js';
 import { parcAt, ride, startGame, buyStall, startMaze } from './parc.js';
 import { chestAt, placeChest } from './chests.js';
+import { cuisineOk, comptoir } from './cuisine.js';   // 04/12
 import { withView } from './farmview.js';
 import { bookshelf, goldChestAt } from './cachette.js';
 import { fireAt, startCook, pickBush, placeFire } from './cooking.js';
@@ -270,6 +271,7 @@ function act0(g, tx, ty) {
     const t = tileAt(sc, tx, ty);
     if (t === 'B' && S.bed === false && installBed(g)) return 'bed';
     if (t === 'T' && (sc === 'house' || sc === 'maison')) { g.bus.emit('sfx', 'ui'); if (startPages(g)) return 'journal'; g.bus.emit('open', 'journal'); return 'journal'; }   // 19/11 : le journal sur la table
+    if (t === 'K' && sc === 'maison' && cuisineOk(S)) return comptoir(g, usePot) ? 'cuisine' : 'none';   // 04/12 : la cuisine western
     if (t === 'E') { if (S.workbench) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', 'workshop'); return 'workshop'; } g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.vieilEtabliTout); return 'broken'; }
     if (t === 'B' && S.bed === false) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.pasEncoreLit); return 'nobed'; }
     return t === 'B' ? (sleep(g) ? 'sleep' : 'none') : 'none';

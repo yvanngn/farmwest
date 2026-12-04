@@ -15,7 +15,8 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 - [x] Le sapin au milieu du ranch, les cadeaux autour. **2 jeux tirés** parmi ceux prêts ; on défie **chaque habitant** (on lui parle, on choisit le jeu) : chaque victoire = un petit lot ; **contre tout le monde = pochette surprise + 100 $**.
 - [x] Jeux prêts : **chifoumi** (2 manches gagnantes), **morpion** (match nul = on rejoue), **puissance 4**, **pendu** (mots du Far West et des fêtes, 7 erreurs). L'adversaire gagne s'il peut et bloque souvent, mais il est battable.
 - [x] **Pong** (premier à 5 points) et **picross** (grille 5×5 tirée au hasard) : dans le tirage depuis le 04/12.
-- ❓ « Mini-jeux à déterminer » : d'autres idées à ajouter au tirage ?
+- [x] **Fléchettes** (04/12) : le viseur se promène tout seul sur la cible ; descendre de 101 à 0 tout juste, 3 fléchettes par tour, dans le tirage de Noël.
+- [x] **Ticket à gratter** (04/12) : 10 $ chez Michou, se gratte au doigt dans le sac : 0, 5, 10, 30, 50, 100 $ ou 500 $ (1 %). 💡 Chances : 58 % rien, 20 % 5 $, 14 % 10 $, 4 % 30 $, 2 % 50 $, 1 % 100 $, 1 % 500 $ (en moyenne 9,60 $ par ticket).
 
 ## Lot 0.7.3 — Halloween au centre-ville ✅ (v0.6.39)
 - [x] Le soir (18 h → minuit), **5 monstres tirés parmi 12** (loup-garou, vampire, momie, méduse, kraken, zombie, mort-vivant, squelette, diable, extraterrestre, insecte géant, gorille), chacun porté par un habitant tiré au hasard (ça change chaque année).
@@ -57,3 +58,45 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 
 ## Corrections du 04/12
 - [x] L'outil `textes-vers-registre` aplatissait les listes de textes : corrigé (les règles des fêtes sont restaurées).
+
+## Lot 0.7.8 — 🌾 Agriculture (04/12)
+- [x] Nouvelle compétence **Agriculture** (comme minage et bûcheron, mêmes paliers d'XP) : **+1 XP par carré semé, +3 par carré récolté**.
+- [x] Niveau 1 : **blé et maïs** (magasin de Michou). Niveaux 2, 3 et 4 : un nouveau légume **par saison** ; niveau 5 : deux par saison + le **pommier** (200 $, 3 jours pour grandir, puis 4 pommes tous les 2 jours sans replanter). Les légumes ne se sèment qu'à leur saison ; Michou ne vend que ce qu'on peut semer.
+- [x] Temps de pousse : 200 s au niveau 2, 240 s au 3, 280 s au 4, 320 s au 5 (le maïs : 180 s).
+  - Niv. 2 : radis (printemps), haricot vert (été), pomme de terre (automne), oignon (hiver)
+  - Niv. 3 : carotte, courgette, betterave, ail
+  - Niv. 4 : laitue, concombre, poireau, navet
+  - Niv. 5 : petits pois, épinard, tomate, poivron, citrouille, chou, panais, chou frisé + pommier
+- [ ] ⏳ Dessins des légumes et du pommier (Gemini).
+
+## Carte v4 (04/12)
+- [x] La carte de la région fournie par l'utilisateur (sentier, cimetière, clairière, forêt, mausolée, tente de Red Rhum) remplace la v3 dans le jeu ; repères du joueur replacés.
+
+## Lot 0.7.9 — Blé, maïs et cuisine (04/12)
+- [x] Blé et maïs : à l'étal, et à la **boulangerie un peu plus cher** (💡 1,25 × le prix, payé tout de suite ; les autres marchands : 20 %).
+- [x] Au chaudron (connus avec lui) : **pain de blé** (3 blés), **pain de maïs** (2 maïs), **pop-corn** (1 maïs) ; **poisson grillé** (n'importe quel poisson).
+- [x] **Cuisine western** : une fois la cabane retapée, Harry la construit (1 000 $, 50 bois, 50 pierres, 10 tissus). Le comptoir de la cabane devient un **fourneau** (cuisson × 0,6, plats « (cuisine) » : énergie et vie × 1,4) et des **placards** (48 cases, nourriture seulement). 💡 valeurs.
+- [x] Lettre de Golgolas : niveau 5 → **niveau 6**.
+
+## Lot 0.7.10 — La pêche refaite (04/12)
+- [x] Façon World of Warcraft : on lance, on attend **4 à 13 s** ; le bouchon frémit parfois (**fausse touche** : ne pas ferrer), puis il **plonge** : toucher dans la seconde. Plus on est rapide, plus le poisson est gros ; trop tôt ou trop tard, il est perdu. (L'ancien combat à la jauge est retiré.)
+- [x] **32 poissons** : étang, rivière de la ville, lac gelé (eau douce) ; plage et port (mer). Chaque eau et chaque saison ont les leurs, avec un **poisson cher et très rare** par coin (carpe koï dorée, esturgeon, cristivomer, hippocampe doré, espadon…). Tous se mangent crus (énergie et vie) et se cuisent. 💡 espèces, prix et chances.
+- [x] Quête secondaire **« Mon premier poisson »** dès la canne ; longue quête **« La collection de Rouky »** : un poisson de chaque sorte, une **petite pochette surprise (30 $ + un petit objet)** par nouvelle sorte. Les poissons portent une **série** (1) : une prochaine série aura sa propre quête.
+- [ ] ⏳ Dessins des nouveaux poissons (les icônes se font en code en attendant).
+
+## Lot 0.7.11 — Météo vivante (04/12)
+- [x] Nouveau temps : **sécheresse** (été), plus d'**orages** l'été, tempêtes l'hiver.
+- [x] Chaque matin : **pluie** = cultures en avance (+25 % du temps de pousse) ; **orage** = avance aussi, mais la **grêle couche 10 %** des cultures ; **sécheresse** = retard (−35 %) ; **neige** = retard (−50 %) sauf pour les légumes d'hiver. 💡 valeurs.
+- [x] Les habitants : à l'abri sous la pluie **et la neige** ; un soir d'orage, chacun rentre chez soi ; en pleine sécheresse, à l'ombre du saloon l'après-midi. L'écran se teinte de chaleur.
+
+## Lot 0.7.12 — Succès (04/12)
+- [x] **26 succès** en 5 familles (collections, records, amitiés, ferme, aventure), dans 📓 Carnet → 🏆 Succès, avec leur avancée ; annoncés quand on les obtient. 💡 liste et paliers.
+
+## Corrections et ajouts du 04/12 (soir)
+- [x] Les messages (XP gagnée…) ne passent plus sur la bulle de dialogue en haut de l'écran (téléphone) : ils se posent juste dessous.
+- [x] Carrière du haut : on recule un peu (× 0,78) et l'image est lissée au lieu d'être en gros pixels.
+- [x] Escaliers de la carrière : effet de profondeur (chaque volée plus bas est plus étroite et plus sombre, ombre des parois).
+- [x] Smileys bien centrés dans leur cercle (roue des émotions).
+- [x] **Habitants qui disparaissaient** (le forgeron après lui avoir parlé) : un vendeur hors de ses heures d'ouverture mais « au travail » reste dans sa boutique ; en fermant, il part vers sa prochaine étape par la porte ; Myst et Ivan sortent par une porte. Le contrôle des routines (`tools/routines.mjs`) signale désormais tout habitant qui disparaît sur place.
+- [x] Ranch : la **grande maison du Maire** (plus grande, à étage, le spa en haut), enseigne « RANCH » ; la mairie est au centre du centre-ville.
+- [x] **Rivière de l'est** : de l'ouest de la caverne (montagne) à la mer, à l'ouest du musée et du zoo ; ponts sur la route de la montagne et sur la route ranch → musée ; **pont coupé** vers le zoo. On y pêche les poissons de rivière. Carte de la région v5 (avec la rivière) intégrée.

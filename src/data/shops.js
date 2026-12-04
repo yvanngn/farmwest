@@ -5,7 +5,7 @@ export const SHOPS = {
   butcher: { n: 'Boucherie', i: '🥩', sells: ['beef', 'ham', 'sausage'] },
   fishmonger: { n: 'Poissonnerie', i: '🐟', sells: ['fish', 'shrimp', 'salmon'] },
   stall: { n: 'Magasin général de Michou',   // 27/11 (lot 4, [6]) : tenu par Michou ; bois, pierres, fleurs communes, graines de blé et de maïs, légumes de saison
-    i: '🌱', sells: ['wood', 'stone', 'paquerette', 'coquelicot', 'bleuet', 'wheat_seed', 'corn_seed', 'hay_seed', 'manteau'], seasonal: true },
+    i: '🌱', sells: ['wood', 'stone', 'paquerette', 'coquelicot', 'bleuet', 'wheat_seed', 'corn_seed', 'hay_seed', 'manteau', 'ticket_gratter', 'pommier_jeune'], seasonal: true },
   forge: { n: 'Forge d’Igor', i: '⚒️', sells: [] },   // 20/11 : plus besoin de louche
   feed: { n: 'Marchand d\'animaux', i: '🐾', sells: ['hay'] },
   saloon: { n: 'Saloon Baloon', i: '🍹', sells: ['limonade', 'jus', 'coca'] },
@@ -16,7 +16,9 @@ export const SHOPS = {
 // - (25/11 : plus de décharge) ;
 // - chaque marchand rachète ce qui correspond à ce qu'il vend, à 20 % du prix, payé tout de suite (avant : 75 %).
 // (l'étal reste le meilleur prix : jusqu'au double.)
-export const SELL_RATE = { shop: 0.2 };   // 25/11 (l'utilisateur) : les marchands rachètent à 20 % (payé tout de suite) ; plus de décharge
+export const SELL_RATE = { shop: 0.2 };
+// 04/12 (demande de l'utilisateur) : la boulangerie rachète le blé et le maïs « un peu plus cher » que le prix plein (payé tout de suite). 💡 × 1,25
+export const SHOP_RATE_ITEM = { bakery: { wheat: 1.25, corn: 1.25 } };   // 25/11 (l'utilisateur) : les marchands rachètent à 20 % (payé tout de suite) ; plus de décharge
 const MUSH = /^(mousseron|morille|girolle|oronge|cepe|truffe_blanche|pied_mouton|trompette)_[sml]$/;
 const FLOWERS = ['paquerette', 'violette', 'muguet', 'coquelicot', 'bleuet', 'lavande', 'bruyere', 'souci', 'colchique', 'perce_neige', 'hellebore', 'edelweiss'];
 export const SHOP_BUYS = {

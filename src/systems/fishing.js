@@ -7,23 +7,24 @@ import { add, canAdd } from './inventory.js';
 import { useEnergy } from './player.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
-export const BITE_WINDOW = 900;          // ms pour ferrer après le « ! »
-export const WAIT = [1800, 6000];        // attente avant la touche
-export const BAR = .28;                  // hauteur de la zone verte (fraction de la jauge)
+// 04/12 (demande de l'utilisateur) : pêche façon World of Warcraft. On lance, on attend (5 à 15 s en moyenne) ; le bouchon
+// frémit parfois (fausse touche : ne pas ferrer !), puis il plonge : il faut toucher dans la seconde. Plus on est rapide,
+// plus le poisson est gros. Trop tôt (pendant l'attente ou une fausse touche) ou trop tard : le poisson est perdu.
+export const BITE_WINDOW = 1000;         // ms pour ferrer après la plongée du bouchon (1 s de marge)
+export const WAIT = [4000, 13000];       // attente avant la vraie touche
+export const NIBBLE_MS = 450;            // durée d'une fausse touche (le bouchon frémit)
 
 export function zoneAt(S, x, y) {
   const sc = S.scene || 'farm';
-  if (sc === 'farm') return isPond(x, y) ? 'etang' : null;
+  if (sc === 'farm' || /^farm:\d$/.test(sc)) return isPond(x, y) ? 'etang' : null;
   const t = LAYOUTS[sc] && LAYOUTS[sc][y] && LAYOUTS[sc][y][x];
   if (t !== 'w') return null;
-  return sc === 'plage' ? 'mer' : sc === 'montagne' ? 'lac' : null;
+  return sc === 'plage' ? 'mer' : sc === 'port' ? 'port' : sc === 'montagne' ? (x >= 20 ? 'riviere' : 'lac') : ['town', 'rondpoint', 'voyage', 'musee', 'zoo'].includes(sc) ? 'riviere' : null;   // 04/12 : + la rivière de l'est (montagne, musée, zoo)   // 04/12 : + rivière et port
 }
 export const canBite = (f, S, zone) => f.zones.includes(zone) && f.seasons.includes(S.season) && S.minute >= f.from && S.minute < f.to;
-// Lot 12 : la canne sommaire de Rouky (palier 1) attend plus longtemps et n'attrape pas les poissons rares (améliorable plus tard).
-export const BASIC_ROD = { wait: 1.6, minW: 2 };
-const basicRod = S => (S.tools && S.tools.rod || 0) <= 1;
+// 04/12 : plus de limite pour la canne de Rouky : les poissons rares le sont par leur rareté.
 export function pickFish(S, zone, r) {
-  const ok = FISH.filter(f => canBite(f, S, zone) && !(basicRod(S) && f.w < BASIC_ROD.minW));
+  const ok = FISH.filter(f => canBite(f, S, zone));
   if (!ok.length) return null;
   let t = r * ok.reduce((a, f) => a + f.w, 0);
   for (const f of ok) if ((t -= f.w) < 0) return f;
@@ -36,50 +37,41 @@ export function cast(g, x, y) {
   if (!zone) { g.bus.emit('toast', MSG.fishing.viseEauPour); return false; }
   if (!useEnergy(g, 2)) return false;
   const fish = pickFish(S, zone, g.rnd());
-  g.fishing = { phase: 'wait', x, y, zone, fish, t0: g.now(), bite: g.now() + (WAIT[0] + g.rnd() * (WAIT[1] - WAIT[0])) * (basicRod(S) ? BASIC_ROD.wait : 1) };
+  const now = g.now(), bite = now + WAIT[0] + g.rnd() * (WAIT[1] - WAIT[0]);
+  const nibbles = []; for (let k = 0, n = (g.rnd() * 3) | 0; k < n; k++) nibbles.push(now + 1500 + g.rnd() * Math.max(0, bite - now - 2500));   // 0 à 2 fausses touches
+  g.fishing = { phase: 'wait', x, y, zone, fish, t0: now, bite, nibbles: nibbles.sort((a, b) => a - b) };
   g.bus.emit('sfx', 'pick'); g.bus.emit('swing', 'rod');
   if (!fish) g.fishing.bite = Infinity;   // rien ne mord à cet endroit, à cette heure-ci
   return true;
 }
 
-// Toucher pendant la pêche : ferrer au bon moment, sinon remonter la ligne.
+// Le bouchon frémit-il en ce moment (fausse touche) ?
+export const nibbling = (F, now) => !!F && F.phase === 'wait' && (F.nibbles || []).some(t => now >= t && now < t + NIBBLE_MS);
+// Toucher pendant la pêche : ferrer. Pendant la plongée (1 s) : attrapé, d'autant plus gros qu'on est rapide.
+// Avant (attente, fausse touche) : trop tôt, le poisson file. Sans poisson ici : on remonte la ligne.
 export function hook(g) {
   const F = g.fishing; if (!F) return false;
-  if (F.phase === 'bite') { F.phase = 'fight'; F.fight = newFight(F.fish); g.bus.emit('sfx', 'levelup'); g.bus.emit('fishFight', F); return 'fight'; }
-  if (F.phase === 'wait') { g.fishing = null; g.bus.emit('toast', F.fish ? 'Tu as remonté ta ligne trop tôt.' : 'Rien ne mord ici, à cette heure-ci… Essaie un autre endroit ou une autre heure.'); return 'reel'; }
+  const now = g.now();
+  if (F.phase === 'bite') { const d = now - F.biteAt; if (d > BITE_WINDOW) { g.fishing = null; g.bus.emit('toast', MSG.fishing.tropTard); return 'late'; } return land(g, 1 - d / BITE_WINDOW); }
+  if (F.phase === 'wait') { g.fishing = null; g.bus.emit('sfx', 'denied'); g.bus.emit('toast', !F.fish ? MSG.fishing.rienNeMord : nibbling(F, now) ? MSG.fishing.fausseTouche : MSG.fishing.tropTot); return 'early'; }
   return false;
 }
 
-// Combat (façon Stardew) : la zone verte tombe, monte quand on appuie ; le poisson bouge tout seul.
-export const newFight = f => ({ bar: .3, v: 0, fy: .5, ft: .5, prog: .3, diff: f.diff });
-export function stepFight(st, dt, holding, r) {
-  st.v += (holding ? 2.6 : -2.2) * dt; st.v *= .96; st.bar = Math.max(0, Math.min(1 - BAR, st.bar + st.v * dt));
-  if (st.bar === 0 || st.bar === 1 - BAR) st.v *= -.3;
-  if (r() < dt * st.diff * 1.2) st.ft = r();                       // le poisson change de cap
-  st.fy += Math.sign(st.ft - st.fy) * Math.min(Math.abs(st.ft - st.fy), dt * .35 * st.diff);
-  const inside = st.fy >= st.bar && st.fy <= st.bar + BAR;
-  st.prog = Math.max(0, Math.min(1, st.prog + (inside ? .32 : -.22) * dt));
-  return st.prog >= 1 ? 'win' : st.prog <= 0 ? 'lose' : inside ? 'in' : 'out';
-}
-
-export function fishTick(g, dt) {
+export function fishTick(g) {
   const F = g.fishing; if (!F) return null;
   const now = g.now();
-  if (F.phase === 'wait' && now >= F.bite) { F.phase = 'bite'; F.biteAt = now; g.bus.emit('sfx', 'denied'); return 'bite'; }
-  if (F.phase === 'bite' && now - F.biteAt > BITE_WINDOW) { g.fishing = null; g.bus.emit('toast', MSG.fishing.ratePoissonEst); return 'miss'; }
-  if (F.phase === 'fight') {
-    const res = stepFight(F.fight, dt, !!g.fishHold, g.rnd);
-    if (res === 'win') return land(g);
-    if (res === 'lose') { g.fishing = null; g.bus.emit('fishEnd', false); g.bus.emit('toast', MSG.fishing.poissonEstEchappe); return 'lose'; }
-  }
+  if (F.phase === 'wait' && now >= F.bite) { F.phase = 'bite'; F.biteAt = now; g.bus.emit('sfx', 'splash'); return 'bite'; }
+  if (F.phase === 'bite' && now - F.biteAt > BITE_WINDOW) { g.fishing = null; g.bus.emit('toast', MSG.fishing.tropTard); return 'miss'; }
   return F.phase;
 }
 
 // Poisson attrapé : dans le sac, et noté dans le carnet de pêche (taille, lieu, date).
-export function land(g) {
+// q ∈ [0, 1] : la précision (1 = ferré à l'instant où le bouchon plonge) → la taille.
+export function land(g, q = g.rnd()) {
   const S = g.S, F = g.fishing, f = F.fish;
   g.fishing = null; g.bus.emit('fishEnd', true);
-  const size = Math.round(f.size[0] + g.rnd() * (f.size[1] - f.size[0]));
+  const size = Math.round(f.size[0] + Math.max(0, Math.min(1, q)) * (f.size[1] - f.size[0]));
+  ((S.quests ||= {}).peche ||= {}).premier = true;   // 04/12 : quête « Mon premier poisson »
   if (canAdd(S, f.id, 1)) add(g, f.id, 1); else g.bus.emit('toast', MSG.fishing.sacPleinRelaches);
   const when = { day: S.day, season: S.season, year: S.year, minute: S.minute, zone: F.zone };
   const e = (S.fishLog ||= {})[f.id] ||= { n: 0, best: 0, first: when };

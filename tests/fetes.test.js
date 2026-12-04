@@ -48,3 +48,16 @@ test('04/12 : fête des fleurs : 100 trous (un seul gros lot), Jade cachée dans
   g.S.scene = J.scene; let dit = null; assert.ok(fetesTalk(g, 'jade', { scene: J.scene, name: 'Jade' }, l => { dit = l; }));
   assert.ok(etat(g.S, 'fleurs').jade && !jadeCachee(g.S, 'jade') && g.S.inv.pochette_surprise >= 1);
 });
+
+test('04/12 : ticket à gratter (10 $ chez Michou) et fléchettes au tirage de Noël', async () => {
+  const { tirerGain, gratter, TICKET_LOTS } = await import('../src/systems/grattage.js');
+  const { ITEMS } = await import('../src/data/items.js'); const { SHOPS } = await import('../src/data/shops.js');
+  assert.equal(ITEMS.ticket_gratter.buy, 10); assert.ok(SHOPS.stall.sells.includes('ticket_gratter'));
+  assert.ok(Math.abs(TICKET_LOTS.reduce((a, [, p]) => a + p, 0) - 1) < 1e-9);
+  assert.equal(TICKET_LOTS.find(([v]) => v === 500)[1], .01, '500 $ : 1 %');
+  let k = 3; const r = () => (k = (k * 9301 + 49297) % 233280) / 233280, vus = new Set();
+  for (let i = 0; i < 5000; i++) vus.add(tirerGain(r)); assert.deepEqual([...vus].sort((a, b) => a - b), [0, 5, 10, 30, 50, 100, 500]);
+  const g = { S: { money: 0, inv: { ticket_gratter: 1 } }, bus: { emit() {} } }; const v = gratter(g, () => .005);
+  assert.equal(v, 500); assert.equal(g.S.money, 500); assert.equal(gratter(g), null, 'plus de ticket');
+  assert.ok(JEUX_PRETS.includes('flechettes'));
+});

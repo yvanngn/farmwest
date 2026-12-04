@@ -26,7 +26,7 @@ export function gainXp(g, skill, n) {
   const before = level(s.xp);
   s.xp += n;
   const after = level(s.xp);
-  if (after > before) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.skills.niveau, { skill: skill === 'wood' ? '🪓 Bûcheron' : '⛏️ Minage', after })); }
+  if (after > before) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.skills.niveau, { skill: skill === 'wood' ? '🪓 Bûcheron' : skill === 'farm' ? '🌾 Agriculture' : '⛏️ Minage', after })); }
   return after;
 }
 
@@ -56,3 +56,8 @@ export function upgradeTool(g, tool) {
   g.bus.emit('inv');
   return true;
 }
+
+// 04/12 : 🌾 Agriculture (niveau 5 au maximum pour les déblocages) : XP au semis et à la récolte.
+export const AGRI_XP = { semer: 1, recolter: 3 };
+export const farmLevel = S => skillLevel(S, 'farm');
+export const agriOk = (S, item) => !item || !item.agri || farmLevel(S) >= item.agri;

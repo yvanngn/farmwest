@@ -3,18 +3,19 @@ import { ITEMS } from '../data/items.js';
 import { POT_RECIPES } from '../data/patterns.js';
 import { iconHTML } from './icons.js';
 import { cookPot, POT_MAX } from '../systems/pots.js';
-const INGREDIENTS = () => [...new Set(Object.values(POT_RECIPES).flatMap(r => Object.keys(r.in)))];
+const INGREDIENTS = () => [...new Set([...Object.values(POT_RECIPES).flatMap(r => Object.keys(r.in)), ...Object.keys(ITEMS).filter(id => ITEMS[id].fishItem)])];   // 04/12 : + tous les poissons
 
 export function createPotPanel(g, audio) {
   const ov = document.createElement('div');
   ov.id = 'ovPot'; ov.className = 'overlay';
-  ov.innerHTML = '<div class="panel box"><div class="row" style="justify-content:space-between;margin:0"><h2>🍲 Le chaudron</h2><button id="potClose" aria-label="Fermer">✕</button></div><div id="potBody"></div></div>';
+  ov.innerHTML = '<div class="panel box"><div class="row" style="justify-content:space-between;margin:0"><h2 id="potTitre">🍲 Le chaudron</h2><button id="potClose" aria-label="Fermer">✕</button></div><div id="potBody"></div></div>';
   document.body.appendChild(ov);
   const body = ov.querySelector('#potBody'); let picks = {};
   const close = () => ov.classList.remove('on');
   ov.querySelector('#potClose').onclick = () => { audio.play('ui'); close(); };
   const count = () => Object.values(picks).reduce((a, b) => a + b, 0);
   function render() {
+    ov.querySelector('#potTitre').textContent = g.potOpen && g.potOpen.kitchen ? '🍳 Le fourneau' : '🍲 Le chaudron';   // 04/12 : la cuisine
     const S = g.S, ids = INGREDIENTS().filter(id => (S.inv[id] || 0) > 0 || picks[id]);
     const slots = Object.entries(picks).flatMap(([id, n]) => Array(n).fill(id));
     body.innerHTML = `<p class="info">Mets des ingrédients dans le chaudron (${POT_MAX} au plus), puis fais cuire. Tu découvriras ce que ça donne !</p>

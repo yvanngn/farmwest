@@ -27,5 +27,11 @@ export const VEGGIES = [
   { id: 'ail', n: 'Ail', i: '🧄', s: 3, p: 10, buy: 8, grow: 150, c: '#f0ece0' },
   { id: 'chou_frise', n: 'Chou frisé', i: '🥬', s: 3, p: 13, buy: 10, grow: 220, c: '#3a7a4a' }
 ];
+// 04/12 (demande de l'utilisateur) : la compétence 🌾 Agriculture. Au niveau 1 : blé et maïs. Chaque niveau de 2 à 5 débloque
+// des légumes (un nouveau par saison, deux au niveau 5, + l'arbre fruitier), chacun un peu plus long à pousser que le maïs,
+// et un peu plus long à chaque niveau. Ils ne se sèment toujours qu'à leur saison. 💡 répartition proposée par Claude.
+export const AGRI_GROW = { 2: 200, 3: 240, 4: 280, 5: 320 };   // secondes (le maïs : 180)
+for (let s = 0; s < 4; s++) VEGGIES.filter(v => v.s === s).sort((a, b) => (a.grow || 120) - (b.grow || 120)).forEach((v, i) => { v.lvl = [2, 3, 4, 5, 5][i]; v.grow = AGRI_GROW[v.lvl]; });
+export const vegLevel = id => (VEGGIES.find(v => v.id === id) || {}).lvl || 1;
 export const seedOf = id => id + '_seed';
 export const seasonSeeds = season => VEGGIES.filter(v => v.s === season).map(v => seedOf(v.id));

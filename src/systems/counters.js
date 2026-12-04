@@ -26,13 +26,20 @@ export function michouSees(S, door) {
   S.michouIn = dayN(S); return true;
 }
 // Placement : aux heures d'ouverture, le vendeur est à son comptoir (et seulement là). Renvoie true si placé.
-export function placeAtCounter(n, S, door) {
+// 04/12 (l'utilisateur : « j'ai parlé au forgeron qui a disparu ensuite ») : un vendeur hors de ses heures d'ouverture,
+// mais dont la routine dit « travail », reste dans sa boutique (à l'arrière), au lieu de disparaître.
+export function vendorSpot(n) {
+  const shop = shopOfVendor(n.id); if (!shop) return null;
+  return { scene: sceneOfShop(shop), ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS) };
+}
+export function placeAtCounter(n, S, door, awayOf = null) {
   const shop = shopOfVendor(n.id);
   const put = (scene, p, dir = 0) => { n.scene = scene; n.x = p.x; n.y = p.y; n.dir = dir; n.walking = false; n.sleeping = false; return true; };
-  if (n.id === 'ivan' && !isSunday(S) && S.minute >= COUNTER_TO && S.minute < hoursOf('library')[1]) return put('shop_library', IVAN_READ, 1);   // le soir, il lit à la bibliothèque (pour Mary)
+  if (n.id === 'ivan' && !isSunday(S) && S.minute >= COUNTER_TO && S.minute < hoursOf('library')[1]) return put('shop_library', IVAN_READ, 1);
+  if (n.id === 'ivan' && !isSunday(S) && S.minute >= hoursOf('library')[1] && S.minute < hoursOf('library')[1] + WALK_MIN) { const w = walkBetween({ scene: 'shop_library', ...IVAN_READ }, { scene: 'none', x: 0, y: 0 }, (S.minute - hoursOf('library')[1]) / WALK_MIN); if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return true; } }   // 04/12 : il sort par la porte   // le soir, il lit à la bibliothèque (pour Mary)
   // 01/12 (demande de l'utilisateur) : un vendeur n'apparaît pas d'un coup à l'ouverture (ni ne disparaît à la fermeture) : il entre par la porte de sa boutique et marche jusqu'à son comptoir (et inversement)
   if (shop && !(n.id === 'harry' && S.coopJob && !S.coopJob.done) && !(n.id === 'michou' && michouOutside(S, door))) {
-    const [a, b] = hoursOf(shop), sc = sceneOfShop(shop), spot = { scene: sc, ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS) }, away = { scene: 'none', x: 0, y: 0 };
+    const [a, b] = hoursOf(shop), sc = sceneOfShop(shop), spot = { scene: sc, ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS) }, away0 = awayOf && awayOf(), away = away0 && away0.scene !== 'none' ? away0 : { scene: 'none', x: 0, y: 0 };   // 04/12 : il part vers sa prochaine étape (ou en vient), pas vers nulle part
     const w = counterOpen({ ...S, minute: a }, shop) && S.minute >= a && S.minute < a + WALK_MIN ? walkBetween(away, spot, (S.minute - a) / WALK_MIN)
       : counterOpen({ ...S, minute: b - 1 }, shop) && S.minute >= b && S.minute < b + WALK_MIN ? walkBetween(spot, away, (S.minute - b) / WALK_MIN) : null;
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return true; }

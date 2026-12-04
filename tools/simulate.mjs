@@ -180,6 +180,9 @@ function simulateDay() {
   function grind() {   // temps libre : alterner carrière et arbres ; le surplus part à l'étal
     for (let k = 0; k < 500; k++) {
       const w0 = S.wood, s0 = S.stone;
+      // 04/12 (demande de l'utilisateur) : de temps en temps, quelques coups sur l'énorme rocher de Simplet (quête secondaire,
+      // lettre au niveau 5 ; 10 000 coups ; dessous : le dédale profond). 💡 1 fois sur 4, 1 minute ≈ 100 coups, 6 ⚡.
+      if (levelOf(S.xp) >= 5 && k % 4 === 3 && (S.rocher || 0) < 10000 && spend(60, 6)) { S.rocher = (S.rocher || 0) + 100; if (S.rocher >= 10000) { gain(XP.quest); ms('rocher', 'Énorme rocher de Simplet cassé : le dédale profond est ouvert'); } continue; }
       const ok = (k % 2 === 0 ? mine(true) || chop() : chop() || mine(true)) || (jam() && true) || (eat() && true);
       if (!ok) return;
       stockAdd('wood', S.wood - w0); stockAdd('stone', S.stone - s0); S.wood = w0; S.stone = s0;

@@ -19,10 +19,10 @@ Chaque patch = des lots courts, livrés un par un ; les ❓ sont à trancher **a
 - **0.7.1 Un rendez-vous par semaine** : fête de saison, marché du samedi plus riche, concours de la mairie mis en avant, visite d'un marchand.
   ❓ Lesquels en premier ? Une fête par saison (4 fêtes) ou un rendez-vous chaque semaine ?
 - **0.7.2 Des paliers visibles du niveau 6 au niveau 10** : chaque niveau débloque une zone, une recette, un bâtiment ou un habitant (aujourd'hui les niveaux 6 à 9 débloquent peu).
-  ❓ Le **zoo** (prévu au niveau 12, inaccessible tant que les niveaux s'arrêtent à 10) : l'ouvrir au niveau 8, 9 ou 10 ?
-- **0.7.3 Scènes de cœurs (3, 5, 8)** réparties dans les mois 2 et 3, une par habitant principal. ❓ Quels habitants d'abord ?
+  ✅ Décision du 04/12 : le **zoo** restera au **niveau 12**, développé **plus tard**, quand tout le reste sera nickel.
+- **0.7.3 Scènes de cœurs (3, 5, 8)** : ⏸️ plus tard (décision du 04/12).
 - **0.7.4 Objectifs mis en avant** : pêche (12 poissons), musée (vitrines), collection, dans ⭐ Quêtes comme des « carnets » à remplir.
-- **0.7.5 Le dédale profond comme zone de fin du niveau 10** : y accéder autrement que par 10 000 coups de pioche. ❓ Comment (quête de Simplet ? échelle achetée ?)
+- **0.7.5 Le dédale profond** : ✅ c'est la quête secondaire de Simplet (lettre au niveau 5, l'énorme rocher, puis « Descendre dans le dédale profond ») ; le joueur-type de la simulation tape le rocher de temps en temps (cassé vers le jour 29).
 
 ### Patch 0.8 — « Personnages et combats »
 - **0.8.1 Tenues pour tous** : mannequins Gemini de l'héroïne et du héros (même prompt que le vagabond), puis choix de la tenue à la création du personnage.
