@@ -8,13 +8,23 @@ import { shade } from './pixel.js';
 
 // 30/11 : la carrière du haut est dessinée d'après l'image de référence (assets/carriere_haut-v4.png), étirée sur la grille.
 // Sans l'image (chargement lent), un dessin de secours en aplats.
-const HAUT_IM = typeof Image !== 'undefined' ? Object.assign(new Image(), { src: 'assets/carriere_haut-v4.png?r=2' }) : null;
+// 05/12 : image en WebP (≈ 360 Ko), chargée seulement à l'approche (sentier ou carrière) et non au lancement du jeu.
+// Si le décor a été construit avant la fin du chargement, il est repeint dès que l'image arrive (même toile, rien à refaire ailleurs).
+let HAUT_IM = null; const enAttente = [];
+export function prechargerCarriere() {
+  if (HAUT_IM || typeof Image === 'undefined') return;
+  HAUT_IM = new Image();
+  HAUT_IM.onload = () => { for (const c of enAttente.splice(0)) { c.getContext('2d').drawImage(HAUT_IM, 0, 0, c.width, c.height); c.__dug = {}; } };
+  HAUT_IM.src = 'assets/carriere_haut.webp?r=1';
+}
 function buildHautCanvas(L) {
+  prechargerCarriere();
   const H = L.length, W = L[0].length, c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d');
   if (HAUT_IM && HAUT_IM.complete && HAUT_IM.naturalWidth) { g.imageSmoothingQuality = 'high'; g.drawImage(HAUT_IM, 0, 0, c.width, c.height); }   // 30/11 (soir) : l'image (1448 × 1086) est ramenée à la grille (1200 × 896) : avant elle était coupée et décalée, d'où les hitbox fausses
   else { const COL = { '^': '#78746c', '.': '#d0b881', T: '#2f6a3a', b: '#6a4524', D: '#1c1510' };
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = COL[L[y][x]] || '#d0b881'; g.fillRect(x * T, y * T, T, T); } }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = COL[L[y][x]] || '#d0b881'; g.fillRect(x * T, y * T, T, T); }
+    if (HAUT_IM) enAttente.push(c); }
   return c;
 }
 

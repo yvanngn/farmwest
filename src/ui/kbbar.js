@@ -19,7 +19,7 @@ export function initKbBar() {
     const el = e.target; if (!isText(el) || el === inp) return;
     src = el; inp.value = el.value;
     { const lab = bar.querySelector('#kbLab'), L = (el.dataset && el.dataset.kb) || (el.id && document.querySelector(`label[for="${el.id}"]`)?.textContent) || el.placeholder || ''; lab.textContent = L; lab.hidden = !L; } inp.maxLength = el.maxLength > 0 ? el.maxLength : 524288; inp.placeholder = el.placeholder || '';
-    inp.type = el.type === 'password' ? 'password' : el.type === 'number' ? 'number' : 'text';   // 03/12 : même clavier que le vrai champ (code PIN : chiffres)
+    inp.type = el.type === 'number' ? 'number' : 'text'; inp.classList.toggle('masque', el.type === 'password' || el.classList.contains('masque'));   // 05/12 : masqué sans champ « mot de passe » (alerte de Chrome)   // 03/12 : même clavier que le vrai champ (code PIN : chiffres)
     inp.inputMode = el.inputMode || ''; if (el.pattern) inp.pattern = el.pattern; else inp.removeAttribute('pattern');
     bar.hidden = false; place(); setTimeout(() => { inp.focus(); inp.setSelectionRange && inp.type === 'text' && !inp.inputMode && inp.setSelectionRange(inp.value.length, inp.value.length); }, 0);
   });

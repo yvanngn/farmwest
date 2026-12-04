@@ -213,7 +213,7 @@ function act0(g, tx, ty) {
   { const fd0 = d && farmDoor(S, d), dest = fd0 ? fd0.to : d && d.to; if (dest && !feteAllows(S, sc, dest)) return feteRefuse(g); }   // 22/11 : invité chez le Maire → seulement vers le ranch
   { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.passageEstFerme); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)
     if (fd.lot == null) d = { ...d, to: fd.to, spawn: fd.spawn };
-    else { const who = Object.values(g.others || {}).find(o => o.farmLot === fd.lot); enterScene(g, fd.to, fd.spawn); if (fd.to !== 'farm') g.bus.emit('toast', `🏡 ${fd.name} — ${who ? 'la ferme de ' + who.name : 'personne n’y habite pour l’instant'}`); return 'door'; } } }
+    else { const who = Object.values(g.others || {}).find(o => o.farmLot === fd.lot); enterScene(g, fd.to, fd.spawn); if (fd.to !== 'farm') g.bus.emit('toast', who ? fill(MSG.divers.fermeDe, { ferme: fd.name, nom: who.name }) : fill(MSG.divers.fermeLibre, { ferme: fd.name })); return 'door'; } } }
   if (d && d.to === 'zoo' && !zooOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.actions.zooEstEncore, { ZOO_LEVEL })); return 'locked'; }   // 25/11 : niveau 12
   if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.feteForaineEst); return 'locked'; }   // 20/11
   if (d && (d.to === 'foret' || (d.to === 'clairiere' && sc !== 'foret')) && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)

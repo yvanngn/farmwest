@@ -1,3 +1,4 @@
+import { MSG, fill } from '../data/messages.js';   // 05/12 : textes du registre
 import { TOOLS } from '../data/items.js';
 import { OUTILS_TXT } from '../data/outils.js';
 // 27/11 (lot 5 du patch 0.3.0, [1], demande de l'utilisateur) : en partie à plusieurs, les objets par terre (bois, pierre,
@@ -44,6 +45,6 @@ export const isTool = id => TOOLS.some(t => t.id === id);
 export function onClaimed(g, nid, ok) {
   const d = (g.dropAsk || {})[nid]; if (!d) return false; delete g.dropAsk[nid];
   if (ok && isTool(d.id)) { (g.S.tools ||= {})[d.id] = 1; g.bus.emit('sfx', 'pickup'); }   // 03/12 : un outil va dans les outils
-  else if (ok) { add(g, d.id, d.n); g.bus.emit('sfx', pickSound(d.id)); g.bus.emit('pop', { t: `+${d.n} ${ITEMS[d.id] ? ITEMS[d.id].i : ''}`, x: d.x, y: d.y }); }
+  else if (ok) { add(g, d.id, d.n); g.bus.emit('sfx', pickSound(d.id)); g.bus.emit('pop', { t: fill(MSG.divers.gain, { n: d.n, icone: ITEMS[d.id] ? ITEMS[d.id].i : '' }), x: d.x, y: d.y }); }
   onDropTaken(g, nid); return ok;
 }

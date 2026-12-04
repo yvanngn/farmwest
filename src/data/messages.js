@@ -280,6 +280,12 @@ export const MSG = {
     tonLitEst: '🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !',
     trouve: 'Tu as trouvé {valeur} ! {valeur2}',
   },
+  divers: {   // 05/12 : derniers textes sortis du code
+    fermeDe: '🏡 {ferme} — la ferme de {nom}',
+    fermeLibre: '🏡 {ferme} — personne n’y habite pour l’instant',
+    gain: '+{n} {icone}',
+    pochette: '🎁 {argent} $ et {objets} !',
+  },
   resources: {
     vieilArbreEst: 'Ce vieil arbre est bien trop grand pour être abattu. Il veille sur la ferme depuis toujours.',
     jeunePousseEncore: 'Ce jeune {y} pousse encore ({left} j) 🌱',

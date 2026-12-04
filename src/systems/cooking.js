@@ -71,7 +71,7 @@ export function pickBush(g, x, y) {
   const n = BERRY_PICK[0] + (g.rnd() * (BERRY_PICK[1] - BERRY_PICK[0] + 1) | 0);
   const kind = bushKind(x, y);
   scatter(g, kind, n, x, y); (S.bushes ||= {})[key(x, y)] = dayNo(S);
-  g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: `+${n} ${kind === 'mure' ? '🍇' : '🫐'}`, x, y });
+  g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: fill(MSG.divers.gain, { n, icone: kind === 'mure' ? '🍇' : '🫐' }), x, y });
 
   // 29/11 : plus de conseil sur les baies : le joueur devine seul
   return n;

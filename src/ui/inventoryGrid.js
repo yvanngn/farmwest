@@ -12,7 +12,7 @@ import { TOOLS } from '../data/items.js';
 import { OUTILS_TXT } from '../data/outils.js';
 import { toolsOwned } from '../systems/tooltuto.js';
 import { genre } from '../core/genre.js';
-import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function createInventoryGrid(g, audio) {
   const ov = document.createElement('div');
@@ -59,7 +59,7 @@ export function createInventoryGrid(g, audio) {
     if (a === 'hand') { g.S.sel = picked; g.bus.emit('inv'); close(); }
     else if (a === 'eat') { consume(g, picked); if (!g.S.inv[picked]) picked = null; render(); }
     else if (a === 'gratter') { const gain = gratter(g, g.rnd); if (gain != null) { g.bus.emit('inv'); g.bus.emit('minijeu', { jeu: 'grattage', titre: '🎟️ Ticket à gratter', gain, onFin: () => { if (gain) g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', gain ? `🎟️ Gagné : ${gain} $ !` : '🎟️ Perdu… la prochaine fois !'); } }); } if (!g.S.inv[picked]) picked = null; }
-    else if (a === 'ouvrir') { const r = ouvrirPochette(g, g.rnd, picked); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🎁 ${r.argent} $ et ${r.objets.map(id => (ITEMS[id] && ITEMS[id].i) || '').join(' ')} !`); g.bus.emit('inv'); } if (!g.S.inv[picked]) picked = null; render(); }   // 04/12 : pochette surprise
+    else if (a === 'ouvrir') { const r = ouvrirPochette(g, g.rnd, picked); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.divers.pochette, { argent: r.argent, objets: r.objets.map(id => (ITEMS[id] && ITEMS[id].i) || '').join(' ') })); g.bus.emit('inv'); } if (!g.S.inv[picked]) picked = null; render(); }   // 04/12 : pochette surprise
     else if (a === 'tent') { if (deployTent(g)) close(); }
     else if (a === 'place') { g.S.sel = picked; g.bus.emit('inv'); g.bus.emit('toast', MSG.inventoryGrid.toucheUneCase); close(); }
   };

@@ -69,8 +69,8 @@ export function createSettingsPanel(audio, g) {
       ${(() => { try { return g.S.game && localStorage.getItem(localKey(g.S.game.id) + ':conflit') ? `<div class="ecran"><b>📥 Version de secours</b><div class="row"><span>Une autre version de ta partie a été mise de côté (jouée hors ligne ici et ailleurs).</span><button data-conflit="1">Récupérer</button></div></div>` : ''; } catch { return ''; } })()}
       <div class="ecran"><b>👤 Mon profil</b><div class="row"><span>Supprime ton profil, ses parties et sa ferme (confirmation par ton code PIN).</span><button data-delprof="1">🗑️ Supprimer mon profil</button></div></div>
       <div class="ecran"><b>🛠️ Mode god</b>
-        <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-texts="1">✏️ Textes</button><button data-restart="1">🔄 Recommencer ma partie</button><button data-pins="1">🔑 Codes PIN</button><button data-admin="0">Désactiver</button>'
-          : '<input id="admCode" type="password" placeholder="Mot magique" autocomplete="off" style="width:9em"><button data-admin="1">Activer</button>'}</div></div>`;
+        <div class="row">${ADMIN.on ? '<span>Activé : outils et passages, vitesse ×3, menu 🧭.</span><button data-restart="1">🔄 Recommencer ma partie</button><button data-pins="1">🔑 Codes PIN</button><button data-admin="0">Désactiver</button>'
+          : '<input id="admCode" type="text" class="masque" placeholder="Mot magique" autocomplete="off" style="width:9em"><button data-admin="1">Activer</button>'}</div></div>`;
   }
   body.addEventListener('input', e => {
     const k = e.target.dataset.vol; if (!k) return;

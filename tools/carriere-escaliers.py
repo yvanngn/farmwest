@@ -1,5 +1,5 @@
 # Pose les 4 volées d'escalier (docs/sprites/carriere_escalier.jpg, fournie par l'utilisateur) sur l'image de la carrière du haut :
-# docs/sprites/carriere_haut-v3.png (image d'origine, hors du jeu) -> assets/carriere_haut-v4.png (celle que le jeu affiche).
+# docs/sprites/carriere_haut-v3.png (image d'origine, hors du jeu) -> docs/sprites/carriere_haut-v4.png -> assets/carriere_haut.webp (celle que le jeu affiche).
 # Une volée par falaise traversée, sur 3 cases de large (x 36 à 38 de la grille 75 × 56, 1 case = 16 px du jeu). Échelle naturelle, volée rognée au centre.
 from PIL import Image, ImageEnhance, ImageDraw
 # 04/12 (l'utilisateur) : effet de profondeur. Plus la volée est basse (au fond de la fosse), plus elle est étroite et sombre,
@@ -27,4 +27,6 @@ for k, (y0, y1, cy) in enumerate(VOLEES):
     for i in range(sh):
         a = round(110 * (1 - i / sh) * (1.0 - 0.4 * k / 3))
         d.line([(x0 + i, dy0), (x0 + i, dy1)], fill=(20, 12, 6, a)); d.line([(x0 + w - 1 - i, dy0), (x0 + w - 1 - i, dy1)], fill=(20, 12, 6, a // 2))
-B.save('assets/carriere_haut-v4.png')
+B.save('docs/sprites/carriere_haut-v4.png')   # source pleine qualité (hors du jeu)
+# 05/12 : le jeu charge un WebP à la taille de la grille (1200 × 896), qualité 90 : ~360 Ko au lieu de 2,8 Mo
+B.resize((1200, 896), Image.LANCZOS).save('assets/carriere_haut.webp', 'WEBP', quality=90, method=6)

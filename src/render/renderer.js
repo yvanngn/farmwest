@@ -172,7 +172,7 @@ import { heroToolSheet, drawHeroPick, drawChar, drawTree, drawRock, drawCrop, dr
 import { buildInterior } from './interiors.js';
 import { buildParc, buildBiome, buildQuartier, buildTown, TOWN_LIGHTS } from './town.js';
 import { buildWest } from './west.js';
-import { buildQuarry, paintDug } from './quarry.js';
+import { buildQuarry, paintDug, prechargerCarriere } from './quarry.js';
 import { forestOpen } from '../systems/blockers.js';
 import { eating, EAT_MS } from '../systems/player.js';
 import { itemArt } from './itemart.js';
@@ -466,6 +466,7 @@ let swing = null;
       cacheSeason = S.season; cacheScene = scene;
     }
     if (outside) cache = farmGround(); // reconstruit si un bâtiment vient d'être construit
+    if (scene === 'sentier' || scene === 'carriere_haut') prechargerCarriere();   // 05/12 : l'image de la carrière se charge à l'approche
     if (scene === 'carriere_haut' && S.stair) paintDug(cache, S.stair.hits);   // 29/11 : marches creusées
     scale = baseScale * (scene === 'carriere_haut' ? .78 : 1);   // 04/12 (l'utilisateur) : on recule un peu dans la carrière (image moins pixellisée)
     const vw = cv.width / scale, vh = cv.height / scale, MW = SC.W * T, MH = SC.H * T;
