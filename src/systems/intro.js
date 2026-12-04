@@ -6,6 +6,7 @@ import { INTRO_LINES, INTRO_MYST, CHEF } from '../data/npcs.js';   // 23/11 : le
 import { FARM_LOTS } from '../data/buildings.js';
 import { isSolid } from '../world/map.js';
 import { VOY_P, VOY_RAIL, LAYOUTS } from '../world/scenes.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const TRAIN_MS = 3200, GARE_PAUSE = 1500;   // GARE_PAUSE : le train reste à quai un moment avant que le héros descende (💡)            // la locomotive entre en gare et s'arrête
 export const LOCO_LEAVE_S = 2.5;         // lot 8 : la locomotive repart une fois le héros dans la diligence
@@ -132,7 +133,7 @@ function askFarm(g, again = false) {
   if (g.lotAsking) return; g.lotAsking = true; g.introWait = true;
   g.lotApi.list().then(taken => {
     const all = lotChoices(taken), free = all.filter(l => l.owner == null);
-    if (!free.length) { g.lotAsking = false; g.bus.emit('toast', 'Toutes les fermes sont prises.'); return; }
+    if (!free.length) { g.lotAsking = false; g.bus.emit('toast', MSG.intro.toutesLesFermes); return; }
     const lines = [...(again ? INTRO_MYST.prise : INTRO_MYST.choix), ...all.filter(l => l.owner != null).map(l => `${l.n} : c'est celle de ${l.owner}.`)];
     myst(g, lines, null, { choices: free.map(l => '🏡 ' + l.n), onChoose: i => claimFarm(g, free[i].id) });
   }).catch(() => { g.lotAsking = false; g.S.farmLot = homeLot(g); askFarm(g); });   // serveur injoignable : comme en solo
@@ -147,13 +148,6 @@ export function claimFarm(g, lot) {
   }).catch(e => { g.lotAsking = false; g.bus.emit('toast', '⚠️ ' + (e && e.message || 'Ferme indisponible')); askFarm(g, true); return null; });
 }
 // (gardé pour les anciennes sauvegardes / tests : choisir une ferme libre)
-export function chooseFarm(g, i) {
-  const S = g.S, I = S.intro, taken = takenLots(g);
-  if (!FARM_LOTS[i] || taken[i] != null) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Cette ferme est déjà prise.'); return false; }
-  S.farmLot = i; I.step = 'fin';
-  myst(g, INTRO_MYST.fin, () => finishIntro(g));
-  return true;
-}
 // Passer toute l'intro : on arrive directement devant sa ferme (la première libre si on n'a pas encore choisi).
 export function skipIntro(g) {
   const S = g.S;
@@ -165,13 +159,6 @@ export function skipIntro(g) {
   return finishIntro(g);
 }
 // 03/12 (l'utilisateur) : le marteau est posé sur le chemin de la cabane : 4 pas avant la porte (porte de la cabane en 5,4).
-export function hammerTile(S) {
-  const S0 = { ...S, scene: 'farm' }, W = 72, H = 54, K = (x, y) => x + ',' + y, from = { x: Math.floor(FARM_DROP.x), y: Math.floor(FARM_DROP.y) - 1 };
-  const goal = K(5, 5), prev = new Map([[K(from.x, from.y), null]]), q = [from];
-  while (q.length) { const c = q.shift(); if (K(c.x, c.y) === goal) { const path = []; for (let k = goal; k; k = prev.get(k)) path.unshift(k); const [x, y] = path[Math.max(0, path.length - 5)].split(',').map(Number); return { x, y }; }
-    for (const [dx, dy] of [[0, -1], [-1, 0], [1, 0], [0, 1]]) { const nx = c.x + dx, ny = c.y + dy, k = K(nx, ny); if (nx < 0 || ny < 0 || nx >= W || ny >= H || prev.has(k) || isSolid(S0, nx, ny)) continue; prev.set(k, K(c.x, c.y)); q.push({ x: nx, y: ny }); } }
-  return { x: 5, y: 6 };
-}
 export function finishIntro(g) {
   const S = g.S, I = S.intro;
   I.step = 'done'; I.arrived = true; I.myst = 'done';

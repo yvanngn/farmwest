@@ -3,6 +3,7 @@
 // un objet unique. Pas encore de planche : on lui parle au comptoir. Logique pure.
 import { RAOUL_GOODS, RAOUL_UNIQUES } from '../data/raoul.js';
 import { add, canAdd } from './inventory.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const RAOUL_FROM = 18 * 60, RAOUL_TO = 23 * 60;   // 💡 de 18 h à 23 h
 export const RAOUL_STOCK = 4, UNIQUE_EVERY = 4;           // 💡 4 articles par soir ; un objet unique une visite sur 4
 const DAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
@@ -30,10 +31,10 @@ const item = id => RAOUL_GOODS[id] || RAOUL_UNIQUES[id];
 export function raoulBuy(g, id) {
   const S = g.S, it = item(id), R = (S.raoul ||= { sold: [] });
   if (!it || !raoulHere(S) || !raoulStock(S).includes(id) || (it.unique && R.sold.includes(id))) return false;
-  if (S.money < it.buy) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Pas assez d’argent.'); return false; }
-  if (!canAdd(S, id, 1)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Ton sac est plein.'); return false; }
+  if (S.money < it.buy) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.raoul.pasAssezArgent); return false; }
+  if (!canAdd(S, id, 1)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.raoul.tonSacEst); return false; }
   S.money -= it.buy; add(g, id, 1); if (it.unique) R.sold.push(id);
-  g.bus.emit('sfx', 'buy'); g.bus.emit('toast', `${it.i} ${it.n} acheté${it.unique ? ' — pièce unique !' : ''}`); g.bus.emit('inv');
+  g.bus.emit('sfx', 'buy'); g.bus.emit('toast', fill(MSG.raoul.achete, { it: it.i, it2: it.n, unique: it.unique ? ' — pièce unique !' : '' })); g.bus.emit('inv');
   return true;
 }
 // Au comptoir de la halle : Raoul s'il est là (choix d'articles), sinon null (la halle s'ouvre comme avant).

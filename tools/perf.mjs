@@ -18,7 +18,7 @@ const T = chrome.tab, errors = [];
 T.on('Runtime.exceptionThrown', p => errors.push(p.exceptionDetails.exception?.description || p.exceptionDetails.text));
 await phone(T, { w: 860, h: 400, dpr: 2.625, cpu: 1 });   // écran de téléphone courant (densité 2,6) ; ralenti seulement pendant les mesures
 const t0 = Date.now();
-const all = await newSoloGame(T, srv.port);
+const all = await newSoloGame(T, srv.port, { stats: srv.stats });
 if (!all) { console.log('perf : la partie n\'a pas démarré'); chrome.close(); srv.close(); process.exit(1); }
 const loadMs = Date.now() - t0, loadBytes = srv.stats.bytes, loadFiles = srv.stats.files;
 const zonesArg = arg('zones', ''), ZONES = zonesArg === 'toutes' ? all : (zonesArg ? zonesArg.split(',') : KEY_ZONES).filter(z => all.includes(z));

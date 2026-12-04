@@ -19,6 +19,7 @@ import { toClinic } from './clinic.js';
 import { DREAMS, FETE } from '../data/npcs.js';
 import { feteDue } from './fete.js';
 import { bedWait } from './netclock.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function tickTime(g, dtMs) {
   g.timeAcc += dtMs;
@@ -46,7 +47,7 @@ export function newDay(g, slept) {
   socialNewDay(S);
   regrow(g);
   cropsNewDay(S); mailNewDay(g, levelOf(S.pxp || 0)); const paid = standNewDay(g); mairieNewDay(g);   // 22/11 : la nuit, le coursier apporte l'argent de l'étal
-  if (!slept && paid) g.bus.emit('toast', `🌙 Franck, le coursier de nuit, t'a apporté ${paid.total} $ pour tes ventes à l'étal.`);   // 19/11 : l'étal vend pendant la nuit
+  if (!slept && paid) g.bus.emit('toast', fill(MSG.time.franckCoursierNuit, { total: paid.total }));   // 19/11 : l'étal vend pendant la nuit
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);
   if (newSeason) syncForest(S);   // lot 11 : nouveau labyrinthe dans la forêt   // lot 8 : la nature reprend ses droits à chaque saison
@@ -75,7 +76,7 @@ export function sleep(g) {
   nightTransition(g, from);
   ((g.S.quests ||= {}).debut ||= {}).dormi = true;
   g.bus.emit('sfx', 'sleep');
-  g.bus.emit('toast', 'Bonne nuit… 🌙');
+  g.bus.emit('toast', MSG.time.bonneNuit);
   return true;
 }
 
@@ -88,7 +89,7 @@ export function fmtTime(m) {
 export function remind18(g) {
   const S = g.S, q = (S.quests || {}).debut || {};
   if (!q.nuit) return false;   // le premier soir, c'est le grand conseil (nightTip)
-  g.bus.emit('toast', '🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !');
+  g.bus.emit('toast', MSG.time.n18hPenseAller);
   return true;
 }
 

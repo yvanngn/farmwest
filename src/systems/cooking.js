@@ -5,6 +5,7 @@ import { isSolid, isPath, key } from '../world/map.js';
 import { add, has, canAdd, scatter } from './inventory.js';
 import { gainJob } from './jobs.js';
 import { gainPxp, XP, recipeOpen } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 const dayNo = S => (S.year - 1) * 120 + S.season * 30 + S.day;
 export const knows = (S, id) => (S.recipes || []).includes(id);
@@ -17,7 +18,7 @@ export function craftHand(g, id) {
   add(g, r.out, r.q); bump(g, 'crafted', 1, r.out);   // 27/11 : statistiques
   if (r.job) gainJob(g, r.job);
   gainPxp(g, XP.craft, 'craft');   // lot 8 : 5 XP par objet fabriqué
-  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', `Fabriqué : ${r.out === 'campfire' ? 'un feu de camp 🔥 (prends-le en main et pose-le)' : r.out === 'chest' ? 'un coffre 📦' : r.out}`);
+  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', fill(MSG.cooking.fabrique, { objet: r.out === 'campfire' ? MSG.cooking.objetFeu : r.out === 'chest' ? MSG.cooking.objetCoffre : r.out }));
   return true;
 }
 
@@ -31,24 +32,24 @@ export function placeFire(g, x, y) {
   }
   add(g, 'campfire', -1); (S.fires ||= []).push({ x, y });
   if (S.sel === 'campfire' && !(S.inv.campfire > 0)) S.sel = 'hand';
-  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', '🔥 Feu allumé ! Tiens des baies en main près du feu pour les griller.');
+  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', MSG.cooking.feuAllumeTiens);
   return true;
 }
 
 // Cuisson : on touche le feu avec l'aliment en main, puis on reste à côté 5 secondes.
 export function startCook(g, x, y) {
   const S = g.S, out = COOK[S.sel];
-  if (!out) { g.bus.emit('toast', '🔥 Un bon feu. Prends un aliment en main (des baies…) pour le cuire.'); return false; }
+  if (!out) { g.bus.emit('toast', MSG.cooking.bonFeuPrends); return false; }
   if (!has(S, S.sel, 1)) return false;
   g.cooking = { x, y, item: S.sel, t0: g.now() };
-  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', 'Ça grille… reste près du feu ⏳');
+  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', MSG.cooking.grilleRestePres);
   return true;
 }
 export function cookTick(g) {
   const S = g.S, c = g.cooking;
   if (!c) return null;
   const near = (S.scene || 'farm') === 'farm' && Math.hypot(c.x + .5 - S.x, c.y + .5 - S.y) < 2.2 && fireAt(S, c.x, c.y);
-  if (!near || S.sel !== c.item || !has(S, c.item, 1)) { g.cooking = null; g.bus.emit('toast', 'Cuisson interrompue.'); return 'stop'; }
+  if (!near || S.sel !== c.item || !has(S, c.item, 1)) { g.cooking = null; g.bus.emit('toast', MSG.cooking.cuissonInterrompue); return 'stop'; }
   if (g.now() - c.t0 < COOK_MS) return 'cooking';
   add(g, c.item, -1); add(g, COOK[c.item], 1);
   g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: '+1 🍒', x: c.x, y: c.y });
@@ -64,7 +65,7 @@ export const bushRipe = (S, x, y) => { const d = (S.bushes || {})[key(x, y)]; re
 export function pickBush(g, x, y) {
   const S = g.S;
   if (!bushAt(S, x, y)) return null;
-  if (!bushRipe(S, x, y)) { g.bus.emit('toast', 'Plus de baies… elles repoussent en 2 jours 🌿'); return 0; }
+  if (!bushRipe(S, x, y)) { g.bus.emit('toast', MSG.cooking.plusBaiesElles); return 0; }
   const n = BERRY_PICK[0] + (g.rnd() * (BERRY_PICK[1] - BERRY_PICK[0] + 1) | 0);
   const kind = bushKind(x, y);
   scatter(g, kind, n, x, y); (S.bushes ||= {})[key(x, y)] = dayNo(S);

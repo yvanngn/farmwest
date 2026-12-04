@@ -7,6 +7,7 @@ import { useEnergy } from './player.js';
 import { toolTier, hasTool, gainXp } from './skills.js';
 import { energyCost, hitReady, WOOD_GAIN } from '../data/tools.js';
 import { gainPxp, XP } from './level.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const COCONUT_P = 0.12;   // 💡 un palmier sur huit environ donne une noix de coco
 const seasonId = S => (S.year || 1) + '-' + (S.season || 0);
@@ -31,7 +32,7 @@ export function chopZoneTree(g, x, y) {
   gainPxp(g, XP.small, 'tree'); gainXp(g, 'wood', WOOD_GAIN.tree); g.bus.emit('sfx', 'break');
   const palm = sc === 'plage', n = palm ? 2 + (g.rnd() * 2 | 0) : 3 + (g.rnd() * 3 | 0); scatter(g, 'wood', n, x, y);
   let pop = '+' + n + '🪵';
-  if (palm && g.rnd() < COCONUT_P) { add(g, 'coconut', 1); pop += ' +1🥥'; g.bus.emit('toast', '🥥 Une noix de coco est tombée du palmier !'); }
+  if (palm && g.rnd() < COCONUT_P) { add(g, 'coconut', 1); pop += ' +1🥥'; g.bus.emit('toast', MSG.zonetrees.uneNoixCoco); }
   g.bus.emit('pop', { t: pop, x, y });
   return true;
 }

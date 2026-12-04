@@ -38,7 +38,7 @@ export function pickShroom(g, x, y) {
   add(g, id, 1);
   g.bus.emit('sfx', 'collect');
   g.bus.emit('pop', { t: '+🍄', x, y });
-  if (m.size === 'l') g.bus.emit('toast', 'Un gros champignon ! 🍄');
+  if (m.size === 'l') g.bus.emit('toast', MSG.foret.grosChampignon);
   return id;
 }
 
@@ -50,6 +50,7 @@ import { scatter } from './inventory.js';
 import { useEnergy } from './player.js';
 import { toolTier, hasTool, gainXp } from './skills.js';
 import { energyCost, hitReady, WOOD_GAIN } from '../data/tools.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 const dayN = S => (S.year - 1) * 120 + S.season * 30 + S.day;
 const W = () => LAYOUTS.foret[0].length, H = () => LAYOUTS.foret.length;
 export const isForestTree = (x, y) => x > 0 && y > 0 && x < W() - 1 && y < H() - 1 && LAYOUTS.foret[y][x] === 'T';
@@ -60,7 +61,7 @@ export const forestStump = (S, x, y) => { const d = S.foret && S.foret.cut && S.
 export const forestCut = (S, x, y) => forestStump(S, x, y) || forestGone(S, x, y);
 export function chopStump(g, x, y) {
   const S = g.S; if (S.scene !== 'foret' || !isForestTree(x, y) || !forestStump(S, x, y)) return false;
-  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Il faut la hache 🪓 pour arracher la souche.'); return false; }
+  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.foret.fautHachePour); return false; }
   if (!hitReady(g)) return 'wait';
   if (!useEnergy(g, energyCost(toolTier(S, 'axe')))) return false;
   (S.foret.gone ||= {})[key(x, y)] = seasonN(S);
@@ -97,13 +98,13 @@ export const forestChestFull = S => !(S.foret && S.foret.chest === seasonId(S));
 export const isForestChest = (x, y) => x === FOREST_CHEST.x && y === FOREST_CHEST.y;
 export function openForestChest(g) {
   const S = g.S;
-  if (!forestChestFull(S)) { g.bus.emit('toast', '📦 Le coffre est vide. Il sera peut-être de nouveau rempli à la prochaine saison…'); return false; }
+  if (!forestChestFull(S)) { g.bus.emit('toast', MSG.foret.coffreEstVide); return false; }
   S.foret ||= { day: null, shrooms: {} }; S.foret.chest = seasonId(S);
   const gold = CHEST_GOLD[0] + (g.rnd() * (CHEST_GOLD[1] - CHEST_GOLD[0] + 1) | 0), got = {};
   S.money += gold;
   for (let i = 0; i < CHEST_PICKS; i++) { const id = CHEST_PARTS[g.rnd() * CHEST_PARTS.length | 0], n = 2 + (g.rnd() * 4 | 0); add(g, id, n); got[id] = (got[id] || 0) + n; }
   g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: '+' + gold + '$', x: FOREST_CHEST.x, y: FOREST_CHEST.y });
-  g.bus.emit('toast', `📦 Le coffre au bout du labyrinthe ! +${gold} $ et ${Object.entries(got).map(([id, n]) => n + ' ' + ((ITEMS[id] && ITEMS[id].n) || id)).join(', ')}`);
+  g.bus.emit('toast', fill(MSG.foret.coffreBoutLabyrinthe, { gold, id: Object.entries(got).map(([id, n]) => n + ' ' + ((ITEMS[id] && ITEMS[id].n) || id)).join(', ') }));
   g.bus.emit('chestOpened', { gold, got });
   return { gold, got };
 }

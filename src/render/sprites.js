@@ -5,7 +5,7 @@ import { CROPS } from '../data/crops.js';
 import { cropProgress } from '../systems/farming.js';
 import { shade, disc, canvas, outline, makeCache, groundShadow, hex6, harmonize } from './pixel.js';
 import { rng } from '../world/map.js';
-import { SHEETS } from './sheets.js';
+import { SHEETS } from './sheets.gen.js';   // 04/12 : planches en fichiers WebP (sheets.js = source des outils)
 import { drawDoll } from './heroDoll.js';
 import { drawPaperDoll } from './paperdoll.js';
 import { drawFolk } from './folk.js';
@@ -273,7 +273,6 @@ function heroSheetImage(name, L = {}) {
 const heroKey = (name, L) => { const C = heroColors(L); return name + C.hairC + C.skin + C.shirt + C.overalls + C.eye; };
 // 19/11 : coup de pioche dessiné d'après la planche fournie (héroïne pour l'instant) : levée haute, levée, frappe.
 export const heroToolSheet = (L, tool = 'pick') => { const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + (L.model || '') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 27/11 : un autre modèle sans sa planche d'outil → outil dessiné par le code (jamais le geste de l'autre personnage)   // 19/11 : pioche, hache
-export const heroPickSheet = L => heroToolSheet(L, 'pick');
 export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   const name = heroToolSheet(L, tool), S = SHEETS[name], img = name && heroSheetImage(name, L); if (!img) return false;
   const col = p < .3 ? 0 : p < .55 ? 1 : 2, row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;

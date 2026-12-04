@@ -1,3 +1,4 @@
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // 25/11 (demande de l'utilisateur) — niveau 9 : l'alchimie avec Luna. Un courrier de Luna invite le joueur ;
 // en lui parlant, elle apprend la première potion, à préparer au chaudron. Les potions donnent des effets
 // temporaires (en minutes réelles) qui se cumulent. Logique pure.
@@ -18,7 +19,7 @@ export function lunaTalk(g, n) {
   const S = g.S;
   if (!(S.mail && S.mail.lunaRead) || (S.recipes || []).includes('potion_vie')) return false;
   S.recipes = [...(S.recipes || []), 'potion_vie'];
-  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: LUNA_TEACH, onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle recette : Potion de vie 🧪 — à préparer au chaudron 🍲'); } });
+  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: LUNA_TEACH, onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.alchemy.nouvelleRecettePotion); } });
   return true;
 }
 // Boire une potion : un effet de plus dans S.buffs (cumulable).
@@ -26,7 +27,7 @@ export function drinkPotion(g, id) {
   const P = POTIONS[id]; if (!P) return false;
   const S = g.S; (S.buffs ||= []).push({ id, hp: P.hp || 0, left: POTION_MS });
   S.maxHp += P.hp || 0; S.hp += P.hp || 0;
-  g.bus.emit('toast', `🧪 +${P.hp} PV max pendant 15 minutes (${S.buffs.length} effet${S.buffs.length > 1 ? 's' : ''} en cours).`);
+  g.bus.emit('toast', fill(MSG.alchemy.maxPendantMinutes, { hp: P.hp, buffs: S.buffs.length, buffs2: S.buffs.length > 1 ? 's' : '' }));
   return true;
 }
 export function buffTick(g, dtMs) {
@@ -35,5 +36,5 @@ export function buffTick(g, dtMs) {
   const done = S.buffs.filter(b => b.left <= 0); if (!done.length) return;
   S.buffs = S.buffs.filter(b => b.left > 0);
   for (const b of done) { S.maxHp -= b.hp; S.hp = Math.min(S.hp, S.maxHp); }
-  g.bus.emit('toast', '🧪 L’effet d’une potion est passé.');
+  g.bus.emit('toast', MSG.alchemy.effetUnePotion);
 }

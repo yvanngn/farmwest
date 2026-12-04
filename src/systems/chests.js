@@ -1,6 +1,7 @@
 // Coffres posés au sol (sur sa ferme) : on y range ce qu'on veut. Logique pure.
 import { isSolid, isPath, key } from '../world/map.js';
 import { add, canAdd, stackSize } from './inventory.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const CHEST_CELLS = 24;   // 💡 cases d'un coffre
 // 25/11 (demande de l'utilisateur) : chaque coffre a une couleur et un titre (« bois »…), en solo comme à plusieurs.
@@ -19,11 +20,11 @@ export function placeChest(g, x, y, id = 'chest') {   // 25/11 : aussi le coffre
   const S = g.S;
   if ((S.scene || 'farm') !== 'farm' || !(S.inv[id] > 0)) return false;
   if (isSolid(S, x, y) || isPath(x, y) || (S.plots && S.plots[key(x, y)]) || Math.hypot(x + .5 - S.x, y + .5 - S.y) > 2.5) {
-    g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '📦 Pose le coffre sur une case libre, tout près de toi.'); return false;
+    g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.chests.poseCoffreSur); return false;
   }
   add(g, id, -1); (S.chests ||= []).push(id === 'chest_gold' ? { x, y, items: {}, color: 'or', gold: true } : { x, y, items: {} });
   if (S.sel === id && !(S.inv[id] > 0)) S.sel = 'hand';
-  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', '📦 Coffre posé ! Touche-le pour y ranger tes affaires.');
+  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', MSG.chests.coffrePoseTouche);
   return true;
 }
 // Ranger (sac → coffre) ou reprendre (coffre → sac) jusqu'à n objets ; renvoie le nombre déplacé.
@@ -36,7 +37,7 @@ export function store(g, c, id, n) {
 export function takeOut(g, c, id, n) {
   const S = g.S, have = c.items[id] || 0;
   let k = Math.min(n, have); while (k > 0 && !canAdd(S, id, k)) k--;
-  if (k <= 0) { g.bus.emit('toast', 'Sac plein !'); return 0; }
+  if (k <= 0) { g.bus.emit('toast', MSG.chests.sacPlein); return 0; }
   c.items[id] = have - k; if (!c.items[id]) delete c.items[id];
   add(g, id, k);
   return k;
@@ -44,10 +45,10 @@ export function takeOut(g, c, id, n) {
 // Reprendre un coffre vide dans son sac.
 export function pickUpChest(g, c) {
   const S = g.S;
-  if (Object.keys(c.items).length) { g.bus.emit('toast', 'Vide d’abord le coffre.'); return false; }
+  if (Object.keys(c.items).length) { g.bus.emit('toast', MSG.chests.videAbordCoffre); return false; }
   const id = c.gold ? 'chest_gold' : 'chest';
-  if (!canAdd(S, id, 1)) { g.bus.emit('toast', 'Sac plein !'); return false; }
-  if (S.cachette && S.cachette.chest === c) { S.cachette.taken = true; delete S.cachette.chest; g.bus.emit('toast', '🧰 Tu emportes le coffre en or. Garde-le, pose-le chez toi… ou vends-le cher.'); }   // 25/11 : celui de la cachette de Manu
+  if (!canAdd(S, id, 1)) { g.bus.emit('toast', MSG.chests.sacPlein2); return false; }
+  if (S.cachette && S.cachette.chest === c) { S.cachette.taken = true; delete S.cachette.chest; g.bus.emit('toast', MSG.chests.emportesCoffreGarde); }   // 25/11 : celui de la cachette de Manu
   else S.chests = S.chests.filter(x => x !== c);
   add(g, id, 1);
   return true;

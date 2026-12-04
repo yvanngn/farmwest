@@ -3,11 +3,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { DECORS, COACH_VIEW, COACH_WHEELS, COACH_CELL, COACH_HFRAMES } from '../src/render/decors.js';
-const size = f => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
-test('décors : une image par nom', () => { for (const n of DECORS) assert.ok(existsSync(`assets/decors/${n}.png`), n); });
+import { readdirSync } from 'node:fs';
+// 04/12 : décors en WebP sans perte : taille lue dans l'en-tête (VP8L sans perte, ou VP8X étendu)
+const size = f => { const b = readFileSync(f), k = b.toString('ascii', 12, 16);
+  if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+  if (k === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  throw new Error('WebP non reconnu : ' + f); };
+test('décors : une image par nom', () => { for (const n of DECORS) assert.ok(existsSync(`assets/decors/${n}.webp`), n); });
 test('diligence : 4 directions, bandes de 4 cases, roues dans la case du profil', () => {
-  for (const d of ['droite', 'gauche', 'face', 'dos']) { const [w] = size(`assets/decors/${COACH_VIEW[d]}.png`); assert.equal(w % 4, 0, d); }
-  const [w, h] = size('assets/decors/diligence_gauche.png'); assert.equal(w / 4, COACH_CELL);
+  for (const d of ['droite', 'gauche', 'face', 'dos']) { const [w] = size(`assets/decors/${COACH_VIEW[d]}.webp`); assert.equal(w % 4, 0, d); }
+  const [w, h] = size('assets/decors/diligence_gauche.webp'); assert.equal(w / 4, COACH_CELL);
   for (const [x, y, r] of COACH_WHEELS) assert.ok(x - r >= 0 && x + r <= COACH_CELL && y + r <= h);
 });
 
@@ -17,6 +22,15 @@ test('27/11 : chez un voisin (house@1, grange@2…), l’intérieur se dessine a
 });
 
 test('diligence : caisse d\'une case et 8 images de trot du cheval (27/11, squelette)', () => {
-  assert.deepEqual(size('assets/decors/diligence_caisse.png'), size('assets/decors/diligence_gauche.png').map((v, i) => i ? v : v / 4));
-  const [w] = size('assets/decors/diligence_trot.png'); assert.equal(w % COACH_HFRAMES, 0);
+  assert.deepEqual(size('assets/decors/diligence_caisse.webp'), size('assets/decors/diligence_gauche.webp').map((v, i) => i ? v : v / 4));
+  const [w] = size('assets/decors/diligence_trot.webp'); assert.equal(w % COACH_HFRAMES, 0);
+});
+
+// 04/12 (règle de l'utilisateur) : les décors sont en WebP SANS PERTE, jamais en PNG (−40 % à télécharger, pixels identiques).
+// Un outil qui écrit un PNG dans assets/decors/ doit finir par : python3 -I tools/decors-webp.py
+test('04/12 : décors uniquement en WebP sans perte (aucun PNG ni JPEG dans assets/decors/)', () => {
+  const files = readdirSync('assets/decors');
+  assert.deepEqual(files.filter(f => !f.endsWith('.webp')), [], 'lancer : python3 -I tools/decors-webp.py');
+  for (const f of files) { const b = readFileSync('assets/decors/' + f), k = b.toString('ascii', 12, 16);
+    assert.ok(k === 'VP8L' || (k === 'VP8X' && b.includes(Buffer.from('VP8L'))), f + ' : WebP avec perte (VP8) interdit'); }
 });

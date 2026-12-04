@@ -38,3 +38,7 @@ for name, f in FIX.items():
                 if p[3] and min(p[:3]) > 225: px[x, y] = (0, 0, 0, 0)
     s = s.replace(m.group(0), m.group(1) + enc(im) + "'"); print('retouché', name)
 open(P, 'w').write(s)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

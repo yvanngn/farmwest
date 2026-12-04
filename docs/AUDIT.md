@@ -1,3 +1,35 @@
+# Audit Q2 — 04/12/2026 (v0.6.24, chantier qualité)
+
+Outils : `npm run audit` (→ `docs/AUDIT-AUTO.md`), `node tools/fuzz-sauvegarde.mjs` (→ `docs/FUZZ-SAUVEGARDE.md`), `npm run perf` (→ `docs/PERF.md`).
+Tests : 552 réussis, 0 échec (35 s).
+
+## Corrections classées
+| Gravité | Constat | État |
+|---|---|---|
+| **Grave** | Étal : une sauvegarde où `stand` ou `etal` existe sans tous ses champs fait **planter la nuit** (plus de jour suivant) | ✅ corrigé (champs complétés à la lecture, stand.js) + test |
+| **Grave** | Animaux : `animals` à null fait planter la nuit | ✅ corrigé (animals.js) + test |
+| Gênant | **221 textes écrits en dur** dans `src/systems` et `src/ui` (toasts, bulles) : pas modifiables dans l'éditeur ; ceux avec une variable n'apparaissent pas non plus dans `DIALOGUES.md` | ⏳ à déplacer dans les fichiers de données, système par système (liste dans `AUDIT-AUTO.md`) |
+| Gênant | Chargement : **67 Mo, 701 fichiers** avant de jouer (toutes les planches préchargées) | ⏳ lot Q6 |
+| Gênant | 35 champs de sauvegarde créés à la volée (hors `defaultState()`) | ✅ vérifié : 10 jours joués avec chacun vide, à `[]` ou à `0` : aucun plantage |
+| **Grave** | Multi : **les objets posés par un autre joueur ne se ramassaient pas** en marchant dessus (trouvé par le test à deux) | ✅ corrigé (main.js) + test |
+| Gênant | Heure partagée : un joueur **en avance sur le serveur** (sauvegarde plus loin que la partie) garde son heure locale jusqu'à ce que le serveur le rattrape (testé, comportement noté) | ⏳ à trancher : suivre l'heure du serveur sans reculer le jour ? |
+| **Grave** | Journal : un `journal` sans sa liste faisait planter **chaque bulle d'info** | ✅ corrigé (journal.js) + test |
+| Détail | `g.dropGone` et `g.toolWarned` (objets au sol en multi) grossissent pendant toute la séance | ⏳ Q6 (faible) |
+| Détail | Restes du magasin d'amélioration (`UPGRADABLE`, `TIER_NAMES` dans menu.js) ; `etal.js` parle encore de la décharge | ⏳ lot Q7 |
+| Détail | 49 exports jamais utilisés, `src/ui/textEditor.js` jamais chargé | ⏳ lot Q7 |
+
+## Vérifié sans défaut
+- Robot joueur (20 parties de 21 jours) : semaine du Maire, cabane, grange, four de Remy, fête, étal, chaudron : jamais bloqués ; la semaine se finit vers le jour 10 (pierre).
+- Règles d'architecture : aucun `Math.random`, `Date.now` ni DOM direct dans `src/systems`.
+- Objets au sol en multi : serveur qui tranche, demande perdue relancée après 3 s, outil d'un autre joueur refusé, sac plein → objet posé au sol.
+- Pas de fuite d'éléments de la page : 423 éléments avant et après 18 changements de zone.
+- Partie vide, partie d'avant chaque champ, chaque champ vidé : 10 journées sans erreur ni NaN.
+
+## Limites de cet audit
+Les outils couvrent la sauvegarde, les nuits, le temps qui passe et la structure du code. Les écarts solo / multi en jeu réel (heure, outils, visite) seront couverts par le test à deux (Q5), les quêtes bloquées par le robot joueur (Q4).
+
+---
+
 # Audit de Farmwest — 27/11/2026 (soir, v0.3.4)
 
 Tests : 453 (tous verts) + serveur 2 (+ 2 avec PostgreSQL). Navigateur (`tools/audit.cjs`) : **83 zones**, 0 erreur JavaScript (seul le WebSocket local manque, sans serveur). Robot (paysage + portrait) : 0 erreur. Farm Ball à deux (`tools/arcade-duo.mjs`) : 15/15. Simulation : joueur moyen niveau 10 au jour 84.

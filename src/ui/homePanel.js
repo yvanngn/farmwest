@@ -1,5 +1,6 @@
 // 27/11 (lot 8 du patch 0.3.0, [18]) : choix de la forme de la nouvelle pièce, sur une grille simple.
 import { SHAPES, pendingShape, chooseShape, floorOf, applyHome } from '../systems/home.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 const WHERE = { maison: 'au rez-de-chaussée', maison_etage: 'à l’étage', maison_cave: 'à la cave' };
 export function createHomePanel(g) {
@@ -15,7 +16,7 @@ export function createHomePanel(g) {
   }
   el.addEventListener('click', e => {
     const b = e.target.closest('button[data-k]'); if (!b) return;
-    if (chooseShape(g.S, b.dataset.k)) { applyHome(g.S); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `✅ Nouvelle pièce construite (${SHAPES[b.dataset.k].n.toLowerCase()}) !`); }
+    if (chooseShape(g.S, b.dataset.k)) { applyHome(g.S); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.homePanel.nouvellePieceConstruite, { dataset: SHAPES[b.dataset.k].n.toLowerCase() })); }
     el.hidden = true;
   });
   g.bus.on('homeLevel', () => setTimeout(open, 400));

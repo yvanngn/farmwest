@@ -10,6 +10,7 @@ import { hasTool } from './skills.js';
 import { gainPxp, XP } from './level.js';
 import { rollRelic } from './museum.js';
 import { rollPage } from './pages.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const MOUND_ZONES = ['farm', 'foret', 'carriere', 'dedale'];   // 25/11 (l'utilisateur) : la ferme, la forêt, la carrière et la caverne profonde (dédale) ; plus ailleurs
 export const MOUNDS_PER_ZONE = 20;
@@ -58,20 +59,20 @@ export function digMound(g, x, y) {
   const S = g.S, sc = S.scene || 'farm';
   ensureMounds(S, sc);
   if (!moundAt(S, sc, x, y)) return null;
-  if (!hasTool(S, 'shovel')) { g.bus.emit('toast', '🟫 Un petit tas de terre… Il faudrait une pelle pour creuser.'); return 'noshovel'; }
-  if (S.sel !== 'shovel') { g.bus.emit('toast', '🪏 Prends la pelle pour creuser ce petit tas.'); return 'noshovel'; }
+  if (!hasTool(S, 'shovel')) { g.bus.emit('toast', MSG.mounds.petitTasTerre); return 'noshovel'; }
+  if (S.sel !== 'shovel') { g.bus.emit('toast', MSG.mounds.prendsPellePour); return 'noshovel'; }
   if (!useEnergy(g, 1)) return 'tired';
   delete S.mounds[sc].at[key(x, y)];
   g.bus.emit('swing', 'shovel'); g.bus.emit('sfx', 'plant');
   const relic = rollRelic(g); if (relic) { g.bus.emit('pop', { t: '🏛️', x, y }); return relic; }   // niveau 8 : musée
   const pg = rollPage(g); if (pg >= 0) { g.bus.emit('pop', { t: '📄', x, y }); return 'page'; }   // 29/11 : le livre de la cabane
   const id = pickLoot(g.rnd());
-  if (id === 'rien') { g.bus.emit('pop', { t: '…', x, y }); g.bus.emit('toast', 'Rien dans ce tas.'); return 'rien'; }
+  if (id === 'rien') { g.bus.emit('pop', { t: '…', x, y }); g.bus.emit('toast', MSG.mounds.rienDansTas); return 'rien'; }
   const [a, b] = MOUND_QTY[id], n = a + (g.rnd() * (b - a + 1) | 0);
   const item = id === 'champignon' ? `${MUSHROOMS[S.season || 0][0].id}_s` : id;
   scatter(g, item, n, x, y); gainPxp(g, XP.small, 'dig');   // 27/11 (lot 2, [23]) : les objets sortent du trou en sautant, comme le bois et la pierre
-  if (id === 'bone') g.bus.emit('toast', '🦴 Un os ! Un chien serait ravi…');
-  if (id === 'pepite') { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '✨ Une pépite d’or ! Ça se vend 100 $.'); }
+  if (id === 'bone') g.bus.emit('toast', MSG.mounds.chienSeraitRavi);
+  if (id === 'pepite') { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mounds.unePepiteVend); }
   g.bus.emit('pop', { t: `+${n}`, x, y });
   return item;
 }

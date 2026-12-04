@@ -4,6 +4,7 @@
 import { ITEMS } from '../data/items.js';
 import { add, has } from './inventory.js';
 import { levelOf } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const SPEED_LEVEL = 11, SPEED_BONUS = 1.05;   // 25/11 (l'utilisateur) : +5 % de vitesse au niveau 11
 export const SLOTS = { tete: '🎩 Tête', corps: '🧥 Corps', jambes: '👖 Jambes', pieds: '👢 Pieds', accessoire: '💍 Accessoire' };   // 25/11 : jambes (pantalon de la forge)
 const E = S => (S.equip ||= { tete: null, corps: null, jambes: null, pieds: null, accessoire: null });
@@ -12,7 +13,7 @@ export const equippable = S => Object.keys(S.inv || {}).filter(id => ITEMS[id] &
 export function equip(g, id) {
   const S = g.S, it = ITEMS[id]; if (!it || !it.equip || !has(S, id)) return false;
   const slot = it.equip, old = E(S)[slot]; add(g, id, -1); if (old) add(g, old, 1);
-  E(S)[slot] = id; g.bus.emit('sfx', 'ui'); g.bus.emit('toast', `${it.i} ${it.n} équipé${it.f ? 'es' : ''}.`); g.bus.emit('inv'); return true;
+  E(S)[slot] = id; g.bus.emit('sfx', 'ui'); g.bus.emit('toast', fill(MSG.equip.equipe, { it: it.i, it2: it.n, f: it.f ? 'es' : '' })); g.bus.emit('inv'); return true;
 }
 export function unequip(g, slot) {
   const S = g.S, id = E(S)[slot]; if (!id) return false;
@@ -20,7 +21,6 @@ export function unequip(g, slot) {
 }
 // Vitesse de marche : produit des bonus des objets portés.
 export const speedMult = S => Object.values(S.equip || {}).reduce((m, id) => m * ((id && ITEMS[id] && ITEMS[id].speed) || 1), 1) * (S.boost && S.boost.left > 0 ? 1 + S.boost.speed : 1) * (levelOf(S.pxp || 0) >= SPEED_LEVEL ? SPEED_BONUS : 1);   // 25/11 : + le coca ; + niveau 11
-export const wearing = (S, id) => Object.values(S.equip || {}).includes(id);
 // 26/11 (l'utilisateur) : plus de bottes de vent pour Yvan (téléportation et course suffisent) : on reprend celles offertes, une fois.
 export function yvanGift(g) {
   const S = g.S, f = S.flags || {}; if (!f.yvanBoots || f.yvanBootsOff) return false;

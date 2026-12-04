@@ -20,3 +20,7 @@ for k, l in enumerate(lines):
     if mm: l = l.replace(mm.group(1), enc(fix(dec(mm.group(1)))), 1)
     lines[k] = l
 open(P, 'w').write('\n'.join(lines)); print('debout du vagabond refait')
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

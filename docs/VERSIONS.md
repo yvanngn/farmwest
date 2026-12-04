@@ -2,6 +2,8 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.26** — 2026-12-04 12:49 — Messages modifiables dans l'éditeur, planches des personnages plus légères
+- **0.6.25** — 2026-12-04 11:03 — Chantier qualité : sauvegardes plus solides, objets d'un autre joueur ramassables, forêt plus légère
 - **0.6.24** — 2026-12-04 10:03 — Outils qualité : audit du code, mesure des performances, lanceur Chrome fiable
 - **0.6.23** — 2026-12-04 09:04 — Objets de la ferme et de la place en images
 - **0.6.22** — 2026-12-04 08:33 — Fleurs au sol avec leur image

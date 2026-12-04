@@ -8,6 +8,7 @@ import { inRect, isPath, isSolid, key } from '../world/map.js';
 import { add } from './inventory.js';
 import { useQuick } from './player.js';
 import { newDay, nightTransition } from './time.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const TENT_ZONE = { x0: 1, y0: 5, x1: 9, y1: 9 };   // « à côté de la maison »
 export const TENT_ENERGY = 1;   // 16/11 : dormir rend 100 % de l'énergie (demande de l'utilisateur)
@@ -19,10 +20,10 @@ export function canPitch(S, x, y) {
 export function pitchTent(g, x, y) {
   const S = g.S;
   if (!(S.inv.tent > 0)) return false;
-  if (!canPitch(S, x, y)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⛺ Pose ta tente sur l’herbe, juste à côté de la cabane.'); return false; }
+  if (!canPitch(S, x, y)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.camp.poseTenteSur); return false; }
   add(g, 'tent', -1); S.tent = { x, y };
   if (S.sel === 'tent') S.sel = 'hand';
-  g.bus.emit('sfx', 'collect'); g.bus.emit('toast', '⛺ Tente montée ! Tu pourras y dormir quand tu veux.');
+  g.bus.emit('sfx', 'collect'); g.bus.emit('toast', MSG.camp.tenteMonteePourras);
   return true;
 }
 export const tentAt = (S, x, y) => !!(S.tent && (S.scene || 'farm') === 'farm' && S.tent.x === x && S.tent.y === y);
@@ -31,7 +32,7 @@ export function foldTent(g) {
   const S = g.S;
   if (!S.tent) return false;
   S.tent = null; add(g, 'tent', 1);
-  g.bus.emit('sfx', 'collect'); g.bus.emit('toast', '⛺ Tente repliée dans ton sac.');
+  g.bus.emit('sfx', 'collect'); g.bus.emit('toast', MSG.camp.tenteReplieeDans);
   return true;
 }
 
@@ -46,7 +47,7 @@ export function sleepTent(g) {
   nightTransition(g, from);   // lot 8
   ((S.quests ||= {}).debut ||= {}).dormi = true;
   S.x = t.x + .5; S.y = t.y + 1.6; S.scene = 'farm';
-  g.bus.emit('sfx', 'sleep'); g.bus.emit('toast', 'Nuit sous la tente… bien reposé(e) ! ⛺');
+  g.bus.emit('sfx', 'sleep'); g.bus.emit('toast', MSG.camp.nuitSousTente);
   return true;
 }
 
@@ -70,7 +71,7 @@ export function deployTent(g) {
     const d = Math.hypot(x + .5 - S.x, y + .5 - S.y);
     if (canPitch(S, x, y) && d > 1 && (!best || d < best.d)) best = { x, y, d };
   }
-  if (!best || best.d > 5) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⛺ Va juste à côté de ta cabane pour déployer la tente.'); return false; }
+  if (!best || best.d > 5) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.camp.justeCoteCabane); return false; }
   return pitchTent(g, best.x, best.y);
 }
 

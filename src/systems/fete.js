@@ -9,6 +9,7 @@ import { SCENES } from '../world/scenes.js';
 import { ITEMS } from '../data/items.js';
 import { add } from './inventory.js';
 import { FETE } from '../data/npcs.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const FETE_FROM = 1080, FETE_FORCE = 1440;      // 18 h : invitation ; minuit : le Maire vient nous chercher
 export const TAKE_MAX = 3;                             // plats à emporter, au plus
@@ -70,7 +71,7 @@ export function feteTick(g) {
   if (S.scene === 'ranch' && !q.on && feteDue(S)) return startFete(g);
   if (q.on && S.scene !== 'ranch' && S.scene !== 'ranch_maison') return endFete(g);
   if (!q.on && feteDue(S) && !q.invited) {   // 18 h : l'invitation
-    q.invited = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête : Se présenter au Maire');
+    q.invited = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.fete.nouvelleQuetePresenter);
     think(g, FETE.invite); return 'invite';
   }
   if (!q.on && q.invited && S.minute >= FETE_FORCE && !g.cutscene) return fetchHero(g);   // minuit (les minutes continuent après 24 h : 1440 = minuit)
@@ -95,7 +96,7 @@ export function endFete(g) {
   const S = g.S, q = feteQ(S);
   q.on = false; q.done = true;
   if (!q.attended) return 'missed';   // pas au ranch : rien à fêter (ni message, ni XP)
-  g.bus.emit('toast', '🎉 Quête terminée : Se présenter au Maire. Le temps reprend son cours.');
+  g.bus.emit('toast', MSG.fete.queteTermineePresenter);
   return 'end';
 }
 
@@ -126,9 +127,9 @@ export function eat(g, id) {
 }
 export function take(g, id) {
   const q = feteQ(g.S);
-  if ((q.taken || 0) >= TAKE_MAX) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🧺 Tu as déjà emporté ${TAKE_MAX} plats : laisse-en pour les autres !`); return false; }
+  if ((q.taken || 0) >= TAKE_MAX) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.fete.dejaEmportePlats, { TAKE_MAX })); return false; }
   q.taken = (q.taken || 0) + 1; add(g, id, 1); g.bus.emit('inv');
-  g.bus.emit('toast', `🧺 Emporté : ${ITEMS[id].i} ${ITEMS[id].n} (${q.taken}/${TAKE_MAX})`);
+  g.bus.emit('toast', fill(MSG.fete.emporte, { id: ITEMS[id].i, id2: ITEMS[id].n, taken: q.taken, TAKE_MAX }));
   return true;
 }
 

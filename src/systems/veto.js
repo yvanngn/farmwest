@@ -3,6 +3,7 @@
 // atteint 5 cœurs avec lui, il en parle et une quête demande de construire le cabinet au marteau. Logique pure.
 import { has, add } from './inventory.js';
 import { hearts } from './social.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const VETO_HEARTS = 5;
 export const VETO_COST = { wood: 1200, stone: 600 };   // 25/11 : quantités fixées par l'utilisateur
@@ -22,7 +23,7 @@ export const VETO_LINES = {
 export function mystVetoTalk(g, n, say) {
   const S = g.S, q = vetoQ(S);
   if (!vetoUnlocked(S) || q.told) return false;
-  if (!q.asked) { q.asked = true; say(VETO_LINES.ask, { onEnd: () => g.bus.emit('toast', '🐾 Nouvelle quête : le cabinet vétérinaire de Myst') }); return true; }
+  if (!q.asked) { q.asked = true; say(VETO_LINES.ask, { onEnd: () => g.bus.emit('toast', MSG.veto.nouvelleQueteCabinet) }); return true; }
   if (q.built) { q.told = true; say(VETO_LINES.thanks, { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('questDone', 'veto'); } }); return true; }
   return false;   // pas encore construit : discussion normale (le rappel passe par la quête)
 }
@@ -31,12 +32,12 @@ export function mystVetoTalk(g, n, say) {
 export function buildVeto(g) {
   const S = g.S, q = vetoQ(S);
   if (q.built) { g.bus.emit('toast', q.told ? '🐾 Le cabinet vétérinaire de Myst.' : '🐾 Le cabinet est prêt. Va l’annoncer à Myst !'); return 'built'; }
-  if (!q.asked) { g.bus.emit('toast', '🪧 Terrain réservé — « Bientôt ici : un cabinet vétérinaire ».'); return 'reserved'; }
-  if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🔨 Prends le marteau pour bâtir le cabinet (${VETO_COST.wood} 🪵 et ${VETO_COST.stone} 🪨).`); return 'need'; }
+  if (!q.asked) { g.bus.emit('toast', MSG.veto.terrainReserveBientot); return 'reserved'; }
+  if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.veto.prendsMarteauPour, { wood: VETO_COST.wood, stone: VETO_COST.stone })); return 'need'; }
   const miss = Object.entries(VETO_COST).filter(([k, n]) => !has(S, k, n));
-  if (miss.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `Pour bâtir le cabinet : ${VETO_COST.wood} 🪵 et ${VETO_COST.stone} 🪨 (tu as ${S.inv.wood || 0} 🪵, ${S.inv.stone || 0} 🪨).`); return 'missing'; }
+  if (miss.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.veto.pourBatirCabinet, { wood: VETO_COST.wood, stone: VETO_COST.stone, wood2: S.inv.wood || 0, stone2: S.inv.stone || 0 })); return 'missing'; }
   for (const [k, n] of Object.entries(VETO_COST)) add(g, k, -n);
   q.built = true;
-  g.bus.emit('swing', 'hammer'); g.bus.emit('sfx', 'craft'); g.bus.emit('toast', '🐾 Le cabinet vétérinaire est construit ! Va l’annoncer à Myst.');
+  g.bus.emit('swing', 'hammer'); g.bus.emit('sfx', 'craft'); g.bus.emit('toast', MSG.veto.cabinetVeterinaireEst);
   return 'built';
 }

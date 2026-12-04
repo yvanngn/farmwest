@@ -15,7 +15,6 @@ import { ITEMS } from '../data/items.js';
 import { ANIMALS } from '../data/animals.js';
 import { RECIPES } from '../data/recipes.js';
 import { TOOLS } from '../data/items.js';
-import { TIER_NAMES, UPGRADABLE, MAX_TIER } from '../data/tools.js';
 import { BUILDINGS } from '../data/buildings.js';
 import { SHOPS, SELL_RATE } from '../data/shops.js';
 import { QUESTS, questProgress, questVisible } from '../systems/quests.js';
@@ -41,7 +40,7 @@ import { repLevel, repXp, repNext, standCap, STAND_MAX } from '../systems/stand.
 import { ETAL_TEXTS as ETX, fill as efill } from '../data/etaltexts.js';
 import { build, canBuild, canBuyAnimal, homeCount, buy, buyAnimal, buyBag, bagCost, buyStack, stackCost, STACKS, canCraft, craft } from '../systems/economy.js';
 import { consume, toggleQuick } from '../systems/player.js';
-import { SHEETS } from '../render/sheets.js';
+import { SHEETS } from '../render/sheets.gen.js';   // 04/12 : planches en fichiers WebP (sheets.js = source des outils)
 import { dollPortrait } from '../render/paperdoll.js';
 import { folkPortrait } from '../render/folk.js';
 import { startPlace } from '../systems/furniture.js';

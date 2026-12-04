@@ -7,6 +7,7 @@ import { ITEMS } from '../data/items.js';
 import { CFG } from '../config.js';
 import { isSolid } from '../world/map.js';
 import { SCENES } from '../world/scenes.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const STACKS = [10, 20, 30, 50, 99];           // taille des piles par niveau d'amélioration
 export const has = (S, id, n = 1) => (S.inv[id] || 0) >= n;
@@ -34,13 +35,13 @@ export function add(g, id, n = 1) {
   const S = g.S;
   if (n > 0) {
     const k = Math.min(n, room(S, id));
-    if (k <= 0) { dropItem(g, id, n); g.bus.emit('toast', 'Sac plein 🎒 : posé au sol'); g.bus.emit('sfx', 'denied'); return 0; }
+    if (k <= 0) { dropItem(g, id, n); g.bus.emit('toast', MSG.inventory.sacPleinPose); g.bus.emit('sfx', 'denied'); return 0; }
     (S.seen ||= {})[id] = 1;   // 01/12 : collection (objets déjà trouvés)
     const fresh = !(S.inv[id] > 0); if (id === 'wood' || id === 'stone') bump(g, id, k);   // 27/11 : statistiques (bois et pierre ramassés)
     S.inv[id] = (S.inv[id] || 0) + k;
     if (fresh && !S.quickAuto) { const q = (S.quick ||= []); if (!q.includes(id)) q.push(id); if (q.length >= 8) S.quickAuto = true; }   // 27/11 (lot 1, [15]) : les premiers objets ramassés vont d'office dans la barre du bas, jusqu'à la remplir (8 = QUICK_MAX)
     // 29/11 : plus de conseil sur la vente du bois et de la pierre : la présentation de l'étal suffit
-    if (k < n) { dropItem(g, id, n - k); g.bus.emit('toast', 'Sac plein : ' + (n - k) + ' posé(s) au sol'); }
+    if (k < n) { dropItem(g, id, n - k); g.bus.emit('toast', MSG.inventory.sacPlein + (n - k) + ' posé(s) au sol'); }
     g.bus.emit('inv');
     return k;
   }

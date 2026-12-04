@@ -5,6 +5,7 @@
 // La partie coûte 2 $ ; la victoire rapporte 4 $. Logique pure (le hasard vient de g.rnd ou de la fonction passée).
 import { bump } from './stats.js';
 import { CHARS, CHAR_IDS, SUP_GAIN } from './brawlchars.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const ARCADE_PRICE = 2, ARCADE_PRIZE = 4, GOALS_TO_WIN = 2;
 export const FW = 15, FH = 25;
 export const HP = 160, SPEED = 3.3, BOT_SPEED = 2.9, R = 0.38, BALL_R = 0.3;
@@ -232,9 +233,9 @@ function goal(G, team) {
   G.pause = GOAL_PAUSE; G.ball.holder = null; G.ball.vx = G.ball.vy = 0;
 }
 // Côté jeu : payer la partie, encaisser la victoire.
-export function payArcade(g) { if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🕹️ Une partie coûte ${ARCADE_PRICE} $.`); return false; } g.S.money -= ARCADE_PRICE; return true; }
-export function arcadeEnd(g, G) { if (G.over === 'draw') { g.S.money += ARCADE_PRICE; g.bus.emit('toast', `🕹️ Match nul ! On te rend tes ${ARCADE_PRICE} $.`); return; }   // 27/11 : égalité possible
-  bump(g, G.over === 'win' ? 'ballWin' : 'ballLose'); if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏆 Victoire au Farm Ball ! +${ARCADE_PRIZE} $`); } else g.bus.emit('toast', '🕹️ Perdu… Retente ta chance !'); }
+export function payArcade(g) { if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.brawl.unePartieCoute, { ARCADE_PRICE })); return false; } g.S.money -= ARCADE_PRICE; return true; }
+export function arcadeEnd(g, G) { if (G.over === 'draw') { g.S.money += ARCADE_PRICE; g.bus.emit('toast', fill(MSG.brawl.matchNulRend, { ARCADE_PRICE })); return; }   // 27/11 : égalité possible
+  bump(g, G.over === 'win' ? 'ballWin' : 'ballLose'); if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.brawl.victoireFarmBall, { ARCADE_PRIZE })); } else g.bus.emit('toast', MSG.brawl.perduRetenteChance); }
 
 // ---------------------------------------------------------------- 26/11 : à deux (logique pure)
 // L'état envoyé par l'hôte au 2e joueur (≤ 10 fois par seconde), arrondi pour rester léger.

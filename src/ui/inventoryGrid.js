@@ -10,6 +10,7 @@ import { TOOLS } from '../data/items.js';
 import { OUTILS_TXT } from '../data/outils.js';
 import { toolsOwned } from '../systems/tooltuto.js';
 import { genre } from '../core/genre.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function createInventoryGrid(g, audio) {
   const ov = document.createElement('div');
@@ -56,7 +57,7 @@ export function createInventoryGrid(g, audio) {
     if (a === 'hand') { g.S.sel = picked; g.bus.emit('inv'); close(); }
     else if (a === 'eat') { consume(g, picked); if (!g.S.inv[picked]) picked = null; render(); }
     else if (a === 'tent') { if (deployTent(g)) close(); }
-    else if (a === 'place') { g.S.sel = picked; g.bus.emit('inv'); g.bus.emit('toast', '📍 Touche une case libre juste à côté de toi pour le poser.'); close(); }
+    else if (a === 'place') { g.S.sel = picked; g.bus.emit('inv'); g.bus.emit('toast', MSG.inventoryGrid.toucheUneCase); close(); }
   };
   // glisser-déposer (souris et doigt)
   grid.addEventListener('pointerdown', e => {

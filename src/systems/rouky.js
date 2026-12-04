@@ -1,6 +1,7 @@
 // Lot 12 : Rouky, le vieux pêcheur, et son chien Rox (cabane du pêcheur, ancienne station balnéaire).
 // Quête principale débloquée en allant le voir : trouver un os pour Rox → Rouky donne une canne à pêche sommaire. Logique pure.
 import { add } from './inventory.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const ROD_BASIC = 1;   // canne sommaire : plus lente, moins de poissons (améliorable plus tard)
 const Q = S => ((S.quests ||= {}).rouky ||= {});
@@ -25,7 +26,7 @@ export function giveBone(g) {
   S.tools = { ...S.tools, rod: ROD_BASIC }; S.rodFound = true; S.sel = 'rod'; Q(S).bone = true;
   g.bus.emit('sfx', 'levelup');
   if (n) g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.rod });
-  g.bus.emit('toast', '🎣 Tu as reçu une canne à pêche sommaire ! Vise l’eau pour lancer.'); g.bus.emit('inv');
+  g.bus.emit('toast', MSG.rouky.recuUneCanne); g.bus.emit('inv');
   return true;
 }
 
@@ -41,7 +42,7 @@ export function petRox(g) {
 export function roukyTalk(g, n) {
   const S = g.S, say = lines => g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines });
   if (!roukyMet(S) && !(S.mail && S.mail.roukyRead)) return false;   // 25/11 : avant sa lettre (niveau 4), simple discussion
-  if (!roukyMet(S)) { Q(S).met = true; say(n.intro); g.bus.emit('toast', '📜 Nouvelle quête principale : La canne de Rouky'); return true; }
+  if (!roukyMet(S)) { Q(S).met = true; say(n.intro); g.bus.emit('toast', MSG.rouky.nouvelleQuetePrincipale); return true; }
   if (hasRod(S)) return false;   // discussion normale
   if (S.inv.bone > 0) return giveBone(g);
   say(n.need); return true;

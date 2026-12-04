@@ -73,27 +73,11 @@ import { dedaleTree, chopDedale } from './dedale.js';
 import { readLetter, hitMeteor, zoneOpen as golgoOpen, MAILBOX } from './golgolas.js';
 import { METEOR } from '../world/scenes.js';
 import { tableAt, useTable, feteAllows, feteRefuse } from './fete.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 const TOOL_IDS = ['hand', 'axe', 'pick', 'sickle', 'shovel', 'sword', 'rod', 'hammer'];
 const own = (S, t) => (hasTool(S, t) ? t : 'hand');
 // Choisit l'outil adapté à la cible. Un objet tenu (graine, foin…) est gardé, sauf devant un arbre/rocher/monstre.
-export function smartTool(g, tx, ty) {
-  const S = g.S;
-  if (S.scene === 'wild') return S.wild && S.wild.rocks[key(tx, ty)] ? own(S, 'pick') : (hasTool(S, 'sword') ? 'sword' : S.sel);
-  if (hasTool(S, 'shovel') && moundAt(S, S.scene || 'farm', tx, ty)) return 'shovel';   // lot 12 : un petit tas → la pelle
-  if (S.scene === 'grange') { const t = tileAt('grange', tx, ty); return t === 'p' ? own(S, 'axe') : t === 'r' ? own(S, 'pick') : S.sel; }
-  if ((S.scene || 'farm') !== 'farm') return S.sel;
-  if (findNPCAt(g, tx, ty)) return TOOL_IDS.includes(S.sel) ? 'hand' : S.sel;
-  const holdsItem = !TOOL_IDS.includes(S.sel);
-  if (hasTool(S, 'sword') && g.enemies.some(e => Math.hypot(e.x - S.x, e.y - S.y) < 1.8)) return 'sword';
-  const o = S.objs[key(tx, ty)];
-  if (o) return hasTool(S, TOOL_FOR[o.t]) ? TOOL_FOR[o.t] : (holdsItem ? S.sel : 'hand');
-  if (holdsItem) return S.sel;
-  const p = S.plots[key(tx, ty)];
-  if (p && isRipe(p, g.now())) return own(S, 'sickle');
-  // 27/11 (lot 7, [17]) : plus de labour à la pelle (mode « labour » au doigt)
-  return S.sel === 'sword' || S.sel === 'axe' || S.sel === 'pick' || S.sel === 'shovel' ? 'hand' : S.sel;
-}
 
 export function enterScene(g, to, spawn) {
   const S = g.S, from = S.scene;
@@ -116,8 +100,8 @@ function knock(g, id) {
   g.bus.emit('sfx', 'ui');
   if (g.now() - (g.knockT || -1e9) < 2500) return 'knock';
   g.knockT = g.now();
-  if (!home) { g.bus.emit('toast', `🚪 Toc toc… Personne ne répond. ${n ? n.name : ''} n'est pas chez ${n && n.de === "d'elle" ? 'elle' : 'lui'}.`); return 'knock'; }
-  g.bus.emit('toast', `🚪 Toc toc… ${n.name} entrouvre la porte. (Pour entrer : ${ENTER_HEARTS} ❤️)`);
+  if (!home) { g.bus.emit('toast', fill(MSG.actions.tocTocPersonne, { name: n ? n.name : '', de: n && n.de === "d'elle" ? 'elle' : 'lui' })); return 'knock'; }
+  g.bus.emit('toast', fill(MSG.actions.tocTocEntrouvre, { name: n.name, ENTER_HEARTS }));
   talk(g, id);
   return 'knock';
 }
@@ -157,7 +141,6 @@ export function autoTool(g, tx, ty) {
   if (sc === 'foret' && S.foret && S.foret.shrooms && S.foret.shrooms[k]) return 'knife';
   return null;
 }
-export const AUTO_TOOLS = ['axe', 'pick', 'hammer', 'shovel', 'sickle', 'rod', 'sword', 'knife', 'hand'];
 // 25/11 : chez un voisin, l'action se joue sur SA ferme (farmview.js : withView)
 export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
 function actHere(g, tx, ty) {
@@ -223,18 +206,18 @@ function act0(g, tx, ty) {
   if (sc === 'gforet' && trollAt(S, tx, ty)) return trollTalk(g) ? 'talk' : 'none';
   let d = doorAt(sc, tx, ty);
   { const fd0 = d && farmDoor(S, d), dest = fd0 ? fd0.to : d && d.to; if (dest && !feteAllows(S, sc, dest)) return feteRefuse(g); }   // 22/11 : invité chez le Maire → seulement vers le ranch
-  { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Ce passage est fermé pour l’instant.'); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)
+  { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.passageEstFerme); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)
     if (fd.lot == null) d = { ...d, to: fd.to, spawn: fd.spawn };
     else { const who = Object.values(g.others || {}).find(o => o.farmLot === fd.lot); enterScene(g, fd.to, fd.spawn); if (fd.to !== 'farm') g.bus.emit('toast', `🏡 ${fd.name} — ${who ? 'la ferme de ' + who.name : 'personne n’y habite pour l’instant'}`); return 'door'; } } }
-  if (d && d.to === 'zoo' && !zooOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🦁 Le zoo est encore en travaux… (niveau ${ZOO_LEVEL})`); return 'locked'; }   // 25/11 : niveau 12
-  if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🎡 La fête foraine est encore en montage : elle ouvrira plus tard.'); return 'locked'; }   // 20/11
+  if (d && d.to === 'zoo' && !zooOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.actions.zooEstEncore, { ZOO_LEVEL })); return 'locked'; }   // 25/11 : niveau 12
+  if (d && d.to === 'parc' && !parcOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.feteForaineEst); return 'locked'; }   // 20/11
   if (d && d.to === 'foret' && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
   if (d && d.to !== 'foret' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
-  if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'La grille de la caverne est fermée à clé. Le shérif en a peut-être la clé…'); return 'locked'; }
-  if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', `🕳️ ${TYPE_NAMES[S.wild.type]} — profondeur 1`); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
+  if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.grilleCaverneEst); return 'locked'; }
+  if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', fill(MSG.actions.profondeur, { type: TYPE_NAMES[S.wild.type] })); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
   if (d && d.to === 'wild:next' || d && d.to === 'wild:prev') { if (caveDoor(g, d.to.slice(5)) === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)
-  if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…'); return 'locked'; }   // lot 13
-  if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚧 Le chemin de la plage est barré pour l’instant.'); return 'locked'; }
+  if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.desPlanchesBarrent); return 'locked'; }   // lot 13
+  if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.cheminPlageEst); return 'locked'; }
   if (d && sc === 'town' && !ADMIN.on) {   // 01/12 (demande de l'utilisateur) : boutique fermée ou propriétaire absent → on n'entre pas, et on dit pourquoi (horaires)
     const shop = d.to === 'musee_int' ? 'museum' : /^shop_/.test(d.to) ? d.to.slice(5) : null;
     if (shop && ['museum', 'animals', 'bakery', 'butcher', 'fishmonger', 'general', 'library', 'carpenter'].includes(shop)) { const shut = counterClosed(S, shop, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } } }
@@ -254,15 +237,15 @@ function act0(g, tx, ty) {
   if (sc === 'plage') { const r = pickBeach(g, tx, ty); if (r) return 'pick'; }   // 29/11 : coquillage ou crabe
   if (sc === 'foret') { const r = pickShroom(g, tx, ty); return r === 'progress' ? 'progress' : r ? 'pick' : r === false ? 'noknife' : 'none'; }
   if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'maze') return startMaze(g, t) ? 'maze' : 'none'; if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }
-  if (sc === 'montagne' && tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', '🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.'); return 'locked'; }
+  if (sc === 'montagne' && tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', MSG.actions.uneGrotteGelee); return 'locked'; }
   if (sc === 'wild' && caveChestAt(S, tx, ty)) return openCaveChest(g, tx, ty) ? 'chest' : 'none';   // 27/11 (lot 10)
   if (sc === 'wild' && bigAt(S, tx, ty)) { const r = hitBig(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }
   if (sc === 'wild' && caveTree(S, tx, ty)) { const r = chopCave(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }
   if (sc === 'wild') return S.wild && S.wild.rocks[key(tx, ty)] ? (hitZRock(g, tx, ty) ? 'hit' : 'none') : 'none';
   if (sc === 'bar' && tileAt(sc, tx, ty) === 'A') { g.bus.emit('sfx', 'ui'); g.bus.emit('say', { name: '🕹️ Farm Ball', color: '#ffd24a', lines: ['Une borne d’arcade ! Foot à 3 contre 3 : marque 2 buts dans le but du haut. Une partie : 2 $, la victoire en rapporte 4.'], ...(S.game && S.game.mode === 'multi' ? { choices: ['🕹️ Jouer seul (2 $)', '👥 Jouer à deux (2 $)', 'Non merci.'], onChoose: i => { if (i === 0) g.bus.emit('arcade', 'solo'); else if (i === 1) g.bus.emit('arcade', 'multi'); } }
     : { choices: ['🕹️ Jouer (2 $)', 'Non merci.'], onChoose: i => { if (i === 0) g.bus.emit('arcade', 'solo'); } }) }); return 'arcade'; }   // 25/11 : borne d'arcade (26/11 : à deux en multi)
-  if (sc === 'bar' && tileAt(sc, tx, ty) === 'Q') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🍳 La cuisine d’Ed. « Pas pour l’instant, c’est mon domaine ! » On y entrera plus tard.'); return 'locked'; }   // 23/11
-  if (sc === 'bar' && tileAt(sc, tx, ty) === 'J') { const f = g.npcs.franck; if (f && f.scene === 'bar') { talk(g, 'franck'); return 'talk'; } g.bus.emit('toast', '🃏 La table de jeu. Franck y joue souvent, le soir.'); return 'look'; }   // 23/11
+  if (sc === 'bar' && tileAt(sc, tx, ty) === 'Q') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.cuisinePasPour); return 'locked'; }   // 23/11
+  if (sc === 'bar' && tileAt(sc, tx, ty) === 'J') { const f = g.npcs.franck; if (f && f.scene === 'bar') { talk(g, 'franck'); return 'talk'; } g.bus.emit('toast', MSG.actions.tableJeuFranck); return 'look'; }   // 23/11
   if (sc === 'place') { const t = tileAt(sc, tx, ty), ui = t === '$' ? 'stand' : t === '!' ? 'calendar' : t === '%' ? 'board' : null; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } }   // 19/11 : la place du panneau
   if (sc === 'gare' && tileAt(sc, tx, ty) === 'G') { enterScene(g, 'shop_gare', SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 01/12 : on entre dans la gare
   if (sc === 'shop_gare' && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) { g.bus.emit('sfx', 'ui'); return useStop(g, enterScene); }   // 01/12 : le cocher au guichet
@@ -277,14 +260,14 @@ function act0(g, tx, ty) {
     { const shut = counterClosed(g.S, ui, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } }   // 27/11 (lot 4, [4]) : 9 h – 18 h, fermé le dimanche, vendeur derrière
     if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)
     if (ui === 'library') { talk(g, 'mary'); return 'talk'; }   // 27/11 : à la bibliothèque, on parle à Mary (livres à venir)
-    if (v) g.bus.emit('toast', `${v.name} : « Bonjour ! Qu'est-ce qu'il te faut ? »`);
+    if (v) g.bus.emit('toast', fill(MSG.actions.bonjourEstFaut, { name: v.name }));
     g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; }
   if (isHome(sc)) {
     const t = tileAt(sc, tx, ty);
     if (t === 'B' && S.bed === false && installBed(g)) return 'bed';
     if (t === 'T' && (sc === 'house' || sc === 'maison')) { g.bus.emit('sfx', 'ui'); if (startPages(g)) return 'journal'; g.bus.emit('open', 'journal'); return 'journal'; }   // 19/11 : le journal sur la table
-    if (t === 'E') { if (S.workbench) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', 'workshop'); return 'workshop'; } g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Un vieil établi tout branlant… Le charpentier du village pourrait le réparer.'); return 'broken'; }
-    if (t === 'B' && S.bed === false) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Il n’y a pas encore de lit ici… En attendant, la tente fera l’affaire.'); return 'nobed'; }
+    if (t === 'E') { if (S.workbench) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', 'workshop'); return 'workshop'; } g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.vieilEtabliTout); return 'broken'; }
+    if (t === 'B' && S.bed === false) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.pasEncoreLit); return 'nobed'; }
     return t === 'B' ? (sleep(g) ? 'sleep' : 'none') : 'none';
   }
   if (BUILDINGS[sc]) return tileAt(sc, tx, ty) === 'H' ? (feedAll(g, sc) ? 'feedAll' : 'none') : 'none';

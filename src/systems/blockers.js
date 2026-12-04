@@ -5,6 +5,7 @@ import { toolTier, hasTool, lacks, gainXp } from './skills.js';
 import { useEnergy } from './player.js';
 import { energyCost, hitReady, NEED, WOOD_GAIN } from '../data/tools.js';
 import { scatter } from './inventory.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const FOREST_TREE_HP = 12, NEED_TIER = 2;   // (NEED_TIER : ancien palier, plus utilisé ; voir NEED dans data/tools.js)
 export const forestOpen = S => !!(S.flags && S.flags.foretTree);
 export const TOO_WEAK = { axe: '🪓 Ma hache n’est pas assez costaude pour ce tronc… Il me faudrait une hache en cuivre (forge d’Igor).', pick: '⛏️ Ma pioche n’est pas assez costaude pour ce rocher… Il me faudrait une pioche en cuivre (forge d’Igor).' };
@@ -12,13 +13,13 @@ export const TOO_WEAK = { axe: '🪓 Ma hache n’est pas assez costaude pour ce
 export function chopForestBlocker(g, x, y) {
   const S = g.S;
   if (forestOpen(S)) return 'open';
-  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🌳 Un énorme arbre est tombé en travers du chemin de la forêt. Il faudrait le couper…'); return 'blocked'; }
+  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.blockers.enormeArbreEst); return 'blocked'; }
   { const weak = lacks(S, NEED.forestTree); if (weak) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', weak); return 'weak'; } }   // 20/11 : niveau de bûcheron
   if (!hitReady(g)) return 'wait';
   if (!useEnergy(g, energyCost(toolTier(S, 'axe')))) return 'tired';
   (S.flags ||= {}).foretHits = (S.flags.foretHits || 0) + toolTier(S, 'axe');
   g.bus.emit('swing', 'axe'); g.bus.emit('sfx', 'chop'); gainXp(g, 'wood', WOOD_GAIN.blocker);
-  if (S.flags.foretHits >= FOREST_TREE_HP) { S.flags.foretTree = true; scatter(g, 'wood', 12, x, y); g.bus.emit('sfx', 'break'); g.bus.emit('toast', '🌲 Le gros arbre est tombé : le chemin de la forêt est ouvert !'); return 'open'; }
+  if (S.flags.foretHits >= FOREST_TREE_HP) { S.flags.foretTree = true; scatter(g, 'wood', 12, x, y); g.bus.emit('sfx', 'break'); g.bus.emit('toast', MSG.blockers.grosArbreEst); return 'open'; }
   return 'hit';
 }
 
@@ -28,12 +29,12 @@ export const gforetOpen = S => !!(S.flags && S.flags.gforetTree);
 export function chopGforetBlocker(g, x, y) {
   const S = g.S;
   if (gforetOpen(S)) return 'open';
-  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🌳 Un gros arbre ferme la trouée vers la grande forêt. Il faudrait le couper…'); return 'blocked'; }
+  if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.blockers.grosArbreFerme); return 'blocked'; }
   { const weak = lacks(S, NEED.forestTree); if (weak) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', weak); return 'weak'; } }
   if (!hitReady(g)) return 'wait';
   if (!useEnergy(g, energyCost(toolTier(S, 'axe')))) return 'tired';
   (S.flags ||= {}).gforetHits = (S.flags.gforetHits || 0) + toolTier(S, 'axe');
   g.bus.emit('swing', 'axe'); g.bus.emit('sfx', 'chop'); gainXp(g, 'wood', WOOD_GAIN.blocker);
-  if (S.flags.gforetHits >= GFORET_TREE_HP) { S.flags.gforetTree = true; scatter(g, 'wood', 15, x, y); g.bus.emit('sfx', 'break'); g.bus.emit('toast', '🌲 Le gros arbre est tombé : la grande forêt s’ouvre au nord !'); return 'open'; }
+  if (S.flags.gforetHits >= GFORET_TREE_HP) { S.flags.gforetTree = true; scatter(g, 'wood', 15, x, y); g.bus.emit('sfx', 'break'); g.bus.emit('toast', MSG.blockers.grosArbreEst2); return 'open'; }
   return 'hit';
 }

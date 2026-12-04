@@ -4,6 +4,7 @@ import { counterClosed } from './counters.js';
 import { COLLECTIONS, RELICS } from '../data/relics.js';
 import { level } from './level.js';
 import { add, has, museumDone, MUSEUM_PILES } from './inventory.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const MUSEUM_LEVEL = 8, RELIC_CHANCE = .01;   // 1 % par tas (validé le 25/11)
 export const museum = S => (S.museum ||= { found: [], given: [] });
 // Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
@@ -13,7 +14,7 @@ export function rollRelic(g) {
   if (!left.length) return null;
   const id = left[g.rnd() * left.length | 0];
   M.found.push(id); add(g, id, 1);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏛️ ${RELICS[id].i} ${RELICS[id].n} ! Un objet volé au musée.`);
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.museum.objetVoleMusee, { id: RELICS[id].i, id2: RELICS[id].n }));
   return id;
 }
 export const CURATOR = [
@@ -27,8 +28,8 @@ export function giveRelics(g) {
   if (!ids.length) { g.bus.emit('say', { name: 'Le musée', color: '#c9b28a', lines: level(S) < MUSEUM_LEVEL ? CURATOR : ["Pas de nouvel objet pour le musée. Continue de creuser les petits tas !"] }); return 'curator'; }
   const before = museumDone(S);
   for (const id of ids) { add(g, id, -1); M.given.push(id); }
-  if (!before && museumDone(S)) { g.bus.emit('toast', `🏛️ Une collection complète ! Le musée te remercie : tes piles d’objets grandissent de ${MUSEUM_PILES}.`); g.bus.emit('sfx', 'levelup'); }
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏛️ Merci ! ${ids.map(id => RELICS[id].n).join(', ')} retrouve sa vitrine.`); g.bus.emit('museum'); g.bus.emit('inv');
+  if (!before && museumDone(S)) { g.bus.emit('toast', fill(MSG.museum.uneCollectionComplete, { MUSEUM_PILES })); g.bus.emit('sfx', 'levelup'); }
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.museum.merciRetrouveVitrine, { id: ids.map(id => RELICS[id].n).join(', ') })); g.bus.emit('museum'); g.bus.emit('inv');
   return 'give';
 }
 // Vitrines (2 cases de large chacune) → collections 0 à 4.

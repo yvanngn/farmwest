@@ -10,6 +10,7 @@ import { weekday } from './time.js';
 import { TASTES_PLUS } from '../data/tastes.js';
 import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
 import { noteSold, seenItem } from './collection.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 // 01/12 (patch 0.4.0, demande de l'utilisateur) : des étagères (une par lot, 10 objets au plus par lot) : 5 au départ, une de
 // plus par niveau de réputation de l'étal, 15 au plus. (Remplace les 10 objets + 2 au niveau 6.)
@@ -21,7 +22,8 @@ export const repNext = S => REP_STEP * repLevel(S) ** 2;
 export const standCap = S => Math.min(STAND_MAX, STAND_CAP + repLevel(S) - 1);
 export const OFFERS_PER_DAY = 3, OFFER_MULT = 2.5;    // 💡 offres des habitants : 3 par jour, 2,5 × le prix de base
 export const BUYERS = ['Myst', 'Luna', 'Franck', 'Hailey', 'Manu', 'Igor', 'Ed', 'Suzie', 'Remy', 'Harry', 'Rouky', 'Jojo'];
-const ST = S => (S.stand ||= { lots: [], offers: [], day: null, log: [], pending: [] });
+// 04/12 (audit Q2) : une sauvegarde incomplète (champ absent) faisait planter la nuit : on complète ce qui manque
+const ST = S => { const s = (S.stand ||= {}); s.lots ||= []; s.offers ||= []; s.log ||= []; s.pending ||= []; if (s.day === undefined) s.day = null; return s; };
 export const stand = S => S.stand || { lots: [], offers: [], day: null, log: [] };
 export const used = S => stand(S).lots.length;   // 01/12 : étagères occupées
 export const items = S => stand(S).lots.reduce((a, l) => a + l.n, 0);
@@ -31,7 +33,7 @@ export const DEM_BONUS = 1.3, DEM_SPEED = 0.5, LIKE_SPEED = 0.75, MARKET_SPEED =
 export const AUCTION_MIN = 60, AUCTION_MIN_GAP = 2, AUCTION_LEN = 60;   // 💡 lot d'au moins 60 $ ; tous les 2 ou 3 jours ; 1 h de jeu
 export const isMarketDay = S => weekday(S) === 5;   // 💡 le samedi
 const today = S => `${S.year}-${S.season}-${S.day}`;
-const MK = S => (S.etal ||= { day: null, sat: {}, dem: [], rep: 0, nextAuction: 0 });
+const MK = S => { const m = (S.etal ||= { day: null }); m.sat ||= {}; m.dem ||= []; m.rep ||= 0; m.nextAuction ||= 0; return m; };   // 04/12 (audit Q2) : champs manquants complétés
 const hash = t => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 10000) / 10000; };
 const npcList = g => Object.values(g.npcs || {}).filter(n => n && n.name && n.id);
 const tasteOf = (n, id) => { const t = n.taste || {}, P = TASTES_PLUS[n.id] || {}; for (const d of ['adore', 'aime', 'naime', 'deteste']) if ((t[d] || []).includes(id) || (P[d] || []).includes(id)) return d; return 'neutre'; };
@@ -107,7 +109,7 @@ export function listItem(g, id, n, mult) {   // mult : par rapport au juste prix
   mult = Math.max(PRICE_MIN, Math.min(PRICE_MAX, mult));
   n = Math.min(n | 0, STACK, S.inv[id] || 0);
   if (used(S) >= standCap(S)) { g.bus.emit('toast', fill(TX.plein, { n: standCap(S) })); return false; }
-  if (n <= 0 || !has(S, id, n)) { g.bus.emit('toast', 'Rien à mettre en vente.'); return false; }
+  if (n <= 0 || !has(S, id, n)) { g.bus.emit('toast', MSG.stand.rienMettreVente); return false; }
   add(g, id, -n);
   const di = M.dem.findIndex(d => d.id === id && !d.done && !d.lot && d.n <= n), dem = di >= 0 ? M.dem[di] : null;
   let d = saleDelay(mult); const liked = likers(g, id).length > 0;
@@ -196,8 +198,8 @@ export function rollOffers(g) {
 export function ensureOffers(g) { const S = g.S, st = ST(S); if (st.day !== `${S.year}-${S.season}-${S.day}`) rollOffers(g); return st.offers; }
 export function buyOffer(g, i) {
   const S = g.S, o = ST(S).offers[i];
-  if (!o || S.money < o.price) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Pas assez d’argent.'); return false; }
+  if (!o || S.money < o.price) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.stand.pasAssezArgent); return false; }
   S.money -= o.price; add(g, o.id, o.n); ST(S).offers.splice(i, 1);
-  g.bus.emit('sfx', 'coin'); g.bus.emit('toast', `🛒 Acheté à ${o.who} : ${o.n} × ${ITEMS[o.id].n} (−${o.price} $)`); g.bus.emit('inv');
+  g.bus.emit('sfx', 'coin'); g.bus.emit('toast', fill(MSG.stand.achete, { who: o.who, o: o.n, id: ITEMS[o.id].n, price: o.price })); g.bus.emit('inv');
   return true;
 }

@@ -74,7 +74,6 @@ export function applyHome(S) {
     SCENES[sc] = { ...(SCENES[sc] || {}), W: L[0].length, H: L.length, doors, ...(sc === 'maison_cave' ? { dark: true } : {}) };
   }
 }
-export const resetHomeCache = () => { applied = null; };
 
 // 27/11 (soir) : chez un voisin (« maison@N »), son rez-de-chaussée avec ses pièces ; (nuit) et son étage, sa cave.
 const seenFor = {};

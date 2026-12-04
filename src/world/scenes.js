@@ -699,7 +699,6 @@ for (let lot = 0; lot < 4; lot++) {
   border(m, ex);
   LAYOUTS['farm:' + lot] = m.map(r => r.join(''));
 }
-export const NEIGHBOR = { W: 30, H: 22 };
 export const PLACE_BOARD = { x: 16, y: 4, w: 4, h: 2 }, STAND_POS = { x: 21, y: 5, w: 2 };   // 03/12 : calendrier et étal à droite du chemin du nord (plus au milieu)
 export const PLACE_AVIS = { x: 5, y: 5, w: 4, h: 1 };   // 03/12 : à gauche du chemin du nord   // 01/12 : le panneau d'affichage (demandes), à gauche du panneau du calendrier, sur la place au sud de la ferme (tuile « % »)
 export const DUMP_POS = { x: 22, y: 13, w: 2 };   // 20/11 : coin d'herbe vide au sud-est de la place, à deux pas de la ferme

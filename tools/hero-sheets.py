@@ -165,3 +165,7 @@ for sex, tool, path, pick in TOOLS:
 js = open(p).read(); js = re.sub(r"\n  hero_[hf]_(pick|axe): \{[^\n]*", '', js)
 head, tail = js.rsplit('};', 1); js = head.rstrip().rstrip(',') + ',\n' + ',\n'.join(plines) + '\n};' + tail
 open(p, 'w').write(js)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

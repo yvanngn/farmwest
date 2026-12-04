@@ -2,6 +2,7 @@
 // niveau 10, on touche le panneau et on choisit sa destination : on y arrive aussitôt. Logique pure.
 import { levelOf } from './level.js';
 import { HAUT_STOP } from '../world/scenes.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const COACH_LEVEL = 10, COACH_PRICE = 20;   // 25/11 (l'utilisateur) : 20 $ le trajet
 export const STOPS = {   // panneau de l'arrêt (case) ; on descend juste en dessous
@@ -19,16 +20,16 @@ export const coachOpen = S => levelOf(S.pxp || 0) >= COACH_LEVEL;
 // Toucher le panneau : avant le niveau 10, il explique ; ensuite, menu des destinations.
 export function useStop(g, enter) {
   const S = g.S, here = S.scene === 'shop_gare' ? 'gare' : S.scene;   // 01/12 : au guichet de la gare
-  if (!coachOpen(S)) { g.bus.emit('toast', `🐴 Arrêt de diligence. « Service ouvert aux voyageurs confirmés (niveau ${COACH_LEVEL}). »`); return 'closed'; }
+  if (!coachOpen(S)) { g.bus.emit('toast', fill(MSG.coach.arretDiligenceService, { COACH_LEVEL })); return 'closed'; }
   const dest = Object.keys(STOPS).filter(k => k !== here);
   g.bus.emit('say', { name: 'Le cocher', color: '#c8a060', lines: ['Où est-ce qu’on va ?'], choices: [...dest.map(k => `🐴 ${STOPS[k].n} (${COACH_PRICE} $)`), 'Nulle part.'], onChoose: i => dest[i] && travel(g, dest[i], enter) });
   return 'menu';
 }
 export function travel(g, to, enter) {
   const s = STOPS[to]; if (!s || !coachOpen(g.S)) return false;
-  if ((g.S.money || 0) < COACH_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🐴 Le trajet coûte ${COACH_PRICE} $.`); return false; }
+  if ((g.S.money || 0) < COACH_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.coach.trajetCoute, { COACH_PRICE })); return false; }
   g.S.money -= COACH_PRICE;
   enter(g, to, { x: s.x + .5, y: s.y + 1.6 });
-  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', `🐴 La diligence te dépose : ${s.n} (−${COACH_PRICE} $).`);
+  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', fill(MSG.coach.diligenceDepose, { s: s.n, COACH_PRICE }));
   return true;
 }

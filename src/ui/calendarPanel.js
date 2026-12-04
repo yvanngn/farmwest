@@ -4,6 +4,7 @@ import { ETAL_TEXTS as TX } from '../data/etaltexts.js';
 import { WEATHER_LABELS, SEASONS } from '../data/look.js';
 import { ensureForecast, upcoming, dayAfter, dayEvents, addAgenda, removeAgenda } from '../systems/calendar.js';
 import { genre } from '../core/genre.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function createCalendarPanel(g, audio) {
   const ov = document.createElement('div');
@@ -45,7 +46,7 @@ export function createCalendarPanel(g, audio) {
     else if (b.dataset.se) { season = +b.dataset.se; pick = null; }
     else if (b.dataset.d) pick = +b.dataset.d;
     else if (b.dataset.del) removeAgenda(S, +b.dataset.del);
-    else if (b.id === 'calAdd') { const t = body.querySelector('#calTxt').value; if (addAgenda(S, se, pick, t)) { audio.play('ui'); g.bus.emit('toast', '📌 C’est noté !'); } }
+    else if (b.id === 'calAdd') { const t = body.querySelector('#calTxt').value; if (addAgenda(S, se, pick, t)) { audio.play('ui'); g.bus.emit('toast', MSG.calendarPanel.estNote); } }
     else return;
     render();
   });

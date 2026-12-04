@@ -25,6 +25,7 @@ import { jojoTalk } from './wild.js';
 import { lunaTalk } from './alchemy.js';
 import { igorForgeTalk } from './forge.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. Une discussion et un cadeau par jour.
 export const POINTS_PER_HEART = 250;
@@ -74,7 +75,7 @@ export function talk(g, id) {
   n.talkDir = g.S.scene === n.scene ? (Math.abs(g.S.x - n.x) > Math.abs(g.S.y - n.y) ? (g.S.x < n.x ? 2 : 3) : (g.S.y < n.y ? 1 : 0)) : null;
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
-    say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', `🎁 ${n.name} t’offre : ${ITEMS[sc.gift].i || ''} ${ITEMS[sc.gift].n}`); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
+    say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
   if (id === 'chef' && manuCacheTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : au max d'amitié, le livre de la bibliothèque
   if (id === 'harry' && coopTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le poulailler
   if (id === 'harry' && harryTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // le coffre (lot 6)
@@ -88,7 +89,7 @@ export function talk(g, id) {
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)
   if (feteOn(g.S) && n.scene === 'ranch' && FETE.lines[id]) return feteTalk(g, id, n, r, say);
   if (id === 'franck' && n.scene === 'bar') { const first = !r.talked; if (first) { r.points += 20; r.talked = true; r.talks++; } return franckSaloonTalk(g, n, say, first ? null : FRANCK_JEU.salut); }   // 23/11 : à la table de jeu du saloon   // 22/11 : à la fête d'accueil, on fait connaissance
-  if (r.talked) { g.bus.emit('toast', `💬 Tu as déjà parlé à ${n.name} aujourd’hui. Reviens demain !`); return 'already'; }   // 19/11 : une discussion par jour (hors quête spéciale)
+  if (r.talked) { g.bus.emit('toast', fill(MSG.social.dejaParleAujourd, { name: n.name })); return 'already'; }   // 19/11 : une discussion par jour (hors quête spéciale)
   // une question de temps en temps (1 discussion sur 3), une seule fois chacune
   const q = !r.talked && r.talks % 3 === 2 && (n.questions || []).find(x => !r.asked.includes(x.id) && x.h <= hearts(r));
   const before = !q && introDone(g.S) && !feteDone(g.S) && FETE.avant && FETE.avant[id];   // 23/11 : avant la fête, chacun en parle

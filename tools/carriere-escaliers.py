@@ -1,9 +1,9 @@
 # Pose les 4 volées d'escalier (docs/sprites/carriere_escalier.jpg, fournie par l'utilisateur) sur l'image de la carrière du haut :
-# assets/carriere_haut-v3.png (image d'origine) -> assets/carriere_haut-v4.png (celle que le jeu affiche).
+# docs/sprites/carriere_haut-v3.png (image d'origine, hors du jeu) -> assets/carriere_haut-v4.png (celle que le jeu affiche).
 # Une volée par falaise traversée, sur 3 cases de large (x 36 à 38 de la grille 75 × 56, 1 case = 16 px du jeu). Échelle naturelle, volée rognée au centre.
 from PIL import Image
 S = Image.open('docs/sprites/carriere_escalier.jpg').convert('RGB')
-B = Image.open('assets/carriere_haut-v3.png').convert('RGB')
+B = Image.open('docs/sprites/carriere_haut-v3.png').convert('RGB')
 f = B.width / 1200
 T = 16 * f
 X0, X1 = 36 * T, 39 * T                         # 3 cases

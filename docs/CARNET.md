@@ -455,3 +455,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 ## 04/12 — Chantier qualité, lot Q1 (outils)
 - Plan des chantiers : `docs/CHANTIER-QUALITE.md` (Q1 outils → Q8 Action plus rapide).
 - `tools/lib/chrome.mjs` (lanceur commun, 3 essais) ; `tools/robot.mjs` passe dessus. `tools/audit-code.mjs` → `docs/AUDIT-AUTO.md`. `tools/perf.mjs` → `docs/PERF.md`. Rien de changé dans le jeu.
+- 04/12 : **chantier qualité Q2 à Q8** (voir `docs/CHANTIER-QUALITE.md`) : fuzz des sauvegardes (3 plantages de la nuit corrigés : étal, animaux ; journal), tests de l'heure partagée, robot joueur (`tools/joueur.mjs`, semaine du Maire finie vers le jour 10), test à deux sur le vrai serveur (`tools/duo.mjs`, **bug : objets d'un autre joueur pas ramassés** corrigé), arbres de la forêt pré-rendus (−42 % de script), images recompressées sans perte, nettoyage, Action plus rapide. ❓ WebP sans perte pour les décors (−40 %).
+- 04/12 : **décors en WebP sans perte** (règle de l'utilisateur) : tools/decors-webp.py, test de format, CLAUDE.md ; chargement 31 → 22,9 Mo.

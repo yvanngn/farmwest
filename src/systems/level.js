@@ -1,3 +1,4 @@
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Lot 8 : expérience (XP) et niveaux du joueur. Logique pure (pas de DOM) ; l'XP vit dans S.pxp.
 // Gains (demande de l'utilisateur) : 1 XP par petit objet cassé (arbre, caillou), fleur ou champignon cueilli ;
 // 5 XP par objet fabriqué ; plusieurs dizaines par quête résolue, plus pour une quête principale.
@@ -35,7 +36,7 @@ export function gainPxp(g, n, why) {
   for (let l = before + 1; l <= after; l++) {
     g.bus.emit('levelUp', { level: l, unlocks: unlocksAt(l) });
     g.bus.emit('sfx', 'levelup');
-    g.bus.emit('toast', `⭐ Niveau ${l} !` + (unlocksAt(l).length ? ' Débloqué : ' + unlocksAt(l).join(', ') : ''));
+    g.bus.emit('toast', fill(MSG.level.niveau, { l }) + (unlocksAt(l).length ? ' Débloqué : ' + unlocksAt(l).join(', ') : ''));
   }
   return after;
 }
@@ -55,7 +56,7 @@ export function questXpTick(g, QUESTS) {
     if (!seen[id] && q.steps.every(st => st.done(S))) { seen[id] = 1; total += q.xp ?? (q.main ? XP.questMain : XP.quest); why.push('quête « ' + q.n + ' » terminée'); }
   }
   // 25/11 : on dit d'où vient l'XP (avant, la barre montait « toute seule », par exemple en arrivant sur la place ou la nuit)
-  if (total) { g.bus.emit('toast', `⭐ +${total} XP : ${why.slice(0, 2).join(' · ')}${why.length > 2 ? '…' : ''}`); gainPxp(g, total, 'quest'); }
+  if (total) { g.bus.emit('toast', fill(MSG.level.xpQuetes, { total, raisons: why.slice(0, 2).join(' · ') + (why.length > 2 ? '…' : '') })); gainPxp(g, total, 'quest'); }
   return total;
 }
 // Partie déjà en cours avant le lot 8 : on marque les quêtes déjà faites sans rapporter d'XP d'un coup.

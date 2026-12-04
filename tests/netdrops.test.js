@@ -65,3 +65,11 @@ test('03/12 : un outil posé par un autre joueur ne se prend pas (avertissement)
   onNetDrop(g, { nid: 'moi:1', x: 5, y: 5, id: 'axe', n: 1, o: 'moi' }, sc); netDropsIn(g, sc).find(d => d.nid === 'moi:1').born = 0;
   assert.equal(netPickAt(g, 5, 5, id => asks.push(id)), 1); onClaimed(g, 'moi:1', true); assert.equal(g.S.tools.axe, 1);
 });
+
+// 04/12 (chantier qualité, test à deux) : bug trouvé par tools/duo.mjs — un joueur qui marchait sur un objet posé par un AUTRE joueur
+// ne le ramassait pas (la boucle ne réclamait au serveur que si l'on avait soi-même un objet sur la case).
+test('04/12 : la boucle du jeu réclame aussi les objets posés par les autres joueurs quand on marche dessus', async () => {
+  const { readFileSync } = await import('node:fs');
+  const m = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.match(m, /netDropsIn\(g, S\.scene \|\| 'farm'\)\.some\(d => d\.x === tx && d\.y === ty\)\) mp\.pick\(tx, ty\)/);
+});

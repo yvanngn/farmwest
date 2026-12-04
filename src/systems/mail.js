@@ -7,6 +7,7 @@ import { ZOO_MAIL } from './zoo.js';
 import { readLetter, golgo } from './golgolas.js';
 import { bigRock, readRockLetter } from './bigrock.js';
 import { week1Unread, readWeek1 } from './week1.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const SEED_GIFT = 20;   // 💡 graines de blé jointes au courrier
 export const SEED_MAIL = [
@@ -66,7 +67,7 @@ export function levelMails(g, lvl) {
   const m = M(g.S); let n = 0;
   for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL], ['luna', ALCHEMY_LEVEL], ['bottes', 11], ['zoo', 12]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
   for (const L of Object.keys(LEVEL_GIFTS)) if (lvl >= +L && !m['cadeau' + L]) { m['cadeau' + L] = true; n++; }   // 27/11 (soir)
-  if (n) g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !');
+  if (n) g.bus.emit('toast', MSG.mail.courrierAttendDans);
   return n;
 }
 export const tisaneMail = levelMails;   // (ancien nom)
@@ -80,16 +81,16 @@ export function openMailbox(g) {
     m.seedsRead = true;
     add(g, 'wheat_seed', SEED_GIFT);
     g.bus.emit('say', { name: 'Courrier', color: '#e6c34a', lines: [...SEED_MAIL, `📎 Pièce jointe : ${SEED_GIFT} graines de blé 🌱`, ...TUTO] });
-    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête principale : Le premier champ'); g.bus.emit('inv');
+    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale); g.bus.emit('inv');
     return 'seeds';
   }
   if (m.tisane && !m.tisaneRead) { m.tisaneRead = true; g.bus.emit('say', { name: 'Courrier', color: '#e6c34a', lines: TISANE_MAIL }); g.bus.emit('sfx', 'ui'); return 'tisane'; }
   if (m.rouky && !m.roukyRead) { m.roukyRead = true; g.bus.emit('say', { name: 'Lettre de Rouky', color: '#7aa6c8', lines: ROUKY_MAIL }); g.bus.emit('sfx', 'ui'); return 'rouky'; }
-  if (m.forge && !m.forgeRead && !(m.monstres && !m.monstresRead)) { m.forgeRead = true; g.bus.emit('say', { name: 'Lettre d’Igor', color: '#e0884a', lines: FORGE_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête principale : La forge d’Igor'); return 'forge'; }
-  if (m.monstres && !m.monstresRead) { m.monstresRead = true; g.bus.emit('say', { name: 'Lettre du shérif', color: '#d8b04a', lines: MONSTRES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête principale : Des monstres à la caverne'); return 'monstres'; }
-  if (m.zoo && !m.zooRead) { m.zooRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: ZOO_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '🦁 Le zoo est ouvert, au sud du musée !'); return 'zoo'; }   // niveau 12
-  if (m.bottes && !m.bottesRead) { m.bottesRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: BOTTES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '👢 Tu marches 5 % plus vite !'); return 'bottes'; }   // niveau 11
-  if (m.luna && !m.lunaRead) { m.lunaRead = true; g.bus.emit('say', { name: 'Lettre de Luna', color: '#c9a0ff', lines: LUNA_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle quête : L’alchimie de Luna'); return 'luna'; }   // niveau 9
+  if (m.forge && !m.forgeRead && !(m.monstres && !m.monstresRead)) { m.forgeRead = true; g.bus.emit('say', { name: 'Lettre d’Igor', color: '#e0884a', lines: FORGE_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale2); return 'forge'; }
+  if (m.monstres && !m.monstresRead) { m.monstresRead = true; g.bus.emit('say', { name: 'Lettre du shérif', color: '#d8b04a', lines: MONSTRES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale3); return 'monstres'; }
+  if (m.zoo && !m.zooRead) { m.zooRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: ZOO_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.zooEstOuvert); return 'zoo'; }   // niveau 12
+  if (m.bottes && !m.bottesRead) { m.bottesRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: BOTTES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.marchesPlusVite); return 'bottes'; }   // niveau 11
+  if (m.luna && !m.lunaRead) { m.lunaRead = true; g.bus.emit('say', { name: 'Lettre de Luna', color: '#c9a0ff', lines: LUNA_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQueteAlchimie); return 'luna'; }   // niveau 9
   for (const L of Object.keys(LEVEL_GIFTS)) if (m['cadeau' + L] && !m['cadeau' + L + 'Read']) { m['cadeau' + L + 'Read'] = true; const G = LEVEL_GIFTS[L];   // 27/11 (soir) : cadeau du niveau
     for (const [k, q] of Object.entries(G.items)) add(g, k, q);
     g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: [...G.lines, '📎 Pièce jointe : ' + Object.entries(G.items).map(([k, q]) => q + ' × ' + k).join(', ')] }); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return 'cadeau'; }   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu

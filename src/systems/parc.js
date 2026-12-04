@@ -2,6 +2,7 @@
 // stands (petit jeu d'adresse en 3 lancers, avec des lots) et labyrinthe de miroirs (un nouveau tracé à chaque visite).
 // Logique pure : l'affichage est dans ui/parcPanel.js (stands) et ui/parcShow.js (grande roue, maison hantée, labyrinthe).
 import { add, canAdd } from './inventory.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 // 💡 prix, effets et textes. show : ces attractions ont leur propre écran (ui/parcShow.js)
 export const RIDES = {
@@ -54,7 +55,7 @@ export function makeMaze(cols = 13, rows = 9, rng = Math.random) {
 
 function pay(g, price) {
   const S = g.S;
-  if (S.money < price) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `Il te faut ${price} $.`); return false; }
+  if (S.money < price) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.parc.faut, { price })); return false; }
   S.money -= price; g.bus.emit('sfx', 'coin'); return true;
 }
 export function parcAt(tile) { return RIDES[tile] ? 'ride' : GAMES[tile] ? 'game' : STALL[tile] ? 'stall' : MAZE[tile] ? 'maze' : null; }
@@ -71,9 +72,9 @@ export function ride(g, tile) {
 }
 export function buyStall(g, tile) {
   const S = g.S, st = STALL[tile];
-  if (!canAdd(S, st.item, 1)) { g.bus.emit('toast', 'Sac plein !'); return false; }
+  if (!canAdd(S, st.item, 1)) { g.bus.emit('toast', MSG.parc.sacPlein); return false; }
   if (!pay(g, st.price)) return false;
-  add(g, st.item, 1); g.bus.emit('toast', `🍭 ${st.n} ! Miam.`); return true;
+  add(g, st.item, 1); g.bus.emit('toast', fill(MSG.parc.miam, { st: st.n })); return true;
 }
 export function startMaze(g, tile) {
   const M = MAZE[tile];
@@ -82,7 +83,7 @@ export function startMaze(g, tile) {
   return true;
 }
 export function mazeWon(g) {
-  g.S.money += MAZE_PRIZE; g.bus.emit('sfx', 'coin'); g.bus.emit('toast', `🪞 Sortie trouvée ! +${MAZE_PRIZE} $`);
+  g.S.money += MAZE_PRIZE; g.bus.emit('sfx', 'coin'); g.bus.emit('toast', fill(MSG.parc.sortieTrouvee, { MAZE_PRIZE }));
 }
 // Stand : on paie, puis 3 essais (jauge de visée, voir ui/parcPanel.js) ; lot selon les réussites.
 export function startGame(g, tile) {

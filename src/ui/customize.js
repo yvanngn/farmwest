@@ -10,7 +10,6 @@ export const HERO_MODELS = { h: { '': 'Classique', v: 'Vagabond', r: 'Ranchero' 
 
 // 25/11 (demande de l'utilisateur) : Cloud Jimny pour l'homme, Cloudy Jimny pour la femme.
 export const DEFAULT_NAMES = ['Cloud Jimny', 'Cloudy Jimny'];
-export const defaultName = L => (L && L.body === 'f') ? 'Cloudy Jimny' : 'Cloud Jimny';
 export function createCustomizer({ getLook, getName, onStart, onContinue, onBack }) {
   const pctx = $('#preview').getContext('2d');
   let dir = 0, inGame = false;

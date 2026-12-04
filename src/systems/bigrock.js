@@ -13,6 +13,7 @@ import { VEINS } from '../data/nature.js';
 import { pickVein } from './nature.js';
 import { BIG_ROCK, DEDALE_LADDER } from '../world/scenes.js';
 import { stairTalk } from './stair.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const ROCK_HITS = 10000, ROCK_EVERY = 10, ROCK_STONES = 2;
 export const ROCK_ORE_P = 0.15;       // 💡 un minerai une fois sur 7 environ, à chaque volée de cailloux
@@ -27,8 +28,8 @@ export function mergeRockHits(S, n) { const st = R(S), v = Math.min(ROCK_HITS, M
 
 export function hitBigRock(g, enter) {
   const S = g.S, st = R(S);
-  if (rockDone(S)) { if (ROCK_HOLE && enter) enter(ROCK_HOLE.scene, ROCK_HOLE.spawn); else g.bus.emit('toast', '🕳️ Un trou noir et profond… Il faudra une échelle, ou revenir plus tard.'); return 'hole'; }
-  if (!hasTool(S, 'pick') || S.sel !== 'pick') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⛏️ Un rocher immense… Il faudrait une pioche en main, et beaucoup de patience.'); return 'nopick'; }
+  if (rockDone(S)) { if (ROCK_HOLE && enter) enter(ROCK_HOLE.scene, ROCK_HOLE.spawn); else g.bus.emit('toast', MSG.bigrock.trouNoirProfond); return 'hole'; }
+  if (!hasTool(S, 'pick') || S.sel !== 'pick') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.bigrock.rocherImmenseFaudrait); return 'nopick'; }
   if (!hitReady(g)) return 'wait';
   const tier = toolTier(S, 'pick');
   if (!useEnergy(g, energyCost(tier))) return 'tired';
@@ -42,7 +43,7 @@ export function hitBigRock(g, enter) {
     if (g.rnd() < ROCK_ORE_P) { const v = VEINS[pickVein(g.rnd())]; scatter(g, v.ore, 1, cx, cy); txt += ' +1 ' + v.n.replace('Filon', 'minerai'); }
     g.bus.emit('pop', { t: txt, x: cx, y: cy });
   }
-  if (rockDone(S)) { gainPxp(g, XP.quest, 'bigrock'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '💥 L’énorme rocher s’effondre ! Un trou s’ouvre dans le sol…'); }
+  if (rockDone(S)) { gainPxp(g, XP.quest, 'bigrock'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.bigrock.enormeRocherEffondre); }
   return 'hit';
 }
 
@@ -51,7 +52,7 @@ export function rockLetterTick(g) {
   const S = g.S, st = R(S);
   if (st.letter || level(S) < ROCK_LETTER_LEVEL) return false;
   st.letter = true;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.bigrock.courrierAttendDans);
   return true;
 }
 export const ROCK_LETTER = [
@@ -62,7 +63,7 @@ export function readRockLetter(g) {
   const S = g.S, st = R(S);
   if (!st.letter) return 'empty';
   g.bus.emit('say', { name: 'Lettre de Simplet', color: '#c8a878', lines: ROCK_LETTER });
-  if (!st.read) { st.read = true; g.bus.emit('toast', '📜 Nouvelle quête : Le rocher du centre'); }
+  if (!st.read) { st.read = true; g.bus.emit('toast', MSG.bigrock.nouvelleQueteRocher); }
   return 'rockLetter';
 }
 // Parler au mineur : la première fois, il se présente.

@@ -5,6 +5,7 @@ import { LAYOUTS } from '../world/scenes.js';
 import { add, has } from './inventory.js';
 
 import { FURN } from '../data/furniture_data.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export { FURN };
 export const HOMES = new Set(['house', 'maison', 'maison_etage', 'maison_cave']);
 const F = S => (S.furni ||= {});
@@ -28,8 +29,8 @@ export function canPlaceF(S, sc, G, id) {
 }
 export function startPlace(g, id) {
   const S = g.S; if (!FURN[id] || !has(S, id)) return false;
-  if (!HOMES.has(S.scene)) { g.bus.emit('toast', '🪑 Les meubles se posent dans ta maison.'); return false; }
-  S.placingF = { id, r: 0 }; g.bus.emit('toast', '🪑 Mets-toi face à l’endroit voulu puis ✋. ↻ pour tourner, ✕ pour annuler.'); return true;
+  if (!HOMES.has(S.scene)) { g.bus.emit('toast', MSG.furniture.lesMeublesPosent); return false; }
+  S.placingF = { id, r: 0 }; g.bus.emit('toast', MSG.furniture.metsToiFace); return true;
 }
 export const rotatePlace = S => { if (S.placingF) S.placingF.r = (S.placingF.r + 1) % 4; };
 export const cancelPlace = S => { S.placingF = null; };
@@ -37,13 +38,13 @@ export function placeF(g, tx, ty) {
   const S = g.S, P = S.placingF, sc = S.scene; if (!P) return null;
   if (!has(S, P.id)) { S.placingF = null; return null; }
   const G = ghostAt(S, tx, ty, P.id, P.r);
-  if (!canPlaceF(S, sc, G, P.id)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🚫 Pas ici : il faut de la place libre sur le plancher.'); return 'blocked'; }
+  if (!canPlaceF(S, sc, G, P.id)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.furniture.pasIciFaut); return 'blocked'; }
   (F(S)[sc] ||= []).push({ id: P.id, x: G.x, y: G.y, r: P.r }); add(g, P.id, -1); g.bus.emit('sfx', 'craft');
   if (!has(S, P.id)) S.placingF = null;
   return 'placed';
 }
 export function pickF(g, tx, ty) {
   const S = g.S, sc = S.scene, p = furniAt(S, sc, tx, ty); if (!p) return false;
-  F(S)[sc] = furniIn(S, sc).filter(o => o !== p); add(g, p.id, 1); g.bus.emit('sfx', 'pick'); g.bus.emit('toast', `${FURN[p.id].i} ${FURN[p.id].n} : retour dans le sac.`);
+  F(S)[sc] = furniIn(S, sc).filter(o => o !== p); add(g, p.id, 1); g.bus.emit('sfx', 'pick'); g.bus.emit('toast', fill(MSG.furniture.retourDansSac, { id: FURN[p.id].i, id2: FURN[p.id].n }));
   return true;
 }

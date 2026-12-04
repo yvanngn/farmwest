@@ -78,3 +78,7 @@ p = os.path.join(ROOT, 'src/render/sheets.js'); js = open(p).read()
 js = re.sub(r"\n  (" + '|'.join(d['name'] for d in PL) + r"): \{[^\n]*", '', js)
 head, tail = js.rsplit('};', 1); head = head.rstrip().rstrip(',')
 open(p, 'w').write(head + ',\n' + ',\n'.join(lines) + '\n};' + tail)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

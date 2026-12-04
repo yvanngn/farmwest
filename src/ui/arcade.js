@@ -9,6 +9,7 @@ import { MATCH_T, SUDDEN_T, DUEL_KOS, human2 } from '../systems/brawl.js';
 const T = 16;
 // 25/11 : petits sprites des habitants pour reconnaître les joueurs (bleus : toi, Luna, Franck ; rouges : Jojo, Igor, Hailey)
 import { LUNA, FRANCK, JOJO, IGOR, HAILEY } from '../data/npcs.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 const CREW = [[null, LUNA, FRANCK], [JOJO, IGOR, HAILEY]];
 const dirOf = b => Math.abs(b.ax || 0) > Math.abs(b.ay || 0) ? ((b.ax || 0) < 0 ? 2 : 3) : ((b.ay || 0) < 0 ? 1 : 0);
 export function createArcade(g) {
@@ -83,7 +84,7 @@ export function createArcade(g) {
     if (p.act === 'cancel') { delete lobby[p.id]; return; }
     if (p.act === 'invite' && p.to === (g.uid || 'moi') && !G && !waiting) {   // 27/11 (soir) : défi au Farm Ball lancé depuis les émojis
       g.bus.emit('say', { name: '🕹️ Farm Ball', color: '#ffd24a', lines: [`${String(p.name || 'Un joueur').slice(0, 14)} te défie en duel au Farm Ball ! (${ARCADE_PRICE} $)`], choices: ['⚔️ Accepter', 'Non merci'], onChoose: i => { if (i === 0) { pickMode = 'duel'; api.open('multi'); } else send({ act: 'decline', to: p.id }); } }); return; }
-    if (p.act === 'decline' && p.to === (g.uid || 'moi')) { g.bus.emit('toast', '🕹️ Défi refusé.'); return; }
+    if (p.act === 'decline' && p.to === (g.uid || 'moi')) { g.bus.emit('toast', MSG.arcade.defiRefuse); return; }
     if (p.to !== (g.uid || 'moi')) return;
     if (p.act === 'join' && waiting && !peer) { startHost(p.id, p.name, p.look, p.ch); return; }
     if (p.act === 'start' && mode === 'guest' && peer === p.id && !G) { startGuest(p.map, p.duel, p.chars); return; }
@@ -91,8 +92,8 @@ export function createArcade(g) {
     if (p.act === 'fire' && mode === 'host' && p.id === peer && G && !G.over && !G.pause) { heard = now; const b = human2(G); if (!b) return;   // tir ou frappe du 2e joueur, dans la direction visée
       const ax = Number.isFinite(+p.ax) ? +p.ax : (b.ax || 0), ay = Number.isFinite(+p.ay) ? +p.ay : (b.ay || 1); p.big ? shoot(G, b, ax, ay, true) : attack(G, b, ax, ay); return; }
     if (p.act === 'st' && mode === 'guest' && p.id === peer && G) { heard = now; applySnapshot(G, p.s); return; }
-    if (p.act === 'bye' && p.id === peer) { if (mode === 'host' && G) { if (human2(G)) human2(G).human2 = false; g.bus.emit('toast', `🕹️ ${peerName || 'L’autre joueur'} est parti : un bot prend sa place.`); peer = null; mode = 'solo'; }
-      else if (mode === 'guest') { g.bus.emit('toast', '🕹️ La partie a été interrompue.'); close(true); } }
+    if (p.act === 'bye' && p.id === peer) { if (mode === 'host' && G) { if (human2(G)) human2(G).human2 = false; g.bus.emit('toast', fill(MSG.arcade.estPartiBot, { peerName: peerName || 'L’autre joueur' })); peer = null; mode = 'solo'; }
+      else if (mode === 'guest') { g.bus.emit('toast', MSG.arcade.partieEteInterrompue); close(true); } }
   });
   function joinHost(id) { if (g.S.money < ARCADE_PRICE) { close(); return; } send({ act: 'cancel' }); waiting = null; mode = 'guest'; peer = id; peerName = (lobby[id] || {}).name || ''; peerLook = g.others && g.others[id] && g.others[id].look; heard = performance.now(); send({ act: 'join', to: id, name: g.S.name, look: g.S.look, ch: myCh }); $('#arcMsg').textContent = '🤝 Connexion…'; }
   function startHost(id, name, look, ch) {
@@ -100,9 +101,9 @@ export function createArcade(g) {
     waiting = null; send({ act: 'cancel' }); mode = 'host'; peer = id; peerName = name || ''; peerLook = look || (g.others && g.others[id] && g.others[id].look); heard = performance.now(); gin = { mx: 0, my: 0, atk: 0, sup: 0 };
     const map = MAP_IDS[Math.floor(Math.random() * MAP_IDS.length)], duel = pickMode === 'duel', chars = duel ? [myCh, CHARS[ch] ? ch : 'toi'] : [myCh, null, null, CHARS[ch] ? ch : 'toi'];
     G = newMatch(map, Math.random, { duo: true, duel, chars }); $('#arcMap').textContent = '🗺️ ' + MAPS[map].n;
-    send({ act: 'start', to: id, map, duel, chars: G.bs.map(b => b.ch) }); g.bus.emit('toast', `🕹️ Farm Ball contre ${peerName || 'un joueur'} ! (−${ARCADE_PRICE} $)`); begin();
+    send({ act: 'start', to: id, map, duel, chars: G.bs.map(b => b.ch) }); g.bus.emit('toast', fill(MSG.arcade.farmBallContre, { peerName: peerName || 'un joueur', ARCADE_PRICE })); begin();
   }
-  function startGuest(map, duel, chars) { if (!payArcade(g)) { send({ act: 'bye', to: peer }); close(true); return; } G = newMatch(map, () => .5, { duo: true, duel: !!duel, chars }); $('#arcMap').textContent = '🗺️ ' + MAPS[map].n; heard = performance.now(); g.bus.emit('toast', `🕹️ Farm Ball contre ${peerName || 'un joueur'} ! (−${ARCADE_PRICE} $)`); begin(); }
+  function startGuest(map, duel, chars) { if (!payArcade(g)) { send({ act: 'bye', to: peer }); close(true); return; } G = newMatch(map, () => .5, { duo: true, duel: !!duel, chars }); $('#arcMap').textContent = '🗺️ ' + MAPS[map].n; heard = performance.now(); g.bus.emit('toast', fill(MSG.arcade.farmBallContre2, { peerName: peerName || 'un joueur', ARCADE_PRICE })); begin(); }
   function begin() { ov.classList.add('on'); g.arcade = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
   function draw() {
     const F = flip(), X = x => (F ? FW - x : x) * T, Y = y => (F ? FH - y : y) * T, CX = x => (F ? FW - 1 - x : x) * T, CY = y => (F ? FH - 1 - y : y) * T, mt = myTeam();
@@ -161,12 +162,12 @@ export function createArcade(g) {
       const mine = kx || ky ? { mx: kx, my: ky } : inp;
       if (mode === 'guest') {   // le 2e joueur n'avance pas le match : il envoie ses gestes (retournés : son « haut » est le bas du terrain)
         if (t - netT > 100) { netT = t; send({ act: 'in', to: peer, mx: -(mine.mx || 0), my: -(mine.my || 0) }); }
-        if (t - heard > 8000) { g.bus.emit('toast', '🕹️ Plus de nouvelles de l’autre joueur : partie interrompue.'); close(true); return; }
+        if (t - heard > 8000) { g.bus.emit('toast', MSG.arcade.plusNouvellesAutre); close(true); return; }
       } else {
         step(G, dt, mine, gin);
         if (mode === 'host') {
           if (t - netT > 100) { netT = t; send({ act: 'st', to: peer, s: snapshot(G) }); }
-          if (t - heard > 8000 && human2(G)) { human2(G).human2 = false; g.bus.emit('toast', `🕹️ ${peerName || 'L’autre joueur'} ne répond plus : un bot prend sa place.`); }
+          if (t - heard > 8000 && human2(G)) { human2(G).human2 = false; g.bus.emit('toast', fill(MSG.arcade.repondPlusBot, { peerName: peerName || 'L’autre joueur' })); }
         }
       }
       if (G && G.over) { if (mode === 'host' && peer) send({ act: 'st', to: peer, s: snapshot(G) }); arcadeEnd(g, G); setTimeout(() => { if (G && G.over) close(true); }, 2500); }
@@ -181,7 +182,7 @@ export function createArcade(g) {
     if (G || waiting || (mode === 'guest' && peer)) raf = requestAnimationFrame(loop);
   }
   let pickMode = 'match', myCh = 'toi';
-  const challenge = peerId => { if (G || waiting) return; send({ act: 'invite', to: peerId, name: g.S.name }); pickMode = 'duel'; api.open('multi'); g.bus.emit('toast', '🕹️ Défi envoyé : choisis ton personnage, ton adversaire arrive…'); };
+  const challenge = peerId => { if (G || waiting) return; send({ act: 'invite', to: peerId, name: g.S.name }); pickMode = 'duel'; api.open('multi'); g.bus.emit('toast', MSG.arcade.defiEnvoyeChoisis); };
   function launch(kind) {
       if (kind === 'multi') {
         mode = 'solo'; peer = null; G = null; waiting = { since: performance.now() }; netT = 0;
@@ -201,7 +202,7 @@ export function createArcade(g) {
     // 26/11 : open('solo') joue tout de suite ; open('multi') attend n'importe quel autre joueur de la partie.
     // 27/11 (lot 11) : d'abord le choix du mode (match ou duel) et du personnage, puis la partie (ou l'attente d'un joueur).
     open(kind = 'solo') {
-      if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🕹️ Une partie coûte ${ARCADE_PRICE} $.`); return; }
+      if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.arcade.unePartieCoute, { ARCADE_PRICE })); return; }
       const P = $('#arcPick'), list = $('#apList');
       // 27/11 (nuit, demande de l'utilisateur) : on choisit, on voit sa fiche (caractéristiques), puis « Jouer »
       const T = ARC_PICK, ids = knownChars(g.S); if (!ids.includes(myCh)) myCh = ids[0];

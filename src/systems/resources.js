@@ -9,6 +9,7 @@ import { add, scatter } from './inventory.js';
 import { useEnergy } from './player.js';
 import { gainXp, toolTier, hasTool, lacks } from './skills.js';
 import { gainPxp, XP } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const TOOL_FOR = { stump: 'axe', tree: 'axe', rock: 'pick', rock_big: 'pick', boulder: 'pick' };
 export const isStone = t => t === 'rock' || t === 'rock_big' || t === 'boulder';
@@ -19,7 +20,7 @@ export const isGrown = o => o.t !== 'tree' || (o.g ?? TREE_GROW_DAYS) >= TREE_GR
 export function hitObject(g, x, y) {
   const S = g.S, k = key(x, y), o = S.objs[k];
   if (!o) return false;
-  if (o.t === 'bigtree') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Ce vieil arbre est bien trop grand pour être abattu. Il veille sur la ferme depuis toujours.'); return false; }
+  if (o.t === 'bigtree') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.resources.vieilArbreEst); return false; }
   const tool = TOOL_FOR[o.t];
   if (S.sel !== tool) {
     g.bus.emit('sfx', 'denied');
@@ -29,7 +30,7 @@ export function hitObject(g, x, y) {
   }
   if (!isGrown(o)) {
     const left = TREE_GROW_DAYS - (o.g || 0);
-    g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `Ce jeune ${TREE_KINDS[treeKind(o, x, y)].n.toLowerCase()} pousse encore (${left} j) 🌱`); return false;
+    g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.resources.jeunePousseEncore, { y: TREE_KINDS[treeKind(o, x, y)].n.toLowerCase(), left })); return false;
   }
   const tier = 1, weak = lacks(S, NEED[o.t]);
   if (weak) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', weak); return false; }   // 20/11 : la compétence, plus le palier

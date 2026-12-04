@@ -11,6 +11,7 @@ import { isUnlocked } from './market.js';
 import { add, has, slots, canAdd, stackSize, STACKS } from './inventory.js';
 import { CFG } from '../config.js';
 import { gainPxp, XP, recipeOpen } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const BAG_STEP = 6;
 export const bagCost = S => 600 * ((slots(S) - CFG.INV_SLOTS) / BAG_STEP + 1);
@@ -18,7 +19,7 @@ export function buyBag(g) {
   const S = g.S, c = bagCost(S);
   if (slots(S) >= CFG.INV_MAX || S.money < c) { g.bus.emit('sfx', 'denied'); return false; }
   S.money -= c; S.invSlots = slots(S) + BAG_STEP;
-  g.bus.emit('sfx', 'buy'); g.bus.emit('toast', `Sac agrandi : ${S.invSlots} places 🎒`); g.bus.emit('inv');
+  g.bus.emit('sfx', 'buy'); g.bus.emit('toast', fill(MSG.economy.sacAgrandiPlaces, { invSlots: S.invSlots })); g.bus.emit('inv');
   return true;
 }
 
@@ -29,7 +30,7 @@ export function buyStack(g) {
   const S = g.S, c = stackCost(S);
   if (c == null || S.money < c) { g.bus.emit('sfx', 'denied'); return false; }
   S.money -= c; S.stackLvl = (S.stackLvl || 0) + 1;
-  g.bus.emit('sfx', 'buy'); g.bus.emit('toast', `Piles de ${stackSize(S)} objets 📦`); g.bus.emit('inv');
+  g.bus.emit('sfx', 'buy'); g.bus.emit('toast', fill(MSG.economy.pilesObjets, { stackSize: stackSize(S) })); g.bus.emit('inv');
   return true;
 }
 export { STACKS };
@@ -52,7 +53,7 @@ export function sellItems(g, picks, where) {
     S.inv[id] -= n; if (S.inv[id] <= 0) { delete S.inv[id]; if (S.sel === id) S.sel = 'hand'; }
     sold.push({ id, n, v }); noteSold(S, id, n, v);   // 01/12 : collection
   }
-  if (!sold.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Rien de choisi à vendre'); return 0; }
+  if (!sold.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.economy.rienChoisiVendre); return 0; }
   S.money += gain;
   S.saleLog = [...sold.map(x => ({ ...x, day: S.day, season: S.season, year: S.year })), ...(S.saleLog || [])].slice(0, 30);
   g.bus.emit('inv'); g.bus.emit('sfx', 'coin');
@@ -78,8 +79,8 @@ export function sellAll(g) {
 export function buy(g, id, n = 1) {
   const it = ITEMS[id];
   if (!it || !it.buy || !isUnlocked(g.S, id) || g.S.money < it.buy * n) return false;
-  if (it.season != null && it.season !== (g.S.season || 0)) { g.bus.emit('toast', '🌱 Ce n’est pas la saison de ces graines.'); return false; }   // 27/11 : légumes de saison
-  if (!canAddItem(g.S, id, n)) { g.bus.emit('toast', 'Sac plein 🎒'); g.bus.emit('sfx', 'denied'); return false; }
+  if (it.season != null && it.season !== (g.S.season || 0)) { g.bus.emit('toast', MSG.economy.estPasSaison); return false; }   // 27/11 : légumes de saison
+  if (!canAddItem(g.S, id, n)) { g.bus.emit('toast', MSG.economy.sacPlein); g.bus.emit('sfx', 'denied'); return false; }
   g.S.money -= it.buy * n;
   g.bus.emit('sfx', 'buy');
   add(g, id, n);
@@ -103,7 +104,7 @@ export function build(g, id) {
   const b = BUILDINGS[id];
   S.money -= b.cost.money; add(g, 'wood', -b.cost.wood); add(g, 'stone', -b.cost.stone);
   S.toPlace = id;   // 27/11 (lot 7) : on choisit ensuite sa place sur la ferme (placement.js)
-  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', `${b.i} Harry prépare ${b.un}. Va sur ta ferme et regarde l'endroit voulu (la porte devant toi), puis appuie sur ✋.`);
+  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', fill(MSG.economy.harryPrepareSur, { b: b.i, un: b.un }));
   return true;
 }
 export const homeCount = (S, home) => S.animals.filter(a => ANIMALS[a.type] && ANIMALS[a.type].home === home).length;

@@ -15,7 +15,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 
 /** Petit serveur de fichiers du jeu (play.html par défaut). Compte les octets servis (mesure réseau). */
 export function serveGame(root = ROOT) {
-  const stats = { bytes: 0, files: 0 };
+  const stats = { bytes: 0, files: 0, reset() { this.bytes = 0; this.files = 0; } };
   const srv = createServer(async (q, r) => {
     const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
     try { const b = await readFile(join(root, p === '/' ? 'play.html' : p)); stats.bytes += b.length; stats.files++; r.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); r.end(b); }
@@ -31,7 +31,9 @@ export function findChrome() {
 async function launchOnce(bin, timeoutMs) {
   const prof = mkdtempSync(join(tmpdir(), 'farmwest-chrome-'));
   const ch = spawn(bin, ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-    '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--remote-debugging-port=0', '--user-data-dir=' + prof, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--mute-audio', '--autoplay-policy=no-user-gesture-required',
+    '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',   // (le jeu tourne à pleine vitesse même hors de vue)
+    '--remote-debugging-port=0', '--user-data-dir=' + prof, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const cleanup = () => { try { ch.kill('SIGKILL'); } catch { /* déjà fermé */ } try { rmSync(prof, { recursive: true, force: true }); } catch { /* rien */ } };
   try {
     const wsUrl = await new Promise((ok, ko) => {
@@ -85,11 +87,14 @@ export async function phone(tab, { w = 860, h = 400, dpr = 1, cpu = 1 } = {}) {
 }
 
 /** Nouvelle partie solo en mode test (joueur « Yvan »), intro passée. Renvoie la liste des zones, ou null. */
-export async function newSoloGame(tab, port, { name = 'Yvan' } = {}) {
+export async function newSoloGame(tab, port, { name = 'Yvan', stats = null } = {}) {
   await tab.send('Runtime.enable');
   await tab.send('Page.enable');
   await tab.send('Page.navigate', { url: `http://127.0.0.1:${port}/play.html?debug` }); await sleep(3500);
-  await tab.ev(`localStorage.clear()`); await tab.send('Page.reload'); await sleep(2500);
+  await tab.ev(`localStorage.clear()`); await tab.send('Network.enable').catch(() => {}); await tab.send('Network.setCacheDisabled', { cacheDisabled: true }).catch(() => {});
+  if (stats) stats.reset();   // on ne compte que le vrai chargement (après la remise à zéro), sans cache : un premier lancement sur un téléphone
+  await tab.send('Page.reload'); await sleep(2500);
+  await tab.send('Network.setCacheDisabled', { cacheDisabled: false }).catch(() => {});
   await tab.ev(`(()=>{const e=document.querySelector('#ovTitle');if(!e)return;e.click();e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));e.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))})()`); await sleep(1400);
   await tab.ev(`[...document.querySelectorAll('#titleMenu button')].find(b=>/nouvelle|commencer/i.test(b.textContent))?.click()`); await sleep(800);
   await tab.ev(`[...document.querySelectorAll('button')].find(b=>/solo/i.test(b.textContent))?.click()`); await sleep(800);

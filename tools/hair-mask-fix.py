@@ -38,3 +38,7 @@ for name in re.findall(r"\n  (hero_[hf]v?_\w+): \{", s):
         o = io.BytesIO(); mk.save(o, 'PNG'); s = s.replace(d['mask'], 'data:image/png;base64,' + base64.b64encode(o.getvalue()).decode())
 if '--check' in sys.argv: sys.exit(1 if bad else 0)
 open(F, 'w').write(s)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

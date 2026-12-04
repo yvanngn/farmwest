@@ -10,6 +10,7 @@ import { energyCost, hitReady, WOOD_GAIN } from '../data/tools.js';
 import { gainPxp, XP } from './level.js';
 import { MOBS } from '../data/wild.js';
 import { startBattle, JOIN_R } from './battle.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const DTREES = 40, DTREES_DAY = 8, OAK_P = 0.3;        // 💡 arbres au plus, repousse par jour, part de chênes
 export const TREE_HITS = { tree: 8, oak: 14 };                  // le chêne est plus robuste 💡
@@ -39,14 +40,14 @@ export function ensureTrees(g) {
 export function chopDedale(g, x, y) {
   const S = g.S, o = dedaleTree(S, x, y); if (!o) return false;
   if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', hasTool(S, 'axe') ? 'Il faut la hache 🪓' : 'Il me faudrait une hache.'); return false; }
-  if (o.t === 'oak') { const w = lacks(S, OAK_NEED); if (w) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🌳 Un chêne, dur comme la pierre… ' + w); return false; } }
+  if (o.t === 'oak') { const w = lacks(S, OAK_NEED); if (w) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.dedale.cheneDurComme + w); return false; } }
   if (!hitReady(g)) return 'wait';
   const tier = toolTier(S, 'axe'); if (!useEnergy(g, energyCost(tier))) return false;
   o.hp -= tier; o.shake = 0.25; g.bus.emit('swing', 'axe'); gainXp(g, 'wood', WOOD_GAIN.hit);
   g.bus.emit('objHit', { x, y, t: 'tree', broken: o.hp <= 0 });
   if (o.hp > 0) { g.bus.emit('sfx', 'chop'); return true; }
   delete S.dedale.trees[key(x, y)]; gainPxp(g, XP.small, 'tree'); gainXp(g, 'wood', WOOD_GAIN.tree); g.bus.emit('sfx', 'break');
-  if (o.t === 'oak') { const n = 2 + (g.rnd() * 2 | 0); scatter(g, 'oak_wood', n, x, y); scatter(g, 'wood', 1, x, y); g.bus.emit('pop', { t: `+${n} chêne +1🪵`, x, y }); }
+  if (o.t === 'oak') { const n = 2 + (g.rnd() * 2 | 0); scatter(g, 'oak_wood', n, x, y); scatter(g, 'wood', 1, x, y); g.bus.emit('pop', { t: fill(MSG.dedale.chene, { valeur: n }), x, y }); }
   else { const n = 3 + (g.rnd() * 3 | 0); scatter(g, 'wood', n, x, y); g.bus.emit('pop', { t: '+' + n + '🪵', x, y }); }
   return true;
 }

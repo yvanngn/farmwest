@@ -2,11 +2,12 @@
 // 22/11 (demande de l'utilisateur) : en arrivant près de l'étal, la scène se bloque (le héros ne bouge plus) et l'on voit
 // Suzie faire une vente en commentant ce qu'elle fait : elle pose ses confitures, Hailey arrive, en achète un pot et repart.
 // Puis Suzie nous voit, se tourne vers nous et nous montre comment faire : l'étal (objets à gauche, étalages à droite),
-// le prix, la décharge (on y vend tout, mais à moitié prix) et le coursier de nuit qui apporte l'argent des ventes.
+// le prix et le coursier de nuit qui apporte l'argent des ventes.
 // Elle donne un bois pour essayer et l'étal s'ouvre.
 import { SUZIE, HAILEY } from '../data/npcs.js';
 import { STAND_POS } from '../world/scenes.js';
 import { add } from './inventory.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const SUZIE_STAND = { x: STAND_POS.x + 2.6, y: STAND_POS.y + 1.3 };
 export const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT = { x: STAND_POS.x + 1, y: STAND_POS.y + 2.2 }, BUYER_TO = { x: STAND_POS.x + 12, y: STAND_POS.y + 2.6 };
 export const BUYER_SPEED = 2.4;   // cases par seconde
@@ -86,7 +87,7 @@ export function endEtalScene(g, open = true) {
   const S = g.S, q = ((S.quests ||= {}).etal ||= {});
   if (!q.met) { q.met = true; q.day = dayNo(S); add(g, 'wood', 1); }
   g.etalScene = null; g.cutscene = false;
-  g.bus.emit('toast', '🪵 Suzie t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.');
+  g.bus.emit('toast', MSG.etal.suzieDonneMorceau);
   if (open) g.bus.emit('open', 'stand');
   return true;
 }

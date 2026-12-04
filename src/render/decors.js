@@ -1,5 +1,5 @@
 // Lot 32 (21/11) : décors dessinés d'après les planches fournies par l'utilisateur (docs/sprites/decors/*.jpg →
-// assets/decors/*.png, outil tools/decors-from-planches.py). Qualité d'origine : l'image est réduite une seule fois à la
+// assets/decors/*.webp, outil tools/decors-from-planches.py puis tools/decors-webp.py). Qualité d'origine : l'image est réduite une seule fois à la
 // taille d'affichage réelle (pixels de l'écran), puis gardée en cache. Tant qu'une image n'est pas chargée, l'ancien
 // dessin par code sert de secours.
 export const DECORS = ['haie_baies', 'haie_mures', 'coffre', 'chaudron', 'feu_camp', 'tente', 'boite_lettres', 'etal_stand', 'calendrier', 'tas_terre', 'trou', 'souche',   // 04/12 : objets de la ferme et de la place (Gemini)
@@ -24,11 +24,11 @@ export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud 
 export const VEIN_DECOR = { copper: 'filon_cuivre', tin: 'filon_etain', silver: 'filon_argent', iron: 'filon_fer', gold: 'filon_or', cobalt: 'filon_cobalt', zinc: 'filon_zinc', nickel: 'filon_nickel' };
 const IM = {}, CACHE = new Map();
 let ready = 0;
-const DECOR_REV = 25;   // 01/12 (étal du panneau, rev 11) : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
+const DECOR_REV = 26;   // 04/12 : passage en WebP sans perte   // 01/12 (étal du panneau, rev 11) : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
+// 04/12 (règle de l'utilisateur) : décors en WebP sans perte (tools/decors-webp.py)
 export function preloadDecors(base = 'assets/decors/') {
-  return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.png?r=' + DECOR_REV; IM[n] = i; })));
+  return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.webp?r=' + DECOR_REV; IM[n] = i; })));
 }
-export const decorsReady = () => ready === DECORS.length;
 export const decor = n => { const i = IM[n]; return i && i.complete && i.naturalWidth ? i : null; };
 // Image réduite à w × h pixels d'écran (réduction en plusieurs passes, nette).
 function scaled(n, w, h) {

@@ -5,6 +5,7 @@ import { isPond } from '../world/map.js';
 import { LAYOUTS } from '../world/scenes.js';
 import { add, canAdd } from './inventory.js';
 import { useEnergy } from './player.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const BITE_WINDOW = 900;          // ms pour ferrer après le « ! »
 export const WAIT = [1800, 6000];        // attente avant la touche
@@ -32,7 +33,7 @@ export function pickFish(S, zone, r) {
 // Lancer : la ligne part vers l'eau visée ; un poisson est choisi selon le lieu, la saison et l'heure.
 export function cast(g, x, y) {
   const S = g.S, zone = zoneAt(S, x, y);
-  if (!zone) { g.bus.emit('toast', '🎣 Vise l’eau pour lancer ta ligne.'); return false; }
+  if (!zone) { g.bus.emit('toast', MSG.fishing.viseEauPour); return false; }
   if (!useEnergy(g, 2)) return false;
   const fish = pickFish(S, zone, g.rnd());
   g.fishing = { phase: 'wait', x, y, zone, fish, t0: g.now(), bite: g.now() + (WAIT[0] + g.rnd() * (WAIT[1] - WAIT[0])) * (basicRod(S) ? BASIC_ROD.wait : 1) };
@@ -65,11 +66,11 @@ export function fishTick(g, dt) {
   const F = g.fishing; if (!F) return null;
   const now = g.now();
   if (F.phase === 'wait' && now >= F.bite) { F.phase = 'bite'; F.biteAt = now; g.bus.emit('sfx', 'denied'); return 'bite'; }
-  if (F.phase === 'bite' && now - F.biteAt > BITE_WINDOW) { g.fishing = null; g.bus.emit('toast', 'Raté ! Le poisson s’est décroché. Touche vite quand le « ! » apparaît.'); return 'miss'; }
+  if (F.phase === 'bite' && now - F.biteAt > BITE_WINDOW) { g.fishing = null; g.bus.emit('toast', MSG.fishing.ratePoissonEst); return 'miss'; }
   if (F.phase === 'fight') {
     const res = stepFight(F.fight, dt, !!g.fishHold, g.rnd);
     if (res === 'win') return land(g);
-    if (res === 'lose') { g.fishing = null; g.bus.emit('fishEnd', false); g.bus.emit('toast', `Le poisson s’est échappé…`); return 'lose'; }
+    if (res === 'lose') { g.fishing = null; g.bus.emit('fishEnd', false); g.bus.emit('toast', MSG.fishing.poissonEstEchappe); return 'lose'; }
   }
   return F.phase;
 }
@@ -79,11 +80,11 @@ export function land(g) {
   const S = g.S, F = g.fishing, f = F.fish;
   g.fishing = null; g.bus.emit('fishEnd', true);
   const size = Math.round(f.size[0] + g.rnd() * (f.size[1] - f.size[0]));
-  if (canAdd(S, f.id, 1)) add(g, f.id, 1); else g.bus.emit('toast', 'Sac plein : tu relâches le poisson.');
+  if (canAdd(S, f.id, 1)) add(g, f.id, 1); else g.bus.emit('toast', MSG.fishing.sacPleinRelaches);
   const when = { day: S.day, season: S.season, year: S.year, minute: S.minute, zone: F.zone };
   const e = (S.fishLog ||= {})[f.id] ||= { n: 0, best: 0, first: when };
   e.n++; e.last = when; const record = size > e.best; e.best = Math.max(e.best, size);
   g.bus.emit('sfx', 'levelup');
-  g.bus.emit('toast', `🎣 ${f.n} ! ${size} cm${record && e.n > 1 ? ' — nouveau record !' : ''}`);
+  g.bus.emit('toast', fill(MSG.fishing.prise, { poisson: f.n, size, record: record && e.n > 1 ? MSG.fishing.record : '' }));
   return 'win';
 }

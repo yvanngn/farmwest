@@ -52,3 +52,7 @@ for name, P in PLANCHES.items():
     js, nb = re.subn(r"^  " + name + r": \{[^\n]*$", lambda m: line + (',' if m.group(0).rstrip().endswith(',') else ''), js, flags=re.M)
     assert nb == 1, 'ligne ' + name + ' introuvable dans sheets.js'
     open(p, 'w').write(js); print(name, 'grille', px, 'décalage', (ox, oy), 'planche', SW, '×', SH, '→ monde', fw, '×', fh)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

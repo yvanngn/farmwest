@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-04T10:55",
+ "version": "0.6.24",
+ "cpuThrottle": 4,
+ "seconds": 6,
+ "load": {
+  "ms": 12837,
+  "bytes": 32559442,
+  "files": 351
+ },
+ "heapEndMB": 8,
+ "errors": [],
+ "rows": [
+  {
+   "zone": "foret",
+   "idle": {
+    "label": "repos",
+    "cpu": 97,
+    "script": 15,
+    "layout": 2,
+    "styleRecalc": 23,
+    "rafHz": 20,
+    "p50": 50,
+    "p95": 83,
+    "worst": 133,
+    "jank": 1,
+    "longTasks": 68,
+    "heapMB": 8,
+    "nodes": 1045
+   },
+   "walk": {
+    "label": "marche",
+    "cpu": 97,
+    "script": 14,
+    "layout": 2,
+    "styleRecalc": 24,
+    "rafHz": 21,
+    "p50": 50,
+    "p95": 67,
+    "worst": 100,
+    "jank": 0,
+    "longTasks": 60,
+    "heapMB": 9,
+    "nodes": 1140
+   }
+  },
+  {
+   "zone": "farm",
+   "idle": {
+    "label": "repos",
+    "cpu": 96,
+    "script": 18,
+    "layout": 2,
+    "styleRecalc": 26,
+    "rafHz": 23,
+    "p50": 50,
+    "p95": 67,
+    "worst": 83,
+    "jank": 0,
+    "longTasks": 54,
+    "heapMB": 8,
+    "nodes": 1072
+   },
+   "walk": {
+    "label": "marche",
+    "cpu": 96,
+    "script": 16,
+    "layout": 2,
+    "styleRecalc": 28,
+    "rafHz": 24,
+    "p50": 50,
+    "p95": 67,
+    "worst": 83,
+    "jank": 0,
+    "longTasks": 34,
+    "heapMB": 9,
+    "nodes": 1173
+   }
+  },
+  {
+   "zone": "town",
+   "idle": {
+    "label": "repos",
+    "cpu": 93,
+    "script": 13,
+    "layout": 2,
+    "styleRecalc": 31,
+    "rafHz": 28,
+    "p50": 33,
+    "p95": 67,
+    "worst": 83,
+    "jank": 0,
+    "longTasks": 32,
+    "heapMB": 9,
+    "nodes": 1117
+   },
+   "walk": {
+    "label": "marche",
+    "cpu": 97,
+    "script": 14,
+    "layout": 2,
+    "styleRecalc": 27,
+    "rafHz": 24,
+    "p50": 50,
+    "p95": 67,
+    "worst": 67,
+    "jank": 0,
+    "longTasks": 45,
+    "heapMB": 8,
+    "nodes": 1243
+   }
+  }
+ ]
+}

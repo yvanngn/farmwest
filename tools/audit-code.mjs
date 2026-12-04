@@ -42,7 +42,7 @@ const unusedExports = [];
 for (const p of SRC) {
   const s = text[p];
   for (const m of s.matchAll(/export\s+(?:async\s+)?(?:function\*?|const|let|class)\s+([A-Za-z_$][\w$]*)/g)) {
-    const name = m[1], re = new RegExp('\\b' + name.replace(/\$/g, '\\$') + '\\b', 'g');
+    const name = m[1], re = new RegExp('(?<![\\w$])' + name.replace(/\$/g, '\\$') + '(?![\\w$])', 'g');   // (bornes valables aussi pour un nom avec $)
     const inOwn = (s.match(re) || []).length, inAll = (srcAll.match(re) || []).length;
     if (inAll - inOwn === 0 && inOwn <= 1) {
       const inTests = TESTS.some(t => re.test(text[t]));
@@ -93,6 +93,15 @@ for (const p of SRC.filter(p => rel(p).startsWith('src/systems/'))) {
   });
 }
 
+// ── 6 bis. Textes écrits en dur (règle : tout texte passe par le registre src/systems/texts.js) ───
+const hardTexts = [];
+for (const p of SRC.filter(p => /src\/(systems|ui)\//.test(rel(p)))) {
+  text[p].split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(/emit\(\s*'(?:toast|say|pop)'\s*,\s*(?:\{[^}]*?(?:text|lines|t)\s*:\s*)?(['`])((?:(?!\1).)*[a-zàâçéèêëîïôûùüÿœ]{3,}(?:(?!\1).)*)\1/gi))
+      if (/[ ’'][a-zàâçéèêëîïôûùü]{2,}/i.test(m[2])) hardTexts.push({ file: rel(p), line: i + 1, text: m[2].slice(0, 70) });
+  });
+}
+
 // ── 7. Commentaires « plus tard », provisoires, TODO ──────────────────────────────────────────────
 const later = {};
 for (const p of SRC) { const n = (text[p].match(/\/\/[^\n]*(TODO|FIXME|XXX|provisoire|plus tard|⏳|à revoir|temporaire)/gi) || []).length; if (n) later[rel(p)] = n; }
@@ -122,12 +131,13 @@ L.push('', '| Contrôle | Nombre |', '|---|---|',
   `| Images / sons jamais cités (sûr / probable) | ${unusedAssets.filter(a => a.sure).length} / ${unusedAssets.filter(a => !a.sure).length} (${Math.round(unusedAssets.reduce((s, a) => s + a.kb, 0) / 1024 * 10) / 10} Mo) |`,
   `| Images > 300 Ko | ${bigAssets.length} |`, `| Fichiers de code > 600 lignes ou 60 Ko | ${bigSrc.length} |`,
   `| Champs de S créés à la volée (hors defaultState()) | ${stateKeys ? lostFields.length : 'non lu : ' + stateErr} |`,
-  `| Entorses aux règles dans src/systems | ${ruleHits.length} |`, `| Commentaires « plus tard / provisoire / TODO » | ${Object.values(later).reduce((a, b) => a + b, 0)} |`,
+  `| Entorses aux règles dans src/systems | ${ruleHits.length} |`, `| Textes écrits en dur (toast / bulle) | ${hardTexts.length} |`, `| Commentaires « plus tard / provisoire / TODO » | ${Object.values(later).reduce((a, b) => a + b, 0)} |`,
   `| Fichiers systems/net/core sans test direct | ${untested.length} / ${testMap.length} |`);
 sec('Fichiers de src/ jamais chargés par le jeu', deadFiles, d => `\`${d.file}\`${d.tests ? ' (utilisé par des tests)' : ''}${d.tools ? ' (utilisé par des outils)' : ''}`);
 sec('Exports jamais utilisés ailleurs', unusedExports, u => `\`${u.file}\` → \`${u.name}\`${u.tests ? ' (seulement dans les tests)' : ''}`, 80);
 sec('Champs de sauvegarde créés à la volée (absents de defaultState() : à vérifier à la migration et au chargement d\'une vieille partie)', lostFields, f => `\`S.${f.field}\` (${f.files.join(', ')})`);
 sec('Entorses aux règles d\'architecture (src/systems : pas de hasard, d\'heure ni de DOM directs)', ruleHits, h => `\`${h.file}:${h.line}\` ${h.rule}`);
+sec('Textes écrits en dur dans le code (à passer dans le registre des textes)', hardTexts, h => `\`${h.file}:${h.line}\` « ${h.text} »`, 40);
 sec('Images et sons jamais cités — sûrs', unusedAssets.filter(a => a.sure).sort((a, b) => b.kb - a.kb), a => `\`${a.file}\` (${a.kb} Ko)`);
 sec('Images et sons peut-être inutilisés (nom cité seul, chargement construit ?)', unusedAssets.filter(a => !a.sure).sort((a, b) => b.kb - a.kb), a => `\`${a.file}\` (${a.kb} Ko)`, 30);
 sec('Images de plus de 300 Ko (téléchargées par les téléphones)', bigAssets, a => `\`${a.file}\` (${a.kb} Ko)`);
@@ -137,5 +147,5 @@ sec('Systèmes sans test direct (du plus long au plus court)', untested, t => `\
 sec('Systèmes qui parlent au réseau (à vérifier en solo ET en multi)', netHooks, f => `\`${f}\``);
 sec('Commentaires « plus tard / provisoire / TODO » par fichier', Object.entries(later).sort((a, b) => b[1] - a[1]), ([f, n]) => `\`${f}\` : ${n}`, 30);
 writeFileSync(join(ROOT, 'docs/AUDIT-AUTO.md'), L.join('\n') + '\n');
-writeFileSync(join(ROOT, 'docs/audit-auto.json'), JSON.stringify({ date: now, version, deadFiles, unusedExports, unusedAssets, bigAssets, bigSrc, lostFields, ruleHits, later, testMap, netHooks }, null, 1));
+writeFileSync(join(ROOT, 'docs/audit-auto.json'), JSON.stringify({ date: now, version, deadFiles, unusedExports, unusedAssets, bigAssets, bigSrc, lostFields, ruleHits, hardTexts, later, testMap, netHooks }, null, 1));
 console.log(L.slice(0, 16).join('\n'));

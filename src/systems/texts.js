@@ -34,6 +34,7 @@ import { ETAL_TEXTS } from '../data/etaltexts.js';
 import { COLLECTION_TEXTS } from '../data/collectiontexts.js';
 import { MAIRIE_TEXTS } from '../data/mairietexts.js';
 import { VALIDES } from '../data/valides.js';
+import { MSG } from '../data/messages.js';   // 04/12 : messages à l'écran sortis du code (un groupe par système)
 import { textHash } from '../core/hash.js';
 
 // Ce qui n'est pas du texte (apparence, lieux, horaires…)
@@ -42,6 +43,7 @@ const NAMEISH = new Set(['name', 'title', 'n', 't', 'q', 'r']);
 const isText = (k, v) => typeof v === 'string' && v.trim() !== '' && (NAMEISH.has(k) || (/\s/.test(v) && /[a-zà-ÿ]/i.test(v)));
 export const PERSOS = Object.values(N).filter(o => o && typeof o === 'object' && !Array.isArray(o) && o.id && o.name && o.look);
 const AUTRES = {   // textes hors des habitants : groupe → racine
+  ...Object.fromEntries(Object.entries(MSG).map(([sys, o]) => ['Messages : ' + sys, { ['MSG_' + sys]: o }])),   // 04/12 (demande de l'utilisateur)
   'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (jour 2)': { IGOR_VISIT }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
   'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },

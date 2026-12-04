@@ -31,5 +31,4 @@ export function bookshelf(g, enter) {
   return 'cache';
 }
 // Entrer dans la cachette sans avoir ouvert la bibliothèque : refusé (sécurité si une porte y menait).
-export const canEnterCache = S => cacheOpen(S) && manuFriend(S);
 export const goldChestAt = (S, x, y) => S.scene === CACHE_SCENE && S.cachette && !S.cachette.taken && S.cachette.chest && x === CACHE_CHEST.x && y === CACHE_CHEST.y ? S.cachette.chest : null;

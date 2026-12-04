@@ -2,6 +2,7 @@
 import { isUnlocked } from './market.js';
 import { MINING_XP, MAX_TIER, upgradeCost, TIER_NAMES } from '../data/tools.js';
 import { add } from './inventory.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function level(xp) {
   let l = 1;
@@ -25,7 +26,7 @@ export function gainXp(g, skill, n) {
   const before = level(s.xp);
   s.xp += n;
   const after = level(s.xp);
-  if (after > before) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `${skill === 'wood' ? '🪓 Bûcheron' : '⛏️ Minage'} niveau ${after} !`); }
+  if (after > before) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.skills.niveau, { skill: skill === 'wood' ? '🪓 Bûcheron' : '⛏️ Minage', after })); }
   return after;
 }
 
@@ -51,7 +52,7 @@ export function upgradeTool(g, tool) {
   add(g, 'stone', -r.cost.stone);
   g.S.tools[tool] = toolTier(g.S, tool) + 1;
   g.bus.emit('sfx', 'levelup');
-  g.bus.emit('toast', `Outil amélioré : ${TIER_NAMES[g.S.tools[tool]]} ✨`);
+  g.bus.emit('toast', fill(MSG.skills.outilAmeliore, { tool: TIER_NAMES[g.S.tools[tool]] }));
   g.bus.emit('inv');
   return true;
 }

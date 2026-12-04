@@ -5,6 +5,7 @@ import { REPAIRS, REPAIR_STEP, FIELD_TOOLS } from '../data/repairs.js';
 import { inRect } from '../world/map.js';
 import { add } from './inventory.js';
 import { homeCost, homeLvl, HOME_MAX, levelUp, homeOf } from './home.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const repairState = (S, id) => ((S.repair ||= {})[id] ||= { wood: 0, stone: 0 });
 // 19/11 : sur les fermes autres que la principale, la cabane n'est qu'un tas de planches : le double de matériaux.
@@ -32,21 +33,21 @@ export function contribute(g, id) {
     const give = Math.min(REPAIR_STEP, S.inv[k] || 0, need - (st[k] || 0));
     if (give > 0) { add(g, k, -give); st[k] = (st[k] || 0) + give; moved += `+${give}${k === 'wood' ? '🪵' : '🪨'} `; }
   }
-  if (!moved) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Il te manque du bois ou des pierres : va en chercher !'); return false; }
+  if (!moved) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.repair.manqueBoisDes); return false; }
   useEnergy(g, REPAIR_ENERGY);   // 19/11 : réparer fatigue un tout petit peu
   (S.tips ||= {}).hammer = true;
   gainJob(g, 'charpentier', 1);   // métier de charpentier : chaque coup de marteau compte   // l'explication « reste appuyé avec le marteau » n'est plus utile
   g.bus.emit('sfx', 'pick'); g.bus.emit('pop', { t: moved.trim(), x: (R.x0 + R.x1) / 2, y: R.y1 });
   if (id === 'home' && Object.entries(needOf(S, id)).every(([k, v]) => (st[k] || 0) >= v)) {   // 27/11 (lot 8) : niveau suivant de la maison
     homeOf(S); levelUp(S);
-    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏠 Ta maison passe au niveau ${S.home.lvl} : choisis la forme de la nouvelle pièce !`); g.bus.emit('homeLevel', S.home.lvl);
+    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.repair.maisonPasseNiveau, { lvl: S.home.lvl })); g.bus.emit('homeLevel', S.home.lvl);
     return true;
   }
   if (isRepaired(S, id)) {
     if (id === 'house2') homeOf(S);
     g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', id === 'house' && isPlankPile(S) ? '✅ Les planches sont devenues une cabane !' : `✅ ${R.n} est réparée !`); g.bus.emit('repaired', id);
-    if (id === 'house') g.bus.emit('toast', '📜 Nouvelles quêtes : agrandir la cabane, fabriquer un lit et un coffre.');
-    if (id === 'house2') g.bus.emit('toast', '🏠 Ta cabane est plus grande : il y a de la place pour s’installer !');
+    if (id === 'house') g.bus.emit('toast', MSG.repair.nouvellesQuetesAgrandir);
+    if (id === 'house2') g.bus.emit('toast', MSG.repair.cabaneEstPlus);
   }
   return true;
 }
@@ -56,7 +57,7 @@ export function installBed(g) {
   const S = g.S;
   if (S.bed !== false || !(S.inv.bed > 0)) return false;
   add(g, 'bed', -1); S.bed = true;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.repair.tonLitEst);
   return true;
 }
 
@@ -67,6 +68,6 @@ export function pickFieldTool(g, x, y) {
   if (!t || (S.tools && S.tools[t.tool])) return null;   // jamais deux fois le même outil
   S.tools = { ...S.tools, [t.tool]: Math.max(1, S.tools[t.tool] || 0) };
   S.sel = t.tool;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `Tu as trouvé ${t.n} ! ${t.i}`); g.bus.emit('inv');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.repair.trouve, { valeur: t.n, valeur2: t.i })); g.bus.emit('inv');
   return t.tool;
 }

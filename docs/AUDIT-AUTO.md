@@ -1,72 +1,58 @@
-# Audit automatique du code — 04/12/2026 09:56:50 (v0.6.23)
+# Audit automatique du code — 04/12/2026 12:39:33 (v0.6.25)
 
 Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé). Ce sont des **pistes** : chaque ligne se vérifie avant de supprimer ou corriger (noms construits à la volée, chargements dynamiques).
 
 | Contrôle | Nombre |
 |---|---|
-| Fichiers de src/ jamais chargés par le jeu | 1 |
-| Exports jamais utilisés | 49 |
-| Images / sons jamais cités (sûr / probable) | 0 / 2 (2.7 Mo) |
-| Images > 300 Ko | 36 |
+| Fichiers de src/ jamais chargés par le jeu | 0 |
+| Exports jamais utilisés | 34 |
+| Images / sons jamais cités (sûr / probable) | 0 / 1 (0 Mo) |
+| Images > 300 Ko | 14 |
 | Fichiers de code > 600 lignes ou 60 Ko | 8 |
 | Champs de S créés à la volée (hors defaultState()) | 35 |
 | Entorses aux règles dans src/systems | 0 |
+| Textes écrits en dur (toast / bulle) | 4 |
 | Commentaires « plus tard / provisoire / TODO » | 81 |
-| Fichiers systems/net/core sans test direct | 7 / 110 |
+| Fichiers systems/net/core sans test direct | 5 / 110 |
 
-## Fichiers de src/ jamais chargés par le jeu (1)
-- `src/ui/textEditor.js`
+## Fichiers de src/ jamais chargés par le jeu (0)
+Rien à signaler.
 
-## Exports jamais utilisés ailleurs (49)
+## Exports jamais utilisés ailleurs (34)
 - `src/data/heartscenes.js` → `HEART_LEVELS`
 - `src/data/recipes.js` → `START_RECIPES`
 - `src/data/repairs.js` → `ARRIVAL`
+- `src/data/tools.js` → `UPGRADABLE`
 - `src/data/wild.js` → `ROOM_W`
 - `src/data/wild.js` → `CAVE_FLOOR`
 - `src/data/wild.js` → `ROOM_MOBS`
 - `src/data/wild.js` → `ZROCK_COUNT`
 - `src/net/server.js` → `savedName` (seulement dans les tests)
-- `src/render/decors.js` → `decorsReady`
 - `src/render/ground.js` → `WATER`
 - `src/render/heroDoll.js` → `HAIR_LABELS`
 - `src/render/heroDoll.js` → `TOP_LABELS`
-- `src/render/sprites.js` → `heroPickSheet`
-- `src/systems/actions.js` → `smartTool`
-- `src/systems/actions.js` → `AUTO_TOOLS`
 - `src/systems/blockers.js` → `TOO_WEAK`
-- `src/systems/cachette.js` → `canEnterCache`
-- `src/systems/equip.js` → `wearing`
+- `src/systems/cachette.js` → `cacheOpen`
 - `src/systems/etal.js` → `BUYER_FROM`
 - `src/systems/farms.js` → `neighborLot` (seulement dans les tests)
 - `src/systems/furniture.js` → `blocksAt`
-- `src/systems/home.js` → `resetHomeCache`
-- `src/systems/intro.js` → `chooseFarm`
-- `src/systems/intro.js` → `hammerTile`
 - `src/systems/mail.js` → `tisaneMail` (seulement dans les tests)
 - `src/systems/market.js` → `BOTS`
 - `src/systems/plage.js` → `BEACH_NAMES`
-- `src/systems/pots.js` → `canCookPot`
 - `src/systems/saloon.js` → `KITCHEN`
 - `src/systems/social.js` → `routineKey` (seulement dans les tests)
 - `src/systems/social.js` → `MYST_WAKE`
-- `src/systems/stair.js` → `startStair`
 - `src/systems/stand.js` → `PRICE_STEPS`
+- `src/systems/texts.js` → `validatedList` (seulement dans les tests)
+- `src/systems/texts.js` → `newCount` (seulement dans les tests)
 - `src/systems/time.js` → `isWeekend` (seulement dans les tests)
 - `src/systems/wild.js` → `openWild` (seulement dans les tests)
 - `src/systems/wild.js` → `ensureRocks`
-- `src/ui/customize.js` → `defaultName`
-- `src/ui/dom.js` → `$`
-- `src/ui/hud.js` → `selIcon`
 - `src/ui/install.js` → `installed` (seulement dans les tests)
-- `src/ui/textEditor.js` → `createTextEditor`
-- `src/world/map.js` → `isPen`
 - `src/world/map.js` → `isCoop`
-- `src/world/map.js` → `farmLotNow`
-- `src/world/map.js` → `lotCR`
 - `src/world/map.js` → `isStation` (seulement dans les tests)
 - `src/world/map.js` → `isPlatform` (seulement dans les tests)
 - `src/world/scenes.js` → `tX`
-- `src/world/scenes.js` → `NEIGHBOR`
 
 ## Champs de sauvegarde créés à la volée (absents de defaultState() : à vérifier à la migration et au chargement d'une vieille partie) (35)
 - `S.agenda` (src/systems/calendar.js)
@@ -108,71 +94,52 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 ## Entorses aux règles d'architecture (src/systems : pas de hasard, d'heure ni de DOM directs) (0)
 Rien à signaler.
 
+## Textes écrits en dur dans le code (à passer dans le registre des textes) (4)
+- `src/systems/actions.js:211` « 🏡 ${fd.name} — ${who ? 'la ferme de ' + who.name : 'personne n’y habi »
+- `src/systems/cooking.js:72` « +${n} ${kind === 'mure' ? '🍇' : '🫐'} »
+- `src/systems/inventory.js:108` « +${k} ${ITEMS[d.id] ? ITEMS[d.id].i : ''} »
+- `src/systems/netdrops.js:47` « +${d.n} ${ITEMS[d.id] ? ITEMS[d.id].i : ''} »
+
 ## Images et sons jamais cités — sûrs (0)
 Rien à signaler.
 
-## Images et sons peut-être inutilisés (nom cité seul, chargement construit ?) (2)
-- `assets/carriere_haut-v3.png` (2766 Ko)
+## Images et sons peut-être inutilisés (nom cité seul, chargement construit ?) (1)
 - `assets/sprites/frames.json` (0 Ko)
 
-## Images de plus de 300 Ko (téléchargées par les téléphones) (36)
-- `assets/carriere_haut-v4.png` (2767 Ko)
-- `assets/carriere_haut-v3.png` (2766 Ko)
-- `assets/decors/bat_bar.png` (963 Ko)
-- `assets/decors/maison_remy.png` (960 Ko)
-- `assets/decors/maison_hailey.png` (881 Ko)
-- `assets/decors/bat_gare.png` (864 Ko)
-- `assets/decors/maison_clinique.png` (858 Ko)
-- `assets/decors/maison_ed.png` (825 Ko)
-- `assets/decors/maison_luna.png` (787 Ko)
-- `assets/decors/cheval_clair.png` (776 Ko)
-- `assets/decors/etal_panneau.png` (775 Ko)
-- `assets/decors/maison_myst.png` (718 Ko)
-- `assets/decors/cheval.png` (707 Ko)
-- `assets/decors/cheval_noir.png` (589 Ko)
-- `assets/decors/bat_fontaine.png` (510 Ko)
-- `assets/decors/bat_restaurant.png` (493 Ko)
-- `assets/decors/maison_franck_ouvert.png` (474 Ko)
-- `assets/decors/maison_franck.png` (444 Ko)
-- `assets/decors/bat_bibliotheque.png` (441 Ko)
-- `assets/decors/bat_animalerie.png` (421 Ko)
-- `assets/decors/bat_poissonnerie.png` (413 Ko)
-- `assets/decors/bat_boulangerie.png` (403 Ko)
-- `assets/decors/bat_veto.png` (382 Ko)
-- `assets/decors/bat_ferme_maison.png` (380 Ko)
-- `assets/decors/bat_mairie.png` (378 Ko)
-- `assets/decors/bat_sherif.png` (377 Ko)
-- `assets/decors/fanions.png` (359 Ko)
-- `assets/decors/bat_halle.png` (353 Ko)
-- `assets/decors/bat_banque.png` (348 Ko)
-- `assets/decors/saloon.png` (339 Ko)
-- `assets/decors/bat_magasin.png` (337 Ko)
-- `assets/decors/bat_atelier.png` (319 Ko)
-- `assets/decors/pigeonnier.png` (317 Ko)
-- `assets/decors/bat_boucherie.png` (308 Ko)
-- `assets/decors/bat_bergerie.png` (305 Ko)
-- `assets/decors/bat_ferme_grange.png` (301 Ko)
+## Images de plus de 300 Ko (téléchargées par les téléphones) (14)
+- `assets/carriere_haut-v4.png` (2679 Ko)
+- `assets/decors/bat_bar.webp` (582 Ko)
+- `assets/decors/maison_remy.webp` (574 Ko)
+- `assets/decors/maison_hailey.webp` (523 Ko)
+- `assets/decors/cheval_clair.webp` (518 Ko)
+- `assets/decors/bat_gare.webp` (510 Ko)
+- `assets/decors/maison_ed.webp` (493 Ko)
+- `assets/decors/maison_clinique.webp` (484 Ko)
+- `assets/decors/maison_luna.webp` (466 Ko)
+- `assets/decors/etal_panneau.webp` (465 Ko)
+- `assets/decors/cheval.webp` (441 Ko)
+- `assets/decors/maison_myst.webp` (399 Ko)
+- `assets/decors/cheval_noir.webp` (360 Ko)
+- `assets/decors/bat_fontaine.webp` (313 Ko)
 
 ## Fichiers de code longs (8)
 - `src/render/sheets.js` (55 lignes, 2446 Ko)
 - `src/render/mapimage.js` (3 lignes, 364 Ko)
 - `src/render/renderer.js` (1070 lignes, 112 Ko)
-- `src/world/scenes.js` (1080 lignes, 84 Ko)
-- `src/render/sprites.js` (831 lignes, 71 Ko)
+- `src/world/scenes.js` (1079 lignes, 84 Ko)
+- `src/render/sprites.js` (830 lignes, 71 Ko)
 - `src/data/npcs.js` (690 lignes, 59 Ko)
-- `src/main.js` (622 lignes, 50 Ko)
+- `src/main.js` (626 lignes, 51 Ko)
 - `src/vendor/common.js` (671 lignes, 33 Ko)
 
-## Fichiers de docs de plus de 1,5 Mo (dépôt alourdi) (0)
-Rien à signaler.
+## Fichiers de docs de plus de 1,5 Mo (dépôt alourdi) (1)
+- `docs/sprites/carriere_haut-v3.png` (2.6 Mo)
 
-## Systèmes sans test direct (du plus long au plus court) (7)
+## Systèmes sans test direct (du plus long au plus court) (5)
 - `src/net/market.js` (44 lignes, jamais chargé par un test)
-- `src/systems/blockers.js` (40 lignes, touché indirectement par 35 tests)
-- `src/systems/journal.js` (34 lignes, touché indirectement par 4 tests)
-- `src/systems/placement.js` (33 lignes, touché indirectement par 89 tests)
-- `src/systems/quarry.js` (26 lignes, touché indirectement par 89 tests)
-- `src/core/events.js` (10 lignes, touché indirectement par 70 tests)
+- `src/systems/placement.js` (34 lignes, touché indirectement par 91 tests)
+- `src/systems/quarry.js` (26 lignes, touché indirectement par 91 tests)
+- `src/core/events.js` (10 lignes, touché indirectement par 72 tests)
 - `src/core/hash.js` (3 lignes, touché indirectement par 5 tests)
 
 ## Systèmes qui parlent au réseau (à vérifier en solo ET en multi) (12)

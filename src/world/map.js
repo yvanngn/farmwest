@@ -7,7 +7,6 @@ export const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 &&
 export const isHouse = (x, y) => inRect(x, y, 2, 1, 6, 4);
 export const isBin = () => false;   // 19/11 : plus de bac de vente (l'étal du centre-ville le remplace)
 export const isPlot = () => false;   // 27/11 (lot 7) : plus de champ imposé : on trace ses carrés au doigt (mode labour)
-export const isPen = () => false;   // 27/11 (lot 7) : plus d'enclos imposés : on place soi-même ses bâtiments (avec le menuisier)
 export const PEN_BOUNDS = { x0: 19.5, y0: 8.5, w: 13, h: 4 };
 export const ROAM_BOUNDS = { x0: 3, y0: 5.6, w: 12, h: 1.6 };
 import { BUILDINGS, BUILD_Y0, BUILD_Y1, FARM_LINKS } from '../data/buildings.js';
@@ -41,8 +40,6 @@ export const isForest = (x) => x >= FOREST.x0;   // 27/11 : le bois de l'est (da
 // (colonne de droite), au sud (rangée du haut) ou au nord (rangée du bas), par un portail en x 30-31.
 export let FARM_LOT = 0;
 export const setFarmLot = l => { FARM_LOT = (l | 0) % 4; };
-export const farmLotNow = () => FARM_LOT;
-export const lotCR = l => ({ c: l % 2, r: l >> 1 });
 // 19/11 : sorties de chaque ferme (N, S, E, O) : n° de ferme voisine ou zone ; absent = fermé (haie, barrière, falaise)
 const linkOf = dir => (FARM_LINKS[FARM_LOT] || {})[dir] != null;
 export const FARM_MID = [MID - 1, MID + 1];   // 20/11 : rangées des sorties est / ouest (au milieu)

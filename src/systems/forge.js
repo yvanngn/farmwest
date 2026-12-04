@@ -3,6 +3,7 @@
 // on choisit la recette (il faut en avoir le patron, vendu chez Igor) et avoir les composants. Logique pure.
 import { has, add } from './inventory.js';
 import { ITEMS } from '../data/items.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const FORGE_LEVEL = 7;
 export const FOUR_COST = { stone: 60, wood: 30 };   // 💡 le gros four
@@ -30,17 +31,17 @@ export function igorForgeTalk(g, n) {
 // Toucher le gros four : bâtir (marteau + matériaux), puis forger.
 export function useFour(g) {
   const S = g.S, q = forgeQ(S);
-  if (!q.asked) { g.bus.emit('toast', '🧱 Un tas de vieilles briques au fond de la forge.'); return 'ruine'; }
+  if (!q.asked) { g.bus.emit('toast', MSG.forge.tasVieillesBriques); return 'ruine'; }
   if (!q.four) {
-    if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🔨 Prends le marteau pour bâtir le gros four (${FOUR_COST.stone} 🪨 et ${FOUR_COST.wood} 🪵).`); return 'need'; }
-    if (Object.entries(FOUR_COST).some(([k, n]) => !has(S, k, n))) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `Pour le gros four : ${FOUR_COST.stone} 🪨 et ${FOUR_COST.wood} 🪵 (tu as ${S.inv.stone || 0} 🪨, ${S.inv.wood || 0} 🪵).`); return 'missing'; }
+    if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.forge.prendsMarteauPour, { stone: FOUR_COST.stone, wood: FOUR_COST.wood })); return 'need'; }
+    if (Object.entries(FOUR_COST).some(([k, n]) => !has(S, k, n))) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.forge.pourGrosFour, { stone: FOUR_COST.stone, wood: FOUR_COST.wood, stone2: S.inv.stone || 0, wood2: S.inv.wood || 0 })); return 'missing'; }
     for (const [k, n] of Object.entries(FOUR_COST)) add(g, k, -n);
-    q.four = true; g.bus.emit('swing', 'hammer'); g.bus.emit('sfx', 'craft'); g.bus.emit('toast', '🔥 Le gros four est bâti ! Tu peux forger.');
+    q.four = true; g.bus.emit('swing', 'hammer'); g.bus.emit('sfx', 'craft'); g.bus.emit('toast', MSG.forge.grosFourEst);
     g.bus.emit('say', { name: 'Igor', color: '#e0884a', lines: IGOR_FOUR });
     return 'built';
   }
   const known = Object.keys(FORGE_RECIPES).filter(id => (S.recipes || []).includes(id));
-  if (!known.length) { g.bus.emit('toast', '📜 Il te faut un patron d’équipement : Igor en vend à son comptoir.'); return 'nopattern'; }
+  if (!known.length) { g.bus.emit('toast', MSG.forge.fautPatronEquipement); return 'nopattern'; }
   const label = id => `${ITEMS[id].i} ${ITEMS[id].n} (${Object.entries(FORGE_RECIPES[id].in).map(([k, n]) => `${n} ${ITEMS[k] ? ITEMS[k].n.toLowerCase() : k}`).join(', ')})`;
   g.bus.emit('say', { name: 'Le gros four', color: '#e0884a', lines: ['Que veux-tu forger ?'], choices: [...known.map(label), 'Rien.'], onChoose: i => known[i] && forge(g, known[i]) });
   return 'menu';
@@ -49,10 +50,10 @@ export function forge(g, id) {
   const S = g.S, r = FORGE_RECIPES[id];
   if (!r || !(S.recipes || []).includes(id) || !forgeQ(S).four) return false;
   const miss = Object.entries(r.in).filter(([k, n]) => !has(S, k, n));
-  if (miss.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `Il te manque : ${miss.map(([k, n]) => `${n - (S.inv[k] || 0)} ${ITEMS[k] ? ITEMS[k].n.toLowerCase() : k}`).join(', ')}.`); return false; }
+  if (miss.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.forge.manque, { miss: miss.map(([k, n]) => `${n - (S.inv[k] || 0)} ${ITEMS[k] ? ITEMS[k].n.toLowerCase() : k}`).join(', ') })); return false; }
   for (const [k, n] of Object.entries(r.in)) add(g, k, -n);
   add(g, id, 1); forgeQ(S).made.push(id);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `⚒️ Tu as forgé : ${ITEMS[id].n} ! (menu → 🎽 Équipement)`); g.bus.emit('inv');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.forge.forgeMenuEquipement, { id: ITEMS[id].n })); g.bus.emit('inv');
   return true;
 }
 // Bonus de dégâts de l'équipement porté (pantalon +3…).

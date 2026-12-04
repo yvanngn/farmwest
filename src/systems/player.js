@@ -5,12 +5,13 @@ import { ITEMS } from '../data/items.js';
 import { SPAWN } from '../world/map.js';
 import { add, has } from './inventory.js';
 import { energyFactor } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function useEnergy(g, n) {
   n *= energyFactor(g.S);   // 25/11 : moins d'énergie par effort quand le niveau monte
   if (g.S.energy < n) {
     if (g.S.energy <= 0) { toClinic(g); return false; }
-    g.bus.emit('toast', 'Trop fatigué(e)… va dormir 🛏️'); g.bus.emit('sfx', 'denied'); return false;
+    g.bus.emit('toast', MSG.player.tropFatigueDormir); g.bus.emit('sfx', 'denied'); return false;
   }
   g.S.energy -= n;
   if (g.S.energy <= 0) toClinic(g);   // vidé : on s'effondre
@@ -48,7 +49,7 @@ export function consume(g, id) {
   g.S.hp = Math.min(g.S.maxHp, g.S.hp + (e.h || 0));
   if (ITEMS[id].potion) drinkPotion(g, id);   // niveau 9
   { const f = ITEMS[id].force; if (f) { g.S.force = { atk: f.atk, left: f.ms }; g.bus.emit('toast', genre(`💪 Tu te sens fort(e) : +${f.atk} dégâts pendant 5 minutes.`, g.S)); } }   // 27/11 (lot 9)
-  const b = ITEMS[id].boost; if (b) { g.S.boost = { speed: b.speed, left: b.ms }; g.bus.emit('toast', '🥤 Coup de fouet ! Tu vas plus vite pendant 5 minutes.'); }   // 25/11 : le coca
+  const b = ITEMS[id].boost; if (b) { g.S.boost = { speed: b.speed, left: b.ms }; g.bus.emit('toast', MSG.player.coupFouetVas); }   // 25/11 : le coca
   return true;
 }
 // 25/11 (demande de l'utilisateur) : en mode outil automatique, la barre du bas montre les objets choisis par le joueur
@@ -57,7 +58,7 @@ export const QUICK_MAX = 8;
 export function toggleQuick(g, id) {
   const S = g.S, q = (S.quick ||= []), i = q.indexOf(id);
   if (i >= 0) q.splice(i, 1);
-  else { if (q.length >= QUICK_MAX) { g.bus.emit('toast', `La barre rapide est pleine (${QUICK_MAX} objets).`); return false; } q.push(id); }
+  else { if (q.length >= QUICK_MAX) { g.bus.emit('toast', fill(MSG.player.barreRapideEst, { QUICK_MAX })); return false; } q.push(id); }
   g.bus.emit('inv'); return true;
 }
 // Toucher un objet de la barre rapide : on le mange s'il se mange, sinon on le prend en main (ou on le repose).
@@ -68,4 +69,4 @@ export function useQuick(g, id) {
   S.sel = S.sel === id ? 'hand' : id; g.bus.emit('inv'); return 'hold';
 }
 // 25/11 : le coup de vitesse du coca s'use en temps réel de jeu (pas pendant les pauses : appelé par la boucle de jeu).
-export function boostTick(g, dtMs) { buffTick(g, dtMs); { const F = g.S.force; if (F) { F.left -= dtMs; if (F.left <= 0) { g.S.force = null; g.bus.emit('toast', '💪 L’effet de la potion de force est passé.'); } } } const B = g.S.boost; if (!B) return; B.left -= dtMs; if (B.left <= 0) { g.S.boost = null; g.bus.emit('toast', '🥤 L’effet du coca est passé.'); } }
+export function boostTick(g, dtMs) { buffTick(g, dtMs); { const F = g.S.force; if (F) { F.left -= dtMs; if (F.left <= 0) { g.S.force = null; g.bus.emit('toast', MSG.player.effetPotionForce); } } } const B = g.S.boost; if (!B) return; B.left -= dtMs; if (B.left <= 0) { g.S.boost = null; g.bus.emit('toast', MSG.player.effetCocaEst); } }

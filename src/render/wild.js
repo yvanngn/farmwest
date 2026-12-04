@@ -79,9 +79,18 @@ export function buildWild(season, name = 'wild') {
 // Arbre de la forêt (coupable) : même dessin que le fond ; souche quand il est coupé.
 export function drawForestTree(c, x, y, season, cut) {
   if (cut) { c.fillStyle = '#5b3a22'; c.fillRect(x * T + 5, y * T + 9, 6, 4); c.fillStyle = '#c08a54'; c.fillRect(x * T + 5, y * T + 8, 6, 2); c.fillStyle = '#8a5a32'; c.fillRect(x * T + 7, y * T + 8, 2, 1); return; }
-  // lot 11 : murs du labyrinthe en gros buissons serrés (ils ne débordent plus sur les allées)
-  const P = CANOPY[season] || CANOPY[0], px = x * T + 8, py = y * T + 7, v = (x * 7 + y * 3) % 3, d = (cx, cy, r, col) => { c.fillStyle = col; for (let k = -r; k <= r; k++) { const w = Math.floor(Math.sqrt(r * r - k * k)); c.fillRect(cx - w, cy + k, 2 * w + 1, 1); } };
-  c.fillStyle = 'rgba(20,30,10,.3)'; c.fillRect(x * T, y * T + 13, T, 3);
+  // 04/12 (chantier qualité, Q6 : la forêt était la zone la plus coûteuse) : le dessin d'un arbre ne dépend que de la saison et de
+  // sa variante (3) : il est peint une fois dans un petit canevas, puis recopié (avant : ~50 fillRect par arbre et par image).
+  const v = (x * 7 + y * 3) % 3, k = season + ':' + v;
+  let spr = FOREST_TREE_CACHE.get(k);
+  if (!spr) { spr = document.createElement('canvas'); spr.width = spr.height = FT_BOX; paintForestTree(spr.getContext('2d'), FT_PAD, FT_PAD, season, v); FOREST_TREE_CACHE.set(k, spr); }
+  c.drawImage(spr, x * T - FT_PAD, y * T - FT_PAD);
+}
+const FOREST_TREE_CACHE = new Map(), FT_PAD = 4, FT_BOX = T + 2 * FT_PAD + 4;
+// Le dessin d'origine (lot 11 : murs du labyrinthe en gros buissons serrés), dans un repère où la case commence en (ox, oy).
+function paintForestTree(c, ox, oy, season, v) {
+  const P = CANOPY[season] || CANOPY[0], px = ox + 8, py = oy + 7, d = (cx, cy, r, col) => { c.fillStyle = col; for (let k = -r; k <= r; k++) { const w = Math.floor(Math.sqrt(r * r - k * k)); c.fillRect(cx - w, cy + k, 2 * w + 1, 1); } };
+  c.fillStyle = 'rgba(20,30,10,.3)'; c.fillRect(ox, oy + 13, T, 3);
   d(px, py + 1, 9, shade(P[0], .8)); d(px, py, 8, P[0]); d(px - 2 + v, py - 2, 6, P[1]); d(px - 3, py - 4, 3, P[2]); c.fillStyle = P[2]; c.fillRect(px + 3, py - 1, 2, 2); c.fillRect(px - 5 + v, py + 2, 1, 1);
 }
 // 03/12 : bêtes dessinées (Gemini) : bande de 4 images (profil gauche pour les bêtes, rebond de face pour les gelées)

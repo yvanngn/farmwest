@@ -66,3 +66,7 @@ if re.search(r"^  " + name + r": \{", js, flags=re.M): js = re.sub(r"^  " + name
 else: js = re.sub(r"(\n)(  [a-z_]+: \{[^\n]*\n)(\};)", lambda m: m.group(1) + m.group(2).rstrip('\n') + (',' if not m.group(2).rstrip().endswith(',') else '') + '\n' + line + '\n' + m.group(3), js, count=1)
 open(p, 'w').write(js)
 print('pas', round(py, 3), round(px, 3), 'dessin', o.shape[1], '×', o.shape[0], 'image', SW, '×', SH, '→ monde', fw, '×', H)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

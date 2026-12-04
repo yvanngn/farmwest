@@ -7,6 +7,7 @@ import { useEnergy } from './player.js';
 import { gainXp, toolTier, hasTool } from './skills.js';
 import { energyCost, hitReady, MINING_GAIN } from '../data/tools.js';
 import { HAUT_STAIR_X, HAUT_STAIR_Y } from '../world/scenes.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const STAIR_STEPS = 20, STAIR_HITS = 20, STAIR_XP = 150;
 const R = S => (S.stair ||= { on: false, hits: Array(STAIR_STEPS).fill(0), paid: false });
@@ -36,15 +37,14 @@ export function stairTalk(g, n) {
   if (stairDone(S) && !st.doneSeen) { st.doneSeen = true; g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.stairDone }); return true; }
   return false;
 }
-export function startStair(S) { const st = R(S); if (st.on) return false; st.on = true; return true; }
 
 export function hitStep(g, x, y) {
   const S = g.S, st = R(S), i = stepAt(S.scene, x, y);
   if (i < 0) return null;
   if (stepDone(S, i)) return 'open';
-  if (!st.on) { g.bus.emit('toast', '🪨 Un mur de roche… Simplet, le mineur, saurait peut-être quoi en faire.'); return 'closed'; }
-  if (i > 0 && !stepDone(S, i - 1)) { g.bus.emit('toast', '⛏️ On creuse d’abord la marche d’avant.'); return 'order'; }   // on creuse dans l'ordre, du plateau vers le fond
-  if (!hasTool(S, 'pick') || S.sel !== 'pick') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '⛏️ Il faut la pioche en main pour creuser une marche.'); return 'nopick'; }
+  if (!st.on) { g.bus.emit('toast', MSG.stair.murRocheSimplet); return 'closed'; }
+  if (i > 0 && !stepDone(S, i - 1)) { g.bus.emit('toast', MSG.stair.creuseAbordMarche); return 'order'; }   // on creuse dans l'ordre, du plateau vers le fond
+  if (!hasTool(S, 'pick') || S.sel !== 'pick') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.stair.fautPiocheMain); return 'nopick'; }
   if (!hitReady(g)) return 'wait';
   if (!useEnergy(g, energyCost(toolTier(S, 'pick')))) return 'tired';
   st.hits[i] = Math.min(STAIR_HITS, st.hits[i] + 1);
@@ -52,7 +52,7 @@ export function hitStep(g, x, y) {
   if (st.hits[i] >= STAIR_HITS) {
     g.bus.emit('pop', { t: `Marche ${stepsDone(S)}/${STAIR_STEPS}`, x: HAUT_STAIR_X[1] + .5, y });
     g.bus.emit('sfx', 'levelup');
-    if (stairDone(S) && !st.paid) { st.paid = true; gainPxp(g, STAIR_XP, 'escalier'); g.bus.emit('toast', `🪜 L’escalier est fini ! +${STAIR_XP} XP`); }
+    if (stairDone(S) && !st.paid) { st.paid = true; gainPxp(g, STAIR_XP, 'escalier'); g.bus.emit('toast', fill(MSG.stair.escalierEstFini, { STAIR_XP })); }
   }
   return 'hit';
 }

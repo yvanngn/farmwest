@@ -12,6 +12,7 @@ import { MINING_GAIN, energyCost, hitReady, NEED } from '../data/tools.js';
 import { isWet } from './weather.js';
 import { gainPxp, XP } from './level.js';
 import { ensureBorder, dayNum, BORDER_STONES } from './quarry.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 const dayId = S => S.year + '-' + S.season + '-' + S.day;
 const size = sc => sc === 'farm' ? [CFG.W, CFG.H] : [LAYOUTS[sc][0].length, LAYOUTS[sc].length];
@@ -177,7 +178,7 @@ export function digTreasure(g, x, y) {
   const ore = VEINS[pickVein(0.5 + g.rnd() * 0.5)].ore; add(g, ore, 2);   // plutôt les minerais rares
   const fl = FLOWERS[S.season][2].id; add(g, fl, 1);
   g.bus.emit('sfx', 'levelup');
-  g.bus.emit('toast', `🌈 Trésor ! +${m} $, du minerai et une fleur rare.`);
+  g.bus.emit('toast', fill(MSG.nature.tresorMineraiUne, { m }));
   g.bus.emit('pop', { t: '+' + m + '$', x, y });
   return { money: m, ore, flower: fl };
 }

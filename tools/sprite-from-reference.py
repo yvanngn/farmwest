@@ -74,3 +74,7 @@ for name, P in CHARS.items():
     js.append(f"  {name}: {{ fw: {FW}, fh: {FH}, url: 'data:image/png;base64,{base64.b64encode(open(path, 'rb').read()).decode()}' }}")
     print(name, FW, FH)
 # (src/render/sheets.js est écrit par tools/sprite-from-sheets.py, à lancer ensuite)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

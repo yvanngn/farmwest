@@ -4,6 +4,7 @@
 import { level, gainPxp, XP } from './level.js';
 import { add, has } from './inventory.js';
 import { ENCLOS } from '../data/zoo.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export { ENCLOS };
 export const ZOO_LEVEL = 12;
 export const ZOO_MAIL = [
@@ -19,11 +20,11 @@ export function feedAnimal(g, tx, ty) {
   const S = g.S; if (S.scene !== 'zoo') return null;
   const E = enclosAt(tx, ty); if (!E) return null;
   const Z = zoo(S), d = dayNum(S);
-  if (Z.fed[E.id] === d) { g.bus.emit('toast', `${E.i} ${E.n} a déjà mangé aujourd’hui. Reviens demain !`); return 'fed'; }
+  if (Z.fed[E.id] === d) { g.bus.emit('toast', fill(MSG.zoo.dejaMangeAujourd, { E: E.i, E2: E.n })); return 'fed'; }
   const food = E.eats.find(id => has(S, id));
-  if (!food) { g.bus.emit('toast', `${E.i} ${E.n} aimerait ${E.food}.`); return 'hungry'; }
+  if (!food) { g.bus.emit('toast', fill(MSG.zoo.aimerait, { E: E.i, E2: E.n, food: E.food })); return 'hungry'; }
   add(g, food, -1); Z.fed[E.id] = d; Z.love[E.id] = (Z.love[E.id] || 0) + 1;
   gainPxp(g, XP.small, 'zoo'); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv');
-  g.bus.emit('toast', `${E.i} ${E.n} se régale ! ❤️ ${Z.love[E.id]}`);
+  g.bus.emit('toast', fill(MSG.zoo.regale, { E: E.i, E2: E.n, id: Z.love[E.id] }));
   return 'feed';
 }

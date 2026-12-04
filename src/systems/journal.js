@@ -5,7 +5,7 @@ import { QUESTS, questProgress, questVisible } from './quests.js';
 
 export const JOURNAL_MAX = 200;
 export const JOURNAL_TABS = ['journal', 'quests', 'social', 'histoire'];
-const J = S => (S.journal ||= { log: [], tab: 'journal' });
+const J = S => { const j = (S.journal ||= {}); if (!Array.isArray(j.log)) j.log = []; j.tab ||= 'journal'; return j; };   // 04/12 (audit Q3) : journal incomplet complété
 export const journal = S => S.journal || { log: [], tab: 'journal' };
 const SAI = ['Printemps', 'Été', 'Automne', 'Hiver'];
 export const stamp = S => `${SAI[S.season || 0]} j${S.day || 1}, an ${S.year || 1} · ${String(Math.floor((S.minute || 0) / 60) % 24).padStart(2, '0')}h${String((S.minute || 0) % 60).padStart(2, '0')}`;

@@ -101,3 +101,7 @@ open(os.path.join(ROOT, 'src/render/sheets.js'), 'w').write("""// Planches de sp
 // n images de marche par ligne. Intégrées en data URL pour marcher partout ; le dessin par code prend le relais tant qu'elles chargent.
 export const SHEETS = {
 """ + ',\n'.join(js) + "\n};\n")
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

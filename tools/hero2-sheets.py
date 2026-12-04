@@ -86,3 +86,7 @@ for name, path, pflip, *pk in TOOLS:   # comme les coups d'outils de tools/hero-
 p = os.path.join(ROOT, 'src/render/sheets.js'); js = open(p).read()
 js = re.sub(r"\n  (" + '|'.join(t[0] for t in SHEETS + TOOLS) + r"): \{[^\n]*", '', js)
 head, tail = js.rsplit('};', 1); open(p, 'w').write(head.rstrip().rstrip(',') + ',\n' + ',\n'.join(lines) + '\n};' + tail)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

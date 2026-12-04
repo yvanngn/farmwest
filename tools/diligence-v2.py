@@ -102,3 +102,7 @@ for i in range(4):
         z = ((xx - i * CW - cx) ** 2 + (yy - cy) ** 2 <= (r + 3) ** 2) & (yy > cy - r * .35) & ~horse
         sh[z] = 0
 Image.fromarray(sh).save(p); print('roues', WHEELS, 'case', CW)
+
+# 04/12 (règle de l'utilisateur) : les décors du jeu sont en WebP sans perte : conversion automatique en fin de découpe.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "decors-webp.py")], check=True)

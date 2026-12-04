@@ -141,3 +141,7 @@ def train():
         n = 'train_sud' if c['x0'] < 300 else 'train_nord' if c['x0'] < 650 else 'train_est' if c['y0'] < 400 else 'train_ouest'
         save(im, fg, c, f'assets/decors/{n}.png'); defringe(f'assets/decors/{n}.png', bg=(255, 255, 255), tol=40)
 if __name__ == '__main__' and sys.argv[1:] == ['--all']: train()
+
+# 04/12 (règle de l'utilisateur) : les décors du jeu sont en WebP sans perte : conversion automatique en fin de découpe.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "decors-webp.py")], check=True)

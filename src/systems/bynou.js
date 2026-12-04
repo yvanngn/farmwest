@@ -4,6 +4,7 @@
 // d'action sur le chat pendant la course), elle nous donne du sucre ; une fois par jour.
 import { JADE, JADE_BYNOU } from '../data/npcs.js';
 import { add } from './inventory.js';
+import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const BYNOU_HOME = { scene: 'quartier', x: 36.4, y: 17.2 };
 export const CHASE_HOURS = [[600, 720], [900, 1020]];          // 💡 de 10 h à 12 h et de 15 h à 17 h
@@ -43,7 +44,7 @@ export function petBynou(g) {
     S.bynou = { ...(S.bynou || {}), caught: dayIndex(S), times: ((S.bynou && S.bynou.times) || 0) + 1 };
     g.bus.emit('sfx', 'meow'); add(g, 'sucre', SUGAR_GIFT);
     g.bus.emit('say', { name: JADE.name, color: JADE.color, voice: JADE.voice, lines: JADE_BYNOU.merci });
-    g.bus.emit('toast', '🍬 Jade t’a donné 1 sucre.');
+    g.bus.emit('toast', MSG.bynou.jadeDonneSucre);
     return 'caught';
   }
   g.bus.emit('sfx', 'meow');

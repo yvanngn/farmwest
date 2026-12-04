@@ -5,6 +5,7 @@ import { BUILDINGS, BUILD_Y0, BUILD_Y1 } from '../data/buildings.js';
 import { add } from './inventory.js';
 import { isRepaired } from './repair.js';
 import { gainPxp, XP } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const COOP_NEED = { wood: 300, stone: 200 };
 export const COOP_OFFER = [
   "Dis donc, ta cabane a fière allure ! Ça te dirait, un poulailler ?",
@@ -19,7 +20,7 @@ export function coopTalk(g, n) {
   const S = g.S;
   if (S.coopJob || (S.built && S.built.coop) || !isRepaired(S, 'house')) return false;
   S.coopJob = { wood: 0, stone: 0, done: false };
-  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: COOP_OFFER, onEnd: () => g.bus.emit('toast', '📜 Nouvelle quête : Le poulailler (300 🪵, 200 🪨)') });
+  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: COOP_OFFER, onEnd: () => g.bus.emit('toast', MSG.coopjob.nouvelleQuetePoulailler) });
   return true;
 }
 // Toucher le chantier : on dépose ce qu'on a (jusqu'à ce qu'il en faille).
@@ -34,7 +35,7 @@ export function coopDeposit(g, x, y) {
     return 'coopDone';
   }
   g.bus.emit('sfx', put ? 'craft' : 'denied');
-  g.bus.emit('toast', `🔨 Poulailler : ${J.wood}/${COOP_NEED.wood} 🪵 · ${J.stone}/${COOP_NEED.stone} 🪨${put ? '' : ' — apporte du bois et des pierres !'}`);
+  g.bus.emit('toast', fill(MSG.coopjob.poulailler, { wood: J.wood, wood2: COOP_NEED.wood, stone: J.stone, stone2: COOP_NEED.stone, put: put ? '' : ' — apporte du bois et des pierres !' }));
   if (put) g.bus.emit('inv');
   return 'coopPut';
 }

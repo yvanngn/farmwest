@@ -303,7 +303,7 @@ import { ANIMALS } from '../data/animals.js';
 import { ITEMS } from '../data/items.js';
 import { darkness, timeTint, sunShadow } from '../systems/weather.js';
 import { SHADOW, harmonize, shade, clearAllCaches } from './pixel.js';
-import { SHEETS } from './sheets.js';
+import { SHEETS } from './sheets.gen.js';   // 04/12 : planches en fichiers WebP (sheets.js = source des outils)
 import { TRAIN_IMG } from './trainimg.js';
 let GHOST2; const ghost2 = () => { if (GHOST2 === undefined && typeof Image !== 'undefined') { GHOST2 = null; const im = new Image(); im.onload = () => { GHOST2 = im; }; im.src = SHEETS.esprit2.url; } return GHOST2; };
 let GHOST_IMG; const ghostSheet = () => { if (GHOST_IMG === undefined && typeof Image !== 'undefined') { GHOST_IMG = null; const im = new Image(); im.onload = () => { GHOST_IMG = im; }; im.src = SHEETS.esprit.url; } return GHOST_IMG; };

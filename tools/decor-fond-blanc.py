@@ -14,3 +14,7 @@ for _ in range(2):   # liseré clair laissé par le JPEG autour du contour
     ring = ndimage.binary_dilation(bg) & ~bg & (a.sum(2) > 600)
     bg |= ring
 rgba = np.dstack([a, (~bg) * 255]).astype('uint8'); im = Image.fromarray(rgba, 'RGBA'); im = im.crop(im.getbbox()); im.save(out); print(out, im.size)
+
+# 04/12 (règle de l'utilisateur) : les décors du jeu sont en WebP sans perte : conversion automatique en fin de découpe.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "decors-webp.py")], check=True)

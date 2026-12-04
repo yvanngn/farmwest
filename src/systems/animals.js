@@ -3,6 +3,7 @@ import { ANIMALS } from '../data/animals.js';
 import { PEN_BOUNDS, ROAM_BOUNDS } from '../world/map.js';
 import { roamOf } from './placement.js';
 import { add, has, canAdd } from './inventory.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function findAnimalAt(S, x, y) {
   return S.animals.find(a => Math.hypot(a.x - (x + 0.5), a.y - (y + 0.5)) < 1) || null;
@@ -25,7 +26,7 @@ export function interactAnimal(g, a) {
     g.bus.emit('sfx', def.sound || 'cluck'); return 'pet';
   }
   const hint = def.food && !a.fed ? ' · pas encore nourri (foin)' : a.type === 'cat' ? ' · ronronne 💤' : a.type === 'dog' ? ' · remue la queue 🐾' : '';
-  g.bus.emit('toast', `${def.n} — affection ${a.love}/100${hint}`);
+  g.bus.emit('toast', fill(MSG.animals.affection100, { def: def.n, love: a.love, hint }));
   return 'info';
 }
 
@@ -44,7 +45,7 @@ export function feedAll(g, home) {
 }
 
 export function animalsNewDay(S) {
-  for (const a of S.animals) {
+  for (const a of S.animals || []) {   // 04/12 (audit Q2)
     const def = ANIMALS[a.type] || {};
     if (def.prod && a.fed) {
       a.cycle = (a.cycle || 0) + 1;

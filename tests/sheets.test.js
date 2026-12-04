@@ -59,3 +59,18 @@ test('27/11 (lot 1, [10] [11]) : debout, Simplet garde ses bras ; Luna, Jojo et 
   for (const n of ['simplet_v2', 'luna_v3', 'jojo_v3', 'igor_v3']) assert.ok(src.includes(`'${n}'`), `${n} retouché par tools/stand-fix.py`);
   for (const n of ['simplet_v2', 'luna_v3', 'jojo_v3', 'igor_v3']) assert.equal(SHEETS[n].stand, 4);
 });
+
+// 04/12 (performances, sans perte) : le jeu charge sheets.gen.js (planches en WebP sans perte, assets/sheets/), généré depuis
+// sheets.js (source des outils) par tools/sheets-externes.py. Ils doivent rester d'accord (sinon : relancer l'outil).
+test('04/12 : sheets.gen.js à jour avec sheets.js (mêmes planches, mêmes champs, même image d’origine)', async () => {
+  const { createHash } = await import('node:crypto'), { existsSync } = await import('node:fs');
+  const G = (await import('../src/render/sheets.gen.js')).SHEETS;
+  assert.deepEqual(Object.keys(G), Object.keys(SHEETS), 'planches ajoutées ou retirées : python3 -I tools/sheets-externes.py');
+  for (const [k, s] of Object.entries(SHEETS)) for (const [f, v] of Object.entries(s)) {
+    if (typeof v === 'string' && v.startsWith('data:image/png;base64,')) {
+      const h = createHash('md5').update(v.slice('data:image/png;base64,'.length)).digest('hex').slice(0, 8);
+      assert.match(G[k][f], new RegExp(`^assets/sheets/[\\w.]+\\.webp\\?h=${h}$`), `${k}.${f} périmée : python3 -I tools/sheets-externes.py`);
+      assert.ok(existsSync(new URL('../' + G[k][f].split('?')[0], import.meta.url)), `${k}.${f} : fichier manquant`);
+    } else assert.deepEqual(G[k][f], v, `${k}.${f}`);
+  }
+});

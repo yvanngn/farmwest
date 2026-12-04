@@ -19,3 +19,7 @@ p = os.path.join(ROOT, 'src/render/sheets.js'); js = open(p).read()
 js = re.sub(r"\n  esprit2: \{[^\n]*?\}(,?)", '', js)
 head, tail = js.rsplit('};', 1); js = head.rstrip().rstrip(',') + ',\n' + line + '\n};' + tail
 open(p, 'w').write(js); print('esprit2', W, Hh)
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

@@ -3,6 +3,7 @@
 // l'endroit sur la ferme. Logique pure.
 import { BUILDINGS, BUILD_Y0 } from '../data/buildings.js';
 import { CFG } from '../config.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Emplacement d'un bâtiment construit : { x0, y0, x1, y1, door: { x, y } } ou null. (Anciennes parties : true = place d'origine.)
 export function bpos(built, id) {
   const v = built && built[id], B = BUILDINGS[id]; if (!v || !B) return null;
@@ -24,9 +25,9 @@ export function canPlace(rect, free) {
 export function placeBuilding(g, tx, ty, free) {
   const S = g.S, id = S.toPlace; if (!id || !BUILDINGS[id]) return false;
   const r = ghostRect(id, tx, ty);
-  if (!canPlace(r, free)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `🚧 Pas de place ici pour ${BUILDINGS[id].un} : il faut de l'herbe libre (et la place devant la porte).`); return false; }
+  if (!canPlace(r, free)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.placement.pasPlaceIci, { un: BUILDINGS[id].un })); return false; }
   S.built = { ...S.built, [id]: { x: r.x0, y: r.y0 } }; S.toPlace = null;
-  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', `${BUILDINGS[id].i} ${BUILDINGS[id].n} construit ici !`); g.bus.emit('built', id); return true;
+  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', fill(MSG.placement.construitIci, { id: BUILDINGS[id].i, id2: BUILDINGS[id].n })); g.bus.emit('built', id); return true;
 }
 // Les animaux d'un bâtiment se promènent devant lui.
 export function roamOf(built, id) { const p = bpos(built, id); return p && { x0: p.x0 - .5, y0: p.y1 + 1.3, w: p.x1 - p.x0 + 2, h: 2.4 }; }

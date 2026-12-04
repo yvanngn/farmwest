@@ -8,10 +8,6 @@ import { fmtTime } from '../systems/time.js';
 import { iconHTML } from './icons.js';
 import { xpBar } from '../systems/level.js';
 
-export function selIcon(S) {
-  const t = TOOLS.find(x => x.id === S.sel);
-  return t ? t.i : ITEMS[S.sel] ? ITEMS[S.sel].i : '✋';
-}
 
 // Jauge qui vire au orange puis au rouge vif, et tremble juste avant le rouge (et dans le rouge) pour alerter.
 export const gaugeLevel = r => r <= LOW_RED ? 'rouge' : r <= LOW_ORANGE ? 'orange' : 'ok';

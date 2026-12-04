@@ -14,6 +14,7 @@ import { energyCost as eCost, WOOD_GAIN, hitReady as hr } from '../data/tools.js
 import { lacks } from './skills.js';
 import { CFG } from '../config.js';
 import { MINING_GAIN, energyCost, hitReady } from '../data/tools.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const isOpen = S => ADMIN.on || (CFG.CAVE_OPEN && (!!S.wildOpen || CFG.ACCES_TEST));
 
@@ -24,7 +25,7 @@ export function pickTestSword(g, x, y) {
   const S = g.S;
   if (!testSwordHere(S) || x !== TEST_SWORD.x || y !== TEST_SWORD.y) return false;
   S.tools = { ...S.tools, sword: 1 };
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '🗡️ Tu as trouvé une épée !'); g.bus.emit('inv');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.wild.trouveUneEpee); g.bus.emit('inv');
   return true;
 }
 
@@ -36,7 +37,7 @@ export function jojoTalk(g, n) {
   const S = g.S;
   if (S.wildOpen || !(S.mail && S.mail.monstresRead)) return false;
   S.wildOpen = true; S.tools = { ...S.tools, sword: Math.max(1, (S.tools && S.tools.sword) || 0) };
-  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: JOJO_KEY, onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '🗡️ Tu as reçu une épée et 🗝️ la clé de la caverne !'); } });
+  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: JOJO_KEY, onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.wild.recuUneEpee); } });
   g.bus.emit('inv');
   return true;
 }
@@ -88,7 +89,7 @@ export function caveDoor(g, dir) {
   if (dir === 'prev' && n === 0) return 'foret';
   newRoom(g, dir === 'next' ? n + 1 : n - 1, dir === 'next' ? 'W' : 'E');
   g.enemies.length = 0; g.caveSeed = null;
-  g.bus.emit('sfx', 'door'); g.bus.emit('toast', `🕳️ ${TYPE_NAMES[S.wild.type]} — profondeur ${S.wild.n + 1}`); g.bus.emit('scene', 'wild');
+  g.bus.emit('sfx', 'door'); g.bus.emit('toast', fill(MSG.wild.profondeur, { type: TYPE_NAMES[S.wild.type], wild: S.wild.n + 1 })); g.bus.emit('scene', 'wild');
   return 'room';
 }
 
@@ -124,7 +125,7 @@ export function updateWild(g, dt) {
 export function chopCave(g, x, y) {
   const S = g.S, o = caveTree(S, x, y); if (!o) return false;
   if (S.sel !== 'axe') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', hasTool(S, 'axe') ? 'Il faut la hache 🪓' : 'Il me faudrait une hache.'); return false; }
-  if (o.t === 'oak') { const w = lacks(S, ['wood', 3]); if (w) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', '🌳 Un chêne, dur comme la pierre… ' + w); return false; } }
+  if (o.t === 'oak') { const w = lacks(S, ['wood', 3]); if (w) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.wild.cheneDurComme + w); return false; } }
   if (!hr(g)) return 'wait';
   const tier = toolTier(S, 'axe'); if (!useEnergy(g, eCost(tier))) return false;
   o.hp -= tier; o.shake = 0.25; g.bus.emit('swing', 'axe'); gainXp(g, 'wood', WOOD_GAIN.hit); g.bus.emit('objHit', { x, y, t: 'tree', broken: o.hp <= 0 });
@@ -151,10 +152,10 @@ export function hitBig(g, x, y) {
 // Coffre au bout du labyrinthe.
 export function openCaveChest(g, x, y) {
   const S = g.S, c = S.wild && S.wild.chest; if (!c || !chestAt(S, x, y)) return false;
-  if (c.open) { g.bus.emit('toast', '📦 Le coffre est vide.'); return true; }
+  if (c.open) { g.bus.emit('toast', MSG.wild.coffreEstVide); return true; }
   const R = CHEST[S.wild.type], money = R.money[0] + (g.rnd() * (R.money[1] - R.money[0] + 1) | 0);
   c.open = true; S.money += money; for (let k = 0; k < R.ore; k++) add(g, ORES[g.rnd() * ORES.length | 0], 1);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `💰 Trésor : ${money} $ et ${R.ore} pierre${R.ore > 1 ? 's' : ''} précieuse${R.ore > 1 ? 's' : ''} !`); g.bus.emit('inv');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.wild.tresorPierrePrecieuse, { money, ore: R.ore, ore2: R.ore > 1 ? 's' : '', ore3: R.ore > 1 ? 's' : '' })); g.bus.emit('inv');
   return true;
 }
 

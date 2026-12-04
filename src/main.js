@@ -70,6 +70,7 @@ import { pickTestSword } from './systems/wild.js';
 import { ensureNature, rainbowTick, pickFlower, digTreasure } from './systems/nature.js';
 import { doorAt } from './world/scenes.js';
 import { pickDrops, dropsAt, swapDrop, stackSize } from './systems/inventory.js';
+import { netDropsIn } from './systems/netdrops.js';
 import { updateWild } from './systems/wild.js';
 import { updateDedale } from './systems/dedale.js';
 import { updateGF } from './systems/gforet.js';
@@ -544,6 +545,9 @@ function frame(now) {
       if (moving && !dialog.isOpen && g.doorCd <= 0 && doorAt(S.scene || 'farm', ft.tx, ft.ty) && Math.hypot(ft.tx + .5 - S.x, ft.ty + .5 - S.y) < 1.25) { g.doorCd = 1; act(g, ft.tx, ft.ty); } }
     // objets au sol : ramassés en passant ; sac plein → proposer un échange (une fois par case)
     { const S = g.S, tx = Math.floor(S.x), ty = Math.floor(S.y - .2), here = tx + ',' + ty;
+      // 04/12 (chantier qualité, test à deux) : les objets posés par un AUTRE joueur se ramassent aussi en passant (avant, seulement si l'on avait
+      // soi-même un objet sur la même case : dropsAt ne voit que les siens). netPickAt ne réclame qu'une fois chaque objet.
+      if (mp && mp.pick && !dialog.isOpen && netDropsIn(g, S.scene || 'farm').some(d => d.x === tx && d.y === ty)) mp.pick(tx, ty);
       if (dropsAt(S, tx, ty).length && g.dropAsked !== here && !dialog.isOpen) {
         if (mp && mp.pick) mp.pick(tx, ty);   // 27/11 (lot 5) : objets partagés : le premier qui les ramasse les a (le serveur tranche)
         const left = pickDrops(g, tx, ty);

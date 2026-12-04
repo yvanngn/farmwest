@@ -11,6 +11,7 @@ import { energyCost, hitReady } from '../data/tools.js';
 import { toolTier } from './skills.js';
 import { ITEMS } from '../data/items.js';
 import { gainPxp, XP } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const LETTER_LEVEL = 5;
 export const METEOR_HITS = 5000, STONE_EVERY = 10;
@@ -28,7 +29,7 @@ export function letterTick(g) {
   const S = g.S, st = G(S);
   if (st.letter || level(S) < LETTER_LEVEL) return false;
   st.letter = true;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.golgolas.courrierAttendDans);
   return true;
 }
 // Lire la lettre (toucher la boîte aux lettres) : le chemin au sud de la gare s'ouvre.
@@ -39,22 +40,22 @@ export const LETTER = [
 ];
 export function readLetter(g) {
   const S = g.S, st = G(S);
-  if (!st.letter) { g.bus.emit('toast', '📭 La boîte aux lettres est vide.'); return 'empty'; }
+  if (!st.letter) { g.bus.emit('toast', MSG.golgolas.boiteAuxLettres); return 'empty'; }
   g.bus.emit('say', { name: 'Lettre de Golgolas', color: '#c8b8e8', lines: LETTER });
-  if (!st.read) { st.read = true; g.bus.emit('toast', '📜 Nouvelle quête principale : Le centre de Golgolas'); }
+  if (!st.read) { st.read = true; g.bus.emit('toast', MSG.golgolas.nouvelleQuetePrincipale); }
   return 'letter';
 }
 // Casser la météorite : pioche en main, énergie normale, 1 caillou tous les 10 coups.
 export function hitMeteor(g) {
   const S = g.S, st = G(S);
   if (meteorDone(S)) return 'done';
-  if (!hasTool(S, 'pick') || S.sel !== 'pick') { g.bus.emit('toast', '⛏️ Il faut une pioche en main pour attaquer la météorite.'); return 'nopick'; }
+  if (!hasTool(S, 'pick') || S.sel !== 'pick') { g.bus.emit('toast', MSG.golgolas.fautUnePioche); return 'nopick'; }
   if (!hitReady(g)) return 'wait';
   if (!useEnergy(g, energyCost(toolTier(S, 'pick')))) return 'tired';
   st.hits = Math.min(METEOR_HITS, st.hits + 1);
   g.bus.emit('swing', 'pick'); g.bus.emit('sfx', 'pick');
   if (st.hits % STONE_EVERY === 0) add(g, 'stone', 1);
-  if (meteorDone(S)) { gainPxp(g, XP.step, 'meteor'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '💥 La météorite vole en éclats ! Va parler à Golgolas.'); }
+  if (meteorDone(S)) { gainPxp(g, XP.step, 'meteor'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.golgolas.meteoriteVoleEclats); }
   return 'hit';
 }
 export const centerNeeds = S => CENTER_NEEDS[golgo(S).lvl] || null;
@@ -66,7 +67,7 @@ export function contributeCenter(g) {
   for (const k of ['wood', 'stone']) { const give = Math.min(S.inv[k] || 0, need[k] - (st.given[k] || 0)); if (give > 0) { add(g, k, -give); st.given[k] = (st.given[k] || 0) + give; moved[k] = give; } }
   for (const id of Object.keys(S.inv)) if (isMush(id)) { const give = Math.min(S.inv[id] || 0, need.mush - (st.given.mush || 0)); if (give > 0) { add(g, id, -give); st.given.mush = (st.given.mush || 0) + give; moved.mush = (moved.mush || 0) + give; } }
   const done = Object.entries(need).every(([k, v]) => (st.given[k] || 0) >= v);
-  if (done) { st.lvl++; st.given = {}; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🏛️ Le centre de Golgolas est remis en état ! Les piles du sac passent à ${CENTER_STACKS[st.lvl]} objets.`); g.bus.emit('inv'); return 'done'; }
+  if (done) { st.lvl++; st.given = {}; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.golgolas.centreGolgolasEst, { lvl: CENTER_STACKS[st.lvl] })); g.bus.emit('inv'); return 'done'; }
   return Object.keys(moved).length ? moved : 'nothing';
 }
 // Parler à Golgolas : selon l'avancée (météorite, matériaux, centre réparé).

@@ -3,6 +3,7 @@
 // mes coups partent par le réseau, l'autre les encaisse et renvoie ses PV. Le duel se fait avec des PV « de duel »
 // (pleins au départ) : les vrais PV reviennent ensuite, personne ne finit à la clinique. Pas de butin. Logique pure.
 import { TECHS, TECH_CD, CRIT_P, CRIT_MULT, ATB_RATE } from './battle.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // 25/11 (anti-triche) : celui qui ENCAISSE calcule les dégâts (même base pour tous, l'équipement ne compte pas),
 // vérifie le rythme des coups (pas plus vite que la jauge) et la recharge des techniques.
 export const DUEL_HP = 100, DUEL_ATK = 12;   // 💡
@@ -19,7 +20,7 @@ export const nearestPlayer = g => {
 export function askDuel(g, to = nearestPlayer(g)) {
   if (!to || g.battle) return false;
   g.duelAsked = to; send(g, { act: 'ask', to, name: g.S.name });
-  g.bus.emit('toast', `⚔️ Tu proposes un duel à ${(g.others[to] && g.others[to].name) || 'ce joueur'}…`);
+  g.bus.emit('toast', fill(MSG.duel.proposesDuel, { name: (g.others[to] && g.others[to].name) || 'ce joueur' }));
   return true;
 }
 export function startDuel(g, peer, name) {
@@ -52,7 +53,7 @@ export function onDuel(g, p) {
     return true;
   }
   if (p.act === 'go' && g.duelAsked === p.from && !B) { g.duelAsked = null; startDuel(g, p.from, p.name); return true; }
-  if (p.act === 'no') { g.duelAsked = null; g.bus.emit('toast', '⚔️ Duel refusé.'); return true; }
+  if (p.act === 'no') { g.duelAsked = null; g.bus.emit('toast', MSG.duel.duelRefuse); return true; }
   if (!B || !B.duel || B.duel.peer !== p.from || B.over) return false;
   B.duel.goneSince = null;   // il est bien là
   const f = B.foes[0];

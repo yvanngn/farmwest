@@ -3,6 +3,7 @@
 import { has, add } from './inventory.js';
 import { hasTool } from './skills.js';
 import { isRepaired } from './repair.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const OVEN_COST = { stone: 30, wood: 15 };
 export const restoQ = S => (S.resto ||= { asked: false, oven: false, knife: false });
@@ -11,7 +12,7 @@ function giveKnife(g, n) {
   const S = g.S, q = restoQ(S);
   q.knife = true;
   if (!hasTool(S, 'knife')) { S.tools = { ...S.tools, knife: 1 }; S.sel = 'knife'; }   // jamais deux fois le même outil
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '🔪 Tu as reçu le couteau ! Fleurs et champignons se cueillent maintenant (reste appuyé).'); g.bus.emit('inv');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.resto.recuCouteauFleurs); g.bus.emit('inv');
 }
 // Parler au cuistot : demande, rappel, ou remerciements + couteau. Renvoie true si la quête a parlé.
 export function cuistotTalk(g, n) {
@@ -19,7 +20,7 @@ export function cuistotTalk(g, n) {
   if (q.knife || (S.quests && S.quests.fete && S.quests.fete.done)) {   // 20/11 : quête « La cuisine du chef » : il offre le plan du chaudron (23/11 : dès le lendemain de la fête, pour cuisiner dès le jour 2)
     if ((S.recipes || []).includes('chaudron') || !n.chaudron) { if (!q.knife) return cuistotOven(g, n, q, say); return false; }
     S.recipes = [...(S.recipes || []), 'chaudron']; (S.quests ||= {}).cuisine = { plan: true };
-    say(n.chaudron, { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📜 Nouvelle recette : le chaudron (10 🪨 + 5 🪵) — 📜 Recettes'); } }); return true;
+    say(n.chaudron, { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.resto.nouvelleRecetteChaudron); } }); return true;
   }
   return cuistotOven(g, n, q, say);
 }
@@ -32,13 +33,13 @@ function cuistotOven(g, n, q, say) {
 // Toucher le four : avec le marteau et le matériel, il est réparé.
 export function repairOven(g) {
   const S = g.S, q = restoQ(S);
-  if (q.oven) { g.bus.emit('toast', '🔥 Le four chauffe. Le cuistot est ravi.'); return 'ok'; }
-  if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Le four est fissuré… Il faudrait le marteau 🔨 pour le réparer.'); return 'need'; }
+  if (q.oven) { g.bus.emit('toast', MSG.resto.fourChauffeCuistot); return 'ok'; }
+  if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.resto.fourEstFissure); return 'need'; }
   const miss = Object.entries(OVEN_COST).filter(([k, n]) => !has(S, k, n));
-  if (miss.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', `Pour réparer le four : ${OVEN_COST.stone} 🪨 et ${OVEN_COST.wood} 🪵 (tu as ${S.inv.stone || 0} 🪨, ${S.inv.wood || 0} 🪵).`); return 'missing'; }
+  if (miss.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.resto.pourReparerFour, { stone: OVEN_COST.stone, wood: OVEN_COST.wood, stone2: S.inv.stone || 0, wood2: S.inv.wood || 0 })); return 'missing'; }
   for (const [k, n] of Object.entries(OVEN_COST)) add(g, k, -n);
   q.oven = true; q.asked = true;
-  g.bus.emit('swing', 'hammer'); g.bus.emit('sfx', 'craft'); g.bus.emit('toast', '🔥 Le four est réparé ! Va le dire au cuistot.');
+  g.bus.emit('swing', 'hammer'); g.bus.emit('sfx', 'craft'); g.bus.emit('toast', MSG.resto.fourEstRepare);
   g.bus.emit('ovenFixed');
   return 'fixed';
 }
@@ -50,6 +51,6 @@ export function harryTalk(g, n) {
   if ((S.recipes || []).includes('chest') || !isRepaired(S, 'house')) return false;
   S.recipes = [...(S.recipes || []), 'chest'];
   g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: n.chest });
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', '📦 Nouvelle recette : le coffre (80 bois + 20 pierres) — 📜 Recettes');
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.resto.nouvelleRecetteCoffre);
   return true;
 }

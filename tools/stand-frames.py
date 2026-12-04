@@ -74,3 +74,7 @@ for k, line in enumerate(lines):
     lines[k] = line if redo else line.replace(', n: 4,', ', n: 4, stand: 4,', 1); done.append(name)
 open(P, 'w').write('\n'.join(lines))
 print('debout ajouté :', ', '.join(done) or 'rien (déjà fait)')
+
+# 04/12 : le jeu charge les planches en WebP sans perte (assets/sheets/, src/render/sheets.gen.js) : régénérés depuis sheets.js.
+import subprocess as _sp, sys as _sys, os as _os
+_sp.run([_sys.executable, "-I", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sheets-externes.py")], check=True)

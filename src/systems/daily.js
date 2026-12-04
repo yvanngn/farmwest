@@ -3,6 +3,7 @@ import { bump } from './stats.js';
 import { DAILY_FROM, DAILY_FIRST, DAILY_POOL } from '../data/daily.js';
 import { add, has } from './inventory.js';
 import { gainPxp, XP } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const dayNo = S => (S.year - 1) * 120 + S.season * 30 + S.day;
 export function dailyQuest(g) {
@@ -20,6 +21,6 @@ export function deliverDaily(g) {
   if (!q || q.done || !has(S, q.item, q.qty)) { g.bus.emit('sfx', 'denied'); return false; }
   add(g, q.item, -q.qty); S.money += q.reward; q.done = true; bump(g, 'demandes');   // 03/12 : compté pour la semaine du Maire (jour 3)
   gainPxp(g, XP.daily, 'daily');   // lot 8 : une quête (secondaire) résolue
-  g.bus.emit('sfx', 'coin'); g.bus.emit('toast', `📌 Quête du jour réussie : +${q.reward} $. Une nouvelle demain !`);
+  g.bus.emit('sfx', 'coin'); g.bus.emit('toast', fill(MSG.daily.queteJourReussie, { reward: q.reward }));
   return true;
 }

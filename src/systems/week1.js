@@ -5,6 +5,7 @@ import { isRepaired } from './repair.js';
 import { stats } from './stats.js';
 import { add } from './inventory.js';
 import { gainPxp, level } from './level.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 const talks = S => Object.values(S.social || {}).reduce((a, r) => a + (r.talks || 0), 0);
@@ -53,7 +54,7 @@ export function readWeek1(g) {   // appelé par la boîte aux lettres
   const S = g.S, w = W(S); if (w.read >= w.got) return false;
   const i = w.read++, L = WEEK1[i]; w.base[i] = snap(S);
   g.bus.emit('say', { name: `Lettre du Maire — jour ${i + 1}`, color: '#e6c34a', lines: [...L.lines, '📜 Objectifs du jour : ' + L.goals.map(x => x.t).join(' · ')] });
-  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', `📜 Nouvelle quête : La semaine du Maire — jour ${i + 1}`);
+  g.bus.emit('sfx', 'ui'); g.bus.emit('toast', fill(MSG.week1.nouvelleQueteSemaine, { valeur: i + 1 }));
   return true;
 }
 export const goalsOf = (S, i) => WEEK1[i].goals.map(x => ({ t: x.t, ok: !!(S.week1 && i < S.week1.read && x.done(S, S.week1.base[i])) }));
@@ -64,7 +65,7 @@ export function week1Rewards(g) {
     if (S.week1.done.includes(i) || !goalsOf(S, i).every(x => x.ok)) continue;
     S.week1.done.push(i); n++; const R = WEEK1[i].reward;
     S.money += R.money || 0; for (const [k, q] of Object.entries(R.items || {})) add(g, k, q);
-    gainPxp(g, 10, 'quest'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `🎁 Jour ${i + 1} réussi ! +${R.money} $ et un petit cadeau du Maire`); g.bus.emit('inv');
+    gainPxp(g, 10, 'quest'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.week1.jourReussiPetit, { valeur: i + 1, money: R.money })); g.bus.emit('inv');
   }
   return n;
 }

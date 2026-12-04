@@ -9,6 +9,7 @@ import { add, has } from './inventory.js';
 import { isWet } from './weather.js';
 import { useEnergy } from './player.js';
 import { hasTool } from './skills.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const cropProgress = (p, now) => Math.min(1, (now - p.t0) / 1000 / CROPS[p.crop].grow);
 export const isRipe = (p, now) => cropProgress(p, now) >= 1;
@@ -25,8 +26,8 @@ export function canTill(S, x, y) {
 export function till(g, x, y) {
   const S = g.S, k = key(x, y);
   if (isTilled(S, x, y)) return false;
-  if (!canTill(S, x, y)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', 'Impossible de bêcher ici : il faut de l’herbe libre sur la ferme.'); return false; }
-  if (!hasTool(S, 'shovel')) { g.bus.emit('toast', 'Il te faut la pelle (dans la grange) pour labourer.'); return false; }
+  if (!canTill(S, x, y)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.farming.impossibleBecherIci); return false; }
+  if (!hasTool(S, 'shovel')) { g.bus.emit('toast', MSG.farming.fautPelleDans); return false; }
   if (!useEnergy(g, 1)) return false;
   (S.tilled ||= {})[k] = 1;
   g.bus.emit('swing', 'shovel'); g.bus.emit('sfx', 'plant');
@@ -64,7 +65,7 @@ export function harvest(g, x, y) {
   g.bus.emit('sfx', 'harvest');
   g.bus.emit('swing', S.sel === 'sickle' ? 'sickle' : 'hand');
   ((S.quests ||= {}).champ ||= {}).recolte = true;
-  if (keys.length > 1) g.bus.emit('toast', `🌾 ${keys.length} carrés récoltés d'un coup !`);
+  if (keys.length > 1) g.bus.emit('toast', fill(MSG.farming.carresRecoltesCoup, { keys: keys.length }));
   tip(g, 'harvest', AIDE.harvestTip);
   return true;
 }

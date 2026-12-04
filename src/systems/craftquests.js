@@ -10,6 +10,7 @@ import { knows } from './cooking.js';
 import { knowsPot } from './pots.js';
 import { recipeOpen, gainPxp, XP } from './level.js';
 import { add, has } from './inventory.js';
+import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const CRAFT_HEART_PTS = 60;   // 💡 points d'amitié pour une demande livrée (250 points = 1 cœur)
 export const BOARD = 'panneau';
@@ -48,7 +49,7 @@ export function deliverCraft(g, who) {
   if (who !== BOARD && S.social[who]) S.social[who].points += CRAFT_HEART_PTS;
   gainPxp(g, XP.quest, 'craftQuest');
   g.bus.emit('sfx', 'coin');
-  g.bus.emit('toast', `🛠️ Demande livrée : +${q.reward} $${who !== BOARD ? ' et un peu d’amitié 💚' : ''}. Une autre la semaine prochaine !`);
+  g.bus.emit('toast', fill(MSG.craftquests.demandeLivreeUne, { reward: q.reward, BOARD: who !== BOARD ? ' et un peu d’amitié 💚' : '' }));
   return true;
 }
 export const craftLabel = q => `${q.qty} × ${(ITEMS[q.item] || {}).n || q.item}`;
