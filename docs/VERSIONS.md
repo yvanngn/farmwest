@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.23** — 2026-12-04 09:04 — Objets de la ferme et de la place en images
 - **0.6.22** — 2026-12-04 08:33 — Fleurs au sol avec leur image
 - **0.6.21** — 2026-12-04 08:12 — Hache de l'Aventurière : deux cases de dos refaites
 - **0.6.20** — 2026-12-03 23:41 — Profil : étape avatar après le code

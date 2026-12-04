@@ -46,6 +46,7 @@ import { CUEILLE_HITS } from '../systems/nature.js';
 import { GHOST } from '../data/npcs.js';
 // Buisson à baies (baies bleues quand il y en a).
 function drawBush(c, x, y, ripe, mure) {
+  if (ripe && drawDecor(c, mure ? 'haie_mures' : 'haie_baies', x * T + 8, y * T + 16, 17)) return; /* 04/12 : image fournie (Gemini) */
   const px = x * T, py = y * T;
   c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px + 1, py + 12, 14, 3);
   c.fillStyle = '#2f6a2a'; c.fillRect(px + 1, py + 5, 14, 9); c.fillRect(px + 3, py + 2, 10, 3);
@@ -54,6 +55,7 @@ function drawBush(c, x, y, ripe, mure) {
 }
 // Coffre en bois cerclé de fer, posé au sol.
 function drawChest(c, x, y, ch = {}) {
+  if ((!ch.color || ch.color === 'bois') && drawDecor(c, 'coffre', x * T + 8, y * T + 16, 16)) return; /* 04/12 : image fournie (Gemini) */
   const px = x * T, py = y * T, [d0, d1, d2] = CHEST_COLORS[ch.color] || CHEST_COLORS.bois;   // 25/11 : couleur choisie
   c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(px + 1, py + 13, 14, 3);
   c.fillStyle = d0; c.fillRect(px + 1, py + 5, 14, 9); c.fillStyle = d1; c.fillRect(px + 1, py + 3, 14, 4); c.fillStyle = d2; c.fillRect(px + 2, py + 3, 12, 1);
@@ -87,6 +89,7 @@ function drawGhost(c, x, y, now) {
 }
 // Chaudron en fonte sur trois pieds, bûches dessous ; vapeur quand un plat cuit.
 function drawPot(c, x, y, now, busy) {
+  if (drawDecor(c, 'chaudron', x * T + 8, y * T + 16, 16)) { if (busy) { c.fillStyle = 'rgba(240,240,240,.55)'; const f = (now / 200 | 0) % 3; c.fillRect(x * T + 5 + f, y * T - 2 - f, 3, 3); c.fillRect(x * T + 9 - f, y * T - 5 + f, 2, 2); } return; } /* 04/12 : image fournie (Gemini) */
   const px = x * T, py = y * T;
   c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px + 2, py + 13, 12, 2);
   c.fillStyle = '#6a4424'; c.fillRect(px + 3, py + 12, 10, 2);
@@ -97,6 +100,7 @@ function drawPot(c, x, y, now, busy) {
   if (busy) { c.fillStyle = 'rgba(255,255,255,.5)'; const k = (now / 200 | 0) % 3; c.fillRect(px + 6 + k, py + 2 - k % 2, 1, 2); c.fillRect(px + 9 - k, py + 1 + k % 2, 1, 2); }
 }
 function drawFire(c, x, y, now) {
+  if (drawDecor(c, 'feu_camp', x * T + 8, y * T + 16, 20)) { c.fillStyle = 'rgba(255,170,60,.16)'; c.fillRect(x * T - 4, y * T - 2, 24, 20); return; } /* 04/12 : image fournie (Gemini) */
   const px = x * T, py = y * T, f = (now / 120 | 0) % 3;
   c.fillStyle = 'rgba(255,170,60,.18)'; c.fillRect(px - 4, py - 2, 24, 20);
   for (const [a, b] of [[1, 11], [4, 13], [9, 13], [13, 11], [2, 8], [13, 8]]) { c.fillStyle = '#8f887f'; c.fillRect(px + a, py + b, 3, 2); }
@@ -110,6 +114,7 @@ const FLOWER_COL = Object.fromEntries(FLOWERS.flat().map(f => [f.id, f.c]));
 // Petite fleur : tige, feuilles et corolle qui se balance un peu.
 // 19/11 : souche (cernes, racines) ; un petit rejet vert apparaît quand elle va repousser.
 function drawStump(c, x, y, o) {
+  if (drawDecor(c, 'souche', x * T + 8 + (o.shake > 0 ? Math.round(Math.sin(o.shake * 40)) : 0), y * T + 16, 15)) return; /* 04/12 : image fournie (Gemini) */
   const px = x * T + (o.shake > 0 ? Math.round(Math.sin(o.shake * 40)) : 0), py = y * T, R = (a, b, w, h, k) => { c.fillStyle = k; c.fillRect(px + a, py + b, w, h); };
   R(2, 13, 12, 2, 'rgba(20,12,8,.3)'); R(4, 7, 8, 7, '#6e4426'); R(3, 12, 10, 2, '#5b3a22'); R(2, 13, 3, 1, '#5b3a22'); R(11, 13, 3, 1, '#5b3a22');
   R(4, 5, 8, 3, '#d9a870'); R(5, 6, 6, 1, '#b07a48'); R(7, 6, 2, 1, '#8a5a32'); R(4, 7, 1, 6, '#8a5a32'); R(10, 8, 1, 5, '#4a2c18');
@@ -430,6 +435,7 @@ let swing = null;
 
   // Lot 12 : petit tas de terre fraîchement retournée (on marche dessus, on le creuse à la pelle).
   function drawMound(c, x, y) {
+    if (drawDecor(c, 'tas_terre', x * T + 8, y * T + 15, 14)) return; /* 04/12 : image fournie (Gemini) */
     const px = x * T, py = y * T, R = (u, v, w, h, col) => { c.fillStyle = col; c.fillRect(px + u, py + v, w, h); };
     R(3, 11, 11, 2, 'rgba(40,25,10,.22)'); R(4, 8, 9, 4, '#7a5232'); R(5, 6, 7, 3, '#8e6440'); R(6, 5, 4, 2, '#a07450');
     R(5, 7, 2, 1, '#b8885c'); R(10, 9, 2, 1, '#5e3e24'); R(8, 6, 1, 1, '#c8a070');
@@ -687,6 +693,7 @@ let swing = null;
     } });
     if (scene === 'manu_cache' && S.cachette && S.cachette.chest && !S.cachette.taken) { const ch = S.cachette.chest; list.push({ z: ch.y + .8, d: () => drawChest(ctx, ch.x, ch.y, ch) }); }   // 25/11 : le coffre en or de Manu
     if (scene === 'farm' && S.tent) list.push({ z: S.tent.y + .9, d: () => { // tente du début
+      if (drawDecor(ctx, 'tente', S.tent.x * T + 8, S.tent.y * T + 16, 30)) return; /* 04/12 : image fournie (Gemini) */
       const x = S.tent.x * T, y = S.tent.y * T;
       ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(x - 3, y + 13, 22, 3);
       for (let i = 0; i < 12; i++) { ctx.fillStyle = i < 2 ? '#3f7a8a' : '#4f96a8'; ctx.fillRect(x + 8 - i - 1, y + 2 + i, (i + 1) * 2, 1); }
@@ -750,6 +757,7 @@ let swing = null;
         ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(cx - 20, cy + 10, 40, 4); ctx.fillStyle = '#f2a03a'; ctx.fillRect(cx - 20, cy + 10, Math.round(40 * left), 4); } });
     }
     if (scene === 'farm') list.push({ z: MAILBOX.y + .8, d: () => { const x = MAILBOX.x * T, y = MAILBOX.y * T, un = hasUnread(S);   // lot 13 : boîte aux lettres de la ferme
+      if (drawDecor(ctx, 'boite_lettres', x + 8, y + 16, 11)) { if (un) { const b = Math.round(Math.sin(now / 250) * 1.5); ctx.fillStyle = '#e8402e'; ctx.fillRect(x + 6, y - 14 + b, 4, 4); ctx.fillStyle = '#fff'; ctx.fillRect(x + 7, y - 13 + b, 2, 2); } return; } /* 04/12 : image fournie (Gemini) */
       ctx.fillStyle = '#5a3a22'; ctx.fillRect(x + 7, y + 4, 2, 12); ctx.fillStyle = '#3a5a8a'; ctx.fillRect(x + 3, y - 2, 10, 7); ctx.fillStyle = '#5a7aaa'; ctx.fillRect(x + 3, y - 2, 10, 2); ctx.fillStyle = '#1e2a40'; ctx.fillRect(x + 3, y + 5, 10, 1);
       ctx.fillStyle = un ? '#e0402a' : '#8a2a1a'; ctx.fillRect(x + 12, un ? y - 6 : y, 2, un ? 6 : 4); if (un) ctx.fillRect(x + 12, y - 6, 4, 2); } });
     if (scene === 'shop_gare') list.push({ z: 2.8, d: () => drawChar(ctx, 4.5 * T - 6, 2.8 * T - 19, COCHER_LOOK, 0, 0) });   // 01/12 : le cocher fait guichetier (planche cocher_v3)
@@ -785,6 +793,7 @@ let swing = null;
       if (!E && g.haileyStay) { const b = g.haileyStay; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), SUZIE.look, b.dir, 0, now) }); }   // 25/11 : Hailey reste devant l'étal
       if (E && E.buyer) { const b = E.buyer; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), SUZIE.look, b.dir, b.walking ? 1 + ((now / 85 | 0) % 8) : 0, now) }); } }   // 22/11 : Hailey vient acheter un pot   // 20/11 : Suzie à l'étal
     if (scene === 'place') list.push({ z: STAND_POS.y + .9, d: () => {   // 19/11 : l'étal de vente, sur la place du panneau
+      if (drawDecor(ctx, 'etal_stand', (STAND_POS.x + STAND_POS.w / 2) * T, (STAND_POS.y + 1) * T, STAND_POS.w * T + 2)) return; /* 04/12 : image fournie (Gemini) */
       const x = STAND_POS.x * T, y = STAND_POS.y * T, R2 = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); }, lots = (S.stand && S.stand.lots) || [];
       R2(0, 14, 32, 3, 'rgba(30,15,5,.3)');
       R2(1, -14, 2, 28, '#5a3a22'); R2(29, -14, 2, 28, '#5a3a22');   // poteaux

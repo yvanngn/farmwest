@@ -115,6 +115,7 @@ export function buildWest(name, season) {
   for (const [x0, y0, x1, y1] of block('K')) drawPlankPile(R, x0 * T, y0 * T, (x1 - x0 + 1) * T, (y1 - y0 + 1) * T);   // 19/11 : tas de planches (fermes voisines)
   for (const [x0, y0, x1, y1] of block('!')) {   // 19/11 : le grand panneau d'affichage de la place (calendrier, météo)
     const px = x0 * T, py = y0 * T, w = (x1 - x0 + 1) * T, h = (y1 - y0 + 1) * T;
+    if (decor('calendrier')) { R(px - 2, py + h - 2, w + 4, 4, 'rgba(30,15,5,.3)'); drawDecor(g, 'calendrier', px + w / 2, py + h + 2, w + 6); signBoard(R, px + w / 2, py - 20, 'CALENDRIER'); continue; }   // 04/12 : image fournie (Gemini)
     R(px - 2, py + h - 2, w + 4, 4, 'rgba(30,15,5,.3)');
     R(px + 6, py - 4, 4, h + 2, '#5b3a22'); R(px + w - 10, py - 4, 4, h + 2, '#5b3a22');   // pieds
     R(px - 2, py - 22, w + 4, 30, '#3f2615'); R(px, py - 20, w, 26, '#c99560'); R(px - 4, py - 25, w + 8, 4, '#8a5a32'); R(px - 4, py - 25, w + 8, 1, '#b07a48');   // planche + petit toit

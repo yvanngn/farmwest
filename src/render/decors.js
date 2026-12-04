@@ -2,7 +2,8 @@
 // assets/decors/*.png, outil tools/decors-from-planches.py). Qualité d'origine : l'image est réduite une seule fois à la
 // taille d'affichage réelle (pixels de l'écran), puis gardée en cache. Tant qu'une image n'est pas chargée, l'ancien
 // dessin par code sert de secours.
-export const DECORS = ['cactus_grand', 'cactus_petit', 'broussaille', 'sapin', 'cypres', 'arbre_fleurs', 'rocher_grand', 'rocher_bas', 'cailloux', 'caillou', 'roche_plate', 'roche_pilier',
+export const DECORS = ['haie_baies', 'haie_mures', 'coffre', 'chaudron', 'feu_camp', 'tente', 'boite_lettres', 'etal_stand', 'calendrier', 'tas_terre', 'trou', 'souche',   // 04/12 : objets de la ferme et de la place (Gemini)
+  'cactus_grand', 'cactus_petit', 'broussaille', 'sapin', 'cypres', 'arbre_fleurs', 'rocher_grand', 'rocher_bas', 'cailloux', 'caillou', 'roche_plate', 'roche_pilier',
   'filon_cuivre', 'filon_etain', 'filon_argent', 'filon_fer', 'filon_or', 'filon_or2', 'filon_cobalt', 'filon_zinc', 'filon_nickel', 'saloon', 'fontaine',
   'diligence_gauche', 'diligence_face', 'diligence_dos', 'roue', 'diligence_caisse', 'diligence_trot',
   'train_sud', 'train_nord', 'train_est', 'train_ouest',
@@ -23,7 +24,7 @@ export const TRAIN_CHIMNEY = 0.825;   // hauteur de la cheminée dans train_sud 
 export const VEIN_DECOR = { copper: 'filon_cuivre', tin: 'filon_etain', silver: 'filon_argent', iron: 'filon_fer', gold: 'filon_or', cobalt: 'filon_cobalt', zinc: 'filon_zinc', nickel: 'filon_nickel' };
 const IM = {}, CACHE = new Map();
 let ready = 0;
-const DECOR_REV = 24;   // 01/12 (étal du panneau, rev 11) : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
+const DECOR_REV = 25;   // 01/12 (étal du panneau, rev 11) : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
 export function preloadDecors(base = 'assets/decors/') {
   return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.png?r=' + DECOR_REV; IM[n] = i; })));
 }
