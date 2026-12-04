@@ -123,7 +123,7 @@ export function repairBench(g) {
   const c = WORKBENCH.cost;
   S.money -= c.money; add(g, 'wood', -c.wood); add(g, 'stone', -c.stone);
   S.workbench = true;
-  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', "L'établi de la maison est réparé ! 🛠️");
+  g.bus.emit('sfx', 'craft'); g.bus.emit('toast', MSG.economy.etabliMaisonEst);
   return true;
 }
 

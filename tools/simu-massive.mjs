@@ -13,7 +13,7 @@ if (!isMainThread) {
     try { r = playGame({ days: job.days, seed: job.seed, profil: job.profil }); } catch (e) { err = String(e && e.stack || e).split('\n').slice(0, 3).join(' ← '); }
     parentPort.postMessage(err ? { ...job, err } : {
       ...job, crashes: r.crashes.length, crash1: r.crashes[0] || null,
-      days: r.log.map(l => ({ d: l.day, lvl: l.lvl, money: l.money, earned: l.earned, spent: l.spent, outAt: l.outAt, news: l.news, act: l.actMin })),
+      days: r.log.map(l => ({ d: l.day, lvl: l.lvl, money: l.money, earned: l.earned, spent: l.spent, outAt: l.outAt, eatE: l.eatE || 0, food: l.food || 0, news: l.news, act: l.actMin })),
       steps: r.qDone, final: { money: r.S.money, xp: r.S.pxp || 0, wood: r.inv('wood'), stone: r.inv('stone') },
     });
   }
@@ -53,17 +53,17 @@ for (const p of PROFILS) {
 }
 L.push('', '> En temps réel : diviser le jour par ' + PROFILS.map(p => `${REAL[p]} (${p})`).join(', ') + ' pour obtenir le nombre de jours réels.', '');
 
-L.push('## Ennui : journées sans aucune nouveauté', '', 'Nouveauté = un outil, une recette, une zone, un objet jamais vu, ou une étape de quête.', '', '| Profil | Jours sans nouveauté (sur ' + DAYS + ') | Plus longue série | Dernière nouveauté (jour) | Nouveautés jours 1-30 | jours 31-' + DAYS + ' |', '|---|---|---|---|---|---|');
+L.push('## Ennui : journées sans aucune nouveauté', '', 'Nouveauté = un outil, une recette (cuisine comprise), une zone, un objet jamais vu (cueillette, collection), un poisson, ou une étape de quête.', '', '| Profil | Jours sans nouveauté (sur ' + DAYS + ') | Plus longue série | Dernière nouveauté (jour) | Nouveautés jours 1-30 | jours 31-' + DAYS + ' |', '|---|---|---|---|---|---|');
 for (const p of PROFILS) {
   const R = by[p], empty = R.map(r => r.days.filter(d => !d.news.length).length), streak = R.map(r => { let m = 0, c = 0; for (const d of r.days) { c = d.news.length ? 0 : c + 1; m = Math.max(m, c); } return m; });
   const last = R.map(r => (r.days.filter(d => d.news.length).at(-1) || {}).d), n1 = R.map(r => r.days.filter(d => d.d <= 30).reduce((a, d) => a + d.news.length, 0)), n2 = R.map(r => r.days.filter(d => d.d > 30).reduce((a, d) => a + d.news.length, 0));
   L.push(`| ${p} | ${fmt3(empty)} | ${fmt3(streak)} jours | ${fmt3(last)} | ${fmt3(n1)} | ${fmt3(n2)} |`);
 }
 
-L.push('', '## Énergie et argent', '', '| Profil | Énergie épuisée vers (heure) | Gagné / jour (j 1-30) | Gagné / jour (j 31-' + DAYS + ') | Argent au jour 30 | Argent au jour ' + DAYS + ' |', '|---|---|---|---|---|---|');
+L.push('', '## Énergie et argent', '', '| Profil | Énergie épuisée vers (heure) | Énergie regagnée en mangeant (/ jour) | Plats sur soi (médiane) | Gagné / jour (j 1-30) | Gagné / jour (j 31-' + DAYS + ') | Argent au jour 30 | Argent au jour ' + DAYS + ' |', '|---|---|---|---|---|---|---|---|');
 for (const p of PROFILS) {
   const R = by[p], out1 = R.flatMap(r => r.days.map(d => d.outAt)), e1 = R.map(r => Math.round(r.days.filter(d => d.d <= 30).reduce((a, d) => a + d.earned, 0) / 30)), e2 = R.map(r => Math.round(r.days.filter(d => d.d > 30).reduce((a, d) => a + d.earned, 0) / Math.max(1, DAYS - 30)));
-  L.push(`| ${p} | ${hh(med(out1))} (épuisée ${Math.round(100 * out1.filter(x => x != null).length / Math.max(1, out1.length))} % des jours) | ${fmt3(e1)} $ | ${fmt3(e2)} $ | ${fmt3(R.map(r => (r.days.find(d => d.d >= 30) || {}).money))} $ | ${fmt3(R.map(r => r.final.money))} $ |`);
+  L.push(`| ${p} | ${hh(med(out1))} (épuisée ${Math.round(100 * out1.filter(x => x != null).length / Math.max(1, out1.length))} % des jours) | ${fmt3(R.map(r => Math.round(r.days.reduce((a, d) => a + d.eatE, 0) / r.days.length)))} ⚡ | ${fmt3(R.map(r => med(r.days.map(d => d.food))))} | ${fmt3(e1)} $ | ${fmt3(e2)} $ | ${fmt3(R.map(r => (r.days.find(d => d.d >= 30) || {}).money))} $ | ${fmt3(R.map(r => r.final.money))} $ |`);
 }
 
 L.push('', '## Temps passé par activité (minutes de jeu par jour, médiane)', '');

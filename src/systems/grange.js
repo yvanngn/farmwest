@@ -39,7 +39,7 @@ export function grangeAction(g, tx, ty) {
     g.bus.emit('toast', t === 'p' ? 'Les planches cèdent !' : "L'éboulis s'effondre, le passage est libre !");
     return 'break';
   }
-  if (t === 'E') { g.bus.emit('toast', "Le tunnel continue derrière cet éboulement… impossible d'aller plus loin pour l'instant."); return 'collapse'; }
+  if (t === 'E') { g.bus.emit('toast', MSG.grange.tunnelContinueDerriere); return 'collapse'; }
   return 'none';
 }
 

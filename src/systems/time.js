@@ -20,6 +20,7 @@ import { DREAMS, FETE } from '../data/npcs.js';
 import { feteDue } from './fete.js';
 import { bedWait } from './netclock.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { TOOLS } from '../data/items.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function tickTime(g, dtMs) {
   g.timeAcc += dtMs;
@@ -40,7 +41,7 @@ export function newDay(g, slept) {
   S.minute = CFG.DAY_START;
   g.timeAcc = 0;
   if (slept) { S.energy = S.maxE; S.hp = S.maxHp; bump(g, 'nights'); }   // (statistiques : nuits dormies, lit ou tente)   // 27/11 (lot 1, [21]) : une nuit de sommeil rend toute la vie et toute l'énergie
-  else g.bus.emit('toast', "🌙 Nuit passée dehors sans dormir : aucune énergie récupérée. Dors sous ta tente !");   // l'énergie reste comme elle était
+  else g.bus.emit('toast', MSG.time.nuitPasseeDehors);   // l'énergie reste comme elle était
   S.weather = rollWeather(S.season, g.rnd()); forecastNewDay(g);   // 19/11 : la météo prévue sur le panneau de la place
   rollRainbow(g);
   animalsNewDay(S);
@@ -51,10 +52,20 @@ export function newDay(g, slept) {
     // 18/11 : le blé mûrit en un jour ; courrier des graines le lendemain de la pelle
   if (newSeason && S.objs) seasonRestock(g);
   if (newSeason) syncForest(S);   // lot 11 : nouveau labyrinthe dans la forêt   // lot 8 : la nature reprend ses droits à chaque saison
+  clearDrops(g);
   g.enemies.length = 0;
   g.bus.emit('newDay', { slept });
 }
 
+// 04/12 (décision de l'utilisateur) : la nuit, les objets laissés au sol disparaissent (avant, ils restaient pour toujours et
+// alourdissaient la sauvegarde). Les OUTILS posés au sol restent (on ne perd jamais sa hache). En multi, la nuit est la même pour
+// tous (heure du serveur) : on oublie aussi les objets posés par les autres et ce qui a déjà été ramassé.
+export function clearDrops(g) {
+  const S = g.S, isTool = id => TOOLS.some(t => t.id === id);
+  if (S.drops) S.drops = S.drops.filter(d => isTool(d.id));
+  if (g.netDrops) for (const k of Object.keys(g.netDrops)) if (!isTool(g.netDrops[k].id)) delete g.netDrops[k];
+  g.dropGone = {}; g.toolWarned = {};
+}
 // Lot 8 : transition de la nuit — un court moment où l'énergie remonte, un rêve ou une prémonition, puis sauvegarde automatique
 // (l'interface écoute 'night' ; la sauvegarde suit l'événement 'newDay').
 export function pickDream(g) {

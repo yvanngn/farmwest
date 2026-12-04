@@ -51,6 +51,10 @@ import { PATTERNS } from '../../src/data/patterns.js';
 import { lacks } from '../../src/systems/skills.js';
 import { NEED } from '../../src/data/tools.js';
 import { SCENES } from '../../src/world/scenes.js';
+import { pickFlower } from '../../src/systems/nature.js';
+import { ensureShrooms, pickShroom } from '../../src/systems/foret.js';
+import { POT_RECIPES } from '../../src/data/patterns.js';
+import { recipeOpen } from '../../src/systems/level.js';
 import { SHOP_BUYS } from '../../src/data/shops.js';
 import { ITEMS } from '../../src/data/items.js';
 import { levelOf } from '../../src/systems/level.js';
@@ -58,12 +62,12 @@ import { stats as statsOf, statsTick } from '../../src/systems/stats.js';
 
 // 04/12 (lot E1) : profils de joueur (hypothèses modifiables). Une journée de jeu ≈ 15 min réelles.
 //  stopE : il arrête ses activités sous cette part d'énergie ; bed : heure du coucher (minutes) ; eat : mange pour reprendre de
-//  l'énergie ; quests : suit les quêtes (sinon il explore et cueille) ; realPerDay : journées de jeu jouées par jour réel.
+//  l'énergie ; food : plats qu'il garde toujours sur lui (04/12 : un joueur a toujours un peu à manger) ; quests : suit les quêtes (sinon il explore et cueille) ; realPerDay : journées de jeu jouées par jour réel.
 export const PROFILS = {
-  tranquille: { stopE: 0.4, bed: 20 * 60, eat: false, quests: true, realPerDay: 2, label: 'Tranquille (30 min par jour)' },
-  moyen: { stopE: 0.06, bed: 23 * 60, eat: true, quests: true, realPerDay: 4, label: 'Moyen (1 h par jour)' },
-  acharne: { stopE: 0.06, bed: 24 * 60 + 30, eat: true, quests: true, realPerDay: 8, label: 'Acharné (2 h par jour)' },
-  decouvreur: { stopE: 0.2, bed: 22 * 60, eat: true, quests: false, realPerDay: 4, label: 'Découvreur (ignore les quêtes)' },
+  tranquille: { food: 2, stopE: 0.4, bed: 20 * 60, eat: true, quests: true, realPerDay: 2, label: 'Tranquille (30 min par jour)' },
+  moyen: { food: 4, stopE: 0.06, bed: 23 * 60, eat: true, quests: true, realPerDay: 4, label: 'Moyen (1 h par jour)' },
+  acharne: { food: 6, stopE: 0.06, bed: 24 * 60 + 30, eat: true, quests: true, realPerDay: 8, label: 'Acharné (2 h par jour)' },
+  decouvreur: { food: 3, stopE: 0.2, bed: 22 * 60, eat: true, quests: false, realPerDay: 4, label: 'Découvreur (ignore les quêtes)' },
 };
 
 export function playGame({ days: DAYS = 21, seed: SEED = 1, profil = 'moyen' } = {}) {
@@ -105,6 +109,9 @@ function collect() {   // ramasser ce qui est tombé dans la zone
 }
 const need = id => { if (isRepaired(g.S, id)) return { wood: 0, stone: 0 }; const n = needOf(g.S, id) || {}, r = repairState(g.S, id); return { wood: Math.max(0, (n.wood || 0) - (r.wood || 0)), stone: Math.max(0, (n.stone || 0) - (r.stone || 0)) }; };
 const inv = id => g.S.inv[id] || 0;
+const foodStock = () => Object.keys(g.S.inv).reduce((a, id) => a + (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20 ? g.S.inv[id] || 0 : 0), 0);   // plats qui rendent vraiment de l'énergie
+const canCook = id => { const r = POT_RECIPES[id]; return r && safe('', () => recipeOpen(g.S, r)) && Object.entries(r.in).every(([k, n]) => inv(k) >= n); };
+const nextRecipe = fresh => Object.keys(POT_RECIPES).filter(id => canCook(id) && (!fresh || !(g.S.recipes || []).includes(id))).sort((a, b) => ((ITEMS[b] && ITEMS[b].eat && ITEMS[b].eat.e) || 0) - ((ITEMS[a] && ITEMS[a].eat && ITEMS[a].eat.e) || 0))[0];
 const potToMake = () => (g.S.recipes || []).includes('chaudron') && !(g.S.pots || []).length && !inv('chaudron');
 const wantWood = () => need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5;
 const fourToBuild = () => !!(g.S.mail && g.S.mail.forgeRead) && !(g.S.forge && g.S.forge.four);
@@ -112,6 +119,7 @@ const wantStone = () => need('house').stone + need('grange').stone + (g.S.resto 
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 const STRATS = [
+  // 04/12 (l'utilisateur) : quêtes, puis bois et pierres tant qu'il y a de l'énergie ; ensuite (sans énergie) cueillir, cuisiner, manger
   { n: 'courrier', serves: ['champ.courrier', 'golgolas.lettre', 'forge.lettre', 'monstres.lettre'],
     want: () => g.mailDay !== day() || week1Unread(g.S) || hasUnread(g.S), run: () => { g.mailDay = day(); go('farm'); safe('boîte aux lettres', () => openMailbox(g)); safe('lettre du Maire', () => readWeek1(g)); pass(); } },
   { n: 'tente', serves: ['debut.tente', 'semaine1.g0'], want: () => inv('tent') > 0 && !g.S.tent, run: () => { go('farm'); g.S.x = 5.5; g.S.y = 10.4; safe('tente', () => deployTent(g)); pass(); } },   // devant la cabane (TENT_ZONE, camp.js)
@@ -169,17 +177,19 @@ const STRATS = [
   { n: 'baies', serves: ['semaine6.g1', 'cuisine.cuire'], want: () => Math.max(inv('berry'), inv('mure')) < 4 && (g.S.recipes || []).includes('chaudron') && g.berryDay !== day(), run: () => {
     g.berryDay = day(); go('farm'); for (const [x, y] of BUSHES) { at(x, y); safe('cueillir', () => pickBush(g, x, y)); pass(300); } collect(); } },   // les baies tombent au sol
   { n: 'chaudron', serves: ['semaine6.g0', 'semaine6.g1', 'cuisine.fabriquer', 'cuisine.poser', 'cuisine.cuire'], want: () => (g.S.recipes || []).includes('chaudron') && (!(g.S.pots || []).length || (Math.max(inv('berry'), inv('mure')) >= 4 && !(g.S.pots || []).some(p => p.cook))) && g.potDay !== day(), run: () => {
-    g.potDay = day(); go('farm');
+    go('farm');
     if (!(g.S.pots || []).length) { if (!inv('chaudron')) safe('fabriquer le chaudron', () => craftHand(g, 'chaudron'));
       if (inv('chaudron')) { let ok = false; for (let y = 10; y < 26 && !ok; y++) for (let x = 8; x < 26 && !ok; x++) { if (g.S.objs[x + ',' + y]) continue; g.S.x = x + .5; g.S.y = y + 1.5; ok = !!safe('poser le chaudron', () => placePot(g, x, y)); } } }   // première case d'herbe libre près de la cabane
+    if (!(g.S.pots || []).length) return 'pas encore de chaudron';   // (réessayé plus tard dans la journée, quand il aura les pierres)
+    g.potDay = day();
     const pot = (g.S.pots || [])[0], b = inv('berry') >= 4 ? 'berry' : 'mure'; if (pot && inv(b) >= 4) {   // confiture : 4 baies (data/patterns.js)
       g.S.x = pot.x + .5; g.S.y = pot.y + 1.4; safe('cuire', () => cookPot(g, pot, { [b]: 4 })); }
     pass(); } },
-  { n: 'reprendre au chaudron', serves: ['semaine6.g1', 'cuisine.cuire'], want: () => (g.S.pots || []).some(p => p.cook) && g.takeDay !== day(), run: () => {
-    g.takeDay = day(); go('farm'); for (const p of g.S.pots) if (p.cook) { g.S.x = p.x + .5; g.S.y = p.y + 1.4; safe('reprendre le plat', () => usePot(g, p)); pass(); } } },
-  { n: 'manger', serves: [], want: () => P.eat && g.S.energy < 35 && Object.keys(g.S.inv).some(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20), run: () => {
+  { n: 'reprendre au chaudron', serves: ['semaine6.g1', 'cuisine.cuire'], want: () => (g.S.pots || []).some(p => p.cook), run: () => {
+    go('farm'); for (const p of g.S.pots) if (p.cook) { g.S.x = p.x + .5; g.S.y = p.y + 1.4; safe('reprendre le plat', () => usePot(g, p)); pass(); } } },
+  { n: 'manger', serves: [], want: () => P.eat && g.S.energy < (Math.max(0.3, P.stopE) + 0.05) * (g.S.maxE || 100) && Object.keys(g.S.inv).some(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20), run: () => {
     const id = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat).sort((a, b) => ITEMS[b].eat.e - ITEMS[a].eat.e)[0];
-    safe('manger', () => consume(g, id)); clock.t += 1500; g.eating = null; } },
+    const e0 = g.S.energy; safe('manger', () => consume(g, id)); clock.t += 1500; g.eating = null; g.eatE = (g.eatE || 0) + Math.max(0, g.S.energy - e0); } },
   { n: 'champ', serves: ['champ.becher', 'champ.semer', 'champ.recolter', 'agri.becher', 'agri.semer', 'agri.recolter'], want: () => (g.S.tools || {}).shovel && (inv('wheat_seed') > 0 || Object.values(g.S.plots || {}).some(p => safe('', () => isRipe(p, clock.t)))) && g.fieldDay !== day() && !tired(), run: () => {
     g.fieldDay = day(); go('farm'); let n = 0;
     if ((g.S.tools || {}).sickle) { g.S.sel = 'sickle'; for (const k of Object.keys(g.S.plots || {})) { const [x, y] = k.split(',').map(Number); if (safe('', () => isRipe(g.S.plots[k], clock.t))) { at(x, y); safe('récolter', () => harvest(g, x, y)); pass(); n++; break; } } collect(); }
@@ -198,11 +208,12 @@ const STRATS = [
     g.seedDay = day(); go('town'); const ids = Object.keys(ITEMS).filter(id => ITEMS[id].seed && ITEMS[id].buy).sort((a, b) => ITEMS[a].buy - ITEMS[b].buy);
     let n = 0; for (const id of ids) { const k = Math.min(20, Math.floor((g.S.money * 0.3) / ITEMS[id].buy)); if (k > 0 && safe('acheter', () => buy(g, id, k))) { n += k; break; } }
     go('farm'); if (!n) return 'rien à acheter'; } },
-  { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 2, run: () => {
-    g.roomDay = day(); const KEEP = 10, keep = id => ['wood', 'stone', 'tent', 'wheat_seed', 'carrot_seed', 'corn_seed', 'berry', 'mure'].includes(id) || (ITEMS[id] && ITEMS[id].tool);
-    go('town');   // une pile (10) de chaque objet ; le reste se vend chez le marchand qui le prend, sinon à l'étal
-    for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) if (!keep(id) && (g.S.inv[id] || 0) > KEEP && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - KEEP; if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
-    go('place'); for (const id of Object.keys(g.S.inv).filter(id => !keep(id) && (g.S.inv[id] || 0) > KEEP && ITEMS[id] && ITEMS[id].p)) safe('étal', () => listItem(g, id, g.S.inv[id] - KEEP, 1));
+  { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
+    g.roomDay = day();   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
+    const keepN = id => ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
+    go('town');
+    for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - k; } if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
+    go('place'); for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && ITEMS[id].p) safe('étal', () => listItem(g, id, g.S.inv[id] - k, 1)); }
     go('farm'); } },
   { n: 'creuser les tas', serves: ['rouky.os', 'pages.pages'], want: () => (g.S.tools || {}).shovel && g.digDay !== day() && !tired(), run: () => {
     g.digDay = day(); let n = 0;
@@ -236,6 +247,19 @@ const STRATS = [
     safe('dons au centre', () => contributeCenter(g)); collect(); go('farm'); } },
   { n: 'explorer', serves: [], want: () => !P.quests && g.exploreDay !== day(), run: () => {
     g.exploreDay = day(); for (const z of ['place', 'town', 'rondpoint', 'quartier', 'ranch', 'plage', 'port', 'gare', 'carriere', 'foret']) { go(z); pass(2000); } go('farm'); } },
+  { n: 'cueillette', serves: ['semaine6.g1', 'cuisine.cuire'], want: () => (g.S.tools || {}).knife && g.pickDay !== day(), run: () => {   // (cueillir ne coûte pas d'énergie : on le fait même fatigué)
+    g.pickDay = day(); let n = 0;   // baies et mûres de la ferme, fleurs au couteau (toutes les zones visitées), champignons de la forêt
+    go('farm'); for (const [x, y] of BUSHES) { at(x, y); if (safe('cueillir', () => pickBush(g, x, y))) n++; pass(300); } collect();
+    for (const sc of ['farm', 'place', 'quartier', 'rondpoint', 'ranch']) { go(sc); const N = safe('', () => ensureNature(g, sc)); const fl = Object.keys((N && N.flowers) || (g.S.nature && g.S.nature[sc] && g.S.nature[sc].flowers) || {}).slice(0, 4);
+      for (const k of fl) { const [x, y] = k.split(',').map(Number); at(x, y); for (let i = 0; i < 4; i++) { const r = safe('fleur', () => pickFlower(g, x, y)); pass(400); if (r !== 'progress') { if (r) n++; break; } } } }
+    if (g.S.flags && g.S.flags.foretTree) { go('foret'); const M = safe('', () => ensureShrooms(g)) || {};
+      for (const k of Object.keys(M).slice(0, 6)) { const [x, y] = k.split(',').map(Number); at(x, y); for (let i = 0; i < 4; i++) { const r = safe('champignon', () => pickShroom(g, x, y)); pass(400); if (r !== 'progress') { if (r) n++; break; } } } }
+    go('farm'); if (!n) return 'rien à cueillir'; } },
+  { n: 'cuisiner', serves: ['cuisine.cuire', 'semaine6.g1'], want: () => (g.S.pots || []).some(p => !p.cook) && (foodStock() < P.food || nextRecipe(true)), run: () => {   // (plusieurs fois par jour : dès qu'un chaudron est libre)
+    go('farm'); let n = 0;
+    for (const pot of g.S.pots || []) { if (pot.cook) continue; const id = nextRecipe(true) || nextRecipe(false); if (!id) break;   // d'abord une recette jamais faite (on explore), sinon de quoi manger
+      g.S.x = pot.x + .5; g.S.y = pot.y + 1.4; if (safe('cuisiner ' + id, () => cookPot(g, pot, { ...POT_RECIPES[id].in }))) n++; pass(); }
+    if (!n) return 'rien à cuisiner'; } },
   { n: 'vendre à l’étal', serves: ['etal.vendre', 'etal.vendu', 'agri.vendre', 'chezsoi.etal'], want: () => !g.soldDay || day() - g.soldDay >= 2, run: () => {
     go('place'); pass(); const id = ['flower', 'wood', 'stone'].find(i => inv(i) > 0); if (!id) return 'rien à vendre';
     g.soldDay = day(); safe('mettre en vente', () => listItem(g, id, 1, 1)); pass(); go('farm'); } },
@@ -248,20 +272,21 @@ const STRATS = [
 const log = [], qDone = {};
 const snapQuests = () => { for (const id of Object.keys(QUESTS)) { if (!questVisible(g.S, id)) continue; const { done } = questProgress(g.S, id); QUESTS[id].steps.forEach((s, i) => { const k = id + '.' + s.id; if (done[i] && !qDone[k]) qDone[k] = day(); }); } };
 // relevés : nouveautés du jour (outils, recettes, zones, objets, étapes de quêtes), argent, énergie, niveau, temps par activité
-const seenSet = () => new Set([...Object.keys(g.S.tools || {}).map(k => 'outil:' + k), ...(g.S.recipes || []).map(k => 'recette:' + k), ...[...visited].map(k => 'zone:' + k), ...Object.keys(g.S.seen || {}).map(k => 'objet:' + k)]);
+const seenSet = () => new Set([...Object.keys(g.S.tools || {}).map(k => 'outil:' + k), ...(g.S.recipes || []).map(k => 'recette:' + k), ...[...visited].map(k => 'zone:' + k), ...Object.keys(g.S.seen || {}).map(k => 'objet:' + k), ...Object.keys(g.S.fishLog || {}).map(k => 'poisson:' + k)]);
 let known = seenSet();
 for (let d = 0; d < DAYS; d++) {
   const today = day(), did = [], st0 = { ...statsOf(g.S) }, m0 = g.S.money, xp0 = g.S.pxp || 0, actMin = {};
-  let outAt = null;
+  let outAt = null; g.eatE = 0;
   // une stratégie qui ne fait rien avancer deux fois de suite est laissée de côté jusqu'au lendemain
   const key = () => JSON.stringify([g.S.inv, g.S.tools, g.S.tent, g.S.repair, g.S.resto, g.S.quests, g.S.week1, g.S.stand && g.S.stand.lots, g.S.golgo, g.S.forge, g.S.fishLog, g.S.mail, g.S.plots, g.S.scene === 'farm' ? 0 : 1]);   // (tout ce qu'une action peut faire avancer)
   const stuck = {};
   for (let step = 0; step < 120 && g.S.minute < Math.min(P.bed, CFG.BED_LIMIT - 30); step++) {
     // bois ou pierres d'abord ? celle dont il manque proportionnellement le plus (l'énergie ne suffit pas pour tout)
-    const order = inv('stone') / Math.max(1, wantStone()) < inv('wood') / Math.max(1, wantWood()) ? [...STRATS].sort((a, b) => (b.n.startsWith('pierres') ? 1 : 0) - (a.n.startsWith('pierres') ? 1 : 0)) : STRATS;
+    const order = inv('stone') / Math.max(1, wantStone()) <= inv('wood') / Math.max(1, wantWood()) ? [...STRATS].sort((a, b) => (b.n.startsWith('pierres') ? 1 : 0) - (a.n.startsWith('pierres') ? 1 : 0)) : STRATS;   // bois ou pierres d'abord ? celle dont il manque le plus (pierres si égalité)
     const s = order.find(s => (stuck[s.n] || 0) < 2 && safe('choix ' + s.n, () => s.want()));
     if (!s) break;
-    const k0 = key(), t0 = g.S.minute, r = safe(s.n, () => s.run());
+    const k0 = key(), t0 = g.S.minute, st0 = inv('stone'), w0 = inv('wood'), r = safe(s.n, () => s.run());
+    if (process.env.FLUX) { (g.flux ||= {})[s.n] ||= { stone: 0, wood: 0 }; g.flux[s.n].stone += inv('stone') - st0; g.flux[s.n].wood += inv('wood') - w0; }
     actMin[s.n] = (actMin[s.n] || 0) + Math.max(0, g.S.minute - t0);
     if (outAt == null && tired()) outAt = g.S.minute;
     if (key() === k0 || typeof r === 'string') stuck[s.n] = (stuck[s.n] || 0) + 1; else { stuck[s.n] = 0; s.lastEffect = today; }
@@ -280,7 +305,7 @@ for (let d = 0; d < DAYS; d++) {
   const st1 = statsOf(g.S);
   log.push({ day: today, did: [...new Set(did)], wood: inv('wood'), stone: inv('stone'), money: g.S.money, energy: Math.round(g.S.energy), level: g.S.pxp,
     lvl: levelOf(g.S.pxp || 0), xp: (g.S.pxp || 0) - xp0, earned: (st1.earned || 0) - (st0.earned || 0), spent: (st1.spent || 0) - (st0.spent || 0), dMoney: g.S.money - m0,
-    outAt, news: [...news, ...steps], actMin });
+    outAt, eatE: Math.round(g.eatE || 0), food: foodStock(), news: [...news, ...steps], actMin });
 }
 
 if (process.env.DEBUG) { console.log('baies', inv('berries'), 'mûres', inv('mures'), 'pots', JSON.stringify(g.S.pots), 'recettes', g.S.recipes); console.log(toasts.filter(t => /baie|chaudron|🍲|mûre|cuis/i.test(t.t)).slice(-12).map(t => 'j' + t.day + ' ' + t.t).join('\n')); console.log('outils', g.S.tools, 'énergie', g.S.energy, 'bois voulu', wantWood(), 'pierres voulues', wantStone(), 'grange', need('grange'), 'repair', JSON.stringify(g.S.repair));
@@ -288,5 +313,6 @@ if (process.env.DEBUG) { console.log('baies', inv('berries'), 'mûres', inv('mur
   const N = (g.S.nature || {}).carriere; console.log('carrière', N && Object.values(N.rocks || {}).map(o => (o.border ? 'b' : '') + o.t).reduce((a, x) => (a[x] = (a[x] || 0) + 1, a), {}));
   for (const s of STRATS) console.log(s.n, safe('', () => s.want())); }
 
+  if (process.env.FLUX) console.log(JSON.stringify(g.flux));
   return { g, S: g.S, toasts, crashes, log, qDone, STRATS, day, inv, profil, P };
 }

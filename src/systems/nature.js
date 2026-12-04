@@ -165,7 +165,7 @@ export function rainbowTick(g) {
   const S = g.S, R = S.rainbow;
   if (!rainbowVisible(S) || R.told) return false;
   R.told = true;
-  g.bus.emit('toast', "🌈 Un arc-en-ciel au-dessus de la ferme ! On dit qu'un trésor se cache à son pied…");
+  g.bus.emit('toast', MSG.nature.arcCielDessus);
   return true;
 }
 

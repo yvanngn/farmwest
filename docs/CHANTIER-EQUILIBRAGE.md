@@ -32,7 +32,13 @@ s'il n'apporte plus rien (❓ à trancher en fin de chantier).
   - **Ennui** : ≈ 70 nouveautés les 30 premiers jours, ≈ 5 entre les jours 31 et 120 ; plus longue série sans nouveauté : ≈ 2 mois.
   - **Argent** : ≈ 60 $ gagnés par jour au 1er mois, ≈ 13 $ ensuite.
   - À lire avec la limite du robot : il ne joue pas encore les monstres et la caverne, le dédale profond, les animaux, la forge après le gros four, le zoo, le musée.
-- **Constat technique** : les objets laissés au sol ne disparaissent jamais (`S.drops`) : 1 150 objets après 40 jours pour le robot (sac plein), 104 Ko d'une sauvegarde de 154 Ko envoyée au serveur toutes les 30 s. ❓ À décider : les faire disparaître au bout de N jours, ou regrouper ceux d'une même case.
+- ✅ **Objets au sol nettoyés la nuit** (décision de l'utilisateur, 04/12) : `clearDrops` (time.js), outils gardés ; test.
+- **Référence n° 2 (04/12, après la nourriture)** : le robot cueille (baies, mûres, fleurs, champignons), cuisine (recettes nouvelles d'abord, puis pour garder des plats : 2 / 4 / 6 selon le profil), mange quand l'énergie baisse, gère son sac (12 cases : il vend ce qui ne lui sert pas). Les nouveautés comptent la cuisine, la cueillette, les poissons et la collection. 100 parties de 120 jours :
+  - Niveaux (moyen) : 5 au jour 7, 7 au jour 31, 8 au jour 55, **9 au jour 85**, 10 dans 8 % des parties ; tranquille : 9 au jour 100.
+  - **La nourriture rend peu** : ≈ 10 ⚡ regagnés par jour en mangeant (baies et mûres limitées, une confiture = 4 baies) ; l'énergie s'épuise toujours vers 8 h 50 (66 % des jours, moyen) et 7 h 50 (tranquille, tous les jours).
+  - **Ennui** : ≈ 75 nouveautés le 1er mois, ≈ 11 ensuite ; ≈ 100 jours sur 120 sans nouveauté ; plus longue série ≈ 33 jours (moyen), ≈ 51 (tranquille).
+  - **Sac de 12 cases** : il déborde dès qu'on cueille et qu'on garde des plats ; des pierres cassées restaient au sol (puis nettoyées la nuit) tant que le robot ne vidait pas son sac.
+  - Toujours à ajouter au robot : monstres et caverne, dédale, animaux, forge complète, zoo, musée.
 - [ ] `tools/simu-massive.mjs` : **des centaines de parties** (4 profils × N graines × 120 jours), en parallèle sur les cœurs (worker_threads) ; objectif : < 5 min pour 400 parties.
 - [ ] Résultats agrégés : médiane et dispersion (10 % / 90 %) par jour, par profil → `docs/equilibrage/<date>.json` (historique) et `docs/EQUILIBRAGE.md` (constats).
 - [ ] **Détecteurs** :

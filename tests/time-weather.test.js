@@ -82,3 +82,13 @@ test('27/11 (lot 1, [21]) : une nuit de sommeil normale rend toute la vie et tou
   newDay(g, true); assert.equal(S.energy, 100); assert.equal(S.hp, 100);
   const b = makeGame({ state: { energy: 12, hp: 30 } }); newDay(b.g, false); assert.equal(b.S.hp, 30, 'nuit dehors sans dormir : rien');
 });
+
+// 04/12 (décision de l'utilisateur) : la nuit, les objets non ramassés disparaissent (sauvegarde allégée) ; les outils restent.
+test('04/12 : la nuit nettoie les objets laissés au sol, mais garde les outils (et oublie ceux des autres joueurs)', async () => {
+  const { makeGame } = await import('./helpers.js'), { newDay } = await import('../src/systems/time.js');
+  const { g, S } = makeGame({ state: { drops: [{ id: 'wood', n: 3, x: 5, y: 5, scene: 'farm' }, { id: 'stone', n: 1, x: 6, y: 5, scene: 'carriere' }, { id: 'axe', n: 1, x: 7, y: 5, scene: 'farm', nid: 'u:1' }] } });
+  g.netDrops = { 'v:1': { nid: 'v:1', id: 'berry', n: 2 }, 'v:2': { nid: 'v:2', id: 'pick', n: 1, o: 'v' } }; g.dropGone = { 'v:0': true };
+  newDay(g, true);
+  assert.deepEqual(S.drops.map(d => d.id), ['axe']);
+  assert.deepEqual(Object.keys(g.netDrops), ['v:2']); assert.deepEqual(g.dropGone, {});
+});

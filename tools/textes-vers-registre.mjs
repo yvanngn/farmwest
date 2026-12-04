@@ -46,15 +46,17 @@ const varName = (expr, used) => {
   let b = (ids.pop() || 'valeur').replace(/[^\w]/g, ''); let n = b, i = 2; while (used.has(n)) n = b + i++; used.add(n); return n;
 };
 const MSG = {}, report = [];
+// messages déjà rangés : on les garde (fusion), et leurs clés restent prises
+const OLD = existsSync(OUT) ? (await import(OUT + '?t=' + Date.now())).MSG : {};
 for (const f of files) {
   let s = readFileSync(f, 'utf8'); const sys = basename(f, '.js'), rel = relative(ROOT, f);
-  const edits = [], usedKeys = new Set();
+  const edits = [], usedKeys = new Set(Object.keys(OLD[sys] || {}));
   const re = /emit\(\s*'(?:toast|say|pop)'\s*,\s*/g; let m;
   while ((m = re.exec(s))) {
     // cible : le 1er argument s'il est une chaîne, sinon text: / lines: / t: dans l'objet qui suit (même ligne)
     let i = m.index + m[0].length;
-    if (s[i] === '{') { const lineEnd = s.indexOf('\n', i); const seg = s.slice(i, lineEnd); const k = /(?:\btext|\blines|\bt)\s*:\s*(['`])/.exec(seg); if (!k) continue; i = i + k.index + k[0].length - 1; }
-    if (!['\'', '`'].includes(s[i])) continue;
+    if (s[i] === '{') { const lineEnd = s.indexOf('\n', i); const seg = s.slice(i, lineEnd); const k = /(?:\btext|\blines|\bt)\s*:\s*(['`"])/.exec(seg); if (!k) continue; i = i + k.index + k[0].length - 1; }
+    if (!['\'', '`', '"'].includes(s[i])) continue;
     const L = readLiteral(s, i); if (!L) continue;
     const fixed = L.parts.filter(p => p.t === 'txt').map(p => p.v).join(' ');
     if (!/[a-zàâçéèêëîïôûùüÿœ]{3,}/i.test(fixed) || !FR.test(fixed)) continue;   // pas une phrase (émoji, nombre…)
@@ -63,7 +65,7 @@ for (const f of files) {
     const exprs = L.parts.filter(p => p.t === 'expr');
     const repl = exprs.length ? `fill(${ref}, { ${exprs.map(p => (p.n === p.v ? p.n : `${p.n}: ${p.v}`)).join(', ')} })` : ref;
     // valeur dans le fichier de données : chaîne simple (guillemets simples), contenu identique pour un texte fixe
-    let val = L.q === '\'' ? L.raw : '\'' + tpl.replace(/\\`/g, '`').replace(/'/g, '\\\'').replace(/\\\\'/g, '\\\'') + '\'';
+    let val = L.q === '\'' ? L.raw : L.q === '"' ? '\'' + L.parts[0].v.replace(/(?<!\\)'/g, '\\\'') + '\'' : '\'' + tpl.replace(/\\`/g, '`').replace(/'/g, '\\\'').replace(/\\\\'/g, '\\\'') + '\'';
     if (L.q === '`' && !exprs.length) val = '\'' + L.parts[0].v.replace(/\\`/g, '`').replace(/(?<!\\)'/g, '\\\'') + '\'';
     (MSG[sys] ||= []).push([key, val]);
     edits.push({ from: i, to: L.end, repl });
@@ -75,11 +77,16 @@ for (const f of files) {
   const dataPath = '../data/messages.js';
   const needFill = edits.some(e => e.repl.startsWith('fill(')) && !/\bfill\b\s*[,}]/.test(s.split('\n').filter(l => l.startsWith('import')).join('\n')) && !/(?:const|function)\s+fill\b/.test(s);
   const imp = `import { MSG${needFill ? ', fill' : ''} } from '${dataPath}';   // 04/12 : textes du registre (modifiables dans l'éditeur)\n`;
-  const lines = s.split('\n'); let at = 0; for (let k = 0; k < lines.length; k++) if (/^import\b/.test(lines[k])) at = k + 1;
-  lines.splice(at, 0, imp.trimEnd()); s = lines.join('\n');
+  const lines = s.split('\n'), had = lines.findIndex(l => /^import \{ MSG(, fill)? \} from '\.\.\/data\/messages\.js'/.test(l));
+  if (had >= 0) { if (needFill && !/fill/.test(lines[had])) lines[had] = lines[had].replace('{ MSG }', '{ MSG, fill }'); }   // déjà importé : on complète
+  else { let at = 0; for (let k = 0; k < lines.length; k++) if (/^import\b/.test(lines[k])) at = k + 1; lines.splice(at, 0, imp.trimEnd()); }
+  s = lines.join('\n');
   if (WRITE) writeFileSync(f, s);
 }
-const body = Object.entries(MSG).map(([sys, kv]) => `  ${sys}: {\n${kv.map(([k, v]) => `    ${k}: ${v},`).join('\n')}\n  },`).join('\n');
+const q1 = v => '\'' + String(v).replace(/\\/g, '\\\\').replace(/'/g, '\\\'').replace(/\n/g, '\\n') + '\'';
+const ALL = JSON.parse(JSON.stringify(OLD));
+for (const [sys, kv] of Object.entries(MSG)) for (const [k, v] of kv) (ALL[sys] ||= {})[k] = Function('return ' + v)();
+const body = Object.entries(ALL).map(([sys, o]) => `  ${sys}: {\n${Object.entries(o).map(([k, v]) => `    ${k}: ${q1(v)},`).join('\n')}\n  },`).join('\n');
 const out = `// 04/12 (demande de l'utilisateur) : messages à l'écran (bulles d'info, bulles du héros) sortis du code, un groupe par système.
 // Tous passent par le registre des textes (src/systems/texts.js, groupes « Messages : … ») : modifiables dans l'éditeur, en base.
 // {nom} = valeur glissée par le jeu (fill). Généré au départ par tools/textes-vers-registre.mjs ; on peut ensuite le modifier à la main.

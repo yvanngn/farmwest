@@ -108,6 +108,7 @@ export const MSG = {
     estPasSaison: '🌱 Ce n’est pas la saison de ces graines.',
     sacPlein: 'Sac plein 🎒',
     harryPrepareSur: '{b} Harry prépare {un}. Va sur ta ferme et regarde l\'endroit voulu (la porte devant toi), puis appuie sur ✋.',
+    etabliMaisonEst: 'L\'établi de la maison est réparé ! 🛠️',
   },
   equip: {
     equipe: '{it} {it2} équipé{f}.',
@@ -170,6 +171,7 @@ export const MSG = {
   grange: {
     deja: 'Tu as déjà {valeur}.',
     trouve: 'Tu as trouvé {valeur} ! {valeur2}',
+    tunnelContinueDerriere: 'Le tunnel continue derrière cet éboulement… impossible d\'aller plus loin pour l\'instant.',
   },
   intro: {
     toutesLesFermes: 'Toutes les fermes sont prises.',
@@ -215,6 +217,7 @@ export const MSG = {
   },
   nature: {
     tresorMineraiUne: '🌈 Trésor ! +{m} $, du minerai et une fleur rare.',
+    arcCielDessus: '🌈 Un arc-en-ciel au-dessus de la ferme ! On dit qu\'un trésor se cache à son pied…',
   },
   parc: {
     faut: 'Il te faut {price} $.',
@@ -232,6 +235,7 @@ export const MSG = {
     barreRapideEst: 'La barre rapide est pleine ({QUICK_MAX} objets).',
     effetPotionForce: '💪 L’effet de la potion de force est passé.',
     effetCocaEst: '🥤 L’effet du coca est passé.',
+    rameneMaisonArgent: 'K.O. ! Ramené à la maison (-10% d\'argent)',
   },
   pots: {
     nouvelleRecette: '📜 Nouvelle recette : {replace} {pot}',
@@ -295,6 +299,7 @@ export const MSG = {
     franckCoursierNuit: '🌙 Franck, le coursier de nuit, t\'a apporté {total} $ pour tes ventes à l\'étal.',
     bonneNuit: 'Bonne nuit… 🌙',
     n18hPenseAller: '🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !',
+    nuitPasseeDehors: '🌙 Nuit passée dehors sans dormir : aucune énergie récupérée. Dors sous ta tente !',
   },
   veto: {
     nouvelleQueteCabinet: '🐾 Nouvelle quête : le cabinet vétérinaire de Myst',
