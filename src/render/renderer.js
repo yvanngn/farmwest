@@ -595,7 +595,7 @@ let swing = null;
     { // fleurs, cailloux et filons (ferme, forêt, Caverne sombre)
       const N = S.nature && S.nature[scene];
       if (N) {
-        for (const k in N.flowers) { const [x, y] = k.split(',').map(Number); if (x >= x0 && x <= x1 && y >= y0 && y <= y1) list.push({ z: y + .5, d: () => drawFlower(ctx, x, y, FLOWER_COL[N.flowers[k]] || '#fff', now) }); }
+        for (const k in N.flowers) { const [x, y] = k.split(',').map(Number); if (x >= x0 && x <= x1 && y >= y0 && y <= y1) list.push({ z: y + .5, d: () => { const im = dropImg(N.flowers[k]); if (im) ctx.drawImage(im, x * T + 1, y * T - 1, 14, 14); else drawFlower(ctx, x, y, FLOWER_COL[N.flowers[k]] || '#fff', now); } }); }   /* 03/12 : la fleur au sol = son image d'objet (Gemini) */
         for (const k in N.rocks) { const [x, y] = k.split(',').map(Number), o = N.rocks[k]; if (x >= x0 && x <= x1 && y >= y0 && y <= y1) list.push({ z: y + .9, d: () => o.t === 'vein' ? drawVein(ctx, x, y, o, VEINS[o.v].c, now) : drawRock(ctx, x, y, o) }); }
       }
       if (scene === 'farm' && rainbowVisible(S)) {
