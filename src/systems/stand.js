@@ -33,7 +33,7 @@ export const DEM_BONUS = 1.3, DEM_SPEED = 0.5, LIKE_SPEED = 0.75, MARKET_SPEED =
 export const AUCTION_MIN = 60, AUCTION_MIN_GAP = 2, AUCTION_LEN = 60;   // 💡 lot d'au moins 60 $ ; tous les 2 ou 3 jours ; 1 h de jeu
 export const isMarketDay = S => weekday(S) === 5;   // 💡 le samedi
 const today = S => `${S.year}-${S.season}-${S.day}`;
-const MK = S => { const m = (S.etal ||= { day: null }); m.sat ||= {}; m.dem ||= []; m.rep ||= 0; m.nextAuction ||= 0; return m; };   // 04/12 (audit Q2) : champs manquants complétés
+const MK = S => { const m = (S.etal ||= { day: null }); if (m.demOn === undefined) m.demOn = !!(m.dem && m.dem.length); m.sat ||= {}; m.dem ||= []; m.rep ||= 0; m.nextAuction ||= 0; return m; };   // 04/12 (audit Q2) : champs manquants complétés   // 05/12 : demOn (anciennes parties : déjà lancées si elles avaient des demandes)
 const hash = t => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 10000) / 10000; };
 const npcList = g => Object.values(g.npcs || {}).filter(n => n && n.name && n.id);
 const tasteOf = (n, id) => { const t = n.taste || {}, P = TASTES_PLUS[n.id] || {}; for (const d of ['adore', 'aime', 'naime', 'deteste']) if ((t[d] || []).includes(id) || (P[d] || []).includes(id)) return d; return 'neutre'; };
@@ -49,8 +49,13 @@ export const fairPrice = (S, id) => Math.max(1, Math.round(ITEMS[id].p * coursOf
 export const trend = (S, id) => { const c = coursOf(S, id); return c >= 1.05 ? 'haut' : c <= 0.95 ? 'bas' : 'juste'; };
 export const priceTip = mult => mult <= 1 ? TX.bonPrix : mult <= 2 ? TX.prixMoyen : TX.tropCher;
 // Les demandes du jour, d'après les goûts des habitants (2 ou 3 ; 4 le jour de marché).
+// 05/12 (l'utilisateur) : pas de demandes tant qu'on n'a pas lu le panneau des demandes (près de l'étal) : la première lecture
+// explique comment ça marche et les lance. Sans lecture, un courrier le rappelle le 2e jour (mail.js).
+export const demandsOn = S => !!(S.etal && S.etal.demOn);
+export function startDemands(g) { const M = MK(g.S); if (M.demOn) return false; M.demOn = true; M.day = today(g.S); rollDemands(g); return true; }
 function rollDemands(g) {
   const S = g.S, M = MK(S), pairs = [];
+  if (!M.demOn) { M.dem = []; return; }
   for (const n of npcList(g)) for (const d of ['adore', 'aime']) for (const id of [...((n.taste || {})[d] || []), ...((TASTES_PLUS[n.id] || {})[d] || [])]) if (ITEMS[id] && sellable(id) && !ITEMS[id].seed && seenItem(S, id)) pairs.push({ who: n.name, id });   // 03/12 (l'utilisateur) : seulement ce que le joueur a déjà eu en main (donc qu'il peut avoir ou faire)
   const k = isMarketDay(S) ? 4 : 2 + (g.rnd() < 0.5 ? 1 : 0), out = [];
   while (out.length < k && pairs.length) { const [p] = pairs.splice((g.rnd() * pairs.length) | 0, 1); if (!out.some(d => d.id === p.id)) out.push({ ...p, n: 1 + ((g.rnd() * 3) | 0), done: false }); }

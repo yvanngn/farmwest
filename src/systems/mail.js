@@ -7,7 +7,8 @@ import { ZOO_MAIL } from './zoo.js';
 import { readLetter, golgo } from './golgolas.js';
 import { bigRock, readRockLetter } from './bigrock.js';
 import { week1Unread, readWeek1 } from './week1.js';
-import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { MSG, fill } from '../data/messages.js';
+import { ETAL_TEXTS } from '../data/etaltexts.js';   // 05/12 : courrier du panneau des demandes   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const SEED_GIFT = 20;   // 💡 graines de blé jointes au courrier
 export const SEED_MAIL = [
@@ -60,7 +61,7 @@ export const LEVEL_GIFTS = {
 };
 const M = S => (S.mail ||= {});
 export const seedMail = S => S.mail || {};
-export const hasUnread = S => week1Unread(S) || Object.keys(LEVEL_GIFTS).some(L => seedMail(S)['cadeau' + L] && !seedMail(S)['cadeau' + L + 'Read']) || !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
+export const hasUnread = S => !!(seedMail(S).demandes && !seedMail(S).demandesRead) || week1Unread(S) || Object.keys(LEVEL_GIFTS).some(L => seedMail(S)['cadeau' + L] && !seedMail(S)['cadeau' + L + 'Read']) || !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
 
 // Au lever du jour : si l'on avait la pelle la veille, le courrier arrive.
 // Le courrier de la tisane arrive dès qu'on atteint le niveau 3 (main.js, sur l'événement levelUp).
@@ -69,6 +70,8 @@ export function levelMails(g, lvl) {
   const m = M(g.S); let n = 0;
   for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL], ['luna', ALCHEMY_LEVEL], ['bottes', 11], ['zoo', 12]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
   for (const L of Object.keys(LEVEL_GIFTS)) if (lvl >= +L && !m['cadeau' + L]) { m['cadeau' + L] = true; n++; }   // 27/11 (soir)
+  const S = g.S, jour = ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
+  if (jour >= 2 && !m.demandes && !(S.etal && S.etal.demOn)) { m.demandes = true; n++; }   // 05/12 : 2e jour sans avoir lu le panneau des demandes
   if (n) g.bus.emit('toast', MSG.mail.courrierAttendDans);
   return n;
 }
@@ -77,6 +80,7 @@ export function mailNewDay(g, lvl = 0) { return levelMails(g, lvl); }
 // Toucher la boîte : d'abord le courrier des graines s'il n'est pas lu, sinon la lettre de Golgolas.
 export function openMailbox(g) {
   const S = g.S, m = M(S);
+  if (m.demandes && !m.demandesRead) { m.demandesRead = true; g.bus.emit('say', { name: ETAL_TEXTS.courrierDemandesTitre, color: '#7cc8c0', lines: ETAL_TEXTS.courrierDemandes }); g.bus.emit('sfx', 'ui'); return 'demandes'; }   // 05/12
   if (week1Unread(S)) { readWeek1(g); return 'semaine'; }
   // 27/11 (soir) : la lettre du Maire du jour (semaine 1)
   if (m.seeds && !m.seedsRead) {

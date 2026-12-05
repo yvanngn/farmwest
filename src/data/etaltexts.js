@@ -14,6 +14,10 @@ export const ETAL_TEXTS = {
   demandeInfo: 'Suzie note ce que les gens cherchent. Mets-le à l’étal : ça part plus vite et ça rapporte plus.',
   demande: '{who} cherche {n} × {objet}',
   demandeVide: 'Pas de demande aujourd’hui. Repasse demain !',
+  // 05/12 : première lecture du panneau des demandes, et courrier du 2e jour si on ne l'a jamais lu
+  demandeTuto: '📌 Comment ça marche : chaque matin, des habitants épinglent ici ce qu’ils cherchent. Mets l’objet demandé à l’étal : il part plus vite, se vend plus cher, et ta réputation monte. Les demandes changent chaque jour.',
+  courrierDemandesTitre: 'Lettre de Hailey',
+  courrierDemandes: ['« Coucou ! Tu as vu le panneau des demandes, juste à côté de l’étal ?', 'Les habitants y épinglent ce qu’ils cherchent : si tu leur vends ça, ils paient mieux. Va y jeter un œil ! — Hailey »'],
   enchereDebut: '🔨 Enchère à l’étal ! {noms} veulent ton lot de {objet}. Elle se termine dans une heure.',
   enchereFin: '🔨 Enchère terminée : {who} offre {v} $ pour ton lot de {objet}. Viens accepter ou refuser à l’étal.',
   enchereEnCours: '🔨 Enchère : {who} propose {v} $',

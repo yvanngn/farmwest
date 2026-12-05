@@ -7,7 +7,7 @@ import { ITEMS } from '../data/items.js';
 import { KINDS, PROJECTS, FESTIVAL_GOAL, FESTIVALS, UNLOCKS } from '../data/requests.js';
 import { dailyQuest, deliverDaily } from '../systems/daily.js';
 import { craftRequest, craftReady, deliverCraft, BOARD } from '../systems/craftquests.js';
-import { ensureMarket, demands } from '../systems/stand.js';
+import { ensureMarket, demands, startDemands } from '../systems/stand.js';
 import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
 import { ensureOrders, fulfillOrder, discardOrder, timeLeft, fmtDelay, currentProject, unlock } from '../systems/market.js';
 
@@ -31,8 +31,9 @@ export function createBoard(g, audio) {
     const cq = craftRequest(g, BOARD), cH = cq ? `<h3>🛠️ Demande de fabrication (cette semaine)</h3><div class="grid affiches"><div class="card affiche${cq.done ? ' fait' : ''}" style="--k:#c87a3a"><span class="pastille">🛠️</span>${cq.done ? '<i class="tampon">FAIT</i>' : ''}<div class="t">${it(cq.item).i} ${cq.qty} × ${it(cq.item).n}</div><div><b>${cq.reward} $</b> · ⭐ XP</div>`
       + (cq.done ? '<small>✅ Faite ! Une autre la semaine prochaine.</small>' : `<button data-craftq="1" ${craftReady(S, cq) ? 'class="primaire"' : 'disabled'}>Livrer (${S.inv[cq.item] || 0}/${cq.qty})</button>`) + '</div></div>' : '';   // lot 9
     dH += cH;
+    const premiere = startDemands(g);   // 05/12 : la 1re lecture lance les demandes
     ensureMarket(g); const dm = demands(S);   // 01/12 (patch 0.4.0) : les demandes du jour, épinglées par Suzie
-    dH += `<h3>${TX.demandeTitre}</h3><p class="info">${TX.demandeInfo}</p>` + (dm.length ? '<div class="grid affiches">' + dm.map(d => `<div class="card affiche${d.done ? ' fait' : ''}" style="--k:#8aa0d8"><span class="pastille">🕊️</span>${d.done ? '<i class="tampon">FAIT</i>' : ''}<div class="t">${it(d.id).i} ${fill(TX.demande, { who: d.who, n: d.n, objet: it(d.id).n })}</div></div>`).join('') + '</div>' : `<p class="info">${TX.demandeVide}</p>`);
+    dH += `<h3>${TX.demandeTitre}</h3>` + (premiere ? `<p class="info tutoDem">${TX.demandeTuto}</p>` : '') + `<p class="info">${TX.demandeInfo}</p>` + (dm.length ? '<div class="grid affiches">' + dm.map(d => `<div class="card affiche${d.done ? ' fait' : ''}" style="--k:#8aa0d8"><span class="pastille">🕊️</span>${d.done ? '<i class="tampon">FAIT</i>' : ''}<div class="t">${it(d.id).i} ${fill(TX.demande, { who: d.who, n: d.n, objet: it(d.id).n })}</div></div>`).join('') + '</div>' : `<p class="info">${TX.demandeVide}</p>`);
     if (!CFG.BOARD_OPEN && !slots.length) { body.innerHTML = dH || '<p class="info">📌 Le panneau est vide pour l’instant. Repasse demain !</p>'; return; }
     const cards = '<div class="grid affiches">' + slots.map(s => {
       const o = s.order;

@@ -79,3 +79,14 @@ test('03/12 : les demandes du jour ne portent que sur des objets déjà eus (don
   const M = ensureMarket(g); M.dem = [{ who: 'Ed', id: 'egg', n: 1, done: false }, { who: 'Ed', id: 'truffle', n: 1, done: false }];
   S.seen = {}; assert.deepEqual(demands(S).map(d => d.id), ['egg']);
 });
+
+test('05/12 : pas de demandes avant d’avoir lu le panneau ; la 1re lecture les lance ; courrier le 2e jour sinon', async () => {
+  const { ensureMarket, startDemands, demandsOn } = await import('../src/systems/stand.js');
+  const { levelMails, openMailbox, hasUnread } = await import('../src/systems/mail.js');
+  const { g, S } = makeGame({ state: { day: 1, seen: { wood: 1, stone: 1, berry: 1 }, inv: {} } });
+  ensureMarket(g); assert.equal(S.etal.dem.length, 0); assert.equal(demandsOn(S), false);
+  levelMails(g, 0); assert.ok(!S.mail.demandes, 'pas de courrier le 1er jour');
+  S.day = 2; levelMails(g, 0); assert.ok(S.mail.demandes && hasUnread(S)); assert.equal(openMailbox(g), 'demandes');
+  assert.equal(startDemands(g), true); assert.equal(startDemands(g), false, 'une seule fois');
+  const { g: g2, S: S2 } = makeGame({ state: { day: 2, etal: { demOn: true } } }); levelMails(g2, 0); assert.ok(!(S2.mail || {}).demandes, 'déjà lu : pas de courrier');
+});
