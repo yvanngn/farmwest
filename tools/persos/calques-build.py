@@ -63,7 +63,17 @@ def build(body_file, nr, nc, CW, CH, layers, name):
             x0, y0, x1, y1 = bc[r][c]; M = 60
             X0, Y0 = x0 - M, y0 - M; W, H = x1 - x0 + 1 + 2 * M, y1 - y0 + 1 + M
             rgb = np.full((H, W, 3), 255, int); msk = np.zeros((H, W), bool)
-            sub = B[y0:y1 + 1, x0:x1 + 1]; sm = bm[y0:y1 + 1, x0:x1 + 1]
+            sub = B[y0:y1 + 1, x0:x1 + 1].copy(); sm = bm[y0:y1 + 1, x0:x1 + 1].copy()
+            if nc == 5 and TETE < 1:   # 05/12 : tête de Gemini trop grosse : réduite, posée sur le cou (le corps ne bouge pas)
+                sh_ = (sub[:, :, 0] > 160) & (sub[:, :, 1] < 90) & (sub[:, :, 2] < 90) & sm; rc_ = sh_.sum(1); n = int(np.where(rc_ > rc_.max() * .35)[0][0]) + 3
+                hs, hm = sub[:n].copy(), sm[:n].copy(); cxs = np.where(hm.any(0))[0]; cx = (cxs[0] + cxs[-1]) / 2
+                nh, nw = int(n * TETE), int(sub.shape[1] * TETE)
+                yi_ = (np.arange(nh) / TETE).astype(int).clip(0, n - 1); xi_ = (np.arange(nw) / TETE).astype(int).clip(0, sub.shape[1] - 1)
+                sub[:n] = 255; sm[:n] = False; ox_ = int(round(cx - cx * TETE))
+                for yy in range(nh):
+                    for xx in range(nw):
+                        X = ox_ + xx
+                        if 0 <= X < sub.shape[1] and hm[yi_[yy], xi_[xx]]: sub[n - nh + yy, X] = hs[yi_[yy], xi_[xx]]; sm[n - nh + yy, X] = True
             rgb[M:M + sub.shape[0], M:M + sub.shape[1]] = sub; msk[M:M + sub.shape[0], M:M + sub.shape[1]] = sm
             # tête : partie claire couleur peau la plus haute
             skin = (sub[:, :, 0] > 150) & (sub[:, :, 1] > 95) & (sub[:, :, 1] < 200) & (sub[:, :, 2] < 160) & (sub[:, :, 0] > sub[:, :, 2] + 40) & sm
@@ -122,6 +132,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
     meta = {'cw': CW, 'ch': CH, 'cols': nc, 'rows': nr}
     for k, im in sheet.items(): im.save(O + name + '_' + k + '.webp', 'WEBP', lossless=True)
     return meta
+TETE = .85   # 05/12 : taille de la tête du corps (1 = dessin de Gemini)
 L = [('bataille', 'cheveux-bataille.jpg', 'hair'), ('longs', 'cheveux-longs.jpg', 'hairlong'), ('gilet', 'gilet-franges.jpg', 'vest')]
 meta = {'marche': build('base-chauve.jpg', 3, 5, 150, 205, L, 'marche'),
         'pioche': build('geste-pioche.jpg', 3, 3, 260, 245, [l for l in L if l[2] != 'vest'], 'pioche')}
