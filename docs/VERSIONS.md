@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.72** — 2026-12-05 22:53 — Calques v3 : cheveux longs profil, pioche de dos
 - **0.6.71** — 2026-12-05 22:39 — Calques v3 : gilet retiré
 - **0.6.70** — 2026-12-05 22:24 — Calques v3 : tête plus petite
 - **0.6.69** — 2026-12-05 21:48 — Calques v3 : visage et gilet
