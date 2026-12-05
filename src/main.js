@@ -30,6 +30,7 @@ import { hasTool } from './systems/skills.js';
 autoLandscape();   // 20/11 : paysage automatique sur téléphone
 setupInstall();   // 24/11 : bouton « Installer Farmwest » (Android) et voile « paysage » en portrait
 import { createHud } from './ui/hud.js';
+import { createXpFeed } from './ui/xpfeed.js';   // 05/12 : XP et niveaux à part
 import { createMenu } from './ui/menu.js';
 import { createCustomizer } from './ui/customize.js';
 import { createInput } from './ui/input.js';
@@ -162,6 +163,8 @@ if (typeof location !== "undefined" && location.search.includes("debug")) window
 g.enterScene = (to, sp) => enterScene(g, to, sp);   // 22/11 : utilisé par la fête (le Maire nous emmène au ranch)
 let hudIdle = 0;
 journalHook(g);   // 19/11 : le journal note chaque activité
+createXpFeed(g);
+g.bus.on('fade', () => { const el = document.getElementById('fadeNoir'); if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });   // 05/12 : le signal « fade » n'avait pas d'effet : fondu au noir puis retour
 // 26/11 : toute erreur est notée (ferme_erreurs, les 20 dernières : visibles dans ⚙ en mode test) et le jeu continue.
 const ERR_KEY = 'ferme_erreurs'; let errToastT = 0;
 function reportError(e, where) {

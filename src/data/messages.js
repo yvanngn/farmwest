@@ -115,7 +115,7 @@ export const MSG = {
     equipe: '{it} {it2} équipé{f}.',
   },
   etal: {
-    suzieDonneMorceau: '🪵 Suzie t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.',
+    suzieDonneMorceau: '🪵 Hailey t’a donné un morceau de bois. Choisis-le à gauche et pose-le sur un étalage.',
   },
   succes: {
     obtenu: '🏆 Succès obtenu : {i} {n} !',
@@ -205,6 +205,7 @@ export const MSG = {
   level: {
     xpQuetes: '⭐ +{total} XP : {raisons}',
     niveau: '⭐ Niveau {l} !',
+    debloque: ' Débloqué : {quoi}',
   },
   mail: {
     energieMax: '💪 Énergie maximale : {maxE} !',

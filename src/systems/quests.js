@@ -96,7 +96,7 @@ export const QUESTS = {
   etal: {
     n: 'Le premier étal', i: '🧺', main: true, unlock: S => !!S.quests?.etal?.met,
     steps: [
-      { id: 'suzie', t: "Rencontrer Hailey à l'étal de la place du panneau", done: S => !!S.quests?.etal?.met },
+      { id: 'suzie', t: "Rencontrer Hailey à l'étal de la place du panneau", xp: 0, done: S => !!S.quests?.etal?.met },   // 05/12 : pas d'XP pour la rencontre
       { id: 'vendre', t: "Mettre un objet en vente à l'étal", done: S => !!(S.stand && (S.stand.lots.length || S.stand.log.length)) },
       { id: 'vendu', t: 'Attendre que quelqu’un l’achète', done: S => !!(S.stand && S.stand.log.length) }
     ]

@@ -79,9 +79,7 @@ export function etalSceneTick(g, dt) {
     return 'voit';
   }
   if (E.step === 'depart') {   // 05/12 (l'utilisateur) : Hailey rentre chez elle, par le sud ; l'étal s'ouvre une fois partie
-    const b = { x: E.hx, y: E.hy, dir: E.suzieDir }, done = walk(b, HAILEY_EXIT, dt);
-    E.hx = b.x; E.hy = b.y; E.suzieDir = b.dir; E.walking = !done;
-    if (done) endEtalScene(g, true);
+    g.bus.emit('fade'); endEtalScene(g, true);   // 05/12 : fondu au noir, elle est partie (plus de longue marche)
     return 'depart';
   }
   return E.step;

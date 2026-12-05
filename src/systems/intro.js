@@ -2,7 +2,7 @@
 // train (la locomotive entre en gare, pensées du héros) → myst (accueil sur le quai) → diligence (traversée du
 // centre-ville, le Maire raconte la légende puis présente les bâtiments ; la diligence s'arrête le temps de chaque explication)
 // → choix (au rond-point, on choisit une des 4 fermes) → done (dépôt devant la ferme).
-import { INTRO_LINES, INTRO_MYST, CHEF } from '../data/npcs.js';   // 23/11 : le Maire accueille (plus Myst)
+import { INTRO_LINES, INTRO_MYST, MYST as CHEF } from '../data/npcs.js';   // 05/12 (l'utilisateur) : Myst accueille de nouveau (du 23/11 au 05/12 : le Maire)
 import { FARM_LOTS } from '../data/buildings.js';
 import { isSolid } from '../world/map.js';
 import { VOY_P, VOY_RAIL, LAYOUTS } from '../world/scenes.js';

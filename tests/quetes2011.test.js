@@ -41,16 +41,14 @@ test('20/11 : Remy offre le plan du chaudron une fois le four réparé', () => {
 });
 
 // 05/12 (l'utilisateur) : Hailey seule à l'étal ; à la fin, elle rentre chez elle par le sud ; ensuite elle n'y revient plus.
-test('étal : Hailey seule, repart au sud, puis n’est plus à l’étal', async () => {
-  const { startEtalScene, etalSceneTick: tick, HAILEY_EXIT, suzieAtStand } = await import('../src/systems/etal.js');
+test('étal : Hailey seule ; fondu au noir à la fin, puis elle n’est plus à l’étal', async () => {
+  const { startEtalScene, etalSceneTick: tick, suzieAtStand } = await import('../src/systems/etal.js');
   const bus = { h: {}, on(e, f) { (this.h[e] ||= []).push(f); }, emit(e, x) { (this.h[e] || []).forEach(f => f(x)); } };
-  const said = []; bus.on('say', d => said.push(d));
+  const said = [], fades = []; bus.on('say', d => said.push(d)); bus.on('fade', () => fades.push(1));
   const g = { S: { scene: 'place', x: 10, y: 5, inv: {}, quests: {}, minute: 600 }, bus, player: {} };
   const E = startEtalScene(g); assert.equal(E.buyer, null, 'plus de cliente');
-  let lastY = E.hy;
-  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); }
-    if (g.etalScene && g.etalScene.step === 'depart') { assert.ok(g.etalScene.hy >= lastY - 1e-9, 'elle va vers le sud'); lastY = g.etalScene.hy; } }
-  assert.equal(g.etalScene, null); assert.ok(Math.abs(lastY - HAILEY_EXIT.y) < .2);
+  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } }
+  assert.equal(g.etalScene, null); assert.equal(fades.length, 1, '05/12 : fondu au noir, elle est partie');
   assert.equal(suzieAtStand(g.S), false, 'plus jamais à l’étal après la présentation');
   assert.ok(!said.some(d => d.name === 'Suzie'), 'Suzie ne parle plus dans la scène');
 });

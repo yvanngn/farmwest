@@ -131,7 +131,7 @@ test('cabane délabrée : on ne peut pas entrer, on dépose bois et pierres jusq
   assert.equal(repairNear(S), 'house', 'la fenêtre des besoins s’affiche devant');
   assert.equal(act(g, 5, 4), 'repair', 'la porte ne s’ouvre pas : on dépose');
   assert.equal(S.scene, 'farm');
-  assert.deepEqual(S.repair.house, { wood: 1, stone: 1 }, 'un seul bois et une seule pierre par coup : c’est lent');
+  assert.deepEqual(S.repair.house, { wood: 5, stone: 3 }, '05/12 : 5 par 5, jamais plus que ce qu’on a (3 pierres)');
   assert.equal(S.inv.wood, 30 - REPAIR_STEP);
   while (S.inv.wood) act(g, 3, 2);
   assert.equal(act(g, 3, 2), 'missing'); assert.match(toasts().at(-1), /manque/);
@@ -277,7 +277,7 @@ test('Farmwest lot 3 : train → le Maire → diligence (arrêts le temps des ex
   assert.equal(g.S.intro.step, 'train', '27/11 (nuit) : le train reste un moment à quai'); introTick(g, GARE_PAUSE / 1000 + .1); assert.equal(g.S.intro.step, 'descente');
   let n = 0; while (g.S.intro.step === 'descente' && n++ < 100) introTick(g, .1);
   assert.equal(g.introHidden, false); assert.equal(g.S.x, 4.5, 'descendu sur le quai');
-  introTick(g, .1); assert.equal(said.at(-1).name, 'Manuel', '23/11 : le Maire accueille'); end();
+  introTick(g, .1); assert.equal(said.at(-1).name, 'Myst', '05/12 : Myst accueille'); end();
   assert.equal(g.S.scene, 'gare'); assert.ok(g.ride, 'en diligence, encore à la gare');
   assert.equal(introTick(g, 1), 'locomotive', 'lot 8 : la locomotive repart une fois le héros monté'); assert.equal(g.ride.x, RIDE.gare.from, 'la diligence attend');
   n = 0; while (g.S.scene === 'gare' && n++ < 200) introTick(g, .2);
@@ -415,14 +415,14 @@ test('lot 11 : à chaque saison, un nouveau labyrinthe au hasard, jamais bloquan
   syncForest(S); assert.deepEqual(S.foret.cut, {}); assert.equal(S.nature.foret, undefined, 'cailloux de l’ancien labyrinthe retirés');
 });
 
-test('23/11 : le Maire reste sur le quai pendant que le héros descend du train (Myst n’est pas là)', async () => {
-  const { placeMyst } = await import('../src/systems/social.js');
+test('05/12 : Myst attend sur le quai pendant que le héros descend du train (le Maire n’est pas là)', async () => {
   const { manuAtRanch } = await import('../src/systems/fete.js');
-  const { MYST, CHEF } = await import('../src/data/npcs.js');
+  const { MYST, CHEF, INTRO_MYST } = await import('../src/data/npcs.js');
   for (const step of ['train', 'descente', 'myst']) {
-    const n = { ...MYST }; placeMyst(n, { intro: { step }, scene: 'gare' }); assert.equal(n.scene, 'none', step);
-    const g = { S: { intro: { step }, scene: 'gare' }, npcs: { chef: { ...CHEF } } }; manuAtRanch(g); assert.equal(g.npcs.chef.scene, 'gare', step);
+    const g = { S: { intro: { step }, scene: 'gare' }, npcs: { chef: { ...CHEF }, myst: { ...MYST } } }; manuAtRanch(g);
+    assert.equal(g.npcs.myst.scene, 'gare', step); assert.equal(g.npcs.chef.scene, 'none', step);
   }
+  assert.match(INTRO_MYST.fin.at(-1), /boîte aux lettres/);
 });
 
 test('18/11 : quêtes secondaires de la cabane (agrandir, lit, coffre), visibles une fois la cabane retapée', async () => {

@@ -772,9 +772,9 @@ let swing = null;
         ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(cx - 20, cy + 10, 40, 4); ctx.fillStyle = '#f2a03a'; ctx.fillRect(cx - 20, cy + 10, Math.round(40 * left), 4); } });
     }
     if (scene === 'farm') list.push({ z: MAILBOX.y + .8, d: () => { const x = MAILBOX.x * T, y = MAILBOX.y * T, un = hasUnread(S);   // lot 13 : boîte aux lettres de la ferme
-      if (drawDecor(ctx, 'boite_lettres', x + 8, y + 16, 11)) { if (un) { const b = Math.round(Math.sin(now / 250) * 1.5); ctx.fillStyle = '#e8402e'; ctx.fillRect(x + 6, y - 14 + b, 4, 4); ctx.fillStyle = '#fff'; ctx.fillRect(x + 7, y - 13 + b, 2, 2); } return; } /* 04/12 : image fournie (Gemini) */
+      if (drawDecor(ctx, 'boite_lettres', x + 8, y + 16, 18)) { if (un) drawMailIcon(ctx, x + 8, y - 22, now); return; } /* 04/12 : image fournie (Gemini) ; 05/12 : plus grande, grosse enveloppe au-dessus quand il y a du courrier */
       ctx.fillStyle = '#5a3a22'; ctx.fillRect(x + 7, y + 4, 2, 12); ctx.fillStyle = '#3a5a8a'; ctx.fillRect(x + 3, y - 2, 10, 7); ctx.fillStyle = '#5a7aaa'; ctx.fillRect(x + 3, y - 2, 10, 2); ctx.fillStyle = '#1e2a40'; ctx.fillRect(x + 3, y + 5, 10, 1);
-      ctx.fillStyle = un ? '#e0402a' : '#8a2a1a'; ctx.fillRect(x + 12, un ? y - 6 : y, 2, un ? 6 : 4); if (un) ctx.fillRect(x + 12, y - 6, 4, 2); } });
+      ctx.fillStyle = un ? '#e0402a' : '#8a2a1a'; ctx.fillRect(x + 12, un ? y - 6 : y, 2, un ? 6 : 4); if (un) { ctx.fillRect(x + 12, y - 6, 4, 2); drawMailIcon(ctx, x + 8, y - 20, now); } } });
     if (scene === 'shop_gare') list.push({ z: 2.8, d: () => drawChar(ctx, 4.5 * T - 6, 2.8 * T - 19, COCHER_LOOK, 0, 0) });   // 01/12 : le cocher fait guichetier (planche cocher_v3)
     if (scene === 'gare' && decor('bat_gare')) list.push({ z: 4.95, d: () => drawDecor(ctx, 'bat_gare', 10 * T, 5 * T + 7, 150) });   // 01/12 : la gare, dessinée de face
     if (scene === 'gare' && !(S.golgo && S.golgo.read)) list.push({ z: 13, d: () => { const x = 10 * T, y = 12 * T + 8; ctx.fillStyle = '#6a4426'; ctx.fillRect(x - 2, y, 36, 4); ctx.fillRect(x - 2, y + 7, 36, 4); ctx.fillStyle = '#4a2e1a'; ctx.fillRect(x, y - 4, 3, 18); ctx.fillRect(x + 29, y - 4, 3, 18); } });   // planches qui barrent le chemin du sud
@@ -1083,4 +1083,14 @@ function drawFete(ctx, list, S, now) {
         ctx.globalAlpha = Math.min(1, (1 - t) * 1.6); ctx.fillStyle = '#4a2e1a'; ctx.fillText(o ? '♫' : '♪', nx + 1, ny + 1); ctx.fillStyle = ['#ffdf8a', '#9ae070', '#7ac8f0'][(p.x | 0) % 3]; ctx.fillText(o ? '♫' : '♪', nx, ny); }
       ctx.globalAlpha = 1;
     } }); }
+}
+
+// 05/12 (l'utilisateur) : grosse enveloppe qui flotte au-dessus de la boîte aux lettres quand du courrier attend.
+function drawMailIcon(ctx, cx, top, now) {
+  const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 9), y = Math.round(top + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };
+  R(-1, -1, 20, 15, 'rgba(20,12,8,.85)'); R(0, 0, 18, 13, '#fff7e2');   // bulle
+  R(2, 2, 14, 9, '#3a2a1a'); R(3, 3, 12, 7, '#f4e2b4');                 // enveloppe
+  for (let i = 0; i < 6; i++) { R(3 + i, 3 + i * .6 | 0, 1, 1, '#8a6a3a'); R(14 - i, 3 + i * .6 | 0, 1, 1, '#8a6a3a'); }   // rabat
+  R(8, 6, 2, 2, '#d8402e');                                              // cachet rouge
+  R(8, 13, 2, 2, 'rgba(20,12,8,.85)'); R(8, 13, 2, 1, '#fff7e2');        // pointe de la bulle
 }

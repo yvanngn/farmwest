@@ -152,7 +152,8 @@ export function manuAtRanch(g) {
   const S = g.S, n = g.npcs && g.npcs.chef; if (!n || feteDone(S) || feteOn(S)) return false;
   if (!introDone(S)) {   // 23/11 : pendant l'intro, le Maire attend le héros sur le quai de la gare, puis monte dans la diligence
     const st = S.intro.step; n.walking = false; n.dir = 0;
-    if (st === 'train' || st === 'descente' || st === 'myst') { n.scene = 'gare'; n.x = 4.5; n.y = 5.8; } else n.scene = 'none';
+    n.scene = 'none';   // 05/12 : c'est Myst qui attend sur le quai (le Maire n'est pas disponible)
+    const m = g.npcs.myst; if (m) { m.walking = false; m.dir = 0; m.sleeping = false; if (st === 'train' || st === 'descente' || st === 'myst') { m.scene = 'gare'; m.x = 4.5; m.y = 5.8; } else m.scene = 'none'; }
     return true;
   }
   if (n.scene === 'none' || n.scene === n.home) return false;

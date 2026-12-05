@@ -376,7 +376,7 @@ export const GHOST_LINES = {
 // 23/11 (demande de l'utilisateur) : c'est le Maire qui accueille le héros (Myst n'aime pas trop sortir). Le nom INTRO_MYST est gardé.
 export const INTRO_MYST = {
   gare: [
-    "Bienvenue à Farmwest ! Tu dois être la personne de l'annonce. Moi, c'est Manuel, le Maire. Tout le monde m'appelle Manu.",
+    "Bienvenue à Farmwest ! Tu dois être la personne de l'annonce. Moi, c'est Myst.",   // 05/12 (l'utilisateur) : Myst accueille de nouveau (textes repris du Maire, à adapter dans l'éditeur)
     "La diligence nous attend. Monte, je t'accompagne jusqu'aux fermes."
   ],
   legende: [
@@ -408,8 +408,9 @@ export const INTRO_MYST = {
     "Le cocher va te déposer devant chez toi.",
     "Tu devrais utiliser ta tente pour les premiers jours. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.",
     "Ta liste des tâches ⭐ te dira quoi faire. Et le plan est dans 🗺️.",
-    "Ah, et je donne une petite fête pour toi ce soir, à mon ranch. Tout le monde sera là.",
-    "Si tu entends des bruits la nuit, ce n'est sûrement rien. Je te laisse. À plus tard."
+    "Ah, et le Maire donne une petite fête pour toi ce soir, à son ranch. Tout le monde sera là.",
+    "Si tu entends des bruits la nuit, ce n'est sûrement rien. Je te laisse. À plus tard.",
+    "Le Maire n'était pas disponible pour t'accueillir : il t'a laissé un courrier dans la boîte aux lettres, en haut de la ferme."
   ]
 };
 

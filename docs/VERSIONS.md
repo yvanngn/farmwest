@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.53** — 2026-12-05 10:58 — Myst accueille, XP à part, boîte aux lettres, étal en fondu, réparations 5 par 5
 - **0.6.52** — 2026-12-05 10:02 — Tests à jour après l'échange place / rond-point
 - **0.6.51** — 2026-12-05 09:58 — Correctif de syntaxe
 - **0.6.50** — 2026-12-05 09:57 — Place de l'étal et rond-point échangés, fontaine plus petite, Hailey seule à l'étal

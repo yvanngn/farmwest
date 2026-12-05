@@ -19,7 +19,7 @@ export function logActivity(S, text) {
   return true;
 }
 export function setJournalTab(S, tab) { if (JOURNAL_TABS.includes(tab)) J(S).tab = tab; return J(S).tab; }
-export function journalHook(g) { g.bus.on('toast', t => logActivity(g.S, t)); }
+export function journalHook(g) { g.bus.on('toast', t => logActivity(g.S, t)); g.bus.on('xpinfo', e => logActivity(g.S, typeof e === 'string' ? e : e && e.text)); }   // 05/12 : l'XP aussi
 
 // Histoire vécue : les étapes accomplies des quêtes principales, dans l'ordre.
 export function storySoFar(S) {

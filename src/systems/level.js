@@ -22,7 +22,7 @@ export function xpBar(S) {
 }
 // Ce qui se débloque à chaque niveau (demande de l'utilisateur : forêt niveau 3, caverne niveau 5 — une quête l'ouvrira —,
 // la plupart des recettes selon le niveau, celles du début au niveau 1). La suite sera décidée plus tard.
-export const UNLOCKS = { 1: ['Les recettes du début'], 5: ['La caverne sombre (une quête l’ouvrira)'] };
+export const UNLOCKS = { 5: ['La caverne sombre (une quête l’ouvrira)'] };
 export const ZONE_LEVEL = { foret: 3, wild: 5 };
 export const zoneOpen = (S, scene) => level(S) >= (ZONE_LEVEL[scene] || 0);
 export const recipeOpen = (S, r) => level(S) >= ((r && r.lvl) || 0);
@@ -36,14 +36,14 @@ export function gainPxp(g, n, why) {
   for (let l = before + 1; l <= after; l++) {
     g.bus.emit('levelUp', { level: l, unlocks: unlocksAt(l) });
     g.bus.emit('sfx', 'levelup');
-    g.bus.emit('toast', fill(MSG.level.niveau, { l }) + (unlocksAt(l).length ? ' Débloqué : ' + unlocksAt(l).join(', ') : ''));
+    g.bus.emit('xpinfo', { big: true, text: fill(MSG.level.niveau, { l }) + (unlocksAt(l).length ? fill(MSG.level.debloque, { quoi: unlocksAt(l).join(', ') }) : '') });   // 05/12 : à part, sous la barre d'XP
   }
   return after;
 }
 // Débloqué à un niveau : zones et recettes (les recettes sont passées par l'appelant pour éviter les dépendances circulaires).
 let RECIPE_LEVELS = [];
 export function registerRecipeLevels(list) { RECIPE_LEVELS = list; }   // [{ n: 'Nom', lvl }]
-export const unlocksAt = l => [...(UNLOCKS[l] || [])];   // 25/11 : plus de « recette débloquée » au passage de niveau (les recettes s'apprennent par les patrons et les quêtes)
+export const unlocksAt = l => [...(UNLOCKS[l] || []), ...RECIPE_LEVELS.filter(r => r.lvl === l).map(r => r.n)];   // 05/12 : on nomme les recettes débloquées   // 25/11 : plus de « recette débloquée » au passage de niveau (les recettes s'apprennent par les patrons et les quêtes)
 
 // Quêtes : XP quand une étape d'une quête principale est faite, et quand une quête entière est résolue.
 // Les quêtes se déduisent de l'état : on retient ce qui a déjà rapporté de l'XP (S.xpQuests), pour ne payer qu'une fois.
@@ -52,11 +52,11 @@ export function questXpTick(g, QUESTS) {
   let total = 0; const why = [];
   for (const id in QUESTS) {
     const q = QUESTS[id];
-    q.steps.forEach((st, i) => { const k = id + ':' + i; if (!seen[k] && !st.locked && st.done(S)) { seen[k] = 1; if (q.main) { total += XP.step; why.push(st.t); } } });
+    q.steps.forEach((st, i) => { const k = id + ':' + i; if (!seen[k] && !st.locked && st.done(S)) { seen[k] = 1; const sx = st.xp ?? XP.step; if (q.main && sx) { total += sx; why.push(st.t); } } });   // 05/12 : une étape peut ne rien rapporter (xp: 0)
     if (!seen[id] && q.steps.every(st => st.done(S))) { seen[id] = 1; total += q.xp ?? (q.main ? XP.questMain : XP.quest); why.push('quête « ' + q.n + ' » terminée'); }
   }
   // 25/11 : on dit d'où vient l'XP (avant, la barre montait « toute seule », par exemple en arrivant sur la place ou la nuit)
-  if (total) { g.bus.emit('toast', fill(MSG.level.xpQuetes, { total, raisons: why.slice(0, 2).join(' · ') + (why.length > 2 ? '…' : '') })); gainPxp(g, total, 'quest'); }
+  if (total) { g.bus.emit('xpinfo', fill(MSG.level.xpQuetes, { total, raisons: why.slice(0, 2).join(' · ') + (why.length > 2 ? '…' : '') })); gainPxp(g, total, 'quest'); }
   return total;
 }
 // Partie déjà en cours avant le lot 8 : on marque les quêtes déjà faites sans rapporter d'XP d'un coup.

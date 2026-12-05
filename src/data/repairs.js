@@ -5,7 +5,7 @@ export const REPAIRS = {
   home: { n: 'Agrandir la maison', need: {}, x0: 2, y0: 1, x1: 6, y1: 3, after: 'house2' },   // 27/11 (lot 8) : la maison qui grandit (coût par niveau : systems/home.js)
   grange: { n: 'La grange', need: { wood: 60, stone: 30 }, x0: 10, y0: 1, x1: 13, y1: 4 }   // 💡 quantités ; 04/12 (chantier 4, U1, accord de l'utilisateur) : 100 bois / 60 pierres → 60 / 30 (rafistolée au jour 13 en médiane : la pelle et le premier champ arrivaient trop tard)
 };
-export const REPAIR_STEP = 1;   // 1 bois et 1 pierre par coup de marteau : c'est long au début (demande de l'utilisateur)
+export const REPAIR_STEP = 5;   // 05/12 (l'utilisateur) : 5 par 5 (jamais plus que ce qu'on a ni que ce qui manque)   // 1 bois et 1 pierre par coup de marteau : c'est long au début (demande de l'utilisateur)
 // Outils posés dehors au début : la pioche contre la grange, la hache au pied du grand arbre de la ferme (Farmwest).
 export const FIELD_TOOLS = [
   { tool: 'pick', x: 14, y: 3, n: 'la pioche', i: '⛏️' },

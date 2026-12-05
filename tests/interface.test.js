@@ -86,3 +86,12 @@ test('05/12 (0.7.4) : le carnet du musée apparaît au niveau 8 ou dès une piè
   assert.equal(tabShown({ pxp: 0, museum: { found: ['rx_dent'], given: [] } }, 'musee'), true);
   assert.equal(tabShown({ pxp: 1e9, museum: { found: [], given: [] } }, 'musee'), true);
 });
+
+test('05/12 : l’XP et les niveaux s’affichent à part (pas dans la bulle d’info) ; rencontrer Hailey ne rapporte rien', async () => {
+  const { gainPxp, questXpTick } = await import('../src/systems/level.js');
+  const { QUESTS } = await import('../src/systems/quests.js');
+  const ev = { toast: [], xpinfo: [] }, bus = { emit: (e, x) => { (ev[e] ||= []).push(x); }, on() {} };
+  const g = { S: { pxp: 0, quests: { etal: { met: true } }, stand: { lots: [], log: [] } }, bus };
+  questXpTick(g, { etal: QUESTS.etal }); assert.equal(g.S.pxp || 0, 0, 'pas d’XP pour la rencontre');
+  gainPxp(g, 500, 'test'); assert.equal(ev.toast.length, 0); assert.ok(ev.xpinfo.some(e => e.big));
+});
