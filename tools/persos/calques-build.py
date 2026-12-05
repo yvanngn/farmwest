@@ -48,7 +48,7 @@ def sample(rgb, msk, w, h, k=None):   # 05/12 : réduit au pixel du dessin par b
 
 def build(body_file, nr, nc, CW, CH, layers, name):
     B = load(body_file); bm = white_mask(B); bc = cells(bm, nr, nc)
-    sheet = {k: Image.new('RGBA', (nc * CW, nr * CH), (0, 0, 0, 0)) for k in ['corps'] + [l[0] for l in layers]}
+    sheet = {k: Image.new('RGBA', (nc * CW, nr * CH), (0, 0, 0, 0)) for k in ['corps'] + [l[0] for l in layers] + [l[0] + '_arriere' for l in layers if l[2] in ('hairlong', 'vest')]}   # 05/12 : calques « arrière », dessinés sous le corps
     LC = {l[0]: (load(l[1]), None) for l in layers}
     for k in LC: a = LC[k][0]; m = green_mask(a); LC[k] = (a, m, cells(m, 3, 5, 8))
     def hauteur(x0, y0, x1, y1):   # hauteur du personnage (haut de la tête → bas des bottes), par case
@@ -81,7 +81,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                 rr = min(r, 2) if nr == 3 else r; cc = min(c, 4)
                 if kind == 'vest' and cc == 4: cc = 0   # 05/12 : le gilet « debout » de Gemini est raté : on prend celui du 1er pas
                 if kind == 'hair' and nr == 3 and nc == 3: rr = r; cc = 4   # geste : on reprend la coiffure « debout » de la même vue
-                hx0, hy0, hx1, hy1 = Ac[rr][cc]; part = A[hy0:hy1 + 1, hx0:hx1 + 1]; pm = Am[hy0:hy1 + 1, hx0:hx1 + 1].copy()
+                hx0, hy0, hx1, hy1 = Ac[rr][cc]; part = A[hy0:hy1 + 1, hx0:hx1 + 1]; pm = Am[hy0:hy1 + 1, hx0:hx1 + 1].copy(); pm_full = pm.copy()   # pm_full : tout ce que Gemini a dessiné
                 if kind == 'hairlong' and rr == 0:   # cheveux longs de face : on retire le fond derrière la tête (il cacherait la chemise)
                     hole = ~pm; hole[:, :2] = False; hole[:, -2:] = False
                     hy = np.where(hole[: int(pm.shape[0] * .6)].any(1))[0]
@@ -97,7 +97,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                     if len(by): ph = max(1, int((by[-1] - sy[0]) * 1.3 + 4))
                 yi = (np.arange(ph) / s).astype(int).clip(0, part.shape[0] - 1); xi = (np.arange(pw) / s).astype(int).clip(0, part.shape[1] - 1)
                 yi = (np.arange(ph) * part.shape[0] / ph).astype(int).clip(0, part.shape[0] - 1)
-                prgb, pmm = part[np.ix_(yi, xi)], pm[np.ix_(yi, xi)]
+                prgb, pmm, pmf = part[np.ix_(yi, xi)], pm[np.ix_(yi, xi)], pm_full[np.ix_(yi, xi)]
                 lrgb = np.zeros((H, W, 3), int); lm = np.zeros((H, W), bool)
                 if kind in ('hair', 'hairlong'):   # 05/12 : de profil (tourné à gauche), calé sur l'arrière du crâne (à droite)
                     px_ = int(M + hcx - pw / 2) if r < 2 else int(M + hx[-1] + (12 if kind == 'hairlong' else 6) - pw); py_ = int(M + top - ph * (.16 if kind == 'hairlong' else .08))
@@ -105,13 +105,18 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                 if kind == 'hairlong' and rr == 0:   # 05/12 : le trou du visage des cheveux posé sur le visage (front au niveau du haut du trou)
                     hole = ~pmm; hole[:, :2] = False; hole[:, -2:] = False; hole[:2] = False; hy2 = np.where(hole[: int(ph * .55)].any(1))[0]
                     if len(hy2): hxs2 = np.where(hole[hy2[0]:hy2[-1] + 1].any(0))[0]; px_ = int(M + hcx - (hxs2[0] + hxs2[-1]) / 2); py_ = int(M + top - 4)
+                lb = np.zeros((H, W), bool)   # 05/12 : ce qui passe DERRIÈRE le corps (arrière des cheveux longs, intérieur, dos et col du gilet)
                 for yy in range(ph):
                     Y = py_ + yy
                     if 0 <= Y < H:
                         for xx in range(pw):
                             X = px_ + xx
-                            if 0 <= X < W and pmm[yy, xx]: lrgb[Y, X] = prgb[yy, xx]; lm[Y, X] = True
+                            if 0 <= X < W and pmf[yy, xx]:
+                                lrgb[Y, X] = prgb[yy, xx]
+                                behind = not pmm[yy, xx] or (kind == 'vest' and r != 1 and Y < M + sy[0] + 3)
+                                (lb if behind else lm)[Y, X] = True
                 sheet[k].alpha_composite(Image.fromarray(sample(lrgb, lm, w, h, kc)), (ox, oy))
+                if k + '_arriere' in sheet: sheet[k + '_arriere'].alpha_composite(Image.fromarray(sample(lrgb, lb, w, h, kc)), (ox, oy))
     meta = {'cw': CW, 'ch': CH, 'cols': nc, 'rows': nr}
     for k, im in sheet.items(): im.save(O + name + '_' + k + '.webp', 'WEBP', lossless=True)
     return meta

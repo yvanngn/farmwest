@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.68** — 2026-12-05 20:12 — Calques v3 : arrière des cheveux longs et du gilet sous le corps
 - **0.6.67** — 2026-12-05 18:34 — Calques v3 : gilet aux hanches, crâne couvert de profil
 - **0.6.66** — 2026-12-05 18:16 — Calques v3 : dessin de Gemini gardé tel quel
 - **0.6.65** — 2026-12-05 18:08 — Calques v3 : net, stable, manches devant le gilet, crâne couvert de profil
