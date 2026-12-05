@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.51** — 2026-12-05 09:58 — Correctif de syntaxe
 - **0.6.50** — 2026-12-05 09:57 — Place de l'étal et rond-point échangés, fontaine plus petite, Hailey seule à l'étal
 - **0.6.49** — 2026-12-05 00:31 — Carnets pêche, musée et collection ; escaliers de la carrière en profondeur ; code de l'éditeur sans alerte de Chrome
 - **0.6.48** — 2026-12-05 00:17 — Carrière en WebP chargée à l'approche, plus d'alerte de Chrome sur le code PIN, textes au registre
