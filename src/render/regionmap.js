@@ -9,21 +9,23 @@ import { paintGrass, paintOchre, paintRoad, paintRiver, paintBridge, paintCliff,
 import { treeSprite, pineSprite, cactusSprite } from './sprites.js';
 import { FARM_LOTS } from '../data/buildings.js';
 
-export const RW = 88, RH = 48, RT = 16;
+export const RW = 64, RH = 64, RT = 16;   // 05/12 : carte v6 carrée (1024 × 1024)
+const LW = 88, LH = 48;   // l'ancien plan dessiné par le code (secours tant que l'image n'est pas chargée), étiré à la taille de la carte
 // Où se trouve chaque zone du jeu sur la carte (en cases), pour le repère du joueur.
 // 19/11 : emplacements sur la carte fournie par l'utilisateur (docs/carte-region-v2.jpg)
-const FARM_AT = { 0: { x: 44, y: 10, w: 7, h: 6 }, 1: { x: 30, y: 12, w: 6, h: 4 }, 2: { x: 36, y: 10, w: 6, h: 5 }, 3: { x: 36, y: 3, w: 6, h: 5 } };
+const FARM_AT = { 0: { x: 25, y: 16, w: 13, h: 10 }, 1: { x: 11, y: 25, w: 11, h: 8 }, 2: { x: 11, y: 16, w: 11, h: 9 }, 3: { x: 11, y: 5, w: 11, h: 10 } };   // 05/12 : carte v6
 export const FARM_RECT = l => FARM_AT[l.id] || FARM_AT[0];
 // 04/12 : carte v4 (docs/carte-region-v4.jpg) : sentier, cimetière, clairière et forêt déplacées
-export const REGION_POS = {
-  gare: [9, 18], voyage: [4, 8], golgolas: [8, 27], carriere: [55, 4], carriere_haut: [55, 4], sentier: [53, 8], cimetiere: [61, 7], clairiere: [59, 14], dedale: [55, 4], place: [39, 16], town: [24, 22], resto: [24, 22], bar: [24, 22], rondpoint: [44, 19], quartier: [51, 23], ranch: [50, 29],
-  musee: [67, 20], zoo: [67, 35], parc: [80, 25], plage: [27, 40], port: [74, 41], foret: [72, 15], gforet: [75, 11], wild: [79, 5], montagne: [79, 17], route: [62, 16], route_ville: [34, 20], route_plage: [24, 32]
+export const REGION_POS = {   // 05/12 : carte v6 (docs/carte-region-v6.jpg, cases de 16 px)
+  gare: [6, 37], voyage: [2, 30], golgolas: [5, 45], carriere: [32, 6], carriere_haut: [32, 6], dedale: [32, 6], sentier: [32, 13], cimetiere: [39, 12], clairiere: [43, 20], foret: [51, 19], gforet: [56, 6], wild: [60, 18],
+  rondpoint: [32, 29], route: [37, 29], montagne: [54, 32], place: [31, 35], route_ville: [26, 37], town: [17, 41], resto: [17, 41], bar: [17, 41], route_plage: [17, 50], plage: [18, 60], port: [55, 60],
+  quartier: [37, 42], ranch: [37, 46], musee: [50, 41], parc: [59, 42], zoo: [49, 50]
 };
 export function regionPos(S) {
   const p = REGION_POS[S.scene];
   if (p) return { x: p[0] + .5, y: p[1] + .5 };
   const l = FARM_LOTS[/^farm:\d$/.test(S.scene || '') ? +S.scene.slice(5) : S.farmLot || 0] || FARM_LOTS[0], R = FARM_RECT(l);   // la ferme et ses intérieurs (maison, grange…)
-  if (S.x != null && /^farm(:\d)?$/.test(S.scene || 'farm')) return { x: R.x + R.w * Math.min(1, Math.max(0, S.x / 48)), y: R.y + R.h * Math.min(1, Math.max(0, S.y / 36)) };   // 26/11 : sur la ferme, le point suit la position réelle
+  if (S.x != null && /^farm(:\d)?$/.test(S.scene || 'farm')) return { x: R.x + R.w * Math.min(1, Math.max(0, S.x / CFG.W)), y: R.y + R.h * Math.min(1, Math.max(0, S.y / CFG.H)) };   // 05/12 : ferme 72 × 54   // 26/11 : sur la ferme, le point suit la position réelle
   return { x: R.x + R.w / 2, y: R.y + R.h / 2 };
 }
 export const LABELS = [
@@ -36,8 +38,8 @@ export const LABELS = [
 // g herbe, s terre ocre, . chemin, w eau (rivière, mer), = pont, b sable, ^ falaise, r voie ferrée, k roche (caverne),
 // p planches (quais, promenade), F forêt (herbe + arbres), u champ cultivé
 export function regionLayout() {
-  const m = Array.from({ length: RH }, () => Array(RW).fill('s'));
-  const set = (c, x0, y0, x1, y1) => { for (let y = Math.max(0, y0); y <= Math.min(RH - 1, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(RW - 1, x1); x++) m[y][x] = c; };
+  const m = Array.from({ length: LH }, () => Array(LW).fill('s'));
+  const set = (c, x0, y0, x1, y1) => { for (let y = Math.max(0, y0); y <= Math.min(LH - 1, y1); y++) for (let x = Math.max(0, x0); x <= Math.min(LW - 1, x1); x++) m[y][x] = c; };
   const at = (x, y) => (m[y] || [])[x];
   // prairie verte à l'ouest et au sud-ouest, herbe sur le plateau du centre-ville et au nord
   set('g', 0, 21, 12, 47); set('g', 15, 31, 36, 38); set('g', 15, 4, 30, 12);
@@ -45,7 +47,7 @@ export function regionLayout() {
   set('F', 0, 0, 2, 47); set('F', 6, 0, 10, 13); set('F', 16, 5, 29, 10); set('F', 19, 0, 27, 2);
   set('F', 52, 0, 72, 17); set('F', 47, 15, 51, 17); set('F', 58, 21, 61, 29); set('F', 64, 21, 70, 28); set('F', 70, 29, 87, 33);
   set('F', 6, 25, 11, 47); set('F', 3, 35, 5, 47); set('F', 26, 31, 37, 36); set('F', 58, 31, 63, 36); set('F', 66, 30, 72, 36);
-  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) if (m[y][x] === 'F' && (x * 7 + y * 13) % 23 === 0) m[y][x] = at(x, y) === 'F' && y < 21 ? 's' : 'g';   // quelques trouées
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) if (m[y][x] === 'F' && (x * 7 + y * 13) % 23 === 0) m[y][x] = at(x, y) === 'F' && y < 21 ? 's' : 'g';   // quelques trouées
   // caverne : plateau rocheux au nord-est
   set('k', 73, 0, 87, 9);
   // le plateau du centre-ville (falaise au sud)
@@ -53,7 +55,7 @@ export function regionLayout() {
   // rivières : à l'ouest jusqu'à la mer, et autour du centre-ville
   set('w', 12, 0, 14, 47); set('w', 30, 0, 32, 11); set('w', 33, 11, 34, 31); set('w', 15, 30, 34, 31);
   // la mer au sud, le sable, la baie du port
-  for (let x = 13; x < RW; x++) { const top = x < 60 ? 45 + Math.round(Math.sin(x / 5)) : x < 66 ? 44 - (x - 60) : 38; set('w', x, top, x, 47); set('b', x, top - 3, x, top - 1); }
+  for (let x = 13; x < LW; x++) { const top = x < 60 ? 45 + Math.round(Math.sin(x / 5)) : x < 66 ? 44 - (x - 60) : 38; set('w', x, top, x, 47); set('b', x, top - 3, x, top - 1); }
   set('p', 18, 40, 36, 40);   // promenade en planches de la station balnéaire
   set('p', 64, 36, 87, 37); for (const x of [67, 72, 77, 82]) set('p', x, 38, x + 1, 44);   // quais et pontons du port
   // chemins de sable
@@ -111,13 +113,13 @@ function ship(g, x, y, s) {   // voilier (2 mâts, voiles claires)
 
 export function buildRegionMap(season = 0) {
   const L = regionLayout(), c = document.createElement('canvas');
-  c.width = RW * RT; c.height = RH * RT;
+  c.width = LW * RT; c.height = LH * RT;
   const g = c.getContext('2d'), r = rng(1408 + season);
   const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   const at = (x, y) => (L[y] || '')[x] || '';
   const B = WEST_GRASS[season];
   // 1. sols
-  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
     const ch = L[y][x], px = x * RT, py = y * RT;
     if (ch === 'g' || ch === 'F') paintGrass(R, r, px, py, x, y, shade(B, ch === 'F' ? .8 : 1), season);
     else if (ch === 's') paintOchre(R, r, px, py, x, y, season);
@@ -132,7 +134,7 @@ export function buildRegionMap(season = 0) {
     else if (ch === 'u') { R(px, py, RT, RT, '#7a5232'); for (let k = 1; k < RT; k += 4) R(px, py + k, RT, 2, '#5e3e24'); if ((x + y) % 3) for (let k = 2; k < RT; k += 4) for (let j = 1; j < RT; j += 3) R(px + j, py + k - 1, 2, 2, season === 2 ? '#e0b040' : season === 3 ? '#e8eef2' : '#6aa84a'); }
   }
   // lot 11a : bords propres herbe ↔ terre ↔ chemins ↔ sable
-  autotile(g, RW, RH, (x, y) => { const ch = at(x, y); return ch === '.' ? 'chemin' : ch === 'b' ? 'sable' : ch === 's' || ch === 'r' ? 'ocre' : ch === 'g' ? 'herbe' : ch === 'F' ? 'foret' : null; }, { chemin: 1, sable: 1, ocre: 2, herbe: 3, foret: 4 }, { ocre: '#d4a868', herbe: B, foret: shade(B, .8) });
+  autotile(g, LW, LH, (x, y) => { const ch = at(x, y); return ch === '.' ? 'chemin' : ch === 'b' ? 'sable' : ch === 's' || ch === 'r' ? 'ocre' : ch === 'g' ? 'herbe' : ch === 'F' ? 'foret' : null; }, { chemin: 1, sable: 1, ocre: 2, herbe: 3, foret: 4 }, { ocre: '#d4a868', herbe: B, foret: shade(B, .8) });
   // 2. le rond-point : fontaine
   { const cx = 44 * RT, cy = 20 * RT; disc(g, cx, cy + 2, 20, 'rgba(40,20,10,.25)'); disc(g, cx, cy, 20, '#a8a29a'); disc(g, cx, cy, 16, '#5aa0d8'); disc(g, cx - 3, cy - 3, 6, '#9ad0f0'); disc(g, cx, cy, 5, '#c8c2ba'); R(cx - 1, cy - 12, 2, 10, '#e8f4fc'); }
   { const x = 45 * RT, y = 13 * RT - 4; R(x + 4, y + 10, 3, 12, '#5b3a22'); R(x + 41, y + 10, 3, 12, '#5b3a22'); R(x, y, 48, 14, '#3f2615'); R(x + 2, y + 2, 44, 10, '#c99560'); for (let k = 0; k < 6; k++) R(x + 5 + k * 7, y + 4, 5, 5, '#f4ead2'); R(x + 56, y + 8, 20, 10, '#8a5a32'); for (let k = 0; k < 5; k++) R(x + 54 + k * 5, y + 2, 5, 5, k % 2 ? '#f4ead2' : '#c8402e'); }   // 19/11 : le grand panneau et l'étal
@@ -171,7 +173,7 @@ export function buildRegionMap(season = 0) {
   ship(g, 58 * RT, 46 * RT + 4, 1.4); ship(g, 79 * RT, 45 * RT + 4, 1.5);
   // 6. arbres : forêts en canopée continue (sapins et feuillus serrés), cactus dans la terre ocre ; triés de haut en bas
   const trees = [];
-  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) {
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
     const ch = L[y][x];
     if (ch === 'F') for (const [dx, dy] of [[0, 0], [8, 8]]) trees.push([x * RT + dx - 9 + (r() * 6 | 0), y * RT + dy - 30 + (r() * 4 | 0), r() < .45 ? 'p' : 't', (x * 7 + y * 3) % 4]);
     else if (ch === 's' && r() < .03 && x >= 65 && y > 10 && y < 30) trees.push([x * RT - 4, y * RT - 20, 'c', (x + y) % 3]);
@@ -179,7 +181,7 @@ export function buildRegionMap(season = 0) {
   trees.sort((a, b) => a[1] - b[1]);
   for (const [x, y, k, v] of trees) g.drawImage(k === 'p' ? pineSprite(season, v) : k === 'c' ? cactusSprite(season, v) : treeSprite(season, v), x, y);
   // 7. lisière ombrée sous les forêts
-  for (let y = 0; y < RH - 1; y++) for (let x = 0; x < RW; x++) if (L[y][x] === 'F' && L[y + 1][x] !== 'F') R(x * RT, (y + 1) * RT, RT, 3, 'rgba(20,30,10,.28)');
+  for (let y = 0; y < LH - 1; y++) for (let x = 0; x < LW; x++) if (L[y][x] === 'F' && L[y + 1][x] !== 'F') R(x * RT, (y + 1) * RT, RT, 3, 'rgba(20,30,10,.28)');
   return c;
 }
 

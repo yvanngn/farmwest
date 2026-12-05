@@ -476,3 +476,5 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 05/12 : demandes de l’étal lancées par la 1re lecture du panneau, courrier de Hailey le 2e jour sinon. Cabane 7 × 5 (x 1-7, y 4-8, porte 4,8) et grange 6 × 5 (x 9-14, porte 12,8) descendues de 3 cases (`HOUSE`, `GRANGE`, `FARM_ROW` = 10 dans map.js), boîte aux lettres (8,8), pioche (8,5), zone de la tente sous la cabane ; anciennes parties : `tidyFarm` au chargement. Dessins par code (ruines) étirés ; image redessinée à la nouvelle largeur.
 
 - 05/12 : montagne agrandie (80 × 56 au lieu de 36 × 24 : massifs « ^ », grand lac gelé, rivière x 60-61, grotte au nord) ; mêmes liaisons (route à l’ouest y 20, musée au sud x 40). Plan à l’échelle et prompt de la carte v6 : `docs/plan-zones-code.png`, `docs/PROMPT_CARTE_V6.md`.
+
+- 05/12 : carte de la région v6 intégrée (docs/carte-region-v6.jpg, 1024 × 1024 = 64 × 64 cases) ; repères des zones et des fermes recalés (`REGION_POS`, `FARM_AT`) ; point sur la ferme suit la ferme 72 × 54.
