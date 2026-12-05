@@ -11,7 +11,7 @@ export const STOPS = {   // panneau de l'arrêt (case) ; on descend juste en des
   gare: { n: 'La gare', x: 10, y: 9 },
   quartier: { n: 'Zone résidentielle', x: 20, y: 10 },
   foret: { n: 'La forêt', x: 2, y: 12 },   // (dans l'allée d'entrée : le labyrinthe change à chaque saison)
-  montagne: { n: 'La montagne', x: 5, y: 9 },
+  montagne: { n: 'La montagne', x: 5, y: 19 },   // 05/12 : montagne agrandie
   port: { n: 'Le port', x: 5, y: 9 },
   plage: { n: 'Cabane du pêcheur', x: 20, y: 5 },
   carriere_haut: { n: 'La carrière', x: HAUT_STOP.x, y: HAUT_STOP.y }   // 29/11 : l'arrêt est sur le petit chemin d'approche (la carrière du bas ne s'atteint plus que par l'échelle)

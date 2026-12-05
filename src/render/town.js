@@ -12,7 +12,7 @@ import { shade, disc } from './pixel.js';
 import { GRASS, drawLunaHouse, drawFranckHouse, drawMystHouse } from './ground.js';
 import { treeSprite } from './sprites.js';
 import { signBoard } from './pixfont.js';
-import { MAILBOX_IDS, WHALE } from '../world/scenes.js';
+import { MAILBOX_IDS, WHALE, GROTTE } from '../world/scenes.js';
 const T = CFG.T;
 
 // Lampadaires allumés la nuit (px du village).
@@ -365,7 +365,7 @@ export function buildBiome(name, season) {
     const ch = L[y][x], px = x * T, py = y * T;
     if (ch === '=') { paintBridge(R, r, px, py, x, y, L); continue; }   // 04/12 : pont sur la rivière de la montagne
     if (ch === 'w') {
-      const lac = name === 'montagne' && x < 20;   // 04/12 : à l'est, la rivière (qui ne gèle pas)
+      const lac = name === 'montagne' && x < 56;   // 04/12 : à l'est, la rivière (qui ne gèle pas)
       const sea0 = name === 'plage' ? L.findIndex(row => row.includes('w')) : 0, dep = name === 'plage' ? Math.min(5, Math.floor((y - sea0) * 6 / Math.max(1, H - sea0))) : 0;   // 29/11 : la mer s'assombrit au large
       R(px, py, T, T, lac ? '#a8d4ec' : name === 'plage' ? ['#6ccae6', '#55b6e0', '#43a0d2', '#358ac0', '#2c78ae', '#25689c'][dep] : (y > H - 4 ? '#2f7ab8' : '#3f92cc'));
       for (let k = 0; k < 3; k++) R(px + (r() * 12 | 0), py + (r() * 14 | 0), 4, 1, lac ? '#d8eef8' : '#7cc0ec');
@@ -374,6 +374,12 @@ export function buildBiome(name, season) {
       continue;
     }
     if (ch === 'G') { R(px, py, T, T, '#5a5560'); R(px + (r() * 10 | 0), py + (r() * 10 | 0), 5, 4, '#6e6a76'); R(px, py, T, 2, '#f4f8fc'); continue; }
+    if (ch === '^' && name === 'montagne') {   // 05/12 : massif rocheux ; neige sur le haut, ombre sur le bas, plus clair au cœur
+      const up = y > 0 && L[y - 1][x] !== '^', dn = y < H - 1 && L[y + 1][x] !== '^', deep = !up && !dn && L[y][x - 1] === '^' && L[y][x + 1] === '^';
+      R(px, py, T, T, deep ? '#6c6878' : '#5a5664'); for (let k = 0; k < 3; k++) R(px + (r() * 12 | 0), py + (r() * 12 | 0), 4, 3, ['#7a7686', '#4a4654', '#8a8696'][k]);
+      if (up) { R(px, py, T, 5, '#f4f8fc'); R(px + (r() * 10 | 0), py + 5, 5, 2, '#dfe8f0'); }
+      if (dn) { R(px, py + T - 4, T, 4, '#3a3644'); R(px, py + T, T, 3, 'rgba(40,50,70,.28)'); }
+      continue; }
     const base = name === 'plage' ? (ch === '.' ? pal['.'] : ch === 'a' ? pal.a : pal.s) : (ch === '.' ? ['#c8d2dc', '#bcc6d2', '#d4dce4'] : pal.n);
     for (let by = 0; by < T; by += 4) for (let bx = 0; bx < T; bx += 4) R(px + bx, py + by, 4, 4, base[r() * 3 | 0]);
     if (name === 'plage' && ch === '.') { for (let k = 0; k < T; k += 4) R(px, py + k, T, 1, '#7a5a34'); }
@@ -418,7 +424,7 @@ export function buildBiome(name, season) {
     R(x0 + w + 16, y0 + h - 2, 14, 6, '#7a5a34'); R(x0 + w + 16, y0 + h - 2, 14, 1, '#a08060');   // banc de Rouky
   }
   if (name === 'montagne') { // entrée de la grotte, fermée par des éboulis
-    const gx = 28 * T, gy = 3 * T;
+    const gx = (GROTTE.x + 3) * T, gy = (GROTTE.y + 2) * T;   // 05/12 : montagne agrandie
     R(gx - 6, gy - 8, 2 * T + 12, T + 12, '#3a3640'); R(gx - 2, gy - 4, 2 * T + 4, T + 8, '#0c0a10');
     for (const [a, b, w] of [[0, 10, 8], [10, 12, 9], [20, 9, 10], [5, 16, 7], [16, 17, 8]]) { R(gx + a - 2, gy + b, w, 6, '#7a7480'); R(gx + a - 2, gy + b, w, 1, '#a8a2ae'); }
     for (let k = 0; k < 8; k++) R(gx - 4 + k * 5, gy - 8, 3, 3 + (k % 3) * 2, '#d8eef8');   // stalactites de glace

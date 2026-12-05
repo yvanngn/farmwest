@@ -334,15 +334,22 @@ LAYOUTS.parc = (() => {
   return m.map(r => r.join(''));
 })();
 // Montagne gelée (à l'est du quartier) : n neige, . sentier, T sapins enneigés, G grotte (on ne peut pas y entrer), w lac gelé (trous de pêche).
+// 05/12 (l'utilisateur) : une vraie montagne, bien plus grande (80 × 56 au lieu de 36 × 24) : massifs rocheux enneigés (^),
+// sapins, un grand lac gelé, la rivière à l'est (RIVIERE), la grotte gelée au nord. Mêmes liaisons : la route à l'ouest, le musée au sud.
+export const MONT_W = 80, MONT_H = 56, MONT_ROW = 20, MONT_COL = 40, GROTTE = { x: 37, y: 1, w: 8, h: 4 };
 LAYOUTS.montagne = (() => {
-  const W = 36, H = 24, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 'T' : 'n')));
-  for (let x = 0; x < 30; x++) { m[8][x] = '.'; m[9][x] = '.'; } m[8][0] = 'D'; m[9][0] = 'D';
-  for (let y = 5; y < 8; y++) { m[y][28] = '.'; m[y][29] = '.'; }
-  for (let y = 1; y <= 4; y++) for (let x = 25; x <= 32; x++) m[y][x] = 'G';                 // paroi rocheuse et grotte
-  for (let y = 14; y <= 19; y++) for (let x = 7; x <= 16; x++) if (Math.hypot((x - 11.5) / 5, (y - 16.5) / 3) < 1) m[y][x] = 'w';   // lac gelé
-  for (let y = 10; y <= 14; y++) m[y][11] = '.';
-  for (let y = 10; y < H; y++) { m[y][28] = '.'; m[y][29] = '.'; } m[H - 1][28] = 'D'; m[H - 1][29] = 'D';   // lot 2e : la route de l'est descend vers le port
-  for (const [x, y] of [[4, 3], [9, 4], [15, 2], [20, 5], [5, 12], [21, 13], [24, 18], [31, 15], [32, 20], [3, 18], [19, 20], [27, 11], [33, 7]]) m[y][x] = 'T';
+  const W = MONT_W, H = MONT_H, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 'T' : 'n')));
+  const blob = (cx, cy, rx, ry) => { for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const k = Math.hypot((x - cx) / rx, (y - cy) / ry) + .18 * Math.sin(x * 1.7 + y * .9); if (k < 1) m[y][x] = '^'; } };
+  blob(14, 8, 13, 7); blob(30, 6, 7, 5); blob(50, 9, 6, 7); blob(50, 34, 6, 11); blob(66, 46, 10, 7); blob(8, 50, 7, 5); blob(28, 30, 6, 4);   // massifs
+  for (let y = 2; y < H - 1; y++) for (let x = 2; x < W - 1; x++) if (m[y][x] === 'n' && Math.hypot((x - 18) / 11, (y - 40) / 6.5) < 1) m[y][x] = 'w';   // grand lac gelé
+  for (let y = GROTTE.y; y < GROTTE.y + GROTTE.h; y++) for (let x = GROTTE.x; x < GROTTE.x + GROTTE.w; x++) m[y][x] = 'G';   // paroi et grotte
+  const path = (x0, y0, x1, y1) => { for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) m[y][x] = '.'; };
+  path(0, MONT_ROW, MONT_COL + 1, MONT_ROW + 1);            // depuis la route (ouest)
+  path(MONT_COL, GROTTE.y + GROTTE.h, MONT_COL + 1, MONT_ROW);   // vers la grotte (nord)
+  path(MONT_COL, MONT_ROW, MONT_COL + 1, H - 1);            // vers le musée (sud)
+  path(18, MONT_ROW + 2, 19, 33);                            // jusqu'au bord du lac
+  m[MONT_ROW][0] = 'D'; m[MONT_ROW + 1][0] = 'D'; m[H - 1][MONT_COL] = 'D'; m[H - 1][MONT_COL + 1] = 'D';
+  for (const [x, y] of [[4, 18], [9, 24], [26, 17], [33, 24], [44, 22], [36, 44], [24, 50], [30, 48], [56, 22], [62, 14], [70, 8], [66, 26], [72, 30], [46, 50], [12, 30], [34, 12], [62, 36], [74, 18]]) if (m[y][x] === 'n') m[y][x] = 'T';   // sapins
   return m.map(r => r.join(''));
 })();
 // Plage (au sud du centre-ville) : w mer, a sable mouillé, s sable, T palmiers, . passerelle de bois, D sorties, Z squelette de baleine.
@@ -833,8 +840,8 @@ export const SCENES = {
   manu_cache: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'ranch_maison', spawn: { x: 12.5, y: 3.6 } }] },   // 25/11 : on y entre par la bibliothèque
   port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 41.4, y: 21.9 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 41.4, y: 21.9 } },
     { x: 0, y: 10, to: 'plage', spawn: { x: PLAGE_W - 2.6, y: 10 } }, { x: 0, y: 11, to: 'plage', spawn: { x: PLAGE_W - 2.6, y: 10 } },   // lot 2e : le long de la plage
-    { x: 23, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }, { x: 24, y: 0, to: 'montagne', spawn: { x: 29, y: 21.8 } }] },   // lot 2e : route de l'est
-  montagne: { W: 36, H: 24, outdoor: true, cold: true, doors: [{ x: 0, y: 8, to: 'quartier', spawn: { x: 38.2, y: 8.6 } }, { x: 0, y: 9, to: 'quartier', spawn: { x: 38.2, y: 8.6 } },
+    { x: 23, y: 0, to: 'montagne', spawn: { x: MONT_COL + .5, y: MONT_H - 2.2 } }, { x: 24, y: 0, to: 'montagne', spawn: { x: MONT_COL + .5, y: MONT_H - 2.2 } }] },   // lot 2e : route de l'est
+  montagne: { W: MONT_W, H: MONT_H, outdoor: true, cold: true, doors: [{ x: 0, y: 8, to: 'quartier', spawn: { x: 38.2, y: 8.6 } }, { x: 0, y: 9, to: 'quartier', spawn: { x: 38.2, y: 8.6 } },
     { x: 28, y: 23, to: 'port', spawn: { x: 24, y: 1.8 } }, { x: 29, y: 23, to: 'port', spawn: { x: 24, y: 1.8 } }] },   // lot 2e : la route de l'est descend au port
   plage: { W: PLAGE_W, H: PLAGE_H, outdoor: true, doors: [{ x: 19, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } }, { x: 20, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } },
     { x: PLAGE_W - 1, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: PLAGE_W - 1, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
@@ -924,9 +931,9 @@ LAYOUTS.route = (() => {
 })();
 SCENES.route = { W: 64, H: 11, outdoor: true, doors: [] };
 openDoors('route', [[0, 5], [0, 6]], 'place', { x: 24.2, y: 8.9 });
-openDoors('route', [[63, 5], [63, 6]], 'montagne', { x: 1.6, y: 8.6 });
+openDoors('route', [[63, 5], [63, 6]], 'montagne', { x: 1.6, y: MONT_ROW + .6 });   // 05/12 : montagne agrandie
 openDoors('place', [[25, 8], [25, 9]], 'route', { x: 1.6, y: 5.9 }, line(13, 8, 24, 9));
-openDoors('montagne', [[0, 8], [0, 9]], 'route', { x: 62.2, y: 5.9 });
+openDoors('montagne', [[0, MONT_ROW], [0, MONT_ROW + 1]], 'route', { x: 62.2, y: 5.9 });
 // 20/11 : la carrière profonde est un sous-sol (pas sur la carte de la région)
 // 20/11 : routes entre le centre-ville et le rond-point (est), et entre le centre-ville et la cabane du pêcheur (sud) :
 // la plage est tout en bas, sous le ranch.
@@ -954,14 +961,14 @@ LAYOUTS.musee = (() => {
 SCENES.musee = { W: 30, H: 24, outdoor: true, doors: [] };
 openDoors('musee', [[0, 11], [0, 12]], 'ranch', { x: 41.4, y: 21.9 });
 openDoors('musee', [[29, 11], [29, 12]], 'parc', { x: 1.6, y: 9.5 });
-openDoors('musee', [[22, 0], [23, 0]], 'montagne', { x: 29, y: 21.8 });
+openDoors('musee', [[22, 0], [23, 0]], 'montagne', { x: MONT_COL + .5, y: MONT_H - 2.2 });
 openDoors('musee', [[7, 8], [8, 8]], 'musee_int', { x: 11, y: 6.2 });
 LAYOUTS.musee_int = ['######################', '#WWWWWWWWWWWWWWWWWWWW#', '#xx.xx.xx....xx.xx.xx#', '#....................#', '#....................#', '#........KKKK........#', '#....................#', '##########DD##########'];
 SCENES.voyage = { W: VOY_W, H: VOY_H, outdoor: true, doors: [] };   // 27/11 (soir) : dehors → même nuit qu'à l'arrivée en gare   // 27/11 (soir) : le voyage en train de l'intro (pas une zone où l'on marche)
 SCENES.musee_int = { W: 22, H: 8, doors: [10, 11].map(x => ({ x, y: 7, to: 'musee', spawn: { x: 8, y: 9.8 } })) };
 retarget('ranch', 'parc', 'musee', { x: 1.6, y: 11.9 });
 retarget('parc', 'ranch', 'musee', { x: 28.2, y: 11.9 });
-openDoors('montagne', [[28, 23], [29, 23]], 'musee', { x: 22.9, y: 1.8 }, line(28, 19, 29, 22));
+openDoors('montagne', [[MONT_COL, MONT_H - 1], [MONT_COL + 1, MONT_H - 1]], 'musee', { x: 22.9, y: 1.8 });
 // 25/11 — niveau 12 : le zoo, au sud du musée (fermé avant le niveau 12).
 import { ENCLOS } from '../data/zoo.js';
 import { CARRIERE_HAUT_ROWS } from './carriere_haut_layout.js';
@@ -979,7 +986,7 @@ openDoors('musee', [[15, 23], [16, 23]], 'zoo', { x: 16.9, y: 1.8 }, line(15, 13
 // 04/12 (demande de l'utilisateur) : une rivière descend de l'ouest de la caverne sombre (montagne) jusqu'à la mer, au sud,
 // en passant à l'ouest du musée et du zoo. Un pont (=) partout où elle coupe un chemin ; vers le zoo, le pont est coupé (~)
 // pour le moment (le zoo ouvrira plus tard).
-export const RIVIERE = { montagne: [23, 24], musee: [1, 2], zoo: [2, 3] };
+export const RIVIERE = { montagne: [60, 61], musee: [1, 2], zoo: [2, 3] };   // 05/12 : montagne agrandie (avant 23, 24)
 for (const [sc, xs] of Object.entries(RIVIERE)) {
   const L = LAYOUTS[sc];
   for (let y = 0; y < L.length; y++) for (const x of xs) {

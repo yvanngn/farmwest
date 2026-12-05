@@ -19,7 +19,7 @@ export function zoneAt(S, x, y) {
   if (sc === 'farm' || /^farm:\d$/.test(sc)) return isPond(x, y) ? 'etang' : null;
   const t = LAYOUTS[sc] && LAYOUTS[sc][y] && LAYOUTS[sc][y][x];
   if (t !== 'w') return null;
-  return sc === 'plage' ? 'mer' : sc === 'port' ? 'port' : sc === 'montagne' ? (x >= 20 ? 'riviere' : 'lac') : ['town', 'rondpoint', 'voyage', 'musee', 'zoo'].includes(sc) ? 'riviere' : null;   // 04/12 : + la rivière de l'est (montagne, musée, zoo)   // 04/12 : + rivière et port
+  return sc === 'plage' ? 'mer' : sc === 'port' ? 'port' : sc === 'montagne' ? (x >= 56 ? 'riviere' : 'lac')   /* 05/12 : montagne agrandie, rivière à l'est */ : ['town', 'rondpoint', 'voyage', 'musee', 'zoo'].includes(sc) ? 'riviere' : null;   // 04/12 : + la rivière de l'est (montagne, musée, zoo)   // 04/12 : + rivière et port
 }
 export const canBite = (f, S, zone) => f.zones.includes(zone) && f.seasons.includes(S.season) && S.minute >= f.from && S.minute < f.to;
 // 04/12 : plus de limite pour la canne de Rouky : les poissons rares le sont par leur rareté.

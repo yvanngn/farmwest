@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.57** — 2026-12-05 12:02 — Montagne bien plus grande
 - **0.6.56** — 2026-12-05 11:30 — Tests à jour pour la cabane déplacée
 - **0.6.55** — 2026-12-05 11:26 — Cabane et grange plus grandes et plus au sud
 - **0.6.54** — 2026-12-05 11:08 — Demandes de l'étal lancées par la lecture du panneau, courrier de Hailey le 2e jour
