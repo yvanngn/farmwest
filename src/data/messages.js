@@ -13,6 +13,7 @@ export const MSG = {
     profondeur: '🕳️ {type} — profondeur 1',
     desPlanchesBarrent: '🚧 Des planches barrent le chemin du sud. Quelqu’un les retirera peut-être un jour…',
     cheminPlageEst: '🚧 Le chemin de la plage est barré pour l’instant.',
+    grottePlace: '🪨 Une petite grotte sous la montagne. L’entrée est fermée pour l’instant.',   // 05/12
     uneGrotteGelee: '🧊 Une grotte gelée, bouchée par des éboulis et de la glace. Impossible d’entrer pour l’instant.',
     cuisinePasPour: '🍳 La cuisine d’Ed. « Pas pour l’instant, c’est mon domaine ! » On y entrera plus tard.',
     tableJeuFranck: '🃏 La table de jeu. Franck y joue souvent, le soir.',

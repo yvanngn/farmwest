@@ -478,3 +478,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 05/12 : montagne agrandie (80 × 56 au lieu de 36 × 24 : massifs « ^ », grand lac gelé, rivière x 60-61, grotte au nord) ; mêmes liaisons (route à l’ouest y 20, musée au sud x 40). Plan à l’échelle et prompt de la carte v6 : `docs/plan-zones-code.png`, `docs/PROMPT_CARTE_V6.md`.
 
 - 05/12 : carte de la région v6 intégrée (docs/carte-region-v6.jpg, 1024 × 1024 = 64 × 64 cases) ; repères des zones et des fermes recalés (`REGION_POS`, `FARM_AT`) ; point sur la ferme suit la ferme 72 × 54.
+- 05/12 : petite grotte fermée à l’est de la place de l’étal (`PLACE_GROTTE`, message `grottePlace` 🆕), comme sur la carte v6.

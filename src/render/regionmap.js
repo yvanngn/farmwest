@@ -8,6 +8,7 @@ import { shade, disc } from './pixel.js';
 import { paintGrass, paintOchre, paintRoad, paintRiver, paintBridge, paintCliff, paintPlanks, autotile, roofFor, WEST_GRASS } from './terrain.js';
 import { treeSprite, pineSprite, cactusSprite } from './sprites.js';
 import { FARM_LOTS } from '../data/buildings.js';
+import { CFG } from '../config.js';   // 05/12 : taille de la ferme
 
 export const RW = 64, RH = 64, RT = 16;   // 05/12 : carte v6 carrée (1024 × 1024)
 const LW = 88, LH = 48;   // l'ancien plan dessiné par le code (secours tant que l'image n'est pas chargée), étiré à la taille de la carte

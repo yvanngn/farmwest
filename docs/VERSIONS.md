@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.59** — 2026-12-05 12:11 — Grotte fermée à l'est de la place, correctif de la carte
 - **0.6.58** — 2026-12-05 12:07 — Carte de la région v6
 - **0.6.57** — 2026-12-05 12:02 — Montagne bien plus grande
 - **0.6.56** — 2026-12-05 11:30 — Tests à jour pour la cabane déplacée

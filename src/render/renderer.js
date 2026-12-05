@@ -173,6 +173,7 @@ import { buildInterior } from './interiors.js';
 import { buildParc, buildBiome, buildQuartier, buildTown, TOWN_LIGHTS } from './town.js';
 import { buildWest } from './west.js';
 import { buildQuarry, paintDug, prechargerCarriere } from './quarry.js';
+import { PLACE_GROTTE } from '../world/scenes.js';   // 05/12
 import { forestOpen } from '../systems/blockers.js';
 import { eating, EAT_MS } from '../systems/player.js';
 import { itemArt } from './itemart.js';
@@ -807,6 +808,14 @@ let swing = null;
     if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { const hx = E ? E.hx : SUZIE_STAND.x, hy = E ? E.hy : SUZIE_STAND.y; drawChar(ctx, Math.round(hx * T - 6), Math.round(hy * T - 19), HAILEY.look, E ? E.suzieDir : SUZIE_IDLE_DIR, E && E.walking ? 1 + ((now / 85 | 0) % 8) : 0, now); } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
    // 25/11 : Hailey reste devant l'étal
       if (E && E.buyer) { const b = E.buyer; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), SUZIE.look, b.dir, b.walking ? 1 + ((now / 85 | 0) % 8) : 0, now) }); } }   // 22/11 : Hailey vient acheter un pot   // 20/11 : Suzie à l'étal
+    if (scene === 'place') list.push({ z: PLACE_GROTTE.y + PLACE_GROTTE.h - .5, d: () => {   // 05/12 : petite grotte fermée sous la montagne
+      const x = PLACE_GROTTE.x * T, y = PLACE_GROTTE.y * T, w = PLACE_GROTTE.w * T, h = PLACE_GROTTE.h * T, R2 = (a, b, ww, hh, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, ww, hh); };
+      R2(-6, -10, w + 6, h + 10, '#5a5664'); for (let k = 0; k < 9; k++) R2((k * 13) % (w - 6), (k * 23) % (h - 6), 8, 6, ['#6e6a7a', '#4a4654', '#7e7a8a'][k % 3]);
+      R2(-6, -10, w + 6, 6, '#f4f8fc');                                                          // neige sur la roche
+      R2(2, h / 2 - 18, w - 12, 36, '#16121c'); R2(4, h / 2 - 14, w - 16, 28, '#0a080e');        // entrée sombre
+      for (const [a, b, ww] of [[2, 10, 10], [12, 14, 12], [4, 22, 14], [18, 6, 9]]) { R2(a, h / 2 - 18 + b, ww, 7, '#8a8494'); R2(a, h / 2 - 18 + b, ww, 1, '#aaa4b4'); }   // éboulis qui bouchent
+      R2(-2, h / 2 + 18, 4, 14, '#6a4426'); R2(-6, h / 2 + 18, 12, 2, '#6a4426'); R2(-8, h / 2 + 10, 16, 8, '#c8a070'); R2(-6, h / 2 + 12, 12, 1, '#6a4426');   // pancarte
+    } });
     if (scene === 'place') list.push({ z: STAND_POS.y + .9, d: () => {   // 19/11 : l'étal de vente, sur la place du panneau
       if (drawDecor(ctx, 'etal_stand', (STAND_POS.x + STAND_POS.w / 2) * T, (STAND_POS.y + 1) * T, STAND_POS.w * T + 2)) return; /* 04/12 : image fournie (Gemini) */
       const x = STAND_POS.x * T, y = STAND_POS.y * T, R2 = (a, b, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, w, h); }, lots = (S.stand && S.stand.lots) || [];

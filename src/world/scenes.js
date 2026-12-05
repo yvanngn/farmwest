@@ -1184,3 +1184,6 @@ swapZones('place', 'rondpoint');
 // le rond-point : sortie est (vers la route) ouverte dans le sable
 LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => y >= 7 && y <= 10 ? r.slice(0, 18) + '.'.repeat(7) + r.slice(25) : y >= 4 && y <= 13 ? r.slice(0, 21) + r.slice(21, 25).replace(/T/g, 's') + r.slice(25) : r);   // (plus d'arbre près de la nouvelle sortie)
 LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => r.split('').map((c, x) => c === 'F' && !(x >= 12 && x <= 13 && y >= 8 && y <= 9) ? '.' : c).join(''));   // 05/12 : fontaine plus petite
+// 05/12 (l'utilisateur) : à l'est de la place de l'étal, un chemin mène à une petite grotte sous la montagne (fermée pour l'instant).
+export const PLACE_GROTTE = { x: 23, y: 6, w: 3, h: 6 };
+LAYOUTS.place = LAYOUTS.place.map((r, y) => r.split('').map((c, x) => x >= PLACE_GROTTE.x && y >= PLACE_GROTTE.y && y < PLACE_GROTTE.y + PLACE_GROTTE.h ? 'G' : x >= 18 && x < PLACE_GROTTE.x && y >= 7 && y <= 10 ? '.' : c).join(''));
