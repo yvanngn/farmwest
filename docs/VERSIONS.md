@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.64** — 2026-12-05 15:15 — Calques v3 : double définition, défauts du gilet
 - **0.6.63** — 2026-12-05 13:28 — Calques v3 : mèches gardées, profil à l'échelle
 - **0.6.62** — 2026-12-05 13:18 — Calques v3 corrigés : découpe, coiffures, vitesse de marche, au hasard
 - **0.6.61** — 2026-12-05 12:57 — Essai calques v3 (personnage en pièces Gemini)

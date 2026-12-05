@@ -1,1 +1,1 @@
-{"marche": {"cw": 32, "ch": 56, "cols": 5, "rows": 3}, "pioche": {"cw": 64, "ch": 64, "cols": 3, "rows": 3}}
+{"marche": {"cw": 64, "ch": 112, "cols": 5, "rows": 3}, "pioche": {"cw": 128, "ch": 128, "cols": 3, "rows": 3}}

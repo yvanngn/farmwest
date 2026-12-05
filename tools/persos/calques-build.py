@@ -4,7 +4,8 @@
 from PIL import Image
 import numpy as np, json
 D = 'docs/sprites/calques/'; O = 'assets/calques/'
-K = 7.0   # taille d'un pixel du dessin dans les images Gemini (≈ 7 px)
+K = 7.0 / 2   # 05/12 : 2 points par pixel du dessin Gemini (≈ 7 px) : on garde ses détails (moins « pixellisé »), le jeu réduit à l'affichage
+SUB = 2
 def load(n): return np.asarray(Image.open(D + n).convert('RGB')).astype(int)
 def runs(ix, gap):
     r = []; s = p = ix[0]
@@ -64,7 +65,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
             head = skin[top:hb]; hx = np.where(head.any(0))[0]; hcx, hw = (hx[0] + hx[-1]) / 2, hx[-1] - hx[0]
             wb = (sub.min(2) > 200) & (sub.max(2) - sub.min(2) < 45); wb[: hb] = False; msk[M:M + sub.shape[0], M:M + sub.shape[1]] &= ~wb   # blanc restant sous la tête (entre les jambes) : fond
             shirt = (sub[:, :, 0] > 160) & (sub[:, :, 1] < 90) & (sub[:, :, 2] < 90) & sm
-            sy = np.where(shirt.any(1))[0]; sx = np.where(shirt.any(0))[0]
+            rc = shirt.sum(1); sy = np.where(rc > rc.max() * .35)[0]; sx = np.where(shirt[sy[0]:sy[-1] + 1].sum(0) > 2)[0]   # 05/12 : vraie chemise (pas quelques pixels rouges du visage)
             kc = K * ROWK[r]   # 05/12 : profil (et dos) ramenés à l'échelle de la face (médiane de la rangée)
             w, h = int(round(W / kc)), int(round(H / kc))
             ox = int(round(c * CW + CW / 2 - (M + (x1 - x0) / 2) / kc)); oy = int(r * CH + CH - h)
@@ -72,6 +73,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
             for (k, f, kind) in layers:
                 A, Am, Ac = LC[k]
                 rr = min(r, 2) if nr == 3 else r; cc = min(c, 4)
+                if kind == 'vest' and cc == 4: cc = 0   # 05/12 : le gilet « debout » de Gemini est raté : on prend celui du 1er pas
                 if kind == 'hair' and nr == 3 and nc == 3: rr = r; cc = 4   # geste : on reprend la coiffure « debout » de la même vue
                 hx0, hy0, hx1, hy1 = Ac[rr][cc]; part = A[hy0:hy1 + 1, hx0:hx1 + 1]; pm = Am[hy0:hy1 + 1, hx0:hx1 + 1].copy()
                 if kind == 'hairlong' and rr == 0:   # cheveux longs de face : on retire le fond derrière la tête (il cacherait la chemise)
@@ -103,6 +105,6 @@ def build(body_file, nr, nc, CW, CH, layers, name):
     for k, im in sheet.items(): im.save(O + name + '_' + k + '.webp', 'WEBP', lossless=True)
     return meta
 L = [('bataille', 'cheveux-bataille.jpg', 'hair'), ('longs', 'cheveux-longs.jpg', 'hairlong'), ('gilet', 'gilet-franges.jpg', 'vest')]
-meta = {'marche': build('base-chauve.jpg', 3, 5, 32, 56, L, 'marche'),
-        'pioche': build('geste-pioche.jpg', 3, 3, 64, 64, [l for l in L if l[2] != 'vest'], 'pioche')}
+meta = {'marche': build('base-chauve.jpg', 3, 5, 32 * SUB, 56 * SUB, L, 'marche'),
+        'pioche': build('geste-pioche.jpg', 3, 3, 64 * SUB, 64 * SUB, [l for l in L if l[2] != 'vest'], 'pioche')}
 json.dump(meta, open(O + 'calques.json', 'w')); print(meta)

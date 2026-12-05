@@ -3,10 +3,10 @@
 // (chemise rouge, manches magenta, pantalon bleu, bottes vertes, ceinture jaune) recoloré en gardant les ombres, puis la coiffure
 // et le gilet posés dessus, recolorés eux aussi. Planche composée une fois par look (cache), profil droit en miroir préparé une fois.
 // Marche : 5 × 3 cases (4 pas + debout ; face, dos, profil gauche). Geste de pioche (aussi pour la hache, en attendant) : 3 × 3.
-export const CALQ = { marche: { cw: 32, ch: 56, cols: 5, rows: 3 }, pioche: { cw: 64, ch: 64, cols: 3, rows: 3 } };
+export const CALQ = { marche: { cw: 64, ch: 112, cols: 5, rows: 3 }, pioche: { cw: 128, ch: 128, cols: 3, rows: 3 } };   // 05/12 : planches en double définition
 export const CALQ_COIFFURES = ['', 'bataille', 'longs'];
 export const CALQ_DEFAUT = { coiffure: 'bataille', cheveux: '#7a4b2a', chemise: '#c0342e', manches: '#c0342e', pantalon: '#3a5a9a', bottes: '#6a3e22', ceinture: '#8a5a32', gilet: '', giletC: '#a0602e' };
-const IMG = {}, REV = '?r=3';
+const IMG = {}, REV = '?r=4';
 const img = n => { if (typeof Image === 'undefined') return null; if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = 'assets/calques/' + n + '.webp' + REV; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; };
 export function preloadCalques() { for (const n of ['marche_corps', 'marche_bataille', 'marche_longs', 'marche_gilet', 'pioche_corps', 'pioche_bataille', 'pioche_longs']) img(n); }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -54,7 +54,7 @@ export function calqSheet(L, kind = 'marche') {
   for (let c = 0; c < M.cols; c++) { m.save(); m.translate((c + 1) * M.cw, 0); m.scale(-1, 1); m.drawImage(out, c * M.cw, 2 * M.ch, M.cw, M.ch, 0, 2 * M.ch, M.cw, M.ch); m.restore(); }
   const r = { img: out, mir }; CACHE.set(key, r); return r;
 }
-const SCALE = 44 / 48;   // le personnage fait ~48 pixels dans la planche, ~44 pixels du monde (comme les autres héros)
+const SCALE = 44 / 96;   // (planches en double définition)   // le personnage fait ~48 pixels dans la planche, ~44 pixels du monde (comme les autres héros)
 function cell(c, S, M, col, row, d, ox, oy) {
   const src = d === 3 ? S.mir : S.img, w = M.cw * SCALE, h = M.ch * SCALE;
   c.drawImage(src, col * M.cw, row * M.ch, M.cw, M.ch, Math.round(ox + 6 - w / 2), Math.round(oy + 20 - h), Math.round(w), Math.round(h));
