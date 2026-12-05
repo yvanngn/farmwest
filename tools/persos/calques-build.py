@@ -39,7 +39,10 @@ def sample(rgb, msk, w, h, k=None):   # 05/12 : réduit au pixel du dessin par b
             x0, x1 = int(x * k), min(rgb.shape[1], int((x + 1) * k))
             if y1 <= y0 or x1 <= x0: continue
             m = msk[y0:y1, x0:x1]
-            if m.mean() >= .3: out[y, x, :3] = np.median(rgb[y0:y1, x0:x1][m], axis=0); out[y, x, 3] = 255
+            if m.mean() >= .5:
+                px = rgb[y0:y1, x0:x1][m]; q = (px // 24); keys = q[:, 0] * 10000 + q[:, 1] * 100 + q[:, 2]
+                u, cnt = np.unique(keys, return_counts=True); best = px[keys == u[cnt.argmax()]]
+                out[y, x, :3] = best.mean(0); out[y, x, 3] = 255   # 05/12 : la teinte la plus présente du bloc (net, pas de mélange)
     return out
 
 def build(body_file, nr, nc, CW, CH, layers, name):
@@ -51,6 +54,8 @@ def build(body_file, nr, nc, CW, CH, layers, name):
         m = bm[y0:y1 + 1, x0:x1 + 1]; ys = np.where(m.any(1))[0]; return ys[-1] - ys[0]
     HT = [[hauteur(*bc[r][c]) for c in range(nc)] for r in range(nr)]
     ref = float(np.median(HT[0])); ROWK = [float(np.median(HT[r])) / ref for r in range(nr)] if nc == 5 else [1.0] * nr   # (geste : l'outil levé fausse la hauteur)
+    global KREF
+    if nc == 5: KREF = ref / 43   # 05/12 : le héros fait 44 pixels du monde : la planche est faite directement à cette taille
     print(name, 'échelle par rangée', [round(v, 3) for v in ROWK])
     for r in range(nr):
         for c in range(nc):
@@ -66,9 +71,9 @@ def build(body_file, nr, nc, CW, CH, layers, name):
             wb = (sub.min(2) > 200) & (sub.max(2) - sub.min(2) < 45); wb[: hb] = False; msk[M:M + sub.shape[0], M:M + sub.shape[1]] &= ~wb   # blanc restant sous la tête (entre les jambes) : fond
             shirt = (sub[:, :, 0] > 160) & (sub[:, :, 1] < 90) & (sub[:, :, 2] < 90) & sm
             rc = shirt.sum(1); sy = np.where(rc > rc.max() * .35)[0]; sx = np.where(shirt[sy[0]:sy[-1] + 1].sum(0) > 2)[0]   # 05/12 : vraie chemise (pas quelques pixels rouges du visage)
-            kc = K * ROWK[r]   # 05/12 : profil (et dos) ramenés à l'échelle de la face (médiane de la rangée)
+            kc = KREF * ROWK[r]   # 05/12 : profil (et dos) ramenés à l'échelle de la face (médiane de la rangée)
             w, h = int(round(W / kc)), int(round(H / kc))
-            ox = int(round(c * CW + CW / 2 - (M + (x1 - x0) / 2) / kc)); oy = int(r * CH + CH - h)
+            ox = int(round(c * CW + CW / 2 - (M + hcx) / kc)); oy = int(r * CH + CH - 2 - h)   # 05/12 : calé sur le centre de la tête, pieds sur la même ligne
             sheet['corps'].alpha_composite(Image.fromarray(sample(rgb, msk, w, h, kc)), (ox, oy))
             for (k, f, kind) in layers:
                 A, Am, Ac = LC[k]
@@ -83,13 +88,14 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                         hxs = np.where(hole[hy[0]:hy[-1] + 1].any(0))[0]; pm[hy[-1]:, hxs[0]:hxs[-1] + 1] = False
                 if kind == 'vest' and rr == 0:   # gilet de face : l'intérieur (rouge foncé) laisse voir la chemise
                     dk = (part[:, :, 0] < 185) & (part[:, :, 1] < 45); cx0, cx1 = int(part.shape[1] * .3), int(part.shape[1] * .7); pm[:, cx0:cx1] &= ~dk[:, cx0:cx1]
-                if kind in ('hair', 'hairlong'): s = (hw + (8 if r < 2 else 6) + (10 if kind == 'hairlong' else 0)) / part.shape[1]
+                if kind in ('hair', 'hairlong'): s = (hw + (8 + (10 if kind == 'hairlong' else 0) if r < 2 else (6 if kind == 'hairlong' else 16))) / part.shape[1]   # 05/12 : de profil, assez large pour couvrir tout le crâne
                 else: s = (sx[-1] - sx[0] + 1) * 1.04 / part.shape[1]
                 ph, pw = max(1, int(part.shape[0] * s)), max(1, int(part.shape[1] * s))
                 yi = (np.arange(ph) / s).astype(int).clip(0, part.shape[0] - 1); xi = (np.arange(pw) / s).astype(int).clip(0, part.shape[1] - 1)
                 prgb, pmm = part[np.ix_(yi, xi)], pm[np.ix_(yi, xi)]
                 lrgb = np.zeros((H, W, 3), int); lm = np.zeros((H, W), bool)
-                if kind in ('hair', 'hairlong'): px_ = int(M + hcx - pw / 2) + (0 if r < 2 else 10 if kind == 'hairlong' else -4); py_ = int(M + top - ph * (.16 if kind == 'hairlong' else .08))
+                if kind in ('hair', 'hairlong'):   # 05/12 : de profil (tourné à gauche), calé sur l'arrière du crâne (à droite)
+                    px_ = int(M + hcx - pw / 2) if r < 2 else int(M + hx[-1] + 6 - pw); py_ = int(M + top - ph * (.16 if kind == 'hairlong' else .08))
                 else: px_ = int(M + (sx[0] + sx[-1]) / 2 - pw / 2); py_ = int(M + sy[0] - 2)
                 if kind == 'hairlong' and rr == 0:   # 05/12 : le trou du visage des cheveux posé sur le visage (front au niveau du haut du trou)
                     hole = ~pmm; hole[:, :2] = False; hole[:, -2:] = False; hole[:2] = False; hy2 = np.where(hole[: int(ph * .55)].any(1))[0]
@@ -105,6 +111,6 @@ def build(body_file, nr, nc, CW, CH, layers, name):
     for k, im in sheet.items(): im.save(O + name + '_' + k + '.webp', 'WEBP', lossless=True)
     return meta
 L = [('bataille', 'cheveux-bataille.jpg', 'hair'), ('longs', 'cheveux-longs.jpg', 'hairlong'), ('gilet', 'gilet-franges.jpg', 'vest')]
-meta = {'marche': build('base-chauve.jpg', 3, 5, 32 * SUB, 56 * SUB, L, 'marche'),
-        'pioche': build('geste-pioche.jpg', 3, 3, 64 * SUB, 64 * SUB, [l for l in L if l[2] != 'vest'], 'pioche')}
+meta = {'marche': build('base-chauve.jpg', 3, 5, 36, 50, L, 'marche'),
+        'pioche': build('geste-pioche.jpg', 3, 3, 64, 60, [l for l in L if l[2] != 'vest'], 'pioche')}
 json.dump(meta, open(O + 'calques.json', 'w')); print(meta)
