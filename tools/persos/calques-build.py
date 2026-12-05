@@ -39,6 +39,7 @@ def sample(rgb, msk, w, h, k=None):   # 05/12 : réduit au pixel du dessin par b
             x0, x1 = int(x * k), min(rgb.shape[1], int((x + 1) * k))
             if y1 <= y0 or x1 <= x0: continue
             m = msk[y0:y1, x0:x1]
+            if m.mean() >= .5 and k <= 2.5: out[y, x, :3] = rgb[y0:y1, x0:x1][m][0]; out[y, x, 3] = 255; continue   # (petite réduction : on recopie le pixel d'origine)
             if m.mean() >= .5:
                 px = rgb[y0:y1, x0:x1][m]; q = (px // 24); keys = q[:, 0] * 10000 + q[:, 1] * 100 + q[:, 2]
                 u, cnt = np.unique(keys, return_counts=True); best = px[keys == u[cnt.argmax()]]
@@ -55,7 +56,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
     HT = [[hauteur(*bc[r][c]) for c in range(nc)] for r in range(nr)]
     ref = float(np.median(HT[0])); ROWK = [float(np.median(HT[r])) / ref for r in range(nr)] if nc == 5 else [1.0] * nr   # (geste : l'outil levé fausse la hauteur)
     global KREF
-    if nc == 5: KREF = ref / 43   # 05/12 : le héros fait 44 pixels du monde : la planche est faite directement à cette taille
+    if nc == 5: KREF = 2.0; build.figure = ref / KREF   # 05/12 (soir) : on garde le dessin de Gemini en quasi pleine définition (½), le jeu le réduit à l'affichage (lissé) : même rendu que l'image d'origine
     print(name, 'échelle par rangée', [round(v, 3) for v in ROWK])
     for r in range(nr):
         for c in range(nc):
@@ -73,7 +74,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
             rc = shirt.sum(1); sy = np.where(rc > rc.max() * .35)[0]; sx = np.where(shirt[sy[0]:sy[-1] + 1].sum(0) > 2)[0]   # 05/12 : vraie chemise (pas quelques pixels rouges du visage)
             kc = KREF * ROWK[r]   # 05/12 : profil (et dos) ramenés à l'échelle de la face (médiane de la rangée)
             w, h = int(round(W / kc)), int(round(H / kc))
-            ox = int(round(c * CW + CW / 2 - (M + hcx) / kc)); oy = int(r * CH + CH - 2 - h)   # 05/12 : calé sur le centre de la tête, pieds sur la même ligne
+            ox = int(round(c * CW + CW / 2 - (M + hcx) / kc)); oy = int(r * CH + CH - 4 - h)   # 05/12 : calé sur le centre de la tête, pieds sur la même ligne
             sheet['corps'].alpha_composite(Image.fromarray(sample(rgb, msk, w, h, kc)), (ox, oy))
             for (k, f, kind) in layers:
                 A, Am, Ac = LC[k]
@@ -111,6 +112,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
     for k, im in sheet.items(): im.save(O + name + '_' + k + '.webp', 'WEBP', lossless=True)
     return meta
 L = [('bataille', 'cheveux-bataille.jpg', 'hair'), ('longs', 'cheveux-longs.jpg', 'hairlong'), ('gilet', 'gilet-franges.jpg', 'vest')]
-meta = {'marche': build('base-chauve.jpg', 3, 5, 36, 50, L, 'marche'),
-        'pioche': build('geste-pioche.jpg', 3, 3, 64, 60, [l for l in L if l[2] != 'vest'], 'pioche')}
+meta = {'marche': build('base-chauve.jpg', 3, 5, 150, 205, L, 'marche'),
+        'pioche': build('geste-pioche.jpg', 3, 3, 260, 245, [l for l in L if l[2] != 'vest'], 'pioche')}
+meta['figure'] = build.figure   # hauteur du personnage dans la planche (pour l'échelle d'affichage)
 json.dump(meta, open(O + 'calques.json', 'w')); print(meta)

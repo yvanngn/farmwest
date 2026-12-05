@@ -3,10 +3,10 @@
 // (chemise rouge, manches magenta, pantalon bleu, bottes vertes, ceinture jaune) recoloré en gardant les ombres, puis la coiffure
 // et le gilet posés dessus, recolorés eux aussi. Planche composée une fois par look (cache), profil droit en miroir préparé une fois.
 // Marche : 5 × 3 cases (4 pas + debout ; face, dos, profil gauche). Geste de pioche (aussi pour la hache, en attendant) : 3 × 3.
-export const CALQ = { marche: { cw: 36, ch: 50, cols: 5, rows: 3 }, pioche: { cw: 64, ch: 60, cols: 3, rows: 3 } };   // 05/12 : planches à la taille du monde (dessinées à l'échelle 1, nettes)
+export const CALQ = { marche: { cw: 150, ch: 205, cols: 5, rows: 3 }, pioche: { cw: 260, ch: 245, cols: 3, rows: 3 } };   // 05/12 (soir) : dessin de Gemini gardé en quasi pleine définition (voir assets/calques/calques.json)
 export const CALQ_COIFFURES = ['', 'bataille', 'longs'];
 export const CALQ_DEFAUT = { coiffure: 'bataille', cheveux: '#7a4b2a', chemise: '#c0342e', manches: '#c0342e', pantalon: '#3a5a9a', bottes: '#6a3e22', ceinture: '#8a5a32', gilet: '', giletC: '#a0602e' };
-const IMG = {}, REV = '?r=5';
+const IMG = {}, REV = '?r=6';
 const img = n => { if (typeof Image === 'undefined') return null; if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = 'assets/calques/' + n + '.webp' + REV; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; };
 export function preloadCalques() { for (const n of ['marche_corps', 'marche_bataille', 'marche_longs', 'marche_gilet', 'pioche_corps', 'pioche_bataille', 'pioche_longs']) img(n); }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -58,10 +58,12 @@ export function calqSheet(L, kind = 'marche') {
   for (let c = 0; c < M.cols; c++) { m.save(); m.translate((c + 1) * M.cw, 0); m.scale(-1, 1); m.drawImage(out, c * M.cw, 2 * M.ch, M.cw, M.ch, 0, 2 * M.ch, M.cw, M.ch); m.restore(); }
   const r = { img: out, mir }; CACHE.set(key, r); return r;
 }
-const SCALE = 1;   // 05/12 : pas de réduction à l'affichage (c'était la cause du flou et des pixels irréguliers)   // le personnage fait ~48 pixels dans la planche, ~44 pixels du monde (comme les autres héros)
+const SCALE = 44 / 166.5;   // 05/12 (soir) : le personnage fait 166 px dans la planche → 44 px du monde ; réduction lissée (comme l'image d'origine)   // le personnage fait ~48 pixels dans la planche, ~44 pixels du monde (comme les autres héros)
 function cell(c, S, M, col, row, d, ox, oy) {
   const src = d === 3 ? S.mir : S.img, w = M.cw * SCALE, h = M.ch * SCALE;
-  c.drawImage(src, col * M.cw, row * M.ch, M.cw, M.ch, Math.round(ox + 6 - w / 2), Math.round(oy + 22 - h), Math.round(w), Math.round(h));
+  const sm = c.imageSmoothingEnabled, q = c.imageSmoothingQuality; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';   // réduction propre d'un dessin détaillé (sinon des pixels sautent)
+  c.drawImage(src, col * M.cw, row * M.ch, M.cw, M.ch, ox + 6 - w / 2, oy + 21 - h, w, h);
+  c.imageSmoothingEnabled = sm; c.imageSmoothingQuality = q;
 }
 // d : 0 face, 1 dos, 2 gauche, 3 droite ; f : 0 arrêt, 1..8 marche.
 export function drawCalques(c, ox, oy, L, d, f, t = 0, ms = 160) {   // 05/12 : pas au rythme des autres héros (une image toutes les « ms »), plus à chaque image du jeu
