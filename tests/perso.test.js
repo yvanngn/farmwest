@@ -106,3 +106,10 @@ test('05/12 : personnalisation avancée : le héros passe au dessin par le code,
   assert.equal(heroSpec({ ...L, avance: false }).stout, undefined, 'sans le mode avancé, pas de carrure');
   assert.ok(folkSpec(L)); for (const k of ['build', 'hairC2', 'skin2', 'eye2', 'cloth']) assert.ok(HERO_OPTS[k]);
 });
+
+test('05/12 : calques v3 : zones du corps reconnues, recoloration qui garde les ombres', async () => {
+  const { zoneOf, recolor, CALQ_DEFAUT } = await import('../src/render/calques.js');
+  assert.equal(zoneOf(214, 40, 40), 1); assert.equal(zoneOf(190, 50, 170), 2); assert.equal(zoneOf(50, 80, 190), 3); assert.equal(zoneOf(60, 160, 60), 4); assert.equal(zoneOf(230, 190, 40), 5); assert.equal(zoneOf(30, 20, 20), 0);
+  const d = new Uint8ClampedArray([200, 40, 40, 255, 100, 20, 20, 255]); recolor(d, () => ({ k: 1, c: [0, 0, 200] }));
+  assert.ok(d[2] > d[6], 'le pixel clair reste plus clair'); assert.equal(d[0], 0); assert.ok(CALQ_DEFAUT.chemise);
+});

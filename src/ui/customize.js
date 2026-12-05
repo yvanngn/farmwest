@@ -4,6 +4,7 @@ import { LOOK_OPTS, HAIR_NAMES, BODY_NAMES, BOTTOM_NAMES, WEST_OPTS, HAT_NAMES, 
 import { drawChar, HERO_HAIR, DEFAULT_SKIN } from '../render/sprites.js';
 import { HERO_OPTS } from '../render/folk.js';
 import { PERSO_TEXTS as PT } from '../data/persotexts.js';   // 05/12 : personnalisation avancée
+import { CALQ_DEFAUT } from '../render/calques.js';   // 05/12 : essai calques v3
 import { GRASS } from '../render/ground.js';
 
 const ROT_L = [2, 3, 1, 0], ROT_R = [3, 2, 0, 1];
@@ -24,7 +25,16 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
     // 18/11 (soir) : héros en « pixel moderne » — sexe et plus de choix (src/render/folk.js, HERO_OPTS)
     // 19/11 : personnalisation simplifiée (planches fournies) : homme ou femme, sac à dos, couleur des cheveux
     const O = HERO_OPTS, bt = (title, k) => sec(title, k, Object.keys(O[k]), O[k]);
-    const mode = `<div class="row modePerso"><button class="${L.avance ? '' : 'on'}" data-mode="0">${PT.modeSimple}</button><button class="${L.avance ? 'on' : ''}" data-mode="1">${PT.modeAvance}</button></div>`;
+    const mode = `<div class="row modePerso"><button class="${L.avance || L.calques ? '' : 'on'}" data-mode="0">${PT.modeSimple}</button><button class="${L.avance ? 'on' : ''}" data-mode="1">${PT.modeAvance}</button><button class="${L.calques ? 'on' : ''}" data-mode="2">${PT.modeCalques}</button></div>`;
+    if (L.calques) {   // 05/12 : essai « calques v3 » (pièces Gemini, src/render/calques.js)
+      const C = { ...CALQ_DEFAUT, ...(L.calq || {}) }, O = HERO_OPTS;
+      const cc = (title, k, vals) => `<div style="margin-top:8px"><b>${title}</b><div class="row">` + vals.map(v => `<div class="chip ${C[k] === v ? 'sel' : ''}" style="background:${v}" data-cq="${k}" data-v="${v}"></div>`).join('') + '</div></div>';
+      const bb = (title, k, opts) => `<div style="margin-top:8px"><b>${title}</b><div class="row">` + Object.entries(opts).map(([v, n]) => `<button class="${String(C[k] || '') === v ? 'on' : ''}" data-cq="${k}" data-v="${v}">${n}</button>`).join('') + '</div></div>';
+      $('#lookOpts').innerHTML = mode + `<p class="info">${PT.calquesInfo}</p>` + bb(PT.coiffure, 'coiffure', PT.coiffures) + (C.coiffure ? cc(PT.couleurCheveux, 'cheveux', O.hairC2) : '')
+        + cc(PT.chemise, 'chemise', O.cloth) + cc(PT.manches, 'manches', O.cloth) + cc(PT.couleurBas, 'pantalon', O.cloth) + cc(PT.chaussures, 'bottes', O.shoes.concat(['#4a3020', '#7a2a2a'])) + cc(PT.ceinture, 'ceinture', ['#8a5a32', '#3a2a20', '#c8a040', '#2a2a2a'])
+        + bb(PT.gilet, 'gilet', { '': PT.aucun, oui: '✔' }) + (C.gilet ? cc(PT.couleurDessus, 'giletC', O.cloth) : '');
+      return;
+    }
     if (L.avance) {   // 05/12 (inspiré de SAMS) : le héros dessiné pièce par pièce (folk.js), en onglets, avec « au hasard »
       const col = (title, k, vals) => sec(title, k, vals, 1), opt0 = (title, k, vals) => `<div style="margin-top:8px"><b>${title}</b><div class="row"><button class="${L[k] ? '' : 'on'}" data-k="${k}" data-v="">${PT.aucun}</button>` + vals.map(v => `<div class="chip ${L[k] === v ? 'sel' : ''}" style="background:${v}" data-k="${k}" data-v="${v}"></div>`).join('') + '</div></div>';
       const T = { corps: bt(PT.sexe, 'body') + bt(PT.carrure, 'build') + col(PT.peau, 'skin', O.skin2) + col(PT.yeux, 'eye', O.eye2),
@@ -56,7 +66,8 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   const pick = a => a[(Math.random() * a.length) | 0], keys = o => Object.keys(o);
   $('#lookOpts').onclick = e => {
     const D = e.target.dataset;
-    if (D.mode != null) { const L = getLook(); delete L.sheet; L.doll = true; if (D.mode === '1') { L.avance = true; delete L.model; } else delete L.avance; buildOpts(); return; }   // 05/12
+    if (D.mode != null) { const L = getLook(); delete L.sheet; L.doll = true; delete L.avance; delete L.calques; if (D.mode === '1') { L.avance = true; delete L.model; } if (D.mode === '2') { L.calques = true; delete L.model; } buildOpts(); return; }   // 05/12
+    if (D.cq) { const L = getLook(); L.calq = { ...(L.calq || {}), [D.cq]: D.v }; buildOpts(); return; }   // 05/12 : calques v3
     if (D.tab) { tab = D.tab; buildOpts(); return; }
     if (D.rand) { const L = getLook(), O = HERO_OPTS; Object.assign(L, { build: pick(keys(O.build)), skin: pick(O.skin2), eye: pick(O.eye2), hair: pick(keys(O.hair)), hairC: pick(O.hairC2), beard: L.body === 'f' ? '' : pick(keys(O.beard)),
       top: pick(keys(O.top)), shirt: pick(O.cloth), extra: pick(keys(O.extra)), extraC: pick(O.cloth), bottom: L.body === 'f' ? pick(keys(O.bottom)) : 'pant', pants: pick(O.cloth), shoes: pick(O.shoes), hat: pick(keys(O.hat)), hatC: pick(O.hatC), scarf: pick(O.scarf) }); buildOpts(); return; }

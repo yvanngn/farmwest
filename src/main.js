@@ -15,6 +15,7 @@ import { defaultState, migrate } from './core/state.js';
 import { genObjects, tidyFarm } from './world/map.js';
 import { createRenderer } from './render/renderer.js';
 import { preloadSheets } from './render/sprites.js';
+import { preloadCalques } from './render/calques.js';
 import { preloadDecors } from './render/decors.js';
 import { autoLandscape } from './ui/screen.js';
 import { setupInstall } from './ui/install.js';
@@ -180,6 +181,7 @@ const cv = $('#game');
 const renderer = createRenderer(cv, g);
 g.bus.on('lot', () => mp && mp.track());   // 25/11 : ferme choisie → annoncée aux autres joueurs
 preloadSheets();   // planches des personnages chargées dès l'écran titre
+preloadCalques();   // 05/12 : essai calques v3
 preloadDecors().then(() => g.bus.emit('decors'));   // lot 32 : décors d'après les planches fournies (cactus, cailloux, filons, arbres, saloon, fontaine, diligence)
 let store = null; try { store = localStorage; } catch { /* stockage bloqué */ }
 // 04/12 (chantier 5) : erreurs, bugs signalés et statistiques anonymes envoyés au serveur (src/net/rapports.js)
