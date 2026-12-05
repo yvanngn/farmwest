@@ -82,3 +82,33 @@ Background: one single flat solid green (#2E8B2E) filling the whole image. No ch
 
 À la réception : déposer l'image dans `docs/sprites/calques/<pièce>.png`. Claude la recale case par case sur le mannequin
 (Gemini décale souvent de 1 à 3 pixels), retire le fond vert et l'ajoute au moteur de tenues (`src/render/tenue.js`).
+
+---
+
+## 5. Les gestes d'outils (pioche, hache, marteau, épée) — 05/12
+
+Principe : **une planche de geste par outil**, avec le corps chauve aux couleurs de zones ET l'outil dans la main (couleurs réelles).
+Le jeu recolore les zones (chemise, manches, pantalon, bottes, ceinture) aux couleurs choisies, et pose la coiffure et le chapeau
+sur la tête, retrouvée automatiquement dans chaque image (comme pour la marche). Les vêtements par-dessus (gilet, poncho…)
+ne sont pas montrés pendant le coup (une demi-seconde) ; on pourra demander leur version « geste » plus tard.
+Même grille que les gestes actuels : **3 colonnes × 3 rangées** (C1 lever, C2 frapper, C3 après ; R1 face, R2 dos, R3 profil gauche).
+
+Images à joindre : `docs/sprites/calques/base-chauve.jpg` + le geste de l'héroïne comme modèle de poses
+(`docs/sprites/heroine-pioche-v2.jpg` pour la pioche et le marteau, `docs/sprites/heroine-hache-v2.jpg` pour la hache).
+
+```
+The first attached image is my bald character sheet (walking). The second is a tool animation sheet of another character: copy its POSES exactly.
+Draw the SAME bald character as in the first image (same head, same face, same body, same flat zone colors: red shirt, magenta sleeves,
+blue trousers, green boots, yellow belt, same outline, same pixel size) doing this tool animation: [swinging a PICKAXE down onto the ground].
+Grid: 3 columns × 3 rows, every cell the same size, character centered, feet on the same baseline.
+Column 1 = raising the tool high above the head, Column 2 = striking down (impact), Column 3 = recovery after the hit.
+Row 1 = front view, Row 2 = back view, Row 3 = left side profile. The 3 cells of a row must all be different.
+The tool is drawn in its real colors (wooden handle, grey metal head) and held firmly in both hands. Keep the small impact sparks on column 2.
+No hair, no hat, no extra clothes. Chunky pixel art, no anti-aliasing, flat shading, tinted dark outline.
+Background: one single flat solid pure white (#FFFFFF) filling the whole image. Do NOT draw a checkerboard, do NOT make it transparent, no purple, no grey, no gradient. No shadow, no text.
+```
+Remplacer la phrase entre crochets : `swinging an AXE sideways into a tree trunk` (avec le modèle de la hache), `hitting with a HAMMER on a wooden plank in front of him` (modèle de la pioche), `slashing with a SWORD in a wide arc in front of him` (modèle de la pioche, une seule main sur l'épée).
+
+## Retours sur les premières pièces (05/12)
+- Cheveux longs : de face, Gemini a rempli l'arrière des cheveux (brun foncé) entre les mèches : posé sur le corps, il cacherait la chemise. Demander deux calques : « FRONT layer: only the hair in front of the shoulders and around the face » puis « BACK layer: only the hair that falls behind the back ». Pour une coiffure courte, un seul calque suffit.
+- Gilet à franges : de face, l'intérieur du gilet est rempli de rouge foncé ; il doit rester vert (la chemise se voit entre les pans). Ajouter : « the opening of the vest in front must stay green background, do not fill it ».
