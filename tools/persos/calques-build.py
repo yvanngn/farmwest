@@ -112,8 +112,10 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                         for xx in range(pw):
                             X = px_ + xx
                             if 0 <= X < W and pmf[yy, xx]:
+                                if kind == 'vest' and not msk[Y, X]: continue   # 05/12 : le gilet ne dépasse pas de la silhouette du corps
                                 lrgb[Y, X] = prgb[yy, xx]
                                 behind = not pmm[yy, xx] or (kind == 'vest' and r != 1 and Y < M + sy[0] + 3)
+                                if kind == 'hairlong' and r == 0 and M + hx[0] + 2 < X < M + hx[-1] - 2 and M + top + (hb - top) * .62 < Y and 0 <= Y - M < sub.shape[0] and 0 <= X - M < sub.shape[1] and skin[Y - M, X - M]: behind = True   # 05/12 : rien des cheveux sur le bas du visage
                                 (lb if behind else lm)[Y, X] = True
                 sheet[k].alpha_composite(Image.fromarray(sample(lrgb, lm, w, h, kc)), (ox, oy))
                 if k + '_arriere' in sheet: sheet[k + '_arriere'].alpha_composite(Image.fromarray(sample(lrgb, lb, w, h, kc)), (ox, oy))
