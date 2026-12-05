@@ -8,7 +8,7 @@ export const CALQ_COIFFURES = ['', 'bataille', 'longs'];
 export const CALQ_DEFAUT = { coiffure: 'bataille', cheveux: '#7a4b2a', chemise: '#c0342e', manches: '#c0342e', pantalon: '#3a5a9a', bottes: '#6a3e22', ceinture: '#8a5a32', gilet: '', giletC: '#a0602e' };
 const IMG = {}, REV = '?r=10';
 const img = n => { if (typeof Image === 'undefined') return null; if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = 'assets/calques/' + n + '.webp' + REV; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; };
-export function preloadCalques() { for (const n of ['marche_corps', 'marche_bataille', 'marche_longs', 'marche_longs_arriere', 'marche_gilet', 'marche_gilet_arriere', 'pioche_corps', 'pioche_bataille', 'pioche_longs', 'pioche_longs_arriere']) img(n); }
+export function preloadCalques() { for (const n of ['marche_corps', 'marche_bataille', 'marche_longs', 'marche_longs_arriere', 'pioche_corps', 'pioche_bataille', 'pioche_longs', 'pioche_longs_arriere']) img(n); }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const lum = (r, g, b) => .3 * r + .59 * g + .11 * b;
 // Zone d'un pixel du corps (couleurs franches) : 1 chemise, 2 manches, 3 pantalon, 4 bottes, 5 ceinture ; 0 = peau, contour, yeux…
@@ -50,9 +50,9 @@ export function calqSheet(L, kind = 'marche') {
   const hairC = hex(C.cheveux), solid = c => (r, gg, b) => lum(r, gg, b) < 40 ? null : { k: 1, c };
   // 05/12 : d'abord ce qui passe derrière le corps (arrière des cheveux longs, dos et col du gilet), puis le corps par-dessus
   if (C.coiffure === 'longs') { const hb = layer(kind + '_longs_arriere', solid(hairC), W, H); if (!hb) return null; g.drawImage(hb, 0, 0); }
-  if (C.gilet && kind === 'marche') { const vb = layer('marche_gilet_arriere', solid(hex(C.giletC)), W, H); if (!vb) return null; g.drawImage(vb, 0, 0); }
+  if (false && C.gilet) { const vb = layer('marche_gilet_arriere', solid(hex(C.giletC)), W, H); if (!vb) return null; g.drawImage(vb, 0, 0); }
   g.drawImage(corps, 0, 0);
-  if (C.gilet && kind === 'marche') { const v = layer('marche_gilet', solid(hex(C.giletC)), W, H); if (!v) return null; g.drawImage(v, 0, 0);
+  if (false && C.gilet) { const v = layer('marche_gilet', solid(hex(C.giletC)), W, H); if (!v) return null; g.drawImage(v, 0, 0);
     // 05/12 : les bras (manches + mains) repassent devant le gilet
     const src = layer(kind + '_corps', null, W, H), sd = src.getContext('2d').getImageData(0, 0, W, H).data, cd = corps.getContext('2d').getImageData(0, 0, W, H), bras = g.createImageData(W, H);
     for (let i = 0; i < sd.length; i += 4) if (sd[i + 3] && zoneOf(sd[i], sd[i + 1], sd[i + 2]) === 2) for (let j = 0; j < 4; j++) bras.data[i + j] = cd.data[i + j];

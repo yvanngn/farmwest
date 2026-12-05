@@ -490,3 +490,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 05/12 (soir) : calques « arrière » (cheveux longs, gilet) dessinés sous le corps : plus de coupure dans les cheveux longs, plus de col ni de dos du gilet visibles devant.
 - 05/12 soir : calques v3 — cheveux longs retirés du bas du visage, gilet limité à la silhouette (r=9).
 - 05/12 soir : calques v3 — tête du corps réduite à 85 % par la découpe (TETE), sauf geste pioche (r=10).
+- 05/12 soir : gilet des calques v3 retiré (de face il passait devant le corps).
