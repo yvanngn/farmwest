@@ -479,3 +479,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 
 - 05/12 : carte de la région v6 intégrée (docs/carte-region-v6.jpg, 1024 × 1024 = 64 × 64 cases) ; repères des zones et des fermes recalés (`REGION_POS`, `FARM_AT`) ; point sur la ferme suit la ferme 72 × 54.
 - 05/12 : petite grotte fermée à l’est de la place de l’étal (`PLACE_GROTTE`, message `grottePlace` 🆕), comme sur la carte v6.
+- 05/12 : personnalisation avancée du héros (inspirée de SAMS) : bouton « ✨ Personnalisation avancée » dans l’écran du personnage (`look.avance`), héros dessiné pièce par pièce par folk.js (carrure, coiffure, couleurs élargies, haut, par-dessus, bas, bottes, chapeau, foulard, onglets, au hasard) ; les planches restent pour le mode normal. Textes `src/data/persotexts.js` 🆕. Limite : en mode avancé, pas d’animation d’outil propre (geste dessiné par le code).

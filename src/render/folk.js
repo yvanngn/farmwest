@@ -403,7 +403,13 @@ export const HERO_OPTS = {
   bottom: { pant: 'Pantalon', skirt: 'Robe' },
   pants: ['#4a6aaa', '#3a3a44', '#6a5034', '#8a3a2a', '#a8b8d8', '#4a6a3a'],
   shoes: ['#6a3e22', '#2a2220', '#8a5a32', '#e8e8ec'],
-  backpack: { 0: 'Non', 1: 'Oui' }
+  backpack: { 0: 'Non', 1: 'Oui' },
+  // 05/12 (personnalisation avancée, inspirée de SAMS) : carrure et nuanciers élargis
+  build: { '': 'Normale', thin: 'Mince', stout: 'Costaud(e)', tall: 'Grand(e)', muscle: 'Musclé(e)' },
+  hairC2: ['#1f1a17', '#4a2f1d', '#7a4b2a', '#b5793c', '#e2b866', '#f3e0a1', '#b3392b', '#e8833a', '#d9d9d9', '#6b4bd6', '#2c9e8f', '#ef6aa8'],
+  skin2: ['#ffe0c7', '#f6cfa8', '#e8b48a', '#c98d5e', '#a86b42', '#7d4a2b', '#5a3420'],
+  eye2: ['#3b2a1a', '#5a7d2a', '#2d6fb5', '#6a6a6a', '#8b5a2b', '#3aa08c'],
+  cloth: ['#c0342e', '#e8833a', '#e2b866', '#4a8a3a', '#2a9d8f', '#3a6ab0', '#6a4c93', '#d86a8a', '#f4f1de', '#264653', '#2b2d42', '#8d99ae', '#8a4a26', '#5a3a22', '#efe6d2', '#1e1a1c']
 };
 const OLD_HAIR = { 0: 'messy', 1: 'long', 3: 'bun', 4: 'braid', 5: 'pigtails' };
 export const heroHair = L => (typeof L.hair === 'string' && HERO_OPTS.hair[L.hair]) ? L.hair : OLD_HAIR[L.hair] || 'messy';
@@ -414,7 +420,8 @@ export function heroSpec(L) {
   if (extra === 'overalls') garments.push('overalls'); if (extra === 'vest') garments.push('vest'); if (extra === 'jacket') garments.push('jacket', 'lapels'); if (extra === 'coat') garments.push('coat', 'lapels'); if (extra === 'apron') garments.push('apron');
   if (L.top === 'hoodie') garments.push('hoodie'); if (L.scarf) garments.push('scarf'); /* 21/11 : plus de sac à dos */
   const pattern = L.top === 'plain' || L.top === 'hoodie' ? {} : L.top === 'knit' ? { top: { type: 'knit' } } : { top: { type: 'plaid' } };
-  return { id: 'heros', hair: hair === 'bald' ? undefined : hair, eye: L.eye || '#3a6aa8', blush: 1, f, dress: skirt,
+  const B = L.avance ? L.build : '';   // 05/12 : carrure (personnalisation avancée)
+  return { id: 'heros', hair: hair === 'bald' ? undefined : hair, eye: L.eye || '#3a6aa8', blush: 1, f, dress: skirt, thin: B === 'thin' ? 1 : undefined, stout: B === 'stout' ? 1 : undefined, tall: B === 'tall' ? 1 : undefined, muscle: B === 'muscle' ? 1 : undefined,
     hat: L.hat === 'paille' ? 'cowboy' : L.hat || undefined, beard: !f && (L.beard === 'short' || L.beard === 'big') ? L.beard : undefined, mustache: !f && L.beard === 'mustache',
     garments, pattern,
     mats: { skin: L.skin || '#f4c8a0', hair: L.hairC || '#8a4f28', beard: L.hairC || '#8a4f28', top: L.shirt || '#c0342e', topD: darken(L.shirt || '#c0342e'),

@@ -274,7 +274,7 @@ function heroSheetImage(name, L = {}) {
 const heroKey = (name, L) => { const C = heroColors(L); return name + C.hairC + C.skin + C.shirt + C.overalls + C.eye; };
 // 19/11 : coup de pioche dessiné d'après la planche fournie (héroïne pour l'instant) : levée haute, levée, frappe.
 export const heroToolSheet = (L, tool = 'pick') => { if (L.tenue) return null;   // 04/12 : en tenue, pas de geste dessiné pour l'instant (outil dessiné par le code)
-  const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + (L.model || '') + '_' + tool; return (L.hero || L.doll) && SHEETS[n] ? n : null; };   // 27/11 : un autre modèle sans sa planche d'outil → outil dessiné par le code (jamais le geste de l'autre personnage)   // 19/11 : pioche, hache
+  const n = 'hero_' + (L.body === 'f' ? 'f' : 'h') + (L.model || '') + '_' + tool; return (L.hero || L.doll) && !L.avance && SHEETS[n] ? n : null; };   // 05/12 : personnalisation avancée → dessin par le code   // 27/11 : un autre modèle sans sa planche d'outil → outil dessiné par le code (jamais le geste de l'autre personnage)   // 19/11 : pioche, hache
 export function drawHeroPick(c, ox, oy, L, d, p, tool = 'pick') {
   const name = heroToolSheet(L, tool), S = SHEETS[name], img = name && heroSheetImage(name, L); if (!img) return false;
   const col = p < .3 ? 0 : p < .55 ? 1 : 2, row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
@@ -335,7 +335,7 @@ function drawSheet(c, ox, oy, L, d, f) {
 // 27/11 (soir) : l'ancien héros recoloré depuis la planche « heros » (avec sac à dos) est retiré : le héros vient de ses planches (hero_h / hero_f, modèles 2).
 export function drawChar(c, ox, oy, L, d, f, t = 0, noArm = false) {
   groundShadow(c, ox + 6, oy + 19, L.stout || L.muscle ? 9 : L.kid ? 6 : 7, 2);
-  if ((L.hero || L.doll) && drawHeroPlanche(c, ox, oy, L, d, f, t)) return;
+  if ((L.hero || L.doll) && !L.avance && drawHeroPlanche(c, ox, oy, L, d, f, t)) return;   // 05/12 : en personnalisation avancée, le héros est dessiné par le code (folk.js), pièce par pièce
   if (L.planche && drawNpcPlanche(c, ox, oy, L, d, f, t)) return;   // 19/11 : habitants d'après les nouvelles planches (Luna, Manu)   // 19/11 : héros / héroïne d'après les planches fournies
   if (!L.oldDraw && drawFolk(c, ox, oy, L, d, f)) return;   // 18/11 (soir) : personnages en « pixel moderne » (src/render/folk.js)
   if (!L.oldDraw && drawPaperDoll(c, ox, oy, L, d, f)) return;   // 18/11 : tout le monde en poupée dessinée par le code (src/render/paperdoll.js)

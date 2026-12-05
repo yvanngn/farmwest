@@ -902,3 +902,8 @@ input.masque { -webkit-text-security: disc; text-security: disc; }
 @media (prefers-reduced-motion: reduce) { #xpFeed .xpLine { animation: none; } }
 #fadeNoir.flash { animation: fadeFlash .9s ease-in-out; }
 @keyframes fadeFlash { 0% { opacity: 0; } 40% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 05/12 : personnalisation avancée */
+#lookOpts .modePerso button, #lookOpts .ongletsPerso button { min-height: 40px; }
+#lookOpts .modePerso { margin-bottom: 6px; }
+#lookOpts .ongletsPerso { position: sticky; top: 0; z-index: 1; background: inherit; padding: 4px 0; }

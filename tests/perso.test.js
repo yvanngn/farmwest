@@ -98,3 +98,11 @@ test('27/11 (lot 6, [1]) : la couleur des yeux est indépendante de celle des ch
   assert.notDeepEqual(at(eye, 2, 3), at(base, 2, 3), 'l’œil change');
   for (let x = 0; x < w; x++) assert.deepEqual(at(eye, x, 0), at(base, x, 0), 'changer les yeux ne touche pas les cheveux');
 });
+
+test('05/12 : personnalisation avancée : le héros passe au dessin par le code, avec sa carrure', async () => {
+  const { heroSpec, folkSpec, HERO_OPTS } = await import('../src/render/folk.js');
+  const L = { hero: true, avance: true, build: 'stout', body: 'h', hair: 'long', hairC: HERO_OPTS.hairC2[9], hat: 'cowboy' };
+  const s = heroSpec(L); assert.equal(s.stout, 1); assert.equal(s.hair, 'long'); assert.equal(s.mats.hair, HERO_OPTS.hairC2[9]);
+  assert.equal(heroSpec({ ...L, avance: false }).stout, undefined, 'sans le mode avancé, pas de carrure');
+  assert.ok(folkSpec(L)); for (const k of ['build', 'hairC2', 'skin2', 'eye2', 'cloth']) assert.ok(HERO_OPTS[k]);
+});
