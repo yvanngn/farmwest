@@ -15,9 +15,9 @@ test('nouvelle partie : seulement une tente dans le sac, pas encore de lit', () 
 test('la tente se pose à côté de la cabane, pas n’importe où', () => {
   const { g, S } = makeGame({ state: { inv: { tent: 1 }, sel: 'tent', bed: false } });
   assert.equal(act(g, 30, 20), 'missing', 'trop loin');
-  assert.equal(act(g, 8, 7), 'pitch');
-  assert.deepEqual(S.tent, { x: 8, y: 7 }); assert.equal(S.inv.tent || 0, 0);
-  assert.equal(isSolid(S, 8, 7), true);
+  assert.equal(act(g, 2, 12), 'pitch');   // 05/12 : sous la cabane descendue
+  assert.deepEqual(S.tent, { x: 2, y: 12 }); assert.equal(S.inv.tent || 0, 0);
+  assert.equal(isSolid(S, 2, 12), true);
 });
 
 test('dormir sous la tente : nouvelle journée, 100 % d’énergie ; on peut la replier', () => {

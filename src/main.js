@@ -12,7 +12,7 @@ import { fireAt } from './systems/cooking.js';
 import { COOK } from './data/recipes.js';
 import { journalHook } from './systems/journal.js';
 import { defaultState, migrate } from './core/state.js';
-import { genObjects } from './world/map.js';
+import { genObjects, tidyFarm } from './world/map.js';
 import { createRenderer } from './render/renderer.js';
 import { preloadSheets } from './render/sprites.js';
 import { preloadDecors } from './render/decors.js';
@@ -324,7 +324,7 @@ async function continueGame(gm) {
   if (!enLigne && !gm.offline) toast('📴 Mode hors ligne : seule ta partie solo est jouable ; elle sera synchronisée à ta prochaine connexion.');
   if (saver.conflict) toast('⚠️ Ta partie a été jouée hors ligne ici et ailleurs : la plus récente est gardée, l’autre est mise de côté (⚙ Réglages → version de secours).');
   title.close(); custom.close();
-  g.S = s; if (!g.S.objs) g.S.objs = genObjects(g.S.treeSeed || 12345);
+  g.S = s; if (!g.S.objs) g.S.objs = genObjects(g.S.treeSeed || 12345); tidyFarm(g.S);   // 05/12 : cabane et grange déplacées
   for (const k in g.S.objs) { const [x, y] = k.split(',').map(Number); if ((isPath(x, y) || nearFarmExit(x, y)) && g.S.objs[k].t !== 'bigtree') delete g.S.objs[k]; }   // 20/11 : nouvelles sorties au milieu de la ferme
   g.S.game = { id: gm.id, code: gm.code || null, mode: gm.mode || 'solo' }; if (gm.lot != null) g.S.farmLot = gm.lot; else if (gm.mode === 'multi' && !gm.offline && net.sb) g.S.farmLot = null;   // pas encore choisie (partie quittée pendant l'intro)
   begin();

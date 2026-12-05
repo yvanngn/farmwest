@@ -17,7 +17,7 @@ test('carte déterministe et zones réservées vides', () => {
 test('collisions : bords, maison, obstacles', () => {
   const { S } = makeGame();
   assert.ok(isSolid(S, -1, 0));
-  assert.ok(isSolid(S, 3, 2));
+  assert.ok(isSolid(S, 3, 6));   // 05/12 : la cabane est descendue
   S.objs['7,7'] = { t: 'rock', hp: 2 };
   assert.ok(isSolid(S, 7, 7));
   S.x = 6.5; S.y = 7.5;

@@ -111,3 +111,12 @@ test('24/11 : de chaque arrivée, on peut toujours rejoindre une porte (on ne re
   }
   assert.deepEqual(bad, []);
 });
+
+test('05/12 : cabane 7 × 5 et grange 6 × 5, plus au sud ; anciennes parties nettoyées', async () => {
+  const { HOUSE, GRANGE, isHouse, isGrange, tidyFarm, isPath, SPAWN } = await import('../src/world/map.js');
+  assert.equal(HOUSE.x1 - HOUSE.x0 + 1, 7); assert.equal(HOUSE.y1 - HOUSE.y0 + 1, 5); assert.equal(GRANGE.x1 - GRANGE.x0 + 1, 6); assert.ok(HOUSE.y0 >= 4 && GRANGE.y0 >= 4);
+  assert.ok(isHouse(HOUSE.door.x, HOUSE.door.y) && isGrange(GRANGE.door.x, GRANGE.door.y));
+  const S = { scene: 'farm', x: 3.5, y: 6.5, objs: { '3,6': { t: 'tree' }, '12,10': { t: 'rock' }, '30,30': { t: 'tree' } } };
+  tidyFarm(S); assert.deepEqual(Object.keys(S.objs), ['30,30']); assert.deepEqual([S.x, S.y], [SPAWN.x, SPAWN.y]); assert.ok(!isHouse(Math.floor(SPAWN.x), Math.floor(SPAWN.y)));
+  assert.ok(isPath(5, 10));
+});

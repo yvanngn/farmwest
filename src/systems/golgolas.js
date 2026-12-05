@@ -17,7 +17,7 @@ export const LETTER_LEVEL = 6;   // 04/12 (l'utilisateur) : niveau 5 → 6
 export const METEOR_HITS = 5000, STONE_EVERY = 10;
 export const CENTER_NEEDS = [{ wood: 500, stone: 500, mush: 200 }];   // niveau 2 : à définir par l'utilisateur
 export const CENTER_STACKS = [10, 15];                                 // piles du sac selon le niveau du centre
-export const MAILBOX = { x: 8, y: 5 };                                  // boîte aux lettres de la ferme (devant la cabane)
+export const MAILBOX = { x: 8, y: 8 };   // 05/12 : (avant 8, 5)                                  // boîte aux lettres de la ferme (devant la cabane)
 const G = S => (S.golgo ||= { letter: false, read: false, hits: 0, lvl: 0, given: {} });
 export const golgo = S => S.golgo || { letter: false, read: false, hits: 0, lvl: 0, given: {} };
 export const zoneOpen = S => !!golgo(S).read;

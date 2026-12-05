@@ -18,7 +18,7 @@ import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
 import { hasUnread } from '../systems/mail.js';
 import { GOLGO_CENTER, METEOR, VISIT_FARM, VOY_RAIL, VOY_H } from '../world/scenes.js';
 import { TRAIN_W, VOY_DOWN, TRAIN_CARS, TRAIN_CARS_SUD } from '../systems/intro.js';
-import { isHouse as _isHouse, isGrange as _isGrange, buildingAt as _bAt, setFarmLot } from '../world/map.js';
+import { isHouse as _isHouse, isGrange as _isGrange, buildingAt as _bAt, setFarmLot, HOUSE } from '../world/map.js';
 const ROOF_TILES = 'MUJRAHBEXCGNKOVZLPY';
 // 18/11 : tuile de bâtiment (le toit déborde au-dessus) : le héros derrière passe sous le toit, en transparence
 function isBuildingTile(S, scene, x, y) { if (scene === 'farm') return _isHouse(x, y) || _isGrange(x, y) || !!_bAt(S.built, x, y); const r = LAYOUTS[scene]; return !!(r && r[y] && ROOF_TILES.includes(r[y][x] || '')); }
@@ -536,7 +536,7 @@ let swing = null;
       if (scene === 'plage') for (const k in (S.plage && S.plage.loot) || {}) { const [x, y] = k.split(',').map(Number), m = S.plage.loot[k]; list.push({ z: y + .6, d: () => drawBeachLoot(ctx, x, y, m, now) }); }   // 29/11 : coquillages et crabes
       for (const k in (S.foret && S.foret.shrooms) || {}) { const [x, y] = k.split(',').map(Number), m = S.foret.shrooms[k]; list.push({ z: y + .6, d: () => drawShroom(ctx, x, y, m, cols[m.sp]) }); }
     }
-    if (scene === 'farm' && S.home && S.home.lvl >= 2) list.push({ z: 4.95, d: () => drawHouseLevel(ctx, S.home.lvl, now) });   // 27/11 (soir) : la maison grandit aussi dehors
+    if (scene === 'farm' && S.home && S.home.lvl >= 2) list.push({ z: HOUSE.y1 + .95, d: () => { ctx.save(); ctx.transform((HOUSE.x1 - HOUSE.x0 + 1) / 5, 0, 0, (HOUSE.y1 - HOUSE.y0 + 1) / 4, HOUSE.x0 * T - 2 * T * (HOUSE.x1 - HOUSE.x0 + 1) / 5, HOUSE.y0 * T - T * (HOUSE.y1 - HOUSE.y0 + 1) / 4); drawHouseLevel(ctx, S.home.lvl, now); ctx.restore(); } });   // 05/12 : repères de l'ancienne cabane étirés   // 27/11 (soir) : la maison grandit aussi dehors
     if (HOMES_F.has(scene) || /^maison/.test(scene)) {   // 27/11 (soir) : meubles posés, et celui qu'on tient (cadre vert / rouge)
       const nb = /@(\d)$/.exec(scene), fl = nb ? (((g.farmViews || {})[+nb[1]] || {}).furni || {})[scene.split('@')[0]] || [] : furniIn(S, scene);   // chez un voisin : ses meubles
       for (const p of fl) { const f = FURN[p.id], hh = f ? ((p.r || 0) % 2 ? f.w : f.h) : 1; list.push({ z: f && f.walk ? -0.5 : p.y + hh - .05, d: () => drawFurni(ctx, p, now) }); }

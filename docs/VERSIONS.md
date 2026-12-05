@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.55** — 2026-12-05 11:26 — Cabane et grange plus grandes et plus au sud
 - **0.6.54** — 2026-12-05 11:08 — Demandes de l'étal lancées par la lecture du panneau, courrier de Hailey le 2e jour
 - **0.6.53** — 2026-12-05 10:58 — Myst accueille, XP à part, boîte aux lettres, étal en fondu, réparations 5 par 5
 - **0.6.52** — 2026-12-05 10:02 — Tests à jour après l'échange place / rond-point

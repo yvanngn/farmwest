@@ -12,7 +12,7 @@ import { applyPos } from '../src/net/multiplayer.js';
 
 test('entrer et sortir de la maison, dormir dans le lit', () => {
   const { g, S, sounds } = makeGame({ state: { minute: 1200 } });
-  assert.equal(act(g, 5, 4), 'door');
+  assert.equal(act(g, 4, 8), 'door');
   assert.equal(S.scene, 'house');
   assert.ok(isSolid(S, 0, 0) && !isSolid(S, 5, 7));
   assert.equal(act(g, 10, 2), 'sleep');

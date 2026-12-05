@@ -43,7 +43,7 @@ test('dehors : la pioche contre la grange, la hache parmi les arbres du sud', ()
 
 test('grange (une fois réparée) : les planches, la faucille, l’éboulis, la pelle', () => {
   const { g, S } = start({ tools: { axe: 1, pick: 1 } });
-  assert.equal(act(g, 12, 4), 'door');
+  assert.equal(act(g, 12, 8), 'door');
   assert.equal(S.scene, 'grange');
   assert.equal(isSolid(S, 9, 2), true);
   assert.equal(act(g, 9, 2), 'break');
@@ -127,27 +127,27 @@ const ruined0 = () => ({ repair: { house: { wood: 0, stone: 0 }, grange: { wood:
 
 test('cabane délabrée : on ne peut pas entrer, on dépose bois et pierres jusqu’à remplir les jauges', () => {
   const { g, S, toasts } = start({ ...ruined0(), inv: { wood: 30, stone: 3 }, sel: 'hammer' });
-  S.x = 5.5; S.y = 6.6;
+  S.x = 4.5; S.y = 9.6;
   assert.equal(repairNear(S), 'house', 'la fenêtre des besoins s’affiche devant');
-  assert.equal(act(g, 5, 4), 'repair', 'la porte ne s’ouvre pas : on dépose');
+  assert.equal(act(g, 4, 8), 'repair', 'la porte ne s’ouvre pas : on dépose');
   assert.equal(S.scene, 'farm');
   assert.deepEqual(S.repair.house, { wood: 5, stone: 3 }, '05/12 : 5 par 5, jamais plus que ce qu’on a (3 pierres)');
   assert.equal(S.inv.wood, 30 - REPAIR_STEP);
-  while (S.inv.wood) act(g, 3, 2);
-  assert.equal(act(g, 3, 2), 'missing'); assert.match(toasts().at(-1), /manque/);
+  while (S.inv.wood) act(g, 3, 6);
+  assert.equal(act(g, 3, 6), 'missing'); assert.match(toasts().at(-1), /manque/);
   S.inv.wood = 200; S.inv.stone = 200;
-  while (!isRepaired(S, 'house')) assert.equal(act(g, 3, 2), 'repair');
+  while (!isRepaired(S, 'house')) assert.equal(act(g, 3, 6), 'repair');
   assert.deepEqual(S.repair.house, REPAIRS.house.need, 'jamais plus que nécessaire');
   assert.equal(S.inv.wood, 200 - (REPAIRS.house.need.wood - 30));
-  assert.equal(act(g, 5, 4), 'door', 'on peut entrer');
+  assert.equal(act(g, 4, 8), 'door', 'on peut entrer');
 });
 
 test('grange délabrée : fermée jusqu’à sa réparation', () => {
   const { g, S } = start({ ...ruined0(), inv: {}, sel: 'hammer' });
-  assert.equal(act(g, 12, 4), 'missing');
+  assert.equal(act(g, 12, 8), 'missing');
   assert.equal(S.scene, 'farm');
   S.repair.grange = { ...REPAIRS.grange.need };
-  assert.equal(act(g, 12, 4), 'door');
+  assert.equal(act(g, 12, 8), 'door');
 });
 
 test('23/11 : plus d’accueil de Myst devant la cabane (le Maire accueille à la gare) ; Myst sort le soir', () => {
@@ -216,8 +216,8 @@ test('champignons : sans couteau, le héros préfère ne pas les cueillir à la 
 
 test('réparer demande le marteau', () => {
   const { g, S } = start({ ...ruined0(), inv: { wood: 5, stone: 5 }, sel: 'hand' });
-  assert.equal(act(g, 3, 2), 'needHammer'); assert.equal(S.repair.house.wood, 0);
-  S.sel = 'hammer'; assert.equal(act(g, 3, 2), 'repair');
+  assert.equal(act(g, 3, 6), 'needHammer'); assert.equal(S.repair.house.wood, 0);
+  S.sel = 'hammer'; assert.equal(act(g, 3, 6), 'repair');
 });
 
 test('mode test : outils, caverne, vitesse ; plage ouverte, pas de canne sinon', async () => {
@@ -435,10 +435,10 @@ test('18/11 : quêtes secondaires de la cabane (agrandir, lit, coffre), visibles
   for (const id of ['cabane2', 'lit', 'coffre']) { assert.ok(QUESTS[id] && !QUESTS[id].main, id); assert.ok(questVisible(S, id), id); }
   S.repair.house = { wood: 0, stone: 0 }; assert.ok(!questVisible(S, 'lit'), 'cachées avant la cabane'); S.repair.house = { wood: 80, stone: 30 };
   // agrandir : le double de la cabane, marteau en main, la porte reste libre
-  assert.equal(repairAt(S, 3, 2), null, 'sans marteau, on regarde seulement'); S.sel = 'hammer'; assert.equal(repairAt(S, 3, 2), 'house2'); assert.equal(repairAt(S, 5, 4), null, 'la porte');
+  assert.equal(repairAt(S, 3, 6), null, 'sans marteau, on regarde seulement'); S.sel = 'hammer'; assert.equal(repairAt(S, 3, 6), 'house2'); assert.equal(repairAt(S, 4, 8), null, 'la porte');
   for (let i = 0; i < 200 && !isRepaired(S, 'house2'); i++) contribute(g, 'house2');
   assert.ok(isRepaired(S, 'house2')); assert.equal(S.repair.house2.wood, 80); assert.equal(S.repair.house2.stone, 30); assert.ok(questProgress(S, 'cabane2').done.every(Boolean));
-  S.scene = 'farm'; S.x = 5.5; S.y = 5.6; assert.equal(act(g, 5, 4), 'door'); assert.equal(S.scene, 'maison', 'on entre dans la cabane agrandie');
+  S.scene = 'farm'; S.x = 4.5; S.y = 9.6; assert.equal(act(g, 4, 8), 'door'); assert.equal(S.scene, 'maison', 'on entre dans la cabane agrandie');
   // lit : plan chez Harry → fabriquer → installer
   S.inv = { wood: 130, stone: 30 };
   assert.equal(questProgress(S, 'lit').cur, 0); assert.ok(buyPattern(g, 'p_lit')); assert.ok(craftHand(g, 'lit')); assert.equal(S.inv.bed, 1);

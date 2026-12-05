@@ -2,13 +2,18 @@ import { zoneTreeAt } from './zonetrees.js';
 import { zoneTreeCut } from '../systems/zonetrees.js';
 import { CFG } from '../config.js';
 
-export const SPAWN = { x: 5.5, y: 6.8 };
+// 05/12 (l'utilisateur) : cabane (7 × 5) et grange (6 × 5) plus grandes et descendues de 3 cases ; tout le reste en découle.
+export const HOUSE = { x0: 1, y0: 4, x1: 7, y1: 8, door: { x: 4, y: 8 } };
+export const GRANGE = { x0: 9, y0: 4, x1: 14, y1: 8, door: { x: 12, y: 8 } };
+export const FARM_ROW = 10;   // le chemin est-ouest devant les bâtiments (avant : 5)
+export const SPAWN = { x: 4.5, y: 9.8 };
 export const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
-export const isHouse = (x, y) => inRect(x, y, 2, 1, 6, 4);
+export const isHouse = (x, y) => inRect(x, y, HOUSE.x0, HOUSE.y0, HOUSE.x1, HOUSE.y1);
+export const MAILBOX_AT = { x: 8, y: 8 };   // 05/12 : entre la cabane et la grange
 export const isBin = () => false;   // 19/11 : plus de bac de vente (l'étal du centre-ville le remplace)
 export const isPlot = () => false;   // 27/11 (lot 7) : plus de champ imposé : on trace ses carrés au doigt (mode labour)
 export const PEN_BOUNDS = { x0: 19.5, y0: 8.5, w: 13, h: 4 };
-export const ROAM_BOUNDS = { x0: 3, y0: 5.6, w: 12, h: 1.6 };
+export const ROAM_BOUNDS = { x0: 3, y0: FARM_ROW + .2, w: 12, h: 1.6 };
 import { BUILDINGS, BUILD_Y0, BUILD_Y1, FARM_LINKS } from '../data/buildings.js';
 import { bpos } from '../systems/placement.js';
 export { FARM_LINKS };
@@ -25,12 +30,12 @@ export const isLunaLot = () => false;
 // Maison de Franck, juste à côté (porte en 27,31).
 export const isFranckHouse = () => false;
 // Grange de la maison (x10-13, y1-4), porte en 12,4 : l'entrée des tunnels.
-export const isGrange = (x, y) => inRect(x, y, 10, 1, 13, 4);
+export const isGrange = (x, y) => inRect(x, y, GRANGE.x0, GRANGE.y0, GRANGE.x1, GRANGE.y1);
 export const isGate = (x, y) => x === 16 && y === CFG.H - 1; // portail vers le village (22/11 : on passe dessous, il n'est plus un obstacle au milieu de la sortie)
 export const isFence = () => false;   // 27/11 (lot 7) : plus de clôture d'enclos imposée
 export const isPond = (x, y) => ((x - 11.5) ** 2) / 20.25 + ((y - 37) ** 2) / 9 < 1;   // 27/11 (lot 7) : descendu (ferme agrandie, chemin est-ouest au milieu)   // 22/11 : l'étang ne mord plus sur le chemin nord-sud (colonne 16)
 const W1 = CFG.W - 1, H1 = CFG.H - 1, MID = Math.floor(CFG.H / 2);   // 27/11 (lot 7) : tout se règle sur la taille de la ferme
-const isPath1 = (x, y) => (y === 5 && x >= 2 && x <= 42) || (y === 33 && x >= 5 && x <= 15) || (x === 42 && y === 4) || (x === 16 && y >= 0 && y <= H1)
+const isPath1 = (x, y) => (y === FARM_ROW && x >= 2 && x <= 42) || (y === 33 && x >= 5 && x <= 15) || (x === 42 && y >= 4 && y < FARM_ROW) || (x === 16 && y >= 0 && y <= H1)
   || (y >= H1 - 2 && x >= 15 && x <= 17) || (y === MID && x >= 1 && x <= W1 - 1) || (x >= W1 - 2 && y >= MID - 1 && y <= MID + 1) || (x <= 2 && y >= MID - 1 && y <= MID + 1);   // 20/11 : sorties est (forêt) et ouest (ferme de l'Ouest) au milieu
 // 21/11 (lot 31) : chemins de la ferme élargis d'une case de chaque côté (on voit mieux les passages)
 export const isPath = (x, y) => isPath1(x, y) || isPath1(x - 1, y) || isPath1(x + 1, y) || isPath1(x, y - 1) || isPath1(x, y + 1);
@@ -82,7 +87,7 @@ export function isSolid(S, x, y) {
   if (abriSolide(S, x, y) || mausoleeSolide(S, x, y) || tombeSolide(S, x, y)) return true;   // 04/12 : abri de Rouky (quête du fantôme), mausolée
   if (inForestBlock(S, x, y) || inGforetBlock(S, x, y)) return true;
   if (S.scene === 'gforet' && S.gforet && ((S.gforet.trees && S.gforet.trees[x + ',' + y]) || (S.gforet.troll && x === S.gforet.troll.x && y === S.gforet.troll.y))) return true;   // arbres et troll de la grande forêt
-  if ((S.scene || 'farm') === 'farm' && (isHedge(x, y) || isFarmFence(x, y) || isCliff(x, y) || (x === 8 && y === 5))) return true;   // 03/12 : la boîte aux lettres de la ferme (8, 5) n'est plus traversable
+  if ((S.scene || 'farm') === 'farm' && (isHedge(x, y) || isFarmFence(x, y) || isCliff(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y))) return true;   // 03/12 : la boîte aux lettres de la ferme n'est plus traversable
   const N = S.nature && S.nature[S.scene || 'farm'];
   if (N && N.rocks && N.rocks[x + ',' + y]) return true;   // cailloux et filons
   if (S.tent && (S.scene || 'farm') === 'farm' && S.tent.x === x && S.tent.y === y) return true;   // tente
@@ -118,7 +123,7 @@ export function rng(seed) {
 export const nearFarmExit = (x, y) => { for (let b = y - 3; b <= y + 3; b++) for (let a = x - 3; a <= x + 3; a++) if ((a === 0 || b === 0 || a === CFG.W - 1 || b === CFG.H - 1) && a >= 0 && b >= 0 && a < CFG.W && b < CFG.H && isPath(a, b)) return true; return false; };
 export function freeForObj(x, y) {
   return !nearFarmExit(x, y) && !isHouse(x, y) && !isPlot(x, y) && !isPond(x, y) && !isPath(x, y)
-    && !isBin(x, y) && !isLunaLot(x, y) && !inRect(x, y, 9, 0, 14, 5) && !inRect(x, y, W1 - 3, MID - 2, W1, MID + 2) && !inRect(x, y, 4, 5, 9, 7) && !inRect(x, y, 39, 0, W1, 6) && !AXE_SPOT(x, y) && !BUSH_SET.has(x + ',' + y) && x > 0 && y > 0 && x < CFG.W - 1 && y < CFG.H - 1;
+    && !isBin(x, y) && !isLunaLot(x, y) && !inRect(x, y, 0, 0, GRANGE.x1 + 1, GRANGE.y1 + 1) && !inRect(x, y, W1 - 3, MID - 2, W1, MID + 2) && !inRect(x, y, 0, HOUSE.y1, 11, FARM_ROW + 2) && !inRect(x, y, 39, 0, W1, 6) && !AXE_SPOT(x, y) && !BUSH_SET.has(x + ',' + y) && x > 0 && y > 0 && x < CFG.W - 1 && y < CFG.H - 1;
 }
 
 const KINDS = ['oak', 'pine', 'birch'];
@@ -148,7 +153,7 @@ export function genObjects(seed = 12345) {
 // 20/11 (demande de l'utilisateur) : la hache doit toujours être accessible depuis l'entrée sud de la ferme : on retire les
 // arbres sur le chemin le moins boisé (le joueur n'a pas encore de hache pour les couper).
 export const AXE_GOALS = [[8, 31], [7, 32], [6, 31], [7, 30]];   // cases d'où l'on prend la hache (en 7,31)
-export const PICK_GOALS = [[15, 3], [14, 4], [15, 4]];   // 27/11 (soir) : cases d'où l'on prend la pioche (en 14,3)
+export const PICK_GOALS = [[8, 6], [8, 7], [8, 5]];   // 05/12 : la pioche est entre la cabane et la grange (8, 5)
 const ACCESS_GOALS = [AXE_GOALS, PICK_GOALS];
 export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
   const S0 = { scene: 'farm', objs: {}, built: {} }, W = CFG.W, H = CFG.H, cost = new Map(), prev = new Map(), K = (x, y) => x + ',' + y;
@@ -166,4 +171,13 @@ export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
     for (let k = goal; k; k = prev.get(k)) if (o[k] && /^(tree|stump|rock|rock_big)$/.test(o[k].t)) delete o[k];
   }
   return o;
+}
+
+// 05/12 : anciennes parties : plus rien (arbre, caillou…) sous la cabane et la grange déplacées, ni sur le nouveau chemin devant.
+export function tidyFarm(S) {
+  const o = S.objs; if (!o) return 0; let n = 0;
+  for (const k of Object.keys(o)) { const [x, y] = k.split(',').map(Number); if (o[k].t === 'bigtree') continue;
+    if (isHouse(x, y) || isGrange(x, y) || isPath(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y) || (x === 8 && y === 5)) { delete o[k]; n++; } }
+  if ((S.scene || 'farm') === 'farm' && S.x != null && (isHouse(Math.floor(S.x), Math.floor(S.y)) || isGrange(Math.floor(S.x), Math.floor(S.y)))) { S.x = SPAWN.x; S.y = SPAWN.y; }   // le héros n'apparaît pas dans un mur
+  return n;
 }

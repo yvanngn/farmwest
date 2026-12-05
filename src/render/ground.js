@@ -5,7 +5,7 @@ import { decor, drawDecor } from './decors.js';
 import { CFG } from '../config.js';
 import { bpos } from '../systems/placement.js';
 import { BUILD_Y0 } from '../data/buildings.js';
-import { ground, isFence, isPond, rng, isHedge, isFarmGap, isFarmFence, FARM_LOT } from '../world/map.js';
+import { ground, isFence, isPond, rng, isHedge, isFarmGap, isFarmFence, FARM_LOT, HOUSE, GRANGE } from '../world/map.js';
 import { drawPlankPile } from './west.js';
 import { shade, disc } from './pixel.js';
 import { BUILDINGS } from '../data/buildings.js';
@@ -16,7 +16,7 @@ const T = CFG.T;
 export const GRASS = ['#86ae46', '#9aac44', '#b2a048', '#e4ecef'];   // Farmwest (7a) : herbe plus chaude et sèche (voir terrain.js)
 export const WATER = '#3a7cc2';
 // Fenêtres de la maison et du poulailler (px monde) : éclairées la nuit.
-export const LIGHTS = [{ x: 51, y: 60, r: 46 }, { x: 384, y: 116, r: 26 }, { x: 303, y: 484, r: 30 }];
+export const LIGHTS = [{ x: 51, y: 108, r: 46 }, { x: 384, y: 116, r: 26 }, { x: 303, y: 484, r: 30 }];
 
 export function buildGround(season, built = {}, fixed = { house: true, grange: true }) {
   const c = document.createElement('canvas'); c.width = CFG.W * T; c.height = CFG.H * T;
@@ -80,12 +80,16 @@ export function buildGround(season, built = {}, fixed = { house: true, grange: t
   }
 
   drawGate(R);
-  if (FARM_LOT !== 0 && !fixed.house) drawPlankPile(R, 2 * T, 1 * T, 5 * T, 4 * T);   // 19/11 : pas de cabane, un tas de planches (sauf ferme principale)
-  else if (fixed.house && decor('bat_ferme_maison')) { R(34, 80, 76, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_ferme_maison', 72, 87, 104); }   // 01/12 : la maison redessinée de face
-  else { drawHouse(g, R); if (!fixed.house) drawRuins(R, 2 * T + 4, 6 * T + 12, 10, 80, 'house'); }
-  if (FARM_LOT !== 0 && !fixed.grange) drawPlankPile(R, 10 * T, 1 * T, 4 * T, 4 * T);   // 20/11 : la grange aussi n'est qu'un tas de planches (sauf ferme principale)
-  else if (fixed.grange && decor('bat_ferme_grange')) { R(158, 80, 68, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_ferme_grange', 192, 87, 88); }   // 01/12 : la grange redessinée de face
-  else { drawGrange(R); if (!fixed.grange) drawRuins(R, 10 * T, 14 * T, 1 * T + 10 - 18, 5 * T, 'grange'); }
+  // 05/12 : cabane et grange plus grandes et plus au sud (HOUSE, GRANGE de map.js) ; les anciens dessins par code sont étirés
+  const HW = HOUSE.x1 - HOUSE.x0 + 1, HH = HOUSE.y1 - HOUSE.y0 + 1, GW = GRANGE.x1 - GRANGE.x0 + 1, GH = GRANGE.y1 - GRANGE.y0 + 1;
+  const etire = (ox, oy, ow, oh, B, f) => { g.save(); g.setTransform(B.w * T / ow, 0, 0, B.h * T / oh, B.x * T - ox * B.w * T / ow, B.y * T - oy * B.h * T / oh); f(); g.restore(); };
+  const BH = { x: HOUSE.x0, y: HOUSE.y0, w: HW, h: HH }, BG = { x: GRANGE.x0, y: GRANGE.y0, w: GW, h: GH };
+  if (FARM_LOT !== 0 && !fixed.house) drawPlankPile(R, HOUSE.x0 * T, HOUSE.y0 * T, HW * T, HH * T);   // 19/11 : pas de cabane, un tas de planches (sauf ferme principale)
+  else if (fixed.house && decor('bat_ferme_maison')) { const cx = (HOUSE.x0 + HOUSE.x1 + 1) / 2 * T, by = (HOUSE.y1 + 1) * T; R(cx - HW * T * .48, by, HW * T * .96, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_ferme_maison', cx, by + 7, HW * T + 24); }   // 01/12 : la maison redessinée de face
+  else etire(2 * T, 1 * T, 5 * T, 4 * T, BH, () => { drawHouse(g, R); if (!fixed.house) drawRuins(R, 2 * T + 4, 6 * T + 12, 10, 80, 'house'); });
+  if (FARM_LOT !== 0 && !fixed.grange) drawPlankPile(R, GRANGE.x0 * T, GRANGE.y0 * T, GW * T, GH * T);   // 20/11 : la grange aussi n'est qu'un tas de planches (sauf ferme principale)
+  else if (fixed.grange && decor('bat_ferme_grange')) { const cx = (GRANGE.x0 + GRANGE.x1 + 1) / 2 * T, by = (GRANGE.y1 + 1) * T; R(cx - GW * T * .45, by, GW * T * .9, 3, 'rgba(20,12,8,.3)'); drawDecor(g, 'bat_ferme_grange', cx, by + 7, GW * T + 24); }   // 01/12 : la grange redessinée de face
+  else etire(10 * T, 1 * T, 4 * T, 4 * T, BG, () => { drawGrange(R); if (!fixed.grange) drawRuins(R, 10 * T, 14 * T, 1 * T + 10 - 18, 5 * T, 'grange'); });
   // haies le long des bords sans sortie (bas et droite) : on voit tout de suite où sont les chemins
   for (let y = 0; y < CFG.H; y++) for (let x = 0; x < CFG.W; x++) if (isHedge(x, y)) {
     const px = x * T, py = y * T;
