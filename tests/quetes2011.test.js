@@ -40,17 +40,19 @@ test('20/11 : Remy offre le plan du chaudron une fois le four réparé', () => {
   assert.equal(cuistotTalk(g, CUISTOT), false, 'une seule fois');
 });
 
-// 22/11 : Hailey est à côté de Suzie dès le début de la scène, et s'en va seulement à la fin.
-test('étal : Hailey là dès le début ; 25/11 : elle reste devant l’étal à la fin', async () => {
-  const { makeGame } = await import('./helpers.js').catch(() => ({}));
-  const { startEtalScene, etalSceneTick: tick, BUYER_AT } = await import('../src/systems/etal.js');
+// 05/12 (l'utilisateur) : Hailey seule à l'étal ; à la fin, elle rentre chez elle par le sud ; ensuite elle n'y revient plus.
+test('étal : Hailey seule, repart au sud, puis n’est plus à l’étal', async () => {
+  const { startEtalScene, etalSceneTick: tick, HAILEY_EXIT, suzieAtStand } = await import('../src/systems/etal.js');
   const bus = { h: {}, on(e, f) { (this.h[e] ||= []).push(f); }, emit(e, x) { (this.h[e] || []).forEach(f => f(x)); } };
   const said = []; bus.on('say', d => said.push(d));
-  const g = { S: { scene: 'place', x: 10, y: 5, inv: {}, quests: {} }, bus, player: {} };
-  const E = startEtalScene(g); assert.deepEqual([E.buyer.x, E.buyer.y], [BUYER_AT.x, BUYER_AT.y]);
-  let seenLeaving = false;
-  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); if (g.etalScene && g.etalScene.step === 'voit') seenLeaving = true; const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } if (g.etalScene && g.etalScene.step !== 'depart') assert.ok(g.etalScene.buyer, 'Hailey reste jusqu’à la fin'); }
-  assert.ok(seenLeaving); assert.equal(g.etalScene, null); assert.ok(g.haileyStay, 'Hailey reste là');
+  const g = { S: { scene: 'place', x: 10, y: 5, inv: {}, quests: {}, minute: 600 }, bus, player: {} };
+  const E = startEtalScene(g); assert.equal(E.buyer, null, 'plus de cliente');
+  let lastY = E.hy;
+  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); }
+    if (g.etalScene && g.etalScene.step === 'depart') { assert.ok(g.etalScene.hy >= lastY - 1e-9, 'elle va vers le sud'); lastY = g.etalScene.hy; } }
+  assert.equal(g.etalScene, null); assert.ok(Math.abs(lastY - HAILEY_EXIT.y) < .2);
+  assert.equal(suzieAtStand(g.S), false, 'plus jamais à l’étal après la présentation');
+  assert.ok(!said.some(d => d.name === 'Suzie'), 'Suzie ne parle plus dans la scène');
 });
 
 test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzie de dos face à l’étal', async () => {

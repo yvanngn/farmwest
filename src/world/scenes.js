@@ -717,7 +717,7 @@ export function genDedale(graine = 30217) {
   return chamfer(m.map(r => r.join('')), '^', '.', 913 + graine - 30217);
 }
 LAYOUTS.dedale = genDedale();
-LAYOUTS.rondpoint = (() => {
+LAYOUTS.rondpoint = (() => {   // 05/12 : fontaine réduite à 2 × 2 cases (voir plus bas)
   const W = 26, H = 18, m = grid(W, H, 's');
   for (let y = 0; y < H; y++) { m[y][12] = '.'; m[y][13] = '.'; } for (let x = 0; x < W; x++) { m[8][x] = '.'; m[9][x] = '.'; }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x - 12.5, y - 8.5); if (d < 4.6 && d > 2.2) m[y][x] = '.'; if (d <= 2.2) m[y][x] = 'F'; }
@@ -1157,3 +1157,23 @@ for (const b of ['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']) for (le
   if (SCENES[b]) SCENES[b + '@' + l] = { ...SCENES[b], doors: SCENES[b].doors.map(d => d.to === 'farm' ? { ...d, to: 'farm:' + l } : d) };
   if (LAYOUTS[b]) LAYOUTS[b + '@' + l] = LAYOUTS[b];
 }
+
+// 05/12 (demande de l'utilisateur) : la place de l'étal et le rond-point de la fontaine échangent leur place dans la région.
+// On arrive de la ville (route) sur la place de l'étal ; au nord, le rond-point de la fontaine, puis les fermes. La diligence
+// de l'intro s'arrête sur la place (plus de tour de la fontaine, plus de sortie à l'est sans chemin). Les deux zones ont la même
+// taille et les mêmes sorties (N, S, O, E) : on échange leurs portes et l'on retourne les liens des autres zones.
+export function swapZones(a, b) {
+  const sw = t => t === a ? b : t === b ? a : t;
+  for (const k in SCENES) if (k !== a && k !== b) for (const d of SCENES[k].doors || []) d.to = sw(d.to);
+  const da = SCENES[a].doors, db = SCENES[b].doors;
+  SCENES[a].doors = db.map(d => ({ ...d, to: sw(d.to) })); SCENES[b].doors = da.map(d => ({ ...d, to: sw(d.to) }));
+  // les tuiles de sortie suivent les portes
+  for (const k of [a, b]) { const set = new Set(SCENES[k].doors.map(d => d.x + ',' + d.y));
+    LAYOUTS[k] = LAYOUTS[k].map((r, y) => r.split('').map((c, x) => {
+      const edge = x === 0 || y === 0 || x === r.length - 1 || y === LAYOUTS[k].length - 1;
+      if (!edge) return c; if (set.has(x + ',' + y)) return 'D'; return c === 'D' ? 'T' : c; }).join('')); }
+}
+swapZones('place', 'rondpoint');
+// le rond-point : sortie est (vers la route) ouverte dans le sable
+LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => y >= 7 && y <= 10 ? r.slice(0, 18) + '.'.repeat(7) + r.slice(25) : r);
+LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => r.split('').map((c, x) => c === 'F' && !(x >= 12 && x <= 13 && y >= 8 && y <= 9) ? '.' : c).join(''));   // 05/12 : fontaine plus petite

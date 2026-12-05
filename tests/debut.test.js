@@ -180,10 +180,10 @@ import { LUNA, FRANCK } from '../src/data/npcs.js';
 
 test('Farmwest : ferme → rond-point → zone résidentielle, où habitent Luna et Franck', () => {
   const { g, S } = start({ minute: 600 });
-  assert.equal(act(g, 16, 53), 'door'); assert.equal(S.scene, 'place', '19/11 : la place du panneau, au sud de la ferme');
-  assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'rondpoint');
+  assert.equal(act(g, 16, 53), 'door'); assert.equal(S.scene, 'rondpoint', '19/11 : la place du panneau, au sud de la ferme');
+  assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'place');
   assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'quartier', 'la zone résidentielle, au sud de la fontaine');
-  assert.equal(act(g, 22, 0), 'door'); assert.equal(S.scene, 'rondpoint'); S.scene = 'quartier';
+  assert.equal(act(g, 22, 0), 'door'); assert.equal(S.scene, 'place'); S.scene = 'quartier';
   assert.ok(LAY.quartier.some(r => r.includes('X')));
   registerNPC(g, LUNA); S.minute = 1030; placeNPC(g.npcs.luna, S, OUT_FROM, OUT_TO);   // 02/12 : (10 h – 16 h : au guichet de la mairie)
   assert.equal(g.npcs.luna.scene, 'quartier', 'Luna sort dans le quartier');
@@ -198,7 +198,7 @@ test('Farmwest 2d : la route de l’est mène à la forêt ; le centre-ville est
   for (let x = 2; x <= 70; x++) assert.equal(ground(x, 27), 'path', '20/11 : au milieu');
   assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'clairiere');   // 04/12 : la clairière, puis la forêt
   assert.ok(SCENES.town.doors.some(d => d.x === SCENES.town.W - 1 && d.to === 'route_ville'), 'à l’est du centre-ville : la route vers le rond-point');
-  assert.ok(SCENES.rondpoint.doors.some(d => d.x === 0 && d.to === 'route_ville') && SCENES.route_ville.doors.some(d => d.to === 'town'));
+  assert.ok(SCENES.place.doors.some(d => d.x === 0 && d.to === 'route_ville') && SCENES.route_ville.doors.some(d => d.to === 'town'));
 });
 
 test('20/11 : la route de l’est (vers la forêt) va jusqu’au bord, au milieu ; plus de chemin qui ne mène à rien en haut', () => {
@@ -238,7 +238,7 @@ test('mode test : outils, caverne, vitesse ; plage ouverte, pas de canne sinon',
 
 test('Farmwest lot 2 : rond-point, ranch du Maire et port reliés', () => {
   const { g, S } = start({ minute: 600 });
-  act(g, 16, 53); act(g, 12, 17); assert.equal(S.scene, 'rondpoint');
+  act(g, 16, 53); act(g, 12, 17); assert.equal(S.scene, 'place');
   assert.ok(isSolid(S, 12, 8), 'la fontaine au centre');
   assert.equal(act(g, 0, 8), 'door'); assert.equal(S.scene, 'route_ville');
   S.scene = 'rondpoint'; assert.ok(!SCENES.rondpoint.doors.some(d => d.to === 'ranch'), '20/11 : plus de ranch à l’est du rond-point');
@@ -247,8 +247,8 @@ test('Farmwest lot 2 : rond-point, ranch du Maire et port reliés', () => {
   assert.ok(isSolid(S, 5, 18), 'la clôture de l’enclos');
   assert.ok(!SCENES.ranch.doors.some(d => d.to === 'port'), 'le port n’est plus relié au ranch');
   S.scene = 'port'; assert.ok(!isSolid(S, 18, 14), 'on marche sur le ponton'); assert.ok(isSolid(S, 15, 14), 'pas dans l’eau');
-  S.scene = 'ranch'; assert.equal(act(g, 15, 0), 'door'); assert.equal(S.scene, 'quartier'); S.scene = 'rondpoint';
-  assert.equal(act(g, 12, 0), 'door'); assert.equal(S.scene, 'place'); assert.equal(act(g, 12, 0), 'door'); assert.equal(S.scene, 'farm');
+  S.scene = 'ranch'; assert.equal(act(g, 15, 0), 'door'); assert.equal(S.scene, 'quartier'); S.scene = 'place';
+  assert.equal(act(g, 12, 0), 'door'); assert.equal(S.scene, 'rondpoint'); assert.equal(act(g, 12, 0), 'door'); assert.equal(S.scene, 'farm');
 });
 
 test('Farmwest 2d : plage au sud (mer en bas), rivière et pont au rond-point, maison du Maire au ranch', () => {

@@ -804,8 +804,8 @@ let swing = null;
       list.push({ z: c.y1 + 1.1, d: () => { const H = { x: (c.x1 + 1.7), y: (c.y1 + .9), dir: 2, look: HARRY.look }, p = (now % 700) / 700;
         drawChar(ctx, Math.round(H.x * T - 6), Math.round(H.y * T - 19), HARRY.look, 2, 0, now); drawSwing(ctx, H, 'hammer', p); } }); }
     if (scene === 'shop_market' && raoulHere(S)) list.push({ z: RAOUL_AT.y, d: () => drawChar(ctx, Math.round(RAOUL_AT.x * T - 6), Math.round(RAOUL_AT.y * T - 19), RAOUL_LOOK, 0, 0, now) });   // 27/11 : Raoul derrière le comptoir de la halle, ses soirs
-    if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { drawChar(ctx, Math.round(SUZIE_STAND.x * T - 6), Math.round(SUZIE_STAND.y * T - 19), HAILEY.look, E ? E.suzieDir : SUZIE_IDLE_DIR, 0, now); } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
-      if (!E && g.haileyStay) { const b = g.haileyStay; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), SUZIE.look, b.dir, 0, now) }); }   // 25/11 : Hailey reste devant l'étal
+    if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { const hx = E ? E.hx : SUZIE_STAND.x, hy = E ? E.hy : SUZIE_STAND.y; drawChar(ctx, Math.round(hx * T - 6), Math.round(hy * T - 19), HAILEY.look, E ? E.suzieDir : SUZIE_IDLE_DIR, E && E.walking ? 1 + ((now / 85 | 0) % 8) : 0, now);   // 05/12 : elle part à pied vers le sud } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
+   // 25/11 : Hailey reste devant l'étal
       if (E && E.buyer) { const b = E.buyer; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), SUZIE.look, b.dir, b.walking ? 1 + ((now / 85 | 0) % 8) : 0, now) }); } }   // 22/11 : Hailey vient acheter un pot   // 20/11 : Suzie à l'étal
     if (scene === 'place') list.push({ z: STAND_POS.y + .9, d: () => {   // 19/11 : l'étal de vente, sur la place du panneau
       if (drawDecor(ctx, 'etal_stand', (STAND_POS.x + STAND_POS.w / 2) * T, (STAND_POS.y + 1) * T, STAND_POS.w * T + 2)) return; /* 04/12 : image fournie (Gemini) */
@@ -834,7 +834,7 @@ let swing = null;
       const n = Math.floor(10 * hits / ROCK_HITS);   // fissures qui s'étendent (une tous les 1 000 coups)
       for (let k = 0; k < n; k++) { const cx = 10 + (k * 23) % (w - 20), cy = -12 - (k * 37) % (Hh - 30); for (let s = 0; s < 6; s++) R2(cx + (s % 2) * 2, cy - s * 3, 1, 3, '#2a2620'); }
     } }); }
-    if (scene === 'rondpoint' && decor('fontaine')) list.push({ z: 10.6, d: () => { const fw = 88, cx = 12.5 * T + 8, by = 8.5 * T + 8 + 34 * .62 + 8; drawDecor(ctx, 'fontaine', cx, by, fw); fountainWater(ctx, cx, by, fw, now); } });   // lot 32 : fontaine au cheval cabré ; 21/11 : l'eau coule
+    if (scene === 'rondpoint' && decor('fontaine')) list.push({ z: 10.6, d: () => { const fw = 60, cx = 12.5 * T + 8, by = 8.5 * T + 8 + 34 * .62 + 8; drawDecor(ctx, 'fontaine', cx, by, fw); fountainWater(ctx, cx, by, fw, now); } });   // lot 32 : fontaine au cheval cabré ; 21/11 : l'eau coule
     if (scene === 'rondpoint') list.push({ z: 6.9, d: () => {   // 21/11 : pancarte « Place de la cavalerie »
       const R2 = (x, y, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x, y, w, h); }, px = 16 * T + 8, py = 6 * T;
       R2(px - 1, py - 2, 3, 17, '#5b3a22'); R2(px - 3, py + 14, 7, 2, 'rgba(30,15,5,.3)');

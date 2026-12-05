@@ -21,13 +21,13 @@ test('fête : invitation à 18 h, seulement vers le ranch, pas de sommeil avant'
   assert.equal(feteTick(g), null, 'pas avant 18 h');
   S.minute = 1080; assert.equal(feteTick(g), 'invite'); assert.ok(feteDue(S));
   assert.ok(said.some(d => d.lines.join(' ').includes('Maire')));
-  assert.equal(feteAllows(S, 'farm', 'place'), true, 'la place est sur le chemin');
-  assert.equal(feteAllows(S, 'place', 'rondpoint'), true);
+  assert.equal(feteAllows(S, 'farm', 'rondpoint'), true, 'la place est sur le chemin');
+  assert.equal(feteAllows(S, 'rondpoint', 'place'), true);
   assert.equal(feteAllows(S, 'rondpoint', 'ranch'), true);
   assert.equal(feteAllows(S, 'farm', 'carriere'), false, 'la carrière : non');
   assert.equal(feteAllows(S, 'rondpoint', 'town'), false, 'le centre-ville : non');
   assert.equal(feteAllows(S, 'farm', 'house'), false, 'même pas rentrer dans la cabane');
-  assert.ok(distToRanch('farm') > distToRanch('place') && distToRanch('place') > distToRanch('rondpoint'));
+  assert.ok(distToRanch('farm') > distToRanch('rondpoint') && distToRanch('rondpoint') > distToRanch('place'));
   S.minute = 1200; assert.equal(sleep(g), false, 'dormir : il faut d’abord se présenter');
 });
 

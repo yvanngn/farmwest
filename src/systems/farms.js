@@ -22,7 +22,7 @@ export function arrival(S, lot, dir) {
 }
 // Arrivée dans une zone voisine d'une ferme (sens du déplacement).
 const ZONE_IN = { sentier: { N: { x: 12.5, y: 15.8 } }, carriere_haut: { N: { x: HAUT_DOOR_X + .5, y: HAUT_H - 2.6 } },   // 04/12 : la ferme mène d'abord au sentier   // 29/11 : le seul chemin vers la carrière part du nord de la ferme principale
-   place: { S: { x: 13, y: 1.8 }, E: { x: 1.6, y: 8.9 } }, foret: { E: { x: 1.6, y: 9.6 } }, clairiere: { E: { x: 1.6, y: 9.6 } } };
+   rondpoint: { S: { x: 13, y: 1.8 }, E: { x: 1.6, y: 8.9 } },   // 05/12 : (avant : la place) foret: { E: { x: 1.6, y: 9.6 } }, clairiere: { E: { x: 1.6, y: 9.6 } } };
 // Porte d'une ferme (« edge:N ») ou porte « lot » d'une zone → { to, spawn, lot?, name? } ; null sinon.
 export function farmDoor(S, d) {
   if (d.to === 'lot') { const n = d.lot; return { to: sceneOfLot(S, n), spawn: arrival(S, n, d.dir), lot: n, name: FARM_LOTS[n].n }; }

@@ -48,7 +48,7 @@ export const timePaused = S => feteOn(S) && (S.scene === 'ranch' || S.scene === 
 const DIST = (() => {
   const adj = {}, link = (a, b) => { (adj[a] ||= new Set()).add(b); };
   for (const k in SCENES) for (const d of SCENES[k].doors || []) { let to = d.to; if (!to) continue; if (to === 'lot') to = 'farm'; if (to.startsWith('edge:')) continue; link(to, k); }
-  link('place', 'farm');   // la ferme sort au sud sur la place (voir FARM_LINKS)
+  link('rondpoint', 'farm');   // 05/12 : la ferme sort au sud sur le rond-point   // la ferme sort au sud sur la place (voir FARM_LINKS)
   const dist = { ranch: 0 }, q = ['ranch'];
   while (q.length) { const a = q.shift(); for (const b of adj[a] || []) if (dist[b] == null) { dist[b] = dist[a] + 1; q.push(b); } }
   return dist;
