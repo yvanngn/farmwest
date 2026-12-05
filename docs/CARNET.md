@@ -486,3 +486,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 05/12 : calques v3 en double définition (moins pixellisé), gilet « debout » pris du 1er pas, haut de la chemise mieux repéré ; aperçu des 6 combinaisons : `docs/sprites/calques/apercu-configs.png`.
 - 05/12 (soir) : calques v3 : planches faites à la taille du monde (plus de réduction à l’affichage = plus de flou), teinte dominante par bloc, images calées sur le centre de la tête (plus de tremblement), manches redessinées devant le gilet, cheveux de profil calés sur l’arrière du crâne.
 - 05/12 (soir) : calques v3 : on ne réduit plus le dessin à la grille du jeu (48 → 44 le déformait) ; planches en quasi pleine définition (½ de Gemini, 545 Ko), réduites à l’affichage en lissé : même rendu que l’image d’origine.
+- 05/12 (soir) : gilet calé jusqu’aux hanches (il cachait le pantalon), cheveux longs de profil élargis vers l’arrière (crâne couvert).

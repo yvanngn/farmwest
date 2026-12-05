@@ -89,14 +89,18 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                         hxs = np.where(hole[hy[0]:hy[-1] + 1].any(0))[0]; pm[hy[-1]:, hxs[0]:hxs[-1] + 1] = False
                 if kind == 'vest' and rr == 0:   # gilet de face : l'intérieur (rouge foncé) laisse voir la chemise
                     dk = (part[:, :, 0] < 185) & (part[:, :, 1] < 45); cx0, cx1 = int(part.shape[1] * .3), int(part.shape[1] * .7); pm[:, cx0:cx1] &= ~dk[:, cx0:cx1]
-                if kind in ('hair', 'hairlong'): s = (hw + (8 + (10 if kind == 'hairlong' else 0) if r < 2 else (6 if kind == 'hairlong' else 16))) / part.shape[1]   # 05/12 : de profil, assez large pour couvrir tout le crâne
+                if kind in ('hair', 'hairlong'): s = (hw + (8 + (10 if kind == 'hairlong' else 0) if r < 2 else (14 if kind == 'hairlong' else 16))) / part.shape[1]   # 05/12 : de profil, assez large pour couvrir tout le crâne
                 else: s = (sx[-1] - sx[0] + 1) * 1.04 / part.shape[1]
                 ph, pw = max(1, int(part.shape[0] * s)), max(1, int(part.shape[1] * s))
+                if kind == 'vest':   # 05/12 : le gilet s'arrête aux hanches (Gemini le dessine long : il cachait tout le pantalon)
+                    belt = (sub[:, :, 0] > 170) & (sub[:, :, 1] > 140) & (sub[:, :, 2] < 100) & sm; by = np.where(belt.sum(1) > 3)[0]
+                    if len(by): ph = max(1, int((by[-1] - sy[0]) * 1.3 + 4))
                 yi = (np.arange(ph) / s).astype(int).clip(0, part.shape[0] - 1); xi = (np.arange(pw) / s).astype(int).clip(0, part.shape[1] - 1)
+                yi = (np.arange(ph) * part.shape[0] / ph).astype(int).clip(0, part.shape[0] - 1)
                 prgb, pmm = part[np.ix_(yi, xi)], pm[np.ix_(yi, xi)]
                 lrgb = np.zeros((H, W, 3), int); lm = np.zeros((H, W), bool)
                 if kind in ('hair', 'hairlong'):   # 05/12 : de profil (tourné à gauche), calé sur l'arrière du crâne (à droite)
-                    px_ = int(M + hcx - pw / 2) if r < 2 else int(M + hx[-1] + 6 - pw); py_ = int(M + top - ph * (.16 if kind == 'hairlong' else .08))
+                    px_ = int(M + hcx - pw / 2) if r < 2 else int(M + hx[-1] + (12 if kind == 'hairlong' else 6) - pw); py_ = int(M + top - ph * (.16 if kind == 'hairlong' else .08))
                 else: px_ = int(M + (sx[0] + sx[-1]) / 2 - pw / 2); py_ = int(M + sy[0] - 2)
                 if kind == 'hairlong' and rr == 0:   # 05/12 : le trou du visage des cheveux posé sur le visage (front au niveau du haut du trou)
                     hole = ~pmm; hole[:, :2] = False; hole[:, -2:] = False; hole[:2] = False; hy2 = np.where(hole[: int(ph * .55)].any(1))[0]
