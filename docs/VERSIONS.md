@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.62** — 2026-12-05 13:18 — Calques v3 corrigés : découpe, coiffures, vitesse de marche, au hasard
 - **0.6.61** — 2026-12-05 12:57 — Essai calques v3 (personnage en pièces Gemini)
 - **0.6.60** — 2026-12-05 12:17 — Personnalisation avancée du héros (essai)
 - **0.6.59** — 2026-12-05 12:11 — Grotte fermée à l'est de la place, correctif de la carte

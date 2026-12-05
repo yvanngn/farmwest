@@ -30,7 +30,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
       const C = { ...CALQ_DEFAUT, ...(L.calq || {}) }, O = HERO_OPTS;
       const cc = (title, k, vals) => `<div style="margin-top:8px"><b>${title}</b><div class="row">` + vals.map(v => `<div class="chip ${C[k] === v ? 'sel' : ''}" style="background:${v}" data-cq="${k}" data-v="${v}"></div>`).join('') + '</div></div>';
       const bb = (title, k, opts) => `<div style="margin-top:8px"><b>${title}</b><div class="row">` + Object.entries(opts).map(([v, n]) => `<button class="${String(C[k] || '') === v ? 'on' : ''}" data-cq="${k}" data-v="${v}">${n}</button>`).join('') + '</div></div>';
-      $('#lookOpts').innerHTML = mode + `<p class="info">${PT.calquesInfo}</p>` + bb(PT.coiffure, 'coiffure', PT.coiffures) + (C.coiffure ? cc(PT.couleurCheveux, 'cheveux', O.hairC2) : '')
+      $('#lookOpts').innerHTML = mode + `<p class="info">${PT.calquesInfo}</p><div class="row"><button data-cqrand="1">${PT.hasardCalques}</button></div>` + bb(PT.coiffure, 'coiffure', PT.coiffures) + (C.coiffure ? cc(PT.couleurCheveux, 'cheveux', O.hairC2) : '')
         + cc(PT.chemise, 'chemise', O.cloth) + cc(PT.manches, 'manches', O.cloth) + cc(PT.couleurBas, 'pantalon', O.cloth) + cc(PT.chaussures, 'bottes', O.shoes.concat(['#4a3020', '#7a2a2a'])) + cc(PT.ceinture, 'ceinture', ['#8a5a32', '#3a2a20', '#c8a040', '#2a2a2a'])
         + bb(PT.gilet, 'gilet', { '': PT.aucun, oui: '✔' }) + (C.gilet ? cc(PT.couleurDessus, 'giletC', O.cloth) : '');
       return;
@@ -67,6 +67,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   $('#lookOpts').onclick = e => {
     const D = e.target.dataset;
     if (D.mode != null) { const L = getLook(); delete L.sheet; L.doll = true; delete L.avance; delete L.calques; if (D.mode === '1') { L.avance = true; delete L.model; } if (D.mode === '2') { L.calques = true; delete L.model; } buildOpts(); return; }   // 05/12
+    if (D.cqrand) { const L = getLook(), O = HERO_OPTS; L.calq = { coiffure: pick(['', 'bataille', 'longs', 'bataille', 'longs']), cheveux: pick(O.hairC2), chemise: pick(O.cloth), manches: pick(O.cloth), pantalon: pick(O.cloth), bottes: pick(O.shoes), ceinture: pick(['#8a5a32', '#3a2a20', '#c8a040', '#2a2a2a']), gilet: pick(['', 'oui']), giletC: pick(O.cloth) }; buildOpts(); return; }   // 05/12
     if (D.cq) { const L = getLook(); L.calq = { ...(L.calq || {}), [D.cq]: D.v }; buildOpts(); return; }   // 05/12 : calques v3
     if (D.tab) { tab = D.tab; buildOpts(); return; }
     if (D.rand) { const L = getLook(), O = HERO_OPTS; Object.assign(L, { build: pick(keys(O.build)), skin: pick(O.skin2), eye: pick(O.eye2), hair: pick(keys(O.hair)), hairC: pick(O.hairC2), beard: L.body === 'f' ? '' : pick(keys(O.beard)),

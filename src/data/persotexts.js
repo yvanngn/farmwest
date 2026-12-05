@@ -3,6 +3,7 @@ export const PERSO_TEXTS = {
   modeSimple: '🧑‍🌾 Personnage dessiné',
   modeAvance: '✨ Personnalisation avancée',
   modeCalques: '🧪 Calques v3 (essai)',
+  hasardCalques: '🎲 Au hasard',
   calquesInfo: 'Essai : un corps dessiné, des pièces posées dessus (coiffure, gilet) et toutes les couleurs au choix. D’autres pièces arriveront.',
   coiffures: { '': 'Chauve', bataille: 'En bataille', longs: 'Longs' }, gilet: 'Gilet à franges',
   chemise: 'Chemise', manches: 'Manches', ceinture: 'Ceinture',

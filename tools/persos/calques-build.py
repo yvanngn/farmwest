@@ -18,7 +18,17 @@ def cells(mask, nr, nc, g=3):
         cc = runs(np.where(mask[y0:y1 + 1].any(0))[0], 8)[:nc]
         out.append([(x0, y0, x1, y1) for (x0, x1) in cc])
     return out
-def white_mask(a): return a.min(2) < 215
+def white_mask(a):   # 05/12 : fond blanc retiré par remplissage depuis les bords (garde le blanc des yeux), puis le liseré clair du JPEG
+    from PIL import ImageDraw
+    im = Image.fromarray(a.astype('uint8')); W, H = im.size
+    for xy in [(0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1), (W // 2, 0), (W // 2, H - 1), (0, H // 2), (W - 1, H // 2)]:
+        if min(im.getpixel(xy)) > 180: ImageDraw.floodfill(im, xy, (255, 0, 255), thresh=70)
+    b = np.asarray(im).astype(int); bg = (b[:, :, 0] == 255) & (b[:, :, 1] == 0) & (b[:, :, 2] == 255)
+    for _ in range(3):   # pixels clairs et gris collés au fond : halo
+        near = np.zeros_like(bg); near[1:] |= bg[:-1]; near[:-1] |= bg[1:]; near[:, 1:] |= bg[:, :-1]; near[:, :-1] |= bg[:, 1:]
+        halo = near & ~bg & (a.min(2) > 150) & (a.max(2) - a.min(2) < 60)
+        bg |= halo
+    return ~bg
 def green_mask(a): return ~(((abs(a[:, :, 0] - 46) < 45) & (abs(a[:, :, 1] - 139) < 50) & (abs(a[:, :, 2] - 46) < 45)) | ((a[:, :, 1] > a[:, :, 0] + 25) & (a[:, :, 1] > a[:, :, 2] + 25)))   # (franges vertes du JPEG aussi)
 def sample(rgb, msk, w, h):   # réduit au pixel du dessin : on prend le centre de chaque gros pixel
     ys = (np.arange(h) * K + K / 2).astype(int); xs = (np.arange(w) * K + K / 2).astype(int)
@@ -41,6 +51,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
             skin = (sub[:, :, 0] > 150) & (sub[:, :, 1] > 95) & (sub[:, :, 1] < 200) & (sub[:, :, 2] < 160) & (sub[:, :, 0] > sub[:, :, 2] + 40) & sm
             ys = np.where(skin.any(1))[0]; top = ys[0]; hb = top + int((ys[-1] - top) * .55)
             head = skin[top:hb]; hx = np.where(head.any(0))[0]; hcx, hw = (hx[0] + hx[-1]) / 2, hx[-1] - hx[0]
+            wb = (sub.min(2) > 200) & (sub.max(2) - sub.min(2) < 45); wb[: hb] = False; msk[M:M + sub.shape[0], M:M + sub.shape[1]] &= ~wb   # blanc restant sous la tête (entre les jambes) : fond
             shirt = (sub[:, :, 0] > 160) & (sub[:, :, 1] < 90) & (sub[:, :, 2] < 90) & sm
             sy = np.where(shirt.any(1))[0]; sx = np.where(shirt.any(0))[0]
             w, h = int(round(W / K)), int(round(H / K))
@@ -58,14 +69,17 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                         hxs = np.where(hole[hy[0]:hy[-1] + 1].any(0))[0]; pm[hy[-1]:, hxs[0]:hxs[-1] + 1] = False
                 if kind == 'vest' and rr == 0:   # gilet de face : l'intérieur (rouge foncé) laisse voir la chemise
                     dk = (part[:, :, 0] < 185) & (part[:, :, 1] < 45); cx0, cx1 = int(part.shape[1] * .3), int(part.shape[1] * .7); pm[:, cx0:cx1] &= ~dk[:, cx0:cx1]
-                if kind in ('hair', 'hairlong'): s = (hw + (8 if r < 2 else 6) + (6 if kind == 'hairlong' else 0)) / part.shape[1]
+                if kind in ('hair', 'hairlong'): s = (hw + (8 if r < 2 else 6) + (10 if kind == 'hairlong' else 0)) / part.shape[1]
                 else: s = (sx[-1] - sx[0] + 1) * 1.04 / part.shape[1]
                 ph, pw = max(1, int(part.shape[0] * s)), max(1, int(part.shape[1] * s))
                 yi = (np.arange(ph) / s).astype(int).clip(0, part.shape[0] - 1); xi = (np.arange(pw) / s).astype(int).clip(0, part.shape[1] - 1)
                 prgb, pmm = part[np.ix_(yi, xi)], pm[np.ix_(yi, xi)]
                 lrgb = np.zeros((H, W, 3), int); lm = np.zeros((H, W), bool)
-                if kind in ('hair', 'hairlong'): px_ = int(M + hcx - pw / 2) + (0 if r < 2 else -4); py_ = int(M + top - ph * (.16 if kind == 'hairlong' else .08))
+                if kind in ('hair', 'hairlong'): px_ = int(M + hcx - pw / 2) + (0 if r < 2 else 10 if kind == 'hairlong' else -4); py_ = int(M + top - ph * (.16 if kind == 'hairlong' else .08))
                 else: px_ = int(M + (sx[0] + sx[-1]) / 2 - pw / 2); py_ = int(M + sy[0] - 2)
+                if kind == 'hairlong' and rr == 0:   # 05/12 : le trou du visage des cheveux posé sur le visage (front au niveau du haut du trou)
+                    hole = ~pmm; hole[:, :2] = False; hole[:, -2:] = False; hole[:2] = False; hy2 = np.where(hole[: int(ph * .55)].any(1))[0]
+                    if len(hy2): hxs2 = np.where(hole[hy2[0]:hy2[-1] + 1].any(0))[0]; px_ = int(M + hcx - (hxs2[0] + hxs2[-1]) / 2); py_ = int(M + top - 4)
                 for yy in range(ph):
                     Y = py_ + yy
                     if 0 <= Y < H:

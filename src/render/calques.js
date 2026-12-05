@@ -6,7 +6,7 @@
 export const CALQ = { marche: { cw: 32, ch: 56, cols: 5, rows: 3 }, pioche: { cw: 64, ch: 64, cols: 3, rows: 3 } };
 export const CALQ_COIFFURES = ['', 'bataille', 'longs'];
 export const CALQ_DEFAUT = { coiffure: 'bataille', cheveux: '#7a4b2a', chemise: '#c0342e', manches: '#c0342e', pantalon: '#3a5a9a', bottes: '#6a3e22', ceinture: '#8a5a32', gilet: '', giletC: '#a0602e' };
-const IMG = {}, REV = '?r=1';
+const IMG = {}, REV = '?r=2';
 const img = n => { if (typeof Image === 'undefined') return null; if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = 'assets/calques/' + n + '.webp' + REV; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; };
 export function preloadCalques() { for (const n of ['marche_corps', 'marche_bataille', 'marche_longs', 'marche_gilet', 'pioche_corps', 'pioche_bataille', 'pioche_longs']) img(n); }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -60,9 +60,9 @@ function cell(c, S, M, col, row, d, ox, oy) {
   c.drawImage(src, col * M.cw, row * M.ch, M.cw, M.ch, Math.round(ox + 6 - w / 2), Math.round(oy + 20 - h), Math.round(w), Math.round(h));
 }
 // d : 0 face, 1 dos, 2 gauche, 3 droite ; f : 0 arrêt, 1..8 marche.
-export function drawCalques(c, ox, oy, L, d, f) {
+export function drawCalques(c, ox, oy, L, d, f, t = 0, ms = 160) {   // 05/12 : pas au rythme des autres héros (une image toutes les « ms »), plus à chaque image du jeu
   const S = calqSheet(L, 'marche'); if (!S) return false;
-  cell(c, S, CALQ.marche, f ? (f - 1) % 4 : 4, d === 0 ? 0 : d === 1 ? 1 : 2, d, ox, oy); return true;
+  cell(c, S, CALQ.marche, f ? Math.floor(t / ms) % 4 : 4, d === 0 ? 0 : d === 1 ? 1 : 2, d, ox, oy); return true;
 }
 export function drawCalquesTool(c, ox, oy, L, d, p) {
   const S = calqSheet(L, 'pioche'); if (!S) return false;

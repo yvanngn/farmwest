@@ -338,7 +338,7 @@ function drawSheet(c, ox, oy, L, d, f) {
 // 27/11 (soir) : l'ancien héros recoloré depuis la planche « heros » (avec sac à dos) est retiré : le héros vient de ses planches (hero_h / hero_f, modèles 2).
 export function drawChar(c, ox, oy, L, d, f, t = 0, noArm = false) {
   groundShadow(c, ox + 6, oy + 19, L.stout || L.muscle ? 9 : L.kid ? 6 : 7, 2);
-  if (L.calques && drawCalques(c, ox, oy, L, d, f)) return;   // 05/12 : essai « calques v3 » (pièces Gemini assemblées)
+  if (L.calques && drawCalques(c, ox, oy, L, d, f, t, HERO_SHEET_MS)) return;   // 05/12 : essai « calques v3 » (pièces Gemini assemblées)
   if ((L.hero || L.doll) && !L.avance && !L.calques && drawHeroPlanche(c, ox, oy, L, d, f, t)) return;   // 05/12 : en personnalisation avancée, le héros est dessiné par le code (folk.js), pièce par pièce
   if (L.planche && drawNpcPlanche(c, ox, oy, L, d, f, t)) return;   // 19/11 : habitants d'après les nouvelles planches (Luna, Manu)   // 19/11 : héros / héroïne d'après les planches fournies
   if (!L.oldDraw && drawFolk(c, ox, oy, L, d, f)) return;   // 18/11 (soir) : personnages en « pixel moderne » (src/render/folk.js)
