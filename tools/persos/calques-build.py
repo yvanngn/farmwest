@@ -30,16 +30,27 @@ def white_mask(a):   # 05/12 : fond blanc retiré par remplissage depuis les bor
         bg |= halo
     return ~bg
 def green_mask(a): return ~(((abs(a[:, :, 0] - 46) < 45) & (abs(a[:, :, 1] - 139) < 50) & (abs(a[:, :, 2] - 46) < 45)) | ((a[:, :, 1] > a[:, :, 0] + 25) & (a[:, :, 1] > a[:, :, 2] + 25)))   # (franges vertes du JPEG aussi)
-def sample(rgb, msk, w, h):   # réduit au pixel du dessin : on prend le centre de chaque gros pixel
-    ys = (np.arange(h) * K + K / 2).astype(int); xs = (np.arange(w) * K + K / 2).astype(int)
-    ys = np.clip(ys, 0, rgb.shape[0] - 1); xs = np.clip(xs, 0, rgb.shape[1] - 1)
-    out = np.zeros((h, w, 4), np.uint8); out[:, :, :3] = rgb[np.ix_(ys, xs)]; out[:, :, 3] = np.where(msk[np.ix_(ys, xs)], 255, 0); return out
+def sample(rgb, msk, w, h, k=None):   # 05/12 : réduit au pixel du dessin par blocs : un pixel est gardé s'il couvre assez son bloc (les fines mèches ne sautent plus), couleur = médiane du bloc
+    k = k or K; out = np.zeros((h, w, 4), np.uint8)
+    for y in range(h):
+        y0, y1 = int(y * k), min(rgb.shape[0], int((y + 1) * k))
+        for x in range(w):
+            x0, x1 = int(x * k), min(rgb.shape[1], int((x + 1) * k))
+            if y1 <= y0 or x1 <= x0: continue
+            m = msk[y0:y1, x0:x1]
+            if m.mean() >= .3: out[y, x, :3] = np.median(rgb[y0:y1, x0:x1][m], axis=0); out[y, x, 3] = 255
+    return out
 
 def build(body_file, nr, nc, CW, CH, layers, name):
     B = load(body_file); bm = white_mask(B); bc = cells(bm, nr, nc)
     sheet = {k: Image.new('RGBA', (nc * CW, nr * CH), (0, 0, 0, 0)) for k in ['corps'] + [l[0] for l in layers]}
     LC = {l[0]: (load(l[1]), None) for l in layers}
     for k in LC: a = LC[k][0]; m = green_mask(a); LC[k] = (a, m, cells(m, 3, 5, 8))
+    def hauteur(x0, y0, x1, y1):   # hauteur du personnage (haut de la tête → bas des bottes), par case
+        m = bm[y0:y1 + 1, x0:x1 + 1]; ys = np.where(m.any(1))[0]; return ys[-1] - ys[0]
+    HT = [[hauteur(*bc[r][c]) for c in range(nc)] for r in range(nr)]
+    ref = float(np.median(HT[0])); ROWK = [float(np.median(HT[r])) / ref for r in range(nr)] if nc == 5 else [1.0] * nr   # (geste : l'outil levé fausse la hauteur)
+    print(name, 'échelle par rangée', [round(v, 3) for v in ROWK])
     for r in range(nr):
         for c in range(nc):
             x0, y0, x1, y1 = bc[r][c]; M = 60
@@ -54,9 +65,10 @@ def build(body_file, nr, nc, CW, CH, layers, name):
             wb = (sub.min(2) > 200) & (sub.max(2) - sub.min(2) < 45); wb[: hb] = False; msk[M:M + sub.shape[0], M:M + sub.shape[1]] &= ~wb   # blanc restant sous la tête (entre les jambes) : fond
             shirt = (sub[:, :, 0] > 160) & (sub[:, :, 1] < 90) & (sub[:, :, 2] < 90) & sm
             sy = np.where(shirt.any(1))[0]; sx = np.where(shirt.any(0))[0]
-            w, h = int(round(W / K)), int(round(H / K))
-            ox = int(round(c * CW + CW / 2 - (M + (x1 - x0) / 2) / K)); oy = int(r * CH + CH - h)
-            sheet['corps'].alpha_composite(Image.fromarray(sample(rgb, msk, w, h)), (ox, oy))
+            kc = K * ROWK[r]   # 05/12 : profil (et dos) ramenés à l'échelle de la face (médiane de la rangée)
+            w, h = int(round(W / kc)), int(round(H / kc))
+            ox = int(round(c * CW + CW / 2 - (M + (x1 - x0) / 2) / kc)); oy = int(r * CH + CH - h)
+            sheet['corps'].alpha_composite(Image.fromarray(sample(rgb, msk, w, h, kc)), (ox, oy))
             for (k, f, kind) in layers:
                 A, Am, Ac = LC[k]
                 rr = min(r, 2) if nr == 3 else r; cc = min(c, 4)
@@ -86,7 +98,7 @@ def build(body_file, nr, nc, CW, CH, layers, name):
                         for xx in range(pw):
                             X = px_ + xx
                             if 0 <= X < W and pmm[yy, xx]: lrgb[Y, X] = prgb[yy, xx]; lm[Y, X] = True
-                sheet[k].alpha_composite(Image.fromarray(sample(lrgb, lm, w, h)), (ox, oy))
+                sheet[k].alpha_composite(Image.fromarray(sample(lrgb, lm, w, h, kc)), (ox, oy))
     meta = {'cw': CW, 'ch': CH, 'cols': nc, 'rows': nr}
     for k, im in sheet.items(): im.save(O + name + '_' + k + '.webp', 'WEBP', lossless=True)
     return meta

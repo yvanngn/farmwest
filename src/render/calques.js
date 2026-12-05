@@ -6,7 +6,7 @@
 export const CALQ = { marche: { cw: 32, ch: 56, cols: 5, rows: 3 }, pioche: { cw: 64, ch: 64, cols: 3, rows: 3 } };
 export const CALQ_COIFFURES = ['', 'bataille', 'longs'];
 export const CALQ_DEFAUT = { coiffure: 'bataille', cheveux: '#7a4b2a', chemise: '#c0342e', manches: '#c0342e', pantalon: '#3a5a9a', bottes: '#6a3e22', ceinture: '#8a5a32', gilet: '', giletC: '#a0602e' };
-const IMG = {}, REV = '?r=2';
+const IMG = {}, REV = '?r=3';
 const img = n => { if (typeof Image === 'undefined') return null; if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = 'assets/calques/' + n + '.webp' + REV; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; };
 export function preloadCalques() { for (const n of ['marche_corps', 'marche_bataille', 'marche_longs', 'marche_gilet', 'pioche_corps', 'pioche_bataille', 'pioche_longs']) img(n); }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
