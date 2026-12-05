@@ -238,10 +238,10 @@ test('mode test : outils, caverne, vitesse ; plage ouverte, pas de canne sinon',
 
 test('Farmwest lot 2 : rond-point, ranch du Maire et port reliés', () => {
   const { g, S } = start({ minute: 600 });
-  act(g, 16, 53); act(g, 12, 17); assert.equal(S.scene, 'place');
-  assert.ok(isSolid(S, 12, 8), 'la fontaine au centre');
+  act(g, 16, 53); assert.equal(S.scene, 'rondpoint'); assert.ok(isSolid(S, 12, 8), 'la fontaine au centre');
+  act(g, 12, 17); assert.equal(S.scene, 'place');   // 05/12 : la place et le rond-point ont échangé
   assert.equal(act(g, 0, 8), 'door'); assert.equal(S.scene, 'route_ville');
-  S.scene = 'rondpoint'; assert.ok(!SCENES.rondpoint.doors.some(d => d.to === 'ranch'), '20/11 : plus de ranch à l’est du rond-point');
+  S.scene = 'place'; assert.ok(!SCENES.rondpoint.doors.some(d => d.to === 'ranch'), '20/11 : plus de ranch à l’est du rond-point');
   assert.equal(act(g, 12, 17), 'door'); assert.equal(S.scene, 'quartier');
   assert.equal(act(g, 20, 30), 'door'); assert.equal(S.scene, 'ranch', '20/11 : le ranch au sud de la zone résidentielle');
   assert.ok(isSolid(S, 5, 18), 'la clôture de l’enclos');

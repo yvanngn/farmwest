@@ -203,7 +203,7 @@ test('lot 2e : centre-ville entouré par la rivière, route de l’est montagne 
   assert.equal(T[SC.TOWN_STREET[0]][1], '=', 'pont vers la gare'); assert.equal(T[SC.TOWN_STREET[0]][T[0].length - 2], '=', 'pont vers le rond-point');
   const link = (a, b) => SCENES[a].doors.filter(d => d.to === b);
   assert.ok(!link('montagne', 'port').length && !link('port', 'montagne').length, '20/11 : le port ne s’atteint que par la cabane du pêcheur');
-  for (const [a, b] of [['plage', 'port'], ['port', 'plage'], ['place', 'route'], ['route', 'montagne'], ['montagne', 'route'], ['quartier', 'ranch'], ['ranch', 'musee'], ['musee', 'parc']]) {
+  for (const [a, b] of [['plage', 'port'], ['port', 'plage'], ['rondpoint', 'route'], ['route', 'montagne'], ['montagne', 'route'], ['quartier', 'ranch'], ['ranch', 'musee'], ['musee', 'parc']]) {
     const ds = link(a, b); assert.ok(ds.length >= 1, `${a} → ${b}`);
     for (const d of ds) { assert.equal(LAYOUTS[a][d.y][d.x], 'D'); const t = LAYOUTS[b][Math.floor(d.spawn.y)][Math.floor(d.spawn.x)]; assert.ok(!SOLID_TILES.includes(t), `arrivée praticable dans ${b} (${t})`); }
   }

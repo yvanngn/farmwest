@@ -1175,5 +1175,5 @@ export function swapZones(a, b) {
 }
 swapZones('place', 'rondpoint');
 // le rond-point : sortie est (vers la route) ouverte dans le sable
-LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => y >= 7 && y <= 10 ? r.slice(0, 18) + '.'.repeat(7) + r.slice(25) : r);
+LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => y >= 7 && y <= 10 ? r.slice(0, 18) + '.'.repeat(7) + r.slice(25) : y >= 4 && y <= 13 ? r.slice(0, 21) + r.slice(21, 25).replace(/T/g, 's') + r.slice(25) : r);   // (plus d'arbre près de la nouvelle sortie)
 LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => r.split('').map((c, x) => c === 'F' && !(x >= 12 && x <= 13 && y >= 8 && y <= 9) ? '.' : c).join(''));   // 05/12 : fontaine plus petite

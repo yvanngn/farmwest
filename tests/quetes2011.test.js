@@ -16,8 +16,8 @@ test('20/11 : Suzie, à l’étal, apprend à vendre et donne un bois', () => {
   assert.equal(etalTick(g), 'scene'); assert.ok(g.cutscene, 'le héros est bloqué');
   const opened = []; g.bus.on('open', w => opened.push(w)); const steps = new Set();
   for (let i = 0; i < 2000 && g.etalScene; i++) { steps.add(etalSceneTick(g, .05)); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } }
-  assert.deepEqual([...steps].filter(Boolean), ['pose', 'client', 'apres', 'voit', 'depart'], 'pose, vente à Hailey, commentaire, elle nous voit, Hailey s’en va');
-  assert.ok(said.some(d => d.name === 'Hailey'), 'Hailey achète un pot');
+  assert.deepEqual([...steps].filter(Boolean), ['pose', 'voit', 'depart'], '05/12 : Hailey seule : elle pose, nous voit, s’en va au sud');
+  assert.ok(said.some(d => d.name === 'Hailey'), 'Hailey explique');
   assert.equal(S.inv.wood, 1); assert.ok(!g.cutscene); assert.deepEqual(opened, ['stand'], 'l’étal s’ouvre');
   const all = said.flatMap(d => d.lines).join(' ');
   assert.match(all, /moins c'est cher/i); assert.match(all, /tout finit par se vendre/i); assert.match(all, /la nuit, Franck, le coursier/);
@@ -66,8 +66,7 @@ test('26/11 : après la présentation de l’étal (à 6 h 30), Suzie et Hailey 
   const E = await import('../src/systems/etal.js');
   const { g, S } = makeGame({ state: { scene: 'place', minute: 390, quests: {} } }), said = []; g.bus.on('say', m => said.push(m));
   E.startEtalScene(g); E.endEtalScene(g, false);
-  assert.ok(E.suzieAtStand(S), 'Suzie reste à son étal, même avant 7 h, le jour de la présentation');
-  S.day++; assert.equal(E.suzieAtStand(S), false, 'les autres jours : de 7 h à 19 h'); S.day--;
+  assert.equal(E.suzieAtStand(S), false, '05/12 : une fois l’étal présenté, Hailey n’y reste plus (même le jour même)');
   S.stand = { ...(S.stand || {}), log: [{ id: 'wood' }] }; const n = said.length;
   assert.equal(E.etalTick(g), 'fin'); assert.equal(said.length, n, 'pas de bulle');
 });

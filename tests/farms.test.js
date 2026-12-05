@@ -12,7 +12,7 @@ test('19/11 : nouvelle disposition des fermes (principale au nord de la place, 3
   assert.equal(act(g, 0, 27), 'door'); assert.equal(S.scene, 'farm:2');
   assert.equal(act(g, 15, 0), 'door'); assert.equal(S.scene, 'farm:3');
   S.scene = 'farm:2'; assert.equal(act(g, 16, 53), 'door'); assert.equal(S.scene, 'farm:1');
-  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'place');
+  assert.equal(act(g, 71, 27), 'door'); assert.equal(S.scene, 'rondpoint');
   assert.equal(act(g, 0, 8), 'door'); assert.equal(S.scene, 'farm:1');
   S.scene = 'farm:1'; act(g, 0, 27); assert.equal(S.scene, 'farm:1', 'pas de sortie à l’ouest');
   setFarmLot(1); S.farmLot = 1; S.scene = 'farm'; assert.equal(isSolid(S, 0, 18), true, 'ferme du Sud-Ouest : falaise à l’ouest');
