@@ -215,6 +215,9 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
     for (const k of [1, 9]) { R(dx + k, uy + 25, 6, 1, '#d9a870'); R(dx + k + 1, uy + 28, 4, 1, '#7a4f2e'); R(dx + k + 1, uy + 31, 4, 1, '#7a4f2e'); R(dx + k, uy + 36, 6, 1, '#5b3a22'); }
   } });
   // restaurant (x13-17, y26-28) : façade crème, auvent rayé rouge et blanc, menu sur ardoise, tonneau de fleurs
+  shop(TOWN_B.Q.x, TOWN_B.Q.y, 5, '#b04a3a', '#d8c8a0', 'ÉCOLE', (ux, uy, uw) => {   // 06/12 (niveau 9) : l'école de Mme Mytooth
+    R(ux + uw / 2 - 2, uy - 6, 4, 6, '#5b3a22'); R(ux + uw / 2 - 4, uy - 10, 8, 5, '#e8c84a');   // petite cloche
+  });
   shop(TOWN_B.Y.x, TOWN_B.Y.y, 5, '#a8432f', '#c85a3a', 'RESTAURANT', (ux, uy, uw) => {
     for (let k = 0; k < uw; k += 8) R(ux + k, uy + 4, 4, 5, '#f4ead2');   // auvent rayé
     R(ux + uw + 2, uy + 30, 10, 13, '#3a3a3a'); R(ux + uw + 3, uy + 31, 8, 11, '#2a2a2a'); for (let k = 0; k < 3; k++) R(ux + uw + 4, uy + 33 + k * 3, 6, 1, '#f4ead2');   // ardoise du menu
@@ -249,7 +252,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
 }
 
 // Quartier résidentiel (au sud de la ferme) : herbe, rue pavée, maisons de Luna et de Franck, arbres, bancs.
-export function buildQuartier(season) {
+export function buildQuartier(season, lony = false) {   // 06/12 : lony = maison de Lony bâtie (niveau 9)
   const L = LAYOUTS.quartier, H = L.length, W = L[0].length;
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d'), r = rng(57 + season);
@@ -341,6 +344,8 @@ export function buildQuartier(season) {
   westernHome('luna', { wall: '#b89a78', trim: '#6a4a7a', roof: '#7a5a9a', flowers: true, door: '#6a4a7a' });
   westernHome('franck', { wall: '#8a7a68', trim: '#5a4a3a', roof: '#5a5a5e', weathered: true, rocker: true, barrel: false });
   westernHome('myst', { wall: '#4a4450', trim: '#2a2630', roof: '#2e2a34', weathered: true, door: '#2a2028', barrel: false });
+  westernHome('lilly', { wall: '#e0d0b0', trim: '#6a4a7a', roof: '#7a5a8a', flowers: true, rocker: false });   // 06/12 (niveau 9) : Mme Mytooth
+  if (lony) westernHome('lony', { wall: '#c8a878', trim: '#5a6a4a', roof: '#6a7a4a', rocker: false });   // 06/12 : la maison bâtie pour Lony
   westernHome('hailey', { wall: '#d8b8b0', trim: '#4a8a84', roof: '#5aa8a0', flowers: true, rocker: false });
   westernHome('remy', { wall: '#a8b8c4', trim: '#8a3a2a', roof: '#a8432f', chimney: true, falseFront: true, lit: true, extra: (x0, y0, w, top, bot) => { R(x0 + 18, bot - 10, 10, 6, '#7a4f2e'); R(x0 + 19, bot - 13, 2, 3, '#5aa040'); R(x0 + 23, bot - 14, 2, 4, '#5aa040'); R(x0 + 26, bot - 12, 2, 2, '#e0402a'); } });
   westernHome('ed', { wall: '#a8784a', trim: '#5a3a22', roof: '#5e6470', storeys: 2, chimney: true, door: '#6a4a7a', extra: (x0, y0, w, top, bot) => { R(x0 + 2 * T + 2, bot + 2, 4, 6, '#e05a9a'); } });   // vélo de Jade

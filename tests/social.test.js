@@ -191,7 +191,8 @@ test('16/11 : le bar d’Ed au centre-ville et la maison à étages de sa famill
   const { g, S } = makeGame({ state: { minute: 900, scene: 'town' } });
   reg(g, ED); reg(g, SUZIE); reg(g, JADE);
   placeNPC(g.npcs.ed, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.ed.scene, 'bar', 'Ed travaille au bar l’après-midi');
-  placeNPC(g.npcs.jade, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.jade.scene, 'ed_etage');
+  placeNPC(g.npcs.jade, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.jade.scene, 'ecole', '06/12 : à 15 h, Jade est à l’école');
+  S.minute = 1200; placeNPC(g.npcs.jade, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.jade.scene, 'ed_etage', 'le soir, chez elle');
   assert.equal(act(g, SC.TOWN_B.R.x + 2, SC.TOWN_B.R.y + 2), 'door'); assert.equal(S.scene, 'bar');
   S.scene = 'quartier'; assert.equal(act(g, 34, 14), 'door'); assert.equal(S.scene, 'ed');
   assert.equal(act(g, 7, 2), 'door'); assert.equal(S.scene, 'ed_etage', 'l’escalier mène à l’étage');

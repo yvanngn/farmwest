@@ -28,6 +28,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 
 ## Quêtes secondaires
 - [ ] **Red Rhum, le nouveau venu** : Un jeune homme attend sur ta ferme : aller lui parler · Red Rhum s’est installé dans la zone résidentielle… et il t’en veut · Des rumeurs courent sur toi au village · Le train est saboté : il reste à quai · Red Rhum est désormais ton rival… méfie-toi de lui
+- [ ] **L’enfant mystérieux** : Parler au nouvel enfant de l’école, qui a un petit lapin · Demander aux habitants qui il est (3 habitants) · L’attendre à 16 h devant l’école et le suivre · Entrer dans le gros buisson de la clairière · Bâtir sa maison dans la zone résidentielle : 5 étapes de 100 bois et 100 pierres, au marteau
 - [ ] **Le fantôme du cimetière** : Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier) · Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes · Parler au fantôme avec le Ghostbuster · Interroger les habitants : qui sait où repose son corps ? · Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) · Rapporter le squelette au fantôme · Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
 - [ ] **Mon premier poisson** : Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt
 - [ ] **La collection de Rouky** : Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens)

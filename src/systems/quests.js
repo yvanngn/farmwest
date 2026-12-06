@@ -21,6 +21,17 @@ export const QUESTS = {
       { id: 'rival', t: 'Red Rhum est désormais ton rival… méfie-toi de lui', done: S => !!S.quests?.redrhum?.sabotage }   // 04/12 (l'utilisateur) : pas de réconciliation pour l'instant
     ]
   },
+  // 06/12 (niveau 9, demande de l'utilisateur) : l'enfant mystérieux (src/systems/ecole.js)
+  lony: {
+    n: 'L’enfant mystérieux', i: '🐰', unlock: S => !!S.quests?.lony?.parle,
+    steps: [
+      { id: 'parle', t: 'Parler au nouvel enfant de l’école, qui a un petit lapin', done: S => !!S.quests?.lony?.parle },
+      { id: 'enquete', t: 'Demander aux habitants qui il est (3 habitants)', done: S => (S.quests?.lony?.asked || []).length >= 3 },
+      { id: 'suivre', t: 'L’attendre à 16 h devant l’école et le suivre', done: S => !!S.quests?.lony?.suivi },
+      { id: 'buisson', t: 'Entrer dans le gros buisson de la clairière', done: S => !!S.quests?.lony?.entre },
+      { id: 'maison', t: 'Bâtir sa maison dans la zone résidentielle : 5 étapes de 100 bois et 100 pierres, au marteau', done: S => (S.quests?.lony?.etapes || 0) >= 5 }
+    ]
+  },
   // 04/12 (demande de l'utilisateur) : la quête du fantôme refaite (src/systems/fantome.js) : quête secondaire, lancée en voyant
   // le fantôme au cimetière (au nord de la ferme, par le sentier).
   ghost: {

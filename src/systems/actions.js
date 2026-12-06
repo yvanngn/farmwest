@@ -1,5 +1,6 @@
 import { BAT_FERMES } from '../data/batiments.js';
-import { fantomeAct } from './fantome.js';   // 04/12
+import { fantomeAct } from './fantome.js';
+import { ecoleAct } from './ecole.js';   // 04/12
 import { creuserTrou } from './fetes.js';
 const BAT_BY_SHOP = { bank: 'B', post: 'N', prison: 'K' };
 import { mairieOpen } from './mairie.js';
@@ -150,7 +151,7 @@ export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
 function actHere(g, tx, ty) {
   if (g.S.toPlace && (g.S.scene || 'farm') === 'farm' && !g.inView) return placeBuilding(g, tx, ty, (x, y) => freeToBuild(g.S, x, y)) ? 'placed' : 'blocked';   // 27/11 (lot 7) : mode placement
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
-  { const f = fantomeAct(g, tx, ty) || creuserTrou(g, tx, ty); if (f) return f; }   // (+ trous de la fête des fleurs)   // 04/12 : quête du fantôme (panneau du sentier, fantôme, abri de Rouky, mausolée)
+  { const f = fantomeAct(g, tx, ty) || ecoleAct(g, tx, ty) || creuserTrou(g, tx, ty); if (f) return f; }   // 06/12 : école, buisson et maison de Lony (niveau 9)   // (+ trous de la fête des fleurs)   // 04/12 : quête du fantôme (panneau du sentier, fantôme, abri de Rouky, mausolée)
   { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty) || coopDeposit(g, tx, ty); if (m) return m; }   // 25/11 : chantier du poulailler   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
   if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)

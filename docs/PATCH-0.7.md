@@ -102,18 +102,18 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 - [x] Ranch : la **grande maison du Maire** (plus grande, à étage, le spa en haut), enseigne « RANCH » ; la mairie est au centre du centre-ville.
 - [x] **Rivière de l'est** : de l'ouest de la caverne (montagne) à la mer, à l'ouest du musée et du zoo ; ponts sur la route de la montagne et sur la route ranch → musée ; **pont coupé** vers le zoo. On y pêche les poissons de rivière. Carte de la région v5 (avec la rivière) intégrée.
 
-## 0.7.2 bis — Niveaux 8 et 9 (décidé le 06/12, pas commencé)
+## 0.7.2 bis — Niveaux 8 et 9 (décidé le 06/12) ✅ (v0.6.85)
 ### Niveau 8 : récompenses du musée (vitrine de 4 pièces complète)
-- [ ] À chaque vitrine complète : **toujours un décor pour la ferme** (copie de la pièce) + **un succès** 🏆.
-- [ ] En plus : soit de l'**argent** (au début), soit une **pochette surprise**.
+- [x] À chaque vitrine complète : **toujours un décor pour la ferme** (copie de la pièce) + **un succès** 🏆.
+- [x] En plus : soit de l'**argent** (au début), soit une **pochette surprise**.
 - ✅ 06/12 : **100 $** ou une pochette surprise (les mêmes que les autres du jeu), **au hasard**.
 ### Niveau 9 : l'école et l'enfant mystérieux
-- [ ] **Centre-ville** : une **école** (ouverte de 10 h à 16 h) et une **maîtresse** ; sa **maison** dans la zone résidentielle (agrandir la zone s'il manque de place). Jade est la seule élève.
-- [ ] **Clairière** : un gros **buisson**, simple décor dès le début du jeu.
-- [ ] **Niveau 9** : du jour au lendemain, un **nouvel enfant** est à l'école, avec un **petit lapin**. Lui parler lance la quête : trouver d'où il vient et pourquoi il est là.
-- [ ] Nouvelles conversations : les villageois ne savent pas qui il est, d'où il vient, ni où il dort.
-- [ ] L'attendre à 16 h et le suivre : il va dans la clairière et dort dans le buisson. Une fois la quête lancée, on peut **entrer dans le buisson** : petit lit, petite salle d'eau, petite cuisine.
-- [ ] On l'**aide à construire sa maison** ; au fil des étapes, il raconte qu'il devait venir avec ses parents, capturés par des bandits, et qu'il s'est retrouvé ici du jour au lendemain.
+- [x] **Centre-ville** : une **école** (ouverte de 10 h à 16 h) et une **maîtresse** ; sa **maison** dans la zone résidentielle (agrandir la zone s'il manque de place). Jade est la seule élève.
+- [x] **Clairière** : un gros **buisson**, simple décor dès le début du jeu.
+- [x] **Niveau 9** : du jour au lendemain, un **nouvel enfant** est à l'école, avec un **petit lapin**. Lui parler lance la quête : trouver d'où il vient et pourquoi il est là.
+- [x] Nouvelles conversations : les villageois ne savent pas qui il est, d'où il vient, ni où il dort.
+- [x] L'attendre à 16 h et le suivre : il va dans la clairière et dort dans le buisson. Une fois la quête lancée, on peut **entrer dans le buisson** : petit lit, petite salle d'eau, petite cuisine.
+- [x] On l'**aide à construire sa maison** ; au fil des étapes, il raconte qu'il devait venir avec ses parents, capturés par des bandits, et qu'il s'est retrouvé ici du jour au lendemain.
 - [ ] La suite de la quête : niveaux suivants.
 - ✅ 06/12 : la maîtresse **Mme Lilly Mytooth**, l'enfant **Lony**, le lapin **Mister Bunny**.
 - ✅ Maison de Lony : sur un **terrain vide réservé de la zone résidentielle** (réarranger les maisons ou agrandir la zone si besoin), en **5 étapes** de **100 bois + 100 pierres** ; à chaque étape, Lony raconte un bout de sa vie.

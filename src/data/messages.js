@@ -233,10 +233,18 @@ export const MSG = {
     chienSeraitRavi: '🦴 Un os ! Un chien serait ravi…',
     unePepiteVend: '✨ Une pépite d’or ! Ça se vend 100 $.',
   },
+  ecole: {   // 06/12 (niveau 9)
+    fermee: '🏫 L’école est fermée. Elle ouvre de 10 h à 16 h.',
+    terrain: '🪧 Un terrain libre, réservé pour une future maison.',
+    fautMarteau: '🔨 Il faut un marteau pour construire.',
+    manque: '🏗️ Étape {n} / {total} : il faut {wood} bois et {stone} pierres.',
+    etape: '🏗️ La maison de Lony avance : étape {n} / {total}.',
+    queteLancee: '🐰 Nouvelle quête : d’où vient Lony ?'
+  },
   museum: {
     objetVoleMusee: '🏛️ {id} {id2} ! Un objet volé au musée.',
     vitrineRecompense: '🏛️ Vitrine « {n} » complète ! Le musée t’offre sa copie {i} pour ta ferme, et {cadeau}.',
-    cadeauArgent: '100 $',
+    cadeauArgent: 'une prime de 100 $',
     cadeauPochette: 'une pochette surprise 🎁',
     decoPose: '{i} Décor posé. Les mains vides, touche-le pour le reprendre.',
     decoPasIci: 'Pas ici : pose le décor sur une case libre de la ferme.',

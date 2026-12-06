@@ -193,6 +193,43 @@ export const LAYOUTS = {
     '#...........#',   // 24/11 : la case devant la porte était un mur (on restait coincé dans la clinique)
     '######D######'
   ],
+  // 06/12 (niveau 9) : l'école (pupitres T, tableau C, plante P), la maison de Mme Mytooth, le buisson de Lony (petit lit m,
+  // petite cuisine K, petite salle d'eau U, tapis R) et la maison bâtie pour Lony
+  ecole: [
+    '############',
+    '#WWWWWWWWWW#',
+    '#...CCCC...#',
+    '#..........#',
+    '#..TT..TT..#',
+    '#P........P#',
+    '#####D######'
+  ],
+  lilly: [
+    '#########',
+    '#WWWWWWW#',
+    '#B....PK#',
+    '#B......#',
+    '#..TT..C#',
+    '#.......#',
+    '####D####'
+  ],
+  buisson: [
+    '#######',
+    '#WWWWW#',
+    '#m..KK#',
+    '#....U#',
+    '#.R...#',
+    '###D###'
+  ],
+  lony: [
+    '#########',
+    '#WWWWWWW#',
+    '#m....KK#',
+    '#......U#',
+    '#..TT...#',
+    '#P......#',
+    '####D####'
+  ],
   hailey: [
     '#########',
     '#WWWWWWW#',
@@ -271,7 +308,8 @@ export const TOWN_B = {
   E: { x: 62, y: 22, w: 5, h: 3 }, K: { x: 72, y: 28, w: 5, h: 3 },
   // les autres, au sud (excentrés)
   R: { x: 11, y: 42, w: 5, h: 3 }, Y: { x: 21, y: 44, w: 5, h: 3 }, I: { x: 52, y: 42, w: 5, h: 3 },
-  B: { x: 61, y: 44, w: 5, h: 3 }, P: { x: 70, y: 42, w: 4, h: 3 }
+  B: { x: 61, y: 44, w: 5, h: 3 }, P: { x: 70, y: 42, w: 4, h: 3 },
+  Q: { x: 29, y: 42, w: 5, h: 3 }   // 06/12 (niveau 9) : l'école de Mme Lilly Mytooth
 };
 export const TOWN_BENCHES = [[36, 16], [47, 16], [32, 24], [51, 24], [36, 32], [47, 32]];   // sur la promenade (bancs « b »)
 export const TOWN_LAMPS = [[11, 8], [26, 8], [54, 8], [62, 8], [33, 15], [50, 15], [33, 33], [50, 33], [12, 36], [70, 36], [18, 50], [60, 50]];
@@ -293,7 +331,7 @@ function buildTown() {
   const link = (x, y0, y1) => pave0(x, Math.min(y0, y1), x, Math.max(y0, y1));
   link(8, 26, 37); link(18, 32, 37); link(64, 26, 37); link(74, 32, 37);   // artisanat et shérif → rue du bas
   link(8, 14, 21); link(64, 14, 21);   // et → grande rue
-  link(13, 46, 49); link(23, 48, 49); link(54, 46, 49); link(63, 48, 49); link(72, 46, 49);   // le sud → rue du sud
+  link(13, 46, 49); link(23, 48, 49); link(31, 46, 49); link(54, 46, 49); link(63, 48, 49); link(72, 46, 49);   // le sud → rue du sud
   link(5, 40, 49); link(77, 40, 49);   // la rue du sud rejoint la rue du bas aux deux bouts
   for (const [k, b] of Object.entries(TOWN_B)) put(k, b.x, b.y, b.w, b.h);
   put('D', TOWN_AVENUE[0], H - 1); put('D', TOWN_AVENUE[0] + 1, H - 1);
@@ -398,6 +436,8 @@ export const QUARTIER = {
   myst: { x: 3, y: 23, w: 6, door: 5, porch: true },   // 3 rangées + un porche (rangée 4)
   ed: { x: 32, y: 12, w: 5, door: 34 },   // 16/11 : maison à étages d'Ed, Suzie et Jade (ancien terrain libre)
   remy: { x: 18, y: 22, w: 5, door: 20 },   // 17/11 : maison de Remy Gusto, le cuistot
+  lilly: { x: 13, y: 3, w: 5, door: 15 },   // 06/12 (niveau 9) : la maison de la maîtresse
+  lony: { x: 2, y: 12, w: 5, door: 4 },   // 06/12 : terrain réservé à la maison de Lony (bâtie en 5 étapes), à gauche de Franck
   lot: { x: 32, y: 12 }
 };
 // Lot 8 : une boîte aux lettres devant chaque maison d'habitant (à droite du perron) ; on lit le nom en l'examinant.
@@ -418,7 +458,9 @@ LAYOUTS.quartier = (() => {
   m[QUARTIER.luna.y + 4][QUARTIER.luna.door] = '.'; m[QUARTIER.clinique.y + 4][QUARTIER.clinique.door] = '.';
   m[QUARTIER.franck.y + 4][QUARTIER.franck.door] = '.'; m[QUARTIER.hailey.y + 4][QUARTIER.hailey.door] = '.';
   m[QUARTIER.ed.y + 4][QUARTIER.ed.door] = '.';   // allée d'Ed jusqu'à la 2e rue
-  for (let y = QUARTIER.remy.y + 3; y <= 28; y++) m[y][QUARTIER.remy.door] = '.'; for (let x = 15; x <= QUARTIER.remy.door; x++) m[28][x] = '.';   // allée de Remy jusqu'au chemin
+  for (let y = QUARTIER.remy.y + 3; y <= 28; y++) m[y][QUARTIER.remy.door] = '.'; for (let x = 15; x <= QUARTIER.remy.door; x++) m[28][x] = '.';
+  { const L = Q.lilly; for (let y = L.y; y < L.y + 3; y++) for (let x = L.x; x < L.x + L.w; x++) m[y][x] = 'X'; for (let y = L.y + 3; y < 8; y++) m[y][L.door] = '.'; }   // 06/12 : maison de Mme Mytooth, allée jusqu'à la rue
+  { const L = Q.lony; for (let y = L.y; y < L.y + 3; y++) for (let x = L.x; x < L.x + L.w; x++) if (m[y][x] === 'T') m[y][x] = 'g'; for (let y = L.y + 3; y < 17; y++) m[y][L.door] = '.'; }   // 06/12 : terrain de Lony (vide au début), son allée jusqu'à la 2e rue
   for (let y = QUARTIER.ed.y - 3; y < QUARTIER.ed.y; y++) for (let x = QUARTIER.ed.x; x < QUARTIER.ed.x + QUARTIER.ed.w; x++) if (m[y][x] === 'T') m[y][x] = 'g';   // rien devant le toit à étages
   // chemin de Myst : de sa porte (en bas), il longe le bas puis remonte jusqu'à la 2e rue
   const my = Q.myst; for (let x = my.door; x <= 14; x++) m[my.y + 4][x] = '.'; for (let y = 19; y <= my.y + 4; y++) m[y][14] = '.';   // 20/11 : juste sous sa porte, bien visible
@@ -832,6 +874,10 @@ export const SCENES = {
     { x: 43, y: 21, to: 'port', spawn: { x: 1.6, y: 7 } }, { x: 43, y: 22, to: 'port', spawn: { x: 1.6, y: 7 } },
     { x: 15, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // (fermée plus bas : la fête foraine est à l'est du ranch)
     { x: 6, y: 5, to: 'ranch_maison', spawn: { x: 11.5, y: 12.4 } }, { x: 7, y: 5, to: 'ranch_maison', spawn: { x: 11.5, y: 12.4 } }] },
+  ecole: { W: 12, H: 7, doors: [{ x: 5, y: 6, to: 'town', spawn: { x: 31.5, y: 45.8 } }] },   // 06/12 (niveau 9)
+  lilly: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 15.5, y: 6.8 } }] },
+  buisson: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'clairiere', spawn: { x: 15.5, y: 7.8 } }] },
+  lony: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 4.5, y: 15.8 } }] },
   remy: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 20.5, y: 25.8 } }] },
   resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: TOWN_B.Y.x + 2.5, y: TOWN_B.Y.y + TOWN_B.Y.h + .8 } }] },
   rouky: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'plage', spawn: { x: 12.5, y: 5.6 } }] },   // lot 12
@@ -846,7 +892,7 @@ export const SCENES = {
   plage: { W: PLAGE_W, H: PLAGE_H, outdoor: true, doors: [{ x: 19, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } }, { x: 20, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } },
     { x: PLAGE_W - 1, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: PLAGE_W - 1, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
     { x: 12, y: 4, to: 'rouky', spawn: { x: 4.5, y: 5.4 } }] },   // lot 12 : la cabane de Rouky
-  town: { W: TOWN_W, H: TOWN_H, outdoor: true, doors: [{ x: TOWN_AVENUE[0], y: TOWN_H - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
+  town: { W: TOWN_W, H: TOWN_H, outdoor: true, doors: [{ x: TOWN_B.Q.x + 2, y: TOWN_B.Q.y + 2, to: 'ecole', spawn: { x: 5.5, y: 5.4 } }, { x: TOWN_AVENUE[0], y: TOWN_H - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
   house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },
   maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },   // la cabane agrandie (même porte sur la ferme)
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 10.9 } }] },
@@ -859,7 +905,7 @@ export const SCENES = {
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
-  clairiere: { W: 30, H: 19, outdoor: true, doors: [...[8, 9, 10].map(y => ({ x: 0, y, to: 'lot', lot: 0, dir: 'W' })), ...[8, 9, 10].map(y => ({ x: 29, y, to: 'foret', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12 : la grande clairière
+  clairiere: { W: 30, H: 19, outdoor: true, doors: [{ x: 15, y: 6, to: 'buisson', spawn: { x: 3.5, y: 4.4 } }, ...[8, 9, 10].map(y => ({ x: 0, y, to: 'lot', lot: 0, dir: 'W' })), ...[8, 9, 10].map(y => ({ x: 29, y, to: 'foret', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12 : la grande clairière
   sentier: { W: 24, H: 18, outdoor: true, doors: [...[11, 12, 13].map(x => ({ x, y: 17, to: 'lot', lot: 0, dir: 'S' })), ...[11, 12, 13].map(x => ({ x, y: 0, to: 'carriere_haut', spawn: { x: HAUT_DOOR_X + .5, y: HAUT_H - 2.6 } })), ...[7, 8, 9].map(y => ({ x: 23, y, to: 'cimetiere', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12
   cimetiere: { W: 30, H: 19, outdoor: true, doors: [8, 9, 10].map(y => ({ x: 0, y, to: 'sentier', spawn: { x: 22, y: 8.6 } })) },   // 04/12 : le cimetière (quête du fantôme)
   carriere_haut: { W: HAUT_W, H: HAUT_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: HAUT_DOOR_X + d, y: HAUT_H - 1, to: 'sentier', spawn: { x: 12.5, y: 1.8 } })),   // 04/12 : le sentier du nord (carrière ↑, cimetière →) entre la ferme et la carrière
@@ -880,7 +926,7 @@ export const SCENES = {
   sara: { W: 10, H: 7, doors: [4, 5].map(x => ({ x, y: 6, to: 'quartier', spawn: { x: 30.5, y: 25.8 } })) },
   luna: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 8.5, y: 6.8 } }] },
   // Quartier résidentiel, au sud de la ferme : les maisons des habitants.
-  quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 6.5, y: 7.4 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
+  quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 6.5, y: 7.4 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 15, y: 5, to: 'lilly', spawn: { x: 4.5, y: 5.4 } }, { x: 4, y: 14, to: 'lony', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
   pigsty: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 20.5, y: 10.9 } }] },
   barn: { W: 12, H: 8, doors: [{ x: 5, y: 7, to: 'farm', spawn: { x: 28.5, y: 8.9 } }] }
 };

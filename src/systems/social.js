@@ -28,6 +28,7 @@ import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from
 import { MSG, fill } from '../data/messages.js';
 import { placeFete, fetesTalk } from './fetes.js';
 import { igorGhostbuster, sujetFantome, rumeur } from './fantome.js';
+import { placeLony, lonyTalk, sujetLony, rumeurLony } from './ecole.js';   // 06/12 (niveau 9)
 import { sujetPoissons, donnerPoissons } from './rouky.js';   // 04/12   // 04/12
 import { rrPlace, rrTalk, rumeurRed } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
@@ -80,6 +81,7 @@ export function talk(g, id) {
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
     say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
+  if (id === 'lony' && lonyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 06/12 (niveau 9)
   if (id === 'redrhum' && rrTalk(g, n)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 04/12
   if (fetesTalk(g, id, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 04/12 (patch 0.7) : fêtes de l'année (Noël, Halloween, plage)
   if (id === 'chef' && manuCacheTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : au max d'amitié, le livre de la bibliothèque
@@ -105,10 +107,10 @@ export function talk(g, id) {
   if (!r.talked) { r.points += 20; r.talked = true; r.talks++; }
   if (q) { say([q.q], { choices: q.a.map(a => a.t), onChoose: i => answer(g, id, q.id, i) }); return q.q; }
   // Comme dans Witch'rok : la réplique reste en tête, puis on choisit un sujet ou « Rien. »
-  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const f = sujetFantome(g.S, id); if (f) topics.unshift(f); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); }   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
+  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const f = sujetFantome(g.S, id); if (f) topics.unshift(f); } { const l = sujetLony(g.S, id); if (l) topics.unshift(l); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); }   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
   const ask = { t: '🛠️ Une demande ?', craft: true };   // lot 9 : demande de fabrication de la semaine
   const all = [...topics, ask];
-  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.fantome) rumeur(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
+  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.fantome) rumeur(g, id, say); else if (tp.lony) rumeurLony(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
   return line;
 }
 
@@ -249,6 +251,7 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
     const w = R.prev && R.prev !== k ? walkBetween(routineSpot(n, R.prev), p, (S.minute - R.from) / WALK_MIN) : null;   // 27/11 (nuit) : il marche jusque-là
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; return; }
     n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); return; }
+  if (n.id === 'lony') { const p = placeLony(n, S); if (p) { n.scene = p.scene; n.walking = false; n.sleeping = false; return; } }   // 06/12 (niveau 9) : Lony n'est là qu'après le niveau 9
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable
     const w = n.worker, day = S.minute >= w.from && S.minute < w.to, off = !n.napping && (routineDay(S) - 1) % 7 >= 5;

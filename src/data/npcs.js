@@ -337,7 +337,7 @@ export const SUZIE = {
 export const JADE = {
   id: 'jade', name: 'Jade', de: "d'elle", color: '#8ad0a0', voice: 'voiceLuna',
   look: { planche: 'jade_v3', folk: 'jade', body: 'f', bottom: 'pant', skin: '#f3c9a6', eye: '#4a2a1c', hair: 5, hairC: '#2a2234', ribbons: '#e0405a', shirt: '#f8f6f0', puffy: true, overalls: '#3a6ab0', pants: '#3a6ab0', shorts: true, socks: true, pocket: 'heart', shoes: '#d0402e', kid: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
-  home: 'ed_etage', stay: true, inside: { x: 3.5, y: 4.6 },
+  home: 'ed_etage', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'ecole', at: { x: 4, y: 4.6 }, from: 600, to: 960 },   // 06/12 (niveau 9) : Jade va à l'école de 10 h à 16 h (la seule élève)
   traits: ['Fille d’Ed et Suzie'], taste: {},
   chat: ["T'es qui, toi ? Moi c'est Jade !", "Papa, il dit qu'un jour son saloon sera le plus grand.", "C'est moi qui ai coupé les moustaches du chat mais chut."],
   questions: []
@@ -703,4 +703,41 @@ export const MARY = {
   questions: []
 };
 Object.assign(NPCS, { gerald: GERALD, mikou: MIKOU, michou: MICHOU, ivan: IVAN, mary: MARY });
-Object.assign(NPCS, { redrhum: REDRHUM });   // 04/12 : Red Rhum (année 2)
+Object.assign(NPCS, { redrhum: REDRHUM });
+// 06/12 (niveau 9, demande de l'utilisateur) : l'école du centre-ville (10 h – 16 h), sa maîtresse Mme Lilly Mytooth (maison dans la
+// zone résidentielle) et Jade, la seule élève. Au niveau 9, du jour au lendemain, Lony arrive à l'école avec son petit lapin,
+// Mister Bunny ; personne ne sait d'où il vient (src/systems/ecole.js).
+export const LILLY = {
+  id: 'lilly', name: 'Mme Lilly Mytooth', de: "d'elle", color: '#a88ac0', voice: 'voiceLuna',
+  look: { folk: 'lilly', body: 'f', bottom: 'robe', skin: '#f2d2b8', hair: 1, hairC: '#6a4a3a', shirt: '#7a5a8a', pants: '#7a5a8a', shoes: '#3a2a22' },
+  home: 'lilly', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'ecole', at: { x: 6, y: 2.9 }, from: 600, to: 960 },
+  traits: ['La maîtresse de l’école'], taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },
+  chat: ["Bonjour ! Je suis Mme Mytooth, la maîtresse de l'école.", "L'école est ouverte de 10 h à 16 h.", "Jade est ma seule élève."],
+  questions: []
+};
+export const LONY = {
+  id: 'lony', name: 'Lony', de: "de lui", color: '#d8b060', voice: 'voiceLuna',
+  look: { folk: 'lony', body: 'h', bottom: 'pant', skin: '#f0c8a0', hair: 0, hairC: '#8a5a2a', shirt: '#d8b060', pants: '#5a6a4a', shoes: '#5a3a22', kid: true },
+  home: 'buisson', inside: { x: 1.5, y: 2.6 }, worker: { scene: 'ecole', at: { x: 8, y: 4.6 }, from: 600, to: 960 },
+  traits: ['Un enfant arrivé de nulle part, avec son petit lapin'], taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },
+  chat: ["Je m'appelle Lony. Et lui, c'est Mister Bunny.", "Mister Bunny n'aime pas trop le bruit.", "Je suis arrivé ici, c'est tout."],
+  questions: []
+};
+NPCS.lilly = LILLY; NPCS.lony = LONY;
+export const LONY_TXT = {
+  rencontre: ["Je m'appelle Lony. Et lui, c'est mon lapin, Mister Bunny.", "D'où je viens ? … Je préfère ne pas en parler."],
+  sujet: '🐰 Le nouvel enfant de l’école ?',
+  habitants: ["Le petit avec le lapin ? Je ne sais pas qui c'est.", "Aucune idée d'où il vient. Personne ne l'a vu arriver.", "Je ne sais pas où il dort. Après l'école, il part tout seul.", "Ses parents ? Je ne les ai jamais vus."],
+  lilly: ["Il est arrivé un matin, tout seul avec son lapin. Je ne sais rien de lui.", "Il part dès que l'école ferme, à 16 h."],
+  assez: "Personne ne sait rien… Et si je l'attendais à 16 h, devant l'école, pour le suivre ?",
+  suivi: "Il entre dans le gros buisson de la clairière… C'est là qu'il dort ?",
+  buisson: "Un gros buisson, bien touffu.",
+  dedans: ["Tu m'as suivi… Oui, je dors ici, avec Mister Bunny.", "Tu veux bien m'aider à construire une vraie maison ? Il y a un terrain libre dans la zone résidentielle."],
+  etapes: [
+    "Mes parents et moi, on devait venir vivre ici, tous les trois.",
+    "On était en route… et des bandits nous ont arrêtés.",
+    "Ils ont emmené papa et maman. Je ne sais pas où ils sont.",
+    "Et moi, je me suis retrouvé ici, du jour au lendemain. Je ne sais même pas comment.",
+    "Merci. Maintenant, Mister Bunny et moi, on a une vraie maison."
+  ]
+};   // 04/12 : Red Rhum (année 2)
