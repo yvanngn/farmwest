@@ -48,3 +48,4 @@ des **personnages tout prêts** (les 6 héros dessinés, tels quels par défaut)
   et posée par le jeu. Éléments de tête : 1 demande par élément (3 vues, posées sur la tête à chaque image) ; corps de base : environ
   9 demandes par silhouette ; vêtement qui change la silhouette : environ 9 demandes chacun.
 - Essai (1 demande) : `docs/PROMPT_GEMINI_COUCHES.md` (marche de face, corps chauve).
+- 06/12 soir : contrôle de 8 réglages extrêmes par personnage et corrections (chapeaux, barbe, manches d'outil, coiffures) ; carte automatique pour un nouveau personnage (tools/persos/zones-modeles.py, regles_auto).

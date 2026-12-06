@@ -6,7 +6,7 @@ import { HERO_OPTS } from '../render/folk.js';
 import { PERSO_TEXTS as PT } from '../data/persotexts.js';   // 05/12 : personnalisation avancée
 import { CALQ_DEFAUT } from '../render/calques.js';   // 05/12 : essai calques v3
 import { GRASS } from '../render/ground.js';
-import { PERSO_NUANCIER, PERSO_CHAPEAUX, PERSO_BARBES, PERSO_COIFFURES, PERSO_MODELES, normPerso } from '../render/perso.js';   // 06/12 : atelier (planches du héros + pièces)
+import { PERSO_NUANCIER, PERSO_CHAPEAUX, PERSO_BARBES, persoCoiffures, PERSO_MODELES, normPerso } from '../render/perso.js';   // 06/12 : atelier (planches du héros + pièces)
 const ATELIER_ONGLETS = ['corps', 'cheveux', 'visage', 'habits', 'chapeau'];
 
 const ROT_L = [2, 3, 1, 0], ROT_R = [3, 2, 0, 1];
@@ -40,7 +40,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
       const M = PERSO_MODELES[P.base], a = nm => M.parties.includes(nm);   // parties que ce personnage permet de recolorer
       const C = {
         corps: coul(PT.peau, 'peau') + coul(PT.yeux, 'yeux'),
-        cheveux: a('cheveux') ? choix(PT.coiffure, 'coiffure', PERSO_COIFFURES, PT.coiffuresAtelier) + coul(PT.couleurCheveux, 'cheveux') : '',
+        cheveux: a('cheveux') ? choix(PT.coiffure, 'coiffure', persoCoiffures(P.base), PT.coiffuresAtelier) + coul(PT.couleurCheveux, 'cheveux') : '',
         visage: (M.sexe === 'h' ? choix(PT.barbe, 'barbe', PERSO_BARBES, PT.barbesAtelier) + ouiNon(PT.moustache, 'moustache') + (P.barbe || P.moustache ? coul(PT.couleurBarbe, 'barbe', 'barbeC') : '') : '') + ouiNon(PT.rousseur, 'rousseur'),
         habits: (a('dessus') ? coul(PT.dessusNoms[P.base] || PT.dessus, 'dessus') : '') + (a('haut') ? coul(PT.couleurHaut, 'haut') : '') + (a('manches') ? coul(PT.manches, 'manches') : '')
           + (M.salopette ? choix(PT.bas, 'bas', ['salopette', 'pantalon'], PT.typesBas) : '') + coul(PT.couleurBas, 'bas') + coul(PT.chaussures, 'bottes')
@@ -96,7 +96,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
       if (D.pk) P[D.pk] = D.b != null ? D.b === '1' : D.v;
       if (D.pc) P.c = { ...(P.c || {}), [D.pc]: D.v };
       if (D.prand) { const M = PERSO_MODELES[normPerso(P).base], c = {}; for (const nm of M.parties) c[nm] = pick(PERSO_NUANCIER[nm]); const h = M.sexe === 'h';
-        L.perso = { base: P.base || 'h', c, coiffure: pick(PERSO_COIFFURES), chapeau: pick(PERSO_CHAPEAUX), chapeauC: pick(PERSO_NUANCIER.chapeau), bas: pick(['salopette', 'pantalon']),
+        L.perso = { base: P.base || 'h', c, coiffure: pick(persoCoiffures(normPerso(P).base)), chapeau: pick(PERSO_CHAPEAUX), chapeauC: pick(PERSO_NUANCIER.chapeau), bas: pick(['salopette', 'pantalon']),
           barbe: h ? pick(PERSO_BARBES) : '', moustache: h && Math.random() < .3, barbeC: c.cheveux || pick(PERSO_NUANCIER.barbe), rousseur: Math.random() < .25, foulard: Math.random() < .4, foulardC: pick(PERSO_NUANCIER.foulard), ceinture: Math.random() < .5, ceintureC: pick(PERSO_NUANCIER.ceinture) }; }
       buildOpts(); return; }
     if (D.cqrand) { const L = getLook(), O = HERO_OPTS; L.calq = { coiffure: pick(['', 'bataille', 'longs', 'bataille', 'longs']), cheveux: pick(O.hairC2), chemise: pick(O.cloth), manches: pick(O.cloth), pantalon: pick(O.cloth), bottes: pick(O.shoes), ceinture: pick(['#8a5a32', '#3a2a20', '#c8a040', '#2a2a2a']), gilet: '', giletC: pick(O.cloth) }; buildOpts(); return; }   // 05/12

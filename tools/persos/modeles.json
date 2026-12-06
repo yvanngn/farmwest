@@ -1,5 +1,5 @@
 {
-  "_": "06/12 (chantier atelier) : parties des modèles de héros. Groupes de couleurs : tools/persos/couleurs-modele.py (K = 14, toujours les mêmes). Bandes de hauteur dans l'image, depuis le haut des cheveux : ciel < 0 (au-dessus des cheveux : chapeau, outil levé), tete < 0.36, torse < 0.62, jambes < 0.88, pieds. Règle : [groupes, bandes ou \"*\", partie]. La première règle qui va s'applique ; sinon contour (jamais recoloré). Parties : 1 peau, 2 cheveux, 3 haut, 4 manches, 5 bas, 6 bottes, 7 ceinture, 8 yeux, 11 dessus (poncho, gilet, veste), 12 chapeau.",
+  "_": "06/12 (chantier atelier) : parties des modèles de héros. Groupes de couleurs : tools/persos/couleurs-modele.py (K = 14, toujours les mêmes). Bandes de hauteur dans l'image, depuis le haut des cheveux : ciel < 0 (au-dessus des cheveux : chapeau, outil levé), tete < 0.36, torse < 0.62, jambes < 0.88, pieds. Règle : [groupes, bandes ou \"*\", partie]. La première règle qui va s'applique ; [groupes, bandes, partie, \"force\", hauteur max] : la partie l'emporte sur le masque des cheveux, au-dessus de cette hauteur relative seulement ; sinon contour (jamais recoloré). Parties : 1 peau, 2 cheveux, 3 haut, 4 manches, 5 bas, 6 bottes, 7 ceinture, 8 yeux, 11 dessus (poncho, gilet, veste), 12 chapeau.",
   "hero_hv": [
     [[4], "tete", 8],
     [[7, 9], "torse,jambes", 4],
@@ -13,7 +13,7 @@
   "hero_hr": [
     [[2], "*", 1],
     [[7], "tete", 1],
-    [[0, 4, 12], "ciel,tete", 12, "force"],
+    [[0, 4, 12], "ciel,tete", 12, "force", 0.25],
     [[0, 4, 12], "torse", 11],
     [[1, 6, 7, 10], "torse,jambes", 3],
     [[5, 11], "jambes,pieds", 5],

@@ -121,4 +121,5 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 
 ## Atelier des personnages (06/12, avant les niveaux 8 et 9, demandé par l'utilisateur)
 - Lots 1 et 2 (mannequin) puis tournant : personnalisation totale à partir des planches du héros et de l'héroïne (marche, hache, pioche) ; moteur `src/render/perso.js`, écran 👕 Atelier refait. Détail : `docs/CHANTIER-ATELIER.md`.
+- 06/12 soir : objectif ramené aux 6 personnages tout prêts sans défaut. Planche de contrôle (`tools/persos/controle-persos.py`), chapeaux posés au front, barbe aux couleurs des cheveux avec relief, manches d'outil jamais recolorés ni coupés, coiffures selon le personnage, carte des parties automatique pour un nouveau personnage.
 - 06/12 (soir) : personnages tout prêts (les 6 héros dessinés) et cartes des parties de leurs modèles 2 ; essai Gemini de l’outil en couches préparé.

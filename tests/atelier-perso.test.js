@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { normPerso, persoKey, recolorPerso, reperes, composePixels, PERSO_BASES, PERSO_DEFAUT, PERSO_COIFFURES, PERSO_CHAPEAUX, PERSO_MODELES, MARGE } from '../src/render/perso.js';
+import { normPerso, persoKey, recolorPerso, reperes, composePixels, PERSO_BASES, PERSO_DEFAUT, PERSO_COIFFURES, PERSO_CHAPEAUX, PERSO_MODELES, MARGE, persoCoiffures, marqueManches } from '../src/render/perso.js';
 import { SHEETS } from '../src/render/sheets.gen.js';
 
 // case factice 20 × 30 : cheveux (2) lignes 2-8, visage (1) lignes 9-14 avec yeux (8), chemise (3) 15-18, salopette (5) 19-26, bottes (6) 27-28
@@ -48,8 +48,34 @@ test('planche composée : marge en haut de chaque case pour les chapeaux, chapea
   const { W, H, z, d } = caseFactice(), S = { sw: W, sh: H, fw: W, fh: H };
   const nu = composePixels({}, d, z, W, H, S), ch = composePixels({ chapeau: 'cowboy' }, d, z, W, H, S);
   assert.equal(nu.H, H + MARGE); assert.equal(nu.S.sh, H + MARGE);
-  const opaque = R => { let n = 0; for (let y = 0; y < MARGE + 2; y++) for (let x = 0; x < W; x++) if (R.D[(y * W + x) * 4 + 3]) n++; return n; };
-  assert.ok(opaque(ch) > opaque(nu) + 10, 'le chapeau dépasse au-dessus de la tête');
+  const brun = R => { let n = 0; for (let i = 0; i < R.D.length; i += 4) if (R.D[i + 3] && Math.abs(R.D[i] - 106) < 6 && Math.abs(R.D[i + 1] - 68) < 6 && Math.abs(R.D[i + 2] - 38) < 6) n++; return n; };
+  assert.ok(brun(ch) > 20 && brun(nu) === 0, 'chapeau dessiné');
+  // bord posé au front : 2 lignes au-dessus des yeux (ligne 11) au plus, jamais sur les yeux ; pas de cheveux au-dessus du bord
+  const yeux = MARGE + 11; let bord = -1;
+  for (let y = 0; y < ch.H && bord < 0; y++) { let n = 0; for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (ch.D[i + 3] && Math.abs(ch.D[i] - 106) < 30 && Math.abs(ch.D[i + 1] - 68) < 30) n++; } if (n >= W - 4) bord = y; }
+  assert.ok(bord > 0 && bord < yeux, `bord du chapeau (${bord}) au-dessus des yeux (${yeux})`);
+  for (let y = 0; y < bord; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; assert.ok(!(ch.D[i + 3] && ch.D[i] === 120 && ch.D[i + 1] === 70), 'cheveux d’origine effacés sous le chapeau'); }
+});
+
+test('barbe : couleur des cheveux par défaut ; coiffures selon le modèle (pas de chignon sous un chapeau dessiné)', () => {
+  const { W, H, z, d } = caseFactice(), S = { sw: W, sh: H, fw: W, fh: H };
+  const R = composePixels({ barbe: 'courte', c: { cheveux: '#3060c0' } }, d, z, W, H, S);
+  let bleu = 0; for (let y = MARGE + 9; y <= MARGE + 14; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (R.D[i + 2] > R.D[i] + 40) bleu++; }
+  assert.ok(bleu >= 4, 'barbe de la couleur des cheveux');
+  assert.equal(PERSO_DEFAUT.barbeC, '');
+  assert.ok(!persoCoiffures('fa').includes('chignon') && !persoCoiffures('hr').includes('chignon') && persoCoiffures('h').includes('chignon'));
+  assert.ok(!persoCoiffures('fm').includes('chignon'), 'la mécano a déjà ses chignons');
+});
+
+test('manche d’outil levé compté dans les cheveux par la carte → bois (jamais recoloré, jamais effacé par un chapeau)', () => {
+  const { W, H, z, d } = caseFactice(), z2 = new Uint8ClampedArray(z), d2 = new Uint8ClampedArray(d);
+  const set = (x, y, k, rgb) => { const i = (y * W + x) * 4; z2[i] = k; z2[i + 3] = 255; d2[i] = rgb[0]; d2[i + 1] = rgb[1]; d2[i + 2] = rgb[2]; d2[i + 3] = 255; };
+  for (let y = 0; y < 2; y++) { set(9, y, 0, [30, 20, 20]); set(10, y, 2, [150, 100, 60]); set(11, y, 0, [30, 20, 20]); }
+  for (let y = 2; y < 5; y++) set(10, y, 2, [150, 100, 60]);   // le manche continue dans les cheveux, de sa couleur
+  const zz = new Uint8ClampedArray(z2);
+  assert.ok(marqueManches(d2, zz, W, 0, 0, W, H) >= 2);
+  assert.equal(zz[(0 * W + 10) * 4], 10, 'au-dessus de la tête : bois');
+  assert.equal(zz[(6 * W + 6) * 4], 2, 'les vrais cheveux restent des cheveux');
 });
 
 test('coiffures : longue ajoute des mèches sous les cheveux ; « rasée » (retirée) revient à la coiffure d’origine', () => {

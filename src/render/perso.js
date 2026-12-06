@@ -12,14 +12,16 @@ export const PERSO_ZONES = { peau: 1, cheveux: 2, haut: 3, manches: 4, bas: 5, b
 // Personnages tout prêts = les planches dessinées (héros, héroïne et leurs modèles 2), chacune avec sa carte des parties
 // (classiques : tools/persos/zones-heros.py ; autres : tools/persos/zones-modeles.py d'après tools/persos/modeles.json).
 // parties : ce que l'écran propose de recolorer ; chapeau : le modèle en porte un (pas de chapeau du code par-dessus) ;
-// salopette : la salopette peut devenir un pantalon.
+// salopette : la salopette peut devenir un pantalon ; coiffures (facultatif) : celles qui lui vont (contrôle :
+// python3 -I tools/persos/controle-persos.py <modèle> → sorties/controle/<modèle>.png).
+// Nouveau personnage : ses 3 planches hero_<clé>_n/_axe/_pick, sa carte (zones-modeles.py), une ligne ici, son nom dans persotexts.js.
 export const PERSO_MODELES = {
   h: { sexe: 'h', parties: ['peau', 'cheveux', 'yeux', 'haut', 'bas', 'bottes'], salopette: true },
   hv: { sexe: 'h', parties: ['peau', 'cheveux', 'yeux', 'dessus', 'manches', 'bas', 'bottes'] },
   hr: { sexe: 'h', parties: ['peau', 'yeux', 'chapeau', 'dessus', 'haut', 'bas', 'bottes'], chapeau: true },
   f: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'haut', 'bas', 'bottes'], salopette: true },
-  fm: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'dessus', 'bas', 'bottes'] },
-  fa: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'chapeau', 'dessus', 'haut', 'bas', 'bottes'], chapeau: true } };
+  fm: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'dessus', 'bas', 'bottes'], coiffures: ['', 'longue', 'queue'] },   // mécano : déjà deux chignons
+  fa: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'chapeau', 'dessus', 'haut', 'bas', 'bottes'], chapeau: true, coiffures: ['', 'queue'] } };   // aventurière : natte déjà longue
 export const PERSO_BASES = Object.fromEntries(Object.keys(PERSO_MODELES).map(k => { const s = 'hero_' + k; return [k, { marche: s + '_n', hache: s + '_axe', pioche: s + '_pick' }]; }));
 export const PERSO_NUANCIER = {
   peau: ['#f4c8a0', '#e8b08a', '#c98a62', '#9a6442', '#6a4430'], cheveux: ['#7a4a26', '#2a2026', '#d8a850', '#b8482a', '#e8e0d0', '#6a6a72', '#3a5a9a'],
@@ -34,9 +36,12 @@ export const PERSO_BARBES = ['', 'courte', 'longue'];
 // 06/12 : « rasée » retirée des choix (des cheveux dessinés ne s'effacent pas proprement : pointes couleur peau, contours qui
 // flottent) ; elle reviendra avec l'outil en couches (corps chauve). Un ancien réglage « rase » revient à la coiffure d'origine.
 export const PERSO_COIFFURES = ['', 'longue', 'queue', 'chignon'];
-export const PERSO_DEFAUT = { base: 'h', c: {}, bas: 'salopette', coiffure: '', chapeau: '', chapeauC: '#6a4426', barbe: '', moustache: false, barbeC: '#5a3a22', rousseur: false, foulard: false, foulardC: '#c0392b', ceinture: false, ceintureC: '#6a4a2a' };
+export const PERSO_DEFAUT = { base: 'h', c: {}, bas: 'salopette', coiffure: '', chapeau: '', chapeauC: '#6a4426', barbe: '', moustache: false, barbeC: '', rousseur: false, foulard: false, foulardC: '#c0392b', ceinture: false, ceintureC: '#6a4a2a' };
 export const MARGE = 8;   // lignes ajoutées en haut de chaque case (chapeaux)
 
+// coiffures proposées pour un modèle : son champ « coiffures » s'il en a un (cheveux déjà longs, natte…), sinon toutes,
+// sans le chignon sous un chapeau dessiné
+export const persoCoiffures = base => { const M = PERSO_MODELES[base] || PERSO_MODELES.h; return M.coiffures || PERSO_COIFFURES.filter(k => !(M.chapeau && k === 'chignon')); };
 export const normPerso = P => ({ ...PERSO_DEFAUT, ...(P || {}), c: { ...((P && P.c) || {}) }, base: P && PERSO_MODELES[P.base] ? P.base : 'h' });
 export const persoModele = P => PERSO_MODELES[normPerso(P).base];
 export const persoKey = P => JSON.stringify(normPerso(P));
@@ -63,11 +68,17 @@ export function recolorPerso(d, z, c) {
 export function reperes(z, W, x0, y0, sw, sh, d = 0) {
   const at = (x, y) => { const i = ((y0 + y) * W + x0 + x) * 4; return z[i + 3] ? z[i] : -1; };
   let top = sh, bot = -1, hairTop = sh;   // haut des cheveux : première ligne d'au moins 3 pixels de cheveux (un pixel isolé n'est pas la tête)
-  for (let y = 0; y < sh; y++) { let nh = 0; for (let x = 0; x < sw; x++) { const v = at(x, y); if (v < 0) continue; if (y < top) top = y; if (y > bot) bot = y; if (v === 2) nh++; } if (nh >= 3 && y < hairTop) hairTop = y; }
-  if (bot < 0 || hairTop >= sh) return null;   // pas de cheveux : pas de tête repérée, aucune pièce posée
-  const rowW = (y, k) => { let a = sw, b = -1; for (let x = 0; x < sw; x++) if (at(x, y) === k) { if (x < a) a = x; if (x > b) b = x; } return b < 0 ? null : [a, b]; };
+  // la tête : les cheveux, ou le chapeau d'un modèle qui en porte un (partie 12) quand on ne voit pas de cheveux
+  const tete = v => v === 2 || v === 12;
+  for (let y = 0; y < sh; y++) { let nh = 0; for (let x = 0; x < sw; x++) { const v = at(x, y); if (v < 0) continue; if (y < top) top = y; if (y > bot) bot = y; if (tete(v)) nh++; } if (nh >= 3 && y < hairTop) hairTop = y; }
+  if (bot < 0 || hairTop >= sh) return null;   // ni cheveux ni chapeau : pas de tête repérée, aucune pièce posée
+  const rowW = (y, k) => { let a = sw, b = -1; for (let x = 0; x < sw; x++) if (k === 2 ? tete(at(x, y)) : at(x, y) === k) { if (x < a) a = x; if (x > b) b = x; } return b < 0 ? null : [a, b]; };
   // tête : largeur des cheveux 5 lignes sous le haut, centre de cette largeur
-  const hr = rowW(Math.min(sh - 1, hairTop + 5), 2) || rowW(hairTop, 2) || [0, sw - 1];
+  // sous un chapeau dessiné (partie 12), la largeur se prend sur les cheveux seuls, 3 lignes sous leur haut
+  let cy = -1; for (let y = hairTop; y < sh && cy < 0; y++) { let n = 0, h = 0; for (let x = 0; x < sw; x++) { const v = at(x, y); if (v === 2) n++; if (v === 12) h++; } if (n >= 3 && !h) cy = y; }
+  const seul = (y) => { let a = sw, b = -1; for (let x = 0; x < sw; x++) if (at(x, y) === 2) { if (x < a) a = x; if (x > b) b = x; } return b < 0 ? null : [a, b]; };
+  let has12 = false; for (let y = 0; y < sh && !has12; y++) for (let x = 0; x < sw; x++) if (at(x, y) === 12) { has12 = true; break; }
+  const hr = (has12 && cy >= 0 && seul(Math.min(sh - 1, cy + 3))) || rowW(Math.min(sh - 1, hairTop + 5), 2) || rowW(hairTop, 2) || [0, sw - 1];
   // visage : peau sous le haut des cheveux, dans la moitié haute de la silhouette (la plus grande tache de peau près de la tête)
   // plus grande tache de peau (avec les yeux) entre le haut des cheveux et le milieu du corps ; jamais de dos (d = 1)
   // yeux (partie 8) dans la moitié haute : quand on les voit, le visage est cherché autour d'eux (les mains levées devant la tête
@@ -99,7 +110,7 @@ export function reperes(z, W, x0, y0, sw, sh, d = 0) {
   const taille = b1 < 0 ? null : Math.round(b0 + (b1 - b0) * .32);
   // largeur de la tête bornée (queue de cheval, mèches) ; centrée sur le visage quand on le voit
   const tw = Math.min(hr[1] - hr[0] + 1, 18), tcx = d === 2 ? hr[0] + tw / 2 : d === 0 && visage ? (visage.x0 + visage.x1) / 2 : (hr[0] + hr[1]) / 2;   // de profil : la tête part du front (à gauche)
-  return { top, bot, tete: { y: hairTop, x0: Math.round(tcx - tw / 2), x1: Math.round(tcx + tw / 2), cx: tcx, w: tw }, visage, yeux, cou: visage ? visage.y1 + 1 : null, taille, bas0: b1 < 0 ? null : b0 };
+  return { top, bot, tete: { y: has12 && cy >= 0 ? cy : hairTop, x0: Math.round(tcx - tw / 2), x1: Math.round(tcx + tw / 2), cx: tcx, w: tw }, visage, yeux, cou: visage ? visage.y1 + 1 : null, taille, bas0: b1 < 0 ? null : b0 };
 }
 
 // ---- pièces dessinées par le code (en attendant Gemini) ----------------------------------------------------------------------
@@ -107,35 +118,80 @@ const OUT = [43, 26, 22];
 function put(D, W, H, x, y, rgb, a = 255) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; D[i] = rgb[0]; D[i + 1] = rgb[1]; D[i + 2] = rgb[2]; D[i + 3] = a; }
 function getZ(Z, W, x, y) { const i = (y * W + x) * 4; return Z[i + 3] ? Z[i] : -1; }
 // Remplit une forme (fonction (x, y) → 0 vide, 1 corps, sans contour) avec ombrage haut/bas et contour sombre autour.
-function shape(D, W, H, ox, oy, w, h, inside, col, light = 1.25, dark = .72) {
+// ok (facultatif) : (x, y) absolus → false là où la forme passe derrière (mains, outil).
+function shape(D, W, H, ox, oy, w, h, inside, col, light = 1.25, dark = .72, ok = null) {
   const base = hex(col), L = mix(col, light), Dk = mix(col, dark);
   for (let y = -1; y <= h; y++) for (let x = -1; x <= w; x++) {
+    if (ok && !ok(ox + x, oy + y)) continue;
     const v = x >= 0 && y >= 0 && x < w && y < h && inside(x, y);
     if (v) put(D, W, H, ox + x, oy + y, y === 0 || !inside(x, y - 1) ? L : (y === h - 1 || !inside(x, y + 1) ? Dk : base));
     else if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const X = x + a, Y = y + b; return X >= 0 && Y >= 0 && X < w && Y < h && inside(X, Y); })) put(D, W, H, ox + x, oy + y, OUT);
   }
 }
+// Chapeau posé au front : front = haut des cheveux + écart cheveux → haut du visage (R.front, le même pour toute la planche,
+// calculé sur les cases où l'on voit le visage). Au-dessus du bord, les cheveux et leur contour sont effacés et le chapeau
+// prend la largeur de la chevelure. Il ne passe jamais devant les mains, les manches ni l'outil levés au-dessus de la tête.
 function chapeau(D, Z, W, H, R, d, ox, oy, P) {
-  const t = R.tete, col = P.chapeau === 'paille' ? '#d9b860' : P.chapeauC, w = t.w, cx = ox + Math.round(t.cx), y0 = oy + t.y;
-  const brimY = y0 + (P.chapeau === 'bandana' ? 3 : 5), clearAbove = P.chapeau === 'bandana' ? -1 : brimY;
-  // cheveux au-dessus du bord du chapeau effacés (le chapeau les couvre)
-  for (let y = oy; y < clearAbove; y++) for (let x = ox; x < ox + R.sw; x++) if (getZ(Z, W, x, y) === 2) put(D, W, H, x, y, [0, 0, 0], 0);
-  const fwd = d === 2 ? -1 : 0;
+  const t = R.tete, col = P.chapeau === 'paille' ? '#d9b860' : P.chapeauC, y0 = oy + t.y;
+  const front = y0 + R.front, bandana = P.chapeau === 'bandana', brimY = bandana ? front - 2 : front - 1;
+  // manche d'outil levé : trait sombre qui descend d'au-dessus de la tête (3 pixels ou plus) → gardé devant le chapeau
+  const manche = new Set();
+  const tige = (x, y) => { const z = getZ(Z, W, x, y); return z === 0 || z === 10 || z === 2 && y < y0; };   // au-dessus de la tête, un « cheveu » est le bois du manche
+  for (let x = ox; x < ox + R.sw; x++) for (let y = oy; y < y0 - 1; y++) if (tige(x, y)) {
+    const run = []; let yy = y; while (yy < brimY + 2 && tige(x, yy)) run.push(yy++);
+    if (run.length >= 3 && yy >= y0) for (const v of run) manche.add(x + ',' + v);
+    y = yy;
+  }
+  const libre = (x, y) => { const z = getZ(Z, W, x, y); return !manche.has(x + ',' + y) && (z === -1 || z === 0 || z === 2); };
+  const hx = y => { let a = -1, b = -1; for (let x = ox; x < ox + R.sw; x++) if (getZ(Z, W, x, y) === 2) { if (a < 0) a = x; b = x; } return a < 0 ? null : [a, b]; };
+  let ext = null; for (let y = y0; y <= brimY; y++) { const e = hx(y); if (e) ext = ext ? [Math.min(ext[0], e[0]), Math.max(ext[1], e[1])] : e; }
+  if (!ext) ext = [ox + t.x0, ox + t.x1];
+  if (ext[1] - ext[0] + 1 > t.w + 4) { const c = ox + t.cx; ext = [Math.round(c - t.w / 2 - 2), Math.round(c + t.w / 2 + 2)]; }   // mèche ou queue qui dépasse : bornée à la tête
+  const hw = ext[1] - ext[0] + 1, cx = Math.round((ext[0] + ext[1]) / 2);
+  if (!bandana) {   // cheveux au-dessus du bord effacés, puis le contour resté seul (collé seulement à du vide ou à du contour)
+    // seulement sous le chapeau (queue de cheval derrière la tête, manche d'outil de côté : gardés)
+    const marge = P.chapeau === 'bonnet' ? 1 : 3, xa = Math.max(ox, ext[0] - marge - (d === 2 ? 2 : 0)), xb = Math.min(ox + R.sw - 1, ext[1] + marge);
+    const vide = new Set();
+    for (let y = oy; y < brimY; y++) for (let x = xa; x <= xb; x++) if ((getZ(Z, W, x, y) === 2 || getZ(Z, W, x, y) === 12) && !manche.has(x + ',' + y)) { put(D, W, H, x, y, [0, 0, 0], 0); Z[(y * W + x) * 4 + 3] = 0; vide.add(x + ',' + y); }
+    // contour : chaque morceau sombre au-dessus du bord, collé aux cheveux effacés, fin (trait de contour, pas le fer épais d'un outil)
+    const vu = new Set(), N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+    for (let y = oy; y < brimY; y++) for (let x = xa; x <= xb; x++) {
+      const k = x + ',' + y; if (vu.has(k) || getZ(Z, W, x, y) !== 0 || manche.has(k)) continue;
+      const comp = [], st = [[x, y]]; vu.add(k);
+      while (st.length) { const [a, b] = st.pop(); comp.push([a, b]);
+        for (const [p, q] of N8) { const X = a + p, Y = b + q, kk = X + ',' + Y; if (X < xa || X > xb || Y < oy || Y >= brimY || vu.has(kk) || manche.has(kk) || getZ(Z, W, X, Y) !== 0) continue; vu.add(kk); st.push([X, Y]); } }
+      const dedans = new Set(comp.map(([a, b]) => a + ',' + b)), epais = comp.filter(([a, b]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([p, q]) => dedans.has((a + p) + ',' + (b + q)))).length;
+      if (epais > comp.length * .2 || !comp.some(([a, b]) => N8.some(([p, q]) => vide.has((a + p) + ',' + (b + q))))) continue;
+      for (const [a, b] of comp) { put(D, W, H, a, b, [0, 0, 0], 0); Z[(b * W + a) * 4 + 3] = 0; }
+    }
+    // miettes restées seules au-dessus du bord (pointes de mèches) : 5 pixels ou moins, hors manche → effacées
+    const vu2 = new Set();
+    for (let y = oy; y < brimY; y++) for (let x = xa; x <= xb; x++) {
+      const k = x + ',' + y; if (vu2.has(k) || getZ(Z, W, x, y) === -1) continue;
+      const comp = [], st = [[x, y]]; vu2.add(k);
+      while (st.length && comp.length < 7) { const [a, b] = st.pop(); comp.push([a, b]);
+        for (const [p, q] of N8) { const X = a + p, Y = b + q, kk = X + ',' + Y; if (X < xa || X > xb || Y < oy || Y > brimY + 1 || vu2.has(kk) || getZ(Z, W, X, Y) === -1) continue; vu2.add(kk); st.push([X, Y]); } }
+      if (comp.length <= 5 && !comp.some(([a, b]) => manche.has(a + ',' + b))) for (const [a, b] of comp) { put(D, W, H, a, b, [0, 0, 0], 0); Z[(b * W + a) * 4 + 3] = 0; }
+    }
+  }
+  const draw = (sx, sy, w, h, inside, c, l, k) => shape(D, W, H, sx, sy, w, h, inside, c, l, k, libre);
+  const fwd = d === 2 ? -1 : 0, crown = Math.max(5, Math.min(P.chapeau === 'bonnet' ? 8 : 7, brimY - y0 + 1));   // hauteur bornée : chevelure haute ou tête penchée, jamais de haut-de-forme
   if (P.chapeau === 'cowboy' || P.chapeau === 'paille') {
-    const cw = Math.max(6, Math.round(w * .62)), ch = 6, bw = w + (d === 2 ? 4 : 6);
-    shape(D, W, H, cx - (cw >> 1) + fwd, brimY - ch, cw, ch + 1, (x, y) => !(y === 0 && (x === 0 || x === cw - 1)) && !(y < 2 && x === (cw >> 1)), col);
-    shape(D, W, H, cx - (bw >> 1) + fwd * 2, brimY, bw, 2, (x, y) => !(y === 1 && (x < 2 || x > bw - 3)), col, 1.1, .7);
+    const cw = Math.max(7, Math.round(hw * .78)), bw = hw + (d === 2 ? 5 : 6), sx = cx - (cw >> 1) + fwd;
+    draw(sx, brimY - crown, cw, crown + 1, (x, y) => !(y === 0 && (x === 0 || x === cw - 1)) && !(y === 0 && d !== 2 && Math.abs(x - (cw - 1) / 2) < 1), col);
+    draw(cx - (bw >> 1) + fwd * 2, brimY, bw, 2, (x, y) => !(y === 1 && (x < 2 || x > bw - 3)), col, 1.1, .7);
     const band = P.chapeau === 'paille' ? hex('#a8343c') : mix(col, .55);
-    for (let x = 1; x < cw - 1; x++) put(D, W, H, cx - (cw >> 1) + fwd + x, brimY - 1, band);
-  } else if (P.chapeau === 'bonnet') {
-    const bw = w + 2, bh = 9;   // dôme qui couvre le haut de la tête (large en bas, rond en haut) puis revers
-    shape(D, W, H, cx - (bw >> 1), y0 - 2, bw, bh, (x, y) => { const dx = (x - (bw - 1) / 2) / (bw / 2), dy = (bh - 1 - y) / bh; return dx * dx + dy * dy <= 1.02; }, col);
-    shape(D, W, H, cx - (bw >> 1), y0 + bh - 3, bw, 3, () => true, col, 1.05, .6);
-    put(D, W, H, cx, y0 - 3, mix(col, 1.3)); put(D, W, H, cx - 1, y0 - 3, mix(col, 1.1));
-  } else if (P.chapeau === 'bandana') {
+    for (let x = 1; x < cw - 1; x++) if (libre(sx + x, brimY - 1)) put(D, W, H, sx + x, brimY - 1, band);
+  } else if (P.chapeau === 'bonnet') {   // bonnet : dôme ajusté à la chevelure, revers sur le front, petit pompon
+    const bw = hw, bh = crown, sx = cx - (bw >> 1);
+    draw(sx, brimY - bh + 1, bw, bh, (x, y) => { const dx = (x - (bw - 1) / 2) / (bw / 2), dy = (bh - 1 - y) / bh; return dx * dx + dy * dy <= 1.05; }, col);
+    draw(sx, brimY - 1, bw, 2, () => true, col, 1.05, .62);
+    for (let x = sx + 1; x < sx + bw - 1; x += 2) for (const y of [brimY - 1, brimY]) if (libre(x, y)) put(D, W, H, x, y, mix(col, .78));   // côtes du tricot
+    const py = brimY - bh - 1; if (libre(cx, py)) { put(D, W, H, cx, py, mix(col, 1.35)); put(D, W, H, cx - 1, py, mix(col, 1.15)); }
+  } else if (bandana) {
     for (let y = brimY; y < brimY + 3; y++) for (let x = ox; x < ox + R.sw; x++) if (getZ(Z, W, x, y) === 2 || getZ(Z, W, x, y) === 1 && y < brimY + 2 && d === 1) put(D, W, H, x, y, y === brimY ? mix(col, 1.2) : (y === brimY + 2 ? mix(col, .7) : hex(col)));
-    const kx = d === 2 ? ox + t.x1 + 1 : ox + t.x1;
-    if (d !== 0) shape(D, W, H, kx, brimY + 2, 3, 3, (x, y) => x <= y, col);
+    const kx = d === 2 ? ext[1] + 1 : ext[1];
+    if (d !== 0) draw(kx, brimY + 2, 3, 3, (x, y) => x <= y, col);
   }
 }
 function visage(D, Z, W, H, R, d, ox, oy, P) {
@@ -146,7 +202,9 @@ function visage(D, Z, W, H, R, d, ox, oy, P) {
     const longue = P.barbe === 'longue', bc = hex(P.barbeC), Y1 = oy + v.y1, y0 = Y1 - Math.max(3, Math.round(fh * .45));
     const ep = longue ? 2 : 1, cb = longue ? 3 : 2, cx = ox + (v.x0 + v.x1) / 2;
     let sl = 0, sn = 0; for (let y = oy + v.y0; y <= Y1; y++) for (let x = ox + v.x0; x <= ox + v.x1; x++) if (isSkin(x, y)) { const i = (y * W + x) * 4; sl += lum(D[i], D[i + 1], D[i + 2]); sn++; }
-    const moy = sl / Math.max(1, sn), col = (x, y, f) => put(D, W, H, x, y, bc.map(c => Math.min(255, c * f * ((x * 7 + y * 3) % 5 === 0 ? .8 : 1))));
+    const moy = sl / Math.max(1, sn), col = (x, y, f) => {   // ombres du visage gardées (clarté de la peau rapportée à sa moyenne), poils plus clairs ou plus sombres par endroits
+      const i = (y * W + x) * 4, L = isSkin(x, y) ? Math.min(1.25, Math.max(.6, Math.pow(lum(D[i], D[i + 1], D[i + 2]) / moy, .85))) : 1, g = (x * 7 + y * 3) % 5 === 0 ? .82 : (x * 3 + y) % 7 === 0 ? 1.15 : 1;
+      put(D, W, H, x, y, bc.map(c => Math.min(255, Math.max(14, c * f * L * g + 45 * (f * L * g - 1) + 16)))); };   // + 16 : une barbe noire garde du relief
     for (let y = y0; y <= Y1; y++) {
       let a = -1, b = -1; for (let x = ox + v.x0; x <= ox + v.x1; x++) if (isSkin(x, y)) { if (a < 0) a = x; b = x; }
       if (a < 0) continue;
@@ -256,22 +314,50 @@ export function composePerso(P0, base, zones, S, doc = typeof document !== 'unde
   return { img: out, S: R.S };
 }
 // Calcul pur des pixels de la planche composée (testable sans navigateur) : d0, z0 = pixels RGBA de la planche et de sa carte.
-export function composePixels(P0, d0, z0, W, H0, S) {
+// Manche d'outil levé au-dessus de la tête que la carte compte dans les cheveux (même brun) : trait vertical qui descend d'au-dessus
+// de la chevelure → bois (10), jamais recoloré ; il est suivi dans les cheveux tant que la couleur reste celle du manche.
+export function marqueManches(d, z, W, x0, y0, sw, sh) {
+  const at = (x, y) => { const i = ((y0 + y) * W + x0 + x) * 4; return z[i + 3] ? z[i] : -1; };
+  let ht = -1; for (let y = 0; y < sh && ht < 0; y++) { let n = 0; for (let x = 0; x < sw; x++) if (at(x, y) === 2) n++; if (n >= 3) ht = y; }
+  if (ht < 3) return 0;
+  let n = 0;
+  for (let x = 0; x < sw; x++) {
+    const run = []; for (let y = 0; y < ht; y++) { const v = at(x, y); if (v === 0 || v === 2 || v === 10) run.push(y); else run.length = 0; }
+    if (run.length < 3 || run[run.length - 1] !== ht - 1) continue;
+    const core = run.filter(y => at(x, y) === 2); if (!core.length) continue;
+    const ref = [0, 1, 2].map(j => core.reduce((s, y) => s + d[((y0 + y) * W + x0 + x) * 4 + j], 0) / core.length);
+    const dist = y => { const i = ((y0 + y) * W + x0 + x) * 4; return Math.hypot(d[i] - ref[0], d[i + 1] - ref[1], d[i + 2] - ref[2]); };
+    for (const y of core) { z[((y0 + y) * W + x0 + x) * 4] = 10; n++; }
+    for (let y = ht; y < Math.min(sh, ht + 14) && at(x, y) === 2 && dist(y) < 20; y++) { z[((y0 + y) * W + x0 + x) * 4] = 10; n++; }
+  }
+  return n;
+}
+export function composePixels(P0, d0, z00, W, H0, S) {
+  const z0 = new Uint8ClampedArray(z00);
+  for (let r = 0; r < Math.round(H0 / S.sh); r++) for (let c = 0; c < Math.round(W / S.sw); c++) marqueManches(d0, z0, W, c * S.sw, r * S.sh, S.sw, S.sh);
   const P = normPerso(P0), M = PERSO_MODELES[P.base], rec = recolorPerso(d0, z0, P.c);
   if (M.chapeau) P.chapeau = '';   // le modèle porte déjà son chapeau (recoloré par la partie « chapeau »)
   if (!M.salopette) P.bas = '';
-  if (!M.parties.includes('cheveux') || !PERSO_COIFFURES.includes(P.coiffure)) P.coiffure = '';
+  if (!M.parties.includes('cheveux') || !persoCoiffures(P.base).includes(P.coiffure)) P.coiffure = '';
   const rows = Math.round(H0 / S.sh), cols = Math.round(W / S.sw), sh = S.sh + MARGE, H = sh * rows;
   const D = new Uint8ClampedArray(W * H * 4), Z = new Uint8ClampedArray(W * H * 4);
   for (let r = 0; r < rows; r++) for (let y = 0; y < S.sh; y++) {   // chaque rangée descend de MARGE lignes (place des chapeaux)
     const a = ((r * S.sh + y) * W) * 4, b = ((r * sh + MARGE + y) * W) * 4; D.set(rec.subarray(a, a + W * 4), b); Z.set(z0.subarray(a, a + W * 4), b);
   }
-  const haut = P.c.haut || '#c0342e';
+  const haut = P.c.haut || '#c0342e', RS = [], ecarts = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const d = r % 3, R = reperes(Z, W, c * S.sw, r * sh, S.sw, sh, d); if (!R) continue; R.sw = S.sw; R.sh = sh;
+    const R = reperes(Z, W, c * S.sw, r * sh, S.sw, sh, r % 3); RS.push(R);
+    if (R && R.visage && R.yeux && R.yeux.y0 >= R.visage.y0 && R.yeux.y1 <= R.visage.y1) ecarts.push(Math.min(R.visage.y0, R.yeux.y0 - 2) - R.tete.y);   // visage sûr : il contient les yeux ; front 2 lignes au-dessus d'eux au plus
+  }
+  ecarts.sort((a, b) => a - b);
+  const front = ecarts.length ? ecarts[ecarts.length >> 1] : null;   // écart haut des cheveux → front, commun à la planche (dos compris)
+  if (!P.barbeC) P.barbeC = P.c.cheveux || teinte(D, Z, W, 0, 0, W, H, 2, '#5a3a22');   // barbe : couleur des cheveux par défaut
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const d = r % 3, R = RS[r * cols + c]; if (!R) continue; R.sw = S.sw; R.sh = sh;
+    R.front = Math.max(4, Math.min(Math.round(R.tete.w * .7), front != null ? front : Math.round(R.tete.w * .5)));
     const ox = c * S.sw, oy = r * sh;
     habits(D, Z, W, H, R, d, ox, oy, P, haut);
-    if (P.coiffure && !(P.coiffure === 'chignon' && P.chapeau && P.chapeau !== 'bandana')) coiffure(D, Z, W, H, R, d, ox, oy, P, P.c.cheveux || teinte(D, Z, W, ox, oy, S.sw, sh, 2, '#6a4426'));
+    if (P.coiffure && !(P.coiffure === 'chignon' && (M.chapeau || P.chapeau && P.chapeau !== 'bandana'))) coiffure(D, Z, W, H, R, d, ox, oy, P, P.c.cheveux || teinte(D, Z, W, ox, oy, S.sw, sh, 2, '#6a4426'));
     visage(D, Z, W, H, R, d, ox, oy, P);
     if (P.chapeau) chapeau(D, Z, W, H, R, d, ox, oy, P);
   }
