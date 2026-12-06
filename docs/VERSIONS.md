@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.77** — 2026-12-06 14:49 — Atelier des personnages : personnalisation totale du héros et de l'héroïne (coiffures, visage, vêtements, chapeaux)
 - **0.6.76** — 2026-12-06 13:43 — Atelier des personnages, lot 2 : mode Atelier dans l'écran du personnage
 - **0.6.75** — 2026-12-06 13:02 — Atelier des personnages, lot 1 : moteur des tenues (pièces, gestes)
 - **0.6.74** — 2026-12-06 09:40 — sorties du poulailler et de la porcherie

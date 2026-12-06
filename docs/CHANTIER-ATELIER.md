@@ -21,3 +21,15 @@ But : personnaliser le héros comme on veut, avec un aperçu en direct, dans l'e
 - Chaque geste et chaque silhouette : 3 directions × 4 images, soit 3 demandes, et 9 demandes pour les 3 gestes.
 - Pièces (coiffures, chapeaux, gilets) et outils : en planches d'objets, jusqu'à 12 par demande.
 - ❓ Ordre des demandes ; 💡 commencer par le geste « haut-bas » du mannequin homme, qui sert à 3 outils.
+
+## Tournant du 06/12 (après-midi, décision de l'utilisateur) : partir des planches du héros
+Le mannequin rendait mal. On part des planches du héros et de l'héroïne (marche, hache, pioche), qui ont le bon rendu, et on les
+personnalise en entier par le code, en attendant que Gemini redessine les pièces.
+- ✅ Carte des parties de chaque planche (`tools/persos/zones-heros.py` → `assets/sheets/<planche>.zones.webp`).
+- ✅ Moteur `src/render/perso.js` (`L.perso`) : couleur de chaque partie (ombres gardées), coiffures (d'origine, longue, queue de cheval,
+  chignon, rasée), chapeaux (cowboy, paille, bonnet, bandana), barbe courte ou longue, moustache, taches de rousseur, foulard,
+  ceinture, salopette ou pantalon. Marche, hache et pioche. Test `tests/atelier-perso.test.js`.
+- ✅ Écran du personnage → 👕 Atelier : onglets Corps, Cheveux, Visage, Vêtements, Chapeau, 🎲, aperçu en direct.
+- À faire : épée, canne et marteau (pas de planche du héros pour ces gestes) ; Gemini redessine les pièces (même place, mêmes repères) ;
+  les modèles 2 (vagabond, mécano…) ont besoin de leur carte des parties.
+- Le mannequin (`tenue.js`) reste pour le mode god, sans suite pour l'instant.

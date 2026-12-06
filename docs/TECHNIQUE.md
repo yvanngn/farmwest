@@ -256,7 +256,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | scenes.js | Scènes : la ferme (extérieur) et les intérieurs des bâtiments. | 82 | acces, batiments, bodies, carriere-plan … |
 | zonetrees.js | 25/11 (demande de l'utilisateur) : les arbres isolés du centre-ville et du ranch, et les palmiers de la plage, se coupent | 3 | zonetrees |
 
-### Rendu (dessin) — `src/render/` (26 fichiers)
+### Rendu (dessin) — `src/render/` (27 fichiers)
 
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
@@ -272,6 +272,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | itemicons.js | Farmwest (7f) : icônes d'objets en pixel art (16×16, contour sombre), à la place des émojis dans le sac, les | 1 | — |
 | mapimage.js | 05/12 : carte v6 (plan à l'échelle tiré du code, docs/plan-zones-code.png) — docs/carte-region-v6.jpg, 1024 × 1024 = 64 × 64 cases de 16 px | 1 | regionmap |
 | paperdoll.js | Farmwest (18/11) : « poupée » des personnages dessinée par le code, dans le style validé sur Manu. | 6 | paperdoll |
+| perso.js | 06/12 (chantier atelier, décision de l'utilisateur) : personnalisation totale du héros À PARTIR DES PLANCHES QUI ONT LE BON | 16 | atelier-perso |
 | pixel.js | Outils pixel art partagés : ombrage, disques pixelisés, contours, cache de sprites. | 13 | terrain |
 | pixfont.js | Petite police pixel (3 × 5) pour les enseignes et panneaux dessinés dans le décor : | 4 | ergonomie |
 | plageloot.js | 29/11 : coquillages et crabes de la plage (dessinés par code, petits). Le crabe se dandine un peu sur le côté. | 1 | — |

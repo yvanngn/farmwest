@@ -16,7 +16,15 @@ export const PERSO_TEXTS = {
   bas: 'Bas', couleurBas: 'Couleur du bas', chaussures: 'Bottes',
   chapeau: 'Chapeau', couleurChapeau: 'Couleur du chapeau', foulard: 'Foulard', aucun: 'Aucun',
   modeAtelier: '👕 Atelier',
-  atelierInfo: 'Choisis ta silhouette, les couleurs de chaque partie, un chapeau et un outil : l’aperçu bouge en direct.',
-  ongletsAtelier: { modeles: 'Modèles', silhouette: 'Silhouette', couleurs: 'Couleurs', tete: 'Tête', main: 'Outil' },
-  autreCouleur: 'Autre couleur', couleurAccessoire: 'Couleur du bonnet ou du ruban', mainsLibres: 'Mains libres'
+  atelierInfo: 'Change chaque partie de ton personnage : coiffure, visage, vêtements, chapeau et toutes les couleurs. L’aperçu bouge en direct.',
+  ongletsAtelier: { corps: 'Corps', cheveux: 'Cheveux', visage: 'Visage', habits: 'Vêtements', chapeau: 'Chapeau' },
+  autreCouleur: 'Autre couleur',
+  atelierBases: { h: 'Héros', f: 'Héroïne' },
+  coiffuresAtelier: { '': 'D’origine', longue: 'Longue', queue: 'Queue de cheval', chignon: 'Chignon', rase: 'Rasée' },
+  chapeauxAtelier: { '': 'Aucun', cowboy: 'Cowboy', paille: 'Paille', bonnet: 'Bonnet', bandana: 'Bandana' },
+  barbesAtelier: { '': 'Aucune', courte: 'Courte', longue: 'Longue' },
+  typesBas: { salopette: 'Salopette', pantalon: 'Pantalon' },
+  ouiNon: { non: 'Non', oui: 'Oui' },
+  moustache: 'Moustache', rousseur: 'Taches de rousseur', couleurBarbe: 'Couleur de la barbe',
+  couleurFoulard: 'Couleur du foulard', couleurCeinture: 'Couleur de la ceinture'
 };

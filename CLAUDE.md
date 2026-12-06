@@ -82,6 +82,19 @@
 - Moteur unique : `src/render/tenue.js` (recoloration qui garde les ombres, chapeau et outil accrochés, planche composée une fois par tenue). Utilisé par le jeu (`L.tenue` dans le look, dessiné par `drawHeroPlanche`) et par `atelier.html` (lien dans le mode god → 👕 Tenue).
 - Le look voyage déjà en entier en multi et dans la sauvegarde : rien d'autre à faire pour qu'une tenue soit vue des autres.
 - Outils de préparation : `tools/persos/zones.py` (zones et accroches), `tools/persos/composer.py` (aperçus).
+- **Atelier des personnages, moteur actuel (décision de l'utilisateur, 06/12 après-midi)** : base = **les planches du héros et de l'héroïne** (`hero_h_*`, `hero_f_*` : marche, hache, pioche), qui ont le bon rendu. Moteur `src/render/perso.js` (`L.perso` dans le look) :
+  - carte des parties par planche (`assets/sheets/<planche>.zones.webp`, faite par `python3 -I tools/persos/zones-heros.py` ; 1 peau, 2 cheveux, 3 haut, 5 bas, 6 bottes, 8 yeux, 9 fer, 10 bois) ; recoloration qui garde les ombres ;
+  - repères trouvés image par image dans la carte (tête, yeux, visage, cou, taille ; une tache de peau collée au manche ou au haut des cheveux est une main) ;
+  - pièces dessinées par le code en attendant Gemini : chapeaux, coiffures (longue = texture des cheveux d'origine prolongée), barbe, moustache, rousseur, foulard, ceinture, salopette/pantalon ;
+  - planche composée une fois par réglage et par geste (cache), marge de 8 lignes en haut pour les chapeaux ;
+  - vérifier un changement sans navigateur : `python3 -I tools/persos/perso-apercu.py sortie.png '<réglages>' 3` (+ `perso-reperes.mjs` pour les repères). Tests : `tests/atelier-perso.test.js`.
+- **Ancien essai mannequin (mis de côté le 06/12)** : les règles ci-dessous restent pour `tenue.js` et les prompts de gestes.
+  - Base = **mannequin + pièces** (les calques v3 sont abandonnés). Pièces accrochées à la tête, au corps ou à la main (`TENUE_PIECES`), image par image ; une planche composée par tenue, jamais recalculée à chaque frame.
+  - **3 gestes** pour 5 outils : haut-bas (hache, pioche, marteau), côté (épée), lancer (canne). L'outil est une image posée dans la main, qui pivote avec l'angle de l'accroche ; Gemini dessine le geste **mains vides** (poings serrés).
+  - Planche de mannequin : groupes de 3 rangées (face, dos, profil gauche) × 5 colonnes ; groupe 0 la marche, puis un groupe par geste (`GESTES`). Accroche par image : `[têteX, têteY, mainX, mainY, angle°]`.
+  - **Qualité** : un geste Gemini se découpe avec `tools/persos/geste-gemini.py` sur la **grille de pixels d'origine** (une couleur par pixel du dessin, prise en son centre, couleurs d'origine gardées). Jamais de rééchantillonnage ni de réduction de palette : ça salit le dessin. Toutes les cases d'un geste doivent venir de dessins à la même échelle (sinon la tête change de taille) ; une case dessinée à une autre échelle se redemande.
+  - Prompts de gestes : `docs/PROMPT_GEMINI_GESTES.md` (vue imposée, corps qui ne tourne pas, case « debout » jointe en référence). Au plus 4 dessins par demande.
+  - Aperçu à montrer à l'utilisateur : un artefact (animation, choix de l'outil), après avoir vérifié soi-même l'image agrandie.
 
 ## Ergonomie (chantier 4, 04/12)
 - Audits hors jeu : `node tools/ecrans.mjs [tailles] [--texte grand|tres]` (écrans, paysage, contrastes, daltonisme → `docs/ECRANS.md`), `node tools/zones.mjs` (zones et chemins → `docs/ZONES.md`), `node tools/tuto.mjs` (premières fois → `docs/TUTORIEL.md`). Captures dans `sorties/` (hors dépôt).

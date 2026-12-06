@@ -118,3 +118,6 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 - ✅ 06/12 : la maîtresse **Mme Lilly Mytooth**, l'enfant **Lony**, le lapin **Mister Bunny**.
 - ✅ Maison de Lony : sur un **terrain vide réservé de la zone résidentielle** (réarranger les maisons ou agrandir la zone si besoin), en **5 étapes** de **100 bois + 100 pierres** ; à chaque étape, Lony raconte un bout de sa vie.
 - ⏳ Dessins Gemini : plus tard (dessins de secours en attendant).
+
+## Atelier des personnages (06/12, avant les niveaux 8 et 9, demandé par l'utilisateur)
+- Lots 1 et 2 (mannequin) puis tournant : personnalisation totale à partir des planches du héros et de l'héroïne (marche, hache, pioche) ; moteur `src/render/perso.js`, écran 👕 Atelier refait. Détail : `docs/CHANTIER-ATELIER.md`.
