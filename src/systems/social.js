@@ -234,7 +234,8 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
     if (n.backT != null && S.minute - n.backT < WALK_MIN) { const w = walkBetween({ scene: 'clinique', x: n.x, y: n.y }, { scene: 'place', ...SUZIE_STAND }, (S.minute - n.backT) / WALK_MIN);
       if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }
     n.backT = null; }
-  if (n.id === 'hailey' && S.scene !== 'clinique') { const sw = suzieWalking(S);
+  if (n.id === 'hailey' && S.scene !== 'clinique' && (S.minute ?? 600) >= 360 && (S.minute ?? 600) < 1140 && !(S.quests && S.quests.etal && S.quests.etal.met)) { n.scene = 'none'; n.walking = false; n.sleeping = false; n._virt = { scene: 'place', ...SUZIE_STAND }; return; }   // 06/12 (l'utilisateur : elle partait au nord pendant sa présentation) : avant la présentation de l'étal, elle attend devant, sans marcher
+  if (n.id === 'hailey' && S.scene !== 'clinique' && false) { const sw = suzieWalking(S);   // 06/12 : une fois l'étal présenté, plus d'aller-retour à pied vers l'étal
     if (sw) { const st = { scene: 'place', ...SUZIE_STAND }, home = { scene: n.home, ...n.inside }, w = sw.in ? walkBetween(home, st, sw.u) : walkBetween(st, home, sw.u);
       if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }
     if (suzieAtStand(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; n._virt = { scene: 'place', ...SUZIE_STAND }; return; } }   // 04/12 : arrivée, elle ne « marche » plus   // 03/12 (lot 3) : _virt : où on la voit (pour partir à pied)   // (dessinée devant l'étal : renderer.js)

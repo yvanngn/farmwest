@@ -89,5 +89,5 @@ test('02/12 : tant que l’étal n’est pas présenté, Hailey l’attend devan
   registerNPC(g, HAILEY); const n = g.npcs.hailey;
   placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'none', 'devant l’étal (dessinée sur la place)');
   S.scene = 'clinique'; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'clinique', 'elle nous soigne');
-  S.scene = 'farm'; S.minute = 432; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.walking, true, 'elle va à l’étal à pied');
+  S.scene = 'farm'; S.minute = 432; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.walking, false, '06/12 : avant la présentation, elle attend devant l’étal, sans partir au nord');
 });

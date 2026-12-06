@@ -43,7 +43,7 @@ test('dehors : la pioche contre la grange, la hache parmi les arbres du sud', ()
 
 test('grange (une fois réparée) : les planches, la faucille, l’éboulis, la pelle', () => {
   const { g, S } = start({ tools: { axe: 1, pick: 1 } });
-  assert.equal(act(g, 12, 8), 'door');
+  assert.equal(act(g, 22, 8), 'door');
   assert.equal(S.scene, 'grange');
   assert.equal(isSolid(S, 9, 2), true);
   assert.equal(act(g, 9, 2), 'break');
@@ -144,10 +144,10 @@ test('cabane délabrée : on ne peut pas entrer, on dépose bois et pierres jusq
 
 test('grange délabrée : fermée jusqu’à sa réparation', () => {
   const { g, S } = start({ ...ruined0(), inv: {}, sel: 'hammer' });
-  assert.equal(act(g, 12, 8), 'missing');
+  assert.equal(act(g, 22, 8), 'missing');
   assert.equal(S.scene, 'farm');
   S.repair.grange = { ...REPAIRS.grange.need };
-  assert.equal(act(g, 12, 8), 'door');
+  assert.equal(act(g, 22, 8), 'door');
 });
 
 test('23/11 : plus d’accueil de Myst devant la cabane (le Maire accueille à la gare) ; Myst sort le soir', () => {
@@ -467,4 +467,17 @@ test('05/12 : à l’intro, la diligence contourne la fontaine du rond-point', a
     if (x >= 10 && x <= 17) assert.ok(y >= 12, `trop près de la fontaine en x=${x} (y=${y})`);
   }
   assert.equal(rideY(R, R.from), R.y); assert.equal(rideY(R, R.to), R.y);
+});
+
+test('06/12 : cabane et grange écartées, pioche contre la grange, boîte aux lettres à l’écart, arrivée devant la cabane', async () => {
+  const { HOUSE, GRANGE, MAILBOX_AT, isPath, moveBuildingsOffGrange } = await import('../src/world/map.js');
+  const { FIELD_TOOLS } = await import('../src/data/repairs.js');
+  const { FARM_DROP } = await import('../src/systems/intro.js');
+  assert.ok(GRANGE.x0 - HOUSE.x1 >= 6, 'un grand écart entre la cabane et la grange');
+  for (let x = GRANGE.x0; x <= GRANGE.x1; x++) for (let y = GRANGE.y0; y <= GRANGE.y1; y++) assert.ok(!isPath(x, y), 'aucun chemin sous la grange');
+  const pick = FIELD_TOOLS.find(t => t.tool === 'pick'); assert.equal(pick.x, GRANGE.x0 - 1, 'la pioche contre le mur de la grange');
+  assert.ok(MAILBOX_AT.x > HOUSE.x1 + 2, 'la boîte aux lettres n’est plus devant la cabane (pas de fenêtre de marteau)');
+  assert.ok(Math.abs(FARM_DROP.x - HOUSE.door.x) < 2 && FARM_DROP.y > HOUSE.y1, 'déposé devant la cabane');
+  const S = { built: { pigsty: true, coop: { x: 20, y: 6 } }, objs: {} };
+  assert.equal(moveBuildingsOffGrange(S), 2); assert.ok(S.built.coop.y > GRANGE.y1 + 1 && S.built.pigsty.y > GRANGE.y1 + 1, 'bâtiments reposés hors de la grange');
 });

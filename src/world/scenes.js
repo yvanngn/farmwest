@@ -785,7 +785,7 @@ LAYOUTS.place = (() => {
   for (let x = PLACE_AVIS.x; x < PLACE_AVIS.x + PLACE_AVIS.w; x++) m[PLACE_AVIS.y][x] = '%';   // 01/12 : panneau d'affichage des demandes
   m[STAND_POS.y][STAND_POS.x] = '$'; m[STAND_POS.y][STAND_POS.x + 1] = '$';   // l'étal
   // 25/11 : plus de décharge (tout se vend à l'étal) ; DUMP_POS reste pour les anciens appels
-  for (const [x, y] of [[3, 3], [21, 3], [4, 13], [20, 14], [8, 15], [23, 10]]) m[y][x] = 'T';
+  for (const [x, y] of [[3, 3], [21, 3], [4, 13], [8, 15]]) m[y][x] = 'T';   // 06/12 : plus d'arbre sur l'allée de la grotte
   border(m, [[12, 0], [13, 0], [0, 8], [0, 9], [12, H - 1], [13, H - 1]]);
   return m.map(r => r.join(''));
 })();
@@ -812,7 +812,7 @@ export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A
 export const SCENES = {
   farm: { W: CFG.W, H: CFG.H, doors: [
     { x: 4, y: 8, to: 'house', spawn: { x: 5.5, y: 7.4 } },   // 05/12 : cabane plus au sud   // 27/11 (lot 7) : les portes des bâtiments placés par le joueur sont gérées dans actions.js (farmBuildingDoor)
-    { x: 12, y: 8, to: 'grange', spawn: { x: 5.5, y: 5.2 } },
+    { x: 22, y: 8, to: 'grange', spawn: { x: 5.5, y: 5.2 } },
     { x: 16, y: 0, to: 'edge:N' }, { x: 15, y: 0, to: 'edge:N' }, { x: 17, y: 0, to: 'edge:N' },   // 19/11 : au nord (carrière pour la ferme principale)
     ...[15, 16, 17].map(x => ({ x, y: CFG.H - 1, to: 'edge:S' })),   // 27/11 (lot 7) : bords selon la taille de la ferme   // Farmwest : au sud des fermes, le rond-point
     ...[-1, 0, 1].map(k => ({ x: 0, y: Math.floor(CFG.H / 2) + k, to: 'edge:W' })),   // 19/11 : sorties selon l'emplacement de la ferme (FARM_LINKS)
@@ -854,7 +854,7 @@ export const SCENES = {
   parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
   foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'clairiere', spawn: { x: 27.5, y: 9.6 } }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },   // 04/12 : à l'ouest, la grande clairière (avant : la ferme)
   wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]) },   // 27/11 (lot 10) : salles tirées au hasard
-  grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 12.5, y: 9.6 } }] },
+  grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 22.5, y: 9.6 } }] },
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
@@ -1185,5 +1185,10 @@ swapZones('place', 'rondpoint');
 LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => y >= 7 && y <= 10 ? r.slice(0, 18) + '.'.repeat(7) + r.slice(25) : y >= 4 && y <= 13 ? r.slice(0, 21) + r.slice(21, 25).replace(/T/g, 's') + r.slice(25) : r);   // (plus d'arbre près de la nouvelle sortie)
 LAYOUTS.rondpoint = LAYOUTS.rondpoint.map((r, y) => r.split('').map((c, x) => c === 'F' && !(x >= 12 && x <= 13 && y >= 8 && y <= 9) ? '.' : c).join(''));   // 05/12 : fontaine plus petite
 // 05/12 (l'utilisateur) : à l'est de la place de l'étal, un chemin mène à une petite grotte sous la montagne (fermée pour l'instant).
-export const PLACE_GROTTE = { x: 23, y: 6, w: 3, h: 6 };
-LAYOUTS.place = LAYOUTS.place.map((r, y) => r.split('').map((c, x) => x >= PLACE_GROTTE.x && y >= PLACE_GROTTE.y && y < PLACE_GROTTE.y + PLACE_GROTTE.h ? 'G' : x >= 18 && x < PLACE_GROTTE.x && y >= 7 && y <= 10 ? '.' : c).join(''));
+// 06/12 (l'utilisateur : « un tas de bouillie ») : la grotte bouchait la sortie est (route de la montagne) et le chemin faisait 4 cases
+// de large. Maintenant : un chemin net de 2 cases (rangées 8-9) jusqu'à la sortie est, et la grotte au sud-est, au bout d'une allée.
+export const PLACE_GROTTE = { x: 22, y: 11, w: 4, h: 6 };
+LAYOUTS.place = LAYOUTS.place.map((r, y) => r.split('').map((c, x) => x >= PLACE_GROTTE.x && y >= PLACE_GROTTE.y && y < PLACE_GROTTE.y + PLACE_GROTTE.h ? 'G'
+  : (y === 8 || y === 9) && x >= 14 && x <= 25 ? (x === 25 ? c : '.')
+  : (x === 20 || x === 21) && y >= 10 && y <= 14 ? '.'
+  : x >= 18 && x <= 24 && (y === 7 || y === 10 || (y === 6 && x >= 23)) ? 'g' : c).join(''));

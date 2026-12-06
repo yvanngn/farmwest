@@ -4,15 +4,15 @@ import { CFG } from '../config.js';
 
 // 05/12 (l'utilisateur) : cabane (7 × 5) et grange (6 × 5) plus grandes et descendues de 3 cases ; tout le reste en découle.
 export const HOUSE = { x0: 1, y0: 4, x1: 7, y1: 8, door: { x: 4, y: 8 } };
-export const GRANGE = { x0: 9, y0: 4, x1: 14, y1: 8, door: { x: 12, y: 8 } };
+export const GRANGE = { x0: 19, y0: 4, x1: 24, y1: 8, door: { x: 22, y: 8 } };   // 06/12 (l'utilisateur) : grange plus à droite, de l'autre côté du chemin nord-sud (écart avec la cabane)
 export const FARM_ROW = 10;   // le chemin est-ouest devant les bâtiments (avant : 5)
 export const SPAWN = { x: 4.5, y: 9.8 };
 export const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
 export const isHouse = (x, y) => inRect(x, y, HOUSE.x0, HOUSE.y0, HOUSE.x1, HOUSE.y1);
-export const MAILBOX_AT = { x: 8, y: 8 };   // 05/12 : entre la cabane et la grange
+export const MAILBOX_AT = { x: 11, y: 8 };   // 06/12 : à l'écart de la cabane (sa fenêtre de réparation ne s'ouvre plus devant la boîte)
 export const isBin = () => false;   // 19/11 : plus de bac de vente (l'étal du centre-ville le remplace)
 export const isPlot = () => false;   // 27/11 (lot 7) : plus de champ imposé : on trace ses carrés au doigt (mode labour)
-export const PEN_BOUNDS = { x0: 19.5, y0: 8.5, w: 13, h: 4 };
+export const PEN_BOUNDS = { x0: 19.5, y0: 11.5, w: 13, h: 4 };
 export const ROAM_BOUNDS = { x0: 3, y0: FARM_ROW + .2, w: 12, h: 1.6 };
 import { BUILDINGS, BUILD_Y0, BUILD_Y1, FARM_LINKS } from '../data/buildings.js';
 import { bpos } from '../systems/placement.js';
@@ -177,7 +177,28 @@ export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
 export function tidyFarm(S) {
   const o = S.objs; if (!o) return 0; let n = 0;
   for (const k of Object.keys(o)) { const [x, y] = k.split(',').map(Number); if (o[k].t === 'bigtree') continue;
-    if (isHouse(x, y) || isGrange(x, y) || isPath(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y) || (x === 8 && y === 5)) { delete o[k]; n++; } }
+    if (isHouse(x, y) || isGrange(x, y) || isPath(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y) || (x === 18 && y === 6)) { delete o[k]; n++; } }
+  n += moveBuildingsOffGrange(S);   // 06/12 : grange déplacée à droite : un bâtiment posé à cet endroit est remis plus bas
   if ((S.scene || 'farm') === 'farm' && S.x != null && (isHouse(Math.floor(S.x), Math.floor(S.y)) || isGrange(Math.floor(S.x), Math.floor(S.y)))) { S.x = SPAWN.x; S.y = SPAWN.y; }   // le héros n'apparaît pas dans un mur
+  return n;
+}
+
+// 06/12 : un bâtiment placé (ou à sa place d'origine) qui chevauche la nouvelle grange est reposé sur une place libre.
+export function moveBuildingsOffGrange(S) {
+  const B = S.built; if (!B) return 0; let n = 0;
+  const hit = (r, x0, y0, x1, y1) => r.x0 <= x1 && r.x1 >= x0 && r.y0 <= y1 && r.y1 + 1 >= y0;
+  for (const id of Object.keys(BUILDINGS)) {
+    const p = bpos(B, id); if (!p || !hit(p, GRANGE.x0 - 1, GRANGE.y0, GRANGE.x1 + 1, GRANGE.y1 + 1)) continue;
+    const w = p.x1 - p.x0 + 1, others = Object.keys(BUILDINGS).filter(k => k !== id).map(k => bpos(B, k)).filter(Boolean);
+    const free = (x, y) => !isHouse(x, y) && !isGrange(x, y) && !isPath(x, y) && !(x === MAILBOX_AT.x && y === MAILBOX_AT.y) && !others.some(o => x >= o.x0 - 1 && x <= o.x1 + 1 && y >= o.y0 && y <= o.y1 + 1);
+    let spot = null;
+    for (let y = FARM_ROW + 2; y < CFG.H - 4 && !spot; y++) for (let x = 19; x < CFG.W - w - 1 && !spot; x++) {
+      let ok = true; for (let yy = y; yy <= y + 2 && ok; yy++) for (let xx = x; xx < x + w && ok; xx++) if (!free(xx, yy)) ok = false;
+      if (ok) spot = { x, y };
+    }
+    if (!spot) continue;
+    B[id] = { x: spot.x, y: spot.y }; n++;
+    if (S.objs) for (let yy = spot.y; yy <= spot.y + 2; yy++) for (let xx = spot.x; xx < spot.x + w; xx++) delete S.objs[xx + ',' + yy];
+  }
   return n;
 }
