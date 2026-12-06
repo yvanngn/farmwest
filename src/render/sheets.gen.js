@@ -53,5 +53,6 @@ export const SHEETS = {
   hero_hr_axe: { fw: 41, fh: 56, sw: 49, sh: 66, n: 3, url: 'assets/sheets/hero_hr_axe.webp?h=35bfddf2', mask: 'assets/sheets/hero_hr_axe.mask.webp?h=1ab38638' },
   hero_hr_pick: { fw: 37, fh: 53, sw: 40, sh: 58, n: 3, url: 'assets/sheets/hero_hr_pick.webp?h=c0b0273e', mask: 'assets/sheets/hero_hr_pick.mask.webp?h=939ae9e3' },
   hero_fm_axe: { fw: 32, fh: 44, sw: 38, sh: 53, n: 3, url: 'assets/sheets/hero_fm_axe.webp?h=c13da9ad', mask: 'assets/sheets/hero_fm_axe.mask.webp?h=93fb2ed7' },
-  hero_fm_pick: { fw: 51, fh: 51, sw: 62, sh: 62, n: 3, url: 'assets/sheets/hero_fm_pick.webp?h=acdbe83a', mask: 'assets/sheets/hero_fm_pick.mask.webp?h=c68a3b4d' }
+  hero_fm_pick: { fw: 51, fh: 51, sw: 62, sh: 62, n: 3, url: 'assets/sheets/hero_fm_pick.webp?h=acdbe83a', mask: 'assets/sheets/hero_fm_pick.mask.webp?h=c68a3b4d' },
+  lilly_v3: { fw: 27, fh: 46, sw: 36, sh: 62, n: 4, stand: 4, url: 'assets/sheets/lilly_v3.webp?h=032f7b9d' }
 };

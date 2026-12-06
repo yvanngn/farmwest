@@ -27,6 +27,7 @@ PL = [
   dict(name='michou_v3', path='docs/sprites/michou-v3.jpg', H=44, flip=False, backfix={}),   # 01/12 : Michou, le magasin général ; profil déjà vers la gauche
   dict(name='gerald_v3', path='docs/sprites/gerald-v3.jpg', H=46, flip=False, backfix={}, keep=228),   # 01/12 : Gérald (grand) ; profil déjà vers la gauche ; keep : tablier blanc cassé non rongé
   dict(name='ivan_v3', path='docs/sprites/ivan-v3.png', H=44, flip=False, backfix={}, pflip=(3,)),   # 01/12 : Ivan, le musée ; profil case 4 tournée vers la droite → retournée ; ivan-v3.png = l'original (ivan-v3.jpg) dont le bras en trop de la case 2 du profil est effacé
+  dict(name='lilly_v3', path='docs/sprites/lilly-v3.png', H=46, flip=False, backfix={}),   # 06/12 : Mme Lilly Mytooth, la maîtresse (assez grande) ; profil déjà vers la gauche ; case R1C2 redessinée (livre)
   dict(name='mary_v3', path='docs/sprites/mary-v3.png', H=44, flip=False, backfix={}),   # 01/12 : Mary, la bibliothèque ; foulard et pantalon bleus de 4 cases recolorés en rouge / marron (mary-v3.png, original mary-v3.jpg)
   dict(name='mikou_v3', path='docs/sprites/mikou-v3.png', H=44, flip=False, backfix={}),   # 02/12 : Mikou la poissonnière ; tête de la case profil 2 retournée (mikou-v3.png, original mikou-v3.jpg)
   dict(name='ani_chicken', path='docs/sprites/poule-v3.jpg', H=15, flip=False, backfix={}, pflip=(2, 3)),   # 02/12 : poule (Gemini) ; profil cases 3 et 4 tournées à droite → retournées

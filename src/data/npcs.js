@@ -709,7 +709,7 @@ Object.assign(NPCS, { redrhum: REDRHUM });
 // Mister Bunny ; personne ne sait d'où il vient (src/systems/ecole.js).
 export const LILLY = {
   id: 'lilly', name: 'Mme Lilly Mytooth', de: "d'elle", color: '#a88ac0', voice: 'voiceLuna',
-  look: { folk: 'lilly', body: 'f', bottom: 'robe', skin: '#f2d2b8', hair: 1, hairC: '#6a4a3a', shirt: '#7a5a8a', pants: '#7a5a8a', shoes: '#3a2a22' },
+  look: { planche: 'lilly_v3', folk: 'lilly', body: 'f', bottom: 'robe', skin: '#f2d2b8', hair: 1, hairC: '#6a4a3a', shirt: '#7a5a8a', pants: '#7a5a8a', shoes: '#3a2a22' },
   home: 'lilly', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'ecole', at: { x: 6, y: 2.9 }, from: 600, to: 960 },
   traits: ['La maîtresse de l’école'], taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },
   chat: ["Bonjour ! Je suis Mme Mytooth, la maîtresse de l'école.", "L'école est ouverte de 10 h à 16 h.", "Jade est ma seule élève."],
