@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.88** — 2026-12-06 23:48 — école, maison de Lony et buisson dessinés
 - **0.6.87** — 2026-12-06 17:56 — Lony et Mister Bunny dessinés
 - **0.6.86** — 2026-12-06 17:43 — Mme Lilly Mytooth dessinée
 - **0.6.85** — 2026-12-06 17:12 — niveau 9 : école, Mme Mytooth, Lony et Mister Bunny

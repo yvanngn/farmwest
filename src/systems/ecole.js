@@ -92,7 +92,7 @@ export function ecoleTick(g) {
 // Dessins de secours (émojis) en attendant Gemini.
 export function decorsEcole(S) {
   const out = [];
-  if (S.scene === 'clairiere') out.push({ x: BUISSON.x + 1, y: BUISSON.y + 1.3, e: '🌳', grand: true });
+  if (S.scene === 'clairiere') out.push({ x: BUISSON.x + 1, y: BUISSON.y + 1.3, e: '🌳', grand: true, sprite: 'buisson_lony', w: 2.6 });   // 06/12 : dessin Gemini (l'émoji reste en secours)
   if (S.scene === 'quartier' && lonyQ(S).entre && !lonyMaison(S)) { const L = QUARTIER.lony; out.push({ x: L.x + L.w / 2, y: L.y + 1.5, e: '🚧', moyen: true }); if (lonyQ(S).etapes) out.push({ x: L.x + L.w / 2, y: L.y + 2.6, e: '🪵'.repeat(lonyQ(S).etapes), petit: true }); }
   return out;
 }
