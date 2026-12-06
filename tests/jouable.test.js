@@ -19,8 +19,8 @@ test('20/11 : nouvelle partie jouable — l’intro se termine et on peut marche
   }
   assert.equal(introActive(g.S), false, 'l’intro se termine');
   assert.equal(g.S.scene, 'farm'); assert.equal(g.introWait, false); assert.ok(!g.ride);
-  g.player ||= {}; const x0 = g.S.x, y0 = g.S.y;
-  for (let i = 0; i < 20; i++) { updatePlayer(g, .05, { up: true }); t += 50; }
+  g.player ||= {}; const x0 = g.S.x, y0 = g.S.y;   // 06/12 : arrivée devant la cabane (au nord, sa porte) : on avance vers l'est
+  for (let i = 0; i < 20; i++) { updatePlayer(g, .05, { right: true }); t += 50; }
   assert.ok(Math.hypot(g.S.x - x0, g.S.y - y0) > .5, 'le héros avance');
   assert.notEqual(act(g, Math.floor(g.S.x), Math.floor(g.S.y) - 1), undefined, 'une action répond');
 });

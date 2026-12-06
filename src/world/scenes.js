@@ -849,7 +849,7 @@ export const SCENES = {
   town: { W: TOWN_W, H: TOWN_H, outdoor: true, doors: [{ x: TOWN_AVENUE[0], y: TOWN_H - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
   house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },
   maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },   // la cabane agrandie (même porte sur la ferme)
-  coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 8.9 } }] },
+  coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 10.9 } }] },
   // Forêt : à l'est du centre-ville ; au-delà (est), la zone de la Caverne sombre (fermée pour l'instant).
   parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
   foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'clairiere', spawn: { x: 27.5, y: 9.6 } }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },   // 04/12 : à l'ouest, la grande clairière (avant : la ferme)
@@ -881,7 +881,7 @@ export const SCENES = {
   luna: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 8.5, y: 6.8 } }] },
   // Quartier résidentiel, au sud de la ferme : les maisons des habitants.
   quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 6.5, y: 7.4 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
-  pigsty: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 20.5, y: 8.9 } }] },
+  pigsty: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 20.5, y: 10.9 } }] },
   barn: { W: 12, H: 8, doors: [{ x: 5, y: 7, to: 'farm', spawn: { x: 28.5, y: 8.9 } }] }
 };
 
