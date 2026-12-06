@@ -120,7 +120,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | economy.js | Argent : vente, boutique, fabrication. | 21 | audio, collection, coopjob, counters … |
 | entree.js | 30/11 (soir) : toucher une entrée (porte, façade d'un magasin, y compris la partie du dessin qui dépasse du plan) : on y va et on entre tout de suite, | 1 | batiments, entree |
 | equip.js | 19/11 (demande de l'utilisateur) : équipement (menu → 🎽 Équipement). Emplacements : tête, corps, pieds, accessoire. | 8 | economy, equip, forge |
-| etal.js | 20/11 (demande de l'utilisateur) : quête « Le premier étal ». Logique pure. | 12 | counters, quetes2011 |
+| etal.js | 20/11 (demande de l'utilisateur) : quête « Le premier étal ». Logique pure. | 13 | counters, quetes2011 |
 | examine.js | Commentaire du héros sur un élément du décor qu'on ne peut pas prendre. | 1 | ergonomie, examine |
 | fantome.js | 04/12 (demande de l'utilisateur) : la quête du fantôme, refaite. Au nord de la ferme, le sentier (panneau : ↑ la carrière, | 22 | ghost |
 | farming.js | Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter. | 11 | agriculture, audio, champ, ergonomie … |
@@ -140,7 +140,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | home.js | 27/11 (lot 8 du patch 0.3.0, [18]) : la maison qui grandit. Logique pure (pas de DOM). | 14 | home |
 | horses.js | 27/11 (lot 4 du patch 0.3.0, [13], demande de l'utilisateur) : les chevaux du ranch se déplacent naturellement : ils marchent, | 4 | horses |
 | igorvisit.js | 03/12 (demande de l'utilisateur) : plus de marteau au départ. Au réveil du jour 2, Igor vient sur la ferme, donne le marteau, | 4 | igorvisit |
-| intro.js | Farmwest, lot 3 : nouveau début de partie. Logique pure (pas de DOM). | 23 | debut, farms, igorvisit, jouable |
+| intro.js | Farmwest, lot 3 : nouveau début de partie. Logique pure (pas de DOM). | 24 | debut, farms, igorvisit, jouable |
 | inventory.js | Sac à cases : chaque case contient au plus stackSize(S) unités d'un même objet. | 26 | collection, combat-resources, cooking, economy … |
 | jobs.js | Métiers (forgeron, alchimiste, couturier, joaillier, cuisinier) : XP gagnée en fabriquant ou en cuisinant. Logique pure. | 4 | debut, pots |
 | journal.js | 19/11 (demande de l'utilisateur) : le journal, posé sur la table de la cabane. Il garde les 200 dernières activités du joueur | 8 | journal-blockers |
@@ -177,7 +177,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | skills.js | Expérience de minage et amélioration des outils (forge). | 14 | agriculture, debut, progression, world-animals-market |
 | social.js | Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour. | 33 | cachette, carriere, clinic, counters … |
 | stair.js | 29/11 (demande de l'utilisateur) : l'escalier de la carrière du haut. Simplet propose de creuser, en ligne droite, 20 marches | 12 | escalier, igorvisit |
-| stand.js | 19/11 (demande de l'utilisateur) : l'étal du centre-ville, à côté de la fontaine, remplace le bac de vente (façon Hay Day). | 41 | quetes2011, sauvegarde-fuzz, stand |
+| stand.js | 19/11 (demande de l'utilisateur) : l'étal du centre-ville, à côté de la fontaine, remplace le bac de vente (façon Hay Day). | 43 | quetes2011, sauvegarde-fuzz, stand |
 | stats.js | 27/11 (lot 3 du patch 0.3.0, [8], demande de l'utilisateur) : statistiques du joueur (menu → 📊 Statistiques). | 5 | stats, week1 |
 | succes.js | 04/12 (demande de l'utilisateur) : succès et trophées. Des objectifs à long terme (collections, records, amitiés…), | 5 | patch07b |
 | texts.js | 27/11 (soir, demande de l'utilisateur) : tous les textes du jeu modifiables depuis le jeu (mode god), enregistrés en base et | 20 | nuit27, pages, registre-commun, social … |
@@ -193,7 +193,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | zonetrees.js | 25/11 (demande de l'utilisateur) : couper les arbres du centre-ville et du ranch, et les palmiers de la plage (qui lâchent | 4 | zonetrees |
 | zoo.js | 25/11 (demande de l'utilisateur) — niveau 12 : le zoo, au sud du musée. Fermé avant le niveau 12 ; une lettre du Maire | 6 | zoo |
 
-### Données — `src/data/` (47 fichiers)
+### Données — `src/data/` (48 fichiers)
 
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
@@ -228,6 +228,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | outils.js | 03/12 (patch 0.6.0, lot 6, demande de l'utilisateur) : onglet Outils du sac et tuto de chaque outil (registre, groupe AUTRES). | 1 | — |
 | pages.js | 29/11 (demande de l'utilisateur) : les 100 pages égarées du livre de la cabane. On les trouve en creusant les petits tas de | 3 | pages |
 | patterns.js | soon: true = patron pas encore disponible (affiché « Bientôt »). Seul le chaudron est en vente pour l'instant. | 4 | level, saloon, zonetrees |
+| persotexts.js | 05/12 (demande de l'utilisateur, inspiré de SAMS) : textes de la personnalisation avancée du héros (éditeur de textes). | 1 | — |
 | questinfo.js | 01/12 (demande de l'utilisateur) : fiche des quêtes pour le mode god — à quel niveau elles apparaissent et ce qui les déclenche. | 1 | — |
 | raoul.js | 25/11 (demande de l'utilisateur) : Raoul le voyageur — fruits exotiques et composants rares (pour des fabrications à venir). | 4 | raoul, sheets |
 | recipes.js | Recettes qu'on connaît et qu'on fabrique n'importe où (onglet « Recettes »). Au début : seulement le feu. | 9 | chests, cooking, economy, furniture … |
@@ -250,42 +251,43 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
 | carriere_haut_layout.js | Plan de la carrière du haut : 75 × 56 tuiles de 16 px (1200 × 896 px, la taille exacte de l'image assets/carriere_haut.jpg). | 1 | — |
-| map.js | Bâtiment construit sur cette case (null sinon). built = S.built. | 48 | acces, camp, cheat, chests … |
+| map.js | 05/12 (l'utilisateur) : cabane (7 × 5) et grange (6 × 5) plus grandes et descendues de 3 cases ; tout le reste en découle. | 54 | acces, camp, cheat, chests … |
 | quarrymouth.js | 19/11 : numéro du jour pour la carrière (les gros cailloux repoussent au bout de quelques jours). | 1 | — |
-| scenes.js | Scènes : la ferme (extérieur) et les intérieurs des bâtiments. | 79 | acces, batiments, bodies, carriere-plan … |
+| scenes.js | Scènes : la ferme (extérieur) et les intérieurs des bâtiments. | 82 | acces, batiments, bodies, carriere-plan … |
 | zonetrees.js | 25/11 (demande de l'utilisateur) : les arbres isolés du centre-ville et du ranch, et les palmiers de la plage, se coupent | 3 | zonetrees |
 
-### Rendu (dessin) — `src/render/` (25 fichiers)
+### Rendu (dessin) — `src/render/` (26 fichiers)
 
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
+| calques.js | 05/12 (essai « calques v3 », demande de l'utilisateur) : le héros assemblé à partir de pièces dessinées par Gemini | 9 | perso |
 | decors.js | Lot 32 (21/11) : décors dessinés d'après les planches fournies par l'utilisateur (docs/sprites/decors/*.jpg → | 20 | decors |
 | emocats.js | 27/11 (soir, demande de l'utilisateur) : deux émojis maison, un chat gris et un chat blanc (il n'existe pas d'émoji de chat | 3 | — |
-| folk.js | Personnages en « pixel moderne » (32 × 64), validés le 18/11 d'après la planche de référence (docs/personnages-reference.jpg). | 11 | ergonomie, folk, social |
+| folk.js | Personnages en « pixel moderne » (32 × 64), validés le 18/11 d'après la planche de référence (docs/personnages-reference.jpg). | 11 | ergonomie, folk, perso, social |
 | furniture.js | 27/11 (soir) : dessin des meubles posés dans la maison (pixel art du code). r = rotation (0-3) ; vu du dessus, légère face. | 3 | furniture |
 | ground.js | Couche statique pré-rendue (sol texturé, rivages, clôtures, bâtiments). | 9 | — |
 | heroDoll.js | Héros en « poupée de sprites » (17/11) : dessiné pixel par pixel dans l'esprit des planches de l'utilisateur | 6 | — |
 | interiors.js | Intérieurs pré-rendus (maison, poulailler, porcherie, bergerie) à partir des plans de world/scenes.js. | 1 | decors |
 | itemart.js | 19/11 : icônes d'objets refaites en « pixel moderne » (32 × 32, comme les personnages) : formes vectorielles rendues en pixels | 3 | — |
 | itemicons.js | Farmwest (7f) : icônes d'objets en pixel art (16×16, contour sombre), à la place des émojis dans le sac, les | 1 | — |
-| mapimage.js | 04/12 : carte v4 (sentier, cimetière, grande clairière, forêt déplacée, mausolée, tente de Red Rhum) — docs/carte-region-v4.jpg, 1408 × 768 = 88 × 48  | 1 | regionmap |
+| mapimage.js | 05/12 : carte v6 (plan à l'échelle tiré du code, docs/plan-zones-code.png) — docs/carte-region-v6.jpg, 1024 × 1024 = 64 × 64 cases de 16 px | 1 | regionmap |
 | paperdoll.js | Farmwest (18/11) : « poupée » des personnages dessinée par le code, dans le style validé sur Manu. | 6 | paperdoll |
 | pixel.js | Outils pixel art partagés : ombrage, disques pixelisés, contours, cache de sprites. | 13 | terrain |
 | pixfont.js | Petite police pixel (3 × 5) pour les enseignes et panneaux dessinés dans le décor : | 4 | ergonomie |
 | plageloot.js | 29/11 : coquillages et crabes de la plage (dessinés par code, petits). Le crabe se dandine un peu sur le côté. | 1 | — |
 | props.js | 18/11 (soir) : décors animés au niveau des personnages « pixel moderne » : même moteur (formes vectorielles → pixels, | 9 | — |
-| quarry.js | 19/11 : décors de la carrière (gravier gris-beige, parois en terrasses) et de la carrière profonde (canyon de grès rouge, | 2 | — |
+| quarry.js | 19/11 : décors de la carrière (gravier gris-beige, parois en terrasses) et de la carrière profonde (canyon de grès rouge, | 3 | — |
 | regionmap.js | Lot 10 : carte de la région refaite comme docs/carte-region-farmwest.jpg, pré-rendue en grand (88 × 48 cases de 16 px, | 8 | regionmap |
 | renderer.js | 03/12 : image des objets lâchés au sol (et leur contour sombre, préparé une fois) | 1 | counters, netdrops, perso, robustesse |
 | sprites.js | Sprites pixel art procéduraux, ombrés et contourés, mis en cache. | 31 | debut, perso, sheets |
-| tenue.js | 04/12 (demande de l'utilisateur) : personnages personnalisables (« tenues »). Un MANNEQUIN (planche Gemini où chaque partie | 11 | sheets |
+| tenue.js | 04/12 (demande de l'utilisateur) : personnages personnalisables (« tenues »). Un MANNEQUIN (planche Gemini où chaque partie | 20 | sheets, tenue |
 | terrain.js | Farmwest (lot 7a) : palette Far West et peintres de sol partagés par toutes les zones (pré-rendu, une fois par saison). | 23 | terrain |
 | town.js | Centre du village pré-rendu : place pavée, halle du marché, panneau d'affichage, | 6 | — |
 | trainimg.js | 20/11 : train fourni par l'utilisateur (docs/sprites/train.jpg), vu de dessus, locomotive en bas (il arrive du nord). 32 × 279 px. | 1 | — |
 | west.js | Farmwest (lot 2) : décors pré-rendus des nouvelles zones — rond-point, ranch du Maire, zone portuaire. | 3 | — |
 | wild.js | Terres sauvages pré-rendues : herbe plus sombre et touffue, arbres serrés en bordure, | 8 | battle, debut, dedale, gforet … |
 
-### Interface — `src/ui/` (39 fichiers)
+### Interface — `src/ui/` (40 fichiers)
 
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
@@ -295,7 +297,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | calendarPanel.js | 19/11 : fenêtre du grand panneau de la place : météo (aujourd'hui + 3 jours) et événements à venir. | 1 | — |
 | cheatPanel.js | 25/11 (demande de l'utilisateur) : menu de test d'Yvan — se téléporter partout (même les zones pas encore ouvertes), | 1 | — |
 | chestPanel.js | Fenêtre d'un coffre : le sac à gauche, le coffre à droite ; toucher une case déplace une pile (ou tout, avec « Tout »). | 1 | — |
-| confort.js | 04/12 (chantier 4 « ergonomie », lot U4, décisions de l'utilisateur) : réglages de confort, mémorisés sur l'appareil. | 9 | — |
+| confort.js | 04/12 (chantier 4 « ergonomie », lot U4, décisions de l'utilisateur) : réglages de confort, mémorisés sur l'appareil. | 10 | ergonomie |
 | controls.js | Commandes tactiles : joystick analogique (gauche), bouton d'action + accès aux roues (droite). | 1 | ergonomie, social, world-multiplayer |
 | customize.js | Écran de personnalisation du personnage. | 3 | — |
 | dialog.js | Bulle de dialogue en bas de l'écran (charte Witch'rok) : nom coloré en police de titre, | 1 | robustesse |
@@ -328,6 +330,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | tradePanel.js | 27/11 (nuit, demande de l'utilisateur) : fenêtre d'échange entre deux joueurs (logique : src/systems/trade.js). | 1 | — |
 | update.js | 25/11 (v0.2.0) : mise à jour du jeu pendant qu'il est ouvert. Le jeu regarde de temps en temps (et à chaque retour | 4 | save |
 | wheel.js | Roues de sélection : outils (avec palier) et objets du sac (places vides visibles). | 1 | — |
+| xpfeed.js | 05/12 (demande de l'utilisateur) : l'XP et les passages de niveau ne passent plus par la bulle d'info du bas (elle cachait | 1 | — |
 
 ### Réseau — `src/net/` (7 fichiers)
 
@@ -364,7 +367,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | arcade-duo.mjs | 26/11 (demande de l'utilisateur) : test de bout en bout de Farm Ball à deux. Deux navigateurs (un par joueur), leurs messages | — | — |
 | audit-code.mjs | 04/12 (chantier qualité, lot Q1) : audit statique du code, sans navigateur, en quelques secondes. | — | — |
 | build-index.mjs | Génère index.html (GitHub Pages) à partir de play.html (page claude.ai) : même contenu, avec doctype et <head>. | — | ergonomie |
-| carriere-escaliers.py | Pose les 4 volées d'escalier (docs/sprites/carriere_escalier.jpg, fournie par l'utilisateur) sur l'image de la carrière du haut : | — | — |
+| carriere-escaliers.py | Escaliers de la carrière du haut, dessinés (plus d'image collée) sur docs/sprites/carriere_haut-v3.png (original, hors du jeu) | — | — |
 | cavalier-essai.py | Cavalier : tout est ramené à l'échelle du jeu (fw/fh de sheets.js), ancré sur la selle et la taille du héros. | — | — |
 | completion.mjs | 04/12 (chantier 4, lot U5) : remet à jour la partie automatique de docs/COMPLETION.md (voir tools/lib/completion-core.mjs). | — | completion |
 | decor-fond-blanc.py | 01/12 : décor fourni par l'utilisateur (Gemini, fond blanc #FFFFFF) → assets/decors/<nom>.png à fond transparent. | — | — |
