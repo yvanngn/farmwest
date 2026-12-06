@@ -95,7 +95,7 @@ export function reperes(z, W, x0, y0, sw, sh, d = 0) {
     while (st.length) { const [a, b] = st.pop(); comp.push([a, b]);
       for (const [p, q] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) { if (p < xa || q < hairTop || p > xb || q >= mid) continue; const kk = q * sw + p, vv = at(p, q); if (!seen.has(kk) && (vv === 1 || vv === 8)) { seen.add(kk); st.push([p, q]); } } }
     if (comp.some(([a, b]) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([p, q]) => { const t = at(a + p, b + q); return t === 9 || t === 10; }))) continue;   // collée au manche : une main
-    if (Math.min(...comp.map(p => p[1])) < hairTop + 8) continue;   // collée au haut des cheveux : une main levée, pas le visage
+    if (!comp.some(([a, b]) => at(a, b) === 8) && Math.min(...comp.map(p => p[1])) < hairTop + 8) continue;   // collée au haut des cheveux, sans les yeux : une main levée, pas le visage
     const score = comp.length + (yeux && comp.some(([a, b]) => at(a, b) === 8) ? 1000 : 0);
     if (!best || score > best.score) { best = comp; best.score = score; }
   }

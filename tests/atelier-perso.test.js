@@ -71,7 +71,8 @@ test('manche d’outil levé compté dans les cheveux par la carte → bois (jam
   const { W, H, z, d } = caseFactice(), z2 = new Uint8ClampedArray(z), d2 = new Uint8ClampedArray(d);
   const set = (x, y, k, rgb) => { const i = (y * W + x) * 4; z2[i] = k; z2[i + 3] = 255; d2[i] = rgb[0]; d2[i + 1] = rgb[1]; d2[i + 2] = rgb[2]; d2[i + 3] = 255; };
   for (let y = 0; y < 2; y++) { set(9, y, 0, [30, 20, 20]); set(10, y, 2, [150, 100, 60]); set(11, y, 0, [30, 20, 20]); }
-  for (let y = 2; y < 5; y++) set(10, y, 2, [150, 100, 60]);   // le manche continue dans les cheveux, de sa couleur
+  for (let y = 2; y < 5; y++) for (let x = 3; x < 17; x++) { const i = (y * W + x) * 4; z2[i + 3] = 0; d2[i + 3] = 0; }   // tête plus basse (cheveux dès la ligne 5) : de la place au-dessus pour le manche
+  for (let y = 2; y < 5; y++) set(10, y, 2, [150, 100, 60]);   // le manche levé au-dessus de la tête, de la couleur des cheveux
   const zz = new Uint8ClampedArray(z2);
   assert.ok(marqueManches(d2, zz, W, 0, 0, W, H) >= 2);
   assert.equal(zz[(0 * W + 10) * 4], 10, 'au-dessus de la tête : bois');
