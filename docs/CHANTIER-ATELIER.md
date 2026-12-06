@@ -10,7 +10,7 @@ But : personnaliser le héros comme on veut, avec un aperçu en direct, dans l'e
 
 ## Lots
 1. ✅ (06/12) **Moteur** : `tenue.js` gère plusieurs mannequins, plusieurs pièces (tête, corps, main) et les rangées de gestes ; une seule planche composée par tenue (cache), rien de recalculé à chaque frame.
-2. **Écran du personnage** : silhouette, couleurs des 7 zones, coiffure, chapeau, outil à l'essai, aperçu en direct (marche, puis gestes) ; le look voyage déjà en multi et dans la sauvegarde.
+2. ✅ (06/12, sans les gestes : lot 4) **Écran du personnage** : silhouette, couleurs des 7 zones, coiffure, chapeau, outil à l'essai, aperçu en direct (marche, puis gestes) ; le look voyage déjà en multi et dans la sauvegarde.
 3. **Outils de préparation** : `tools/persos/zones.py` repère zones, tête et main sur les nouvelles planches, découpe une demande Gemini de 4 cases et la range au bon endroit de la planche.
 4. **Gestes** : branchement de la hache, de la pioche, du marteau, de l'épée et de la canne sur le héros en tenue.
 5. **Personnages de base** refaits avec l'outil, un par un ; retrait des calques v3.

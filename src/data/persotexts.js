@@ -14,5 +14,9 @@ export const PERSO_TEXTS = {
   coiffure: 'Coiffure', couleurCheveux: 'Couleur', barbe: 'Barbe',
   haut: 'Haut', couleurHaut: 'Couleur du haut', dessus: 'Par-dessus', couleurDessus: 'Couleur du par-dessus',
   bas: 'Bas', couleurBas: 'Couleur du bas', chaussures: 'Bottes',
-  chapeau: 'Chapeau', couleurChapeau: 'Couleur du chapeau', foulard: 'Foulard', aucun: 'Aucun'
+  chapeau: 'Chapeau', couleurChapeau: 'Couleur du chapeau', foulard: 'Foulard', aucun: 'Aucun',
+  modeAtelier: '👕 Atelier',
+  atelierInfo: 'Choisis ta silhouette, les couleurs de chaque partie, un chapeau et un outil : l’aperçu bouge en direct.',
+  ongletsAtelier: { modeles: 'Modèles', silhouette: 'Silhouette', couleurs: 'Couleurs', tete: 'Tête', main: 'Outil' },
+  autreCouleur: 'Autre couleur', couleurAccessoire: 'Couleur du bonnet ou du ruban', mainsLibres: 'Mains libres'
 };
