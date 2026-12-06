@@ -83,7 +83,9 @@
 - Le look voyage déjà en entier en multi et dans la sauvegarde : rien d'autre à faire pour qu'une tenue soit vue des autres.
 - Outils de préparation : `tools/persos/zones.py` (zones et accroches), `tools/persos/composer.py` (aperçus).
 - **Atelier des personnages, moteur actuel (décision de l'utilisateur, 06/12 après-midi)** : base = **les planches du héros et de l'héroïne** (`hero_h_*`, `hero_f_*` : marche, hache, pioche), qui ont le bon rendu. Moteur `src/render/perso.js` (`L.perso` dans le look) :
-  - carte des parties par planche (`assets/sheets/<planche>.zones.webp`, faite par `python3 -I tools/persos/zones-heros.py` ; 1 peau, 2 cheveux, 3 haut, 5 bas, 6 bottes, 8 yeux, 9 fer, 10 bois) ; recoloration qui garde les ombres ;
+  - **personnages tout prêts** (demande de l'utilisateur) : les 6 héros dessinés (`PERSO_MODELES` : h, hv, hr, f, fm, fa), tels quels par défaut, puis personnalisés ; chaque modèle dit quelles parties il propose ;
+  - carte des parties par planche (`assets/sheets/<planche>.zones.webp` ; 1 peau, 2 cheveux, 3 haut, 4 manches, 5 bas, 6 bottes, 8 yeux, 9 fer, 10 bois, 11 dessus, 12 chapeau) : classiques par `python3 -I tools/persos/zones-heros.py`, autres modèles par `python3 -I tools/persos/zones-modeles.py` d'après `tools/persos/modeles.json` (groupes de couleurs de `couleurs-modele.py` + bande de hauteur ; mosaïque des groupes pour les nommer) ; recoloration qui garde les ombres ;
+  - **outil en couches (suite voulue par l'utilisateur)** : corps chauve en vêtements simples redessiné par Gemini sur nos poses exactes, puis chaque pièce dessinée par Gemini dessus ; essai : `docs/PROMPT_GEMINI_COUCHES.md` ;
   - repères trouvés image par image dans la carte (tête, yeux, visage, cou, taille ; une tache de peau collée au manche ou au haut des cheveux est une main) ;
   - pièces dessinées par le code en attendant Gemini : chapeaux, coiffures (longue = texture des cheveux d'origine prolongée), barbe, moustache, rousseur, foulard, ceinture, salopette/pantalon ;
   - planche composée une fois par réglage et par geste (cache), marge de 8 lignes en haut pour les chapeaux ;

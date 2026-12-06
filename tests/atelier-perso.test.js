@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { normPerso, persoKey, recolorPerso, reperes, composePixels, PERSO_BASES, PERSO_DEFAUT, PERSO_COIFFURES, PERSO_CHAPEAUX, MARGE } from '../src/render/perso.js';
+import { normPerso, persoKey, recolorPerso, reperes, composePixels, PERSO_BASES, PERSO_DEFAUT, PERSO_COIFFURES, PERSO_CHAPEAUX, PERSO_MODELES, MARGE } from '../src/render/perso.js';
 import { SHEETS } from '../src/render/sheets.gen.js';
 
 // case factice 20 × 30 : cheveux (2) lignes 2-8, visage (1) lignes 9-14 avec yeux (8), chemise (3) 15-18, salopette (5) 19-26, bottes (6) 27-28
@@ -60,9 +60,18 @@ test('coiffures : longue ajoute des mèches sous les cheveux, rasée enlève du 
   assert.ok(n(composePixels({ coiffure: 'rase' }, d, z, W, H, S)) < n(nu));
 });
 
-test('chaque planche de base a sa carte des parties', () => {
-  for (const g of ['h', 'f']) for (const k of Object.values(PERSO_BASES[g])) {
+test('chaque personnage tout prêt a ses 3 planches et leur carte des parties', () => {
+  for (const g of Object.keys(PERSO_MODELES)) for (const k of Object.values(PERSO_BASES[g])) {
     assert.ok(SHEETS[k], `${k} existe`);
-    assert.ok(fs.existsSync(new URL(`../assets/sheets/${k}.zones.webp`, import.meta.url)), `${k}.zones.webp : python3 -I tools/persos/zones-heros.py`);
+    assert.ok(fs.existsSync(new URL(`../assets/sheets/${k}.zones.webp`, import.meta.url)), `${k}.zones.webp : python3 -I tools/persos/zones-heros.py ou zones-modeles.py`);
   }
+});
+
+test('personnage tout prêt : modèle inconnu → héros, le modèle à chapeau ne reçoit pas de chapeau du code', () => {
+  assert.equal(normPerso({ base: 'hv' }).base, 'hv');
+  assert.equal(normPerso({ base: 'xx' }).base, 'h');
+  assert.ok(PERSO_MODELES.hr.chapeau && PERSO_MODELES.fa.chapeau && !PERSO_MODELES.hv.chapeau);
+  const { W, H, z, d } = caseFactice(), S = { sw: W, sh: H, fw: W, fh: H };
+  const n = R => { let k = 0; for (let i = 3; i < R.D.length; i += 4) if (R.D[i]) k++; return k; };
+  assert.equal(n(composePixels({ base: 'hr', chapeau: 'cowboy' }, d, z, W, H, S)), n(composePixels({ base: 'hr' }, d, z, W, H, S)));
 });

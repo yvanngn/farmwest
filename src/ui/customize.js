@@ -6,7 +6,7 @@ import { HERO_OPTS } from '../render/folk.js';
 import { PERSO_TEXTS as PT } from '../data/persotexts.js';   // 05/12 : personnalisation avancée
 import { CALQ_DEFAUT } from '../render/calques.js';   // 05/12 : essai calques v3
 import { GRASS } from '../render/ground.js';
-import { PERSO_NUANCIER, PERSO_CHAPEAUX, PERSO_BARBES, PERSO_COIFFURES, normPerso } from '../render/perso.js';   // 06/12 : atelier (planches du héros + pièces)
+import { PERSO_NUANCIER, PERSO_CHAPEAUX, PERSO_BARBES, PERSO_COIFFURES, PERSO_MODELES, normPerso } from '../render/perso.js';   // 06/12 : atelier (planches du héros + pièces)
 const ATELIER_ONGLETS = ['corps', 'cheveux', 'visage', 'habits', 'chapeau'];
 
 const ROT_L = [2, 3, 1, 0], ROT_R = [3, 2, 0, 1];
@@ -37,14 +37,17 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
       const coul = (title, nm, k) => { const cur = k ? P[k] : P.c[nm], at = k ? `data-pk="${k}"` : `data-pc="${nm}"`, ati = k ? `data-pki="${k}"` : `data-pci="${nm}"`;
         return `<div style="margin-top:8px"><b>${title}</b><div class="row">` + PERSO_NUANCIER[nm].map(v => `<div class="chip ${cur === v ? 'sel' : ''}" style="background:${v}" ${at} data-v="${v}"></div>`).join('')
           + `<input type="color" value="${cur || PERSO_NUANCIER[nm][0]}" ${ati} aria-label="${PT.autreCouleur}" title="${PT.autreCouleur}"></div></div>`; };
+      const M = PERSO_MODELES[P.base], a = nm => M.parties.includes(nm);   // parties que ce personnage permet de recolorer
       const C = {
-        corps: choix(PT.sexe, 'base', ['h', 'f'], PT.atelierBases) + coul(PT.peau, 'peau') + coul(PT.yeux, 'yeux'),
-        cheveux: choix(PT.coiffure, 'coiffure', PERSO_COIFFURES, PT.coiffuresAtelier) + coul(PT.couleurCheveux, 'cheveux'),
-        visage: choix(PT.barbe, 'barbe', PERSO_BARBES, PT.barbesAtelier) + ouiNon(PT.moustache, 'moustache') + (P.barbe || P.moustache ? coul(PT.couleurBarbe, 'barbe', 'barbeC') : '') + ouiNon(PT.rousseur, 'rousseur'),
-        habits: coul(PT.couleurHaut, 'haut') + choix(PT.bas, 'bas', ['salopette', 'pantalon'], PT.typesBas) + coul(PT.couleurBas, 'bas') + coul(PT.chaussures, 'bottes')
+        corps: coul(PT.peau, 'peau') + coul(PT.yeux, 'yeux'),
+        cheveux: a('cheveux') ? choix(PT.coiffure, 'coiffure', PERSO_COIFFURES, PT.coiffuresAtelier) + coul(PT.couleurCheveux, 'cheveux') : '',
+        visage: (M.sexe === 'h' ? choix(PT.barbe, 'barbe', PERSO_BARBES, PT.barbesAtelier) + ouiNon(PT.moustache, 'moustache') + (P.barbe || P.moustache ? coul(PT.couleurBarbe, 'barbe', 'barbeC') : '') : '') + ouiNon(PT.rousseur, 'rousseur'),
+        habits: (a('dessus') ? coul(PT.dessusNoms[P.base] || PT.dessus, 'dessus') : '') + (a('haut') ? coul(PT.couleurHaut, 'haut') : '') + (a('manches') ? coul(PT.manches, 'manches') : '')
+          + (M.salopette ? choix(PT.bas, 'bas', ['salopette', 'pantalon'], PT.typesBas) : '') + coul(PT.couleurBas, 'bas') + coul(PT.chaussures, 'bottes')
           + ouiNon(PT.ceinture, 'ceinture') + (P.ceinture ? coul(PT.couleurCeinture, 'ceinture', 'ceintureC') : '') + ouiNon(PT.foulard, 'foulard') + (P.foulard ? coul(PT.couleurFoulard, 'foulard', 'foulardC') : ''),
-        chapeau: choix(PT.chapeau, 'chapeau', PERSO_CHAPEAUX, PT.chapeauxAtelier) + (P.chapeau && P.chapeau !== 'paille' ? coul(PT.couleurChapeau, 'chapeau', 'chapeauC') : '') };
-      $('#lookOpts').innerHTML = mode + `<p class="info">${PT.atelierInfo}</p><div class="row ongletsPerso">` + ATELIER_ONGLETS.map(k => btn(tabA === k, `data-tab="${k}"`, PT.ongletsAtelier[k])).join('') + `<button data-prand="1">${PT.hasard}</button></div>` + C[tabA];
+        chapeau: M.chapeau ? coul(PT.couleurChapeau, 'chapeau') : choix(PT.chapeau, 'chapeau', PERSO_CHAPEAUX, PT.chapeauxAtelier) + (P.chapeau && P.chapeau !== 'paille' ? coul(PT.couleurChapeau, 'chapeau', 'chapeauC') : '') };
+      const prets = `<div style="margin-top:4px"><b>${PT.toutPrets}</b><div class="row">` + Object.keys(PERSO_MODELES).map(k => btn(P.base === k, `data-pmod="${k}"`, PT.modelesAtelier[k])).join('') + '</div></div>';
+      $('#lookOpts').innerHTML = mode + `<p class="info">${PT.atelierInfo}</p>` + prets + `<div class="row ongletsPerso">` + ATELIER_ONGLETS.map(k => btn(tabA === k, `data-tab="${k}"`, PT.ongletsAtelier[k])).join('') + `<button data-prand="1">${PT.hasard}</button></div>` + C[tabA];
       return;
     }
     if (L.calques) {   // 05/12 : essai « calques v3 » (pièces Gemini, src/render/calques.js)
@@ -87,13 +90,14 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   const pick = a => a[(Math.random() * a.length) | 0], keys = o => Object.keys(o);
   $('#lookOpts').onclick = e => {
     const D = e.target.dataset;
-    if (D.mode != null) { const L = getLook(); delete L.sheet; L.doll = true; delete L.avance; delete L.calques; delete L.tenue; const P = L.perso; delete L.perso; if (D.mode === '1') { L.avance = true; delete L.model; } if (D.mode === '3') { L.perso = P || { base: L.body === 'f' ? 'f' : 'h', c: {} }; tab = 'corps'; } buildOpts(); return; }   // 05/12   // 06/12 : atelier (planches du héros) à la place des calques v3 et du mannequin
-    if (D.pk || D.pc || D.prand) { const L = getLook(); if (!L.perso) return; const P = L.perso;   // 06/12 : atelier
-      if (D.pk) { P[D.pk] = D.b != null ? D.b === '1' : D.v; if (D.pk === 'base') L.body = D.v; }
+    if (D.mode != null) { const L = getLook(); delete L.sheet; L.doll = true; delete L.avance; delete L.calques; delete L.tenue; const P = L.perso, mb = (L.body === 'f' ? 'f' : 'h') + (L.model || ''); delete L.perso; if (D.mode === '1') { L.avance = true; delete L.model; } if (D.mode === '3') { L.perso = P || { base: PERSO_MODELES[mb] ? mb : mb[0], c: {} }; tab = 'corps'; } buildOpts(); return; }   // 05/12   // 06/12 : atelier (planches du héros) à la place des calques v3 et du mannequin
+    if (D.pk || D.pc || D.prand || D.pmod) { const L = getLook(); if (!L.perso) return; const P = L.perso;   // 06/12 : atelier
+      if (D.pmod) { L.perso = { base: D.pmod, c: {} }; L.body = PERSO_MODELES[D.pmod].sexe; buildOpts(); return; }   // personnage tout prêt : tel qu'il est dessiné
+      if (D.pk) P[D.pk] = D.b != null ? D.b === '1' : D.v;
       if (D.pc) P.c = { ...(P.c || {}), [D.pc]: D.v };
-      if (D.prand) { const c = {}; for (const nm of ['peau', 'cheveux', 'haut', 'bas', 'bottes', 'yeux']) c[nm] = pick(PERSO_NUANCIER[nm]); const h = P.base !== 'f';
+      if (D.prand) { const M = PERSO_MODELES[normPerso(P).base], c = {}; for (const nm of M.parties) c[nm] = pick(PERSO_NUANCIER[nm]); const h = M.sexe === 'h';
         L.perso = { base: P.base || 'h', c, coiffure: pick(PERSO_COIFFURES), chapeau: pick(PERSO_CHAPEAUX), chapeauC: pick(PERSO_NUANCIER.chapeau), bas: pick(['salopette', 'pantalon']),
-          barbe: h ? pick(PERSO_BARBES) : '', moustache: h && Math.random() < .3, barbeC: c.cheveux, rousseur: Math.random() < .25, foulard: Math.random() < .4, foulardC: pick(PERSO_NUANCIER.foulard), ceinture: Math.random() < .5, ceintureC: pick(PERSO_NUANCIER.ceinture) }; }
+          barbe: h ? pick(PERSO_BARBES) : '', moustache: h && Math.random() < .3, barbeC: c.cheveux || pick(PERSO_NUANCIER.barbe), rousseur: Math.random() < .25, foulard: Math.random() < .4, foulardC: pick(PERSO_NUANCIER.foulard), ceinture: Math.random() < .5, ceintureC: pick(PERSO_NUANCIER.ceinture) }; }
       buildOpts(); return; }
     if (D.cqrand) { const L = getLook(), O = HERO_OPTS; L.calq = { coiffure: pick(['', 'bataille', 'longs', 'bataille', 'longs']), cheveux: pick(O.hairC2), chemise: pick(O.cloth), manches: pick(O.cloth), pantalon: pick(O.cloth), bottes: pick(O.shoes), ceinture: pick(['#8a5a32', '#3a2a20', '#c8a040', '#2a2a2a']), gilet: '', giletC: pick(O.cloth) }; buildOpts(); return; }   // 05/12
     if (D.cq) { const L = getLook(); L.calq = { ...(L.calq || {}), [D.cq]: D.v }; buildOpts(); return; }   // 05/12 : calques v3

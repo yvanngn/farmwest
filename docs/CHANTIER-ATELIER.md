@@ -33,3 +33,18 @@ personnalise en entier par le code, en attendant que Gemini redessine les pièce
 - À faire : épée, canne et marteau (pas de planche du héros pour ces gestes) ; Gemini redessine les pièces (même place, mêmes repères) ;
   les modèles 2 (vagabond, mécano…) ont besoin de leur carte des parties.
 - Le mannequin (`tenue.js`) reste pour le mode god, sans suite pour l'instant.
+
+## 06/12 (soir) : personnages tout prêts, puis l'outil en couches (demande de l'utilisateur)
+L'utilisateur veut pouvoir tout personnaliser et recréer le vagabond ou la mécano. Premier temps (fait) : comme l'atelier du mode god,
+des **personnages tout prêts** (les 6 héros dessinés, tels quels par défaut) et l'outil de personnalisation par-dessus.
+- ✅ Cartes des parties du vagabond, du ranchero, de la mécano et de l'aventurière (`tools/persos/couleurs-modele.py` : groupes de
+  couleurs et mosaïque pour les nommer ; `tools/persos/modeles.json` : groupe + bande de hauteur → partie ; `zones-modeles.py`).
+- ✅ Chaque modèle propose ses parties (poncho, gilet, veste, manches, chapeau…), les pièces du code restent (chapeau seulement
+  pour les modèles qui n'en ont pas).
+- Limites connues : ce qui est dessiné dans la planche ne s'enlève pas (une coiffure volumineuse sous un chapeau ajouté, un poncho
+  qu'on voudrait retirer). D'où le second temps :
+- **Outil en couches** : corps de base chauve en vêtements simples, redessiné par Gemini sur nos poses exactes ; chaque pièce
+  (coiffure, chapeau, poncho, gilet, combinaison…) dessinée par Gemini sur ce corps, découpée par sa couleur sur la grille d'origine
+  et posée par le jeu. Éléments de tête : 1 demande par élément (3 vues, posées sur la tête à chaque image) ; corps de base : environ
+  9 demandes par silhouette ; vêtement qui change la silhouette : environ 9 demandes chacun.
+- Essai (1 demande) : `docs/PROMPT_GEMINI_COUCHES.md` (marche de face, corps chauve).

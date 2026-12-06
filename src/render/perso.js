@@ -8,11 +8,23 @@
 // Résultat : une planche ordinaire (même grille que l'originale, avec une marge en haut pour les chapeaux), composée UNE fois par
 // réglage (cache) : aucun coût à l'affichage. Les fonctions sans canvas (recolorPerso, reperes) sont testées dans tests/atelier-perso.test.js.
 
-export const PERSO_ZONES = { peau: 1, cheveux: 2, haut: 3, bas: 5, bottes: 6, yeux: 8, fer: 9, bois: 10 };
-export const PERSO_BASES = { h: { marche: 'hero_h_n', hache: 'hero_h_axe', pioche: 'hero_h_pick' }, f: { marche: 'hero_f_n', hache: 'hero_f_axe', pioche: 'hero_f_pick' } };
+export const PERSO_ZONES = { peau: 1, cheveux: 2, haut: 3, manches: 4, bas: 5, bottes: 6, ceinture: 7, yeux: 8, fer: 9, bois: 10, dessus: 11, chapeau: 12 };
+// Personnages tout prêts = les planches dessinées (héros, héroïne et leurs modèles 2), chacune avec sa carte des parties
+// (classiques : tools/persos/zones-heros.py ; autres : tools/persos/zones-modeles.py d'après tools/persos/modeles.json).
+// parties : ce que l'écran propose de recolorer ; chapeau : le modèle en porte un (pas de chapeau du code par-dessus) ;
+// salopette : la salopette peut devenir un pantalon.
+export const PERSO_MODELES = {
+  h: { sexe: 'h', parties: ['peau', 'cheveux', 'yeux', 'haut', 'bas', 'bottes'], salopette: true },
+  hv: { sexe: 'h', parties: ['peau', 'cheveux', 'yeux', 'dessus', 'manches', 'bas', 'bottes'] },
+  hr: { sexe: 'h', parties: ['peau', 'yeux', 'chapeau', 'dessus', 'haut', 'bas', 'bottes'], chapeau: true },
+  f: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'haut', 'bas', 'bottes'], salopette: true },
+  fm: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'dessus', 'bas', 'bottes'] },
+  fa: { sexe: 'f', parties: ['peau', 'cheveux', 'yeux', 'chapeau', 'dessus', 'haut', 'bas', 'bottes'], chapeau: true } };
+export const PERSO_BASES = Object.fromEntries(Object.keys(PERSO_MODELES).map(k => { const s = 'hero_' + k; return [k, { marche: s + '_n', hache: s + '_axe', pioche: s + '_pick' }]; }));
 export const PERSO_NUANCIER = {
   peau: ['#f4c8a0', '#e8b08a', '#c98a62', '#9a6442', '#6a4430'], cheveux: ['#7a4a26', '#2a2026', '#d8a850', '#b8482a', '#e8e0d0', '#6a6a72', '#3a5a9a'],
   haut: ['#c0342e', '#3d6fb5', '#4f7a3a', '#e6dcc5', '#3a3330', '#8a5aa8', '#d89a30'], bas: ['#3f62a8', '#5c4030', '#4a4a40', '#7a6a50', '#2c2c32', '#6a2a2a'],
+  manches: ['#c9ad8c', '#e6dcc5', '#7a8a96', '#5c4030', '#a8343c'], dessus: ['#666f6f', '#603923', '#cc9230', '#577b42', '#3a5a9a', '#8a2a2a', '#d8c8a0'],
   bottes: ['#5a3a24', '#2e2a26', '#7a5a3a', '#4a4a52'], yeux: ['#5a3a22', '#3a6ab0', '#3a8a4a', '#6a6a72', '#a0522d'],
   fer: ['#9aa0aa', '#c9a040', '#6a6e78'], bois: ['#8a5a32', '#5a3a22', '#b08050'],
   chapeau: ['#6a4426', '#d9b860', '#2e2a26', '#a8343c', '#e6dcc5'], barbe: ['#5a3a22', '#2a2026', '#b8482a', '#d8a850', '#a0a0a0'],
@@ -23,7 +35,8 @@ export const PERSO_COIFFURES = ['', 'longue', 'queue', 'chignon', 'rase'];
 export const PERSO_DEFAUT = { base: 'h', c: {}, bas: 'salopette', coiffure: '', chapeau: '', chapeauC: '#6a4426', barbe: '', moustache: false, barbeC: '#5a3a22', rousseur: false, foulard: false, foulardC: '#c0392b', ceinture: false, ceintureC: '#6a4a2a' };
 export const MARGE = 8;   // lignes ajoutées en haut de chaque case (chapeaux)
 
-export const normPerso = P => ({ ...PERSO_DEFAUT, ...(P || {}), c: { ...((P && P.c) || {}) }, base: P && P.base === 'f' ? 'f' : 'h' });
+export const normPerso = P => ({ ...PERSO_DEFAUT, ...(P || {}), c: { ...((P && P.c) || {}) }, base: P && PERSO_MODELES[P.base] ? P.base : 'h' });
+export const persoModele = P => PERSO_MODELES[normPerso(P).base];
 export const persoKey = P => JSON.stringify(normPerso(P));
 
 const hex = h => [1, 3, 5].map(i => parseInt(String(h).slice(i, i + 2), 16) || 0);
@@ -253,7 +266,10 @@ export function composePerso(P0, base, zones, S, doc = typeof document !== 'unde
 }
 // Calcul pur des pixels de la planche composée (testable sans navigateur) : d0, z0 = pixels RGBA de la planche et de sa carte.
 export function composePixels(P0, d0, z0, W, H0, S) {
-  const P = normPerso(P0), rec = recolorPerso(d0, z0, P.c);
+  const P = normPerso(P0), M = PERSO_MODELES[P.base], rec = recolorPerso(d0, z0, P.c);
+  if (M.chapeau) P.chapeau = '';   // le modèle porte déjà son chapeau (recoloré par la partie « chapeau »)
+  if (!M.salopette) P.bas = '';
+  if (!M.parties.includes('cheveux')) P.coiffure = '';
   const rows = Math.round(H0 / S.sh), cols = Math.round(W / S.sw), sh = S.sh + MARGE, H = sh * rows;
   const D = new Uint8ClampedArray(W * H * 4), Z = new Uint8ClampedArray(W * H * 4);
   for (let r = 0; r < rows; r++) for (let y = 0; y < S.sh; y++) {   // chaque rangée descend de MARGE lignes (place des chapeaux)
