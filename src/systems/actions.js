@@ -11,7 +11,7 @@ import { counterClosed } from './counters.js';
 import { bpos, placeBuilding } from './placement.js';
 import { freeToBuild, inForestBlock, inGforetBlock } from '../world/map.js';
 import { gforetTree, chopG, trollAt, trollTalk } from './gforet.js';
-import { museumAct } from './museum.js';
+import { museumAct, poseDeco } from './museum.js';
 import { feedAnimal, zooOpen, ZOO_LEVEL } from './zoo.js';
 import { repairOven } from './resto.js';
 import { buildVeto } from './veto.js';
@@ -198,6 +198,7 @@ function act0(g, tx, ty) {
   if (fireAt(S, tx, ty)) return startCook(g, tx, ty) ? 'cook' : 'fire';
   { const b = pickBush(g, tx, ty); if (b != null) return b ? 'berries' : 'empty'; }
   if (S.sel === 'campfire' && sc === 'farm') return placeFire(g, tx, ty) ? 'fire' : 'missing';
+  if (S.sel && S.sel.startsWith('deco_') && sc === 'farm' && !npc) return poseDeco(g, tx, ty) ? 'deco' : 'missing';   // 06/12 : décors du musée
   if (S.sel === 'tent' && sc === 'farm' && !npc) return pitchTent(g, tx, ty) ? 'pitch' : 'missing';
   { const rp = repairAt(S, tx, ty); if (rp) { if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', AIDE.needHammer); return 'needHammer'; } return contribute(g, rp) ? 'repair' : 'missing'; } }
   if (digTreasure(g, tx, ty)) return 'treasure';

@@ -1,4 +1,5 @@
 import { counterClosed } from './counters.js';
+import { isPath, isSolid, key } from '../world/map.js';
 // 25/11 (demande de l'utilisateur) — niveau 8 : le musée, à l'est du ranch. On rapporte les objets volés trouvés
 // dans les petits tas ; chaque vitrine montre sa collection. Logique pure.
 import { COLLECTIONS, RELICS } from '../data/relics.js';
@@ -7,6 +8,19 @@ import { add, has, museumDone, MUSEUM_PILES } from './inventory.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const MUSEUM_LEVEL = 8, RELIC_CHANCE = .01;   // 1 % par tas (validé le 25/11)
 export const museum = S => (S.museum ||= { found: [], given: [] });
+// 06/12 (niveau 8, l'utilisateur) : vitrine complète → sa copie en décor pour la ferme, un succès (succes.js), et au hasard 100 $ ou une pochette surprise.
+export const PRIME_VITRINE = 100;
+export function recompensesVitrines(g) {
+  const S = g.S, M = museum(S), R = (M.recomp ||= []), out = [];
+  for (const C of COLLECTIONS) {
+    if (R.includes(C.id) || !C.items.every(([id]) => M.given.includes(id))) continue;
+    R.push(C.id); add(g, 'deco_' + C.id, 1);
+    const argent = g.rnd() < .5; if (argent) S.money += PRIME_VITRINE; else add(g, 'pochette_surprise', 1);
+    g.bus.emit('toast', fill(MSG.museum.vitrineRecompense, { n: C.n, i: C.i, cadeau: argent ? MSG.museum.cadeauArgent : MSG.museum.cadeauPochette }));
+    out.push({ id: C.id, argent });
+  }
+  return out;
+}
 // Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
 export function rollRelic(g) {
   const S = g.S; if (level(S) < MUSEUM_LEVEL || g.rnd() >= RELIC_CHANCE) return null;
@@ -29,6 +43,7 @@ export function giveRelics(g) {
   const before = museumDone(S);
   for (const id of ids) { add(g, id, -1); M.given.push(id); }
   if (!before && museumDone(S)) { g.bus.emit('toast', fill(MSG.museum.uneCollectionComplete, { MUSEUM_PILES })); g.bus.emit('sfx', 'levelup'); }
+  recompensesVitrines(g);
   g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.museum.merciRetrouveVitrine, { id: ids.map(id => RELICS[id].n).join(', ') })); g.bus.emit('museum'); g.bus.emit('inv');
   return 'give';
 }
@@ -48,3 +63,21 @@ export function museumAct(g, tx, ty) {
 }
 // Compteur affiché dans le menu des quêtes.
 export const museumCount = S => `🏛️ Musée : ${museum(S).given.length} / ${Object.keys(RELICS).length} objets rapportés`;
+
+// 06/12 : poser un décor du musée (tenu en main) sur une case libre de la ferme ; les mains vides, le toucher le range dans le sac.
+export function poseDeco(g, x, y) {
+  const S = g.S, id = S.sel, C = COLLECTIONS.find(c => 'deco_' + c.id === id);
+  if (!C || !(S.inv[id] > 0)) return false;
+  const k = key(x, y);
+  if ((S.scene || 'farm') !== 'farm' || isPath(x, y) || isSolid(S, x, y) || (S.objs && S.objs[k]) || (S.tilled && S.tilled[k]) || (S.plots && S.plots[k])) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.museum.decoPasIci); return false; }
+  add(g, id, -1); (S.objs ||= {})[k] = { t: 'deco', id: C.id };
+  if (!(S.inv[id] > 0)) S.sel = 'hand';
+  g.bus.emit('sfx', 'place'); g.bus.emit('toast', fill(MSG.museum.decoPose, { i: C.i })); g.bus.emit('inv');
+  return true;
+}
+export function reprendDeco(g, x, y) {
+  const S = g.S, k = key(x, y), o = S.objs && S.objs[k]; if (!o || o.t !== 'deco') return false;
+  const C = COLLECTIONS.find(c => c.id === o.id); delete S.objs[k]; add(g, 'deco_' + o.id, 1);
+  g.bus.emit('sfx', 'pickup'); g.bus.emit('toast', fill(MSG.museum.decoRepris, { i: C ? C.i : '🏛️' })); g.bus.emit('inv');
+  return true;
+}

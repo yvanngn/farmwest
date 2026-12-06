@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.84** — 2026-12-06 17:05 — niveau 8 : récompenses des vitrines du musée (décor, succès, 100 $ ou pochette)
 - **0.6.83** — 2026-12-06 17:01 — atelier : visage repéré même sous des cheveux courts (déploiement débloqué)
 - **0.6.82** — 2026-12-06 16:17 — L'atelier devient l'écran du personnage ; manche prolongé jusqu'au chapeau
 - **0.6.81** — 2026-12-06 16:03 — Atelier : manches d'outil de profil, fer sous les chapeaux, éclats gardés, miettes effacées

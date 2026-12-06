@@ -30,3 +30,17 @@ test('25/11 : une collection complète du musée → piles +5 (comme le centre)'
   const base = stackSize(S); S.museum.given.push(COLLECTIONS[0].items[0][0]);
   assert.equal(stackSize(S), base + 5);
 });
+
+test('06/12 (niveau 8) : vitrine complète → son décor, 100 $ ou une pochette au hasard, une seule fois ; décor posé puis repris sur la ferme', async () => {
+  const { recompensesVitrines, poseDeco, reprendDeco } = await import('../src/systems/museum.js');
+  const { SUCCES } = await import('../src/systems/succes.js');
+  const C = COLLECTIONS[0], g = mk(1e6, [0.2]); g.S.money = 0; museum(g.S).given = C.items.map(([id]) => id);
+  assert.deepEqual(recompensesVitrines(g), [{ id: C.id, argent: true }]);
+  assert.equal(g.S.money, 100); assert.equal(g.S.inv['deco_' + C.id], 1);
+  assert.deepEqual(recompensesVitrines(g), [], 'une seule fois');
+  const g2 = mk(1e6, [0.9]); museum(g2.S).given = C.items.map(([id]) => id); recompensesVitrines(g2); assert.equal(g2.S.inv.pochette_surprise, 1);
+  assert.ok(SUCCES.find(s => s.id === 'vitrine_' + C.id).v(g.S)[0] === C.items.length, 'succès de la vitrine');
+  g.S.scene = 'farm'; g.S.objs = {}; g.S.sel = 'deco_' + C.id;
+  assert.ok(poseDeco(g, 30, 30)); assert.equal(g.S.objs['30,30'].t, 'deco'); assert.equal(g.S.sel, 'hand');
+  assert.ok(reprendDeco(g, 30, 30)); assert.equal(g.S.inv['deco_' + C.id], 1); assert.ok(!g.S.objs['30,30']);
+});

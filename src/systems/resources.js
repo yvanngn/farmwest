@@ -1,3 +1,4 @@
+import { reprendDeco } from './museum.js';
 import { AXE_GROVE } from '../data/repairs.js';
 // Bois et pierre. La puissance de l'outil (palier) retire autant de PV par coup
 // et réduit l'énergie dépensée. Casser des pierres donne de l'XP de minage.
@@ -20,6 +21,7 @@ export const isGrown = o => o.t !== 'tree' || (o.g ?? TREE_GROW_DAYS) >= TREE_GR
 export function hitObject(g, x, y) {
   const S = g.S, k = key(x, y), o = S.objs[k];
   if (!o) return false;
+  if (o.t === 'deco') return reprendDeco(g, x, y);   // 06/12 : décor du musée
   if (o.t === 'bigtree') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.resources.vieilArbreEst); return false; }
   const tool = TOOL_FOR[o.t];
   if (S.sel !== tool) {

@@ -10,7 +10,7 @@ import { hearts } from './social.js';
 import { skillLevel } from './skills.js';
 import { level } from './level.js';
 import { questProgress, QUESTS } from './quests.js';
-import { RELICS } from '../data/relics.js';
+import { RELICS, COLLECTIONS } from '../data/relics.js';
 import { MSG, fill } from '../data/messages.js';
 
 const somme = o => Object.values(o || {}).reduce((a, n) => a + (+n || 0), 0);
@@ -31,6 +31,7 @@ export const SUCCES = [
   { id: 'rouky', f: 'collections', i: '🧓', n: 'La collection de Rouky', d: 'Apporter à Rouky un poisson de chaque sorte', v: S => [(S.quests?.rouky?.poissons || []).length, serie1()] },
   { id: 'musee20', f: 'collections', i: '🏛️', n: 'Conservateur', d: 'Retrouver 20 objets volés du musée', v: S => [museum(S).found.length, 20] },
   { id: 'musee', f: 'collections', i: '🏺', n: 'Le musée au complet', d: 'Retrouver tous les objets volés du musée', v: S => [museum(S).found.length, nbReliques()] },
+  ...COLLECTIONS.map(C => ({ id: 'vitrine_' + C.id, f: 'collections', i: C.i, n: C.n, d: 'Compléter cette vitrine du musée', v: S => [C.items.filter(([id]) => museum(S).given.includes(id)).length, C.items.length] })),   // 06/12 (niveau 8) : un succès par vitrine
   { id: 'recettes', f: 'collections', i: '📜', n: 'Grand chef', d: 'Connaître 12 recettes du chaudron', v: S => [(S.recipes || []).filter(id => POT_RECIPES[id]).length, 12] },
   // Records
   { id: 'gros', f: 'records', i: '📏', n: 'Le monstre du lac', d: 'Attraper un poisson d’au moins 100 cm', v: S => [Math.min(plusGros(S), 100), 100] },

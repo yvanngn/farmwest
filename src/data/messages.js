@@ -235,6 +235,12 @@ export const MSG = {
   },
   museum: {
     objetVoleMusee: '🏛️ {id} {id2} ! Un objet volé au musée.',
+    vitrineRecompense: '🏛️ Vitrine « {n} » complète ! Le musée t’offre sa copie {i} pour ta ferme, et {cadeau}.',
+    cadeauArgent: '100 $',
+    cadeauPochette: 'une pochette surprise 🎁',
+    decoPose: '{i} Décor posé. Les mains vides, touche-le pour le reprendre.',
+    decoPasIci: 'Pas ici : pose le décor sur une case libre de la ferme.',
+    decoRepris: '{i} Décor rangé dans ton sac.',
     uneCollectionComplete: '🏛️ Une collection complète ! Le musée te remercie : tes piles d’objets grandissent de {MUSEUM_PILES}.',
     merciRetrouveVitrine: '🏛️ Merci ! {id} retrouve sa vitrine.',
   },

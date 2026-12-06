@@ -1,3 +1,4 @@
+import { COLLECTIONS } from '../data/relics.js';
 import { applyHome, homeKey } from '../systems/home.js';
 // 03/12 : image des objets lâchés au sol (et leur contour sombre, préparé une fois)
 const DROP_IM = {}, DROP_OL = {};
@@ -113,6 +114,13 @@ import { FLOWERS } from '../data/items.js';
 const FLOWER_COL = Object.fromEntries(FLOWERS.flat().map(f => [f.id, f.c]));
 // Petite fleur : tige, feuilles et corolle qui se balance un peu.
 // 19/11 : souche (cernes, racines) ; un petit rejet vert apparaît quand elle va repousser.
+// 06/12 : décor du musée (copie d'une vitrine) : socle de pierre et l'emblème de la collection (dessin de secours en attendant Gemini)
+const DECO_I = Object.fromEntries(COLLECTIONS.map(C => [C.id, C.i]));
+function drawDeco(c, x, y, o) {
+  const px = x * T, py = y * T, R = (a, b, w, h, k) => { c.fillStyle = k; c.fillRect(px + a, py + b, w, h); };
+  R(2, 13, 12, 2, 'rgba(20,12,8,.3)'); R(3, 10, 10, 4, '#8f8577'); R(3, 10, 10, 1, '#b8ad9c'); R(3, 13, 10, 1, '#5e564c');
+  c.save(); c.font = '11px serif'; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(DECO_I[o.id] || '🏛️', px + 8, py + 11); c.restore();
+}
 function drawStump(c, x, y, o) {
   if (drawDecor(c, 'souche', x * T + 8 + (o.shake > 0 ? Math.round(Math.sin(o.shake * 40)) : 0), y * T + 16, 15)) return; /* 04/12 : image fournie (Gemini) */
   const px = x * T + (o.shake > 0 ? Math.round(Math.sin(o.shake * 40)) : 0), py = y * T, R = (a, b, w, h, k) => { c.fillStyle = k; c.fillRect(px + a, py + b, w, h); };
@@ -525,7 +533,7 @@ let swing = null;
     const list = [], pickTier = lacks(S, NEED.boulder) ? 1 : 9;   // 20/11 : gros caillou « verrouillé » tant que le minage est trop bas
     if (outside) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const o = S.objs[x + ',' + y];
-      if (o) list.push({ z: y + .9, d: () => o.t === 'bigtree' ? drawBigTree(ctx, x, y, S.season, now) : o.t === 'stump' ? drawStump(ctx, x, y, o) : o.t === 'tree' ? drawTree(ctx, x, y, o, S.season, now) : drawRock(ctx, x, y, o, (MIN_PICK[o.t] || 1) > pickTier) });
+      if (o) list.push({ z: y + .9, d: () => o.t === 'deco' ? drawDeco(ctx, x, y, o) : o.t === 'bigtree' ? drawBigTree(ctx, x, y, S.season, now) : o.t === 'stump' ? drawStump(ctx, x, y, o) : o.t === 'tree' ? drawTree(ctx, x, y, o, S.season, now) : drawRock(ctx, x, y, o, (MIN_PICK[o.t] || 1) > pickTier) });
     }
     if (outside) for (const a of S.animals) list.push({ z: a.y, d: () => drawAnimal(ctx, a, now, ANIMALS[a.type]) });
     if (outside) for (const e of g.enemies) list.push({ z: e.y, d: () => drawSlime(ctx, e, now) });
