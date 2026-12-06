@@ -717,7 +717,7 @@ export const LILLY = {
 };
 export const LONY = {
   id: 'lony', name: 'Lony', de: "de lui", color: '#d8b060', voice: 'voiceLuna',
-  look: { folk: 'lony', body: 'h', bottom: 'pant', skin: '#f0c8a0', hair: 0, hairC: '#8a5a2a', shirt: '#d8b060', pants: '#5a6a4a', shoes: '#5a3a22', kid: true },
+  look: { planche: 'lony_v3', folk: 'lony', body: 'h', bottom: 'pant', skin: '#f0c8a0', hair: 0, hairC: '#8a5a2a', shirt: '#d8b060', pants: '#5a6a4a', shoes: '#5a3a22', kid: true },
   home: 'buisson', inside: { x: 1.5, y: 2.6 }, worker: { scene: 'ecole', at: { x: 8, y: 4.6 }, from: 600, to: 960 },
   traits: ['Un enfant arrivé de nulle part, avec son petit lapin'], taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },
   chat: ["Je m'appelle Lony. Et lui, c'est Mister Bunny.", "Mister Bunny n'aime pas trop le bruit.", "Je suis arrivé ici, c'est tout."],
