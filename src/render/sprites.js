@@ -8,7 +8,7 @@ import { shade, disc, canvas, outline, makeCache, groundShadow, hex6, harmonize 
 import { rng } from '../world/map.js';
 import { SHEETS } from './sheets.gen.js';
 import { tenueSheet } from './tenue.js';
-import { persoSheet } from './perso.js';   // 06/12 : atelier des personnages (planches du héros, parties recolorées, pièces)   // 04/12 : personnages en tenue (mannequin recoloré + chapeau + outil)   // 04/12 : planches en fichiers WebP (sheets.js = source des outils)
+import { persoSheet, persoPlanche, MARGE } from './perso.js';   // 06/12 : atelier des personnages (planches du héros, parties recolorées, pièces)   // 04/12 : personnages en tenue (mannequin recoloré + chapeau + outil)   // 04/12 : planches en fichiers WebP (sheets.js = source des outils)
 import { drawDoll } from './heroDoll.js';
 import { drawPaperDoll } from './paperdoll.js';
 import { drawFolk } from './folk.js';
@@ -296,11 +296,12 @@ const PROFIL_OK = {};   // 02/12 : vagabond aussi corrigé à la source (heros-v
 // bottes à droite). On retourne les jambes seulement (de la hanche aux bottes) dans une copie de la planche, calculée une fois.
 const STAND_FIX = { hero_hv_n: [33, 5, 23], hero_fm_n: [33, 8, 19] };   // [ligne des hanches, x début, x fin] dans l'image
 const STAND_FIXED = new Map();
-function standFixed(name, key, img, S) {
+function standFixed(name, key, img, S, dy = 0) {   // dy : lignes ajoutées en haut de chaque case (atelier : place des chapeaux)
   if (STAND_FIXED.has(key)) return STAND_FIXED.get(key);
+  if (STAND_FIXED.size > 24) STAND_FIXED.delete(STAND_FIXED.keys().next().value);   // atelier : une copie par réglage essayé
   let out = img;
   try {
-    const [hy, x0, x1] = STAND_FIX[name], cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
+    const [hy0, x0, x1] = STAND_FIX[name], hy = hy0 + dy, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
     const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0);
     const ox = standCol(S) * S.sw, oy = 2 * S.sh + hy, w = x1 - x0, h = S.sh - hy;
     g.clearRect(ox + x0, oy, w, h); g.save(); g.translate(ox + x0 + w, oy); g.scale(-1, 1); g.drawImage(img, ox + x0, oy, w, h, 0, 0, w, h); g.restore();
@@ -310,8 +311,9 @@ function standFixed(name, key, img, S) {
 }
 function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
   if (L.perso) { const R = persoSheet(L.perso, 'marche', SHEETS);   // 06/12 : atelier ; tant que la planche charge, planche habituelle
-    if (R) { const row = d === 0 ? 0 : d === 1 ? 1 : 2, col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(R.S);
-      drawCell(c, R.key, R.img, R.S, col, row, d, Math.round(ox + 6 - R.S.fw / 2), oy + 20 - R.S.fh); return true; } }
+    if (R) { const row = d === 0 ? 0 : d === 1 ? 1 : 2, col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(R.S), nm = persoPlanche(L.perso);
+      const fix = row === 2 && !f && STAND_FIX[nm];   // vagabond, mécano : pieds de l'image « debout » de profil remis dans le bon sens
+      drawCell(c, fix ? R.key + '#d' : R.key, fix ? standFixed(nm, R.key + '#d', R.img, R.S, MARGE) : R.img, R.S, col, row, d, Math.round(ox + 6 - R.S.fw / 2), oy + 20 - R.S.fh); return true; } }
   if (L.tenue) { const R = tenueSheet(L.tenue);   // 04/12 : tenue personnalisée ; tant que le mannequin charge, planche habituelle
     if (R) { const row = d === 0 ? 0 : d === 1 ? 1 : 2, col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(R.S);
       drawCell(c, R.key, R.img, R.S, col, row, d, Math.round(ox + 6 - R.S.fw / 2), oy + 20 - R.S.fh); return true; } }

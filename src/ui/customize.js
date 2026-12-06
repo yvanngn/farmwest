@@ -18,8 +18,21 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
   const pctx = $('#preview').getContext('2d');
   let dir = 0, inGame = false, tab = 'corps';
 
+  // 06/12 (décision de l'utilisateur) : l'atelier est l'écran principal ; un personnage dessiné (ancien mode simple) y est repris
+  // tel quel : son modèle, et les couleurs qu'il avait choisies (cheveux, yeux, peau, chemise, salopette ou poncho).
+  function versAtelier(L) {
+    if (L.perso || L.avance || L.calques || L.tenue) return;
+    const mb = (L.body === 'f' ? 'f' : 'h') + (L.model || ''), base = PERSO_MODELES[mb] ? mb : mb[0], M = PERSO_MODELES[base], c = {};
+    if (L.hairC) c.cheveux = L.hairC;
+    if (L.eye) c.yeux = L.eye;
+    if (L.skin && L.skin !== DEFAULT_SKIN) c.peau = L.skin;
+    if (!L.model && L.shirt) c.haut = L.shirt;
+    if (L.extraC && L.model !== 'm') c[L.model === 'v' ? 'dessus' : 'bas'] = L.extraC;
+    for (const k of Object.keys(c)) if (k !== 'peau' && k !== 'yeux' && !M.parties.includes(k)) delete c[k];
+    delete L.sheet; L.doll = true; L.perso = { base, c };
+  }
   function buildOpts() {
-    const L = getLook();
+    const L = getLook(); versAtelier(L);
     // labels === 1 : nuancier de couleurs ; sinon tableau/objet de libellés pour des boutons.
     const sec = (title, k, vals, labels) => `<div style="margin-top:8px"><b>${title}</b><div class="row">` + vals.map((v, i) => labels === 1
       ? `<div class="chip ${L[k] === v ? 'sel' : ''}" style="background:${v}" data-k="${k}" data-v="${v}"></div>`
@@ -27,7 +40,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
     // 18/11 (soir) : héros en « pixel moderne » — sexe et plus de choix (src/render/folk.js, HERO_OPTS)
     // 19/11 : personnalisation simplifiée (planches fournies) : homme ou femme, sac à dos, couleur des cheveux
     const O = HERO_OPTS, bt = (title, k) => sec(title, k, Object.keys(O[k]), O[k]);
-    const mode = `<div class="row modePerso"><button class="${L.avance || L.calques || L.perso ? '' : 'on'}" data-mode="0">${PT.modeSimple}</button><button class="${L.avance ? 'on' : ''}" data-mode="1">${PT.modeAvance}</button><button class="${L.perso ? 'on' : ''}" data-mode="3">${PT.modeAtelier}</button></div>`;
+    const mode = `<div class="row modePerso"><button class="${L.perso ? 'on' : ''}" data-mode="3">${PT.modeAtelier}</button><button class="${L.avance ? 'on' : ''}" data-mode="1">${PT.modeAvance}</button></div>`;   // 06/12 : l'atelier d'abord ; « personnage dessiné » = l'atelier sans réglage
     if (L.perso) {   // 06/12 (chantier atelier) : planches du héros / de l'héroïne, chaque partie recolorée, pièces du code (src/render/perso.js)
       const P = normPerso(L.perso), tabA = ATELIER_ONGLETS.includes(tab) ? tab : 'corps';
       const btn = (on, data, txt) => `<button class="${on ? 'on' : ''}" ${data}>${txt}</button>`;

@@ -199,12 +199,48 @@ function chapeau(D, Z, W, H, R, d, ox, oy, P) {
     for (let x = sx + 1; x < sx + bw - 1; x += 2) for (const y of [brimY - 1, brimY]) if (libre(x, y)) put(D, W, H, x, y, mix(col, .78));   // côtes du tricot
     const py = brimY - bh - 1; if (libre(cx, py)) { put(D, W, H, cx, py, mix(col, 1.35)); put(D, W, H, cx - 1, py, mix(col, 1.15)); }
   }
-  if (!bandana) orphelins(D, Z, W, H, ox, oy, R.sw, R.sh);
+  if (!bandana) { prolongeManche(D, Z, W, H, ox, oy, R.sw, R.sh); orphelins(D, Z, W, H, ox, oy, R.sw, R.sh); }
   if (bandana) {
     for (let y = brimY; y < brimY + 3; y++) for (let x = ox; x < ox + R.sw; x++) if (getZ(Z, W, x, y) === 2 || getZ(Z, W, x, y) === 1 && y < brimY + 2 && d === 1) put(D, W, H, x, y, y === brimY ? mix(col, 1.2) : (y === brimY + 2 ? mix(col, .7) : hex(col)));
     const kx = d === 2 ? ext[1] + 1 : ext[1];
     if (d !== 0) draw(kx, brimY + 2, 3, 3, (x, y) => x <= y, col);
   }
+}
+// Outil levé détaché du corps par le chapeau (le manche passait dans les cheveux effacés) : le manche est prolongé dans son
+// axe, du fer vers le bois, jusqu'à toucher le chapeau ou le corps (8 pixels au plus ; sinon rien).
+function prolongeManche(D, Z, W, H, ox, oy, sw, sh) {
+  const op = (x, y) => x >= ox && y >= oy && x < ox + sw && y < oy + sh && D[(y * W + x) * 4 + 3], vu = new Map(), comps = [];
+  for (let y = oy; y < oy + sh; y++) for (let x = ox; x < ox + sw; x++) {
+    if (!op(x, y) || vu.has(y * W + x)) continue;
+    const c = [], st = [[x, y]], id = comps.length; vu.set(y * W + x, id);
+    while (st.length) { const [a, b] = st.pop(); c.push([a, b]); for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) { const X = a + p, Y = b + q; if (op(X, Y) && !vu.has(Y * W + X)) { vu.set(Y * W + X, id); st.push([X, Y]); } } }
+    comps.push(c);
+  }
+  const grand = comps.reduce((m, c, i) => c.length > comps[m].length ? i : m, 0);
+  comps.forEach((c, id) => {
+    if (id === grand) return;
+    const fer = c.filter(([a, b]) => getZ(Z, W, a, b) === 9), bois = c.filter(([a, b]) => getZ(Z, W, a, b) === 10);
+    if (fer.length < 3) return;
+    const moy = L => [L.reduce((s, p) => s + p[0], 0) / L.length, L.reduce((s, p) => s + p[1], 0) / L.length];
+    const [fx, fy] = moy(fer); let dx = 0, dy = 1, col;
+    if (bois.length) { const [bx, by] = moy(bois); dx = bx - fx; dy = by - fy; const n = Math.hypot(dx, dy); if (n < 1) return; dx /= n; dy /= n; }
+    const L = bois.length ? bois : c, bout = L.reduce((m, p) => (p[0] - fx) * dx + (p[1] - fy) * dy > (m[0] - fx) * dx + (m[1] - fy) * dy ? p : m);
+    if (bois.length) { const i0 = (bout[1] * W + bout[0]) * 4; col = [D[i0], D[i0 + 1], D[i0 + 2]]; }
+    else {   // pointe de fer seule (outil levé tout droit derrière la tête) : manche vertical, du brun du manche de la case s'il y en a un
+      if (bout[1] - oy > sh * .35) return;
+      const m = []; for (let y = oy; y < oy + sh; y++) for (let x = ox; x < ox + sw; x++) if (op(x, y) && getZ(Z, W, x, y) === 10) m.push((y * W + x) * 4);
+      col = m.length ? [0, 1, 2].map(j => m.reduce((s, i) => s + D[i + j], 0) / m.length) : [106, 68, 38];
+    }
+    const trait = [];
+    for (let t = 1; t <= 8; t++) {
+      const x = Math.round(bout[0] + dx * t), y = Math.round(bout[1] + dy * t);
+      if (x < ox || y < oy || x >= ox + sw || y >= oy + sh) return;
+      if (op(x, y) && vu.get(y * W + x) !== id) { for (const [a, b, k] of trait) { put(D, W, H, a, b, k); Z[(b * W + a) * 4] = 10; Z[(b * W + a) * 4 + 3] = 255; } return; }
+      if (!op(x, y)) trait.push([x, y, col]);
+      const [ax, ay] = Math.abs(dy) >= Math.abs(dx) ? [x + 1, y] : [x, y + 1];   // 2 pixels d'épaisseur, le second dans l'ombre
+      if (!op(ax, ay) && ax < ox + sw && ay < oy + sh) trait.push([ax, ay, col.map(v => v * .7)]);
+    }
+  });
 }
 // Après le chapeau : petits morceaux sombres (contour, bout de mèche) restés détachés du corps → effacés. L'outil (9, 10) et les
 // éclats clairs dessinés sur la frappe sont gardés.
