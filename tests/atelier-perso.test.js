@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { normPerso, persoKey, recolorPerso, reperes, composePixels, PERSO_BASES, PERSO_DEFAUT, PERSO_COIFFURES, PERSO_CHAPEAUX, PERSO_MODELES, MARGE, persoCoiffures, marqueManches } from '../src/render/perso.js';
+import { normPerso, persoKey, recolorPerso, reperes, composePixels, PERSO_BASES, PERSO_DEFAUT, PERSO_COIFFURES, PERSO_CHAPEAUX, PERSO_MODELES, MARGE, persoCoiffures, marqueManches, marqueEclats } from '../src/render/perso.js';
 import { SHEETS } from '../src/render/sheets.gen.js';
 
 // case factice 20 × 30 : cheveux (2) lignes 2-8, visage (1) lignes 9-14 avec yeux (8), chemise (3) 15-18, salopette (5) 19-26, bottes (6) 27-28
@@ -76,6 +76,15 @@ test('manche d’outil levé compté dans les cheveux par la carte → bois (jam
   assert.ok(marqueManches(d2, zz, W, 0, 0, W, H) >= 2);
   assert.equal(zz[(0 * W + 10) * 4], 10, 'au-dessus de la tête : bois');
   assert.equal(zz[(6 * W + 6) * 4], 2, 'les vrais cheveux restent des cheveux');
+});
+
+test('éclats de frappe (points détachés du corps) : fer, gardés dans leurs couleurs d’origine', () => {
+  const { W, H, z } = caseFactice(), z2 = new Uint8ClampedArray(z);
+  const set = (x, y, k) => { const i = (y * W + x) * 4; z2[i] = k; z2[i + 3] = 255; };
+  set(18, 28, 1); set(19, 28, 1);   // éclat de 2 pixels, rangé dans la peau par la carte, loin du corps
+  assert.ok(marqueEclats(z2, W, 0, 0, W, H) >= 2);
+  assert.equal(z2[(28 * W + 18) * 4], 9, 'éclat → fer');
+  assert.equal(z2[(10 * W + 8) * 4], z[(10 * W + 8) * 4], 'le corps ne change pas');
 });
 
 test('coiffures : longue ajoute des mèches sous les cheveux ; « rasée » (retirée) revient à la coiffure d’origine', () => {

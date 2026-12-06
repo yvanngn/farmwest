@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.81** — 2026-12-06 16:03 — Atelier : manches d'outil de profil, fer sous les chapeaux, éclats gardés, miettes effacées
 - **0.6.80** — 2026-12-06 15:33 — Atelier : chapeaux au front, barbe aux couleurs des cheveux, manches d'outil gardés, coiffures par personnage
 - **0.6.79** — 2026-12-06 15:11 — Atelier : coiffure rasée retirée, cheveux longs derrière le corps, yeux mieux repérés
 - **0.6.78** — 2026-12-06 15:06 — Atelier : personnages tout prêts (les 6 héros dessinés) puis personnalisation de chaque partie

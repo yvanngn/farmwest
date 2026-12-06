@@ -7,8 +7,9 @@ import os, sys, json, re, subprocess, tempfile
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MARGE = 8
-args = sys.argv[1:]; zoom = 3
+args = sys.argv[1:]; zoom = 3; profils = False
 if '--zoom' in args: i = args.index('--zoom'); zoom = int(args[i + 1]); del args[i:i + 2]
+if '--profils' in args: args.remove('--profils'); profils = True   # seulement les profils (marche, hache, pioche), pour les regarder de près
 modeles = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import { PERSO_MODELES } from './src/render/perso.js'; console.log(JSON.stringify(PERSO_MODELES))"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
 src = open(os.path.join(ROOT, 'src/render/sheets.gen.js'), encoding='utf-8').read()
 
@@ -27,6 +28,10 @@ def essais(k, M):
         {'coiffure': 'chignon', 'barbe': 'courte' if h else '', 'barbeC': '#8a8a8a', 'c': c(cheveux='#7a7a7a', haut='#e0b030', dessus='#8a3aa8', bas='#2c2c32')},
         {'chapeau': 'cowboy', 'coiffure': 'longue', 'bas': 'pantalon', 'ceinture': True, 'foulard': True, 'foulardC': '#3a5a9a', 'c': c(cheveux='#5a3a22', haut='#4a8a3a', bas='#6a4a2a')},
         {'chapeau': 'bonnet', 'coiffure': 'chignon', 'moustache': h, 'c': c(cheveux='#d8a850')},
+        {'chapeau': 'cowboy', 'coiffure': 'queue', 'chapeauC': '#2e2a26', 'c': c(cheveux='#3a5a9a', haut='#a8343c', bas='#5a3020', chapeau='#6a4426')},
+        {'chapeau': 'paille', 'coiffure': 'longue', 'barbe': 'longue' if h else '', 'moustache': h, 'c': c(cheveux='#e8e0d0', peau='#c98a62')},
+        {'chapeau': 'bandana', 'chapeauC': '#c0392b', 'coiffure': 'longue', 'foulard': True, 'foulardC': '#e6dcc5', 'c': c(cheveux='#2a2026', peau='#6a4430')},
+        {'chapeau': 'bonnet', 'chapeauC': '#a8343c', 'coiffure': 'queue', 'rousseur': True, 'bas': 'pantalon', 'c': c(cheveux='#b8482a', yeux='#2a8a4a')},
     ]
     return [dict(e, base=k) for e in L]
 
@@ -46,7 +51,8 @@ def main():
             for j, name in enumerate(noms):
                 sw, sh, n = meta(name); m = json.load(open(os.path.join(tmp, f'out{i * 3 + j}.json')))
                 im = Image.frombytes('RGBA', (m['w'], m['h']), open(os.path.join(tmp, f'out{i * 3 + j}.rgba'), 'rb').read()); H = sh + MARGE
-                sel = [(4, 0), (4, 1), (4, 2), (1, 0)] if j == 0 else [(0, 0), (1, 0), (2, 0), (1, 1), (1, 2)]
+                sel = [(4, 0), (4, 1), (4, 2), (1, 0)] if j == 0 else [(cx, cy) for cy in range(3) for cx in range(3)]
+                if profils: sel = [(4, 2), (1, 2)] if j == 0 else [(0, 2), (1, 2), (2, 2)]
                 for cx, cy in sel: cases.append(im.crop((cx * sw, cy * H, cx * sw + sw, cy * H + H)))
             lignes.append(cases)
         W = sum(c.size[0] + 2 for c in lignes[0]); Hh = max(c.size[1] for c in lignes[0]) + 2
@@ -54,6 +60,6 @@ def main():
         for r, cases in enumerate(lignes):
             x = 0
             for c in cases: o.alpha_composite(c, (x, r * Hh + Hh - 2 - c.size[1])); x += c.size[0] + 2
-        o.resize((o.size[0] * zoom, o.size[1] * zoom), Image.NEAREST).save(os.path.join(out, f'{k}.png')); print(k, o.size)
+        o.resize((o.size[0] * zoom, o.size[1] * zoom), Image.NEAREST).save(os.path.join(out, f'{k}{"-profils" if profils else ""}.png')); print(k, o.size)
 
 if __name__ == '__main__': main()

@@ -115,7 +115,8 @@ export function reperes(z, W, x0, y0, sw, sh, d = 0) {
 
 // ---- pièces dessinées par le code (en attendant Gemini) ----------------------------------------------------------------------
 const OUT = [43, 26, 22];
-function put(D, W, H, x, y, rgb, a = 255) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; D[i] = rgb[0]; D[i + 1] = rgb[1]; D[i + 2] = rgb[2]; D[i + 3] = a; }
+let CASE = null;   // [x0, x1) de la case en cours : une pièce (bord de chapeau…) ne déborde jamais sur la case voisine
+function put(D, W, H, x, y, rgb, a = 255) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H || CASE && (x < CASE[0] || x >= CASE[1])) return; const i = (y * W + x) * 4; D[i] = rgb[0]; D[i + 1] = rgb[1]; D[i + 2] = rgb[2]; D[i + 3] = a; }
 function getZ(Z, W, x, y) { const i = (y * W + x) * 4; return Z[i + 3] ? Z[i] : -1; }
 // Remplit une forme (fonction (x, y) → 0 vide, 1 corps, sans contour) avec ombrage haut/bas et contour sombre autour.
 // ok (facultatif) : (x, y) absolus → false là où la forme passe derrière (mains, outil).
@@ -139,7 +140,7 @@ function chapeau(D, Z, W, H, R, d, ox, oy, P) {
   const tige = (x, y) => { const z = getZ(Z, W, x, y); return z === 0 || z === 10 || z === 2 && y < y0; };   // au-dessus de la tête, un « cheveu » est le bois du manche
   for (let x = ox; x < ox + R.sw; x++) for (let y = oy; y < y0 - 1; y++) if (tige(x, y)) {
     const run = []; let yy = y; while (yy < brimY + 2 && tige(x, yy)) run.push(yy++);
-    if (run.length >= 3 && yy >= y0) for (const v of run) manche.add(x + ',' + v);
+    if (run.length >= 5 && run[0] <= y0 - 4 && yy >= y0) for (const v of run) manche.add(x + ',' + v);
     y = yy;
   }
   const libre = (x, y) => { const z = getZ(Z, W, x, y); return !manche.has(x + ',' + y) && (z === -1 || z === 0 || z === 2); };
@@ -149,8 +150,9 @@ function chapeau(D, Z, W, H, R, d, ox, oy, P) {
   if (ext[1] - ext[0] + 1 > t.w + 4) { const c = ox + t.cx; ext = [Math.round(c - t.w / 2 - 2), Math.round(c + t.w / 2 + 2)]; }   // mèche ou queue qui dépasse : bornée à la tête
   const hw = ext[1] - ext[0] + 1, cx = Math.round((ext[0] + ext[1]) / 2);
   if (!bandana) {   // cheveux au-dessus du bord effacés, puis le contour resté seul (collé seulement à du vide ou à du contour)
-    // seulement sous le chapeau (queue de cheval derrière la tête, manche d'outil de côté : gardés)
-    const marge = P.chapeau === 'bonnet' ? 1 : 3, xa = Math.max(ox, ext[0] - marge - (d === 2 ? 2 : 0)), xb = Math.min(ox + R.sw - 1, ext[1] + marge);
+    // sur toute la largeur : une queue de cheval sort sous le bord, elle ne remonte pas derrière le chapeau (le manche d'outil,
+    // en bois 10, est gardé)
+    const xa = ox, xb = ox + R.sw - 1;
     const vide = new Set();
     for (let y = oy; y < brimY; y++) for (let x = xa; x <= xb; x++) if ((getZ(Z, W, x, y) === 2 || getZ(Z, W, x, y) === 12) && !manche.has(x + ',' + y)) { put(D, W, H, x, y, [0, 0, 0], 0); Z[(y * W + x) * 4 + 3] = 0; vide.add(x + ',' + y); }
     // contour : chaque morceau sombre au-dessus du bord, collé aux cheveux effacés, fin (trait de contour, pas le fer épais d'un outil)
@@ -162,7 +164,8 @@ function chapeau(D, Z, W, H, R, d, ox, oy, P) {
         for (const [p, q] of N8) { const X = a + p, Y = b + q, kk = X + ',' + Y; if (X < xa || X > xb || Y < oy || Y >= brimY || vu.has(kk) || manche.has(kk) || getZ(Z, W, X, Y) !== 0) continue; vu.add(kk); st.push([X, Y]); } }
       const dedans = new Set(comp.map(([a, b]) => a + ',' + b)), epais = comp.filter(([a, b]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([p, q]) => dedans.has((a + p) + ',' + (b + q)))).length;
       if (epais > comp.length * .2 || !comp.some(([a, b]) => N8.some(([p, q]) => vide.has((a + p) + ',' + (b + q))))) continue;
-      for (const [a, b] of comp) { put(D, W, H, a, b, [0, 0, 0], 0); Z[(b * W + a) * 4 + 3] = 0; }
+      const outil = (a, b) => N8.some(([p, q]) => { const v = getZ(Z, W, a + p, b + q); return v === 9 || v === 10; });   // contour du manche ou du fer : gardé, pixel par pixel
+      for (const [a, b] of comp) if (!outil(a, b)) { put(D, W, H, a, b, [0, 0, 0], 0); Z[(b * W + a) * 4 + 3] = 0; }
     }
     // miettes restées seules au-dessus du bord (pointes de mèches) : 5 pixels ou moins, hors manche → effacées
     const vu2 = new Set();
@@ -171,8 +174,15 @@ function chapeau(D, Z, W, H, R, d, ox, oy, P) {
       const comp = [], st = [[x, y]]; vu2.add(k);
       while (st.length && comp.length < 7) { const [a, b] = st.pop(); comp.push([a, b]);
         for (const [p, q] of N8) { const X = a + p, Y = b + q, kk = X + ',' + Y; if (X < xa || X > xb || Y < oy || Y > brimY + 1 || vu2.has(kk) || getZ(Z, W, X, Y) === -1) continue; vu2.add(kk); st.push([X, Y]); } }
-      if (comp.length <= 5 && !comp.some(([a, b]) => manche.has(a + ',' + b))) for (const [a, b] of comp) { put(D, W, H, a, b, [0, 0, 0], 0); Z[(b * W + a) * 4 + 3] = 0; }
+      if (comp.length <= 5 && !comp.some(([a, b]) => manche.has(a + ',' + b) || getZ(Z, W, a, b) === 9 || getZ(Z, W, a, b) === 10)) for (const [a, b] of comp) { put(D, W, H, a, b, [0, 0, 0], 0); Z[(b * W + a) * 4 + 3] = 0; }
     }
+    // coupe des cheveux restés sous le bord (queue de cheval, mèches) : un contour au-dessus, comme un trait de dessin
+    // de profil, derrière le bord : la queue de cheval ne part pas à l'horizontale, elle tombe sous le chapeau (effacée jusqu'au cou)
+    const dos = d === 2 ? ext[1] + (P.chapeau === 'bonnet' ? 0 : 2) : xb + 1, yq = R.cou != null ? oy + R.cou : brimY + 6;
+    for (let x = dos + 1; x <= xb; x++) for (let y = brimY; y < yq; y++) if (getZ(Z, W, x, y) === 2 && !manche.has(x + ',' + y)) { put(D, W, H, x, y, [0, 0, 0], 0); Z[(y * W + x) * 4 + 3] = 0; }
+    for (let k = 0; k < 2; k++) for (let x = dos + 1; x <= xb; x++) for (let y = brimY; y < yq; y++)   // contour resté seul derrière la tête
+      if (getZ(Z, W, x, y) === 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => { const v = getZ(Z, W, x + a, y + b); return v === -1 || v === 0; })) { put(D, W, H, x, y, [0, 0, 0], 0); Z[(y * W + x) * 4 + 3] = 0; }
+    for (let x = xa; x <= xb; x++) { const yc = x > dos ? yq : brimY; if (getZ(Z, W, x, yc) === 2 && getZ(Z, W, x, yc - 1) === -1) put(D, W, H, x, yc - 1, OUT); }
   }
   const draw = (sx, sy, w, h, inside, c, l, k) => shape(D, W, H, sx, sy, w, h, inside, c, l, k, libre);
   const fwd = d === 2 ? -1 : 0, crown = Math.max(5, Math.min(P.chapeau === 'bonnet' ? 8 : 7, brimY - y0 + 1));   // hauteur bornée : chevelure haute ou tête penchée, jamais de haut-de-forme
@@ -188,10 +198,33 @@ function chapeau(D, Z, W, H, R, d, ox, oy, P) {
     draw(sx, brimY - 1, bw, 2, () => true, col, 1.05, .62);
     for (let x = sx + 1; x < sx + bw - 1; x += 2) for (const y of [brimY - 1, brimY]) if (libre(x, y)) put(D, W, H, x, y, mix(col, .78));   // côtes du tricot
     const py = brimY - bh - 1; if (libre(cx, py)) { put(D, W, H, cx, py, mix(col, 1.35)); put(D, W, H, cx - 1, py, mix(col, 1.15)); }
-  } else if (bandana) {
+  }
+  if (!bandana) orphelins(D, Z, W, H, ox, oy, R.sw, R.sh);
+  if (bandana) {
     for (let y = brimY; y < brimY + 3; y++) for (let x = ox; x < ox + R.sw; x++) if (getZ(Z, W, x, y) === 2 || getZ(Z, W, x, y) === 1 && y < brimY + 2 && d === 1) put(D, W, H, x, y, y === brimY ? mix(col, 1.2) : (y === brimY + 2 ? mix(col, .7) : hex(col)));
     const kx = d === 2 ? ext[1] + 1 : ext[1];
     if (d !== 0) draw(kx, brimY + 2, 3, 3, (x, y) => x <= y, col);
+  }
+}
+// Après le chapeau : petits morceaux sombres (contour, bout de mèche) restés détachés du corps → effacés. L'outil (9, 10) et les
+// éclats clairs dessinés sur la frappe sont gardés.
+function orphelins(D, Z, W, H, ox, oy, sw, sh) {
+  const op = (x, y) => x >= ox && y >= oy && x < ox + sw && y < oy + sh && D[(y * W + x) * 4 + 3], vu = new Set(), comps = [];
+  for (let y = oy; y < oy + sh; y++) for (let x = ox; x < ox + sw; x++) {
+    if (!op(x, y) || vu.has(y * W + x)) continue;
+    const c = [], st = [[x, y]]; vu.add(y * W + x);
+    while (st.length) { const [a, b] = st.pop(); c.push([a, b]); for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) { const X = a + p, Y = b + q; if (op(X, Y) && !vu.has(Y * W + X)) { vu.add(Y * W + X); st.push([X, Y]); } } }
+    comps.push(c);
+  }
+  const grand = Math.max(...comps.map(c => c.length));
+  for (const c of comps) {
+    if (c.length === grand || c.length > 40) continue;
+    if (c.every(([a, b]) => { const z = getZ(Z, W, a, b); return z === 0 || z === 2 || z === 12; })) { for (const [a, b] of c) { D[(b * W + a) * 4 + 3] = 0; Z[(b * W + a) * 4 + 3] = 0; } continue; }   // îlot de contour ou de cheveux détaché par le chapeau
+    if (c.length <= 10 && c.every(([a, b]) => { const z = getZ(Z, W, a, b); return z === 10 || z === 0 || z === 2; })) { for (const [a, b] of c) { D[(b * W + a) * 4 + 3] = 0; Z[(b * W + a) * 4 + 3] = 0; } continue; }   // bout de manche seul (ni fer ni main), coupé par le chapeau
+    if (c.length > 15) continue;
+    const miette = c.length <= 6 &&c.every(([a, b]) => { const i = (b * W + a) * 4; return lum(D[i], D[i + 1], D[i + 2]) < 110; });   // bout de manche ou de mèche coupé par le chapeau (les éclats, clairs, restent)
+    if (!miette && !c.every(([a, b]) => { const i = (b * W + a) * 4, z = getZ(Z, W, a, b); return z !== 9 && z !== 10 && (z === 2 || lum(D[i], D[i + 1], D[i + 2]) < 75); })) continue;
+    for (const [a, b] of c) { D[(b * W + a) * 4 + 3] = 0; Z[(b * W + a) * 4 + 3] = 0; }
   }
 }
 function visage(D, Z, W, H, R, d, ox, oy, P) {
@@ -316,10 +349,15 @@ export function composePerso(P0, base, zones, S, doc = typeof document !== 'unde
 // Calcul pur des pixels de la planche composée (testable sans navigateur) : d0, z0 = pixels RGBA de la planche et de sa carte.
 // Manche d'outil levé au-dessus de la tête que la carte compte dans les cheveux (même brun) : trait vertical qui descend d'au-dessus
 // de la chevelure → bois (10), jamais recoloré ; il est suivi dans les cheveux tant que la couleur reste celle du manche.
-export function marqueManches(d, z, W, x0, y0, sw, sh) {
+export function marqueManches(d, z, W, x0, y0, sw, sh, outil = true) {
   const at = (x, y) => { const i = ((y0 + y) * W + x0 + x) * 4; return z[i + 3] ? z[i] : -1; };
+  // pixel « bois » seul au bord des cheveux (erreur de la carte) : sans autre bois ni fer autour, collé aux cheveux → cheveux
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (at(x, y) === 10) {
+    let bois = 0, chev = 0; for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) if (p || q) { const v = x + p >= 0 && x + p < sw && y + q >= 0 && y + q < sh ? at(x + p, y + q) : -1; if (v === 10 || v === 9) bois++; if (v === 2) chev++; }
+    if (!bois && chev) z[((y0 + y) * W + x0 + x) * 4] = 2;
+  }
   let ht = -1; for (let y = 0; y < sh && ht < 0; y++) { let n = 0; for (let x = 0; x < sw; x++) if (at(x, y) === 2) n++; if (n >= 3) ht = y; }
-  if (ht < 3) return 0;
+  if (ht < 3) return outil ? manchesDepuisFer(d, z, W, x0, y0, sw, sh) : 0;
   let n = 0;
   for (let x = 0; x < sw; x++) {
     const run = []; for (let y = 0; y < ht; y++) { const v = at(x, y); if (v === 0 || v === 2 || v === 10) run.push(y); else run.length = 0; }
@@ -330,11 +368,77 @@ export function marqueManches(d, z, W, x0, y0, sw, sh) {
     for (const y of core) { z[((y0 + y) * W + x0 + x) * 4] = 10; n++; }
     for (let y = ht; y < Math.min(sh, ht + 14) && at(x, y) === 2 && dist(y) < 20; y++) { z[((y0 + y) * W + x0 + x) * 4] = 10; n++; }
   }
+  return n + (outil ? manchesDepuisFer(d, z, W, x0, y0, sw, sh) : 0);
+}
+// Manche en biais (hache, pioche de profil) : il part du fer (gris clair) et se suit par sa couleur de bois, un brun plus
+// jaune que celui des cheveux ; la carte le range dans les cheveux ou les habits.
+const px = (d, W, x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; };
+const ferFonce = p => p[3] && Math.max(p[0], p[1], p[2]) - Math.min(p[0], p[1], p[2]) < .2 * Math.max(p[0], p[1], p[2]) && lum(p[0], p[1], p[2]) >= 60;   // fer dans l'ombre (profil de l'aventurière)
+const bois = p => p[3] && p[0] > p[1] && p[1] > p[2] && p[1] >= .55 * p[0] && p[2] <= .85 * p[1] && lum(p[0], p[1], p[2]) >= 55 && lum(p[0], p[1], p[2]) <= 150;
+export function manchesDepuisFer(d, z, W, x0, y0, sw, sh) {
+  const zi = (x, y) => ((y0 + y) * W + x0 + x) * 4, P = (x, y) => px(d, W, x0 + x, y0 + y), dans = (x, y) => x >= 0 && y >= 0 && x < sw && y < sh;
+  const N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]], vu = new Set(); let n = 0;
+  const htHors = (xa, xb) => { for (let y = 0; y < sh; y++) { let k = 0; for (let x = 0; x < sw; x++) if ((x < xa || x > xb) && z[zi(x, y) + 3] && z[zi(x, y)] === 2) k++; if (k >= 3) return y; } return sh; };   // haut des cheveux, loin du fer
+  const dansCheveux =(x, y) => { let k = 0; for (let q = -2; q <= 2; q++) for (let p = -2; p <= 2; p++) if (dans(x + p, y + q) && z[zi(x + p, y + q) + 3] && z[zi(x + p, y + q)] === 2) k++; return k > 13; };   // une mèche au milieu de la chevelure n'est pas un manche
+  const estFer =(x, y) => z[zi(x, y) + 3] && (z[zi(x, y)] === 9 || ferFonce(P(x, y)));   // gris d'outil, ou fer déjà marqué par la carte (fer foncé de profil)
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+    if (vu.has(x + ',' + y) || !estFer(x, y)) continue;
+    const comp = [], st = [[x, y]]; vu.add(x + ',' + y);
+    while (st.length) { const [a, b] = st.pop(); comp.push([a, b]); for (const [p, q] of N8) { const X = a + p, Y = b + q; if (dans(X, Y) && !vu.has(X + ',' + Y) && estFer(X, Y)) { vu.add(X + ',' + Y); st.push([X, Y]); } } }
+    if (comp.length < 6 || comp.length > 90) continue;   // fer d'outil : ni une miette ni un vêtement gris
+    const vide2 = (a, b) => { for (let q = -2; q <= 2; q++) for (let p = -2; p <= 2; p++) if (!dans(a + p, b + q) || !z[zi(a + p, b + q) + 3]) return true; return false; };   // le contour sépare le fer du vide
+    const bord = comp.filter(([a, b]) => vide2(a, b)).length;
+    if (bord < comp.length * .3) continue;   // un fer dépasse dans le vide ; un reflet gris de vêtement est entouré d'habit
+    const graines = [];   // bois à 2 pixels au plus du fer (souvent un contour entre les deux)
+    for (const [a, b] of comp) for (let q = -3; q <= 3; q++) for (let p = -3; p <= 3; p++) { const X = a + p, Y = b + q, v = z[zi(X, Y)];
+      if (dans(X, Y) && z[zi(X, Y) + 3] && [0, 2, 3, 5, 11, 12].includes(v) && bois(P(X, Y)) && !(v === 2 && dansCheveux(X, Y)) && !graines.some(g => g[0] === X && g[1] === Y)) graines.push([X, Y]); }
+    const ref = [0, 1, 2].map(j => graines.reduce((s, [a, b]) => s + P(a, b)[j], 0) / graines.length), pris = new Set(graines.map(g => g[0] + ',' + g[1])), file = [...graines];
+    while (file.length && pris.size < 45) { const [a, b] = file.shift(), c0 = P(a, b);
+      for (const [p, q] of N8) { const X = a + p, Y = b + q, k = X + ',' + Y; if (!dans(X, Y) || pris.has(k) || !z[zi(X, Y) + 3]) continue; const v = z[zi(X, Y)], c = P(X, Y);
+        // de proche en proche (ombre et reflet du bois), sans s'éloigner de la teinte des graines
+        if (![0, 2, 3, 5, 10, 11, 12].includes(v) || !bois(c) || v === 2 && dansCheveux(X, Y) || Math.hypot(c[0] - c0[0], c[1] - c0[1], c[2] - c0[2]) > 30 || Math.abs(c[1] / c[0] - ref[1] / ref[0]) > .11) continue; pris.add(k); file.push([X, Y]); } }
+    // un manche est un trait fin qui mène à une main (ou à du bois déjà repéré) ; sinon (cheveux près de lunettes grises…) rien
+    // un manche est droit : seuls les pixels à 1,6 pixel au plus de l'axe principal restent (les mèches du même brun s'en vont)
+    let L = [...pris].map(k => k.split(',').map(Number));
+    for (const lim of [4, 2.5, 1.6]) {   // axe recalculé à chaque tour, sans les pixels écartés
+      if (L.length < 3) break;
+      const mx = L.reduce((s, p) => s + p[0], 0) / L.length, my = L.reduce((s, p) => s + p[1], 0) / L.length;
+      let sxx = 0, syy = 0, sxy = 0; for (const [a, b] of L) { sxx += (a - mx) ** 2; syy += (b - my) ** 2; sxy += (a - mx) * (b - my); }
+      const th = Math.atan2(2 * sxy, sxx - syy) / 2, ux = Math.cos(th), uy = Math.sin(th);
+      L = L.filter(([a, b]) => Math.abs(-(a - mx) * uy + (b - my) * ux) <= lim);
+    }
+    const xs = L.map(p => p[0]), ys = L.map(p => p[1]);
+    const long = L.length ? Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) + 1 : 0;
+    const main = L.some(([a, b]) => { for (let q = -2; q <= 2; q++) for (let p = -2; p <= 2; p++) { const X = a + p, Y = b + q; if (dans(X, Y) && z[zi(X, Y) + 3] && (z[zi(X, Y)] === 1 || z[zi(X, Y)] === 10) && !pris.has(X + ',' + Y)) return true; } return false; });   // main à 2 pixels au plus (contour entre les deux)
+    const derriere = L.some(([a, b]) => dansCheveux(a, b) || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([p, q]) => dans(a + p, b + q) && dansCheveux(a + p, b + q)));   // manche qui passe derrière la tête (main cachée)
+    const manche = long >= 3 && L.length >= 3 && L.length <= 3.6 * long && (main || derriere && long >= 4);   // manche de 3 pixels d'épaisseur au plus
+    if (!manche && !(bord >= comp.length * .5 && Math.min(...comp.map(p => p[1])) < 3 + htHors(Math.min(...comp.map(p => p[0])) - 3, Math.max(...comp.map(p => p[0])) + 3))) continue;   // sans manche visible : fer qui dépasse au-dessus des cheveux
+    if (manche) for (const [a, b] of L) if (z[zi(a, b)] !== 10) { z[zi(a, b)] = 10; n++; }
+    // le fer de cet outil (et ses ombres grises) n'est pas un vêtement gris : fer (9), jamais recoloré
+    const gris = p => p[3] && Math.max(p[0], p[1], p[2]) - Math.min(p[0], p[1], p[2]) < .16 * Math.max(p[0], p[1], p[2]) && lum(p[0], p[1], p[2]) >= 45;
+    const vf = new Set(comp.map(([a, b]) => a + ',' + b)), ff = [...comp];
+    while (ff.length) { const [a, b] = ff.pop(); const v = z[zi(a, b)]; if (v === 3 || v === 4 || v === 5 || v === 11 || v === 2 || v === 12 || v === 0) { z[zi(a, b)] = 9; n++; }
+      for (const [p, q] of N8) { const X = a + p, Y = b + q, k = X + ',' + Y;
+        if (dans(X, Y) && z[zi(X, Y) + 3] && (z[zi(X, Y)] === 2 || z[zi(X, Y)] === 12) && lum(...P(X, Y).slice(0, 3)) < 75) { z[zi(X, Y)] = 0; n++; }   // contour sombre du fer pris pour des cheveux : contour
+        if (vf.size < comp.length + 25 && dans(X, Y) && !vf.has(k) && z[zi(X, Y) + 3] && [3, 4, 5, 11].includes(z[zi(X, Y)]) && gris(P(X, Y))) { vf.add(k); ff.push([X, Y]); } } }
+  }
+  return n;
+}
+// Éclats de Gemini (petits points détachés du corps, sur la frappe) : fer (9), gardés dans leurs couleurs d'origine.
+export function marqueEclats(z, W, x0, y0, sw, sh) {
+  const op = (x, y) => x >= 0 && y >= 0 && x < sw && y < sh && z[((y0 + y) * W + x0 + x) * 4 + 3], vu = new Set(); let n = 0;
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+    if (!op(x, y) || vu.has(x + ',' + y)) continue;
+    const c = [], st = [[x, y]]; vu.add(x + ',' + y);
+    while (st.length) { const [a, b] = st.pop(); c.push([a, b]); for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) { const X = a + p, Y = b + q; if (op(X, Y) && !vu.has(X + ',' + Y)) { vu.add(X + ',' + Y); st.push([X, Y]); } } }
+    if (c.length <= 6) for (const [a, b] of c) { const i = ((y0 + b) * W + x0 + a) * 4; if (z[i] !== 9) { z[i] = 9; n++; } }
+  }
   return n;
 }
 export function composePixels(P0, d0, z00, W, H0, S) {
   const z0 = new Uint8ClampedArray(z00);
-  for (let r = 0; r < Math.round(H0 / S.sh); r++) for (let c = 0; c < Math.round(W / S.sw); c++) marqueManches(d0, z0, W, c * S.sw, r * S.sh, S.sw, S.sh);
+  for (let r = 0; r < Math.round(H0 / S.sh); r++) for (let c = 0; c < Math.round(W / S.sw); c++) marqueEclats(z0, W, c * S.sw, r * S.sh, S.sw, S.sh);
+  for (let r = 0; r < Math.round(H0 / S.sh); r++) for (let c = 0; c < Math.round(W / S.sw); c++) marqueManches(d0, z0, W, c * S.sw, r * S.sh, S.sw, S.sh, S.stand == null);   // marche (colonne « debout ») : pas d'outil
   const P = normPerso(P0), M = PERSO_MODELES[P.base], rec = recolorPerso(d0, z0, P.c);
   if (M.chapeau) P.chapeau = '';   // le modèle porte déjà son chapeau (recoloré par la partie « chapeau »)
   if (!M.salopette) P.bas = '';
@@ -355,11 +459,12 @@ export function composePixels(P0, d0, z00, W, H0, S) {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const d = r % 3, R = RS[r * cols + c]; if (!R) continue; R.sw = S.sw; R.sh = sh;
     R.front = Math.max(4, Math.min(Math.round(R.tete.w * .7), front != null ? front : Math.round(R.tete.w * .5)));
-    const ox = c * S.sw, oy = r * sh;
+    const ox = c * S.sw, oy = r * sh; CASE = [ox, ox + S.sw];
     habits(D, Z, W, H, R, d, ox, oy, P, haut);
     if (P.coiffure && !(P.coiffure === 'chignon' && (M.chapeau || P.chapeau && P.chapeau !== 'bandana'))) coiffure(D, Z, W, H, R, d, ox, oy, P, P.c.cheveux || teinte(D, Z, W, ox, oy, S.sw, sh, 2, '#6a4426'));
     visage(D, Z, W, H, R, d, ox, oy, P);
     if (P.chapeau) chapeau(D, Z, W, H, R, d, ox, oy, P);
   }
+  CASE = null;
   return { D, H, S: { ...S, sh, fh: Math.round(sh * S.fh / S.sh) } };
 }
