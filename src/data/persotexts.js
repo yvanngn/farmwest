@@ -22,7 +22,7 @@ export const PERSO_TEXTS = {
   toutPrets: 'Personnages tout prêts',
   modelesAtelier: { h: 'Héros', hv: 'Vagabond', hr: 'Ranchero', f: 'Héroïne', fm: 'Mécano', fa: 'Aventurière' },
   dessusNoms: { hv: 'Poncho', hr: 'Gilet', fm: 'Veste', fa: 'Veste' },
-  coiffuresAtelier: { '': 'D’origine', longue: 'Longue', queue: 'Queue de cheval', chignon: 'Chignon', rase: 'Rasée' },
+  coiffuresAtelier: { '': 'D’origine', longue: 'Longue', queue: 'Queue de cheval', chignon: 'Chignon' },
   chapeauxAtelier: { '': 'Aucun', cowboy: 'Cowboy', paille: 'Paille', bonnet: 'Bonnet', bandana: 'Bandana' },
   barbesAtelier: { '': 'Aucune', courte: 'Courte', longue: 'Longue' },
   typesBas: { salopette: 'Salopette', pantalon: 'Pantalon' },

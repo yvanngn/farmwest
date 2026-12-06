@@ -31,7 +31,9 @@ export const PERSO_NUANCIER = {
   foulard: ['#c0392b', '#3a5a9a', '#f4f1de', '#4a8a3a', '#2e2a26'], ceinture: ['#6a4a2a', '#2e2a26', '#8a2a2a'] };
 export const PERSO_CHAPEAUX = ['', 'cowboy', 'paille', 'bonnet', 'bandana'];
 export const PERSO_BARBES = ['', 'courte', 'longue'];
-export const PERSO_COIFFURES = ['', 'longue', 'queue', 'chignon', 'rase'];
+// 06/12 : « rasée » retirée des choix (des cheveux dessinés ne s'effacent pas proprement : pointes couleur peau, contours qui
+// flottent) ; elle reviendra avec l'outil en couches (corps chauve). Un ancien réglage « rase » revient à la coiffure d'origine.
+export const PERSO_COIFFURES = ['', 'longue', 'queue', 'chignon'];
 export const PERSO_DEFAUT = { base: 'h', c: {}, bas: 'salopette', coiffure: '', chapeau: '', chapeauC: '#6a4426', barbe: '', moustache: false, barbeC: '#5a3a22', rousseur: false, foulard: false, foulardC: '#c0392b', ceinture: false, ceintureC: '#6a4a2a' };
 export const MARGE = 8;   // lignes ajoutées en haut de chaque case (chapeaux)
 
@@ -179,28 +181,17 @@ function meches(D, Z, W, H, ox, oy, sw, set, col) {
 function coiffure(D, Z, W, H, R, d, ox, oy, P, cheveux) {
   const t = R.tete, set = new Set(), add = (x, y) => set.add((ox + Math.round(x)) + ',' + (oy + Math.round(y)));
   const cou = R.cou != null ? R.cou : t.y + Math.round(t.w * 1.15);
-  if (P.coiffure === 'rase') {   // crâne seul : le volume des cheveux hors du crâne disparaît, le reste prend la peau ombrée de cheveux
-    const pc = hex(P.c.peau || '#e0a878'), hc = hex(cheveux), rx = Math.min(t.w, 16) / 2 - .5, cy = t.y + 3 + 7.5, lim = R.visage ? R.visage.y0 + 2 : t.y + 12;
-    const crane = (x, y) => { const a = (x - ox - t.cx) / rx, b = (y - oy - cy) / 7.5; return a * a + b * b <= 1; };
-    const vide = new Set();
-    for (let y = oy; y < oy + lim; y++) for (let x = ox; x < ox + R.sw; x++) { const z = getZ(Z, W, x, y); if ((z === 2 || z === 0) && !crane(x, y)) { put(D, W, H, x, y, [0, 0, 0], 0); vide.add(x + ',' + y); } }
-    for (let y = oy; y < oy + R.sh; y++) for (let x = ox; x < ox + R.sw; x++) if (getZ(Z, W, x, y) === 2 && !vide.has(x + ',' + y)) { const i = (y * W + x) * 4, f = Math.pow(lum(D[i], D[i + 1], D[i + 2]) / 110, .5);
-      for (let j = 0; j < 3; j++) D[i + j] = Math.min(255, (pc[j] * .75 + hc[j] * .25) * f); }
-    for (const k of vide) { const [x, y] = k.split(',').map(Number);   // contour du crâne
-      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const i = ((y + b) * W + x + a) * 4; return !vide.has((x + a) + ',' + (y + b)) && D[i + 3] && getZ(Z, W, x + a, y + b) !== 0; })) put(D, W, H, x, y, OUT); }
-    return;
-  }
   if (P.coiffure === 'longue') {   // les cheveux d'origine prolongés vers le bas, colonne par colonne, en recopiant leur texture
     const y1 = cou + 7, vx0 = R.visage ? R.visage.x0 : t.cx - 4, vx1 = R.visage ? R.visage.x1 : t.cx + 4;
     for (let x = ox + t.x0 - 1; x <= ox + t.x1 + 1; x++) {
       const rx = x - ox;
-      if (d === 0 && rx > vx0 + 1 && rx < vx1 - 1) continue;   // de face : seulement de part et d'autre du visage
+      if (d === 0 && rx >= vx0 && rx <= vx1) continue;   // de face : seulement de part et d'autre du visage
       if (d === 2 && rx < t.cx - 1) continue;   // de profil : derrière la tête
       let yb = -1; for (let y = oy + t.y; y < oy + cou; y++) if (getZ(Z, W, x, y) === 2) yb = y;
       if (yb < 0 || yb < oy + t.y + 4) continue;
       const fin = oy + y1 - ((x * 5) % 3) - (d === 1 ? Math.round(Math.abs(rx - t.cx) / 3) : 0);
       for (let y = yb + 1; y <= fin; y++) { const s = ((yb - 1 - ((y - yb - 1) % 4)) * W + x) * 4, zz = getZ(Z, W, x, y);
-        if (zz === 1 && d === 0 && y < oy + cou) continue;
+        if (d !== 1 && zz !== -1) continue;   // de face et de profil, les cheveux passent derrière le corps (bras, épaules, visage) ; de dos, devant
         put(D, W, H, x, y, y === fin ? mix(cheveux, .62) : D[s + 3] && getZ(Z, W, x, (s >> 2) / W | 0) === 2 ? [D[s], D[s + 1], D[s + 2]] : hex(cheveux)); set.add(x + ',' + y); }
     }
     for (const k of set) { const [x, y] = k.split(',').map(Number);   // contour des mèches ajoutées : sur le vide ou sur les habits seulement
@@ -269,7 +260,7 @@ export function composePixels(P0, d0, z0, W, H0, S) {
   const P = normPerso(P0), M = PERSO_MODELES[P.base], rec = recolorPerso(d0, z0, P.c);
   if (M.chapeau) P.chapeau = '';   // le modèle porte déjà son chapeau (recoloré par la partie « chapeau »)
   if (!M.salopette) P.bas = '';
-  if (!M.parties.includes('cheveux')) P.coiffure = '';
+  if (!M.parties.includes('cheveux') || !PERSO_COIFFURES.includes(P.coiffure)) P.coiffure = '';
   const rows = Math.round(H0 / S.sh), cols = Math.round(W / S.sw), sh = S.sh + MARGE, H = sh * rows;
   const D = new Uint8ClampedArray(W * H * 4), Z = new Uint8ClampedArray(W * H * 4);
   for (let r = 0; r < rows; r++) for (let y = 0; y < S.sh; y++) {   // chaque rangée descend de MARGE lignes (place des chapeaux)

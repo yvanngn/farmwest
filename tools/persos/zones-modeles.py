@@ -71,7 +71,7 @@ def carte(modele, geste, regles, centres):
                         for b in (-1, 0, 1):
                             X, Y = x + a, y + b
                             if (a or b) and x0 <= X < x0 + sw and y0 <= Y < y0 + sh and P[X, Y][3] and min(P[X, Y][:3]) > 195:
-                                if sum(1 for i in range(-2, 3) for j in range(-2, 3) if x0 <= X + i < x0 + sw and y0 <= Y + j < y0 + sh and zp[X + i, Y + j][3] and zp[X + i, Y + j][0] == 1) >= 3: zp[x, y] = (8, 0, 0, 255)
+                                if sum(1 for i in range(-2, 3) for j in range(-2, 3) if x0 <= X + i < x0 + sw and y0 <= Y + j < y0 + sh and zp[X + i, Y + j][3] and zp[X + i, Y + j][0] == 1) >= 6: zp[x, y] = (8, 0, 0, 255)
     return im, Z
 
 def main():

@@ -92,7 +92,7 @@ def zones(name):
                         X, Y = x + a, y + b
                         if (a or b) and 0 <= X < W and 0 <= Y < H and white(P[X, Y]) and P[X, Y][3]:
                             near = sum(1 for i in range(-2, 3) for j in range(-2, 3) if 0 <= X + i < W and 0 <= Y + j < H and P[X + i, Y + j][3] and skin(P[X + i, Y + j]))
-                            if near >= 3: zp[x, y] = (8, 0, 0, 255)
+                            if near >= 6: zp[x, y] = (8, 0, 0, 255)   # bien entouré de peau (au bord du visage, c'est une mèche)
     return im, Z
 
 def main():

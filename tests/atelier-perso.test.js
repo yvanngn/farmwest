@@ -52,12 +52,13 @@ test('planche composée : marge en haut de chaque case pour les chapeaux, chapea
   assert.ok(opaque(ch) > opaque(nu) + 10, 'le chapeau dépasse au-dessus de la tête');
 });
 
-test('coiffures : longue ajoute des mèches sous les cheveux, rasée enlève du volume', () => {
+test('coiffures : longue ajoute des mèches sous les cheveux ; « rasée » (retirée) revient à la coiffure d’origine', () => {
   const { W, H, z, d } = caseFactice(), S = { sw: W, sh: H, fw: W, fh: H };
   const n = R => { let k = 0; for (let i = 3; i < R.D.length; i += 4) if (R.D[i]) k++; return k; };
   const nu = composePixels({}, d, z, W, H, S);
   assert.ok(n(composePixels({ coiffure: 'longue' }, d, z, W, H, S)) >= n(nu));
-  assert.ok(n(composePixels({ coiffure: 'rase' }, d, z, W, H, S)) < n(nu));
+  assert.deepEqual(composePixels({ coiffure: 'rase' }, d, z, W, H, S).D, nu.D);
+  assert.ok(!PERSO_COIFFURES.includes('rase'));
 });
 
 test('chaque personnage tout prêt a ses 3 planches et leur carte des parties', () => {
