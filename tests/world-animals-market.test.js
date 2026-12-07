@@ -23,7 +23,7 @@ test('entrer et sortir de la maison, dormir dans le lit', () => {
 
 test('poulailler : la mangeoire nourrit tous les animaux', () => {
   const { g, S } = makeGame({ state: { inv: { hay: 1 } } });
-  act(g, 24, 7);
+  act(g, 9, 7);   // 07/12 : poulailler à gauche (la cabane a pris sa place)
   assert.equal(S.scene, 'coop');
   assert.equal(act(g, 3, 2), 'feedAll');
   assert.equal(S.animals[0].fed, true);

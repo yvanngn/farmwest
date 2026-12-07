@@ -479,6 +479,6 @@ test('06/12 : cabane et grange écartées, pioche contre la grange, boîte aux l
   const pick = FIELD_TOOLS.find(t => t.tool === 'pick'); assert.equal(pick.x, GRANGE.x1 + 1, 'la pioche contre le mur de la grange');
   assert.ok(MAILBOX_AT.x < HOUSE.x0 - 2 || MAILBOX_AT.x > HOUSE.x1 + 2, 'la boîte aux lettres n’est pas devant la cabane (pas de fenêtre de marteau)');
   assert.ok(Math.abs(FARM_DROP.x - HOUSE.door.x) < 2 && FARM_DROP.y > HOUSE.y1, 'déposé devant la cabane');
-  const S = { built: { pigsty: true, coop: { x: 2, y: 6 } }, objs: {} };
+  const S = { built: { pigsty: { x: 20, y: 6 }, coop: { x: 2, y: 6 } }, objs: {} };
   assert.equal(moveBuildingsOffGrange(S), 2); assert.ok(S.built.coop.y > GRANGE.y1 + 1 && S.built.pigsty.y > GRANGE.y1 + 1, 'bâtiments reposés hors de la grange');
 });

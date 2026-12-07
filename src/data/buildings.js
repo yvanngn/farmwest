@@ -4,8 +4,8 @@
 // x0..x1 = colonnes occupées (lignes 6 et 7). Chaque bâtiment a un intérieur avec sa mangeoire.
 export const BUILDINGS = {
   // 04/12 (décision de l'utilisateur) : les bâtiments s'achètent chez Harry, en argent (poulailler 1 500 $ dès le niveau 3 ; les autres 💡)
-  coop: { n: 'Poulailler', un: 'un poulailler', plein: 'Poulailler complet', i: '🐔', x0: 23, x1: 25, cost: { money: 1500, wood: 0, stone: 0 }, lvl: 3, inSpawn: { x: 4.5, y: 5.4 }, cap: 8, for: 'poules et lapins', door: true },
-  pigsty: { n: 'Porcherie', un: 'une porcherie', plein: 'Porcherie complète', i: '🐷', x0: 19, x1: 21, cost: { money: 2500, wood: 0, stone: 0 }, lvl: 4, inSpawn: { x: 5.5, y: 5.4 }, cap: 6, for: 'cochons', door: true },
+  coop: { n: 'Poulailler', un: 'un poulailler', plein: 'Poulailler complet', i: '🐔', x0: 8, x1: 10, cost: { money: 1500, wood: 0, stone: 0 }, lvl: 3, inSpawn: { x: 4.5, y: 5.4 }, cap: 8, for: 'poules et lapins', door: true },
+  pigsty: { n: 'Porcherie', un: 'une porcherie', plein: 'Porcherie complète', i: '🐷', x0: 12, x1: 14, cost: { money: 2500, wood: 0, stone: 0 }, lvl: 4, inSpawn: { x: 5.5, y: 5.4 }, cap: 6, for: 'cochons', door: true },
   kennel: { n: 'Chenil', un: 'un chenil', plein: 'Chenil complet', i: '🐕', x0: 31, x1: 32, cost: { money: 1000, wood: 0, stone: 0 }, lvl: 3, cap: 3, for: 'chiens' },
   barn: { n: 'Bergerie', un: 'une bergerie', plein: 'Bergerie complète', i: '🐑', x0: 27, x1: 30, cost: { money: 3500, wood: 0, stone: 0 }, lvl: 5, inSpawn: { x: 5.5, y: 6.4 }, cap: 6, for: 'moutons', door: true }
 };

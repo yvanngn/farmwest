@@ -19,7 +19,8 @@ export const FARM_RECT = l => FARM_AT[l.id] || FARM_AT[0];
 // 04/12 : carte v4 (docs/carte-region-v4.jpg) : sentier, cimetière, clairière et forêt déplacées
 export const REGION_POS = {   // 05/12 : carte v6 (docs/carte-region-v6.jpg, cases de 16 px)
   gare: [6, 37], voyage: [2, 30], golgolas: [5, 45], carriere: [32, 6], carriere_haut: [32, 6], dedale: [32, 6], sentier: [32, 13], cimetiere: [39, 12], clairiere: [43, 20], foret: [51, 19], gforet: [56, 6], wild: [60, 18],
-  rondpoint: [32, 29], route: [37, 29], montagne: [54, 32], place: [31, 35], route_ville: [26, 37], town: [17, 41], resto: [17, 41], bar: [17, 41], route_plage: [17, 50], plage: [18, 60], port: [55, 60],
+  rondpoint: [32, 29], route: [37, 29], route_est: [38, 35], grotte_clairiere: [44, 33],   // 07/12 : route de l'est et clairière de la grotte
+  montagne: [54, 32], place: [31, 35], route_ville: [26, 37], town: [17, 41], resto: [17, 41], bar: [17, 41], route_plage: [17, 50], plage: [18, 60], port: [55, 60],
   quartier: [37, 42], ranch: [37, 46], musee: [50, 41], parc: [59, 42], zoo: [49, 50]
 };
 export function regionPos(S) {

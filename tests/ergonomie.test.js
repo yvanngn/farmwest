@@ -55,7 +55,7 @@ import { CFG } from '../src/config.js';
 test('interagir avec le décor : un petit texte du héros', () => {
   const { g, S } = makeGame();
   const said = []; g.bus.on('say', d => said.push(d.lines[0]));
-  assert.equal(act2(g, 3, 6), 'look');
+  assert.equal(act2(g, 20, 6), 'look');   // 07/12 : cabane à droite
   assert.equal(said.at(-1), EXAMINE.farm.house);
   assert.equal(act2(g, 12, 37), 'look', 'la mare (27/11 : ferme agrandie)');
   S.scene = 'rondpoint'; S.x = 12.5; S.y = 10.6; const m0 = S.money; S.money = 0; act2(g, 12, 9);   // 27/11 (lot 12) : sans argent, on la regarde ; 21/11 : la fontaine du centre-ville est retirée ; celle du rond-point reste

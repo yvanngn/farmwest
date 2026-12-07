@@ -90,7 +90,7 @@ test('bâtiments : prix doublés et un intérieur avec mangeoire pour chacun', (
   const { g, S } = makeGame({ state: { inv: { hay: 3 }, built: { coop: true, pigsty: true, kennel: true, barn: true }, animals: [
     { id: 'p', type: 'pig', x: 20, y: 9, love: 0 }, { id: 's', type: 'sheep', x: 28, y: 9, love: 0 }, { id: 'c', type: 'chicken', x: 24, y: 9, love: 0 }] } });
   assert.deepEqual(Object.fromEntries(Object.entries(BUILDINGS).map(([k, b]) => [k, [b.cost.money, b.lvl]])), { coop: [1500, 3], pigsty: [2500, 4], kennel: [1000, 3], barn: [3500, 5] }, '04/12 : en argent, avec un niveau');
-  assert.equal(act(g, 20, 7), 'door');
+  assert.equal(act(g, 13, 7), 'door');
   assert.equal(S.scene, 'pigsty');
   assert.equal(act(g, 2, 2), 'feedAll');
   assert.deepEqual(S.animals.map(a => !!a.fed), [true, false, false], 'la mangeoire de la porcherie ne nourrit que les cochons');
