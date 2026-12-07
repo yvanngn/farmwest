@@ -479,7 +479,8 @@ test('06/12 : cabane et grange écartées, pioche contre la grange, boîte aux l
   for (const B of [GRANGE, HOUSE]) for (let x = B.x0; x <= B.x1; x++) for (let y = B.y0; y <= B.y1; y++) assert.ok(!isPath(x, y), 'aucun chemin sous les bâtiments');
   const pick = FIELD_TOOLS.find(t => t.tool === 'pick'); assert.equal(pick.x, GRANGE.x1 + 1, 'la pioche contre le mur de la grange');
   assert.ok(MAILBOX_AT.x < HOUSE.x0 - 2 || MAILBOX_AT.x > HOUSE.x1 + 2, 'la boîte aux lettres n’est pas devant la cabane (pas de fenêtre de marteau)');
-  assert.ok(Math.abs(FARM_DROP.x - HOUSE.door.x) < 2 && FARM_DROP.y > HOUSE.y1, 'déposé devant la cabane');
+  { const { isGate } = await import('../src/world/map.js'), { CFG } = await import('../src/config.js');   // 07/12 (soir, l'utilisateur) : déposé au sud de la ferme, devant le portail, sur le chemin
+    assert.ok(isGate(Math.floor(FARM_DROP.x), CFG.H - 1) && FARM_DROP.y > CFG.H - 4, 'déposé au sud, au portail'); assert.ok(isPath(Math.floor(FARM_DROP.x), Math.floor(FARM_DROP.y)), 'sur le chemin'); }
   const S = { built: { pigsty: { x: 20, y: 6 }, coop: { x: 30, y: 6 } }, objs: {} };
   assert.equal(moveBuildingsOffGrange(S), 2); assert.ok(S.built.coop.y > GRANGE.y1 + 1 && S.built.pigsty.y > GRANGE.y1 + 1, 'bâtiments reposés hors de la grange');
 });

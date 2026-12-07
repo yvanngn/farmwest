@@ -53,6 +53,8 @@ export function defaultState() {
 
 // Migration douce : les champs absents d'une vieille sauvegarde prennent la valeur par défaut.
 // Ancien look (dessin par code) → poupée de sprites : on garde les couleurs proches et la coiffure si elle existe.
+// 07/12 (soir, l'utilisateur) : le héros porte le nom tapé à la création ; le profil (« Qui joue ? ») ne sert que de secours.
+export const heroName = (typed, profil) => String(typed || '').trim() || profil || '';
 export function toDoll(L) {   // 18/11 (soir) : héros en « pixel moderne » (src/render/folk.js, HERO_OPTS) ; les anciens looks sont convertis
   const OLD = { 0: 'messy', 1: 'long', 3: 'bun', 4: 'braid', 5: 'pigtails' }, hair = typeof L.hair === 'string' ? L.hair : OLD[L.hair] || 'messy';
   return { doll: true, body: L.body === 'f' ? 'f' : 'h', skin: L.skin || '#f4c8a0', eye: L.eye ?? '', hair, hairC: L.hairC || '#8a4f28', beard: L.beard || '',

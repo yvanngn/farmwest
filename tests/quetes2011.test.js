@@ -16,7 +16,7 @@ test('20/11 : Suzie, à l’étal, apprend à vendre et donne un bois', () => {
   assert.equal(etalTick(g), 'scene'); assert.ok(g.cutscene, 'le héros est bloqué');
   const opened = []; g.bus.on('open', w => opened.push(w)); const steps = new Set();
   for (let i = 0; i < 2000 && g.etalScene; i++) { steps.add(etalSceneTick(g, .05)); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } }
-  assert.deepEqual([...steps].filter(Boolean), ['pose', 'voit', 'depart'], '05/12 : Hailey seule : elle pose, nous voit, s’en va au sud');
+  assert.deepEqual([...steps].filter(Boolean), ['appel', 'pose', 'voit', 'etal', 'fondu'], '07/12 (soir) : ❓, accueil, pots, bois et explication, étal, fondu');
   assert.ok(said.some(d => d.name === 'Hailey'), 'Hailey explique');
   assert.equal(S.inv.wood, 1); assert.ok(!g.cutscene); assert.deepEqual(opened, ['stand'], 'l’étal s’ouvre');
   const all = said.flatMap(d => d.lines).join(' ');
@@ -40,26 +40,41 @@ test('20/11 : Remy offre le plan du chaudron une fois le four réparé', () => {
   assert.equal(cuistotTalk(g, CUISTOT), false, 'une seule fois');
 });
 
-// 05/12 (l'utilisateur) : Hailey seule à l'étal ; à la fin, elle rentre chez elle par le sud ; ensuite elle n'y revient plus.
-test('étal : Hailey seule ; un temps d’arrêt, puis elle part à pied vers le sud, puis elle n’est plus à l’étal', async () => {
+// 07/12 (soir, l'utilisateur) : ❓ au-dessus de Hailey, accueil, bois, explication ; l'étal reste ouvert tant qu'on ne le ferme
+// pas ; puis fondu au noir et elle n'est plus là. Sac plein : pas de bois, elle dit de prendre un objet du sac.
+test('étal : ❓ et accueil de Hailey, étal ouvert jusqu’à sa fermeture, puis fondu ; sac plein : un objet du sac', async () => {
   const { startEtalScene, etalSceneTick: tick, suzieAtStand } = await import('../src/systems/etal.js');
-  const bus = { h: {}, on(e, f) { (this.h[e] ||= []).push(f); }, emit(e, x) { (this.h[e] || []).forEach(f => f(x)); } };
-  const said = [], fades = []; bus.on('say', d => said.push(d)); bus.on('fade', () => fades.push(1));
-  const g = { S: { scene: 'place', x: 10, y: 5, inv: {}, quests: {}, minute: 600 }, bus, player: {} };
-  const E = startEtalScene(g); assert.equal(E.buyer, null, 'plus de cliente');
-  for (let i = 0; i < 40; i++) tick(g, .05); assert.equal(said.length, 0, '07/12 : 2 s sans parler, on la voit installer ses pots');
-  let marche = false;
-  for (let i = 0; i < 3000 && g.etalScene; i++) { tick(g, .05); if (g.etalScene && g.etalScene.step === 'depart' && g.etalScene.walking) marche = true; const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); } }
-  assert.equal(g.etalScene, null); assert.equal(fades.length, 0, '07/12 : plus de fondu au noir'); assert.ok(marche, 'on la voit partir à pied');
-  assert.equal(suzieAtStand(g.S), false, 'plus jamais à l’étal après la présentation');
-  assert.ok(!said.some(d => d.name === 'Suzie'), 'Suzie ne parle plus dans la scène');
+  const { HAILEY } = await import('../src/data/npcs.js');
+  const scene = full => {
+    const { g, S } = makeGame({ state: { scene: 'place', x: 10, y: 5, inv: full ? { stone: 999 } : {}, quests: {}, minute: 600 } });
+    const said = [], fades = [], opened = []; g.bus.on('say', d => said.push(d)); g.bus.on('fade', () => fades.push(1)); g.bus.on('open', w => opened.push(w));
+    const E = startEtalScene(g); assert.equal(E.ask, true, '❓ au-dessus d’elle'); assert.equal(E.buyer, null);
+    tick(g, .05); assert.equal(said.length, 0, 'le ❓ d’abord, sans parler');
+    let ouvert = 0;
+    for (let i = 0; i < 3000 && g.etalScene; i++) {
+      g.standOpen = opened.length > 0 && ouvert < 40; if (g.standOpen) ouvert++;
+      tick(g, .05); const d = said.find(x => !x.done); if (d) { d.done = true; d.onEnd && d.onEnd(); }
+    }
+    return { g, S, said, fades, ouvert };
+  };
+  const a = scene(false);
+  assert.deepEqual(a.said[0].lines, HAILEY.etalBienvenue, 'elle nous accueille');
+  assert.equal(a.ouvert, 40, 'la scène attend que l’étal soit refermé');
+  assert.equal(a.g.etalScene, null); assert.equal(a.fades.length, 1, 'fondu au noir'); assert.equal(a.S.inv.wood, 1);
+  assert.equal(suzieAtStand(a.S), false, 'elle n’est plus là après le fondu');
+  assert.ok(!a.said.some(d => d.name === 'Suzie'), 'Suzie ne parle plus dans la scène');
+  const { room } = await import('../src/systems/inventory.js');
+  const b = scene(true);
+  assert.equal(room(b.S, 'wood'), 0, 'sac plein (999 pierres)');
+  assert.ok(!(b.S.inv.wood > 0), 'sac plein : pas de bois');
+  assert.ok(b.said.some(d => d.lines.join(' ') === [...HAILEY.etalSacPlein, ...HAILEY.etal].join(' ')), 'elle dit de prendre un objet du sac');
 });
 
 test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzie de dos face à l’étal', async () => {
   const { SUZIE_IDLE_DIR } = await import('../src/systems/etal.js');
   const { g } = makeGame({ state: { scene: 'place', x: 12.5, y: 1, inv: {} } });   // on vient de descendre de la ferme, loin de l'étal
   assert.equal(etalTick(g), 'scene');
-  assert.equal(g.etalScene.suzieDir, 1, 'de dos au début'); assert.equal(SUZIE_IDLE_DIR, 1);
+  assert.equal(g.etalScene.suzieDir, 1, '07/12 (soir) : tournée vers nous (au nord) pour nous appeler'); assert.equal(SUZIE_IDLE_DIR, 1);
 });
 
 test('26/11 : après la présentation de l’étal (à 6 h 30), Suzie et Hailey restent ; plus de message de Suzie après la 1re vente', async () => {

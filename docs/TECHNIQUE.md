@@ -80,7 +80,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | game.js | Contexte de jeu passé à tous les systèmes. | 1 | debut, helpers.js, jouable |
 | genre.js | 23/11 (règle de l'utilisateur) : les textes qui parlent du héros s'accordent tout seuls à son genre (look.body : 'h' ou 'f'). | 2 | genre |
 | hash.js | 27/11 (soir) : empreinte courte d'un texte (pour savoir s'il a été validé par l'utilisateur sans garder tout le texte). | 1 | — |
-| state.js | État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre. | 3 | atelier-perso, camp, carriere, completion … |
+| state.js | État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre. | 4 | atelier-perso, camp, carriere, completion … |
 
 ### Systèmes (logique pure, testable) — `src/systems/` (107 fichiers)
 
@@ -262,7 +262,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
 | calques.js | 05/12 (essai « calques v3 », demande de l'utilisateur) : le héros assemblé à partir de pièces dessinées par Gemini | 9 | perso |
-| decors.js | Lot 32 (21/11) : décors dessinés d'après les planches fournies par l'utilisateur (docs/sprites/decors/*.jpg → | 20 | decors |
+| decors.js | Lot 32 (21/11) : décors dessinés d'après les planches fournies par l'utilisateur (docs/sprites/decors/*.jpg → | 22 | decors |
 | emocats.js | 27/11 (soir, demande de l'utilisateur) : deux émojis maison, un chat gris et un chat blanc (il n'existe pas d'émoji de chat | 3 | — |
 | folk.js | Personnages en « pixel moderne » (32 × 64), validés le 18/11 d'après la planche de référence (docs/personnages-reference.jpg). | 11 | ergonomie, folk, perso, social |
 | furniture.js | 27/11 (soir) : dessin des meubles posés dans la maison (pixel art du code). r = rotation (0-3) ; vu du dessus, légère face. | 3 | furniture |

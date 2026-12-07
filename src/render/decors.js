@@ -26,8 +26,15 @@ const IM = {}, CACHE = new Map();
 let ready = 0;
 const DECOR_REV = 26;   // 04/12 : passage en WebP sans perte   // 01/12 (étal du panneau, rev 11) : à augmenter quand un décor est redessiné sous le même nom (Nginx garde les png 30 jours)
 // 04/12 (règle de l'utilisateur) : décors en WebP sans perte (tools/decors-webp.py)
+const loadDecor = (n, base) => new Promise(res => { const i = new Image(); i.onload = () => { ready++; IM[n] = i; res(true); }; i.onerror = () => res(false); i.src = base + n + '.webp?r=' + DECOR_REV; if (!IM[n]) IM[n] = i; });
 export function preloadDecors(base = 'assets/decors/') {
-  return Promise.all(DECORS.map(n => new Promise(res => { const i = new Image(); i.onload = () => { ready++; res(); }; i.onerror = () => res(); i.src = base + n + '.webp?r=' + DECOR_REV; IM[n] = i; })));
+  return Promise.all(DECORS.map(n => loadDecor(n, base)));
+}
+// 07/12 (soir, l'utilisateur : décor disparu avec un réseau instable) : les décors qui n'ont pas pu se charger sont redemandés ;
+// renvoie le nombre de décors arrivés (0 : rien de nouveau).
+export const missingDecors = () => DECORS.filter(n => !decor(n));
+export function retryDecors(base = 'assets/decors/') {
+  return Promise.all(missingDecors().map(n => loadDecor(n, base))).then(r => r.filter(Boolean).length);
 }
 export const decor = n => { const i = IM[n]; return i && i.complete && i.naturalWidth ? i : null; };
 // Image réduite à w × h pixels d'écran (réduction en plusieurs passes, nette).

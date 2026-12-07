@@ -34,3 +34,13 @@ test('04/12 : décors uniquement en WebP sans perte (aucun PNG ni JPEG dans asse
   for (const f of files) { const b = readFileSync('assets/decors/' + f), k = b.toString('ascii', 12, 16);
     assert.ok(k === 'VP8L' || (k === 'VP8X' && b.includes(Buffer.from('VP8L'))), f + ' : WebP avec perte (VP8) interdit'); }
 });
+
+// 07/12 (soir, l'utilisateur : décor disparu après un retour avec un réseau instable)
+test('hors ligne : les images restent en cache d’une version à l’autre ; les décors manquants sont redemandés', async () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.match(sw, /IMAGES = 'farmwest-images'/, 'un cache des images à part');
+  assert.match(sw, /k !== CACHE && k !== IMAGES/, 'le cache des images n’est pas effacé à chaque version');
+  assert.match(sw, /caches\.match\(r\)\.then\(c => c \|\| net\(\)/, 'image versionnée : d’abord le cache, sans réseau');
+  const { retryDecors, missingDecors } = await import('../src/render/decors.js');
+  assert.equal(typeof retryDecors, 'function'); assert.equal(missingDecors().length, DECORS.length, 'sans navigateur, rien n’est chargé : tout manque');
+});

@@ -172,13 +172,14 @@ function drawHat(c, L, d, f) {
 }
 // ox, oy : coin haut-gauche de l'ancien gabarit 12 × 20 (les pieds en oy + 18). t : horloge pour le clignement.
 // Planches de sprites (personnages dessinés d'après la planche de référence) : chargées une fois, ramenées à la palette.
-const SHEET_IMG = {};
+const SHEET_IMG = {}, SHEET_RETRY_MS = 15000;   // 💡 délai avant de redemander une planche qui n'a pas pu se charger
 function sheetImage(name) {
   if (SHEET_IMG[name] !== undefined) return SHEET_IMG[name];
   SHEET_IMG[name] = null;
   if (typeof Image === 'undefined' || !SHEETS[name]) return null;
   const im = new Image();
   im.onload = () => { SHEET_IMG[name] = im; };   // (pas ramenée à la palette : elle perdait le crème et le bordeaux)
+  im.onerror = () => setTimeout(() => { if (SHEET_IMG[name] === null) delete SHEET_IMG[name]; }, SHEET_RETRY_MS);   // 07/12 (soir) : réseau instable : on la redemande plus tard
   im.src = SHEETS[name].url;
   return null;
 }

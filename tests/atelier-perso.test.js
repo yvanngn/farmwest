@@ -121,3 +121,11 @@ test('personnage tout prêt : modèle inconnu → héros, le modèle à chapeau 
   const n = R => { let k = 0; for (let i = 3; i < R.D.length; i += 4) if (R.D[i]) k++; return k; };
   assert.equal(n(composePixels({ base: 'hr', chapeau: 'cowboy' }, d, z, W, H, S)), n(composePixels({ base: 'hr' }, d, z, W, H, S)));
 });
+
+// 07/12 (soir, l'utilisateur : « le nom de mon personnage est celui de mon profil, pas celui que je mets »)
+test('nom du héros : celui tapé à la création ; le profil seulement si rien n’est tapé', async () => {
+  const { heroName } = await import('../src/core/state.js');
+  assert.equal(heroName('Calamity', 'yvan'), 'Calamity');
+  assert.equal(heroName('  ', 'yvan'), 'yvan');
+  assert.equal(heroName('', null), '');
+});

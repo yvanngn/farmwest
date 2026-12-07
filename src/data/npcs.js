@@ -188,13 +188,16 @@ export const HAILEY = {
   etalPose: ["Voyons… trois pots de confiture de mûres. Je les pose sur l'étalage de droite.", "Et le prix… pas trop cher. Comme ça, ils partiront vite."],
   etalVente: ["Bonjour Hailey ! Elles sont à combien, tes confitures ?", "Huit dollars le pot.", "Va pour un pot, avant d'ouvrir ma boulangerie. Merci !"],
   etalApres: ["Et d'un !"],
+  // 07/12 (soir, l'utilisateur) : un ❓ au-dessus d'elle, elle nous accueille, pose ses pots, nous donne un bois et explique
+  etalBienvenue: ["Ah, bienvenue ! Viens voir, je te montre ce que je suis en train de faire.", "Tu dois être {nom}. Moi, c'est Hailey, l'infirmière."],
+  etalBois: ["Tiens, prends ce morceau de bois : on va le vendre ensemble."],
+  etalSacPlein: ["Je voulais te donner un morceau de bois, mais ton sac est plein ! Pas grave : prends un objet de ton sac, on va le vendre ensemble."],
   etal: [
-    "Oh, bonjour ! Tu étais là ? Tu dois être {nom}. Moi, c'est Hailey, l'infirmière.",
     "L'étal est à tout le monde : personne ne le tient, chacun y pose ce qu'il veut vendre. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.",
     "Le secret ? Moins c'est cher, plus ça part vite. Plus c'est cher, plus il faut être patient… mais ça rapporte davantage évidemment.",
     "Les sous, tu ne les touches pas tout de suite : la nuit, Franck, le coursier, fait sa tournée et rapporte à chacun son argent.",
     "Ici, tout finit par se vendre : à petit prix, ça part en quelques minutes et ta caisse se libère ; au prix fort, il faut patienter, parfois jusqu'au lendemain.",
-    "Tiens, prends ce morceau de bois et essaie. Moi, je file au dispensaire !"
+    "À toi : pose-le sur l'étal et choisis ton prix."
   ],  // Routine quotidienne (16/11, 💡 à adapter par l'utilisateur) : elle varie un peu chaque jour (voir docs/CARNET.md).
   // Lieux nommés, puis la journée : [heure de début, lieu]. Les variantes sont choisies selon le jour.
   places: {

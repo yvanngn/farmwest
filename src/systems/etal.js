@@ -6,7 +6,7 @@
 // Elle donne un bois pour essayer et l'étal s'ouvre.
 import { SUZIE, HAILEY } from '../data/npcs.js';
 import { STAND_POS } from '../world/scenes.js';
-import { add } from './inventory.js';
+import { add, room } from './inventory.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const SUZIE_STAND = { x: STAND_POS.x + 2.6, y: STAND_POS.y + 1.3 };
 export const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT = { x: STAND_POS.x + 1, y: STAND_POS.y + 2.2 }, BUYER_TO = { x: STAND_POS.x + 12, y: STAND_POS.y + 2.6 };
@@ -38,27 +38,29 @@ export function etalTick(g) {
 }
 
 // La scène : g.etalScene = { step, jam, buyer: {x, y, dir, walking} | null, suzieDir, wait }. Le héros est bloqué (g.cutscene).
+// 07/12 (soir, l'utilisateur) : un ❓ au-dessus de Hailey, elle nous accueille, pose ses pots, nous donne un bois (sac plein :
+// un objet de notre sac), explique la vente et ouvre l'étal ; une fois l'étal refermé, fondu au noir et elle n'est plus là.
 export function startEtalScene(g) {
   g.cutscene = true; g.player && (g.player.target = null, g.player.walkFrame = 0);
-  g.etalScene = { step: 'pose', jam: 0, buyer: null, suzieDir: 1, wait: false, t: 0, hx: SUZIE_STAND.x, hy: SUZIE_STAND.y, walking: false };   // 05/12 (l'utilisateur) : Hailey seule à l'étal
+  g.etalScene = { step: 'appel', ask: true, jam: 0, buyer: null, suzieDir: toward(SUZIE_STAND, g.S), wait: false, t: 0, hx: SUZIE_STAND.x, hy: SUZIE_STAND.y, walking: false };
   return g.etalScene;
 }
-const walk = (b, to, dt) => {
-  const dx = to.x - b.x, dy = to.y - b.y, d = Math.hypot(dx, dy), st = BUYER_SPEED * dt;
-  b.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 2 : 3) : (dy < 0 ? 1 : 0);
-  if (d <= st) { b.x = to.x; b.y = to.y; b.walking = false; return true; }
-  b.x += dx / d * st; b.y += dy / d * st; b.walking = true; return false;
-};
+export const APPEL_S = 1.2, FONDU_S = .45;   // 💡 ❓ seul avant qu'elle parle ; moitié du fondu (écran noir)
 // Appelé à chaque image tant que g.etalScene existe. Renvoie l'étape en cours.
 export function etalSceneTick(g, dt) {
   const E = g.etalScene; if (!E) return null;
   if (E.wait) return E.step;
   const S = g.S, then = (step, f) => { E.wait = false; E.step = step; E.t = 0; f && f(); };
   E.t += dt;
+  if (E.step === 'appel') {   // ❓ au-dessus d'elle, puis « Ah, bienvenue ! Viens voir… »
+    if (E.t < APPEL_S) return 'appel';
+    E.wait = true; sayAs(g, HAILEY, HAILEY.etalBienvenue, () => then('pose', () => { E.ask = false; E.suzieDir = 1; }));
+    return 'appel';
+  }
   if (E.step === 'pose') {   // de dos, elle installe ses pots de confiture
-    if (E.t < 2.4) return 'pose';   // 07/12 (l'utilisateur) : un temps d'arrêt : on la voit installer ses pots avant qu'elle parle
+    if (E.t < 1) return 'pose';
     E.wait = true; E.jam = 3; g.bus.emit('sfx', 'ui');
-    sayAs(g, HAILEY, HAILEY.etalPose, () => then('voit'));   // 05/12 : plus de cliente (Suzie) : elle pose ses pots, puis nous voit
+    sayAs(g, HAILEY, HAILEY.etalPose, () => then('voit'));
     return 'pose';
   }
   if (E.step === 'client') {   // Hailey, à côté d'elle, demande le prix
@@ -73,26 +75,35 @@ export function etalSceneTick(g, dt) {
   if (E.step === 'apres') {   // Suzie commente sa vente
     E.wait = true; sayAs(g, HAILEY, HAILEY.etalApres, () => then('voit')); return 'apres';
   }
-  if (E.step === 'voit') {   // elle nous voit et nous montre comment faire
+  if (E.step === 'voit') {   // elle se tourne vers nous, donne un bois (ou nous fait prendre un objet du sac) et explique
     E.suzieDir = toward(SUZIE_STAND, S); E.wait = true;
-    sayAs(g, HAILEY, HAILEY.etal, () => then('depart'));
+    E.bois = donneBois(g);
+    sayAs(g, HAILEY, [...(E.bois ? HAILEY.etalBois : HAILEY.etalSacPlein), ...HAILEY.etal], () => then('etal', () => g.bus.emit('open', 'stand')));
     return 'voit';
   }
-  if (E.step === 'depart') {   // 05/12 (l'utilisateur) : Hailey rentre chez elle, par le sud ; l'étal s'ouvre une fois partie
-    // 07/12 (l'utilisateur : « elle disparaît, on ne comprend pas ») : on la voit partir à pied vers la sortie sud, puis l'étal s'ouvre
-    const b = { x: E.hx, y: E.hy, dir: E.suzieDir, walking: false }, to = E.hy < DEPART_SUD.y - 3 && Math.abs(E.hx - DEPART_SUD.x) > .3 ? { x: DEPART_SUD.x, y: E.hy } : DEPART_SUD;
-    const fini = walk(b, to, dt) && to === DEPART_SUD; E.hx = b.x; E.hy = b.y; E.suzieDir = b.dir; E.walking = b.walking;
-    if (fini || E.t > 30) endEtalScene(g, true);
-    return 'depart';
+  if (E.step === 'etal') {   // l'étal est ouvert : on attend qu'il soit refermé (g.standOpen, tenu par main.js)
+    if (g.standOpen || E.t < .2) return 'etal';
+    then('fondu', () => g.bus.emit('fade'));
+    return 'etal';
+  }
+  if (E.step === 'fondu') {   // l'écran est noir : elle n'est plus là
+    if (E.t >= FONDU_S) endEtalScene(g, false);
+    return 'fondu';
   }
   return E.step;
 }
-export const DEPART_SUD = { x: 12.5, y: 17.4 };   // 07/12 : sortie sud de la place (vers la zone résidentielle)
+// Donne le bois d'essai, une seule fois ; sac plein : rien (elle nous dit de prendre un objet du sac).
+function donneBois(g) {
+  const q = ((g.S.quests ||= {}).etal ||= {});
+  if (q.bois) return true;
+  if (room(g.S, 'wood') <= 0) return false;
+  add(g, 'wood', 1); q.bois = true; g.bus.emit('toast', MSG.etal.suzieDonneMorceau);
+  return true;
+}
 export function endEtalScene(g, open = true) {
   const S = g.S, q = ((S.quests ||= {}).etal ||= {});
-  if (!q.met) { q.met = true; q.day = dayNo(S); add(g, 'wood', 1); }
+  if (!q.met) { q.met = true; q.day = dayNo(S); donneBois(g); }
   g.etalScene = null; g.cutscene = false;
-  g.bus.emit('toast', MSG.etal.suzieDonneMorceau);
   if (open) g.bus.emit('open', 'stand');
   return true;
 }

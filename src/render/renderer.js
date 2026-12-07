@@ -814,7 +814,7 @@ let swing = null;
       list.push({ z: c.y1 + 1.1, d: () => { const H = { x: (c.x1 + 1.7), y: (c.y1 + .9), dir: 2, look: HARRY.look }, p = (now % 700) / 700;
         drawChar(ctx, Math.round(H.x * T - 6), Math.round(H.y * T - 19), HARRY.look, 2, 0, now); drawSwing(ctx, H, 'hammer', p); } }); }
     if (scene === 'shop_market' && raoulHere(S)) list.push({ z: RAOUL_AT.y, d: () => drawChar(ctx, Math.round(RAOUL_AT.x * T - 6), Math.round(RAOUL_AT.y * T - 19), RAOUL_LOOK, 0, 0, now) });   // 27/11 : Raoul derrière le comptoir de la halle, ses soirs
-    if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { const hx = E ? E.hx : SUZIE_STAND.x, hy = E ? E.hy : SUZIE_STAND.y; drawChar(ctx, Math.round(hx * T - 6), Math.round(hy * T - 19), HAILEY.look, E ? E.suzieDir : SUZIE_IDLE_DIR, E && E.walking ? 1 + ((now / 85 | 0) % 8) : 0, now); } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
+    if (scene === 'place' && (suzieAtStand(S) || g.etalScene)) { const E = g.etalScene; list.push({ z: SUZIE_STAND.y, d: () => { const hx = E ? E.hx : SUZIE_STAND.x, hy = E ? E.hy : SUZIE_STAND.y; drawChar(ctx, Math.round(hx * T - 6), Math.round(hy * T - 19), HAILEY.look, E ? E.suzieDir : SUZIE_IDLE_DIR, E && E.walking ? 1 + ((now / 85 | 0) % 8) : 0, now); if (E && E.ask) drawAskIcon(ctx, Math.round(hx * T), Math.round(hy * T - 40), now); } });   // 20/11 : Suzie à l'étal (22/11 : elle se tourne pendant la scène)
    // 25/11 : Hailey reste devant l'étal
       if (E && E.buyer) { const b = E.buyer; list.push({ z: b.y, d: () => drawChar(ctx, Math.round(b.x * T - 6), Math.round(b.y * T - 19), SUZIE.look, b.dir, b.walking ? 1 + ((now / 85 | 0) % 8) : 0, now) }); } }   // 22/11 : Hailey vient acheter un pot   // 20/11 : Suzie à l'étal
     if (scene === 'grotte_clairiere') list.push({ z: GROTTE_ROCHER.y + .9, d: () => {   // 07/12 : le gros rocher qui bouche l'entrée
@@ -1107,6 +1107,13 @@ function drawFete(ctx, list, S, now) {
     } }); }
 }
 
+// 07/12 (soir, l'utilisateur) : ❓ qui flotte au-dessus d'un habitant qui veut nous parler (Hailey à l'étal).
+function drawAskIcon(ctx, cx, top, now) {
+  const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 6), y = Math.round(top + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };
+  R(-1, -1, 14, 17, 'rgba(20,12,8,.85)'); R(0, 0, 12, 15, '#fff7e2');
+  R(3, 2, 6, 2, '#d8402e'); R(8, 3, 2, 4, '#d8402e'); R(2, 3, 2, 2, '#d8402e'); R(5, 7, 4, 2, '#d8402e'); R(5, 8, 2, 2, '#d8402e'); R(5, 11, 2, 2, '#d8402e');
+  R(5, 15, 2, 2, 'rgba(20,12,8,.85)'); R(5, 15, 2, 1, '#fff7e2');
+}
 // 05/12 (l'utilisateur) : grosse enveloppe qui flotte au-dessus de la boîte aux lettres quand du courrier attend.
 function drawMailIcon(ctx, cx, top, now) {
   const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 9), y = Math.round(top + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };

@@ -12,12 +12,12 @@ import { setFarmLot } from './world/map.js';
 import { fireAt } from './systems/cooking.js';
 import { COOK } from './data/recipes.js';
 import { journalHook } from './systems/journal.js';
-import { defaultState, migrate } from './core/state.js';
+import { defaultState, migrate, heroName } from './core/state.js';
 import { genObjects, tidyFarm } from './world/map.js';
 import { createRenderer } from './render/renderer.js';
 import { preloadSheets } from './render/sprites.js';
 import { preloadCalques } from './render/calques.js';
-import { preloadDecors } from './render/decors.js';
+import { preloadDecors, retryDecors, missingDecors } from './render/decors.js';
 import { autoLandscape } from './ui/screen.js';
 import { setupInstall } from './ui/install.js';
 import { levelMails } from './systems/mail.js';
@@ -184,6 +184,8 @@ g.bus.on('lot', () => mp && mp.track());   // 25/11 : ferme choisie → annoncé
 preloadSheets();   // planches des personnages chargées dès l'écran titre
 preloadCalques();   // 05/12 : essai calques v3
 preloadDecors().then(() => g.bus.emit('decors'));   // lot 32 : décors d'après les planches fournies (cactus, cailloux, filons, arbres, saloon, fontaine, diligence)
+{ const reessai = () => { if (missingDecors().length) retryDecors().then(n => { if (n) g.bus.emit('decors'); }); };   // 07/12 (soir, l'utilisateur) : réseau instable, décors redemandés
+  window.addEventListener('online', reessai); setInterval(reessai, 20000); }
 let store = null; try { store = localStorage; } catch { /* stockage bloqué */ }
 // 04/12 (chantier 5) : erreurs, bugs signalés et statistiques anonymes envoyés au serveur (src/net/rapports.js)
 const rapports = creerRapports({ g, getApi: () => (net && net.sb) || null, store, version: versionLabel(), canvas: document.getElementById('game'), niveau: () => levelOf(g.S.pxp || 0) });
@@ -266,7 +268,7 @@ async function startPicked(name) {
 }
 async function startPicked0(name) {
   const p = pending || { kind: 'solo' }, look = g.S.look;
-  let gm = null;
+  let gm = null; const heros = heroName(name, net.name);   // 07/12 (soir, l'utilisateur) : le héros porte le nom tapé, pas celui du profil
   if (net.uid && net.name) name = net.name;   // 28/11 : le profil choisi (« Qui joue ? ») donne le nom ; pas de nouvelle identification par le nom
   // 25/11 (choix de l'utilisateur) : on joue sous son NOM. Le même nom sur un autre appareil (téléphone perdu…) reprend sa partie.
   if (net.sb) {
@@ -287,8 +289,8 @@ async function startPicked0(name) {
   if (gm.offline) toast('📴 Mode hors ligne : seule la partie solo est disponible ; elle est enregistrée sur cet appareil et sera synchronisée à ta prochaine connexion.');
   openGame(gm);
   const old = p.kind === 'join' ? await saver.load() : null;   // déjà membre de cette partie : on reprend sa ferme
-  if (old) { g.S = old; g.S.name = name; }
-  else { g.S = defaultState(); g.S.look = look; g.S.name = name; g.S.treeSeed = (Math.random() * 1e9) | 0; g.S.objs = genObjects(g.S.treeSeed); }   // 19/11 : arbres placés au hasard à chaque nouvelle partie
+  if (old) { g.S = old; g.S.name = old.name || heros; }
+  else { g.S = defaultState(); g.S.look = look; g.S.name = heros; g.S.treeSeed = (Math.random() * 1e9) | 0; g.S.objs = genObjects(g.S.treeSeed); }   // 19/11 : arbres placés au hasard à chaque nouvelle partie
   g.S.game = { id: gm.id, code: gm.code, mode: gm.mode }; g.S.farmLot = gm.lot ?? (gm.mode === 'multi' ? null : 0);   // 25/11 : à plusieurs, la ferme se choisit pendant l'intro
   begin();
   if (gm.mode === 'multi') setTimeout(() => toast(`👥 Code de la partie : ${gm.code} — envoie-le à tes amis !`), 1200);
@@ -553,7 +555,7 @@ function frame(now) {
     // 20/11 : garde-fou — l'intro attend un dialogue qui n'est pas (ou plus) affiché : on relance l'étape au lieu de rester bloqué
     if (inIntro && g.introWait && !dialog.isOpen) { g.introStuck = (g.introStuck || 0) + dt; if (g.introStuck > 1.5) { g.introStuck = 0; g.introWait = false; } } else g.introStuck = 0;   // ⏩ maintenu : tout va 6 fois plus vite
     if (g.fishing || g.parcGame) { g.player.target = null; g.player.walkFrame = 0; }   // on ne bouge pas en pêchant
-    else if (g.etalScene) { g.player.target = null; g.player.walkFrame = 0; etalSceneTick(g, dt); }   // 22/11 : scène de l'étal (Suzie vend à Hailey), le héros est bloqué
+    else if (g.etalScene) { g.player.target = null; g.player.walkFrame = 0; g.standOpen = standPanel.isOpen(); etalSceneTick(g, dt); }   // 22/11 : scène de l'étal (Suzie vend à Hailey), le héros est bloqué
     else if (g.talking || arrivee || g.battle || g.cutscene) { g.player.target = null; if (!inIntro || g.introWait) g.player.walkFrame = 0;   // 22/11 : pendant l'intro, c'est elle qui fait marcher le héros (descente du train)
       if (g.battle) tickBattle(g, dt); }   // lot 30a : pendant un combat, seules les jauges avancent   // pendant un dialogue ou l'arrivée, on ne bouge pas
     else updatePlayer(g, dt, input.keys, (tx, ty) => act(g, tx, ty));
