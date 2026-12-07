@@ -43,7 +43,7 @@ test('quête « Premiers pas » : déployer la tente depuis le sac, puis dormir,
 });
 
 test('déployer la tente loin de la cabane : refusé avec une explication', () => {
-  const { g, S } = fresh({ x: 30, y: 20 });
+  const { g, S } = fresh({ x: 42, y: 26 });   // 07/12 : loin de la cabane (à droite)
   assert.equal(deployTent(g), false); assert.equal(S.tent, null);
 });
 

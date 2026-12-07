@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.102** — 2026-12-07 19:37 — tente : zone autour de la cabane
 - **0.6.101** — 2026-12-07 19:33 — tente montée à côté de la cabane, à sa nouvelle place
 - **0.6.100** — 2026-12-07 18:00 — Cimetière (tombes en pierre et en bois, épitaphes), arbres entiers, panneau du sentier, chemin nord raccourci, marche fluide
 - **0.6.99** — 2026-12-07 17:39 — Accueil de Hailey à l'étal, dépôt au sud de la ferme, images gardées hors ligne, nom du héros

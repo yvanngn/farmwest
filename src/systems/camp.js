@@ -10,7 +10,7 @@ import { useQuick } from './player.js';
 import { newDay, nightTransition } from './time.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
-export const TENT_ZONE = { x0: HOUSE.x0 - 4, y0: HOUSE.y1 + 1, x1: HOUSE.x1 + 4, y1: HOUSE.y1 + 5 };   // 07/12 (l'utilisateur) : suit la cabane (elle a changé de place) : devant elle et sur ses côtés   // « à côté de la maison »
+export const TENT_ZONE = { x0: HOUSE.x0 - 4, y0: HOUSE.y1 + 1, x1: HOUSE.x1 + 4, y1: HOUSE.y1 + 7 };   // 07/12 (l'utilisateur) : suit la cabane (elle a changé de place) : devant elle et sur ses côtés   // « à côté de la maison »
 export const TENT_ENERGY = 1;   // 16/11 : dormir rend 100 % de l'énergie (demande de l'utilisateur)
 
 export function canPitch(S, x, y) {

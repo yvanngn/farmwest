@@ -14,10 +14,10 @@ test('nouvelle partie : seulement une tente dans le sac, pas encore de lit', () 
 
 test('la tente se pose à côté de la cabane, pas n’importe où', () => {
   const { g, S } = makeGame({ state: { inv: { tent: 1 }, sel: 'tent', bed: false } });
-  assert.equal(act(g, 30, 20), 'missing', 'trop loin');
-  assert.equal(act(g, 2, 12), 'pitch');   // 05/12 : sous la cabane descendue
-  assert.deepEqual(S.tent, { x: 2, y: 12 }); assert.equal(S.inv.tent || 0, 0);
-  assert.equal(isSolid(S, 2, 12), true);
+  assert.equal(act(g, 42, 26), 'missing', 'trop loin');
+  assert.equal(act(g, 25, 12), 'pitch');   // 07/12 : à côté de la cabane, à sa nouvelle place
+  assert.deepEqual(S.tent, { x: 25, y: 12 }); assert.equal(S.inv.tent || 0, 0);
+  assert.equal(isSolid(S, 25, 12), true);
 });
 
 test('dormir sous la tente : nouvelle journée, 100 % d’énergie ; on peut la replier', () => {
@@ -38,8 +38,8 @@ test('maison réparée mais sans lit : on ne peut pas y dormir', () => {
 
 test('27/11 (lot 1, [16]) : la tente se déploie depuis la barre du bas, près de la cabane (sinon un message)', async () => {
   const { useQuickItem: useQuick } = await import('../src/systems/camp.js');
-  const far = makeGame({ state: { inv: { tent: 1 }, bed: false, x: 30.5, y: 20.5 } }), toasts = []; far.g.bus.on('toast', t => toasts.push(t));
+  const far = makeGame({ state: { inv: { tent: 1 }, bed: false, x: 42.5, y: 26.5 } }), toasts = []; far.g.bus.on('toast', t => toasts.push(t));
   assert.equal(useQuick(far.g, 'tent'), 'none'); assert.match(toasts[0], /cabane/); assert.equal(far.S.inv.tent, 1);
-  const near = makeGame({ state: { inv: { tent: 1 }, bed: false, x: 5.5, y: 8.5 } });
+  const near = makeGame({ state: { inv: { tent: 1 }, bed: false, x: 21.5, y: 9.6 } });
   assert.equal(useQuick(near.g, 'tent'), 'tent'); assert.ok(near.S.tent); assert.equal(near.S.inv.tent || 0, 0);
 });
