@@ -4,6 +4,7 @@
 // d'action sur le chat pendant la course), elle nous donne du sucre ; une fois par jour.
 import { JADE, JADE_BYNOU } from '../data/npcs.js';
 import { add } from './inventory.js';
+import { placeFete } from './fetes.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const BYNOU_HOME = { scene: 'quartier', x: 36.4, y: 17.2 };
@@ -14,7 +15,7 @@ export const SUGAR_GIFT = 1;                                   // 25/11 (l'utili
 const dayIndex = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 
 const enClasse = S => (dayIndex(S) - 1) % 7 < 5 && S.minute >= 600 && S.minute < 960;   // 07/12 : en semaine, Jade est à l'école de 10 h à 16 h
-export const chasing = S => !(S.bynou && S.bynou.caught === dayIndex(S)) && !enClasse(S) && CHASE_HOURS.some(([a, b]) => S.minute >= a && S.minute < b);
+export const chasing = S => !(S.bynou && S.bynou.caught === dayIndex(S)) && !enClasse(S) && !['rain', 'storm', 'snow'].includes(S.weather) && CHASE_HOURS.some(([a, b]) => S.minute >= a && S.minute < b);
 const loopAt = a => ({ x: CHASE_LOOP.x + Math.cos(a) * CHASE_LOOP.rx, y: CHASE_LOOP.y + Math.sin(a) * CHASE_LOOP.ry });
 const angle = now => (now / CHASE_LOOP.lapMs) * Math.PI * 2;
 
@@ -31,7 +32,7 @@ export function bynouAt(S, x, y, now = 0) { const p = bynouPos(S, now); return !
 
 // Pendant la course, Jade sort de chez elle et suit Bynou autour de la cour.
 export function jadeChase(g) {
-  const S = g.S, n = g.npcs && g.npcs.jade; if (!n || !chasing(S) || (S.minute < 420 || S.minute >= 1260)) return false;
+  const S = g.S, n = g.npcs && g.npcs.jade; if (!n || !chasing(S) || (S.minute < 420 || S.minute >= 1260) || placeFete(S, 'jade')) return false;   // 07/12 : un jour de fête, elle est à la fête
   const now = g.now(), a = angle(now) - JADE_LAG, p = loopAt(a), q = loopAt(a + .05);
   n.scene = BYNOU_HOME.scene; n.x = p.x; n.y = p.y; n.walking = true; n.sleeping = false;
   const dx = q.x - p.x, dy = q.y - p.y; n.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 2 : 3) : (dy < 0 ? 1 : 0);

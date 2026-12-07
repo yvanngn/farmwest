@@ -94,10 +94,13 @@ export function decors(S, id, cases) {
 // ---------- Branchement au jeu ----------
 import { LAYOUTS, SCENES, SOLID_TILES, tileAt } from '../world/scenes.js';
 import { ROUTINES } from '../data/routines.js';
+import { lonyLa } from './ecole.js';
 import { MSG, fill } from '../data/messages.js';
 const OU = { plage: 'à la plage', town: 'au centre-ville ce soir', ranch: 'au ranch du Maire', fleurs: 'au centre-ville, au ranch et dans la zone résidentielle' };
 // Les habitants qui participent (ceux qui ont une journée : pas l'esprit, pas Golgolas) — triés : même tirage partout
-export const participants = () => Object.keys(ROUTINES).filter(id => id !== 'chef').sort();
+// 07/12 (l'utilisateur) : les autres habitants viennent aussi ; Lony seulement une fois arrivé (après le niveau 9)
+export const AUSSI_AUX_FETES = ['hailey', 'suzie', 'sara', 'myst', 'jade', 'rouky', 'lilly', 'lony'];
+export const participants = (npcs, S) => [...Object.keys(ROUTINES).filter(id => id !== 'chef'), ...AUSSI_AUX_FETES.filter(id => id !== 'lony' || (S && lonyLa(S)))].sort();
 // Cases libres de la zone de la fête (pour y placer habitants et décors), loin des bords
 const LIBRES = new Map();
 export function casesLibres(scene) {
@@ -109,7 +112,7 @@ export function casesLibres(scene) {
 // Où se tient un habitant pendant la fête (tiré chaque année) ; le Maire, lui, se tient près de l'entrée pour expliquer la règle
 export function placeFete(S, id, npcs) {
   const f = feteEnCours(S); if (!f) return null;
-  const P = participants(npcs); if (id !== 'chef' && !P.includes(id)) return null;
+  const P = participants(npcs, S); if (id !== 'chef' && !P.includes(id)) return null;
   if (f === 'fleurs') { if (id === 'jade') return cacheJade(S); if (MUSICIENS[id]) return { scene: 'ranch', ...MUSICIENS[id] }; }   // fête des fleurs : Jade se cache, le concert au ranch
   const Z = scenesDe(f), sc = id === 'chef' ? FETES[f].scene : Z[(P.indexOf(id) + anneeDe(S)) % Z.length], C = casesLibres(sc); if (!C.length) return null;
   const rnd = hasard(graine(anneeDe(S), f + ':places:' + sc)), places = piocher(C, P.length + 1, rnd), k = id === 'chef' ? 0 : P.indexOf(id) + 1;
@@ -139,14 +142,14 @@ export const jadeCachee = (S, id) => id === 'jade' && feteEnCours(S) === 'fleurs
 // Ce que dit le Maire en arrivant à la fête (une fois par fête et par an)
 export function regleDuMaire(g) {
   const S = g.S, f = feteEnCours(S); if (!f || !dansFete(S, f)) return null; const E = etat(S, f); if (E.regle) return null; E.regle = true;   // (crée aussi S.fetes : la rubrique d'aide des fêtes s'ouvre)
-  const T = tirage(S, f, participants(g.npcs));
+  const T = tirage(S, f, participants(g.npcs, S));
   const lignes = { noel: MSG.fetes.regleNoel, halloween: MSG.fetes.regleHalloween, plage: MSG.fetes.reglePlage, fleurs: MSG.fetes.regleFleurs }[f] || [];
   return lignes.map(l => fill(l, { jeux: (T.jeux || []).map(j => JEUX_NOEL[j]).join(' et '), concours: (T.concours || []).map(c => CONCOURS[c]).join(' et ') }));
 }
 // Parler à quelqu'un pendant une fête. Renvoie vrai si la fête a pris la main sur la discussion.
 export function fetesTalk(g, id, n, say) {
   const S = g.S, f = feteEnCours(S); if (!f || !scenesDe(f).includes(n.scene)) return false;
-  const P = participants(g.npcs), T = tirage(S, f, P), E = etat(S, f);
+  const P = participants(g.npcs, S), T = tirage(S, f, P), E = etat(S, f);
   if (f === 'noel' && P.includes(id)) {
     if (E.gagnes.includes(id)) { say([MSG.fetes.noelDejaBattu]); return true; }
     say([MSG.fetes.noelDefi], { choices: [...T.jeux.map(j => JEUX_NOEL[j]), 'Plus tard.'], onChoose: i => { const jeu = T.jeux[i]; if (!jeu) return;
@@ -173,7 +176,7 @@ export function fetesTalk(g, id, n, say) {
   return false;
 }
 // Costume d'un habitant ce soir (Halloween), pour l'affichage
-export function costumeDe(S, id, npcs) { if (feteEnCours(S) !== 'halloween') return null; const c = tirage(S, 'halloween', participants(npcs)).costumes[id]; return c ? MONSTRES[c] : null; }
+export function costumeDe(S, id, npcs) { if (feteEnCours(S) !== 'halloween') return null; const c = tirage(S, 'halloween', participants(npcs, S)).costumes[id]; return c ? MONSTRES[c] : null; }
 // Décors de la fête en cours dans cette zone (sapin de Noël au centre du ranch, le reste tiré parmi les cases libres)
 export function decorsIci(S) {
   const f = feteEnCours(S); if (!f || !dansFete(S, f)) return [];

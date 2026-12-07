@@ -111,7 +111,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | combat.js | — | 7 | combat-resources, progression, wild |
 | cooking.js | Recettes connues (fabriquées n'importe où), feux de camp, cuisson et buissons à baies. Logique pure. | 11 | chests, cooking, debut, level … |
 | coopjob.js | 25/11 (demande de l'utilisateur) : une fois la cabane retapée, Harry (charpentier et menuisier) propose de retaper le | 8 | coopjob |
-| counters.js | 27/11 (lot 4 du patch 0.3.0, [4] et [6], décisions de l'utilisateur) : les comptoirs. Un habitant à son comptoir n'est nulle | 14 | counters |
+| counters.js | 27/11 (lot 4 du patch 0.3.0, [4] et [6], décisions de l'utilisateur) : les comptoirs. Un habitant à son comptoir n'est nulle | 14 | counters, routines |
 | craftquests.js | Lot 9 : quêtes secondaires de fabrication. Les habitants (en discutant : « Une demande ? ») et le panneau d'affichage | 9 | craftquests |
 | cuisine.js | 04/12 (demande de l'utilisateur) : la cuisine western de la cabane. Une fois la cabane retapée, Harry (le charpentier) | 10 | patch07b |
 | daily.js | Quête journalière du panneau : une par jour, dès le 2e jour. Logique pure. | 3 | daily |
@@ -127,8 +127,8 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | farming.js | Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter. | 11 | agriculture, audio, champ, ergonomie … |
 | farms.js | 19/11 (demande de l'utilisateur) : les 4 fermes et leurs sorties. Disposition (voir FARM_LINKS dans world/map.js) : | 5 | acces, farms |
 | farmview.js | 25/11 (demande de l'utilisateur) : en multijoueur, on voit EXACTEMENT la ferme d'un autre joueur quand on la visite : | 19 | farmview, home, multi-maison |
-| fete.js | 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire. Logique pure (g.rnd, pas de DOM). | 33 | debut, fete, level, social |
-| fetes.js | 04/12 (demande de l'utilisateur, patch 0.7) : les fêtes de l'année. Chaque année, à la fin de la saison : | 41 | fetes |
+| fete.js | 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire. Logique pure (g.rnd, pas de DOM). | 33 | debut, fete, fetes, level … |
+| fetes.js | 04/12 (demande de l'utilisateur, patch 0.7) : les fêtes de l'année. Chaque année, à la fin de la saison : | 42 | fetes |
 | fishing.js | Pêche : mélange Zelda (on lance, on voit l'ombre du poisson tourner autour du bouchon puis mordre) | 11 | fishing |
 | foret.js | Forêt : chaque jour, des champignons de la saison poussent au pied des arbres. | 15 | debut, nature |
 | forge.js | 25/11 (niveau 7, demande de l'utilisateur) : la forge d'Igor. Un courrier invite à aller le voir ; il explique qu'il faut | 11 | forge |
@@ -155,7 +155,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | nature.js | Nature : fleurs à cueillir, cailloux et filons à piocher (ferme, forêt, Caverne sombre ; jamais en ville), | 13 | carriere, debut, dedale, escalier … |
 | netclock.js | 03/12 (patch 0.6.0, lot 2, demande de l'utilisateur) : à plusieurs, l'heure vient du serveur (server/clock.js), la même pour | 5 | netclock |
 | netdrops.js | 27/11 (lot 5 du patch 0.3.0, [1], demande de l'utilisateur) : en partie à plusieurs, les objets par terre (bois, pierre, | 10 | netdrops |
-| npcwalk.js | 27/11 (nuit, chantier « Habitants vivants », lot 2) : un habitant ne saute plus d'un lieu à l'autre, il y marche. | 7 | counters, npcwalk, routines |
+| npcwalk.js | 27/11 (nuit, chantier « Habitants vivants », lot 2) : un habitant ne saute plus d'un lieu à l'autre, il y marche. | 12 | counters, npcwalk, routines |
 | pages.js | 29/11 : les 100 pages égarées du livre de la cabane (quête). Logique pure : g.rnd(), g.bus.emit. | 6 | pages |
 | parc.js | Parc d'attractions (caché) : manèges (on paie, on se détend, le temps passe, un peu d'énergie revient), | 18 | parc |
 | placement.js | 27/11 (lot 7 du patch 0.3.0, [19], demande de l'utilisateur) : on place soi-même poulailler, porcherie, chenil, bergerie sur sa | 5 | — |
@@ -176,7 +176,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | rouky.js | Lot 12 : Rouky, le vieux pêcheur, et son chien Rox (cabane du pêcheur, ancienne station balnéaire). | 14 | fishing, rouky |
 | saloon.js | 23/11 (demande de l'utilisateur) : le saloon d'Ed — bar, scène, table de jeu, cuisine (on y entrera plus tard). | 15 | saloon |
 | skills.js | Expérience de minage et amélioration des outils (forge). | 14 | agriculture, debut, progression, world-animals-market |
-| social.js | Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour. | 33 | cachette, carriere, clinic, counters … |
+| social.js | Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour. | 34 | cachette, carriere, clinic, counters … |
 | stair.js | 29/11 (demande de l'utilisateur) : l'escalier de la carrière du haut. Simplet propose de creuser, en ligne droite, 20 marches | 12 | escalier, igorvisit |
 | stand.js | 19/11 (demande de l'utilisateur) : l'étal du centre-ville, à côté de la fontaine, remplace le bac de vente (façon Hay Day). | 43 | quetes2011, sauvegarde-fuzz, stand |
 | stats.js | 27/11 (lot 3 du patch 0.3.0, [8], demande de l'utilisateur) : statistiques du joueur (menu → 📊 Statistiques). | 5 | stats, week1 |
@@ -236,7 +236,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | relics.js | 25/11 (demande de l'utilisateur) — niveau 8 : le musée. Tout a été volé ; les objets sont uniques et se trouvent | 2 | museum |
 | repairs.js | Bâtiments délabrés au début : on les rafistole en déposant bois et pierres (jauges). | 6 | debut, farms |
 | requests.js | Lot 7 — demandes du panneau d'affichage, avec un code couleur par famille. | 6 | wild, world-animals-market |
-| routines.js | 27/11 (nuit, chantier « Habitants vivants », lot 1 : routines ; valeurs 💡 codées directement, à corriger par l'utilisateur). | 2 | routines |
+| routines.js | 27/11 (nuit, chantier « Habitants vivants », lot 1 : routines ; valeurs 💡 codées directement, à corriger par l'utilisateur). | 3 | routines |
 | shops.js | Commerces du village : ils ne vendent que les patrons (data/patterns.js) et les ingrédients de base. | 5 | counters, economy, farming, fetes … |
 | tastes.js | 27/11 (nuit, chantier « Habitants vivants », lot 4) : goûts complétés 💡 (ceux qui n'en avaient pas, et un objet adoré | 3 | — |
 | tips.js | 27/11 (nuit, demande de l'utilisateur) : astuces du jeu, une au hasard dans le journal de la cabane. | 1 | — |

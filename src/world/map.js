@@ -100,7 +100,7 @@ export function isSolid(S, x, y) {
   if (S.scene === 'wild' && S.wild && S.wild.rocks && S.wild.rocks[x + ',' + y]) return true;
   if (S.scene === 'wild' && S.wild && ((S.wild.trees && S.wild.trees[x + ',' + y]) || (S.wild.chest && S.wild.chest.x === x && S.wild.chest.y === y) || (S.wild.big && S.wild.big.hp > 0 && x >= S.wild.big.x && x <= S.wild.big.x + 1 && y >= S.wild.big.y && y <= S.wild.big.y + 1))) return true;   // 27/11 (lot 10)
   if (S.scene === 'dedale' && S.dedale && S.dedale.trees && S.dedale.trees[x + ',' + y]) return true;   // lot 30b : arbres du dédale profond
-  if (S.scene === 'foret') syncForest(S);   // lot 11 : labyrinthe de la saison
+  if (S.scene === 'foret' && S.year != null) syncForest(S);   // lot 11 : labyrinthe de la saison (07/12 : pas pour le calcul des trajets des habitants, sans date : il remettait le labyrinthe de l'an 1)
   if (S.scene === 'foret' && x === FOREST_CHEST.x && y === FOREST_CHEST.y) return true;   // lot 8 : le coffre du labyrinthe
   if (S.scene === 'foret' && S.foret && S.foret.shrooms && S.foret.shrooms[x + ',' + y]) return false;
   if (S.scene === 'foret' && S.foret && ((S.foret.cut && S.foret.cut[x + ',' + y] != null && (S.year - 1) * 120 + S.season * 30 + S.day - S.foret.cut[x + ',' + y] < 4) || (S.foret.gone && S.foret.gone[x + ',' + y] === (S.year - 1) * 4 + S.season))) return false;   // arbre coupé : souche 4 jours, ou souche arrachée jusqu'à la saison suivante (19/11)

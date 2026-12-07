@@ -5,14 +5,14 @@ import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
 import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES } from '../world/scenes.js';
-import { ROUTINES, SALOON_SEATS } from '../data/routines.js';
+import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
 import { TASTES_PLUS, BIRTHDAY_MULT, BIRTHDAY } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
 import { add as addItem } from './inventory.js';
 import { ITEMS } from '../data/items.js';
 import { BIRTHDAYS } from '../data/birthdays.js';
 export const isBirthday = (id, S) => { const b = BIRTHDAYS[id]; return !!b && b[0] === (S.season || 0) && b[1] === (S.day || 1); };
-import { walkBetween, WALK_MIN } from './npcwalk.js';
+import { walkBetween, WALK_MIN, trajetMin } from './npcwalk.js';
 const MICHOU_DOOR = { x: TOWN_B.U.x + TOWN_B.U.w / 2, y: TOWN_B.U.y + TOWN_B.U.h + .9 };   // 27/11 : devant le magasin général
 import { minerTalk } from './bigrock.js';
 import { roukyTalk } from './rouky.js';
@@ -170,6 +170,7 @@ export function routinePlace(n, S) {
     if (place.endsWith('?')) { if ((d + k) % 2) return; place = place.slice(0, -1); }
     if (S.minute >= from) at = place;
   });
+  if (rainy(S) && at && at !== 'clinique') return 'maison';   // 07/12 (l'utilisateur) : jour de pluie, elle reste chez elle (hors du travail)
   return at || 'maison';
 }
 // Essai : le PNJ fait le tour d'un point (ellipse), t en secondes. Direction selon le sens de la marche (0 bas, 1 haut, 2 gauche, 3 droite).
@@ -189,11 +190,11 @@ const rainy = S => S.weather === 'rain' || S.weather === 'storm' || S.weather ==
 export function routineSteps(id, S) {
   const R = ROUTINES[id]; if (!R) return null;
   const d = routineDay(S), pick = (v, k) => Array.isArray(v) ? v[(d * 7 + k * 3) % v.length] : v, out = [];
-  ((d - 1) % 7 >= 5 ? R.repos : R.travail).forEach(([h, p], k) => {
+  ((d - 1) % 7 >= 5 ? R.repos : (d - 1) % 7 === 0 && R.lundi ? R.lundi : R.travail).forEach(([h, p], k) => {
     const from = pick(h, k); let place = pick(p, k + 1);
     if (place.endsWith('?')) { if ((d + k) % 2) return; place = place.slice(0, -1); }
     if (place === 'balade') { const N = NPC_WALKS[id]; if (N && N.every && S.day % N.every) place = 'travail'; }   // une promenade « tous les N jours »
-    if (rainy(S) && (place === 'place' || place === 'dimanche' || place === 'balade')) place = from < 1260 ? 'saloon' : 'maison';
+    if (rainy(S) && place !== 'mairie' && place !== 'absent' && !(place === 'travail' && !TRAVAIL_DEHORS.includes(id))) place = 'maison';   // 07/12 (l'utilisateur) : jour de pluie, chacun reste chez soi (sauf au travail sous un toit)
     if (S.weather === 'storm' && place === 'saloon' && from >= 1080) place = 'maison';   // 04/12 : l'orage gronde, chacun rentre chez soi le soir
     if (S.weather === 'drought' && (place === 'balade' || place === 'place') && from >= 720 && from < 1020) place = 'saloon';   // 04/12 : en pleine chaleur, à l'ombre du saloon
     if (out.length && out[out.length - 1].k === place) return;
@@ -208,6 +209,7 @@ export function routineNow(id, S) {
   return i < 0 ? { k: 'maison', from: 0, prev: null } : { k: st[i].k, from: st[i].from, prev: i > 0 ? st[i - 1].k : (st[i].from > 0 ? 'maison' : null) };
 }
 export function routineKey(id, S) { const r = routineNow(id, S); return r && r.k; }
+export const ROUTINE_MAX_MIN = 45;   // 07/12 : un trajet de routine dure au plus 45 min de jeu (il presse le pas sur les longs trajets, sinon il arriverait après la fin de l'étape)
 export const NPC_WALKS = {};   // id → sa promenade (rempli par routineSpot / placeNPC)
 export function routineSpot(n, k) {
   const h = nameHash(n.id);
@@ -248,20 +250,21 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
   if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0];
     const R = routineNow(n.id, S), k = R.k, p = routineSpot(n, k); n.where = k; n.sleeping = false;
-    const w = R.prev && R.prev !== k ? walkBetween(routineSpot(n, R.prev), p, (S.minute - R.from) / WALK_MIN) : null;   // 27/11 (nuit) : il marche jusque-là
+    const p0 = R.prev && R.prev !== k ? routineSpot(n, R.prev) : null, w = p0 ? walkBetween(p0, p, (S.minute - R.from) / Math.min(ROUTINE_MAX_MIN, trajetMin(p0, p))) : null;   // 27/11 (nuit) : il marche jusque-là (07/12 : au pas, par le chemin le plus court)
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; return; }
     n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); return; }
   if (n.id === 'lony') { const p = placeLony(n, S); if (p) { n.scene = p.scene; n.walking = false; n.sleeping = false; return; } }   // 06/12 (niveau 9) : Lony n'est là qu'après le niveau 9
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable
-    const w = n.worker, day = S.minute >= w.from && S.minute < w.to, off = !n.napping && (routineDay(S) - 1) % 7 >= 5;
+    const w = n.worker, day = S.minute >= w.from && S.minute < w.to && !(n.napping && rainy(S)), off = !n.napping && (routineDay(S) - 1) % 7 >= 5;
     if (off) {   // 19/11 : le week-end, pas de travail : on se promène sur la place du centre-ville (ou au parc le dimanche)
       const sun = (routineDay(S) - 1) % 7 === 6, p = routineSpot(n, sun ? 'dimanche' : 'place');   // 07/12 : avec le petit décalage (Mme Lilly et Lony étaient l'un dans l'autre le samedi)
-      const outNow = S.minute >= 600 && S.minute < 1140;
+      const outNow = !rainy(S) && S.minute >= 600 && S.minute < 1140;   // 07/12 : jour de pluie, on reste chez soi
       n.scene = outNow ? p.scene : (n.home || 'none'); Object.assign(n, outNow ? { x: p.x, y: p.y } : (n.inside || w.at)); n.walking = false; faceP(n, S); n.sleeping = false; return;
     }
     { const home = { scene: n.home || 'none', ...(n.inside || w.at) }, job = { scene: w.scene, ...w.at };   // 01/12 : il marche jusqu'à son poste le matin (et rentre le soir) au lieu d'y apparaître d'un coup
-      const wk = S.minute >= w.from && S.minute < w.from + WALK_MIN ? walkBetween(home, job, (S.minute - w.from) / WALK_MIN) : S.minute >= w.to && S.minute < w.to + WALK_MIN ? walkBetween(job, home, (S.minute - w.to) / WALK_MIN) : null;
+      const D = trajetMin(home, job);   // 07/12 (l'utilisateur) : au pas, zone par zone (Lony de l'école au buisson : on peut le suivre)
+      const wk = S.minute >= w.from - D + WALK_MIN && S.minute < w.from + WALK_MIN ? walkBetween(home, job, (S.minute - (w.from - D + WALK_MIN)) / D) : S.minute >= w.to && S.minute < w.to + D ? walkBetween(job, home, (S.minute - w.to) / D) : null;
       if (wk) { n.scene = wk.scene; n.x = wk.x; n.y = wk.y; n.dir = wk.dir; n.walking = wk.scene !== 'none'; n.sleeping = false; return; } }
     const on = day;
     n.scene = on ? w.scene : (n.home || 'none'); Object.assign(n, on ? w.at : (n.inside || w.at)); n.walking = false; n.dir = 0;
@@ -324,7 +327,8 @@ export function placeMyst(n, S) {
     return;
   }
   n.walking = false;
-  const out = st === 'done' && S.minute >= n.night.from && S.minute < n.night.to;
+  const out = st === 'done' && !rainy(S) && S.minute >= n.night.from && S.minute < n.night.to;   // 07/12 (l'utilisateur) : jour de pluie, il reste chez lui
+  if (rainy(S)) { n.scene = 'none'; return; }
   { const spot = { scene: n.outScene, ...n.night.at }, none = { scene: 'none', x: 0, y: 0 }, m = S.minute, N = n.night;   // 04/12 : il arrive et repart par une porte (ne disparaît plus sur place)
     const w = st !== 'done' ? null : m >= N.from && m < N.from + WALK_MIN ? walkBetween(none, spot, (m - N.from) / WALK_MIN) : m >= N.to && m < N.to + WALK_MIN ? walkBetween(spot, none, (m - N.to) / WALK_MIN) : null;
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } }

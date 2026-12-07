@@ -16,6 +16,14 @@ test('04/12 : le tirage change d’une année à l’autre mais reste le même p
   const h = tirage({ year: 2 }, 'halloween', P); assert.equal(Object.keys(h.costumes).length, NB_MONSTRES); assert.equal(new Set(Object.values(h.costumes)).size, NB_MONSTRES);
   const p = tirage({ year: 3 }, 'plage'); assert.ok(p.concours.length >= 1 && p.concours.length <= 2);
 });
+test('07/12 : tous les habitants viennent aux fêtes (Lony seulement une fois arrivé) et à la fête d’accueil', async () => {
+  const P = participants(null, { year: 1, season: 1, day: 28, xp: 0 });
+  for (const id of ['hailey', 'suzie', 'sara', 'myst', 'jade', 'rouky', 'lilly', 'ed', 'ivan']) assert.ok(P.includes(id), id);
+  assert.ok(!P.includes('lony') && !P.includes('chef'));
+  assert.ok(placeFete({ year: 1, season: 1, day: 28, minute: 700, scene: 'plage' }, 'hailey'), 'Hailey à la fête de la plage');
+  const { SPOTS } = await import('../src/systems/fete.js');
+  for (const id of ['sara', 'gerald', 'mikou', 'michou', 'ivan', 'mary', 'lilly']) assert.ok(SPOTS[id], id + ' à la fête d’accueil');
+});
 test('04/12 : Noël : un petit lot par victoire, pochette et 100 $ contre tout le monde', () => {
   const g = jeu(), P = ['a', 'b'];
   assert.ok(noelResultat(g, 'a', true, P)); assert.equal(noelResultat(g, 'a', true, P), null, 'une fois par habitant');

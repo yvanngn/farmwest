@@ -3,14 +3,16 @@
 // [minute de début, lieu]. Un lieu suivi de « ? » n'a lieu qu'un jour sur deux. Lieux possibles (voir routineSpot) :
 //   maison (chez lui, ou introuvable s'il n'a pas de maison), absent (introuvable), travail (son poste habituel),
 //   balade (sa promenade en forêt), place (place du centre-ville), dimanche (parc ou plage), saloon (une table du saloon).
-// Sous la pluie, on ne flâne pas dehors : place, dimanche et balade deviennent le saloon (la maison après 21 h).
+// Sous la pluie (ou la neige, l'orage), chacun reste chez soi (07/12, l'utilisateur) ; les comptoirs ouverts passent avant.
+// Une liste « lundi » remplace la journée de travail le lundi (jour de repos d'Ed).
 export const ROUTINES = {
   chef: { travail: [[360, 'maison'], [480, 'travail'], [780, 'balade'], [840, 'travail'], [1080, 'place?'], [1140, 'maison']],
     repos: [[360, 'maison'], [600, 'place'], [780, 'dimanche?'], [1020, 'saloon?'], [1140, 'maison']] },
   cuistot: { travail: [[360, 'maison'], [420, 'travail'], [1320, 'maison']],
     repos: [[360, 'maison'], [660, 'dimanche'], [900, 'place'], [1080, 'maison']] },
   ed: { travail: [[360, 'maison'], [660, 'travail'], [1410, 'maison']],
-    repos: [[360, 'maison'], [600, 'place'], [1080, 'maison']] },   // le week-end, le saloon est fermé (décision du 19/11)
+    repos: [[360, 'maison'], [540, 'travail'], [1320, 'maison']],   // 07/12 (l'utilisateur) : le week-end, Ed tient le saloon de 9 h à 22 h
+    lundi: [[360, 'maison'], [600, 'place'], [1080, 'maison']] },   // 07/12 (l'utilisateur) : son jour de repos, le lundi
   franck: { travail: [[360, 'maison'], [840, 'travail'], [1020, 'saloon?'], [1200, 'absent']],
     repos: [[360, 'maison'], [900, 'place'], [1080, 'saloon'], [1260, 'maison']] },
   harry: { travail: [[420, 'travail'], [720, 'saloon?'], [780, 'travail'], [1080, 'absent']],
@@ -33,5 +35,7 @@ export const ROUTINES = {
   michou: { travail: [[0, 'absent']],
     repos: [[540, 'dimanche'], [960, 'place?'], [1140, 'absent']] }
 };
+// 07/12 : ceux dont le « travail » hors comptoir est dehors (ils rentrent chez eux sous la pluie)
+export const TRAVAIL_DEHORS = ['chef', 'franck', 'igor', 'harry', 'jojo', 'luna'];
 // Places au saloon (scène « bar ») : une par habitant qui a une routine (dans l'ordre de ROUTINES), jamais deux sur la même.
 export const SALOON_SEATS = [{ x: 4.5, y: 6.6 }, { x: 9.5, y: 6.6 }, { x: 4.5, y: 8.6 }, { x: 9.5, y: 8.6 }, { x: 6.5, y: 4.6 }, { x: 1.5, y: 7.6 }, { x: 10.5, y: 5.6 }, { x: 1.5, y: 5.6 }, { x: 6.5, y: 7.6 }, { x: 8.5, y: 4.6 }, { x: 2.5, y: 9.6 }, { x: 5.5, y: 9.6 }, { x: 10.5, y: 9.6 }];
