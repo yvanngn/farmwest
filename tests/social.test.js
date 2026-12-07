@@ -171,7 +171,7 @@ test('Manu, le Maire : la journée sur la place, le soir dans sa maison du ranch
   reg(g, C); const n = g.npcs.chef;
   placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'ranch_maison', 'le matin, chez lui au ranch');
   S.minute = OUT_FROM + 60; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'town'); assert.deepEqual([n.x, n.y], [C.day.x, C.day.y]);
-  S.minute = OUT_TO + 20; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'ranch_maison', 'le soir, il rentre au ranch');
+  S.minute = OUT_TO + 50; placeNPC(n, S, OUT_FROM, OUT_TO); assert.equal(n.scene, 'ranch_maison', 'le soir, il rentre au ranch');   // 07/12 : trajet de routine de 45 min au plus
 });
 
 
@@ -188,7 +188,7 @@ test('16/11 : routine de Hailey — clinique le jour, déjeuner variable, repos 
 test('16/11 : le bar d’Ed au centre-ville et la maison à étages de sa famille', async () => {
   const { registerNPC: reg } = await import('../src/systems/social.js');
   const { ED, SUZIE, JADE } = await import('../src/data/npcs.js');
-  const { g, S } = makeGame({ state: { minute: 900, scene: 'town' } });
+  const { g, S } = makeGame({ state: { minute: 900, scene: 'town', day: 2 } });   // 07/12 : un mardi (le lundi, Ed se repose)
   reg(g, ED); reg(g, SUZIE); reg(g, JADE);
   placeNPC(g.npcs.ed, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.ed.scene, 'bar', 'Ed travaille au bar l’après-midi');
   placeNPC(g.npcs.jade, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.jade.scene, 'ecole', '06/12 : à 15 h, Jade est à l’école');
