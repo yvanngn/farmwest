@@ -58,7 +58,7 @@ test('étal : ❓ et accueil de Hailey, étal ouvert jusqu’à sa fermeture, pu
     return { g, S, said, fades, ouvert };
   };
   const a = scene(false);
-  assert.deepEqual(a.said[0].lines, HAILEY.etalBienvenue, 'elle nous accueille');
+  assert.deepEqual(a.said[0].lines, HAILEY.etalBienvenue.map(l => l.replaceAll('{nom}', a.g.S.name || 'l’ami')), 'elle nous accueille, avec le nom du joueur (07/12)'); assert.ok(!a.said[0].lines.join('').includes('{nom}'));
   assert.equal(a.ouvert, 40, 'la scène attend que l’étal soit refermé');
   assert.equal(a.g.etalScene, null); assert.equal(a.fades.length, 1, 'fondu au noir'); assert.equal(a.S.inv.wood, 1);
   assert.equal(suzieAtStand(a.S), false, 'elle n’est plus là après le fondu');

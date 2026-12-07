@@ -204,6 +204,9 @@ export const MSG = {
     niveau: '{id} {id2} niveau {after} !',
   },
   level: {
+    planOffert: '🎁 Cadeau de niveau : {quoi} ! Fabrique-le à l’établi.',
+    plan_lit: 'le plan du lit',
+    plan_chest: 'le plan du coffre',
     xpQuetes: '⭐ +{total} XP : {raisons}',
     niveau: '⭐ Niveau {l} !',
     debloque: ' Débloqué : {quoi}',

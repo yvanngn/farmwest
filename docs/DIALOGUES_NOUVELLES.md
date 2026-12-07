@@ -253,6 +253,8 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 546. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit
 547. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage !
 548. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
+550. *(« Un vrai lit » : étape)* Recevoir le plan du lit (cadeau du niveau 2)
+554. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3)
 561. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1
 562. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane
 563. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache

@@ -37,8 +37,8 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Le poulailler** : Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) · Acheter une poule à Sara, à l’animalerie du centre-ville
 - [ ] **Agrandir la cabane** : L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
 - [ ] **La maison qui grandit** : Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! · Continuer jusqu'au niveau 10 : une cave sous la maison
-- [ ] **Un vrai lit** : Acheter le plan du lit chez Harry Fordson, le charpentier · Fabriquer le lit · L'installer dans la cabane
-- [ ] **Un coffre pour ranger** : Acheter le plan du coffre chez Harry Fordson, le charpentier · Fabriquer un coffre
+- [ ] **Un vrai lit** : Recevoir le plan du lit (cadeau du niveau 2) · Fabriquer le lit · L'installer dans la cabane
+- [ ] **Un coffre pour ranger** : Recevoir le plan du coffre (cadeau du niveau 3) · Fabriquer un coffre
 - [ ] **Le cabinet vétérinaire de Myst** : Devenir ami avec Myst (5 cœurs) · Écouter Myst : il rêve de soigner les animaux · Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres) · Annoncer la nouvelle à Myst
 - [ ] Quêtes du jour du panneau · demandes de fabrication (une par habitant et par semaine)
 

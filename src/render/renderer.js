@@ -1122,14 +1122,16 @@ function drawTombe(ctx, x, y, k) {
   R(4, 10, 3, 1, '#5a8a3a'); R(10, 10, 2, 1, '#5a8a3a');   // touffes d'herbe au pied
 }
 // 07/12 (soir, l'utilisateur) : ❓ qui flotte au-dessus d'un habitant qui veut nous parler (Hailey à l'étal).
-function drawAskIcon(ctx, cx, top, now) {
-  const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 6), y = Math.round(top + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };
-  R(-1, -1, 14, 17, 'rgba(20,12,8,.85)'); R(0, 0, 12, 15, '#fff7e2');
-  R(3, 2, 6, 2, '#d8402e'); R(8, 3, 2, 4, '#d8402e'); R(2, 3, 2, 2, '#d8402e'); R(5, 7, 4, 2, '#d8402e'); R(5, 8, 2, 2, '#d8402e'); R(5, 11, 2, 2, '#d8402e');
-  R(5, 15, 2, 2, 'rgba(20,12,8,.85)'); R(5, 15, 2, 1, '#fff7e2');
+function drawAskIcon(ctx, cx, top, now) {   // 07/12 (l'utilisateur) : un grand point d'exclamation jaune (plus de ? rouge)
+  const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 5), y = Math.round(top - 8 + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };
+  R(1, 0, 8, 16, 'rgba(20,12,8,.9)'); R(0, 1, 10, 14, 'rgba(20,12,8,.9)'); R(2, 18, 6, 6, 'rgba(20,12,8,.9)');   // contour
+  R(2, 1, 6, 14, '#f2c230'); R(3, 1, 3, 13, '#ffe27a'); R(3, 19, 4, 4, '#f2c230'); R(4, 19, 2, 2, '#ffe27a');      // ! jaune
 }
 // 05/12 (l'utilisateur) : grosse enveloppe qui flotte au-dessus de la boîte aux lettres quand du courrier attend.
-function drawMailIcon(ctx, cx, top, now) {
+function drawMailIcon(ctx, cx, top, now) {   // 07/12 (l'utilisateur) : deux fois plus grande
+  ctx.save(); ctx.translate(cx, top + 15); ctx.scale(2, 2); ctx.translate(-cx, -(top + 15)); drawMailIcon1(ctx, cx, top, now); ctx.restore();   // grandit vers le haut (la pointe reste au-dessus de la boîte)
+}
+function drawMailIcon1(ctx, cx, top, now) {
   const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 9), y = Math.round(top + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };
   R(-1, -1, 20, 15, 'rgba(20,12,8,.85)'); R(0, 0, 18, 13, '#fff7e2');   // bulle
   R(2, 2, 14, 9, '#3a2a1a'); R(3, 3, 12, 7, '#f4e2b4');                 // enveloppe

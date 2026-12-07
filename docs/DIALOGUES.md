@@ -763,11 +763,11 @@
 547. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! 🆕
 548. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison 🆕
 549. *(secondaire « Un vrai lit » : titre)* Un vrai lit
-550. *(« Un vrai lit » : étape)* Acheter le plan du lit chez Harry Fordson, le charpentier
+550. *(« Un vrai lit » : étape)* Recevoir le plan du lit (cadeau du niveau 2) 🆕
 551. *(« Un vrai lit » : étape)* Fabriquer le lit
 552. *(« Un vrai lit » : étape)* L'installer dans la cabane
 553. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
-554. *(« Un coffre pour ranger » : étape)* Acheter le plan du coffre chez Harry Fordson, le charpentier
+554. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3) 🆕
 555. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
 556. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
 557. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)

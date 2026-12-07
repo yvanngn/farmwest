@@ -213,7 +213,7 @@ export const QUESTS = {
   lit: {
     n: 'Un vrai lit', i: '🛏️',
     steps: [
-      { id: 'plan', t: 'Acheter le plan du lit chez Harry Fordson, le charpentier', done: S => (S.recipes || []).includes('lit') || S.bed === true },
+      { id: 'plan', t: 'Recevoir le plan du lit (cadeau du niveau 2)', done: S => (S.recipes || []).includes('lit') || S.bed === true },
       { id: 'fabriquer', t: 'Fabriquer le lit', done: S => (S.inv?.bed || 0) > 0 || S.bed === true },
       { id: 'installer', t: "L'installer dans la cabane", done: S => S.bed === true }
     ]
@@ -221,7 +221,7 @@ export const QUESTS = {
   coffre: {
     n: 'Un coffre pour ranger', i: '📦',
     steps: [
-      { id: 'plan', t: 'Acheter le plan du coffre chez Harry Fordson, le charpentier', done: S => (S.recipes || []).includes('chest') },
+      { id: 'plan', t: 'Recevoir le plan du coffre (cadeau du niveau 3)', done: S => (S.recipes || []).includes('chest') },
       { id: 'fabriquer', t: 'Fabriquer un coffre', done: S => (S.chests || []).length > 0 || (S.inv?.chest || 0) > 0 }
     ]
   },

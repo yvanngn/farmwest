@@ -24,7 +24,7 @@ const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 
 // 26/11 : le jour où elle nous montre l'étal (souvent avant 7 h : on arrive à 6 h), elle reste à son étal (et Hailey avec elle).
 export const suzieAtStand = S => { const m = S.minute ?? 600, q = S.quests && S.quests.etal; if (q && q.met) return false;   // 05/12 : une fois l'étal présenté, Hailey n'y revient plus (boucle « devant l'étal / part au nord »)   // 27/11 (l'utilisateur) : elle ne tient pas l'étal, elle nous le présente ; ensuite, elle est à la boulangerie
   return m < SUZIE_DAY[1] && (m >= SUZIE_DAY[0] + SUZIE_WALK || !!(q && q.met && q.day === dayNo(S))); };   // 01/12 : elle arrive à pied (7 h → 7 h 24) et repart à pied (19 h → 19 h 24), voir suzieWalking   // 25/11 (l'utilisateur) : Suzie reste à son étal toute la journée (chez elle le soir)
-const sayAs = (g, who, lines, onEnd) => g.bus.emit('say', { name: who.name, color: who.color, voice: who.voice, lines, onEnd });
+const sayAs = (g, who, lines, onEnd) => g.bus.emit('say', { name: who.name, color: who.color, voice: who.voice, lines: lines.map(l => l.replaceAll('{nom}', g.S.name || 'l’ami')), onEnd });   // 07/12 : {nom} = le nom du joueur
 
 // Tourne Suzie vers le héros (0 bas, 1 haut, 2 gauche, 3 droite).
 const toward = (from, to) => Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? (to.x < from.x ? 2 : 3) : (to.y < from.y ? 1 : 0);
@@ -45,7 +45,8 @@ export function startEtalScene(g) {
   g.etalScene = { step: 'appel', ask: true, jam: 0, buyer: null, suzieDir: toward(SUZIE_STAND, g.S), wait: false, t: 0, hx: SUZIE_STAND.x, hy: SUZIE_STAND.y, walking: false };
   return g.etalScene;
 }
-export const APPEL_S = 1.2, FONDU_S = .45;   // 💡 ❓ seul avant qu'elle parle ; moitié du fondu (écran noir)
+export const APPEL_S = 4.2,   // 07/12 (l'utilisateur) : 3 s de plus la première fois
+  FONDU_S = .45;   // 💡 ❓ seul avant qu'elle parle ; moitié du fondu (écran noir)
 // Appelé à chaque image tant que g.etalScene existe. Renvoie l'étape en cours.
 export function etalSceneTick(g, dt) {
   const E = g.etalScene; if (!E) return null;

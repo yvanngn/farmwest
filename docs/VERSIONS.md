@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.103** — 2026-12-07 22:33 — messages sous les fenêtres, Hailey (! jaune, nom), enveloppe ×2, plans du lit et du coffre en cadeau, meubles de Myst
 - **0.6.102** — 2026-12-07 19:37 — tente : zone autour de la cabane
 - **0.6.101** — 2026-12-07 19:33 — tente montée à côté de la cabane, à sa nouvelle place
 - **0.6.100** — 2026-12-07 18:00 — Cimetière (tombes en pierre et en bois, épitaphes), arbres entiers, panneau du sentier, chemin nord raccourci, marche fluide

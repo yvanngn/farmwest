@@ -27,6 +27,7 @@ export const ZONE_LEVEL = { foret: 3, wild: 5 };
 export const zoneOpen = (S, scene) => level(S) >= (ZONE_LEVEL[scene] || 0);
 export const recipeOpen = (S, r) => level(S) >= ((r && r.lvl) || 0);
 
+export const PLANS_OFFERTS = { lit: 2, chest: 3 };   // 07/12 (l'utilisateur) : le plan du lit au niveau 2, celui du coffre au niveau 3, en cadeau
 export function gainPxp(g, n, why) {
   const S = g.S, before = level(S);
   if (!n) return before;
@@ -34,6 +35,7 @@ export function gainPxp(g, n, why) {
   const after = level(S);
   g.bus.emit('xp', { n, why, xp: S.pxp, level: after });
   for (let l = before + 1; l <= after; l++) {
+    for (const [r, L] of Object.entries(PLANS_OFFERTS)) if (L === l && !(S.recipes ||= []).includes(r)) { S.recipes.push(r); g.bus.emit('toast', fill(MSG.level.planOffert, { quoi: MSG.level['plan_' + r] })); }   // 07/12 : plans offerts
     g.bus.emit('levelUp', { level: l, unlocks: unlocksAt(l) });
     g.bus.emit('sfx', 'levelup');
     g.bus.emit('xpinfo', { big: true, text: fill(MSG.level.niveau, { l }) + (unlocksAt(l).length ? fill(MSG.level.debloque, { quoi: unlocksAt(l).join(', ') }) : '') });   // 05/12 : à part, sous la barre d'XP

@@ -45,7 +45,8 @@ test('lot 8 : passage de niveau annoncé ; 19/11 : forêt barrée par un gros ar
   S.skills.wood = { xp: 160 }; for (let i = 0; i < 20 && S.scene === 'farm'; i++) { act(g, 71, 27); clock.t += 1000; }
   assert.equal(S.scene, 'clairiere', 'arbre abattu à la hache en cuivre : le chemin est ouvert');
   assert.equal(zoneOpen({ pxp: LEVELS[4] }, 'wild'), false); assert.equal(zoneOpen({ pxp: LEVELS[5] }, 'wild'), true);
-  for (const id of ['campfire', 'chest', 'chaudron']) assert.equal(HAND_RECIPES[id].lvl, 1, 'recettes du début : niveau 1');
+  for (const id of ['campfire', 'chaudron']) assert.equal(HAND_RECIPES[id].lvl, 1, 'recettes du début : niveau 1');
+  assert.equal(HAND_RECIPES.lit.lvl, 2); assert.equal(HAND_RECIPES.chest.lvl, 3, '07/12 : lit et coffre offerts aux niveaux 2 et 3');
   for (const id of ['confiture_baies', 'confiture_mures']) assert.equal(POT_RECIPES[id].lvl, 1);
   const all = [...Object.values(HAND_RECIPES), ...Object.values(POT_RECIPES)].filter(r => !/sucree/.test(r.out));   // (25/11 : les confitures sucrées, comme les confitures, sont du début)
   assert.ok(all.filter(r => r.lvl > 1).length >= all.length / 2, 'la plupart des recettes dépendent du niveau');
