@@ -74,7 +74,7 @@ test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzi
   const { SUZIE_IDLE_DIR } = await import('../src/systems/etal.js');
   const { g } = makeGame({ state: { scene: 'place', x: 12.5, y: 1, inv: {} } });   // on vient de descendre de la ferme, loin de l'étal
   assert.equal(etalTick(g), 'scene');
-  assert.equal(g.etalScene.suzieDir, 1, '07/12 (soir) : tournée vers nous (au nord) pour nous appeler'); assert.equal(SUZIE_IDLE_DIR, 1);
+  assert.equal(g.etalScene.suzieDir, 2, '07/12 (soir) : tournée vers nous (à sa gauche) pour nous appeler'); assert.equal(g.etalScene.ask, true, '❓ au-dessus d’elle'); assert.equal(SUZIE_IDLE_DIR, 1);
 });
 
 test('26/11 : après la présentation de l’étal (à 6 h 30), Suzie et Hailey restent ; plus de message de Suzie après la 1re vente', async () => {

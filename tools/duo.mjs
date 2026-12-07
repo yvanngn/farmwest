@@ -65,7 +65,8 @@ try {
   await sleep(3000);
 
   // ── Présence ──
-  const seesB = await S(A, `Object.values(g.others||{}).some(o=>o.name===${JSON.stringify(pb.name)})`), seesA = await S(B, `Object.values(g.others||{}).some(o=>o.name===${JSON.stringify(pa.name)})`);
+  const heroA = await S(A, 'S.name'), heroB = await S(B, 'S.name');   // 07/12 (soir) : le héros porte le nom tapé, pas forcément celui du profil
+  const seesB = await S(A, `Object.values(g.others||{}).some(o=>o.name===${JSON.stringify(heroB)})`), seesA = await S(B, `Object.values(g.others||{}).some(o=>o.name===${JSON.stringify(heroA)})`);
   check(seesB && seesA, 'chacun voit l’autre dans la partie', `A voit B : ${seesB}, B voit A : ${seesA}`);
 
   // ── Visite : B va chez A (ferme de A) ──
@@ -73,7 +74,7 @@ try {
   const aTrees = await S(A, `Object.values(S.objs||{}).filter(o=>o&&o.t==='tree').length`);
   const bView = await mod(B, 'systems/farmview.js', `const V = M.farmView(g); return V ? Object.values(V.objs||{}).filter(o=>o&&o.t==='tree').length : null;`);
   check(bView != null && bView === aTrees, 'visite : B chez A voit les arbres de A', `A : ${aTrees}, vu par B : ${bView}`);
-  const aSeesBHere = await S(A, `Object.values(g.others||{}).find(o=>o.name===${JSON.stringify(pb.name)})`);
+  const aSeesBHere = await S(A, `Object.values(g.others||{}).find(o=>o.name===${JSON.stringify(heroB)})`);
   check(aSeesBHere && /farm/.test(String(aSeesBHere.scene || aSeesBHere.s || 'farm')), 'A voit B arriver sur sa ferme', JSON.stringify(aSeesBHere && { scene: aSeesBHere.scene, x: aSeesBHere.x && +(+aSeesBHere.x).toFixed(1), y: aSeesBHere.y && +(+aSeesBHere.y).toFixed(1) }));
 
   // ── Objets au sol : A pose 3 bois à côté de lui, B marche dessus ──
