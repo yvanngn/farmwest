@@ -3,8 +3,8 @@ import { zoneTreeCut } from '../systems/zonetrees.js';
 import { CFG } from '../config.js';
 
 // 05/12 (l'utilisateur) : cabane (7 × 5) et grange (6 × 5) plus grandes et descendues de 3 cases ; tout le reste en découle.
-export const HOUSE = { x0: 1, y0: 4, x1: 7, y1: 8, door: { x: 4, y: 8 } };
-export const GRANGE = { x0: 19, y0: 4, x1: 24, y1: 8, door: { x: 22, y: 8 } };   // 06/12 (l'utilisateur) : grange plus à droite, de l'autre côté du chemin nord-sud (écart avec la cabane)
+export const HOUSE = { x0: 18, y0: 4, x1: 24, y1: 8, door: { x: 21, y: 8 } };   // 07/12 (l'utilisateur) : cabane et grange échangées : la cabane à droite du chemin nord-sud
+export const GRANGE = { x0: 1, y0: 4, x1: 6, y1: 8, door: { x: 4, y: 8 } };   // 07/12 : la grange à gauche (place de l'ancienne cabane)   // 06/12 (l'utilisateur) : grange plus à droite, de l'autre côté du chemin nord-sud (écart avec la cabane)
 export const FARM_ROW = 10;   // le chemin est-ouest devant les bâtiments (avant : 5)
 export const SPAWN = { x: 4.5, y: 9.8 };
 export const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
@@ -124,7 +124,7 @@ export function rng(seed) {
 export const nearFarmExit = (x, y) => { for (let b = y - 3; b <= y + 3; b++) for (let a = x - 3; a <= x + 3; a++) if ((a === 0 || b === 0 || a === CFG.W - 1 || b === CFG.H - 1) && a >= 0 && b >= 0 && a < CFG.W && b < CFG.H && isPath(a, b)) return true; return false; };
 export function freeForObj(x, y) {
   return !nearFarmExit(x, y) && !isHouse(x, y) && !isPlot(x, y) && !isPond(x, y) && !isPath(x, y)
-    && !isBin(x, y) && !isLunaLot(x, y) && !inRect(x, y, 0, 0, GRANGE.x1 + 1, GRANGE.y1 + 1) && !inRect(x, y, W1 - 3, MID - 2, W1, MID + 2) && !inRect(x, y, 0, HOUSE.y1, 11, FARM_ROW + 2) && !inRect(x, y, 39, 0, W1, 6) && !AXE_SPOT(x, y) && !BUSH_SET.has(x + ',' + y) && x > 0 && y > 0 && x < CFG.W - 1 && y < CFG.H - 1;
+    && !isBin(x, y) && !isLunaLot(x, y) && !inRect(x, y, 0, 0, Math.max(GRANGE.x1, HOUSE.x1) + 1, Math.max(GRANGE.y1, HOUSE.y1) + 1) && !inRect(x, y, W1 - 3, MID - 2, W1, MID + 2) && !inRect(x, y, 0, HOUSE.y1, Math.max(11, HOUSE.x1 + 1), FARM_ROW + 2) && !inRect(x, y, 39, 0, W1, 6) && !AXE_SPOT(x, y) && !BUSH_SET.has(x + ',' + y) && x > 0 && y > 0 && x < CFG.W - 1 && y < CFG.H - 1;
 }
 
 const KINDS = ['oak', 'pine', 'birch'];
@@ -187,9 +187,9 @@ export function tidyFarm(S) {
 // 06/12 : un bâtiment placé (ou à sa place d'origine) qui chevauche la nouvelle grange est reposé sur une place libre.
 export function moveBuildingsOffGrange(S) {
   const B = S.built; if (!B) return 0; let n = 0;
-  const hit = (r, x0, y0, x1, y1) => r.x0 <= x1 && r.x1 >= x0 && r.y0 <= y1 && r.y1 + 1 >= y0;
+  const hit = (r, x0, y0, x1, y1) => r.x0 <= x1 && r.x1 >= x0 && r.y0 <= y1 && r.y1 + 1 >= y0;   // 07/12 : vaut aussi pour la cabane (échangée avec la grange)
   for (const id of Object.keys(BUILDINGS)) {
-    const p = bpos(B, id); if (!p || !hit(p, GRANGE.x0 - 1, GRANGE.y0, GRANGE.x1 + 1, GRANGE.y1 + 1)) continue;
+    const p = bpos(B, id); if (!p || (!hit(p, GRANGE.x0 - 1, GRANGE.y0, GRANGE.x1 + 1, GRANGE.y1 + 1) && !hit(p, HOUSE.x0 - 1, HOUSE.y0, HOUSE.x1 + 1, HOUSE.y1 + 1))) continue;
     const w = p.x1 - p.x0 + 1, others = Object.keys(BUILDINGS).filter(k => k !== id).map(k => bpos(B, k)).filter(Boolean);
     const free = (x, y) => !isHouse(x, y) && !isGrange(x, y) && !isPath(x, y) && !(x === MAILBOX_AT.x && y === MAILBOX_AT.y) && !others.some(o => x >= o.x0 - 1 && x <= o.x1 + 1 && y >= o.y0 && y <= o.y1 + 1);
     let spot = null;

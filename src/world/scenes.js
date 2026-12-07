@@ -436,13 +436,15 @@ export const QUARTIER = {
   myst: { x: 3, y: 23, w: 6, door: 5, porch: true },   // 3 rangées + un porche (rangée 4)
   ed: { x: 32, y: 12, w: 5, door: 34 },   // 16/11 : maison à étages d'Ed, Suzie et Jade (ancien terrain libre)
   remy: { x: 18, y: 22, w: 5, door: 20 },   // 17/11 : maison de Remy Gusto, le cuistot
+  sara: { x: 28, y: 22, w: 5, door: 30 },   // 07/12 : sa maison est dessinée (avant : cases pleines invisibles, « un espace vide qui bloque »)
   lilly: { x: 13, y: 3, w: 5, door: 15 },   // 06/12 (niveau 9) : la maison de la maîtresse
   lony: { x: 2, y: 12, w: 5, door: 4 },   // 06/12 : terrain réservé à la maison de Lony (bâtie en 5 étapes), à gauche de Franck
   lot: { x: 32, y: 12 }
 };
 // Lot 8 : une boîte aux lettres devant chaque maison d'habitant (à droite du perron) ; on lit le nom en l'examinant.
 export const MAILBOX_IDS = ['luna', 'franck', 'hailey', 'myst', 'ed', 'remy'];
-export const mailboxOwner = (x, y) => MAILBOX_IDS.find(id => { const h = QUARTIER[id]; return x === h.door + 1 && y === h.y + (h.porch ? 4 : 3); }) || null;
+export const MAILBOX_DX = id => id === 'myst' ? -2 : 2;   // 07/12 (l'utilisateur : des entrées bloquées) : la boîte à deux cases de la porte, dans l'herbe
+export const mailboxOwner = (x, y) => MAILBOX_IDS.find(id => { const h = QUARTIER[id]; return x === h.door + MAILBOX_DX(id) && y === h.y + (h.porch ? 4 : 3); }) || null;
 LAYOUTS.quartier = (() => {
   const Q = QUARTIER, W = Q.W, H = Q.H, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || x === W - 1 || y === H - 1 || y === 0 ? 'T' : 'g')));
   for (const y of [8, 9, 17, 18]) for (let x = 1; x < W - 1; x++) m[y][x] = '.';   // deux rues
@@ -464,7 +466,7 @@ LAYOUTS.quartier = (() => {
   for (let y = QUARTIER.ed.y - 3; y < QUARTIER.ed.y; y++) for (let x = QUARTIER.ed.x; x < QUARTIER.ed.x + QUARTIER.ed.w; x++) if (m[y][x] === 'T') m[y][x] = 'g';   // rien devant le toit à étages
   // chemin de Myst : de sa porte (en bas), il longe le bas puis remonte jusqu'à la 2e rue
   const my = Q.myst; for (let x = my.door; x <= 14; x++) m[my.y + 4][x] = '.'; for (let y = 19; y <= my.y + 4; y++) m[y][14] = '.';   // 20/11 : juste sous sa porte, bien visible
-  for (const id of MAILBOX_IDS) { const h = Q[id]; m[h.y + (h.porch ? 4 : 3)][h.door + (id === 'myst' ? -1 : 1)] = 'k'; }   // lot 8 : boîtes aux lettres (k), sans texte
+  for (const id of MAILBOX_IDS) { const h = Q[id]; m[h.y + (h.porch ? 4 : 3)][h.door + MAILBOX_DX(id)] = 'k'; }   // lot 8 : boîtes aux lettres (k), sans texte
   for (let x = 1; x <= 12; x++) { const above = x >= Q.myst.x - 1 && x <= Q.myst.x + Q.myst.w, y = above ? 19 : 20; if (m[y][x] === 'g') m[y][x] = 'T'; }   // rangée d'arbres : il vit à l'écart (02/12 : une rangée plus haut devant le toit de sa maison dessinée)
   for (let y = 21; y < H - 1; y++) for (const x of [11, 12]) if (m[y][x] === 'g' && Math.abs(y - (Q.myst.y + 4)) > 1) m[y][x] = 'T';   // 20/11 : trouée dans les arbres pour voir le chemin de Myst
   for (const [x, y] of [[3, 11], [15, 11], [31, 6], [38, 11], [36, 20], [24, 22], [30, 25], [20, 26]]) if (m[y][x] === 'g') m[y][x] = 'T';
@@ -853,8 +855,8 @@ export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A
 
 export const SCENES = {
   farm: { W: CFG.W, H: CFG.H, doors: [
-    { x: 4, y: 8, to: 'house', spawn: { x: 5.5, y: 7.4 } },   // 05/12 : cabane plus au sud   // 27/11 (lot 7) : les portes des bâtiments placés par le joueur sont gérées dans actions.js (farmBuildingDoor)
-    { x: 22, y: 8, to: 'grange', spawn: { x: 5.5, y: 5.2 } },
+    { x: 21, y: 8, to: 'house', spawn: { x: 5.5, y: 7.4 } },   // 07/12 : cabane à droite   // 05/12 : cabane plus au sud   // 27/11 (lot 7) : les portes des bâtiments placés par le joueur sont gérées dans actions.js (farmBuildingDoor)
+    { x: 4, y: 8, to: 'grange', spawn: { x: 5.5, y: 5.2 } },   // 07/12 : grange à gauche
     { x: 16, y: 0, to: 'edge:N' }, { x: 15, y: 0, to: 'edge:N' }, { x: 17, y: 0, to: 'edge:N' },   // 19/11 : au nord (carrière pour la ferme principale)
     ...[15, 16, 17].map(x => ({ x, y: CFG.H - 1, to: 'edge:S' })),   // 27/11 (lot 7) : bords selon la taille de la ferme   // Farmwest : au sud des fermes, le rond-point
     ...[-1, 0, 1].map(k => ({ x: 0, y: Math.floor(CFG.H / 2) + k, to: 'edge:W' })),   // 19/11 : sorties selon l'emplacement de la ferme (FARM_LINKS)
@@ -893,14 +895,14 @@ export const SCENES = {
     { x: PLAGE_W - 1, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: PLAGE_W - 1, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
     { x: 12, y: 4, to: 'rouky', spawn: { x: 4.5, y: 5.4 } }] },   // lot 12 : la cabane de Rouky
   town: { W: TOWN_W, H: TOWN_H, outdoor: true, doors: [{ x: TOWN_B.Q.x + 2, y: TOWN_B.Q.y + 2, to: 'ecole', spawn: { x: 5.5, y: 5.4 } }, { x: TOWN_AVENUE[0], y: TOWN_H - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
-  house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },
-  maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },   // la cabane agrandie (même porte sur la ferme)
+  house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 21.5, y: 9.6 } }] },
+  maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 21.5, y: 9.6 } }] },   // la cabane agrandie (même porte sur la ferme)
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 10.9 } }] },
   // Forêt : à l'est du centre-ville ; au-delà (est), la zone de la Caverne sombre (fermée pour l'instant).
   parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
   foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'clairiere', spawn: { x: 27.5, y: 9.6 } }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },   // 04/12 : à l'ouest, la grande clairière (avant : la ferme)
   wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]) },   // 27/11 (lot 10) : salles tirées au hasard
-  grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 22.5, y: 9.6 } }] },
+  grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
@@ -1238,3 +1240,28 @@ LAYOUTS.place = LAYOUTS.place.map((r, y) => r.split('').map((c, x) => x >= PLACE
   : (y === 8 || y === 9) && x >= 14 && x <= 25 ? (x === 25 ? c : '.')
   : (x === 20 || x === 21) && y >= 10 && y <= 14 ? '.'
   : x >= 18 && x <= 24 && (y === 7 || y === 10 || (y === 6 && x >= 23)) ? 'g' : c).join(''));
+
+// 07/12 (l'utilisateur : « un tas de gris, le chemin semble mener nulle part ») : sur la place de l'étal, plus de grotte ;
+// le chemin de droite sort à l'est sur une petite route, qui mène à une clairière où une grotte est bouchée par un gros rocher (comme sur la carte).
+export const GROTTE_CLAIRIERE = { x: 9, y: 1, w: 6, h: 5 };   // la grotte (falaise et entrée), dans la scène grotte_clairiere
+export const GROTTE_ROCHER = { x: 11, y: 6, w: 2, h: 1 };     // le gros rocher devant l'entrée
+LAYOUTS.place = LAYOUTS.place.map((r, y) => r.split('').map((c, x) => x === 25 ? ((y === 8 || y === 9) ? 'D' : 'T') : c === 'G' || ((x === 20 || x === 21) && y >= 10 && y <= 14) ? 'g' : c).join(''));
+for (const y of [8, 9]) SCENES.place.doors.push({ x: 25, y, to: 'route_est', spawn: { x: 1.6, y: 5.9 } });
+LAYOUTS.route_est = (() => {
+  const W = 40, H = 11, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (y === 0 || y === H - 1 ? 'T' : (y >= 4 && y <= 7) ? '.' : (x === 0 || x === W - 1) ? 'T' : 's')));
+  for (const [x, y] of [[6, 2], [14, 1], [22, 2], [30, 1], [35, 3], [9, 8], [18, 9], [27, 8], [33, 9]]) m[y][x] = 'T';
+  for (const y of [4, 5, 6, 7]) { m[y][0] = 'D'; m[y][W - 1] = 'D'; }
+  return m.map(r => r.join(''));
+})();
+SCENES.route_est = { W: 40, H: 11, outdoor: true, doors: [4, 5, 6, 7].flatMap(y => [{ x: 0, y, to: 'place', spawn: { x: 24.2, y: 8.9 } }, { x: 39, y, to: 'grotte_clairiere', spawn: { x: 1.6, y: 9.9 } }]) };
+LAYOUTS.grotte_clairiere = (() => {
+  const W = 24, H = 16, G = GROTTE_CLAIRIERE, m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 'T' : 'g')));
+  for (let y = G.y; y < G.y + G.h; y++) for (let x = G.x; x < G.x + G.w; x++) m[y][x] = 'G';
+  for (let x = 0; x <= 12; x++) { m[9][x] = '.'; m[10][x] = '.'; }   // le chemin depuis la route
+  for (let y = G.y + G.h + 1; y <= 10; y++) { m[y][11] = '.'; m[y][12] = '.'; }   // jusqu'au rocher
+  for (let x = GROTTE_ROCHER.x; x < GROTTE_ROCHER.x + GROTTE_ROCHER.w; x++) m[GROTTE_ROCHER.y][x] = 'G';
+  for (const [x, y] of [[3, 3], [5, 13], [17, 3], [20, 12], [15, 13], [7, 5]]) m[y][x] = 'T';
+  m[9][0] = 'D'; m[10][0] = 'D';
+  return m.map(r => r.join(''));
+})();
+SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y => ({ x: 0, y, to: 'route_est', spawn: { x: 38.2, y: 5.9 } })) };

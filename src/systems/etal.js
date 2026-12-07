@@ -53,10 +53,10 @@ const walk = (b, to, dt) => {
 export function etalSceneTick(g, dt) {
   const E = g.etalScene; if (!E) return null;
   if (E.wait) return E.step;
-  const S = g.S, then = (step, f) => { E.wait = false; E.step = step; f && f(); };
+  const S = g.S, then = (step, f) => { E.wait = false; E.step = step; E.t = 0; f && f(); };
   E.t += dt;
   if (E.step === 'pose') {   // de dos, elle installe ses pots de confiture
-    if (E.t < .6) return 'pose';
+    if (E.t < 2.4) return 'pose';   // 07/12 (l'utilisateur) : un temps d'arrêt : on la voit installer ses pots avant qu'elle parle
     E.wait = true; E.jam = 3; g.bus.emit('sfx', 'ui');
     sayAs(g, HAILEY, HAILEY.etalPose, () => then('voit'));   // 05/12 : plus de cliente (Suzie) : elle pose ses pots, puis nous voit
     return 'pose';
@@ -79,11 +79,15 @@ export function etalSceneTick(g, dt) {
     return 'voit';
   }
   if (E.step === 'depart') {   // 05/12 (l'utilisateur) : Hailey rentre chez elle, par le sud ; l'étal s'ouvre une fois partie
-    g.bus.emit('fade'); endEtalScene(g, true);   // 05/12 : fondu au noir, elle est partie (plus de longue marche)
+    // 07/12 (l'utilisateur : « elle disparaît, on ne comprend pas ») : on la voit partir à pied vers la sortie sud, puis l'étal s'ouvre
+    const b = { x: E.hx, y: E.hy, dir: E.suzieDir, walking: false }, to = E.hy < DEPART_SUD.y - 3 && Math.abs(E.hx - DEPART_SUD.x) > .3 ? { x: DEPART_SUD.x, y: E.hy } : DEPART_SUD;
+    const fini = walk(b, to, dt) && to === DEPART_SUD; E.hx = b.x; E.hy = b.y; E.suzieDir = b.dir; E.walking = b.walking;
+    if (fini || E.t > 30) endEtalScene(g, true);
     return 'depart';
   }
   return E.step;
 }
+export const DEPART_SUD = { x: 12.5, y: 17.4 };   // 07/12 : sortie sud de la place (vers la zone résidentielle)
 export function endEtalScene(g, open = true) {
   const S = g.S, q = ((S.quests ||= {}).etal ||= {});
   if (!q.met) { q.met = true; q.day = dayNo(S); add(g, 'wood', 1); }

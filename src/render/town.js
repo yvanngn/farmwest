@@ -344,6 +344,7 @@ export function buildQuartier(season, lony = false) {   // 06/12 : lony = maison
   westernHome('luna', { wall: '#b89a78', trim: '#6a4a7a', roof: '#7a5a9a', flowers: true, door: '#6a4a7a' });
   westernHome('franck', { wall: '#8a7a68', trim: '#5a4a3a', roof: '#5a5a5e', weathered: true, rocker: true, barrel: false });
   westernHome('myst', { wall: '#4a4450', trim: '#2a2630', roof: '#2e2a34', weathered: true, door: '#2a2028', barrel: false });
+  westernHome('sara', { wall: '#d8b890', trim: '#8a5a3a', roof: '#a8603a', flowers: true });   // 07/12 : la maison de Sara (et ses chats)
   westernHome('lilly', { wall: '#e0d0b0', trim: '#6a4a7a', roof: '#7a5a8a', flowers: true, rocker: false });   // 06/12 (niveau 9) : Mme Mytooth
   if (lony) westernHome('lony', { wall: '#c8a878', trim: '#5a6a4a', roof: '#6a7a4a', rocker: false });   // 06/12 : la maison bâtie pour Lony
   westernHome('hailey', { wall: '#d8b8b0', trim: '#4a8a84', roof: '#5aa8a0', flowers: true, rocker: false });

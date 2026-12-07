@@ -21,7 +21,7 @@ export const RIDE = {
   rondpoint: { y: 9, from: -.5, to: 25.5, via: [[6, 9], [11, 13], [16, 13], [21, 9]] },   // 05/12 : elle contourne la fontaine par le sud
   place: { y: 8.9, from: -.5, to: 11 }   // 05/12 : elle s'arrête au milieu de la place, devant l'étal
 };
-export const FARM_DROP = { x: 4.5, y: 9.8 };   // 06/12 (l'utilisateur : déposé au sud, on ne savait pas qu'il fallait monter) : devant la cabane, comme le dit le Maire
+export const FARM_DROP = { x: 21.5, y: 9.8 };   // 07/12 : cabane à droite   // 06/12 (l'utilisateur : déposé au sud, on ne savait pas qu'il fallait monter) : devant la cabane, comme le dit le Maire
 
 // 27/11 (soir, demande de l'utilisateur) : d'abord le voyage — le train traverse la campagne (vu du dessus) pendant les pensées
 // du héros ; quand elles sont finies, il arrive en gare et le Maire l'accueille.
