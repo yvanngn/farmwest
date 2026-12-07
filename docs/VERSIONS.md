@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.90** — 2026-12-07 02:48 — meubles dessinés (bâtiments et animaux)
 - **0.6.89** — 2026-12-07 02:04 — meubles dessinés (maisons et école)
 - **0.6.88** — 2026-12-06 23:48 — école, maison de Lony et buisson dessinés
 - **0.6.87** — 2026-12-06 17:56 — Lony et Mister Bunny dessinés

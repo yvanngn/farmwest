@@ -146,7 +146,9 @@ export function buildInterior(name, S = {}) {
   const groups = ch => name.startsWith('ranch_') || name === 'shop_gare' ? comps(ch) : [block(ch)];
   // 07/12 : meubles dessinés par Gemini (assets/decors/meuble_*.webp), un par meuble ; le dessin du code reste en secours
   const base = name.split('@')[0], ecole = base === 'ecole';
-  const SPR = { B: 'meuble_lit', m: 'meuble_petit_lit', T: ecole ? 'meuble_pupitre' : 'meuble_table', K: 'meuble_cuisine', R: 'meuble_tapis', P: 'meuble_plante', U: 'meuble_salle_eau', e: 'meuble_escalier', ...(ecole ? { C: 'meuble_tableau', q: 'meuble_bureau' } : {}) };
+  const SPR = { B: 'meuble_lit', m: 'meuble_petit_lit', T: ecole ? 'meuble_pupitre' : 'meuble_table', K: 'meuble_cuisine', R: 'meuble_tapis', P: 'meuble_plante', U: 'meuble_salle_eau', e: 'meuble_escalier', ...(ecole ? { C: 'meuble_tableau', q: 'meuble_bureau' } : {}),
+    ...(S.workbench ? { E: 'meuble_etabli' } : {}), ...(S.resto && S.resto.oven ? { O: 'meuble_four' } : {}),   // 07/12 : établi et four réparés (cassés : dessin du code)
+    Z: 'meuble_tonneaux', L: 'meuble_rayonnages', M: 'meuble_vitrine', u: 'meuble_chaises', c: 'meuble_table_examen', j: 'meuble_banc_prison', Y: 'meuble_paille', H: 'meuble_mangeoire', N: 'meuble_nid', ...(base === 'pigsty' ? { G: 'meuble_auge' } : {}) };
   const spr = ch => !NO_SPR.has(base) && SPR[ch] && decor(SPR[ch]) ? SPR[ch] : null;
   const drawSpr = (n, [x, y, w, h]) => { const im = decor(n), dh = w * im.naturalHeight / im.naturalWidth; g.imageSmoothingEnabled = true; g.drawImage(im, x, y + h - dh, w, dh); };
   for (const ch of Object.keys(draw)) {
