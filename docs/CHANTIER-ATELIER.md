@@ -15,7 +15,10 @@ But : personnaliser le héros comme on veut, avec un aperçu en direct, dans l'e
 4. **Gestes** : branchement de la hache, de la pioche, du marteau, de l'épée et de la canne sur le héros en tenue.
 5. **Personnages de base** refaits avec l'outil, un par un ; retrait des calques v3.
 
-## Demandes à Gemini (à faire au fur et à mesure, 4 dessins par demande)
+> **07/12 (décision de l'utilisateur)** : l'atelier reste en l'état (les 6 personnages tout prêts). Les demandes à Gemini
+> ci-dessous (mannequin, gestes de hache, marteau, épée, canne) ne sont plus à faire ; l'atelier sera repris plus tard.
+
+## Demandes à Gemini (mises de côté le 07/12)
 - Mannequin homme : la marche existe déjà (`mq_hv_n`).
 - Mannequin femme : marche face, dos, profil (5 cases par rangée), soit 4 demandes.
 - Chaque geste et chaque silhouette : 3 directions × 4 images, soit 3 demandes, et 9 demandes pour les 3 gestes.
