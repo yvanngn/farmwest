@@ -26,10 +26,11 @@ test('ne pas dormir : aucune énergie récupérée le lendemain (et pas d’amen
   assert.equal(S.energy, 40); assert.equal(S.money, 1000);
 });
 
-test('quête « Premiers pas » : déployer la tente depuis le sac, puis dormir, outils, cabane (20/11 : plus de feu)', () => {
-  const { g, S } = fresh({ x: 5.5, y: 7.2 });
+test('quête « Premiers pas » : déployer la tente depuis le sac, puis dormir, outils, cabane (20/11 : plus de feu)', async () => {
+  const { g, S } = fresh({ x: 21.5, y: 9.6 });   // 07/12 : devant la cabane (à droite du chemin nord-sud)
   assert.equal(questProgress(S, 'debut').cur, 0);
   assert.equal(deployTent(g), true); assert.ok(S.tent);
+  { const { HOUSE } = await import('../src/world/map.js'); assert.ok(Math.abs(S.tent.x - HOUSE.door.x) <= 6 && S.tent.y > HOUSE.y1, '07/12 : la tente se monte à côté de la cabane, là où elle est maintenant'); }
   assert.equal(questProgress(S, 'debut').cur, 1);
   S.minute = 1000; assert.equal(nightTip(g), false, 'pas avant 18h');
   S.minute = 1080; const said = []; g.bus.on('say', d => said.push(d));

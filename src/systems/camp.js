@@ -4,13 +4,13 @@ import { FETE } from '../data/npcs.js';
 // Campement du début : la tente se pose à côté de la cabane ; y dormir ne rend que 50 % de l'énergie
 // (le temps de rebâtir la maison et d'y construire un lit). On peut la replier pour la revendre plus tard.
 import { CFG } from '../config.js';
-import { inRect, isPath, isSolid, key } from '../world/map.js';
+import { inRect, isPath, isSolid, key, HOUSE } from '../world/map.js';
 import { add } from './inventory.js';
 import { useQuick } from './player.js';
 import { newDay, nightTransition } from './time.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
-export const TENT_ZONE = { x0: 0, y0: 9, x1: 11, y1: 13 };   // 05/12 : sous la cabane descendue   // « à côté de la maison »
+export const TENT_ZONE = { x0: HOUSE.x0 - 4, y0: HOUSE.y1 + 1, x1: HOUSE.x1 + 4, y1: HOUSE.y1 + 5 };   // 07/12 (l'utilisateur) : suit la cabane (elle a changé de place) : devant elle et sur ses côtés   // « à côté de la maison »
 export const TENT_ENERGY = 1;   // 16/11 : dormir rend 100 % de l'énergie (demande de l'utilisateur)
 
 export function canPitch(S, x, y) {
