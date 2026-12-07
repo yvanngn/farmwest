@@ -1,3 +1,4 @@
+import { decor } from './decors.js';   // 07/12 : meubles dessinés
 import { COLLECTIONS } from '../data/relics.js';
 import { CASE_X } from '../systems/museum.js';
 // Intérieurs pré-rendus (maison, poulailler, porcherie, bergerie) à partir des plans de world/scenes.js.
@@ -36,6 +37,7 @@ const THEME = {
   barn: { floor: '#d4b870', seam: '#b0944c', wall: '#b8452f', wallD: '#93321f', trim: '#f0e6d0', beam: '#4a2c18' }
 };
 
+const NO_SPR = new Set(['bar', 'musee_int']);   // 07/12 : pièces dessinées à part
 export function buildInterior(name, S = {}) {
   const L = LAYOUTS[name], { W, H } = SCENES[name], th = THEME[name] || THEME[name.split('@')[0]] || THEME.house;   // 27/11 : chez un voisin (house@1…), le thème de la pièce d'origine (l'erreur « beam » cassait le dessin)
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
@@ -142,11 +144,18 @@ export function buildInterior(name, S = {}) {
       while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + a) + ',' + (y + b); if (left.has(k)) { left.delete(k); c0.push([x + a, y + b]); q.push([x + a, y + b]); } } }
       out.push(c0); } return out; };
   const groups = ch => name.startsWith('ranch_') || name === 'shop_gare' ? comps(ch) : [block(ch)];
+  // 07/12 : meubles dessinés par Gemini (assets/decors/meuble_*.webp), un par meuble ; le dessin du code reste en secours
+  const base = name.split('@')[0], ecole = base === 'ecole';
+  const SPR = { B: 'meuble_lit', m: 'meuble_petit_lit', T: ecole ? 'meuble_pupitre' : 'meuble_table', K: 'meuble_cuisine', R: 'meuble_tapis', P: 'meuble_plante', U: 'meuble_salle_eau', e: 'meuble_escalier', ...(ecole ? { C: 'meuble_tableau', q: 'meuble_bureau' } : {}) };
+  const spr = ch => !NO_SPR.has(base) && SPR[ch] && decor(SPR[ch]) ? SPR[ch] : null;
+  const drawSpr = (n, [x, y, w, h]) => { const im = decor(n), dh = w * im.naturalHeight / im.naturalWidth; g.imageSmoothingEnabled = true; g.drawImage(im, x, y + h - dh, w, dh); };
   for (const ch of Object.keys(draw)) {
     if (seen.has(ch)) continue; seen.add(ch);
-    for (const pts of groups(ch)) {
+    const sp = spr(ch);
+    for (const pts of (sp ? (ecole && ch === 'T' ? block(ch).map(p => [p]) : comps(ch)) : groups(ch))) {
     if (!pts.length) continue;
     const bb = bbox(pts);
+    if (sp) { g.fillStyle = 'rgba(30,15,5,.22)'; if (ch !== 'R') g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3); drawSpr(sp, bb); continue; }
     if (!'XRD'.includes(ch)) { g.fillStyle = 'rgba(30,15,5,.22)'; g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3); }   // 7f : ombre des meubles au sol
     draw[ch](bb);
     }
