@@ -147,7 +147,8 @@ export function buildInterior(name, S = {}) {
   // 07/12 : meubles dessinés par Gemini (assets/decors/meuble_*.webp), un par meuble ; le dessin du code reste en secours
   const base = name.split('@')[0], ecole = base === 'ecole';
   const SPR = { B: 'meuble_lit', m: 'meuble_petit_lit', T: ecole ? 'meuble_pupitre' : 'meuble_table', K: 'meuble_cuisine', R: 'meuble_tapis', P: 'meuble_plante', U: 'meuble_salle_eau', e: 'meuble_escalier', ...(ecole ? { C: 'meuble_tableau', q: 'meuble_bureau' } : {}),
-    ...(S.workbench ? { E: 'meuble_etabli' } : {}), ...(S.resto && S.resto.oven ? { O: 'meuble_four' } : {}),   // 07/12 : établi et four réparés (cassés : dessin du code)
+    E: S.workbench ? 'meuble_etabli' : 'meuble_etabli_casse', O: S.resto && S.resto.oven ? 'meuble_four' : 'meuble_four_casse',   // 07/12 : établi et four, cassés puis réparés
+    A: 'meuble_canape', X: 'meuble_cartons', ...(base === 'pigsty' ? { G: 'meuble_bauge' } : {}),
     Z: 'meuble_tonneaux', L: 'meuble_rayonnages', M: 'meuble_vitrine', u: 'meuble_chaises', c: 'meuble_table_examen', j: 'meuble_banc_prison', Y: 'meuble_paille', H: base === 'pigsty' ? 'meuble_auge' : 'meuble_mangeoire', N: 'meuble_nid' };   // 07/12 : dans la porcherie, H est l'auge des cochons (G y est la bauge de boue)
   const spr = ch => !NO_SPR.has(base) && SPR[ch] && decor(SPR[ch]) ? SPR[ch] : null;
   const drawSpr = (n, [x, y, w, h]) => { const im = decor(n), k = Math.min(w / im.naturalWidth, (h + T * .5) / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k; g.imageSmoothingEnabled = true; g.drawImage(im, x + (w - dw) / 2, y + h - dh, dw, dh); };   // 07/12 : garde ses proportions, ne dépasse pas d'une demi-case vers le haut
@@ -157,7 +158,7 @@ export function buildInterior(name, S = {}) {
     for (const pts of (sp ? (ecole && ch === 'T' ? block(ch).map(p => [p]) : comps(ch)) : groups(ch))) {
     if (!pts.length) continue;
     const bb = bbox(pts);
-    if (sp) { g.fillStyle = 'rgba(30,15,5,.22)'; if (ch !== 'R') g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3); drawSpr(sp, bb); continue; }
+    if (sp) { g.fillStyle = 'rgba(30,15,5,.22)'; if (ch !== 'R' && ch !== 'G') g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3); drawSpr(sp, bb); continue; }
     if (!'XRD'.includes(ch)) { g.fillStyle = 'rgba(30,15,5,.22)'; g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3); }   // 7f : ombre des meubles au sol
     draw[ch](bb);
     }

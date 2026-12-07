@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.92** — 2026-12-07 03:04 — derniers meubles (canapé, cartons, bauge, établi et four cassés)
 - **0.6.91** — 2026-12-07 02:54 — meubles : taille ajustée, auge des cochons
 - **0.6.90** — 2026-12-07 02:48 — meubles dessinés (bâtiments et animaux)
 - **0.6.89** — 2026-12-07 02:04 — meubles dessinés (maisons et école)
