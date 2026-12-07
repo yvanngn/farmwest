@@ -548,10 +548,14 @@ function viaDecor(orig, name, w) {
   return (season, v) => {
     const base = orig(season, v); if (!decor(name)) return base;
     const k = name + season + ':' + v; let c = TREE_SUB.get(k); if (c) return c;
-    c = canvas(base.width, base.height); const g = c.getContext('2d');
-    drawDecor(g, name, base.width / 2, base.height - 1, w); TREE_SUB.set(k, c); return c;
+    // 07/12 (soir, l'utilisateur : « les arbres ont leur haut coupé ») : la toile s'agrandit vers le haut et sur les côtés si
+    // l'image est plus grande que l'ancien arbre ; ox / oy disent de combien (dessiner avec blitTree).
+    const im = decor(name), dh = Math.ceil(w * im.naturalHeight / im.naturalWidth) + 1, ox = Math.max(0, Math.ceil((w + 2 - base.width) / 2)), oy = Math.max(0, dh - base.height);
+    c = canvas(base.width + 2 * ox, base.height + oy); c.ox = ox; c.oy = oy; const g = c.getContext('2d');
+    drawDecor(g, name, c.width / 2, c.height - 1, w); TREE_SUB.set(k, c); return c;
   };
 }
+export const blitTree = (g, im, x, y) => { if (im) g.drawImage(im, x - (im.ox || 0), y - (im.oy || 0)); };   // x, y : coin de l'ancien arbre
 export const treeSprite = viaDecor(treeSprite0, 'arbre_fleurs', 34), pineSprite = viaDecor(pineSprite0, 'sapin', 26), birchSprite = viaDecor(birchSprite0, 'cypres', 14);
 // 03/12 : le chêne a enfin son image (une par saison) ; le cerisier en fleurs reste un arbre de décor
 const OAKS = [0, 1, 2, 3].map(s => viaDecor(treeSprite0, 'chene_' + s, 34));

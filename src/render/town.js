@@ -10,7 +10,7 @@ const inPlaza = (x, y) => x >= TOWN_PLAZA[0] && x <= TOWN_PLAZA[2] && y >= TOWN_
 import { rng } from '../world/map.js';
 import { shade, disc } from './pixel.js';
 import { GRASS, drawLunaHouse, drawFranckHouse, drawMystHouse } from './ground.js';
-import { treeSprite } from './sprites.js';
+import { treeSprite, blitTree } from './sprites.js';
 import { signBoard } from './pixfont.js';
 import { MAILBOX_IDS, WHALE, GROTTE } from '../world/scenes.js';
 const T = CFG.T;
@@ -243,7 +243,7 @@ export function buildTown(season, vet = false) {   // 25/11 : vet = cabinet vét
       r2(7, 7, 2, 25, '#2b2730'); r2(5, 30, 6, 2, '#2b2730'); r2(4, 1, 8, 7, '#2b2730'); r2(5, 2, 6, 5, '#ffd98a'); r2(3, 0, 10, 2, '#3a3540'); blit(g, lc, px, py - 17); }
   }
   canopy(g, W, H, (x, y) => (L[y] || '')[x] === 'T' && [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => (L[y + b] || '')[x + a] === 'T').length >= 2, season);   // lot 11b : canopée continue
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') { if (zoneTreeAt('town', x, y)) continue;   /* 25/11 : arbre coupable, dessiné en direct */ if ([[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => (L[y + b] || '')[x + a] === 'D')) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; } g.drawImage(treeSprite(season, (x + y) % 4), x * T - 9, y * T - 28); }   // 21/11 : rien qui déborde sur une sortie
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') { if (zoneTreeAt('town', x, y)) continue;   /* 25/11 : arbre coupable, dessiné en direct */ if ([[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => (L[y + b] || '')[x + a] === 'D')) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; } blitTree(g, treeSprite(season, (x + y) % 4), x * T - 9, y * T - 28); }   // 21/11 : rien qui déborde sur une sortie
   // (villa du Maire effacée le 17/11 : Manu vit dans son ranch)
   drawHedges(R, LAYOUTS.town);   // haies de bordure
   // lot 11f : décor dense (tonneaux, caisses, fleurs, cailloux)
@@ -356,7 +356,7 @@ export function buildQuartier(season, lony = false) {   // 06/12 : lony = maison
   for (const [x, yb] of [[3 * T, 10], [33 * T, 10], [20 * T, 19], [28 * T, 19]]) { const by = yb * T; R(x, by + 6, 22, 3, '#8a5a32'); R(x, by + 6, 22, 1, '#c99560'); R(x + 1, by + 9, 2, 3, '#5b3a22'); R(x + 19, by + 9, 2, 3, '#5b3a22'); } for (const x of []) { R(x, 10 * T + 6, 22, 3, '#8a5a32'); R(x, 10 * T + 6, 22, 1, '#c99560'); R(x + 1, 10 * T + 9, 2, 3, '#5b3a22'); R(x + 19, 10 * T + 9, 2, 3, '#5b3a22'); }
   drawHedges(R, L);
   canopy(g, W, H, (x, y) => (L[y] || '')[x] === 'T' && [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => (L[y + b] || '')[x + a] === 'T').length >= 2, season);   // lot 11b : canopée continue
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') { if (zoneTreeAt('quartier', x, y)) continue;   /* 25/11 : arbre coupable, dessiné en direct */ if ([[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => (L[y + b] || '')[x + a] === 'D')) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; } g.drawImage(treeSprite(season, (x + y) % 4), x * T - 9, y * T - 28); }   // 21/11 : rien qui déborde sur une sortie
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') { if (zoneTreeAt('quartier', x, y)) continue;   /* 25/11 : arbre coupable, dessiné en direct */ if ([[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => (L[y + b] || '')[x + a] === 'D')) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; } blitTree(g, treeSprite(season, (x + y) % 4), x * T - 9, y * T - 28); }   // 21/11 : rien qui déborde sur une sortie
   return c;
 }
 
@@ -489,7 +489,7 @@ export function buildParc(season) {
   for (let k = 0; k < W * T; k += 12) { R(k, 8 * T + 2 + Math.round(Math.sin(k / 30) * 3), 2, 2, ['#f2c832', '#e8402a', '#3a8ae0', '#4ab04a'][(k / 12 | 0) % 4]); }   // guirlande
   signBoard(R, 17 * T, 21 * T, 'FÊTE FORAINE');
   canopy(g, W, H, (x, y) => (L[y] || '')[x] === 'T' && [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => (L[y + b] || '')[x + a] === 'T').length >= 2, season);   // lot 11b : canopée continue
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') { if ([[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => (L[y + b] || '')[x + a] === 'D')) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; } g.drawImage(treeSprite(season, (x + y) % 4), x * T - 9, y * T - 28); }   // 21/11 : rien qui déborde sur une sortie
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') { if ([[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => (L[y + b] || '')[x + a] === 'D')) { drawDecor(g, 'broussaille', x * T + 8, y * T + 15, 13); continue; } blitTree(g, treeSprite(season, (x + y) % 4), x * T - 9, y * T - 28); }   // 21/11 : rien qui déborde sur une sortie
   return c;
 }
 

@@ -7,7 +7,7 @@ import { LAYOUTS } from '../world/scenes.js';
 import { rng } from '../world/map.js';
 import { shade, disc } from './pixel.js';
 import { GRASS } from './ground.js';
-import { drawJelly, treeSprite, pineSprite } from './sprites.js';
+import { drawJelly, treeSprite, pineSprite, blitTree } from './sprites.js';
 const T = CFG.T;
 
 // Caverne sombre : sol de pierre, parois rocheuses avec arêtes éclairées, piliers, cristaux,
@@ -70,7 +70,7 @@ export function buildWild(season, name = 'wild') {
   canopy(g, W, H, (x, y) => (L[y] || '')[x] === 'T' && (name !== 'foret' || x === 0 || y === 0 || x === W - 1 || y === H - 1), season);   // lot 11b : canopée continue sur la bordure
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T' && !(name === 'foret' && x > 0 && y > 0 && x < W - 1 && y < H - 1)) {   // forêt : arbres intérieurs dessinés à part (on peut les couper)
     const v = (x * 7 + y * 3) % 4, im = (x + y) % 3 === 0 || (name === 'foret' && (x * y) % 5 === 1) ? pineSprite(season, v) : treeSprite(season, v);
-    g.drawImage(im, x * T - 9, y * T - 26);
+    blitTree(g, im, x * T - 9, y * T - 26);
   }
   return c;
 }

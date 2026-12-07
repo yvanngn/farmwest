@@ -35,7 +35,8 @@ export const isGate = (x, y) => x === 16 && y === CFG.H - 1; // portail vers le 
 export const isFence = () => false;   // 27/11 (lot 7) : plus de clôture d'enclos imposée
 export const isPond = (x, y) => ((x - 11.5) ** 2) / 20.25 + ((y - 37) ** 2) / 9 < 1;   // 27/11 (lot 7) : descendu (ferme agrandie, chemin est-ouest au milieu)   // 22/11 : l'étang ne mord plus sur le chemin nord-sud (colonne 16)
 const W1 = CFG.W - 1, H1 = CFG.H - 1, MID = Math.floor(CFG.H / 2);   // 27/11 (lot 7) : tout se règle sur la taille de la ferme
-const isPath1 = (x, y) => (y === FARM_ROW && x >= 2 && x <= 42) || (y === 33 && x >= 5 && x <= 15) || (x === 42 && y >= 4 && y < FARM_ROW) || (x === 16 && y >= 0 && y <= H1)
+// 07/12 (soir, l'utilisateur) : le chemin est-ouest du nord part du chemin nord-sud (x 16) : plus de bout de chemin vers le mur ouest
+const isPath1 = (x, y) => (y === FARM_ROW && x >= 16 && x <= 42) || (y === 33 && x >= 5 && x <= 15) || (x === 42 && y >= 4 && y < FARM_ROW) || (x === 16 && y >= 0 && y <= H1)
   || (y >= H1 - 2 && x >= 15 && x <= 17) || (y === MID && x >= 1 && x <= W1 - 1) || (x >= W1 - 2 && y >= MID - 1 && y <= MID + 1) || (x <= 2 && y >= MID - 1 && y <= MID + 1);   // 20/11 : sorties est (forêt) et ouest (ferme de l'Ouest) au milieu
 // 21/11 (lot 31) : chemins de la ferme élargis d'une case de chaque côté (on voit mieux les passages)
 export const isPath = (x, y) => isPath1(x, y) || isPath1(x - 1, y) || isPath1(x + 1, y) || isPath1(x, y - 1) || isPath1(x, y + 1);

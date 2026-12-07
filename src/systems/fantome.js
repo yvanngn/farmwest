@@ -45,10 +45,12 @@ export function fantomeAct(g, tx, ty) {
   const S = g.S, q = fantomeQ(S);
   if (S.scene === 'sentier' && SENTIER_PANNEAU.some(p => p.x === tx && p.y === ty)) { g.bus.emit('toast', L.panneau); return 'panneau'; }
   const p = fantomeIci(S); if (p && Math.abs(p.x - tx) <= 1 && Math.abs(p.y - ty) <= 1) return parlerFantome(g);
+  { const i = S.scene === 'cimetiere' ? TOMBES.findIndex(t => t.x === tx && t.y === ty) : -1; if (i >= 0) { g.bus.emit('toast', epitaphe(i)); return 'tombe'; } }   // 07/12 (soir, l'utilisateur) : une épitaphe par tombe
   if (S.scene === 'plage' && dansAbri(tx, ty) && !q.abriCasse) return frapperAbri(g);
   if (S.scene === 'quartier' && q.veutRester && !q.mausolee && tx >= MAUSOLEE.x && tx < MAUSOLEE.x + MAUSOLEE.w && ty >= MAUSOLEE.y && ty < MAUSOLEE.y + MAUSOLEE.h) return batirMausolee(g);
   return null;
 }
+export const epitaphe = i => { const E = MSG.fantome.epitaphes; return E[i % E.length]; };
 export const dansAbri = (x, y) => x >= ABRI.x && x < ABRI.x + ABRI.w && y >= ABRI.y && y < ABRI.y + ABRI.h;
 // 04/12 : Rouky rebâtit son abri 3 jours après (on l'a payé pour ça), au même endroit
 const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
@@ -112,7 +114,7 @@ function batirMausolee(g) {
 export function decorsFantome(S, LAYOUT) {
   const q = fantomeQ(S), out = [];
   if (S.scene === 'sentier') for (const p of SENTIER_PANNEAU) out.push({ x: p.x, y: p.y, e: '🪧' });
-  if (S.scene === 'cimetiere') for (const t of TOMBES) out.push({ x: t.x, y: t.y, e: '🪦', moyen: true });
+  if (S.scene === 'cimetiere') for (const t of TOMBES) out.push({ x: t.x, y: t.y, e: '🪦', tombe: t.k });   // 07/12 (soir) : dessinées en pixel (l'émoji clignotait)
   const f = fantomeIci(S); if (f) out.push({ x: f.x, y: f.y, e: '👻', grand: true, flotte: true });
   if (S.scene === 'plage' && abriDebout(S)) out.push({ x: ABRI.x, y: ABRI.y + 1, e: '🛖', grand: true });
   if (S.scene === 'quartier' && q.veutRester) out.push({ x: MAUSOLEE.x + 1, y: MAUSOLEE.y + 1, e: q.mausolee ? '🏛️' : '🚧', grand: true });

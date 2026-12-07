@@ -595,11 +595,11 @@ LAYOUTS.sentier = [
   'TssssssTssg...ggssssTssT',
   'TsTssssssgg...gggssssssT',
   'TssssTsssgg...gggsTsssTT',
-  'TssTssssssg...ggssssssss',
+  'TssTssssssP...ggssssssss',
   'Tssssssssgg...........gs',
   'TsssssTssgg............D',
   'TssTssssssg............D',
-  'TsssssssssgP..........gD',
+  'Tsssssssssg...........gD',
   'TssssTsssgg...gggssTsssT',
   'TsssssssssgTg..ggsssssTT',
   'TsTssssssgg...ggssTssssT',
@@ -626,8 +626,9 @@ LAYOUTS.clairiere = (() => {
   for (const y of [8, 9, 10]) { m[y][0] = 'D'; m[y][W - 1] = 'D'; }
   return m.map(r => r.join(''));
 })();
-export const SENTIER_PANNEAU = [{ x: 11, y: 9 }];   // 05/12 : un seul panneau
-export const TOMBES = [3, 5, 13, 15].flatMap(y => Array.from({ length: 8 }, (_, i) => ({ x: 3 + i * 3, y })));   // 04/12 : tombes (obstacles et dessin : fantome.js)
+export const SENTIER_PANNEAU = [{ x: 10, y: 5 }];   // 07/12 (soir, l'utilisateur : caché par l'arbre) : plus haut, au-dessus de l'embranchement   // 05/12 : un seul panneau
+// 07/12 (soir, l'utilisateur) : moins de tombes (20 au lieu de 32), en pierre ou en bois, chacune avec son épitaphe (fantome.js)
+export const TOMBES = [3, 5, 13, 15].flatMap((y, r) => Array.from({ length: 5 }, (_, i) => ({ x: 4 + i * 5 + (r % 2) * 2, y, k: (i + r) % 3 === 1 ? 'bois' : 'pierre' })));   // 04/12 : tombes (obstacles et dessin : fantome.js)
 export const GHOST_CIM = { x: 20, y: 9 };      // où erre le fantôme, au milieu du cimetière
 // ---------- Farmwest, lot 2 : nouvelles zones (d'après docs/carte-region-farmwest.jpg) ----------
 // s terre ocre, g herbe, . chemin, D sortie, T arbre, F fontaine, P panneau, f clôture, H maison du ranch, B grange du ranch,

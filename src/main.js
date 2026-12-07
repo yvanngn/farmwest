@@ -595,7 +595,7 @@ function frame(now) {
       if (g.dropAsked && g.dropAsked !== here) g.dropAsked = null; }
     rainBoost(g, dt);
     lerpOthers(g.others, dt);
-    for (const id in g.npcs) { const n = g.npcs[id]; placeSmooth(n, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4, () => placeNPC(n, g.S, OUT_FROM, OUT_TO)); /* 03/12 (lot 3) : pas de téléportation */ if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
+    for (const id in g.npcs) { const n = g.npcs[id]; placeSmooth(n, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4, () => placeNPC(n, g.S, OUT_FROM, OUT_TO), () => { const m = g.S.minute; g.S.minute = m + 1; try { placeNPC(n, g.S, OUT_FROM, OUT_TO); } finally { g.S.minute = m; } }); /* 03/12 (lot 3) : pas de téléportation ; 07/12 : glisse entre deux minutes */ if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
     igorPlace(g, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4);   // 03/12 : Igor à côté du héros pendant sa visite
     { const atFete = fetePlace(g); atFete || manuAtRanch(g); franckAtSaloon(g); atFete || jadeChase(g); }   // 24/11 : Jade court après Bynou   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
     mp && mp.tick(now);

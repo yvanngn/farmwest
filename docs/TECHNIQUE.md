@@ -123,7 +123,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | equip.js | 19/11 (demande de l'utilisateur) : équipement (menu → 🎽 Équipement). Emplacements : tête, corps, pieds, accessoire. | 8 | economy, equip, forge |
 | etal.js | 20/11 (demande de l'utilisateur) : quête « Le premier étal ». Logique pure. | 14 | counters, quetes2011 |
 | examine.js | Commentaire du héros sur un élément du décor qu'on ne peut pas prendre. | 1 | ergonomie, examine |
-| fantome.js | 04/12 (demande de l'utilisateur) : la quête du fantôme, refaite. Au nord de la ferme, le sentier (panneau : ↑ la carrière, | 22 | ghost |
+| fantome.js | 04/12 (demande de l'utilisateur) : la quête du fantôme, refaite. Au nord de la ferme, le sentier (panneau : ↑ la carrière, | 23 | ghost |
 | farming.js | Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter. | 11 | agriculture, audio, champ, ergonomie … |
 | farms.js | 19/11 (demande de l'utilisateur) : les 4 fermes et leurs sorties. Disposition (voir FARM_LINKS dans world/map.js) : | 5 | acces, farms |
 | farmview.js | 25/11 (demande de l'utilisateur) : en multijoueur, on voit EXACTEMENT la ferme d'un autre joueur quand on la visite : | 19 | farmview, home, multi-maison |
@@ -222,7 +222,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | jobs.js | Métiers : tout le monde peut les pratiquer et monter en niveau (10 niveaux). 💡 seuils et gains proposés par Claude. | 3 | debut, pots |
 | look.js | Farmwest 7e bis : vêtements western (vides = aucun) | 13 | perso |
 | mairietexts.js | 02/12 (patch 0.5.0) : textes de la mairie (registre, permis, salle des fêtes, grands projets). Variables entre accolades. | 1 | — |
-| messages.js | 04/12 (demande de l'utilisateur) : messages à l'écran (bulles d'info, bulles du héros) sortis du code, un groupe par système. | 1 | textes-registre |
+| messages.js | 04/12 (demande de l'utilisateur) : messages à l'écran (bulles d'info, bulles du héros) sortis du code, un groupe par système. | 1 | ghost, textes-registre |
 | nature.js | Nature : fleurs à cueillir, cailloux et filons à piocher, partout sauf en ville. | 7 | carriere, debut, dedale, escalier … |
 | netclock.js | 03/12 (patch 0.6.0, lot 2) : textes de l'heure partagée (registre, groupe AUTRES). | 1 | netclock |
 | npcs.js | Habitants. story = répliques qui dévoilent leur vie, une nouvelle par jour au plus, | 36 | cachette, carriere, clinic, coopjob … |
@@ -281,7 +281,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | quarry.js | 19/11 : décors de la carrière (gravier gris-beige, parois en terrasses) et de la carrière profonde (canyon de grès rouge, | 3 | — |
 | regionmap.js | Lot 10 : carte de la région refaite comme docs/carte-region-farmwest.jpg, pré-rendue en grand (88 × 48 cases de 16 px, | 8 | regionmap |
 | renderer.js | 03/12 : image des objets lâchés au sol (et leur contour sombre, préparé une fois) | 1 | counters, netdrops, perso, robustesse |
-| sprites.js | Sprites pixel art procéduraux, ombrés et contourés, mis en cache. | 31 | debut, perso, sheets |
+| sprites.js | Sprites pixel art procéduraux, ombrés et contourés, mis en cache. | 32 | debut, perso, sheets |
 | tenue.js | 04/12 (demande de l'utilisateur) : personnages personnalisables (« tenues »). Un MANNEQUIN (planche Gemini où chaque partie | 20 | sheets, tenue |
 | terrain.js | Farmwest (lot 7a) : palette Far West et peintres de sol partagés par toutes les zones (pré-rendu, une fois par saison). | 23 | terrain |
 | town.js | Centre du village pré-rendu : place pavée, halle du marché, panneau d'affichage, | 6 | — |

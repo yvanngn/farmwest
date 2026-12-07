@@ -110,8 +110,16 @@ export function walkBetween(from, to, u) {
 // 03/12 (patch 0.6.0, lot 3, demande de l'utilisateur) : plus de téléportation. Si un habitant changerait d'endroit d'un coup
 // (fin d'une scène, fin de l'étal, changement de routine sans trajet), il y va à pied, vite (GLIDE_MIN minutes de jeu).
 export const GLIDE_MIN = 8;   // 💡 ≈ 6 s
-export function placeSmooth(n, t, place) {
+// 07/12 (soir, l'utilisateur : « ils avancent en saccade ») : la place ne change qu'une fois par minute de jeu ; en marche, on
+// glisse entre la place de cette minute et celle de la suivante (placeNext), selon la fraction de minute écoulée.
+export function placeSmooth(n, t, place, placeNext) {
   const prev = n._last; n._virt = null; place();
+  { const f = t - Math.floor(t);
+    if (placeNext && n.walking && !n.glide && f > 0) {
+      const A = { scene: n.scene, x: n.x, y: n.y }, keep = { ...n }; placeNext();
+      const B = { scene: n.scene, x: n.x, y: n.y, walking: n.walking }; Object.assign(n, keep);
+      if (B.walking && B.scene === A.scene && Math.hypot(B.x - A.x, B.y - A.y) < 3) { n.x = A.x + (B.x - A.x) * f; n.y = A.y + (B.y - A.y) * f; }
+    } }
   const cur = { scene: n.scene, x: n.x, y: n.y };
   if (prev && !n.glide && !n.walking && prev.scene !== 'none' && t - prev.t >= 0 && t - prev.t < 5 &&
       (prev.scene !== cur.scene || Math.hypot(prev.x - cur.x, prev.y - cur.y) > 2)) n.glide = { from: { scene: prev.scene, x: prev.x, y: prev.y }, t0: t };

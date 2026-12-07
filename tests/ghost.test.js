@@ -31,3 +31,16 @@ test('04/12 : quête du fantôme : le voir, Ghostbuster d’Igor (niveau 6), lui
   assert.equal(F.fantomeAct(g, F.MAUSOLEE.x, F.MAUSOLEE.y), 'mausoleeBati'); assert.ok(F.fantomeIci(S), 'il vit devant son mausolée');
   assert.equal(questProgress(S, 'ghost').cur, 7);
 });
+
+// 07/12 (soir, l'utilisateur) : 20 tombes en pierre ou en bois, une épitaphe chacune ; panneau du sentier plus haut
+test('cimetière : tombes en pierre et en bois, une épitaphe par tombe ; panneau du sentier au-dessus de l’embranchement', async () => {
+  const F = await import('../src/systems/fantome.js');
+  const { TOMBES, SENTIER_PANNEAU, LAYOUTS } = await import('../src/world/scenes.js');
+  const { MSG } = await import('../src/data/messages.js');
+  assert.equal(TOMBES.length, 20); assert.ok(TOMBES.some(t => t.k === 'bois') && TOMBES.some(t => t.k === 'pierre'));
+  assert.equal(MSG.fantome.epitaphes.length, TOMBES.length, 'une épitaphe différente par tombe');
+  for (const t of TOMBES) assert.equal(LAYOUTS.cimetiere[t.y][t.x], 'g', 'tombe sur l’herbe, pas sur l’allée');
+  const toasts = []; const g = { S: { scene: 'cimetiere', minute: 600, quests: {}, inv: {} }, bus: { emit: (e, x) => e === 'toast' && toasts.push(x) } };
+  assert.equal(F.fantomeAct(g, TOMBES[3].x, TOMBES[3].y), 'tombe'); assert.equal(toasts[0], MSG.fantome.epitaphes[3]);
+  const P = SENTIER_PANNEAU[0]; assert.equal(LAYOUTS.sentier[P.y][P.x], 'P'); assert.ok(P.y < 6, 'au-dessus de l’embranchement (rangées 6 à 9)');
+});

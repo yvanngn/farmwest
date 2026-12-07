@@ -12,7 +12,7 @@ import { signBoard } from './pixfont.js';
 import { ENCLOS } from '../data/zoo.js';
 import { autotile, canopy, paintRiver, paintBridge, dress, roofFor, softPatches } from './terrain.js';
 import { GRASS } from './ground.js';
-import { treeSprite, oakSprite, pineSprite, cactusSprite, pebbleSprite } from './sprites.js';
+import { treeSprite, oakSprite, pineSprite, cactusSprite, pebbleSprite, blitTree } from './sprites.js';
 
 const T = CFG.T;
 // Panneaux du rond-point : position → texte (vers quelle zone mène la sortie la plus proche)
@@ -153,7 +153,7 @@ export function buildWest(name, season) {
     // 7d : côté désert (gare, rond-point, ranch), des cactus se mêlent aux arbres de bordure
     if (DESERT.includes(name) && (x * 5 + y * 3) % 4 === 0) { { const n = 'cactus_' + ((x * 5 + y * 11) % 8); if (drawDecor(g, n, x * T + 8, y * T + 15, CACTUS_W[n])) continue; } g.drawImage(cactusSprite(season, v), x * T - 3, y * T - 18); continue; }
     const k3 = (x * 3 + y * 5) % 3, im = k3 === 0 ? pineSprite(season, v) : k3 === 1 ? oakSprite(season, v) : treeSprite(season, v);   // 03/12 : sapin, chêne, cerisier
-    g.drawImage(im, x * T - 9, y * T - 26);
+    blitTree(g, im, x * T - 9, y * T - 26);
   }
   // 7. décor : chevaux dans l'enclos, abreuvoir, voiliers au port
   if (name === 'ranch') {

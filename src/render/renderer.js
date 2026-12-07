@@ -176,7 +176,7 @@ function drawRainbow(c, fx, fy, minute, R) {
   c.restore();
 }
 import { buildGround, drawWaterShimmer, LIGHTS, drawSoil } from './ground.js';
-import { heroToolSheet, drawHeroPick, drawChar, drawTree, drawRock, drawCrop, drawAnimal, drawSlime, drawSwing, treeSprite, pineSprite, KIND_SPRITE } from './sprites.js';
+import { heroToolSheet, drawHeroPick, drawChar, drawTree, blitTree, drawRock, drawCrop, drawAnimal, drawSlime, drawSwing, treeSprite, pineSprite, KIND_SPRITE } from './sprites.js';
 import { buildInterior } from './interiors.js';
 import { buildParc, buildBiome, buildQuartier, buildTown, TOWN_LIGHTS } from './town.js';
 import { buildWest } from './west.js';
@@ -762,7 +762,7 @@ let swing = null;
       }));
     }
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
-    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
+    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
     for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => { ctx.save(); ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(cos.split(' ').pop(), n.x * T, n.y * T + 4); ctx.restore(); } }); continue; }
       if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
         ctx.save(); ctx.beginPath(); ctx.rect(bx - 12, by - 30, 40, 12); ctx.clip();   // (le haut de la tête seulement) drawChar(ctx, bx, by, n.look, 0, 0, now); ctx.restore();
@@ -890,7 +890,7 @@ let swing = null;
           R3(7, -14, 3, 28, '#8a5a32'); for (let j = 0; j < 28; j += 4) R3(7, -14 + j, 3, 1, '#6a4426');
           for (const [dx, dy, w] of [[-8, -18, 10], [7, -18, 10], [-6, -22, 9], [5, -22, 9], [0, -24, 4]]) R3(5 + dx, dy, w, 3, '#3f8a34');
           R3(6, -16, 2, 2, '#6a4426'); R3(9, -15, 2, 2, '#6a4426'); return; }
-        const im = treeSprite(S.season, (tx + ty) % 4); if (im) ctx.drawImage(im, px - 9, py - 28); } }); }
+        const im = treeSprite(S.season, (tx + ty) % 4); blitTree(ctx, im, px - 9, py - 28); } }); }
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     { const M = MOUND_ZONES.includes(scene) && S.mounds && S.mounds[scene]; if (M && M.day === dayNumQ(S)) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
@@ -1107,6 +1107,20 @@ function drawFete(ctx, list, S, now) {
     } }); }
 }
 
+// 07/12 (soir, l'utilisateur : les tombes en émoji clignotaient) : tombe en pierre (stèle arrondie) ou en bois (croix), sur sa case.
+function drawTombe(ctx, x, y, k) {
+  const R = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
+  R(2, 13, 12, 3, 'rgba(30,20,10,.3)'); R(3, 12, 10, 2, '#6a4a2a'); R(4, 11, 8, 1, '#8a6a3a');   // ombre et terre retournée
+  if (k === 'bois') {
+    R(7, -2, 3, 14, '#3a2414'); R(3, 1, 11, 3, '#3a2414');   // contour
+    R(8, -1, 1, 12, '#a8774a'); R(4, 2, 9, 1, '#a8774a'); R(9, -1, 1, 1, '#7a5232');
+    R(7, 6, 3, 1, '#7a5232'); return;
+  }
+  R(3, 1, 10, 11, '#3a3a40'); R(4, 0, 8, 1, '#3a3a40'); R(5, -1, 6, 1, '#3a3a40');   // contour
+  R(4, 1, 8, 10, '#9a9aa2'); R(5, 0, 6, 1, '#9a9aa2'); R(4, 1, 2, 10, '#b8b8c0'); R(10, 2, 2, 9, '#7a7a84');   // stèle, lumière à gauche
+  R(7, 3, 2, 6, '#5a5a64'); R(6, 4, 4, 1, '#5a5a64');   // croix gravée
+  R(4, 10, 3, 1, '#5a8a3a'); R(10, 10, 2, 1, '#5a8a3a');   // touffes d'herbe au pied
+}
 // 07/12 (soir, l'utilisateur) : ❓ qui flotte au-dessus d'un habitant qui veut nous parler (Hailey à l'étal).
 function drawAskIcon(ctx, cx, top, now) {
   const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 6), y = Math.round(top + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.100** — 2026-12-07 18:00 — Cimetière (tombes en pierre et en bois, épitaphes), arbres entiers, panneau du sentier, chemin nord raccourci, marche fluide
 - **0.6.99** — 2026-12-07 17:39 — Accueil de Hailey à l'étal, dépôt au sud de la ferme, images gardées hors ligne, nom du héros
 - **0.6.98** — 2026-12-07 13:53 — Tests mis à jour : grange à l'est, Ed le week-end, trajets
 - **0.6.97** — 2026-12-07 13:18 — Routines : Ed, pluie, fêtes, trajets à pied
