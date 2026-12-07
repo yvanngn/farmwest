@@ -856,7 +856,7 @@ export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A
 export const SCENES = {
   farm: { W: CFG.W, H: CFG.H, doors: [
     { x: 21, y: 8, to: 'house', spawn: { x: 5.5, y: 7.4 } },   // 07/12 : cabane à droite   // 05/12 : cabane plus au sud   // 27/11 (lot 7) : les portes des bâtiments placés par le joueur sont gérées dans actions.js (farmBuildingDoor)
-    { x: 4, y: 8, to: 'grange', spawn: { x: 5.5, y: 5.2 } },   // 07/12 : grange à gauche
+    { x: 32, y: 8, to: 'grange', spawn: { x: 5.5, y: 5.2 } },   // 07/12 (soir) : grange à l'est de la cabane (GRANGE.door)
     { x: 16, y: 0, to: 'edge:N' }, { x: 15, y: 0, to: 'edge:N' }, { x: 17, y: 0, to: 'edge:N' },   // 19/11 : au nord (carrière pour la ferme principale)
     ...[15, 16, 17].map(x => ({ x, y: CFG.H - 1, to: 'edge:S' })),   // 27/11 (lot 7) : bords selon la taille de la ferme   // Farmwest : au sud des fermes, le rond-point
     ...[-1, 0, 1].map(k => ({ x: 0, y: Math.floor(CFG.H / 2) + k, to: 'edge:W' })),   // 19/11 : sorties selon l'emplacement de la ferme (FARM_LINKS)
@@ -902,7 +902,7 @@ export const SCENES = {
   parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
   foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'clairiere', spawn: { x: 27.5, y: 9.6 } }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },   // 04/12 : à l'ouest, la grande clairière (avant : la ferme)
   wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]) },   // 27/11 (lot 10) : salles tirées au hasard
-  grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 4.5, y: 9.6 } }] },
+  grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 32.5, y: 9.6 } }] },   // 07/12 (soir) : devant la grange, à l'est de la cabane
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },

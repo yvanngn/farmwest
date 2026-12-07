@@ -4,12 +4,12 @@ import { CFG } from '../config.js';
 
 // 05/12 (l'utilisateur) : cabane (7 × 5) et grange (6 × 5) plus grandes et descendues de 3 cases ; tout le reste en découle.
 export const HOUSE = { x0: 18, y0: 4, x1: 24, y1: 8, door: { x: 21, y: 8 } };   // 07/12 (l'utilisateur) : cabane et grange échangées : la cabane à droite du chemin nord-sud
-export const GRANGE = { x0: 1, y0: 4, x1: 6, y1: 8, door: { x: 4, y: 8 } };   // 07/12 : la grange à gauche (place de l'ancienne cabane)   // 06/12 (l'utilisateur) : grange plus à droite, de l'autre côté du chemin nord-sud (écart avec la cabane)
+export const GRANGE = { x0: 29, y0: 4, x1: 34, y1: 8, door: { x: 32, y: 8 } };   // 07/12 (soir, l'utilisateur) : à l'est de la cabane, pas tout collé en haut à gauche   // 07/12 : la grange à gauche (place de l'ancienne cabane)   // 06/12 (l'utilisateur) : grange plus à droite, de l'autre côté du chemin nord-sud (écart avec la cabane)
 export const FARM_ROW = 10;   // le chemin est-ouest devant les bâtiments (avant : 5)
 export const SPAWN = { x: 4.5, y: 9.8 };
 export const inRect = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
 export const isHouse = (x, y) => inRect(x, y, HOUSE.x0, HOUSE.y0, HOUSE.x1, HOUSE.y1);
-export const MAILBOX_AT = { x: 11, y: 8 };   // 06/12 : à l'écart de la cabane (sa fenêtre de réparation ne s'ouvre plus devant la boîte)
+export const MAILBOX_AT = { x: 27, y: 8 };   // 07/12 (soir) : entre la cabane et la grange   // 06/12 : à l'écart de la cabane (sa fenêtre de réparation ne s'ouvre plus devant la boîte)
 export const isBin = () => false;   // 19/11 : plus de bac de vente (l'étal du centre-ville le remplace)
 export const isPlot = () => false;   // 27/11 (lot 7) : plus de champ imposé : on trace ses carrés au doigt (mode labour)
 export const PEN_BOUNDS = { x0: 19.5, y0: 11.5, w: 13, h: 4 };
@@ -154,7 +154,7 @@ export function genObjects(seed = 12345) {
 // 20/11 (demande de l'utilisateur) : la hache doit toujours être accessible depuis l'entrée sud de la ferme : on retire les
 // arbres sur le chemin le moins boisé (le joueur n'a pas encore de hache pour les couper).
 export const AXE_GOALS = [[8, 31], [7, 32], [6, 31], [7, 30]];   // cases d'où l'on prend la hache (en 7,31)
-export const PICK_GOALS = [[8, 6], [8, 7], [8, 5]];   // 05/12 : la pioche est entre la cabane et la grange (8, 5)
+export const PICK_GOALS = [[36, 6], [36, 7], [36, 5]];   // 07/12 (soir) : pioche contre le mur est de la grange (35, 6)   // 05/12 : la pioche est entre la cabane et la grange (8, 5)
 const ACCESS_GOALS = [AXE_GOALS, PICK_GOALS];
 export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
   const S0 = { scene: 'farm', objs: {}, built: {} }, W = CFG.W, H = CFG.H, cost = new Map(), prev = new Map(), K = (x, y) => x + ',' + y;
@@ -178,7 +178,7 @@ export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
 export function tidyFarm(S) {
   const o = S.objs; if (!o) return 0; let n = 0;
   for (const k of Object.keys(o)) { const [x, y] = k.split(',').map(Number); if (o[k].t === 'bigtree') continue;
-    if (isHouse(x, y) || isGrange(x, y) || isPath(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y) || (x === 18 && y === 6)) { delete o[k]; n++; } }
+    if (isHouse(x, y) || isGrange(x, y) || isPath(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y) || (x === GRANGE.x1 + 1 && y === 6)) { delete o[k]; n++; } }   // la place de la pioche
   n += moveBuildingsOffGrange(S);   // 06/12 : grange déplacée à droite : un bâtiment posé à cet endroit est remis plus bas
   if ((S.scene || 'farm') === 'farm' && S.x != null && (isHouse(Math.floor(S.x), Math.floor(S.y)) || isGrange(Math.floor(S.x), Math.floor(S.y)))) { S.x = SPAWN.x; S.y = SPAWN.y; }   // le héros n'apparaît pas dans un mur
   return n;

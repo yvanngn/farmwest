@@ -22,7 +22,8 @@ export function lonyLa(S) {
   return !!q.niv9 && jourAbs(S) > q.niv9;
 }
 export const lonyMaison = S => lonyQ(S).etapes >= ETAPES;
-export const ecoleOuverte = S => (S.minute ?? 600) >= ECOLE_OUVRE && (S.minute ?? 600) < ECOLE_FERME;
+export const jourDEcole = S => (jourAbs(S) - 1) % 7 < 5;   // 07/12 : du lundi au vendredi (le week-end, Mme Lilly, Jade et Lony sont dehors)
+export const ecoleOuverte = S => jourDEcole(S) && (S.minute ?? 600) >= ECOLE_OUVRE && (S.minute ?? 600) < ECOLE_FERME;
 const dans = (x, y, r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + (r.h || 3);
 // Cases pleines : le buisson de la clairière, et la maison de Lony une fois bâtie.
 export function ecoleSolide(S, x, y) {

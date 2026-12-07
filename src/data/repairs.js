@@ -3,12 +3,12 @@ export const REPAIRS = {
   house: { n: 'La cabane', need: { wood: 40, stone: 15 }, x0: 18, y0: 4, x1: 24, y1: 8 },   // 07/12 : à droite ; 05/12 : cabane 7 × 5, plus au sud
   house2: { n: 'Agrandir la cabane', need: { wood: 80, stone: 30 }, x0: 18, y0: 4, x1: 24, y1: 7, after: 'house' },   // sans la rangée de la porte (on doit pouvoir entrer)   // 18/11 : quête secondaire, le double de la cabane ; 19/11 : coûts divisés par 2
   home: { n: 'Agrandir la maison', need: {}, x0: 18, y0: 4, x1: 24, y1: 7, after: 'house2' },   // 27/11 (lot 8) : la maison qui grandit (coût par niveau : systems/home.js)
-  grange: { n: 'La grange', need: { wood: 60, stone: 30 }, x0: 1, y0: 4, x1: 6, y1: 8 }   // 💡 quantités ; 04/12 (chantier 4, U1, accord de l'utilisateur) : 100 bois / 60 pierres → 60 / 30 (rafistolée au jour 13 en médiane : la pelle et le premier champ arrivaient trop tard)
+  grange: { n: 'La grange', need: { wood: 60, stone: 30 }, x0: 29, y0: 4, x1: 34, y1: 8 }   // 07/12 (soir) : à l'est de la cabane   // 💡 quantités ; 04/12 (chantier 4, U1, accord de l'utilisateur) : 100 bois / 60 pierres → 60 / 30 (rafistolée au jour 13 en médiane : la pelle et le premier champ arrivaient trop tard)
 };
 export const REPAIR_STEP = 5;   // 05/12 (l'utilisateur) : 5 par 5 (jamais plus que ce qu'on a ni que ce qui manque)   // 1 bois et 1 pierre par coup de marteau : c'est long au début (demande de l'utilisateur)
 // Outils posés dehors au début : la pioche contre la grange, la hache au pied du grand arbre de la ferme (Farmwest).
 export const FIELD_TOOLS = [
-  { tool: 'pick', x: 7, y: 6, n: 'la pioche', i: '⛏️' },   // 07/12 : contre le mur est de la grange (grange à gauche)
+  { tool: 'pick', x: 35, y: 6, n: 'la pioche', i: '⛏️' },   // 07/12 (soir) : contre le mur est de la grange, à l'est de la cabane
   { tool: 'axe', x: 7, y: 31, n: 'la hache', i: '🪓' }   // lot 8 : plantée dans le tronc du grand arbre (case d'action à droite du tronc)
 ];
 export const AXE_GROVE = [[4, 30], [9, 30], [5, 33], [9, 33], [3, 33], [10, 28]];

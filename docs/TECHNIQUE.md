@@ -80,9 +80,9 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | game.js | Contexte de jeu passé à tous les systèmes. | 1 | debut, helpers.js, jouable |
 | genre.js | 23/11 (règle de l'utilisateur) : les textes qui parlent du héros s'accordent tout seuls à son genre (look.body : 'h' ou 'f'). | 2 | genre |
 | hash.js | 27/11 (soir) : empreinte courte d'un texte (pour savoir s'il a été validé par l'utilisateur sans garder tout le texte). | 1 | — |
-| state.js | État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre. | 3 | camp, carriere, completion, cooking … |
+| state.js | État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre. | 3 | atelier-perso, camp, carriere, completion … |
 
-### Systèmes (logique pure, testable) — `src/systems/` (106 fichiers)
+### Systèmes (logique pure, testable) — `src/systems/` (107 fichiers)
 
 | Fichier | Rôle | Exports | Testé par |
 |---|---|---|---|
@@ -117,10 +117,11 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | daily.js | Quête journalière du panneau : une par jour, dès le 2e jour. Logique pure. | 3 | daily |
 | dedale.js | Lot 30b (demande de l'utilisateur, 20–21/11) : le dédale profond, premier sous-sol, sous le trou de l'énorme rocher. | 10 | dedale |
 | duel.js | 25/11 (demande de l'utilisateur) : duel entre deux joueurs, pour le fun, avec le combat simple de la caverne. | 10 | duel |
+| ecole.js | 06/12 (niveau 9, demande de l'utilisateur) : l'école du centre-ville et l'enfant mystérieux. | 17 | ecole |
 | economy.js | Argent : vente, boutique, fabrication. | 21 | audio, collection, coopjob, counters … |
 | entree.js | 30/11 (soir) : toucher une entrée (porte, façade d'un magasin, y compris la partie du dessin qui dépasse du plan) : on y va et on entre tout de suite, | 1 | batiments, entree |
 | equip.js | 19/11 (demande de l'utilisateur) : équipement (menu → 🎽 Équipement). Emplacements : tête, corps, pieds, accessoire. | 8 | economy, equip, forge |
-| etal.js | 20/11 (demande de l'utilisateur) : quête « Le premier étal ». Logique pure. | 13 | counters, quetes2011 |
+| etal.js | 20/11 (demande de l'utilisateur) : quête « Le premier étal ». Logique pure. | 14 | counters, quetes2011 |
 | examine.js | Commentaire du héros sur un élément du décor qu'on ne peut pas prendre. | 1 | ergonomie, examine |
 | fantome.js | 04/12 (demande de l'utilisateur) : la quête du fantôme, refaite. Au nord de la ferme, le sentier (panneau : ↑ la carrière, | 22 | ghost |
 | farming.js | Cultures façon Hay Day : temps réel, sans arrosage, glisser pour planter / récolter. | 11 | agriculture, audio, champ, ergonomie … |
@@ -150,7 +151,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | market.js | Panneau d'affichage du village : 6 emplacements de demandes, mieux payées que le bac. | 15 | wild, world-animals-market |
 | mounds.js | Lot 12 : petits tas de terre à creuser à la pelle. Une vingtaine par zone extérieure (sauf la gare et le centre-ville), | 9 | mounds, multi-maison, outils, zonetrees |
 | movement.js | Déplacement avec glissement le long des obstacles (axe par axe). | 7 | bodies, farms, farmview, jouable … |
-| museum.js | 25/11 (demande de l'utilisateur) — niveau 8 : le musée, à l'est du ranch. On rapporte les objets volés trouvés | 9 | museum |
+| museum.js | 25/11 (demande de l'utilisateur) — niveau 8 : le musée, à l'est du ranch. On rapporte les objets volés trouvés | 13 | museum |
 | nature.js | Nature : fleurs à cueillir, cailloux et filons à piocher (ferme, forêt, Caverne sombre ; jamais en ville), | 13 | carriere, debut, dedale, escalier … |
 | netclock.js | 03/12 (patch 0.6.0, lot 2, demande de l'utilisateur) : à plusieurs, l'heure vient du serveur (server/clock.js), la même pour | 5 | netclock |
 | netdrops.js | 27/11 (lot 5 du patch 0.3.0, [1], demande de l'utilisateur) : en partie à plusieurs, les objets par terre (bois, pierre, | 10 | netdrops |
@@ -179,7 +180,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | stair.js | 29/11 (demande de l'utilisateur) : l'escalier de la carrière du haut. Simplet propose de creuser, en ligne droite, 20 marches | 12 | escalier, igorvisit |
 | stand.js | 19/11 (demande de l'utilisateur) : l'étal du centre-ville, à côté de la fontaine, remplace le bac de vente (façon Hay Day). | 43 | quetes2011, sauvegarde-fuzz, stand |
 | stats.js | 27/11 (lot 3 du patch 0.3.0, [8], demande de l'utilisateur) : statistiques du joueur (menu → 📊 Statistiques). | 5 | stats, week1 |
-| succes.js | 04/12 (demande de l'utilisateur) : succès et trophées. Des objectifs à long terme (collections, records, amitiés…), | 5 | patch07b |
+| succes.js | 04/12 (demande de l'utilisateur) : succès et trophées. Des objectifs à long terme (collections, records, amitiés…), | 5 | museum, patch07b |
 | texts.js | 27/11 (soir, demande de l'utilisateur) : tous les textes du jeu modifiables depuis le jeu (mode god), enregistrés en base et | 20 | nuit27, pages, registre-commun, social … |
 | time.js | Temps qui passe, jours, saisons, sommeil. | 12 | clinic, combat-resources, fete, netclock … |
 | tooltuto.js | 03/12 (patch 0.6.0, lot 6, demande de l'utilisateur) : à chaque nouvel outil, un conseil explique comment s'en servir et le | 4 | tooltuto |
@@ -224,7 +225,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | messages.js | 04/12 (demande de l'utilisateur) : messages à l'écran (bulles d'info, bulles du héros) sortis du code, un groupe par système. | 1 | textes-registre |
 | nature.js | Nature : fleurs à cueillir, cailloux et filons à piocher, partout sauf en ville. | 7 | carriere, debut, dedale, escalier … |
 | netclock.js | 03/12 (patch 0.6.0, lot 2) : textes de l'heure partagée (registre, groupe AUTRES). | 1 | netclock |
-| npcs.js | Habitants. story = répliques qui dévoilent leur vie, une nouvelle par jour au plus, | 33 | cachette, carriere, clinic, coopjob … |
+| npcs.js | Habitants. story = répliques qui dévoilent leur vie, une nouvelle par jour au plus, | 36 | cachette, carriere, clinic, coopjob … |
 | outils.js | 03/12 (patch 0.6.0, lot 6, demande de l'utilisateur) : onglet Outils du sac et tuto de chaque outil (registre, groupe AUTRES). | 1 | — |
 | pages.js | 29/11 (demande de l'utilisateur) : les 100 pages égarées du livre de la cabane. On les trouve en creusant les petits tas de | 3 | pages |
 | patterns.js | soon: true = patron pas encore disponible (affiché « Bientôt »). Seul le chaudron est en vente pour l'instant. | 4 | level, saloon, zonetrees |
@@ -253,7 +254,7 @@ des fichiers, plus bas, est générée (`node tools/doc-technique.mjs`).
 | carriere_haut_layout.js | Plan de la carrière du haut : 75 × 56 tuiles de 16 px (1200 × 896 px, la taille exacte de l'image assets/carriere_haut.jpg). | 1 | — |
 | map.js | 05/12 (l'utilisateur) : cabane (7 × 5) et grange (6 × 5) plus grandes et descendues de 3 cases ; tout le reste en découle. | 54 | acces, camp, cheat, chests … |
 | quarrymouth.js | 19/11 : numéro du jour pour la carrière (les gros cailloux repoussent au bout de quelques jours). | 1 | — |
-| scenes.js | Scènes : la ferme (extérieur) et les intérieurs des bâtiments. | 82 | acces, batiments, bodies, carriere-plan … |
+| scenes.js | Scènes : la ferme (extérieur) et les intérieurs des bâtiments. | 85 | acces, batiments, bodies, carriere-plan … |
 | zonetrees.js | 25/11 (demande de l'utilisateur) : les arbres isolés du centre-ville et du ranch, et les palmiers de la plage, se coupent | 3 | zonetrees |
 
 ### Rendu (dessin) — `src/render/` (27 fichiers)

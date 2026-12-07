@@ -88,6 +88,15 @@ test('éclats de frappe (points détachés du corps) : fer, gardés dans leurs c
   assert.equal(z2[(10 * W + 8) * 4], z[(10 * W + 8) * 4], 'le corps ne change pas');
 });
 
+test('sauvegarde rechargée : le personnage de l’atelier et la personnalisation avancée sont gardés', async () => {
+  const { migrate } = await import('../src/core/state.js');
+  const P = { base: 'hv', c: { cheveux: '#3060c0' }, chapeau: 'cowboy' };
+  assert.deepEqual(migrate({ name: 'x', look: { body: 'h', model: 'v', perso: P } }).look.perso, P);
+  const a = migrate({ name: 'x', look: { body: 'h', avance: true, build: 'large' } }).look;
+  assert.ok(a.avance && a.build === 'large');
+  assert.equal(migrate({ name: 'x' }).look.perso, undefined, 'ancienne partie : rien d’ajouté');
+});
+
 test('coiffures : longue ajoute des mèches sous les cheveux ; « rasée » (retirée) revient à la coiffure d’origine', () => {
   const { W, H, z, d } = caseFactice(), S = { sw: W, sh: H, fw: W, fh: H };
   const n = R => { let k = 0; for (let i = 3; i < R.D.length; i += 4) if (R.D[i]) k++; return k; };

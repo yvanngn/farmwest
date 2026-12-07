@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.96** — 2026-12-07 10:45 — Grange à l'est de la cabane, personnage gardé, routines des habitants
 - **0.6.95** — 2026-12-07 09:42 — test du chantier du poulailler
 - **0.6.94** — 2026-12-07 09:39 — poulailler et porcherie à gauche, carte
 - **0.6.93** — 2026-12-07 09:35 — cabane et grange échangées, route de la grotte, étal, quartier

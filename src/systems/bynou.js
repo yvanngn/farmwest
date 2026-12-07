@@ -13,7 +13,8 @@ export const JADE_LAG = 1.1;                                   // Jade court un 
 export const SUGAR_GIFT = 1;                                   // 25/11 (l'utilisateur) : 1 sucre
 const dayIndex = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 
-export const chasing = S => !(S.bynou && S.bynou.caught === dayIndex(S)) && CHASE_HOURS.some(([a, b]) => S.minute >= a && S.minute < b);
+const enClasse = S => (dayIndex(S) - 1) % 7 < 5 && S.minute >= 600 && S.minute < 960;   // 07/12 : en semaine, Jade est à l'école de 10 h à 16 h
+export const chasing = S => !(S.bynou && S.bynou.caught === dayIndex(S)) && !enClasse(S) && CHASE_HOURS.some(([a, b]) => S.minute >= a && S.minute < b);
 const loopAt = a => ({ x: CHASE_LOOP.x + Math.cos(a) * CHASE_LOOP.rx, y: CHASE_LOOP.y + Math.sin(a) * CHASE_LOOP.ry });
 const angle = now => (now / CHASE_LOOP.lapMs) * Math.PI * 2;
 

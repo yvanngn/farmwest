@@ -12,6 +12,7 @@ test('l’école au centre-ville (10 h – 16 h), la maîtresse et Jade y sont ;
   assert.equal(NPCS.lilly.worker.scene, 'ecole'); assert.equal(NPCS.jade.worker.scene, 'ecole'); assert.equal(NPCS.lilly.home, 'lilly');
   const g = mk(); g.S.minute = 1000; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2, TOWN_B.Q.y + 2), 'closed', 'fermée après 16 h');
   g.S.minute = 700; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2, TOWN_B.Q.y + 2), null, 'ouverte : la porte normale');
+  g.S.day = 6; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2, TOWN_B.Q.y + 2), 'closed', '07/12 : fermée le week-end (la maîtresse et les élèves sont dehors)'); g.S.day = 1;
   g.S.scene = 'clairiere'; assert.ok(ecoleSolide(g.S, BUISSON.x, BUISSON.y), 'le buisson est un décor plein dès le début');
   assert.equal(ecoleAct(g, BUISSON.x, BUISSON.y + 1), 'buisson', 'on ne peut pas encore y entrer');
 });

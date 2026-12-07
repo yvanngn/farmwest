@@ -1,5 +1,5 @@
 // Lot 8 : début de partie (aucun outil, accueil du chef, grange-tunnels).
-const HOUSE_DOOR_X = 21, GRANGE_DOOR_X = 4;   // 07/12 : cabane à droite, grange à gauche
+const HOUSE_DOOR_X = 21, GRANGE_DOOR_X = 32;   // 07/12 (soir) : grange à l'est de la cabane
 import { test } from 'node:test';
 import * as SC from '../src/world/scenes.js';   // 01/12 : le centre-ville a changé d'échelle : on ne code plus ses coordonnées en dur
 import assert from 'node:assert/strict';
@@ -474,11 +474,12 @@ test('06/12 : cabane et grange écartées, pioche contre la grange, boîte aux l
   const { HOUSE, GRANGE, MAILBOX_AT, isPath, moveBuildingsOffGrange } = await import('../src/world/map.js');
   const { FIELD_TOOLS } = await import('../src/data/repairs.js');
   const { FARM_DROP } = await import('../src/systems/intro.js');
-  assert.ok(HOUSE.x0 - GRANGE.x1 >= 6, 'un grand écart entre la grange et la cabane');
+  assert.ok(GRANGE.x0 - HOUSE.x1 >= 4, 'la grange à l’est de la cabane, avec un écart');
+  assert.ok(MAILBOX_AT.x > HOUSE.x1 && MAILBOX_AT.x < GRANGE.x0, 'la boîte aux lettres entre la cabane et la grange');
   for (const B of [GRANGE, HOUSE]) for (let x = B.x0; x <= B.x1; x++) for (let y = B.y0; y <= B.y1; y++) assert.ok(!isPath(x, y), 'aucun chemin sous les bâtiments');
   const pick = FIELD_TOOLS.find(t => t.tool === 'pick'); assert.equal(pick.x, GRANGE.x1 + 1, 'la pioche contre le mur de la grange');
   assert.ok(MAILBOX_AT.x < HOUSE.x0 - 2 || MAILBOX_AT.x > HOUSE.x1 + 2, 'la boîte aux lettres n’est pas devant la cabane (pas de fenêtre de marteau)');
   assert.ok(Math.abs(FARM_DROP.x - HOUSE.door.x) < 2 && FARM_DROP.y > HOUSE.y1, 'déposé devant la cabane');
-  const S = { built: { pigsty: { x: 20, y: 6 }, coop: { x: 2, y: 6 } }, objs: {} };
+  const S = { built: { pigsty: { x: 20, y: 6 }, coop: { x: 30, y: 6 } }, objs: {} };
   assert.equal(moveBuildingsOffGrange(S), 2); assert.ok(S.built.coop.y > GRANGE.y1 + 1 && S.built.pigsty.y > GRANGE.y1 + 1, 'bâtiments reposés hors de la grange');
 });

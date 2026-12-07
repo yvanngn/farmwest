@@ -95,7 +95,7 @@ test('bâtiments : prix doublés et un intérieur avec mangeoire pour chacun', (
   assert.equal(act(g, 2, 2), 'feedAll');
   assert.deepEqual(S.animals.map(a => !!a.fed), [true, false, false], 'la mangeoire de la porcherie ne nourrit que les cochons');
   act(g, 4, 6); assert.equal(S.scene, 'farm');
-  act(g, 28, 7); assert.equal(S.scene, 'barn');
+  act(g, 3, 7); assert.equal(S.scene, 'barn');   // 07/12 (soir) : bergerie à gauche par défaut (la grange a pris sa place)
 });
 
 // ---- Lot 12 : établi de la maison ----

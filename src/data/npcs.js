@@ -554,7 +554,7 @@ export const MINEUR = {
 export const JOJO = {
   id: 'jojo', name: 'Jojo', title: 'shérif', de: 'de lui', color: '#d8b04a', voice: 'voiceChef',
   look: { planche: 'jojo_v3', folk: 'jojo', body: 'h', bottom: 'pant', skin: '#e2b08a', hair: 0, hairC: '#d8d4cc', hat: 'cowboy', shirt: '#c8b48a', vest: '#6a4426', pants: '#4a4a5a', shoes: '#4a3020' },
-  home: null, dayScene: 'town', day: { x: 8.5, y: 47.4 },   // devant le bureau du shérif 💡 (25/11 : ville agrandie) ; 27/11 : DANS son bureau aux heures d'ouverture (counters.js)
+  home: null, dayScene: 'town', day: { x: 62.5, y: 25.6 },   // 07/12 : devant le bureau du shérif (TOWN_B.E, x 62-66) ; avant (8.5, 47.4), reste de l'ancienne ville   // devant le bureau du shérif 💡 (25/11 : ville agrandie) ; 27/11 : DANS son bureau aux heures d'ouverture (counters.js)
   traits: ['Shérif de Farmwest', 'Vieux mais juste et sage', 'Très bon tireur', 'Très malin', 'Veuf, il aimait sa femme', 'Papa de Mary, la bibliothécaire'],
   taste: { adore: [], aime: ['tisane', 'bread'], naime: ['slime'], deteste: [] },   // 💡
   story: [
@@ -710,7 +710,7 @@ Object.assign(NPCS, { redrhum: REDRHUM });
 export const LILLY = {
   id: 'lilly', name: 'Mme Lilly Mytooth', de: "d'elle", color: '#a88ac0', voice: 'voiceLuna',
   look: { planche: 'lilly_v3', folk: 'lilly', body: 'f', bottom: 'robe', skin: '#f2d2b8', hair: 1, hairC: '#6a4a3a', shirt: '#7a5a8a', pants: '#7a5a8a', shoes: '#3a2a22' },
-  home: 'lilly', inside: { x: 3.5, y: 4.6 }, worker: { scene: 'ecole', at: { x: 6, y: 2.9 }, from: 600, to: 960 },
+  home: 'lilly', inside: { x: 3.5, y: 5.6 }, worker: { scene: 'ecole', at: { x: 7.5, y: 2.9 }, from: 600, to: 960 },   // 07/12 : à côté du tableau et de la table (elle était posée dessus)
   traits: ['La maîtresse de l’école'], taste: { adore: [], aime: [], naime: ['slime'], deteste: [] },
   chat: ["Bonjour ! Je suis Mme Mytooth, la maîtresse de l'école.", "L'école est ouverte de 10 h à 16 h.", "Jade est ma seule élève."],
   questions: []

@@ -59,8 +59,10 @@ test('Bynou : devant la maison d’Ed le jour, on peut le caresser', () => {
 // le sucre avec des baies ou des mûres fait une confiture sucrée qui rend un peu plus d'énergie.
 test('24/11 : Jade poursuit Bynou, on l’attrape pour elle → sucre (une fois par jour), confitures sucrées', async () => {
   const B = await import('../src/systems/bynou.js'), { POT_RECIPES } = await import('../src/data/patterns.js'), { ITEMS } = await import('../src/data/items.js');
-  const { g, S } = makeGame({ state: { scene: 'quartier', minute: 630, inv: {} }, now: () => 1234 });
+  const { g, S } = makeGame({ state: { scene: 'quartier', minute: 630, day: 1, inv: {} }, now: () => 1234 });
   g.npcs = { jade: { id: 'jade', scene: 'ed_etage', x: 3.5, y: 4.6 } };
+  assert.ok(!B.chasing(S), '07/12 : le lundi à 10 h 30, Jade est à l’école');
+  S.day = 6;   // samedi
   assert.ok(B.chasing(S), 'à 10 h 30, la course a lieu');
   assert.ok(B.jadeChase(g)); const j = g.npcs.jade, c = B.bynouPos(S, 1234);
   assert.equal(j.scene, 'quartier'); assert.ok(j.walking, 'Jade court');

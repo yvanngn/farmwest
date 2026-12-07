@@ -215,7 +215,7 @@ export function routineSpot(n, k) {
   if (k === 'travail') return n.worker ? { scene: n.worker.scene, ...n.worker.at } : n.day ? { scene: n.outScene || n.dayScene || 'town', ...n.day } : vendorSpot(n) || { scene: 'none' };   // 04/12 : un vendeur « au travail » est dans sa boutique
   if (k === 'balade') { const w = (n.walks || [])[0]; return w ? { scene: w.scene, ...w.at } : routineSpot(n, 'place'); }
   // 04/12 (I9, tools/routines.mjs) : deux habitants tiraient parfois le même point de balade (l'un dans l'autre) : petit décalage selon le nom
-  const ix = Math.max(0, Object.keys(ROUTINES).indexOf(n.id));   // (un rang par habitant : jamais le même décalage)
+  const i0 = Object.keys(ROUTINES).indexOf(n.id), ix = i0 >= 0 ? i0 : Object.keys(ROUTINES).length + h % 7;   // (un rang par habitant : jamais le même décalage ; 07/12 : aussi pour Mme Lilly, Jade, Lony)
   const ecart = p => { const C = [[0, 0], [1, 0], [-1, 0], [0, 1], [2, 0], [-2, 0], [1, 1], [-1, 1], [0, -1], [2, 1], [-2, 1], [1, -1], [-1, -1]];
     const ok = ([a, b]) => { const t = tileAt(p.scene, Math.floor(p.x + a), Math.floor(p.y + b)); return t != null && !SOLID_TILES.includes(t); };
     const libres = C.filter(ok); const [a, b] = libres.length ? libres[ix % libres.length] : [0, 0]; return { ...p, x: p.x + a, y: p.y + b }; };
@@ -256,7 +256,7 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.worker) { // au travail de longues heures, sinon introuvable
     const w = n.worker, day = S.minute >= w.from && S.minute < w.to, off = !n.napping && (routineDay(S) - 1) % 7 >= 5;
     if (off) {   // 19/11 : le week-end, pas de travail : on se promène sur la place du centre-ville (ou au parc le dimanche)
-      const sun = (routineDay(S) - 1) % 7 === 6, h = [...n.id].reduce((a, c) => a + c.charCodeAt(0), 0), spots = sun ? LEISURE_SUN : LEISURE_SAT, p = spots[h % spots.length];
+      const sun = (routineDay(S) - 1) % 7 === 6, p = routineSpot(n, sun ? 'dimanche' : 'place');   // 07/12 : avec le petit décalage (Mme Lilly et Lony étaient l'un dans l'autre le samedi)
       const outNow = S.minute >= 600 && S.minute < 1140;
       n.scene = outNow ? p.scene : (n.home || 'none'); Object.assign(n, outNow ? { x: p.x, y: p.y } : (n.inside || w.at)); n.walking = false; faceP(n, S); n.sleeping = false; return;
     }
