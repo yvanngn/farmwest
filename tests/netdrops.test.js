@@ -41,7 +41,7 @@ test('27/11 (lot 5, [1]) : les autres comme soi — sans nom au-dessus, placés 
 
 test('27/11 (lot 5, [1]) : chantier — en tout, reste à mettre, sur soi, pour chaque matériau', () => {
   assert.deepEqual(siteRows({ wood: 300, stone: 200 }, { wood: 120, stone: 200 }, { wood: 40 }), [{ k: 'wood', need: 300, put: 120, left: 180, bag: 40 }, { k: 'stone', need: 200, put: 200, left: 0, bag: 0 }]);
-  const { S } = makeGame({ state: { coopJob: { wood: 10, stone: 0 }, inv: { stone: 5 }, x: 24, y: 9 } });
+  const { S } = makeGame({ state: { coopJob: { wood: 10, stone: 0 }, inv: { stone: 5 }, x: 9, y: 9 }   /* 07/12 : poulailler à gauche */ });
   const site = coopNear(S); assert.ok(site); assert.equal(site.rows[1].bag, 5); assert.equal(site.rows[0].left, 290);
 });
 
