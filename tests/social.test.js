@@ -196,7 +196,7 @@ test('16/11 : le bar d’Ed au centre-ville et la maison à étages de sa famill
   assert.equal(act(g, SC.TOWN_B.R.x + 2, SC.TOWN_B.R.y + 2), 'door'); assert.equal(S.scene, 'bar');
   S.scene = 'quartier'; assert.equal(act(g, 34, 14), 'door'); assert.equal(S.scene, 'ed');
   assert.equal(act(g, 7, 2), 'door'); assert.equal(S.scene, 'ed_etage', 'l’escalier mène à l’étage');
-  S.minute = 1430; placeNPC(g.npcs.ed, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.ed.scene, 'ed', 'le soir, chez lui');
+  S.minute = 1460; placeNPC(g.npcs.ed, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.ed.scene, 'ed', 'le soir, chez lui');   // 07/12 : trajet au pas (au plus 45 min) depuis 23 h 30
 });
 
 test('Farmwest lot 1 : portes battantes en entrant au saloon', () => {
