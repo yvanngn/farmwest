@@ -199,8 +199,8 @@ test('demandes : jamais un objet qu’on ne peut pas encore produire', () => {
 test('lot 2e : centre-ville entouré par la rivière, route de l’est montagne ↔ port, port ↔ plage', async () => {
   const { LAYOUTS, SCENES, SOLID_TILES } = await import('../src/world/scenes.js');
   const T = LAYOUTS.town, H = T.length;
-  for (let y = 2; y < H - 1; y++) assert.ok('w='.includes(T[y][1]), `rivière à l’ouest (y${y})`);
-  assert.equal(T[SC.TOWN_STREET[0]][1], '=', 'pont vers la gare'); assert.equal(T[SC.TOWN_STREET[0]][T[0].length - 2], '=', 'pont vers le rond-point');
+  for (let y = 4; y < H - 3; y++) assert.ok('w='.includes(T[y][2]), `rivière à l’ouest (y${y})`);   // 08/12 : centre-ville ×2
+  assert.equal(T[SC.TOWN_STREET[0]][2], '=', 'pont vers la gare'); assert.equal(T[SC.TOWN_STREET[0]][T[0].length - 3], '=', 'pont vers le rond-point');
   const link = (a, b) => SCENES[a].doors.filter(d => d.to === b);
   assert.ok(!link('montagne', 'port').length && !link('port', 'montagne').length, '20/11 : le port ne s’atteint que par la cabane du pêcheur');
   for (const [a, b] of [['plage', 'port'], ['port', 'plage'], ['rondpoint', 'route'], ['route', 'montagne'], ['montagne', 'route'], ['quartier', 'ranch'], ['ranch', 'musee'], ['musee', 'parc']]) {

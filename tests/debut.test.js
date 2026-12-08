@@ -165,7 +165,7 @@ test('lot 8 : plus de gare dans la ferme (falaise sur tout le bord ouest) ; plus
   assert.equal(isSolid({ scene: 'farm' }, 0, 20), true, 'la falaise');
   for (let y = 0; y < 54; y++) assert.equal(isCliff(0, y), y < 26 || y > 28, '20/11 : passage vers la ferme de l’Ouest, au milieu');
   for (let x = 5; x <= 16; x++) assert.equal(ground(x, 33), 'path');
-  assert.equal(LAY.town.join('').split('W').length - 1, 20, "02/12 : la lettre W est la mairie (5 × 4), plus la villa");
+  assert.equal(LAY.town.join('').split('W').length - 1, 80, "02/12 : la lettre W est la mairie (5 × 4, ×2 le 08/12), plus la villa");
 });
 
 test('vieilles sauvegardes : cabane et grange déjà debout', () => {

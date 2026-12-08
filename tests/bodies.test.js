@@ -26,7 +26,7 @@ test('24/11 : pareil pour les animaux de la ferme ; et on n’est jamais coincé
 
 test('24/11 : les sorties du centre-ville font 4 cases, comme les routes voisines', () => {
   const T = SCENES.town, exits = to => T.doors.filter(d => d.to === to).length;
-  assert.equal(exits('gare'), 4); assert.equal(exits('route_ville'), 4); assert.equal(exits('route_plage'), 4);
+  assert.equal(exits('gare'), 8); assert.equal(exits('route_ville'), 8); assert.equal(exits('route_plage'), 8);   // 08/12 : centre-ville ×2
   for (const d of T.doors.filter(d => ['gare', 'route_ville', 'route_plage'].includes(d.to))) {
     assert.equal(LAYOUTS.town[d.y][d.x], 'D');
     const back = SCENES[d.to].doors.filter(o => o.to === 'town');

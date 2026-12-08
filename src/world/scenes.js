@@ -291,7 +291,8 @@ export const LAYOUTS = {
 // Coordonnées finales (cases). TOWN_SX / TOWN_SY ne servent plus qu'aux vieux repères exprimés sur le plan d'origine.
 export const TOWN_SX = 2.47, TOWN_SY = 2.2;
 export const tX = v => Math.round(v * TOWN_SX), tY = v => Math.round(v * TOWN_SY);
-export const TOWN_W = 84, TOWN_H = 56;   // 02/12 (soir) : resserré (moins de vide entre le haut et le bas)
+const TOWN_W0 = 84, TOWN_H0 = 56;   // plan d'origine (agrandi ×2 en fin de fichier, 08/12)
+export const TOWN_W = TOWN_W0 * 2, TOWN_H = TOWN_H0 * 2;   // 02/12 (soir) : resserré (moins de vide entre le haut et le bas)
 export const TOWN_STREET = [11, 13], TOWN_AVENUE = [41, 42], TOWN_SHOPS_ROW = [38, 39];
 export const TOWN_RING = { cx: 41.5, cy: 24.5, r: 9 };   // promenade ronde autour de la mairie (anneau pavé de 2 cases)
 export const TOWN_PLAZA = [33, 17, 50, 32];   // le cœur pavé, dans l'anneau
@@ -314,7 +315,7 @@ export const TOWN_B = {
 export const TOWN_BENCHES = [[36, 16], [47, 16], [32, 24], [51, 24], [36, 32], [47, 32]];   // sur la promenade (bancs « b »)
 export const TOWN_LAMPS = [[11, 8], [26, 8], [54, 8], [62, 8], [33, 15], [50, 15], [33, 33], [50, 33], [12, 36], [70, 36], [18, 50], [60, 50]];
 function buildTown() {
-  const W = TOWN_W, H = TOWN_H, R = TOWN_RING;
+  const W = TOWN_W0, H = TOWN_H0, R = TOWN_RING;
   const m = Array.from({ length: H }, () => Array(W).fill('g'));
   const pave0 = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m[y] && m[y][x] != null) m[y][x] = '.'; };
   const put = (ch, x0, y0, w = 1, h = 1) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (m[y] && m[y][x] != null) m[y][x] = ch; };
@@ -895,7 +896,7 @@ export const SCENES = {
   plage: { W: PLAGE_W, H: PLAGE_H, outdoor: true, doors: [{ x: 19, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } }, { x: 20, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } },
     { x: PLAGE_W - 1, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: PLAGE_W - 1, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
     { x: 12, y: 4, to: 'rouky', spawn: { x: 4.5, y: 5.4 } }] },   // lot 12 : la cabane de Rouky
-  town: { W: TOWN_W, H: TOWN_H, outdoor: true, doors: [{ x: TOWN_B.Q.x + 2, y: TOWN_B.Q.y + 2, to: 'ecole', spawn: { x: 5.5, y: 5.4 } }, { x: TOWN_AVENUE[0], y: TOWN_H - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
+  town: { W: TOWN_W0, H: TOWN_H0, outdoor: true, doors: [{ x: TOWN_B.Q.x + 2, y: TOWN_B.Q.y + 2, to: 'ecole', spawn: { x: 5.5, y: 5.4 } }, { x: TOWN_AVENUE[0], y: TOWN_H0 - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H0 - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W0 - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
   house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 21.5, y: 9.6 } }] },
   maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 21.5, y: 9.6 } }] },   // la cabane agrandie (même porte sur la ferme)
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 10.9 } }] },
