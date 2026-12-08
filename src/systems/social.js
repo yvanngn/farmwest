@@ -183,7 +183,7 @@ export function orbitNPC(n, t) {
 }
 // 19/11 : lieux de détente du week-end (samedi : la place du centre-ville ; dimanche : le parc et la plage)
 const LEISURE_SAT = TOWN_BENCHES.slice(0, 4).map(([x, y]) => ({ scene: 'town', x: x + .5, y: y + 1.4 }));   // 02/12 : bancs de la promenade (patch 0.5.0)
-const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 45.5, y: 35.5 }];
+const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 91, y: 71 }];   // 08/12 : centre-ville agrandi (avant 45.5, 35.5)
 // 27/11 (nuit) : routine d'un habitant (src/data/routines.js) → le lieu du moment, puis l'endroit exact.
 const nameHash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const rainy = S => S.weather === 'rain' || S.weather === 'storm' || S.weather === 'snow';   // 04/12 : la neige aussi garde les habitants au chaud
@@ -224,7 +224,7 @@ export function routineSpot(n, k) {
     const libres = C.filter(ok); const [a, b] = libres.length ? libres[ix % libres.length] : [0, 0]; return { ...p, x: p.x + a, y: p.y + b }; };
   if (k === 'place') return ecart(LEISURE_SAT[h % LEISURE_SAT.length]);
   if (k === 'dimanche') return ecart(LEISURE_SUN[h % LEISURE_SUN.length]);
-  if (k === 'mairie') return { scene: 'town', x: TOWN_B.W.x + 2.5, y: TOWN_B.W.y + TOWN_B.W.h + .7 };   // 02/12 : devant la porte de la mairie
+  if (k === 'mairie') return { scene: 'town', x: TOWN_B.W.x + TOWN_B.W.w / 2, y: TOWN_B.W.y + TOWN_B.W.h + .7 };   // 02/12 : devant la porte de la mairie
   if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length] }; }
   return { scene: 'none' };
 }

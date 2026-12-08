@@ -1,7 +1,7 @@
 // 06/12 (niveau 9, demande de l'utilisateur) : l'école, Mme Lilly Mytooth, Lony et Mister Bunny, le buisson, la maison de Lony.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { lonyLa, lonyQ, ecoleAct, ecoleTick, sujetLony, rumeurLony, lonyTalk, batirEtape, ecoleSolide, placeLony, BUISSON, ETAPES } from '../src/systems/ecole.js';
-import { SCENES, LAYOUTS, TOWN_B, QUARTIER, doorAt } from '../src/world/scenes.js';
+import { SCENES, LAYOUTS, TOWN_B, QUARTIER, doorAt, TOWN_X2 } from '../src/world/scenes.js';
 import { NPCS } from '../src/data/npcs.js';
 import { QUESTS, questProgress } from '../src/systems/quests.js';
 const mk = (xp = 1e6) => { const out = []; return { out, S: { inv: {}, tools: {}, xp, pxp: xp, scene: 'town', minute: 700, day: 1, season: 0, year: 1, social: {} }, npcs: {}, rnd: () => .5, bus: { emit: (k, v) => out.push([k, v]) } }; };
@@ -10,9 +10,9 @@ test('l’école au centre-ville (10 h – 16 h), la maîtresse et Jade y sont ;
   assert.ok(SCENES.ecole && LAYOUTS.ecole && SCENES.town.doors.some(d => d.to === 'ecole'));
   assert.ok(SCENES.quartier.doors.some(d => d.to === 'lilly') && SCENES.clairiere.doors.some(d => d.to === 'buisson'));
   assert.equal(NPCS.lilly.worker.scene, 'ecole'); assert.equal(NPCS.jade.worker.scene, 'ecole'); assert.equal(NPCS.lilly.home, 'lilly');
-  const g = mk(); g.S.minute = 1000; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2, TOWN_B.Q.y + 2), 'closed', 'fermée après 16 h');
-  g.S.minute = 700; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2, TOWN_B.Q.y + 2), null, 'ouverte : la porte normale');
-  g.S.day = 6; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2, TOWN_B.Q.y + 2), 'closed', '07/12 : fermée le week-end (la maîtresse et les élèves sont dehors)'); g.S.day = 1;
+  const g = mk(); g.S.minute = 1000; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2 * TOWN_X2, TOWN_B.Q.y + TOWN_B.Q.h - 1), 'closed', 'fermée après 16 h');
+  g.S.minute = 700; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2 * TOWN_X2, TOWN_B.Q.y + TOWN_B.Q.h - 1), null, 'ouverte : la porte normale');
+  g.S.day = 6; assert.equal(ecoleAct(g, TOWN_B.Q.x + 2 * TOWN_X2, TOWN_B.Q.y + TOWN_B.Q.h - 1), 'closed', '07/12 : fermée le week-end (la maîtresse et les élèves sont dehors)'); g.S.day = 1;
   g.S.scene = 'clairiere'; assert.ok(ecoleSolide(g.S, BUISSON.x, BUISSON.y), 'le buisson est un décor plein dès le début');
   assert.equal(ecoleAct(g, BUISSON.x, BUISSON.y + 1), 'buisson', 'on ne peut pas encore y entrer');
 });

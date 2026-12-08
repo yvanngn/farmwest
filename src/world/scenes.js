@@ -1305,3 +1305,41 @@ for (const s of AGRANDIS) {
   for (const d of Sc.doors) Object.assign(d, agT(s, d.x, d.y));
 }
 for (const [n, Sc] of Object.entries(SCENES)) for (const d of Sc.doors || []) if (AGRANDIS.has(d.to) && d.spawn && !d._ag) { d.spawn = agC(d.to, d.spawn); d._ag = 1; }
+
+// 08/12 (l'utilisateur : « les bâtiments du centre-ville sont petits ») : le centre-ville est agrandi deux fois (chaque case → 2 × 2).
+// Les bâtiments, les rues et les places doublent ; le héros et les habitants gardent leur taille. Arbres, bancs, lampadaires et
+// jardinières restent sur une case. Toutes les positions écrites pour l'ancien plan sont recalées une fois (TOWN_*, portes, arrivées ;
+// places des habitants dans agrandir-npcs.js ; héros d'une ancienne sauvegarde : migrate).
+export const TOWN_X2 = 2;
+{
+  const L = LAYOUTS.town, H = L.length, W = L[0].length, k = TOWN_X2, bat = new Set(Object.keys(TOWN_B)), seul = new Set(['T', 'f', 'b', 'L']);
+  const m = Array.from({ length: H * k }, () => Array(W * k).fill('g'));
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const c = L[y][x], v = [L[y][x - 1], L[y][x + 1], L[y - 1] && L[y - 1][x], L[y + 1] && L[y + 1][x]];
+    const sol = seul.has(c) ? (v.includes('.') ? '.' : 'g') : c, garde = !(c === 'T' || c === 'f') || !v.includes('.');   // un arbre au bord d'une rue disparaît (la rue ne bute plus dessus)
+    for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) {
+      let ch = dx === 0 && dy === 0 && garde ? c : sol;
+      if (c === 'D') ch = (x === 0 && dx === 0) || (x === W - 1 && dx === k - 1) || (y === H - 1 && dy === k - 1) ? 'D' : (L[y][x + 1] === '=' || L[y][x - 1] === '=' ? '=' : '.');
+      m[y * k + dy][x * k + dx] = ch;
+    }
+  }
+  LAYOUTS.town = m.map(r => r.join(''));
+  for (const b of Object.values(TOWN_B)) { b.x *= k; b.y *= k; b.w *= k; b.h *= k; }
+  for (const a of [TOWN_STREET, TOWN_AVENUE, TOWN_SHOPS_ROW]) { a[0] *= k; a[1] = a[1] * k + k - 1; }
+  TOWN_RING.cx *= k; TOWN_RING.cy *= k; TOWN_RING.r *= k;
+  TOWN_PLAZA[0] *= k; TOWN_PLAZA[1] *= k; TOWN_PLAZA[2] = TOWN_PLAZA[2] * k + k - 1; TOWN_PLAZA[3] = TOWN_PLAZA[3] * k + k - 1;
+  for (const p of [...TOWN_BENCHES, ...TOWN_LAMPS]) { p[0] *= k; p[1] *= k; }
+  const Sc = SCENES.town; Sc.W = W * k; Sc.H = H * k;
+  const neuves = [];
+  for (const d of Sc.doors) {
+    if (d.x === 0 || d.x === W - 1) { const X = d.x === 0 ? 0 : W * k - 1; d.x = X; const y0 = d.y * k; d.y = y0; neuves.push({ ...d, y: y0 + 1 }); }
+    else if (d.y === H - 1) { const x0 = d.x * k; d.x = x0; d.y = H * k - 1; neuves.push({ ...d, x: x0 + 1 }); }
+    else { d.x = d.x * k; d.y = d.y * k + k - 1; }   // porte d'un bâtiment : sur sa nouvelle rangée du bas
+    if (d.spawn) d.spawn = { ...d.spawn };
+  }
+  Sc.doors.push(...neuves);
+  const bord = (v, n) => v < 3 ? v : v > n - 3 ? v + n * (k - 1) : v * k;   // près d'un bord : même distance au bord ; ailleurs : ×2
+  for (const S2 of Object.values(SCENES)) for (const d of S2.doors || []) if (d.to === 'town' && d.spawn && !d._x2) { d.spawn = { x: bord(d.spawn.x, W), y: bord(d.spawn.y, H) }; d._x2 = 1; }
+  for (const d of Sc.doors) for (let y = d.y - 3; y <= d.y + 3; y++) for (let x = d.x - 3; x <= d.x + 3; x++) if (m[y] && m[y][x] === 'T') m[y][x] = 'h';   // pas d'arbre près d'une sortie
+  LAYOUTS.town = m.map(r => r.join(''));
+}

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.106** — 2026-12-08 07:25 — centre-ville deux fois plus grand
 - **0.6.105** — 2026-12-08 07:18 — maisons des habitants deux fois plus grandes
 - **0.6.104** — 2026-12-07 22:36 — cadeau de plan sous la barre d'XP
 - **0.6.103** — 2026-12-07 22:33 — messages sous les fenêtres, Hailey (! jaune, nom), enveloppe ×2, plans du lit et du coffre en cadeau, meubles de Myst
