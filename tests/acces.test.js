@@ -120,3 +120,12 @@ test('05/12 : cabane 7 × 5 et grange 6 × 5, plus au sud ; anciennes parties ne
   tidyFarm(S); assert.deepEqual(Object.keys(S.objs), ['30,30']); assert.deepEqual([S.x, S.y], [SPAWN.x, SPAWN.y]); assert.ok(!isHouse(Math.floor(SPAWN.x), Math.floor(SPAWN.y)));
   assert.ok(isPath(26, 10)); assert.ok(!isPath(5, 10), '07/12 (soir) : plus de chemin vers le mur ouest');
 });
+
+test('08/12 : maisons des habitants deux fois plus grandes, portes et arrivées sur des cases libres', async () => {
+  const SC = await import('../src/world/scenes.js');
+  for (const s of SC.AGRANDIS) {
+    const L = SC.LAYOUTS[s]; assert.ok(L.length >= 9 && L[0].length >= 12, s + ' agrandie');
+    for (const d of SC.SCENES[s].doors) { const p = d.spawn, Lt = SC.LAYOUTS[d.to]; if (!Lt) continue; const c = Lt[Math.floor(p.y)][Math.floor(p.x)]; assert.ok(!SC.SOLID_TILES.includes(c) || c === 'D', s + ' → ' + d.to + ' : arrivée libre (' + c + ')'); }
+  }
+  for (const [n, Sc] of Object.entries(SC.SCENES)) for (const d of Sc.doors || []) if (SC.AGRANDIS.has(d.to)) { const L = SC.LAYOUTS[d.to], c = L[Math.floor(d.spawn.y)][Math.floor(d.spawn.x)]; assert.ok(c === '.' || c === 'R', n + ' → ' + d.to + ' : on arrive sur le plancher (' + c + ')'); }
+});

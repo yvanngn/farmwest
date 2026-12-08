@@ -195,7 +195,7 @@ test('16/11 : le bar d’Ed au centre-ville et la maison à étages de sa famill
   S.minute = 1200; placeNPC(g.npcs.jade, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.jade.scene, 'ed_etage', 'le soir, chez elle');
   assert.equal(act(g, SC.TOWN_B.R.x + 2, SC.TOWN_B.R.y + 2), 'door'); assert.equal(S.scene, 'bar');
   S.scene = 'quartier'; assert.equal(act(g, 34, 14), 'door'); assert.equal(S.scene, 'ed');
-  assert.equal(act(g, 7, 2), 'door'); assert.equal(S.scene, 'ed_etage', 'l’escalier mène à l’étage');
+  { const p = SC.agT('ed', 7, 2); assert.equal(act(g, p.x, p.y), 'door'); } assert.equal(S.scene, 'ed_etage', 'l’escalier mène à l’étage (08/12 : maison agrandie)');
   S.minute = 1460; placeNPC(g.npcs.ed, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.ed.scene, 'ed', 'le soir, chez lui');   // 07/12 : trajet au pas (au plus 45 min) depuis 23 h 30
 });
 

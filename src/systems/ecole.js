@@ -9,7 +9,7 @@ import { level } from './level.js';
 import { add } from './inventory.js';
 import { LONY_TXT } from '../data/npcs.js';
 import { MSG, fill } from '../data/messages.js';
-import { QUARTIER, TOWN_B } from '../world/scenes.js';
+import { QUARTIER, TOWN_B, agC } from '../world/scenes.js';
 
 export const LONY_LEVEL = 9, ECOLE_OUVRE = 600, ECOLE_FERME = 960;
 export const BUISSON = { x: 15, y: 5, w: 2, h: 2 };   // clairière : la porte du buisson est sa case en bas à gauche (15, 6)
@@ -34,7 +34,7 @@ export function ecoleSolide(S, x, y) {
 // Où placer Lony (appelé par placeNPC) : null = horaire normal (école / maison) ; sinon une place imposée.
 export function placeLony(n, S) {
   if (!lonyLa(S)) return { scene: 'none' };
-  n.home = lonyMaison(S) ? 'lony' : 'buisson'; n.inside = lonyMaison(S) ? { x: 2.5, y: 3.6 } : { x: 1.5, y: 2.6 };
+  n.home = lonyMaison(S) ? 'lony' : 'buisson'; n.inside = agC(n.home, lonyMaison(S) ? { x: 2.5, y: 3.6 } : { x: 1.5, y: 2.6 });   // 08/12 : maisons agrandies
   return null;
 }
 // Toucher une case : porte de l'école (fermée hors des heures), buisson, porte et chantier de la maison de Lony.

@@ -1266,3 +1266,42 @@ LAYOUTS.grotte_clairiere = (() => {
   return m.map(r => r.join(''));
 })();
 SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y => ({ x: 0, y, to: 'route_est', spawn: { x: 38.2, y: 5.9 } })) };
+
+// 08/12 (l'utilisateur) : les maisons des habitants deux fois plus grandes. Le plan d'origine reste écrit plus haut ; ici on
+// l'agrandit : chaque case intérieure devient 2 × 2 cases, les murs gardent leur épaisseur, et chaque meuble garde sa taille
+// (posé dans le coin haut-gauche de son nouveau carré). Portes et points d'arrivée suivent (agC / agT). La cabane du joueur
+// et la maison qu'on agrandit soi-même (meubles posés par le joueur) ne changent pas.
+export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson']);
+const DIM0 = {};   // tailles d'origine
+const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };
+const agY = (s, y) => { const H = DIM0[s].H; return y <= 1 ? y : y >= H - 1 ? 2 * H - 4 : 2 + 2 * (y - 2); };
+export const agT = (s, x, y) => AGRANDIS.has(s) && DIM0[s] ? { x: agX(s, x), y: agY(s, y) } : { x, y };
+export function agC(s, p) {   // point continu (arrivée, place d'un habitant)
+  if (!p || !AGRANDIS.has(s) || !DIM0[s]) return p;
+  const { W, H } = DIM0[s], cx = v => v < 1 ? v : v >= W - 1 ? 2 * W - 3 + (v - (W - 1)) : 1 + (v - 1) * 2, cy = v => v < 2 ? v : v >= H - 1 ? 2 * H - 4 + (v - (H - 1)) : 2 + (v - 2) * 2;
+  return { ...p, x: cx(p.x), y: cy(p.y) };
+}
+for (const s of AGRANDIS) {
+  const L = LAYOUTS[s], Sc = SCENES[s]; if (!L || !Sc) continue;
+  const H = L.length, W = L[0].length; DIM0[s] = { W, H };
+  const NW = 2 * W - 2, NH = 2 * H - 3, mur = c => c === '#' || c === 'W';
+  const m = Array.from({ length: NH }, (_, y) => Array.from({ length: NW }, (_, x) => '.'));
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // murs : recopiés sur leurs nouvelles cases
+    const c = L[y][x], inner = x > 0 && x < W - 1 && y > 1 && y < H - 1;
+    if (inner && !mur(c)) continue;
+    const X = agX(s, x), Y = agY(s, y), w = x > 0 && x < W - 1 ? 2 : 1, h = y > 1 && y < H - 1 ? 2 : 1;
+    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) m[Y + dy][X + dx] = c === 'D' && dx > 0 ? '#' : c;
+  }
+  const vu = new Set();   // meubles : chaque groupe garde sa forme et sa taille
+  for (let y = 2; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const c = L[y][x]; if (c === '.' || mur(c) || vu.has(x + ',' + y)) continue;
+    const pts = [], pile = [[x, y]]; vu.add(x + ',' + y);
+    while (pile.length) { const [a, b] = pile.pop(); pts.push([a, b]); for (const [u, v] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) if (u > 0 && u < W - 1 && v > 1 && v < H - 1 && L[v][u] === c && !vu.has(u + ',' + v)) { vu.add(u + ',' + v); pile.push([u, v]); } }
+    const x0 = Math.min(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), X = agX(s, x0), Y = agY(s, y0);
+    for (const [a, b] of pts) { const u = X + a - x0, v = Y + b - y0; if (u > 0 && u < NW - 1 && v > 1 && v < NH - 1) m[v][u] = c; }
+  }
+  LAYOUTS[s] = m.map(r => r.join(''));
+  Sc.W = NW; Sc.H = NH;
+  for (const d of Sc.doors) Object.assign(d, agT(s, d.x, d.y));
+}
+for (const [n, Sc] of Object.entries(SCENES)) for (const d of Sc.doors || []) if (AGRANDIS.has(d.to) && d.spawn && !d._ag) { d.spawn = agC(d.to, d.spawn); d._ag = 1; }

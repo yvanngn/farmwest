@@ -4,6 +4,7 @@ import { suzieAtStand, suzieWalking, SUZIE_STAND } from './etal.js';
 import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
+import '../world/agrandir-npcs.js';   // 08/12 : places des habitants dans leurs maisons agrandies
 import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES } from '../world/scenes.js';
 import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
 import { TASTES_PLUS, BIRTHDAY_MULT, BIRTHDAY } from '../data/tastes.js';
