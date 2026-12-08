@@ -1,7 +1,7 @@
 // 03/12 (patch 0.6.0, lot 6, demande de l'utilisateur) : onglet Outils du sac et tuto de chaque outil (registre, groupe AUTRES).
 export const OUTILS_TXT = {
   pasATtoi: 'Ce n’est pas ton outil : il appartient à un autre joueur.',
-  rappelHache: ['Tu n’as pas encore trouvé la hache ? Le Maire a dit : au pied du grand arbre, à l’ouest de la ferme. Cherche ce qui brille !'],
+  rappelHache: ['Tu n’as pas encore trouvé la hache ? Le Maire a dit : au pied du grand arbre, au nord-ouest de la ferme. Cherche ce qui brille !'],
   onglet: 'Tes outils. L’outil se prend tout seul selon ce qu’il y a devant toi.',
   aide: {
     axe: 'Hache : place-toi devant un arbre et appuie sur ✋ (Espace au clavier) pour le couper. Il donne du bois.',

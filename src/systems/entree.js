@@ -1,5 +1,5 @@
 import { BAT_FERMES } from '../data/batiments.js';
-import { doorAt, tileAt, SHOP_OF, TOWN_B } from '../world/scenes.js';
+import { doorAt, tileAt, SHOP_OF, TOWN_B, SCENES } from '../world/scenes.js';
 import { TOWN_BAT, batSprite, decorH, decor, BAT_W, batWidth } from '../render/decors.js';
 // 30/11 (soir) : toucher une entrée (porte, façade d'un magasin, y compris la partie du dessin qui dépasse du plan) : on y va et on entre tout de suite, même au joystick
 // Entrées touchables : voir input.js
@@ -20,6 +20,8 @@ export function entranceTile(sc, tx, ty) {
   if (!k) return null;
   const b = TOWN_B[k];
   if (SHOP_OF[k] || BAT_FERMES[k]) return { tx: b.x + (b.w >> 1), ty: b.y + b.h - 1 };
-  if (k === 'Y' || k === 'R') return { tx: b.x + 2, ty: b.y + 2 };
-  return null;
+  // 08/12 (l'utilisateur : « certains bâtiments on y entre, d'autres il faut appuyer sur action ») : tout bâtiment qui a une
+  // porte (restaurant, bar, école…) s'ouvre en la touchant, comme les magasins
+  const d = (SCENES.town.doors || []).find(o => o.x >= b.x && o.x < b.x + b.w && o.y >= b.y && o.y < b.y + b.h);
+  return d ? { tx: d.x, ty: d.y } : null;
 }

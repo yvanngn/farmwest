@@ -201,7 +201,9 @@ function act0(g, tx, ty) {
   if (S.sel === 'campfire' && sc === 'farm') return placeFire(g, tx, ty) ? 'fire' : 'missing';
   if (S.sel && S.sel.startsWith('deco_') && sc === 'farm' && !npc) return poseDeco(g, tx, ty) ? 'deco' : 'missing';   // 06/12 : décors du musée
   if (S.sel === 'tent' && sc === 'farm' && !npc) return pitchTent(g, tx, ty) ? 'pitch' : 'missing';
-  { const rp = repairAt(S, tx, ty); if (rp) { if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', AIDE.needHammer); return 'needHammer'; } return contribute(g, rp) ? 'repair' : 'missing'; } }
+  { const rp = repairAt(S, tx, ty); if (rp && !(S.tools && S.tools.hammer)) { const t = examineText(S, tx, ty); if (t) g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines: [t] }); return 'look'; }   // 08/12 (l'utilisateur) : sans marteau, pas de « prends le marteau » : on regarde simplement la ruine
+    if (rp) {
+     if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', AIDE.needHammer); return 'needHammer'; } return contribute(g, rp) ? 'repair' : 'missing'; } }
   if (digTreasure(g, tx, ty)) return 'treasure';
   { const f = pickFlower(g, tx, ty); if (f === false) return 'noknife'; if (f === 'progress') return 'progress'; if (f) return 'pick'; }
   { const N = natureAt(S, sc); if (N && N.rocks[key(tx, ty)]) return hitNature(g, tx, ty) ? 'hit' : 'none'; }

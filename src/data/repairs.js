@@ -9,10 +9,10 @@ export const REPAIR_STEP = 5;   // 05/12 (l'utilisateur) : 5 par 5 (jamais plus 
 // Outils posés dehors au début : la pioche contre la grange, la hache au pied du grand arbre de la ferme (Farmwest).
 export const FIELD_TOOLS = [
   { tool: 'pick', x: 35, y: 6, n: 'la pioche', i: '⛏️' },   // 07/12 (soir) : contre le mur est de la grange, à l'est de la cabane
-  { tool: 'axe', x: 7, y: 31, n: 'la hache', i: '🪓' }   // lot 8 : plantée dans le tronc du grand arbre (case d'action à droite du tronc)
+  { tool: 'axe', x: 7, y: 6, n: 'la hache', i: '🪓' }   // lot 8 : plantée dans le tronc du grand arbre (case d'action à droite du tronc)
 ];
-export const AXE_GROVE = [[4, 30], [9, 30], [5, 33], [9, 33], [3, 33], [10, 28]];
+export const AXE_GROVE = [[3, 4], [10, 4], [4, 9], [10, 9], [2, 8], [11, 2]];   // 08/12 : au nord-ouest
 // Farmwest : chaque ferme a un grand arbre incassable ; la hache est plantée dans son tronc (lot 8).
-export const BIG_TREE = { x: 6, y: 30 };
+export const BIG_TREE = { x: 6, y: 5 };   // 08/12 (l'utilisateur) : au nord-ouest de la ferme, facile à trouver (il comble le coin vide)
 // Arrivée en train : quai de la gare, à l'ouest de la ferme.
 export const ARRIVAL = { x: 2.0, y: 20.6 };

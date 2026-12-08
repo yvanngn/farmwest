@@ -326,4 +326,6 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 
 ## Décor (le héros commente)
 
-653. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.
+637. *(resto)* Le restaurant. Ça sent bon la cuisine.
+638. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine.
+655. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.

@@ -880,29 +880,31 @@
 634. *(P)* Une plante verte. Elle a l'air de bien se porter.
 635. *(C)* Un coffre. Vide, pour l'instant.
 636. *(N)* Un nid douillet, plein de paille.
-637. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-638. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-639. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-640. *(B)* Un lit fait au carré.
-641. *(F)* La fontaine du village. L'eau chante doucement.
-642. *(L)* Un lampadaire en fer forgé.
-643. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-644. *(b)* Un simple banc.
-645. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-646. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-647. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-648. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-649. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-650. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-651. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-652. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-653. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
-654. *(sea)* La mer. Des voiliers attendent la marée.
-655. *(O)* Le four du restaurant.
-656. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-657. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-658. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-659. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-660. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-661. *(rockGrange)* De la roche dure.
-662. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+637. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
+638. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
+639. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+640. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+641. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+642. *(B)* Un lit fait au carré.
+643. *(F)* La fontaine du village. L'eau chante doucement.
+644. *(L)* Un lampadaire en fer forgé.
+645. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+646. *(b)* Un simple banc.
+647. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+648. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+649. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+650. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+651. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+652. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+653. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+654. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+655. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
+656. *(sea)* La mer. Des voiliers attendent la marée.
+657. *(O)* Le four du restaurant.
+658. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+659. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+660. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+661. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+662. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+663. *(rockGrange)* De la roche dure.
+664. *(wallGrange)* Des planches couvertes de toiles d'araignée.

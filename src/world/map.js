@@ -181,6 +181,8 @@ export function tidyFarm(S) {
   for (const k of Object.keys(o)) { const [x, y] = k.split(',').map(Number); if (o[k].t === 'bigtree') continue;
     if (isHouse(x, y) || isGrange(x, y) || isPath(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y) || (x === GRANGE.x1 + 1 && y === 6)) { delete o[k]; n++; } }   // la place de la pioche
   n += moveBuildingsOffGrange(S);   // 06/12 : grange déplacée à droite : un bâtiment posé à cet endroit est remis plus bas
+  if (S.objs) { const ok = key(BIG_TREE.x, BIG_TREE.y); for (const k of Object.keys(S.objs)) if (S.objs[k].t === 'bigtree' && k !== ok) { delete S.objs[k]; n++; }   // 08/12 : le grand arbre déménage au nord-ouest
+    if (!S.objs[ok]) { for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [1, 2], [0, 2], [-1, 2]]) delete S.objs[key(BIG_TREE.x + dx, BIG_TREE.y + dy)]; S.objs[ok] = { t: 'bigtree' }; n++; } }
   if ((S.scene || 'farm') === 'farm' && S.x != null && (isHouse(Math.floor(S.x), Math.floor(S.y)) || isGrange(Math.floor(S.x), Math.floor(S.y)))) { S.x = SPAWN.x; S.y = SPAWN.y; }   // le héros n'apparaît pas dans un mur
   return n;
 }

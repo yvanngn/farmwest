@@ -30,6 +30,8 @@ export const EXAMINE = {
     P: "Une plante verte. Elle a l'air de bien se porter.",
     C: "Un coffre. Vide, pour l'instant.",
     N: 'Un nid douillet, plein de paille.',
+    resto: 'Le restaurant. Ça sent bon la cuisine.',
+    ecole: 'L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine.',
     Y: 'Une botte de foin. Ça gratte rien qu\'à la regarder.',
     X: 'Des cartons de déménagement. « Fragile », écrit à la main.',
     A: "Un vieux fauteuil, creusé juste là où l'on s'assoit.",

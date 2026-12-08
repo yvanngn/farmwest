@@ -124,7 +124,7 @@ import { MYST } from '../src/data/npcs.js';
 import { mystTick } from '../src/systems/social.js';
 import { LAYOUTS as LAY } from '../src/world/scenes.js';
 
-const ruined0 = () => ({ repair: { house: { wood: 0, stone: 0 }, grange: { wood: 0, stone: 0 } }, intro: { met: true, myst: false, arrived: true } });
+const ruined0 = () => ({ repair: { house: { wood: 0, stone: 0 }, grange: { wood: 0, stone: 0 } }, intro: { met: true, myst: false, arrived: true }, tools: { hammer: 1 } });
 
 test('cabane délabrée : on ne peut pas entrer, on dépose bois et pierres jusqu’à remplir les jauges', () => {
   const { g, S, toasts } = start({ ...ruined0(), inv: { wood: 30, stone: 3 }, sel: 'hammer' });
@@ -217,7 +217,8 @@ test('champignons : sans couteau, le héros préfère ne pas les cueillir à la 
 
 test('réparer demande le marteau', () => {
   const { g, S } = start({ ...ruined0(), inv: { wood: 5, stone: 5 }, sel: 'hand' });
-  assert.equal(act(g, 20, 6), 'needHammer'); assert.equal(S.repair.house.wood, 0);
+  { const h = S.tools.hammer; delete S.tools.hammer; assert.equal(act(g, 20, 6), 'look', '08/12 : sans marteau, on regarde la ruine (pas de « prends le marteau »)'); S.tools.hammer = h || 1; }
+  assert.equal(S.repair.house.wood, 0);
   S.sel = 'hammer'; assert.equal(act(g, 20, 6), 'repair');
 });
 

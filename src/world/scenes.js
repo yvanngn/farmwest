@@ -1272,7 +1272,7 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // l'agrandit : chaque case intérieure devient 2 × 2 cases, les murs gardent leur épaisseur, et chaque meuble garde sa taille
 // (posé dans le coin haut-gauche de son nouveau carré). Portes et points d'arrivée suivent (agC / agT). La cabane du joueur
 // et la maison qu'on agrandit soi-même (meubles posés par le joueur) ne changent pas.
-export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson']);
+export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole']);   // 08/12 : l'école aussi
 const DIM0 = {};   // tailles d'origine
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };
 const agY = (s, y) => { const H = DIM0[s].H; return y <= 1 ? y : y >= H - 1 ? 2 * H - 4 : 2 + 2 * (y - 2); };
@@ -1343,4 +1343,24 @@ export const TOWN_X2 = 2;
   for (const S2 of Object.values(SCENES)) for (const d of S2.doors || []) if (d.to === 'town' && d.spawn && !d._x2) { d.spawn = { x: bord(d.spawn.x, W), y: bord(d.spawn.y, H) }; d._x2 = 1; }
   for (const d of Sc.doors) for (let y = d.y - 3; y <= d.y + 3; y++) for (let x = d.x - 3; x <= d.x + 3; x++) if (m[y] && m[y][x] === 'T') m[y][x] = 'h';   // pas d'arbre près d'une sortie
   LAYOUTS.town = m.map(r => r.join(''));
+}
+
+// 08/12 (l'utilisateur : « les chemins de la zone résidentielle sont trop larges ») : rues de 2 cases, liaisons de 2 cases,
+// une allée d'une case devant chaque porte. Les sorties (nord, sud) gardent leur largeur.
+{
+  const L = LAYOUTS.quartier.map(r => r.split('')), H = L.length, W = L[0].length, Q = QUARTIER;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (L[y][x] === '.') L[y][x] = 'g';
+  const pave = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (L[y] && L[y][x] === 'g') L[y][x] = '.'; };
+  pave(21, 1, 23, 2); pave(22, 3, 23, 6);                 // depuis la sortie nord
+  pave(6, 7, 31, 8);                                       // rue du haut
+  pave(18, 9, 19, 15);                                     // liaison haut ↔ milieu
+  pave(3, 16, 36, 17);                                     // rue du milieu
+  pave(14, 18, 15, 26);                                    // liaison milieu ↔ bas
+  pave(3, 27, 33, 28);                                     // rue du bas
+  pave(15, 29, 21, 29);                                    // devant la sortie sud
+  for (const h of Object.values(Q)) if (h && h.door != null && h.w) {   // allée d'une case de chaque porte jusqu'à sa rue
+    const y0 = h.y + (h.porch ? 4 : 3), rue = y0 <= 7 ? 7 : y0 <= 16 ? 16 : 27;
+    pave(h.door, y0, h.door, rue);
+  }
+  LAYOUTS.quartier = L.map(r => r.join(''));
 }

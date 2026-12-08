@@ -31,6 +31,7 @@ export function examineText(S, tx, ty) {
     return S.social && S.social.franck && S.social.franck.points >= 750 ? E.franckOpen : E.franck;
   }
   if (sc === 'town' && (t === '^' || t === 'w')) return t === '^' ? K.cliff : K.river;
+  if (sc === 'town' && (t === 'Y' || t === 'Q')) return t === 'Y' ? K.resto : K.ecole;   // 08/12 : Y était lu comme une botte de foin
   if (sc === 'town') return t === 'R' ? K.bar : t === 'E' ? K.sheriff : t === 'T' ? K.treeTown : t === 'L' ? (S.village && S.village.done.includes('lampadaires') ? K.Lon : K.L) : K[t] || null;
   if (sc === 'foret') return null;   // 27/11 (lot 1, [24]) : les arbres de la forêt se coupent (pas de commentaire à chaque coup) ; seul le gros arbre qui barre le passage parle (blockers.js)
   if (sc === 'plage' && t === 'Z') return K.whale;   // 29/11 : le squelette de baleine

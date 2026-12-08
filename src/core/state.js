@@ -4,7 +4,7 @@ import { LEVELS } from '../systems/level.js';
 // État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre.
 export function defaultState() {
   return {
-    v: CFG.VERSION, townX2: true, housesX2: true, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
+    v: CFG.VERSION, townX2: true, housesX2: true, ecoleX2: true, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
        // 25/11 : boost = coup de vitesse du coca { speed, left (ms) }
       bigRock: { hits: 0, letter: false, read: false, met: false },
       plage: { day: null, loot: {} },   // 29/11 : coquillages et crabes du jour sur la plage
@@ -70,7 +70,7 @@ export function migrate(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const s = Object.assign(defaultState(), raw);
   if (!raw.townX2) { if (raw.scene === 'town' && typeof s.x === 'number') { s.x *= 2; s.y *= 2; } s.townX2 = true; }   // 08/12 : centre-ville agrandi ×2 : le héros resté en ville est recalé
-  if (!raw.housesX2) { if (['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson'].includes(raw.scene)) { s.x = 4; s.y = 6; } s.housesX2 = true; }   // 08/12 : maisons agrandies
+  if (!raw.housesX2 || !raw.ecoleX2) { if ([...(raw.housesX2 ? [] : ['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson']), 'ecole'].includes(raw.scene)) { s.x = 4; s.y = 6; } s.housesX2 = true; s.ecoleX2 = true; }   // 08/12 : maisons agrandies
   if (!raw.vus) s.vus = { '*': 1 };   // 04/12 : partie d'avant l'Aide progressive : ses joueurs ont déjà exploré
   const d = defaultState();
   const base = { ...d.look }; if (raw.look && raw.look.extra === undefined) { delete base.extra; delete base.extraC; }   // ancien format : la salopette venait de look.overalls
