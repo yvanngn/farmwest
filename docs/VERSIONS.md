@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.109** — 2026-12-08 22:39 — test du grand arbre
 - **0.6.108** — 2026-12-08 22:35 — école, quartier, entrées, grand arbre au nord-ouest
 - **0.6.107** — 2026-12-08 07:30 — centre-ville ×2 : tests et taille exportée
 - **0.6.106** — 2026-12-08 07:25 — centre-ville deux fois plus grand
