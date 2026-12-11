@@ -1364,3 +1364,13 @@ export const TOWN_X2 = 2;
   }
   LAYOUTS.quartier = L.map(r => r.join(''));
 }
+
+// 11/12 (l'utilisateur : « les portes du saloon et du restaurant sont légèrement décalées ») : chaque porte de bâtiment du
+// centre-ville est sur la case du milieu (townDoorX), le dessin est centré sur cette case, et on ressort pile devant.
+export const townDoorX = b => b.x + Math.floor(b.w / 2);
+for (const b of Object.values(TOWN_B)) {
+  const d = SCENES.town.doors.find(o => o.x >= b.x && o.x < b.x + b.w && o.y >= b.y && o.y < b.y + b.h); if (!d) continue;
+  d.x = townDoorX(b);
+  const back = SCENES[d.to] && (SCENES[d.to].doors || []).find(o => o.to === 'town');
+  if (back && back.spawn) back.spawn = { x: d.x + .5, y: back.spawn.y };
+}
