@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { entranceTile } from '../src/systems/entree.js';
-import { TOWN_B, SCENES, SHOP_OF, LAYOUTS, HAUT_FLOOR, HAUT_STOP } from '../src/world/scenes.js';
+import { TOWN_B, SCENES, SHOP_OF, LAYOUTS, HAUT_FLOOR, HAUT_STOP, townDoorX } from '../src/world/scenes.js';
 
 test('toucher la façade d\'un magasin vise la case devant la porte (bas du plan, milieu)', () => {
   for (const k of Object.keys(SHOP_OF)) {
     const b = TOWN_B[k]; if (!b) continue;
     const e = entranceTile('town', b.x + 1, b.y + 1);
-    assert.deepEqual(e, { tx: b.x + (b.w >> 1), ty: b.y + b.h - 1 }, k);
+    assert.deepEqual(e, { tx: townDoorX(b), ty: b.y + b.h - 1 }, k);   // 11/12 : sous la porte dessinée
   }
 });
 
