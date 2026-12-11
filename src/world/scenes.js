@@ -1367,7 +1367,15 @@ export const TOWN_X2 = 2;
 
 // 11/12 (l'utilisateur : « les portes du saloon et du restaurant sont légèrement décalées ») : chaque porte de bâtiment du
 // centre-ville est sur la case du milieu (townDoorX), le dessin est centré sur cette case, et on ressort pile devant.
-export const townDoorX = b => b.x + Math.floor(b.w / 2);
+// Position de la porte DANS chaque dessin (0 = bord gauche, 1 = bord droit), relevée à l'œil sur chaque image le 11/12.
+export const TOWN_PORTE = { E: .70, J: .53, G: .38, A: .40, I: .48, O: .33, V: .37, Y: .65, Q: .50, R: .68, W: .49, U: .47, Z: .42, P: .49, K: .41, B: .48, N: .35, M: .50 };
+const LARGEUR_K = { Q: .72 };   // comme TOWN_BAT.k (decors.js)
+export const townDoorX = b => {
+  const k = Object.keys(TOWN_B).find(q => TOWN_B[q] === b), f = TOWN_PORTE[k];
+  if (f == null) return b.x + Math.floor(b.w / 2);
+  const W = (b.w + .6) * 16 * (LARGEUR_K[k] || 1), px = (b.x + b.w / 2) * 16 + (f - .5) * W;   // le dessin est centré sur le bâtiment
+  return Math.max(b.x, Math.min(b.x + b.w - 1, Math.floor(px / 16)));
+};
 for (const b of Object.values(TOWN_B)) {
   const d = SCENES.town.doors.find(o => o.x >= b.x && o.x < b.x + b.w && o.y >= b.y && o.y < b.y + b.h); if (!d) continue;
   d.x = townDoorX(b);

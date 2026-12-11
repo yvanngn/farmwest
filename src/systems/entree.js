@@ -14,7 +14,7 @@ export function entranceTile(sc, tx, ty) {
     for (const q of [...Object.keys(TOWN_BAT), 'R']) {
       const b = TOWN_B[q], n = q === 'R' ? (decor('saloon') ? 'saloon' : null) : batSprite(q); if (!b || !n) continue;
       const W = q === 'R' ? 270 : batWidth(q, b), bot = (b.y + b.h) * 16 + 7;
-      if (Math.abs(px - (townDoorX(b) + .5) * 16) <= W / 2 && py <= bot && py >= bot - decorH(n, W)) { k = q; break; }
+      if (Math.abs(px - (b.x + b.w / 2) * 16) <= W / 2 && py <= bot && py >= bot - decorH(n, W)) { k = q; break; }
     }
   }
   if (!k) return null;
