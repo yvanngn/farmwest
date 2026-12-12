@@ -92,21 +92,24 @@ test('27/11 (nuit) : scène de cœurs à 3 cœurs, une seule fois, avec un cadea
 });
 
 // 12/12 (l'utilisateur : « Igor va à la fête en saccade ; audite les routines pour que ce soit toujours fluide ») :
-// chaque habitant, 7 jours (fête d'accueil comprise), 10 pas par minute : jamais de saut dans une même scène, jamais bloqué en marche.
-test('12/12 : audit — tous les habitants se déplacent sans saut ni blocage pendant une semaine', async () => {
+// chaque habitant, 7 jours (fête d'accueil comprise) puis la veille, le jour et le lendemain de chaque fête de l'année, 10 pas par minute : jamais de saut dans une même scène, jamais bloqué en marche.
+test('12/12 : audit — tous les habitants se déplacent sans saut ni blocage (semaine 1 et toutes les fêtes)', async () => {
+  const { FETES } = await import('../src/systems/fetes.js');
+  const JOURS = [1, 2, 3, 4, 5, 6, 7].map(d => [0, d]);
+  for (const F of Object.values(FETES)) for (const d of [F.jour - 1, F.jour, F.jour + 1]) if (d >= 1 && d <= 30) JOURS.push([F.saison, d]);
   const { placeSmooth, finSmooth } = await import('../src/systems/npcwalk.js');
   const { fetePlace } = await import('../src/systems/fete.js');
   const g = makeGame({ state: { day: 1, minute: 360, weather: 'sun' } }); const S = g.S;
   const SC = (await import('../src/world/scenes.js')).SCENES, sauts = new Map(), bloque = new Map();
-  for (let d = 1; d <= 7; d++) for (let m = 360; m < 1440; m++) for (let k = 0; k < 10; k++) {
-    S.day = d; S.minute = m; const t = m + k / 10 + d * 1e4, tr = (d * 1440 + m + k / 10);
+  for (let j = 0; j < JOURS.length; j++) for (let m = 360; m < 1440; m++) for (let k = 0; k < 10; k++) {
+    const [sa, d] = JOURS[j]; S.season = sa; S.day = d; S.minute = m; const t = m + k / 10 + j * 1e4, tr = (j * 1440 + m + k / 10);
     for (const id in g.npcs) { const n = g.npcs[id]; placeSmooth(n, t, () => placeNPC(n, S), () => { S.minute = m + 1; try { placeNPC(n, S); } finally { S.minute = m; } }, tr); }
-    const q = (await import('../src/systems/fete.js')).feteQ(S); q.on = d === 2 && m >= 600 && m < 900;   // la fête d'accueil le 2e jour, 10 h – 15 h
+    const q = (await import('../src/systems/fete.js')).feteQ(S); q.on = sa === 0 && d === 2 && m >= 600 && m < 900;   // la fête d'accueil le 2e jour, 10 h – 15 h
     fetePlace(g);
     for (const id in g.npcs) { const n = g.npcs[id], a = n._last ? { ...n._last } : null; finSmooth(n, t, tr);
-      if (a && a.scene !== n.scene && a.scene !== 'none' && n.scene !== 'none' && SC[n.scene] && !(SC[n.scene].doors || []).some(o => Math.hypot(o.x + .5 - n.x, o.y + .5 - n.y) < 4) && !sauts.has(id)) sauts.set(id, `jour ${d} ${m} min : apparaît en ${n.scene} ${n.x.toFixed(1)},${n.y.toFixed(1)} (venait de ${a.scene})`);
-      if (a && a.scene === n.scene && n.scene !== 'none') { const dd = Math.hypot(a.x - n.x, a.y - n.y); if (dd > 2.5 && !sauts.has(id)) sauts.set(id, `jour ${d} ${m} min : ${n.scene} ${a.x.toFixed(1)},${a.y.toFixed(1)} → ${n.x.toFixed(1)},${n.y.toFixed(1)}`); }
-      if (n.glide && tr - n.glide.t0 > 9 && !bloque.has(id)) bloque.set(id, `jour ${d} ${m}`); }
+      if (a && a.scene !== n.scene && a.scene !== 'none' && n.scene !== 'none' && SC[n.scene] && !(SC[n.scene].doors || []).some(o => Math.hypot(o.x + .5 - n.x, o.y + .5 - n.y) < 4) && !sauts.has(id)) sauts.set(id, `saison ${sa} jour ${d} ${m} min : apparaît en ${n.scene} ${n.x.toFixed(1)},${n.y.toFixed(1)} (venait de ${a.scene})`);
+      if (a && a.scene === n.scene && n.scene !== 'none') { const dd = Math.hypot(a.x - n.x, a.y - n.y); if (dd > 2.5 && !sauts.has(id)) sauts.set(id, `saison ${sa} jour ${d} ${m} min : ${n.scene} ${a.x.toFixed(1)},${a.y.toFixed(1)} → ${n.x.toFixed(1)},${n.y.toFixed(1)}`); }
+      if (n.glide && tr - n.glide.t0 > 9 && !bloque.has(id)) bloque.set(id, `saison ${sa} jour ${d} ${m}`); }
   }
   assert.deepEqual([...sauts].map(([i, s]) => i + ' : ' + s), [], 'sauts');
   assert.deepEqual([...bloque].map(([i, s]) => i + ' : ' + s), [], 'bloqués');
