@@ -13,7 +13,7 @@ export function dbl(L) {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const c = L[y][x], inner = x > 0 && x < W - 1 && y > 1 && y < H - 1; if (inner && c === '.') continue;
     const w = x > 0 && x < W - 1 ? 2 : 1, h = y > 1 && y < H - 1 ? 2 : 1, X = agx(x, W), Y = agy(y, H);
-    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) m[Y + dy][X + dx] = c === 'D' && dx > 0 ? '#' : c === 'e' && (dx || dy) ? '.' : c;   // la porte et l'escalier restent d'une case
+    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) m[Y + dy][X + dx] = c === 'e' && (dx || dy) ? '.' : c;   // la porte et l'escalier restent d'une case
   }
   return m.map(r => r.join(''));
 }
@@ -91,7 +91,7 @@ export function applyHome(S) {
     const L = P[sc];
     if (!L) continue;
     LAYOUTS[sc] = L;
-    const doors = sc === 'maison' ? [{ ...DOOR0, ...OUT }] : [{ ...UP_DOOR, to: 'maison', spawn: sc === 'maison_etage' ? { x: STAIRS_UP.x - .5, y: STAIRS_UP.y + .5 } : { x: STAIRS_DOWN.x + 1.5, y: STAIRS_DOWN.y + .5 } }];
+    const doors = sc === 'maison' ? [{ ...DOOR0, ...OUT }, { ...DOOR0, ...OUT, x: OUT.x + 1 }] : [{ ...UP_DOOR, to: 'maison', spawn: sc === 'maison_etage' ? { x: STAIRS_UP.x - .5, y: STAIRS_UP.y + .5 } : { x: STAIRS_DOWN.x + 1.5, y: STAIRS_DOWN.y + .5 } }];
     if (sc === 'maison' && P.maison_etage) doors.push({ ...STAIRS_UP, to: 'maison_etage', spawn: { ...SPAWN_STAIRS } });
     if (sc === 'maison' && P.maison_cave) doors.push({ ...STAIRS_DOWN, to: 'maison_cave', spawn: { ...SPAWN_STAIRS } });
     SCENES[sc] = { ...(SCENES[sc] || {}), W: L[0].length, H: L.length, doors, ...(sc === 'maison_cave' ? { dark: true } : {}) };
@@ -104,7 +104,7 @@ export function homeFor(lot, home) {
   const sc = 'maison@' + lot, k = (home.lvl || 1) + ':' + (home.rooms || []).join(','); if (seenFor[sc] === k || !SCENES[sc]) return false; seenFor[sc] = k;
   const P = homeLayouts(home, BASE), L = P.maison, out = SCENES[sc].doors.find(d => /^farm/.test(d.to)) || SCENES[sc].doors[0];
   // 27/11 (nuit) : son étage et sa cave aussi (mêmes escaliers que chez soi, scènes « maison_etage@N », « maison_cave@N »)
-  const doors = [{ ...out, ...OUT }];
+  const doors = [{ ...out, ...OUT }, { ...out, ...OUT, x: OUT.x + 1 }];
   if (P.maison_etage) doors.push({ ...STAIRS_UP, to: 'maison_etage@' + lot, spawn: { ...SPAWN_STAIRS } });
   if (P.maison_cave) doors.push({ ...STAIRS_DOWN, to: 'maison_cave@' + lot, spawn: { ...SPAWN_STAIRS } });
   LAYOUTS[sc] = L; SCENES[sc] = { ...SCENES[sc], W: L[0].length, H: L.length, doors };

@@ -1294,7 +1294,7 @@ for (const s of AGRANDIS) {
     if (inner && !mur(c)) continue;
     const X = agX(s, x), Y = agY(s, y), w = x > 0 && x < W - 1 ? 2 : 1, h = y > 1 && y < H - 1 ? 2 : 1;
     const large = c === 'D' && (L[y][x - 1] === 'D' || L[y][x + 1] === 'D');   // 12/12 : porte de 2 cases (boutiques) → 4 cases ; porte d'une case (maisons) : inchangée
-    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) m[Y + dy][X + dx] = c === 'D' && dx > 0 && !large ? '#' : c;
+    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) m[Y + dy][X + dx] = c;   // 12/12 (suite : « agrandir les sorties ») : toute porte est doublée (1 → 2 cases, 2 → 4)
   }
   const vu = new Set();   // meubles : chaque groupe garde sa forme et sa taille
   for (let y = 2; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
@@ -1311,7 +1311,7 @@ for (const s of AGRANDIS) {
   Sc.W = NW; Sc.H = NH;
   Sc.doors = Sc.doors.flatMap(d => { const o = { ...d }; let t = agT(s, d.x, d.y);
     if (L[d.y] && L[d.y][d.x] === 'e') { let x0 = d.x, y0 = d.y; while (L[y0 - 1] && L[y0 - 1][d.x] === 'e') y0--; while (L[d.y][x0 - 1] === 'e') x0--; t = { x: agX(s, x0) + d.x - x0, y: agY(s, y0) + d.y - y0 }; }   // l'escalier garde sa forme : sa porte suit sa case
-    Object.assign(o, t); const wide = L[d.y] && L[d.y][d.x] === 'D' && (L[d.y][d.x - 1] === 'D' || L[d.y][d.x + 1] === 'D'); return wide ? [o, { ...o, x: t.x + 1 }] : [o]; });   // 12/12 : une porte de 2 cases en fait 4
+    Object.assign(o, t); const wide = L[d.y] && L[d.y][d.x] === 'D' && d.x > 0 && d.x < W - 1; return wide ? [o, { ...o, x: t.x + 1 }] : [o]; });   // 12/12 : une porte de 2 cases en fait 4
 }
 Object.assign(SHOP_SPAWN, agC('shop_forge', { ...SHOP_SPAWN })); Object.assign(VENDOR_POS, agC('shop_forge', { ...VENDOR_POS }));   // 12/12 : arrivée dans une boutique et place du vendeur, sur le plan doublé (toutes les boutiques ont le même)
 for (const [n, Sc] of Object.entries(SCENES)) for (const d of Sc.doors || []) if (AGRANDIS.has(d.to) && d.spawn && !d._ag) { d.spawn = agC(d.to, d.spawn); d._ag = 1; }

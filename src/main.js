@@ -577,7 +577,7 @@ function frame(now) {
     // on entre directement en marchant vers une porte (si c'est possible)
     { const S = g.S, k = input.keys, moving = k.up || k.down || k.left || k.right || k.ax || k.ay, ft = facingTile(S);
       g.doorCd = Math.max(0, (g.doorCd || 0) - dt);
-      if (moving && !dialog.isOpen && g.doorCd <= 0 && Math.hypot(ft.tx + .5 - S.x, ft.ty + .5 - S.y) < 1.25) { const e = doorAt(S.scene || 'farm', ft.tx, ft.ty) ? ft : marcheEntre(S.scene, ft.tx, ft.ty); if (e) { g.doorCd = 1; act(g, e.tx, e.ty); } } }
+      if (moving && !dialog.isOpen && g.doorCd <= 0 && Math.hypot(ft.tx + .5 - S.x, ft.ty + .5 - S.y) < 1.25) { const e = doorAt(S.scene || 'farm', ft.tx, ft.ty) ? ft : S.dir === 1 ? marcheEntre(S.scene, ft.tx, ft.ty) : null; if (e) { g.doorCd = 1; act(g, e.tx, e.ty); } } }
     // objets au sol : ramassés en passant ; sac plein → proposer un échange (une fois par case)
     { const S = g.S, tx = Math.floor(S.x), ty = Math.floor(S.y - .2), here = tx + ',' + ty;
       // 04/12 (chantier qualité, test à deux) : les objets posés par un AUTRE joueur se ramassent aussi en passant (avant, seulement si l'on avait

@@ -32,10 +32,14 @@ export function entranceTile(sc, tx, ty) {
 }
 
 // 12/12 (l'utilisateur : « la mairie n'est pas accessible en entrant direct ») : en marchant contre la façade d'un commerce du centre-ville, on entre (comme pour une porte)
-// 12/12 (suite : « la zone de détection du bar est très petite ») : aussi pour un bâtiment qui a une porte (bar, restaurant, école…) : toute la façade (son emprise entière) mène à sa porte.
+// 12/12 (suite : « tu as fait du zèle, j'entre dans la forge par l'enclume ») : seulement en marchant vers la porte : rangée du bas du bâtiment,
+// à une case au plus de la porte (3 cases de large) ; jamais par les côtés ni par le haut.
 export function marcheEntre(sc, tx, ty) {
   if (sc !== 'town') return null;
-  if (SHOP_OF[tileAt(sc, tx, ty)]) return { tx, ty };
-  for (const b of Object.values(TOWN_B)) if (tx >= b.x && tx < b.x + b.w && ty >= b.y && ty < b.y + b.h) { const d = (SCENES.town.doors || []).find(o => o.x >= b.x && o.x < b.x + b.w && o.y >= b.y && o.y < b.y + b.h); if (d) return { tx: d.x, ty: d.y }; }
+  for (const q of Object.keys(TOWN_B)) { const b = TOWN_B[q], dx = townDoorX(b);
+    if (ty !== b.y + b.h - 1 || Math.abs(tx - dx) > 1) continue;
+    if (SHOP_OF[q]) return { tx: dx, ty };
+    const d = (SCENES.town.doors || []).find(o => o.x >= b.x && o.x < b.x + b.w && o.y >= b.y && o.y < b.y + b.h); if (d) return { tx: d.x, ty: d.y };
+  }
   return null;
 }

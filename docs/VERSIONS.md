@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.122** — 2026-12-12 14:22 — Entrée au pas seulement devant la porte ; sorties des intérieurs doublées
 - **0.6.121** — 2026-12-12 13:04 — Routes du centre-ville deux fois moins larges, entrée par toute la façade
 - **0.6.120** — 2026-12-12 12:24 — Mairie : on entre en marchant contre la façade ; fontaine rapprochée
 - **0.6.119** — 2026-12-12 12:06 — Tests adaptés à la cabane doublée
