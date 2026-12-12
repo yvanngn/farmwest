@@ -4,7 +4,7 @@
 // et le gilet posés dessus, recolorés eux aussi. Planche composée une fois par look (cache), profil droit en miroir préparé une fois.
 // Marche : 5 × 3 cases (4 pas + debout ; face, dos, profil gauche). Geste de pioche (aussi pour la hache, en attendant) : 3 × 3.
 export const CALQ = { marche: { cw: 150, ch: 205, cols: 5, rows: 3 }, pioche: { cw: 260, ch: 245, cols: 3, rows: 3 } };   // 05/12 (soir) : dessin de Gemini gardé en quasi pleine définition (voir assets/calques/calques.json)
-export const CALQ_COIFFURES = ['', 'bataille', 'longs'];
+const CALQ_COIFFURES = ['', 'bataille', 'longs'];
 export const CALQ_DEFAUT = { coiffure: 'bataille', cheveux: '#7a4b2a', chemise: '#c0342e', manches: '#c0342e', pantalon: '#3a5a9a', bottes: '#6a3e22', ceinture: '#8a5a32', gilet: '', giletC: '#a0602e' };
 const IMG = {}, REV = '?r=11';
 const img = n => { if (typeof Image === 'undefined') return null; if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = 'assets/calques/' + n + '.webp' + REV; } return IMG[n].complete && IMG[n].naturalWidth ? IMG[n] : null; };

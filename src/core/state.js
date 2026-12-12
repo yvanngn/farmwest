@@ -6,7 +6,7 @@ import { cabX2 } from '../systems/home.js';
 // État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre.
 export function defaultState() {
   return {
-    v: CFG.VERSION, townX2: true, housesX2: true, ecoleX2: true, intX2: true, cabX2: true, townSerre: true, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
+    v: CFG.VERSION, townX2: true, housesX2: true, ecoleX2: true, intX2: true, cabX2: true, townSerre: true, agenda: null, bagToile: null, blackjack: null, buffs: null, bynou: null, coopJob: null, cuisine: null, daily: null, dedale: null, equip: null, fetes: null, flags: null, force: null, forecast: null, foret: null, forge: null, furni: null, gforet: null, golgo: null, home: null, journal: null, mail: null, michouIn: null, mounds: null, museum: null, placards: null, placingF: null, quests: null, quickAuto: null, raoul: null, records: null, resto: null, stand: null, succes: null, toPlace: null, treeSeed: null, veto: null, week1: null, wishes: null, zones: null, zoo: null, ztrees: null,   /* 12/12 : champs créés à la volée par les systèmes (audit) : null = « pas encore créé » (chaque système fait S.x ||= …) */ boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
        // 25/11 : boost = coup de vitesse du coca { speed, left (ms) }
       bigRock: { hits: 0, letter: false, read: false, met: false },
       plage: { day: null, loot: {} },   // 29/11 : coquillages et crabes du jour sur la plage

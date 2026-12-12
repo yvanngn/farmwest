@@ -306,7 +306,7 @@ export const restDir = n => n.restDir ?? 0;
 export const shownDir = (g, id, n) => g.talkWith === id && n.talkDir != null ? n.talkDir : n.dir;
 // Myst : il attend le joueur sur le quai ; après les premières pensées du héros, il vient lui parler (plan,
 // tente, liste des tâches, outil pour couper les arbres), puis redescend chez lui. Ensuite, il ne sort que le soir.
-export const MYST_WAKE = 3.5;
+const MYST_WAKE = 3.5;
 export function placeMyst(n, S) {
   const st = S.intro && S.intro.myst, R = n.route;
   n.sleeping = false;

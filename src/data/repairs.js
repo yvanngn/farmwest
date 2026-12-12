@@ -15,4 +15,4 @@ export const AXE_GROVE = [[3, 4], [10, 4], [4, 9], [10, 9], [2, 8], [11, 2]];   
 // Farmwest : chaque ferme a un grand arbre incassable ; la hache est plantée dans son tronc (lot 8).
 export const BIG_TREE = { x: 6, y: 5 };   // 08/12 (l'utilisateur) : au nord-ouest de la ferme, facile à trouver (il comble le coin vide)
 // Arrivée en train : quai de la gare, à l'ouest de la ferme.
-export const ARRIVAL = { x: 2.0, y: 20.6 };
+const ARRIVAL = { x: 2.0, y: 20.6 };

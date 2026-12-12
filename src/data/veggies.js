@@ -32,6 +32,6 @@ export const VEGGIES = [
 // et un peu plus long à chaque niveau. Ils ne se sèment toujours qu'à leur saison. 💡 répartition proposée par Claude.
 export const AGRI_GROW = { 2: 200, 3: 240, 4: 280, 5: 320 };   // secondes (le maïs : 180)
 for (let s = 0; s < 4; s++) VEGGIES.filter(v => v.s === s).sort((a, b) => (a.grow || 120) - (b.grow || 120)).forEach((v, i) => { v.lvl = [2, 3, 4, 5, 5][i]; v.grow = AGRI_GROW[v.lvl]; });
-export const vegLevel = id => (VEGGIES.find(v => v.id === id) || {}).lvl || 1;
+const vegLevel = id => (VEGGIES.find(v => v.id === id) || {}).lvl || 1;
 export const seedOf = id => id + '_seed';
 export const seasonSeeds = season => VEGGIES.filter(v => v.s === season).map(v => seedOf(v.id));

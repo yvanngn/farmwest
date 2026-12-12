@@ -43,7 +43,7 @@ export const MARGE = 8;   // lignes ajoutées en haut de chaque case (chapeaux)
 // sans le chignon sous un chapeau dessiné
 export const persoCoiffures = base => { const M = PERSO_MODELES[base] || PERSO_MODELES.h; return M.coiffures || PERSO_COIFFURES.filter(k => !(M.chapeau && k === 'chignon')); };
 export const normPerso = P => ({ ...PERSO_DEFAUT, ...(P || {}), c: { ...((P && P.c) || {}) }, base: P && PERSO_MODELES[P.base] ? P.base : 'h' });
-export const persoModele = P => PERSO_MODELES[normPerso(P).base];
+const persoModele = P => PERSO_MODELES[normPerso(P).base];
 export const persoKey = P => JSON.stringify(normPerso(P));
 
 const hex = h => [1, 3, 5].map(i => parseInt(String(h).slice(i, i + 2), 16) || 0);

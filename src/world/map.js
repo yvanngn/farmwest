@@ -23,7 +23,7 @@ export function buildingAt(built, x, y) {   // 27/11 (lot 7) : là où le joueur
   for (const id in BUILDINGS) { const p = bpos(built, id); if (p && x >= p.x0 && x <= p.x1 && y >= p.y0 && y <= p.y1) return id; }
   return null;
 }
-export const isCoop = (x, y, built = { coop: true }) => buildingAt(built, x, y) === 'coop';
+const isCoop = (x, y, built = { coop: true }) => buildingAt(built, x, y) === 'coop';
 // Maison de Luna, au bord du chemin, près du portail (porte en 20,31).
 export const isLunaHouse = () => false;   // Luna et Franck habitent maintenant le quartier (scène « quartier »)
 export const isLunaLot = () => false;

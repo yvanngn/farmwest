@@ -9,9 +9,9 @@ import { STAND_POS } from '../world/scenes.js';
 import { add, room } from './inventory.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const SUZIE_STAND = { x: STAND_POS.x + 2.6, y: STAND_POS.y + 1.3 };
-export const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT = { x: STAND_POS.x + 1, y: STAND_POS.y + 2.2 }, BUYER_TO = { x: STAND_POS.x + 12, y: STAND_POS.y + 2.6 };
-export const HAILEY_EXIT = { x: 12.5, y: 18.5 };   // 05/12 : la sortie sud de la place (chez elle, au quartier)
-export const BUYER_SPEED = 2.4;   // cases par seconde
+const BUYER_FROM = { x: STAND_POS.x - 7, y: STAND_POS.y + 2.2 }, BUYER_AT = { x: STAND_POS.x + 1, y: STAND_POS.y + 2.2 }, BUYER_TO = { x: STAND_POS.x + 12, y: STAND_POS.y + 2.6 };
+const HAILEY_EXIT = { x: 12.5, y: 18.5 };   // 05/12 : la sortie sud de la place (chez elle, au quartier)
+const BUYER_SPEED = 2.4;   // cases par seconde
 export const SUZIE_IDLE_DIR = 1;   // 24/11 : hors scène, Suzie est de dos, tournée vers son étal (debout, sans marcher)
 export const SUZIE_DAY = [420, 1140];   // 7 h – 19 h
 export const SUZIE_WALK = 24;   // 01/12 : minutes de jeu de marche entre chez elle et l'étal (= WALK_MIN, npcwalk.js)

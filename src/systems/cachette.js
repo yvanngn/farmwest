@@ -13,7 +13,7 @@ export const CACHE_SPAWN = agC('manu_cache', { x: 3.5, y: 4.6 });               
 export const GOLD_LOOT = { emerald: 2, ruby: 2, truffe_blanche_l: 1, gold_ore: 5, vanille: 5, griffe_marmotte: 2 };   // 💡 ingrédients rares
 const C = S => (S.cachette ||= { told: false, open: false, taken: false });
 export const manuFriend = S => !!(S.social && S.social.chef) && hearts(S.social.chef) >= MANU_CACHE_HEARTS;
-export const cacheOpen = S => !!(S.cachette && S.cachette.open);
+const cacheOpen = S => !!(S.cachette && S.cachette.open);
 
 // Parler à Manu : au maximum d'amitié, la 1re fois, il parle du livre (une fois).
 export function manuCacheTalk(g, n) {

@@ -6,7 +6,7 @@ import { add } from './inventory.js';
 import { gainPxp, XP } from './level.js';
 
 export const BEACH_DAILY = { shell_spiral: 7, shell_fan: 6, crab: 5 };   // 💡 nombre par jour
-export const BEACH_NAMES = { shell_spiral: 'Un coquillage spirale', shell_fan: 'Une coquille en éventail', crab: 'Un crabe' };
+const BEACH_NAMES = { shell_spiral: 'Un coquillage spirale', shell_fan: 'Une coquille en éventail', crab: 'Un crabe' };
 const sand = (L, x, y) => L[y] && 'sa'.includes(L[y][x] || '.');
 
 export function ensureBeach(g) {

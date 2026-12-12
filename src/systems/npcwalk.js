@@ -118,21 +118,37 @@ export const GLIDE_MIN = 8;   // 💡 ≈ 6 s
 export function placeSmooth(n, t, place, placeNext, tr) {
   n._virt = null; place();
   { const f = t - Math.floor(t);
-    if (placeNext && n.walking && !n.glide && f > 0) {
+    if (placeNext && n.walking && f > 0) {
       const A = { scene: n.scene, x: n.x, y: n.y }, keep = { ...n }; placeNext();
       const B = { scene: n.scene, x: n.x, y: n.y, walking: n.walking }; Object.assign(n, keep);
-      if (B.walking && B.scene === A.scene && Math.hypot(B.x - A.x, B.y - A.y) < 3) { n.x = A.x + (B.x - A.x) * f; n.y = A.y + (B.y - A.y) * f; }
+      if (B.walking && B.scene === A.scene && Math.hypot(B.x - A.x, B.y - A.y) < 60) { n.x = A.x + (B.x - A.x) * f; n.y = A.y + (B.y - A.y) * f; }
     } }
   if (tr === undefined) finSmooth(n, t);
 }
+const droit = (A, B, u) => A.scene === B.scene ? { scene: B.scene, x: A.x + (B.x - A.x) * u, y: A.y + (B.y - A.y) * u, dir: Math.abs(B.x - A.x) > Math.abs(B.y - A.y) ? (B.x > A.x ? 3 : 2) : (B.y > A.y ? 0 : 1) } : null;
+// court trajet dans la même zone : en ligne droite (le chemin case par case partirait du centre d'une case : petit saut)
+const glisse = (A, B, u) => { const d = A.scene === B.scene ? Math.hypot(B.x - A.x, B.y - A.y) : Infinity;
+  if (d < 6) return droit(A, B, u); const w = walkBetween(A, B, u); if (w && A.scene === B.scene && u < .1 && Math.hypot(w.x - A.x, w.y - A.y) > 1) return droit(A, B, u); return w || droit(A, B, u); };
+// trajet entre zones : à 6 cases par minute de jeu (3 fois le pas), au moins GLIDE_MIN, 40 min au plus
+const longTrajet = (A, B) => { const M = morceaux(A, B); return M ? Math.min(40, Math.max(GLIDE_MIN, M.reduce((s, m) => s + m.l, 0) / 6)) : GLIDE_MIN; };
 export function finSmooth(n, t, tr = t) {
   const prev = n._last;
   const cur = { scene: n.scene, x: n.x, y: n.y };
-  if (prev && !n.glide && !n.walking && prev.scene !== 'none' && tr - prev.t >= 0 && tr - prev.t < 5 &&
-      (prev.scene !== cur.scene || Math.hypot(prev.x - cur.x, prev.y - cur.y) > 2)) n.glide = { from: { scene: prev.scene, x: prev.x, y: prev.y }, t0: tr };
+  // 12/12 (audit des routines) : tout saut se rattrape à pied — même en marche (changement de tronçon, porte d'arrivée, début d'une fête…) ;
+  // un changement de zone en marche n'est normal que près d'une porte de la zone d'arrivée. Durée : 4 cases par minute de jeu, GLIDE_MIN au plus.
+  if (n.glide && prev && n.glide.vers !== cur.scene) n.glide = null;   // la destination a changé de zone en route : on repart d'où il est
+  if (prev && !n.glide && prev.scene !== 'none' && cur.scene !== 'none' && tr - prev.t >= 0 && tr - prev.t < 5) {
+    const d = prev.scene === cur.scene ? Math.hypot(prev.x - cur.x, prev.y - cur.y) : Infinity;
+    const porte = prev.scene !== cur.scene && n.walking && ((SCENES[cur.scene] || {}).doors || []).some(o => Math.hypot(o.x + .5 - cur.x, o.y + .5 - cur.y) < 4);
+    if ((d > (n.walking ? 1.2 : 2) && d < Infinity) || (d === Infinity && !porte)) n.glide = { from: { scene: prev.scene, x: prev.x, y: prev.y }, vers: cur.scene, to: { ...cur }, t0: tr, dur: d < Infinity ? Math.min(GLIDE_MIN, Math.max(.5, d / 4)) : longTrajet(prev, cur) };
+  }
   if (n.glide) {
-    const u = (tr - n.glide.t0) / GLIDE_MIN, w = u >= 0 && u < 1 ? walkBetween(n.glide.from, cur, u) : null;   // au-delà : arrivé (jamais bloqué en route)
-    if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; }
+    const fin = n.glide.t0 + (n.glide.dur || GLIDE_MIN), u = (tr - n.glide.t0) / (n.glide.dur || GLIDE_MIN);
+    // même zone : on rattrape petit à petit depuis la position affichée (la cible peut bouger : jamais de saut)
+    const ecart = prev && prev.scene === cur.scene ? Math.hypot(cur.x - prev.x, cur.y - prev.y) : Infinity;   // fini seulement une fois rattrapé (sinon : petit saut final)
+    const w = u >= 0 && (u < 1 || (ecart > .3 && ecart < Infinity)) ? (ecart < Infinity ? droit(prev, cur, Math.min(1, Math.max(0, tr - prev.t) / Math.max(.5, fin - prev.t), 20 * Math.max(0, tr - prev.t) / Math.max(.01, ecart)))   /* 20 cases par minute au plus */ : glisse(n.glide.from, n.glide.to || cur, Math.min(u, .999))) : null;   // entre zones : vers le point visé au départ (le chemin ne change pas en route)   // pas de chemin connu : en ligne droite, jamais de saut   // au-delà : arrivé (jamais bloqué en route)
+    if (w && !(w.scene === cur.scene && Math.hypot(w.x - cur.x, w.y - cur.y) < .05)) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; }
+    else if (w) n.glide = null;   // rattrapé : il reprend sa place (et sa pose)
     else n.glide = null;
   }
   n._last = n.scene === 'none' && n._virt ? { ...n._virt, t: tr } : { scene: n.scene, x: n.x, y: n.y, t: tr };

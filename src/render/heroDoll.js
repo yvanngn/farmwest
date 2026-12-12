@@ -17,8 +17,8 @@ export const DOLL_OPTS = {
   pants: ['#3a5a8a', '#4a4a52', '#6a5236', '#8a3a2a'],
   hat: ['', 'cowboy', 'paille']
 };
-export const HAIR_LABELS = { 0: 'Courts', 1: 'Longs', 3: 'Chignon', 4: 'Queue' };
-export const TOP_LABELS = { plaid: 'Carreaux', plain: 'Unie' };
+const HAIR_LABELS = { 0: 'Courts', 1: 'Longs', 3: 'Chignon', 4: 'Queue' };
+const TOP_LABELS = { plaid: 'Carreaux', plain: 'Unie' };
 
 const O = '#241612';
 // Lignes centrées sur 22 colonnes (les lignes de 22 caractères sont placées telles quelles).

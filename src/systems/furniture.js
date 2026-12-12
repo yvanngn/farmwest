@@ -13,7 +13,7 @@ export const furniIn = (S, sc) => (S.furni && S.furni[sc]) || [];
 export const size = (id, r) => { const f = FURN[id]; return r % 2 ? [f.h, f.w] : [f.w, f.h]; };
 export const cells = p => { const [w, h] = size(p.id, p.r || 0), out = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) out.push([p.x + x, p.y + y]); return out; };
 export const furniAt = (S, sc, x, y) => { const L = furniIn(S, sc).filter(p => cells(p).some(([a, b]) => a === x && b === y)); return L.find(p => !FURN[p.id].walk) || L[0] || null; };   // le meuble avant le tapis
-export const blocksAt = (S, sc, x, y) => { const p = furniAt(S, sc, x, y); return !!p && !FURN[p.id].walk; };
+const blocksAt = (S, sc, x, y) => { const p = furniAt(S, sc, x, y); return !!p && !FURN[p.id].walk; };
 // Rectangle visé : devant le héros (la case regardée est le coin le plus proche)
 export function ghostAt(S, tx, ty, id, r) { const [w, h] = size(id, r), dir = S.dir || 0; return { x: dir === 2 ? tx - w + 1 : tx, y: dir === 1 ? ty - h + 1 : ty, w, h }; }
 export function canPlaceF(S, sc, G, id) {

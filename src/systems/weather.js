@@ -52,4 +52,4 @@ export function meteoCultures(g, CROPS, saisonDe = () => null) {
   }
   return res;
 }
-export const isDry = w => w === 'drought';
+const isDry = w => w === 'drought';

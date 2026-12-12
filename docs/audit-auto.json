@@ -1,5 +1,5 @@
 {
- "date": "12/12/2026 23:27:55",
+ "date": "12/12/2026 23:52:41",
  "version": "0.6.126",
  "deadFiles": [
   {
@@ -20,79 +20,9 @@
    "tests": true
   },
   {
-   "file": "src/data/heartscenes.js",
-   "name": "HEART_LEVELS",
-   "tests": false
-  },
-  {
-   "file": "src/data/recipes.js",
-   "name": "START_RECIPES",
-   "tests": false
-  },
-  {
-   "file": "src/data/repairs.js",
-   "name": "ARRIVAL",
-   "tests": false
-  },
-  {
-   "file": "src/data/tools.js",
-   "name": "UPGRADABLE",
-   "tests": false
-  },
-  {
-   "file": "src/data/veggies.js",
-   "name": "vegLevel",
-   "tests": false
-  },
-  {
-   "file": "src/data/wild.js",
-   "name": "ROOM_W",
-   "tests": false
-  },
-  {
-   "file": "src/data/wild.js",
-   "name": "CAVE_FLOOR",
-   "tests": false
-  },
-  {
-   "file": "src/data/wild.js",
-   "name": "ROOM_MOBS",
-   "tests": false
-  },
-  {
-   "file": "src/data/wild.js",
-   "name": "ZROCK_COUNT",
-   "tests": false
-  },
-  {
    "file": "src/net/server.js",
    "name": "savedName",
    "tests": true
-  },
-  {
-   "file": "src/render/calques.js",
-   "name": "CALQ_COIFFURES",
-   "tests": false
-  },
-  {
-   "file": "src/render/ground.js",
-   "name": "WATER",
-   "tests": false
-  },
-  {
-   "file": "src/render/heroDoll.js",
-   "name": "HAIR_LABELS",
-   "tests": false
-  },
-  {
-   "file": "src/render/heroDoll.js",
-   "name": "TOP_LABELS",
-   "tests": false
-  },
-  {
-   "file": "src/render/perso.js",
-   "name": "persoModele",
-   "tests": false
   },
   {
    "file": "src/render/tenue.js",
@@ -110,79 +40,14 @@
    "tests": true
   },
   {
-   "file": "src/systems/blockers.js",
-   "name": "TOO_WEAK",
-   "tests": false
-  },
-  {
-   "file": "src/systems/cachette.js",
-   "name": "cacheOpen",
-   "tests": false
-  },
-  {
-   "file": "src/systems/cuisine.js",
-   "name": "CUISINE_VITESSE",
-   "tests": false
-  },
-  {
-   "file": "src/systems/cuisine.js",
-   "name": "estNourriture",
-   "tests": false
-  },
-  {
-   "file": "src/systems/etal.js",
-   "name": "BUYER_FROM",
-   "tests": false
-  },
-  {
-   "file": "src/systems/etal.js",
-   "name": "HAILEY_EXIT",
-   "tests": false
-  },
-  {
-   "file": "src/systems/etal.js",
-   "name": "BUYER_SPEED",
-   "tests": false
-  },
-  {
    "file": "src/systems/farms.js",
    "name": "neighborLot",
    "tests": true
   },
   {
-   "file": "src/systems/furniture.js",
-   "name": "blocksAt",
-   "tests": false
-  },
-  {
-   "file": "src/systems/grattage.js",
-   "name": "TICKET_PRIX",
-   "tests": false
-  },
-  {
    "file": "src/systems/mail.js",
    "name": "tisaneMail",
    "tests": true
-  },
-  {
-   "file": "src/systems/market.js",
-   "name": "BOTS",
-   "tests": false
-  },
-  {
-   "file": "src/systems/plage.js",
-   "name": "BEACH_NAMES",
-   "tests": false
-  },
-  {
-   "file": "src/systems/saloon.js",
-   "name": "KITCHEN",
-   "tests": false
-  },
-  {
-   "file": "src/systems/social.js",
-   "name": "MYST_WAKE",
-   "tests": false
   },
   {
    "file": "src/systems/stand.js",
@@ -210,29 +75,14 @@
    "tests": true
   },
   {
-   "file": "src/systems/weather.js",
-   "name": "isDry",
-   "tests": false
-  },
-  {
    "file": "src/systems/wild.js",
    "name": "openWild",
    "tests": true
   },
   {
-   "file": "src/systems/wild.js",
-   "name": "ensureRocks",
-   "tests": false
-  },
-  {
    "file": "src/ui/install.js",
    "name": "installed",
    "tests": true
-  },
-  {
-   "file": "src/world/map.js",
-   "name": "isCoop",
-   "tests": false
   },
   {
    "file": "src/world/map.js",
@@ -447,277 +297,7 @@
    "kb": 33
   }
  ],
- "lostFields": [
-  {
-   "field": "agenda",
-   "files": [
-    "src/systems/calendar.js"
-   ]
-  },
-  {
-   "field": "bagToile",
-   "files": [
-    "src/systems/cooking.js"
-   ]
-  },
-  {
-   "field": "blackjack",
-   "files": [
-    "src/systems/saloon.js"
-   ]
-  },
-  {
-   "field": "buffs",
-   "files": [
-    "src/systems/alchemy.js"
-   ]
-  },
-  {
-   "field": "bynou",
-   "files": [
-    "src/systems/bynou.js"
-   ]
-  },
-  {
-   "field": "coopJob",
-   "files": [
-    "src/systems/coopjob.js"
-   ]
-  },
-  {
-   "field": "cuisine",
-   "files": [
-    "src/systems/cuisine.js"
-   ]
-  },
-  {
-   "field": "daily",
-   "files": [
-    "src/systems/daily.js"
-   ]
-  },
-  {
-   "field": "dedale",
-   "files": [
-    "src/systems/dedale.js"
-   ]
-  },
-  {
-   "field": "equip",
-   "files": [
-    "src/systems/equip.js"
-   ]
-  },
-  {
-   "field": "fetes",
-   "files": [
-    "src/systems/fetes.js"
-   ]
-  },
-  {
-   "field": "flags",
-   "files": [
-    "src/systems/admin.js",
-    "src/systems/blockers.js"
-   ]
-  },
-  {
-   "field": "force",
-   "files": [
-    "src/systems/player.js"
-   ]
-  },
-  {
-   "field": "forecast",
-   "files": [
-    "src/systems/calendar.js"
-   ]
-  },
-  {
-   "field": "foret",
-   "files": [
-    "src/systems/foret.js",
-    "src/world/scenes.js"
-   ]
-  },
-  {
-   "field": "forge",
-   "files": [
-    "src/systems/forge.js"
-   ]
-  },
-  {
-   "field": "furni",
-   "files": [
-    "src/systems/furniture.js"
-   ]
-  },
-  {
-   "field": "gforet",
-   "files": [
-    "src/systems/battle.js",
-    "src/systems/gforet.js"
-   ]
-  },
-  {
-   "field": "golgo",
-   "files": [
-    "src/systems/golgolas.js"
-   ]
-  },
-  {
-   "field": "home",
-   "files": [
-    "src/systems/home.js"
-   ]
-  },
-  {
-   "field": "journal",
-   "files": [
-    "src/systems/journal.js"
-   ]
-  },
-  {
-   "field": "mail",
-   "files": [
-    "src/systems/mail.js"
-   ]
-  },
-  {
-   "field": "michouIn",
-   "files": [
-    "src/systems/counters.js"
-   ]
-  },
-  {
-   "field": "mounds",
-   "files": [
-    "src/systems/mounds.js"
-   ]
-  },
-  {
-   "field": "museum",
-   "files": [
-    "src/systems/museum.js"
-   ]
-  },
-  {
-   "field": "placards",
-   "files": [
-    "src/systems/cuisine.js"
-   ]
-  },
-  {
-   "field": "placingF",
-   "files": [
-    "src/systems/actions.js",
-    "src/systems/furniture.js"
-   ]
-  },
-  {
-   "field": "quests",
-   "files": [
-    "src/systems/camp.js",
-    "src/systems/ecole.js",
-    "src/systems/etal.js",
-    "src/systems/farming.js",
-    "src/systems/fete.js",
-    "src/systems/fishing.js",
-    "src/systems/ghost.js",
-    "src/systems/pots.js",
-    "src/systems/redrhum.js",
-    "src/systems/resto.js",
-    "src/systems/rouky.js",
-    "src/systems/time.js",
-    "src/systems/wild.js"
-   ]
-  },
-  {
-   "field": "quickAuto",
-   "files": [
-    "src/systems/inventory.js"
-   ]
-  },
-  {
-   "field": "raoul",
-   "files": [
-    "src/systems/raoul.js"
-   ]
-  },
-  {
-   "field": "records",
-   "files": [
-    "src/systems/grattage.js"
-   ]
-  },
-  {
-   "field": "resto",
-   "files": [
-    "src/systems/resto.js"
-   ]
-  },
-  {
-   "field": "stand",
-   "files": [
-    "src/systems/stand.js"
-   ]
-  },
-  {
-   "field": "succes",
-   "files": [
-    "src/systems/succes.js"
-   ]
-  },
-  {
-   "field": "toPlace",
-   "files": [
-    "src/systems/economy.js",
-    "src/systems/placement.js"
-   ]
-  },
-  {
-   "field": "treeSeed",
-   "files": [
-    "src/main.js"
-   ]
-  },
-  {
-   "field": "veto",
-   "files": [
-    "src/systems/veto.js"
-   ]
-  },
-  {
-   "field": "week1",
-   "files": [
-    "src/systems/week1.js"
-   ]
-  },
-  {
-   "field": "wishes",
-   "files": [
-    "src/systems/wishes.js"
-   ]
-  },
-  {
-   "field": "zones",
-   "files": [
-    "src/world/scenes.js"
-   ]
-  },
-  {
-   "field": "zoo",
-   "files": [
-    "src/systems/zoo.js"
-   ]
-  },
-  {
-   "field": "ztrees",
-   "files": [
-    "src/systems/zonetrees.js"
-   ]
-  }
- ],
+ "lostFields": [],
  "ruleHits": [],
  "hardTexts": [],
  "later": {
@@ -755,7 +335,7 @@
    "file": "src/core/events.js",
    "lines": 10,
    "direct": [],
-   "indirect": 74
+   "indirect": 75
   },
   {
    "file": "src/core/game.js",
@@ -765,7 +345,7 @@
     "helpers.js",
     "jouable.test.js"
    ],
-   "indirect": 71
+   "indirect": 72
   },
   {
    "file": "src/core/genre.js",
@@ -773,7 +353,7 @@
    "direct": [
     "genre.test.js"
    ],
-   "indirect": 98
+   "indirect": 99
   },
   {
    "file": "src/core/hash.js",
@@ -786,6 +366,7 @@
    "lines": 121,
    "direct": [
     "atelier-perso.test.js",
+    "audit-couverture.test.js",
     "batiments.test.js",
     "camp.test.js",
     "carriere.test.js",
@@ -823,7 +404,9 @@
   {
    "file": "src/net/market.js",
    "lines": 44,
-   "direct": [],
+   "direct": [
+    "audit-couverture.test.js"
+   ],
    "indirect": 0
   },
   {
@@ -921,7 +504,7 @@
     "debut.test.js",
     "rapports.test.js"
    ],
-   "indirect": 95
+   "indirect": 96
   },
   {
    "file": "src/systems/alchemy.js",
@@ -929,7 +512,7 @@
    "direct": [
     "alchemy.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/animals.js",
@@ -951,7 +534,7 @@
     "forge.test.js",
     "wild.test.js"
    ],
-   "indirect": 93
+   "indirect": 94
   },
   {
    "file": "src/systems/bigrock.js",
@@ -960,7 +543,7 @@
     "carriere.test.js",
     "dedale.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/blockers.js",
@@ -1012,7 +595,7 @@
    "direct": [
     "cachette.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/calendar.js",
@@ -1037,7 +620,7 @@
    "direct": [
     "wild.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/chantier.js",
@@ -1061,7 +644,9 @@
   {
    "file": "src/systems/clairiere.js",
    "lines": 12,
-   "direct": [],
+   "direct": [
+    "audit-couverture.test.js"
+   ],
    "indirect": 0
   },
   {
@@ -1070,7 +655,7 @@
    "direct": [
     "clinic.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/coach.js",
@@ -1119,7 +704,7 @@
     "level.test.js",
     "pots.test.js"
    ],
-   "indirect": 93
+   "indirect": 94
   },
   {
    "file": "src/systems/coopjob.js",
@@ -1127,7 +712,7 @@
    "direct": [
     "coopjob.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/counters.js",
@@ -1136,7 +721,7 @@
     "counters.test.js",
     "routines.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/craftquests.js",
@@ -1144,7 +729,7 @@
    "direct": [
     "craftquests.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/cuisine.js",
@@ -1176,7 +761,7 @@
    "direct": [
     "duel.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/ecole.js",
@@ -1184,7 +769,7 @@
    "direct": [
     "ecole.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/economy.js",
@@ -1230,7 +815,7 @@
     "counters.test.js",
     "quetes2011.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/examine.js",
@@ -1246,7 +831,7 @@
    "direct": [
     "ghost.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/farming.js",
@@ -1290,7 +875,7 @@
     "routines.test.js",
     "social.test.js"
    ],
-   "indirect": 92
+   "indirect": 93
   },
   {
    "file": "src/systems/fetes.js",
@@ -1299,7 +884,7 @@
     "fetes.test.js",
     "routines.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/fishing.js",
@@ -1324,7 +909,7 @@
    "direct": [
     "forge.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/furniture.js",
@@ -1348,7 +933,7 @@
    "direct": [
     "ghost.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/golgolas.js",
@@ -1357,7 +942,7 @@
     "golgolas.test.js",
     "patch07b.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/grange.js",
@@ -1382,7 +967,7 @@
     "batiments.test.js",
     "home.test.js"
    ],
-   "indirect": 99
+   "indirect": 100
   },
   {
    "file": "src/systems/horses.js",
@@ -1415,6 +1000,7 @@
    "file": "src/systems/inventory.js",
    "lines": 169,
    "direct": [
+    "audit-couverture.test.js",
     "collection.test.js",
     "combat-resources.test.js",
     "cooking.test.js",
@@ -1438,7 +1024,7 @@
     "debut.test.js",
     "pots.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/journal.js",
@@ -1464,7 +1050,7 @@
     "zonetrees.test.js",
     "zoo.test.js"
    ],
-   "indirect": 90
+   "indirect": 91
   },
   {
    "file": "src/systems/mail.js",
@@ -1497,7 +1083,7 @@
     "wild.test.js",
     "world-animals-market.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/mounds.js",
@@ -1543,7 +1129,7 @@
     "nature.test.js",
     "outils.test.js"
    ],
-   "indirect": 92
+   "indirect": 93
   },
   {
    "file": "src/systems/netclock.js",
@@ -1563,13 +1149,13 @@
   },
   {
    "file": "src/systems/npcwalk.js",
-   "lines": 140,
+   "lines": 156,
    "direct": [
     "counters.test.js",
     "npcwalk.test.js",
     "routines.test.js"
    ],
-   "indirect": 95
+   "indirect": 96
   },
   {
    "file": "src/systems/pages.js",
@@ -1591,7 +1177,7 @@
    "file": "src/systems/placement.js",
    "lines": 34,
    "direct": [],
-   "indirect": 98
+   "indirect": 99
   },
   {
    "file": "src/systems/plage.js",
@@ -1611,7 +1197,7 @@
     "economy.test.js",
     "outils.test.js"
    ],
-   "indirect": 93
+   "indirect": 94
   },
   {
    "file": "src/systems/players.js",
@@ -1631,7 +1217,7 @@
     "pots.test.js",
     "zonetrees.test.js"
    ],
-   "indirect": 93
+   "indirect": 94
   },
   {
    "file": "src/systems/prixCommun.js",
@@ -1645,7 +1231,7 @@
    "file": "src/systems/quarry.js",
    "lines": 26,
    "direct": [],
-   "indirect": 98
+   "indirect": 99
   },
   {
    "file": "src/systems/quests.js",
@@ -1699,7 +1285,7 @@
    "direct": [
     "redrhum.test.js"
    ],
-   "indirect": 98
+   "indirect": 99
   },
   {
    "file": "src/systems/registreCommun.js",
@@ -1718,7 +1304,7 @@
     "home.test.js",
     "rapports.test.js"
    ],
-   "indirect": 94
+   "indirect": 95
   },
   {
    "file": "src/systems/resources.js",
@@ -1740,7 +1326,7 @@
     "quetes2011.test.js",
     "social.test.js"
    ],
-   "indirect": 95
+   "indirect": 96
   },
   {
    "file": "src/systems/rouky.js",
@@ -1749,7 +1335,7 @@
     "fishing.test.js",
     "rouky.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/saloon.js",
@@ -1757,7 +1343,7 @@
    "direct": [
     "saloon.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/skills.js",
@@ -1768,7 +1354,7 @@
     "progression.test.js",
     "world-animals-market.test.js"
    ],
-   "indirect": 94
+   "indirect": 95
   },
   {
    "file": "src/systems/social.js",
@@ -1790,7 +1376,7 @@
     "week.test.js",
     "world-animals-market.test.js"
    ],
-   "indirect": 83
+   "indirect": 84
   },
   {
    "file": "src/systems/stair.js",
@@ -1799,7 +1385,7 @@
     "escalier.test.js",
     "igorvisit.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/stand.js",
@@ -1818,7 +1404,7 @@
     "stats.test.js",
     "week1.test.js"
    ],
-   "indirect": 98
+   "indirect": 99
   },
   {
    "file": "src/systems/succes.js",
@@ -1887,7 +1473,7 @@
    "direct": [
     "veto.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/weather.js",
@@ -1896,7 +1482,7 @@
     "patch07b.test.js",
     "time-weather.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/week1.js",
@@ -1913,7 +1499,7 @@
     "debut.test.js",
     "wild.test.js"
    ],
-   "indirect": 96
+   "indirect": 97
   },
   {
    "file": "src/systems/wishes.js",
@@ -1930,7 +1516,7 @@
    "direct": [
     "zonetrees.test.js"
    ],
-   "indirect": 97
+   "indirect": 98
   },
   {
    "file": "src/systems/zoo.js",

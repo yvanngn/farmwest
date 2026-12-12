@@ -1,4 +1,4 @@
-# Robot joueur — 12/12/2026 23:28:16
+# Robot joueur — 12/12/2026 23:52:56
 
 `node tools/joueur.mjs 30 7` : partie neuve, 30 journées jouées par le robot avec les vrais systèmes du jeu.
 

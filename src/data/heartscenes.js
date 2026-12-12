@@ -3,7 +3,7 @@
 // ⚠️ Les textes ci-dessous sont des PROPOSITIONS 💡 de Claude (tirées des traits déjà écrits de chaque habitant) :
 // ils sont 🆕 et restent à valider ou réécrire par l'utilisateur dans l'éditeur des textes. Les autres habitants n'ont
 // pas encore de scène : à écrire (même format).
-export const HEART_LEVELS = [3, 5, 8];
+const HEART_LEVELS = [3, 5, 8];
 export const HEART_SCENES = {
   hailey: [
     { h: 3, title: 'Une pause', lines: ['Tu tombes bien… J’allais justement m’asseoir cinq minutes.', 'Tu veux bien rester ? Juste le temps d’un café. Ça me change des urgences.'], gift: 'tisane' },

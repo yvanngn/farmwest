@@ -11,7 +11,7 @@ import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre
 
 export const ORDER_SLOTS = 6;
 export const RENEW_MS = 2 * 3600 * 1000;
-export const BOTS = ['Épicerie du village', 'Marchand ambulant', 'Boulangerie', 'Tisserand', 'Forgeron', 'Auberge'];
+const BOTS = ['Épicerie du village', 'Marchand ambulant', 'Boulangerie', 'Tisserand', 'Forgeron', 'Auberge'];
 export const MARKET_ITEMS = ['wheat', 'corn', 'carrot', 'egg', 'wool', 'rabbit_wool', 'wood', 'stone', 'fence', 'potion', 'slime'];
 
 // Ce qu'il faut avoir débloqué (caravane) ou construit pour produire un objet.

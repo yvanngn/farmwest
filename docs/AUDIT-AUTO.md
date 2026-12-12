@@ -1,116 +1,45 @@
-# Audit automatique du code — 12/12/2026 23:27:55 (v0.6.126)
+# Audit automatique du code — 12/12/2026 23:52:41 (v0.6.126)
 
 Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé). Ce sont des **pistes** : chaque ligne se vérifie avant de supprimer ou corriger (noms construits à la volée, chargements dynamiques).
 
 | Contrôle | Nombre |
 |---|---|
 | Fichiers de src/ jamais chargés par le jeu | 1 |
-| Exports jamais utilisés | 48 |
+| Exports jamais utilisés | 18 |
 | Images / sons jamais cités (sûr / probable) | 0 / 19 (0 Mo) |
 | Images > 300 Ko | 14 |
 | Fichiers de code > 600 lignes ou 60 Ko | 8 |
-| Champs de S créés à la volée (hors defaultState()) | 42 |
+| Champs de S créés à la volée (hors defaultState()) | 0 |
 | Entorses aux règles dans src/systems | 0 |
 | Textes écrits en dur (toast / bulle) | 0 |
 | Commentaires « plus tard / provisoire / TODO » | 90 |
-| Fichiers systems/net/core sans test direct | 6 / 119 |
+| Fichiers systems/net/core sans test direct | 4 / 119 |
 
 ## Fichiers de src/ jamais chargés par le jeu (1)
 - `src/render/sheets.js` (utilisé par des tests)
 
-## Exports jamais utilisés ailleurs (48)
+## Exports jamais utilisés ailleurs (18)
 - `src/data/aide-deblocage.js` → `RUBRIQUES_AIDE` (seulement dans les tests)
 - `src/data/fish.js` → `EAU_DOUCE` (seulement dans les tests)
-- `src/data/heartscenes.js` → `HEART_LEVELS`
-- `src/data/recipes.js` → `START_RECIPES`
-- `src/data/repairs.js` → `ARRIVAL`
-- `src/data/tools.js` → `UPGRADABLE`
-- `src/data/veggies.js` → `vegLevel`
-- `src/data/wild.js` → `ROOM_W`
-- `src/data/wild.js` → `CAVE_FLOOR`
-- `src/data/wild.js` → `ROOM_MOBS`
-- `src/data/wild.js` → `ZROCK_COUNT`
 - `src/net/server.js` → `savedName` (seulement dans les tests)
-- `src/render/calques.js` → `CALQ_COIFFURES`
-- `src/render/ground.js` → `WATER`
-- `src/render/heroDoll.js` → `HAIR_LABELS`
-- `src/render/heroDoll.js` → `TOP_LABELS`
-- `src/render/perso.js` → `persoModele`
 - `src/render/tenue.js` → `MANNEQUINS` (seulement dans les tests)
 - `src/render/tenue.js` → `GESTE_OUTIL` (seulement dans les tests)
 - `src/render/tenue.js` → `rangeeGeste` (seulement dans les tests)
-- `src/systems/blockers.js` → `TOO_WEAK`
-- `src/systems/cachette.js` → `cacheOpen`
-- `src/systems/cuisine.js` → `CUISINE_VITESSE`
-- `src/systems/cuisine.js` → `estNourriture`
-- `src/systems/etal.js` → `BUYER_FROM`
-- `src/systems/etal.js` → `HAILEY_EXIT`
-- `src/systems/etal.js` → `BUYER_SPEED`
 - `src/systems/farms.js` → `neighborLot` (seulement dans les tests)
-- `src/systems/furniture.js` → `blocksAt`
-- `src/systems/grattage.js` → `TICKET_PRIX`
 - `src/systems/mail.js` → `tisaneMail` (seulement dans les tests)
-- `src/systems/market.js` → `BOTS`
-- `src/systems/plage.js` → `BEACH_NAMES`
-- `src/systems/saloon.js` → `KITCHEN`
-- `src/systems/social.js` → `MYST_WAKE`
 - `src/systems/stand.js` → `demandsOn` (seulement dans les tests)
 - `src/systems/stand.js` → `PRICE_STEPS`
 - `src/systems/texts.js` → `validatedList` (seulement dans les tests)
 - `src/systems/texts.js` → `newCount` (seulement dans les tests)
 - `src/systems/time.js` → `isWeekend` (seulement dans les tests)
-- `src/systems/weather.js` → `isDry`
 - `src/systems/wild.js` → `openWild` (seulement dans les tests)
-- `src/systems/wild.js` → `ensureRocks`
 - `src/ui/install.js` → `installed` (seulement dans les tests)
-- `src/world/map.js` → `isCoop`
 - `src/world/map.js` → `isStation` (seulement dans les tests)
 - `src/world/map.js` → `isPlatform` (seulement dans les tests)
 - `src/world/scenes.js` → `TOWN_H` (seulement dans les tests)
 
-## Champs de sauvegarde créés à la volée (absents de defaultState() : à vérifier à la migration et au chargement d'une vieille partie) (42)
-- `S.agenda` (src/systems/calendar.js)
-- `S.bagToile` (src/systems/cooking.js)
-- `S.blackjack` (src/systems/saloon.js)
-- `S.buffs` (src/systems/alchemy.js)
-- `S.bynou` (src/systems/bynou.js)
-- `S.coopJob` (src/systems/coopjob.js)
-- `S.cuisine` (src/systems/cuisine.js)
-- `S.daily` (src/systems/daily.js)
-- `S.dedale` (src/systems/dedale.js)
-- `S.equip` (src/systems/equip.js)
-- `S.fetes` (src/systems/fetes.js)
-- `S.flags` (src/systems/admin.js, src/systems/blockers.js)
-- `S.force` (src/systems/player.js)
-- `S.forecast` (src/systems/calendar.js)
-- `S.foret` (src/systems/foret.js, src/world/scenes.js)
-- `S.forge` (src/systems/forge.js)
-- `S.furni` (src/systems/furniture.js)
-- `S.gforet` (src/systems/battle.js, src/systems/gforet.js)
-- `S.golgo` (src/systems/golgolas.js)
-- `S.home` (src/systems/home.js)
-- `S.journal` (src/systems/journal.js)
-- `S.mail` (src/systems/mail.js)
-- `S.michouIn` (src/systems/counters.js)
-- `S.mounds` (src/systems/mounds.js)
-- `S.museum` (src/systems/museum.js)
-- `S.placards` (src/systems/cuisine.js)
-- `S.placingF` (src/systems/actions.js, src/systems/furniture.js)
-- `S.quests` (src/systems/camp.js, src/systems/ecole.js, src/systems/etal.js, src/systems/farming.js, src/systems/fete.js, src/systems/fishing.js, src/systems/ghost.js, src/systems/pots.js, src/systems/redrhum.js, src/systems/resto.js, src/systems/rouky.js, src/systems/time.js, src/systems/wild.js)
-- `S.quickAuto` (src/systems/inventory.js)
-- `S.raoul` (src/systems/raoul.js)
-- `S.records` (src/systems/grattage.js)
-- `S.resto` (src/systems/resto.js)
-- `S.stand` (src/systems/stand.js)
-- `S.succes` (src/systems/succes.js)
-- `S.toPlace` (src/systems/economy.js, src/systems/placement.js)
-- `S.treeSeed` (src/main.js)
-- `S.veto` (src/systems/veto.js)
-- `S.week1` (src/systems/week1.js)
-- `S.wishes` (src/systems/wishes.js)
-- `S.zones` (src/world/scenes.js)
-- `S.zoo` (src/systems/zoo.js)
-- `S.ztrees` (src/systems/zonetrees.js)
+## Champs de sauvegarde créés à la volée (absents de defaultState() : à vérifier à la migration et au chargement d'une vieille partie) (0)
+Rien à signaler.
 
 ## Entorses aux règles d'architecture (src/systems : pas de hasard, d'heure ni de DOM directs) (0)
 Rien à signaler.
@@ -173,12 +102,10 @@ Rien à signaler.
 - `docs/sprites/carriere_haut-v4.png` (2.7 Mo)
 - `docs/sprites/carriere_haut-v3.png` (2.6 Mo)
 
-## Systèmes sans test direct (du plus long au plus court) (6)
-- `src/net/market.js` (44 lignes, jamais chargé par un test)
-- `src/systems/placement.js` (34 lignes, touché indirectement par 98 tests)
-- `src/systems/quarry.js` (26 lignes, touché indirectement par 98 tests)
-- `src/systems/clairiere.js` (12 lignes, jamais chargé par un test)
-- `src/core/events.js` (10 lignes, touché indirectement par 74 tests)
+## Systèmes sans test direct (du plus long au plus court) (4)
+- `src/systems/placement.js` (34 lignes, touché indirectement par 99 tests)
+- `src/systems/quarry.js` (26 lignes, touché indirectement par 99 tests)
+- `src/core/events.js` (10 lignes, touché indirectement par 75 tests)
 - `src/core/hash.js` (3 lignes, touché indirectement par 6 tests)
 
 ## Systèmes qui parlent au réseau (à vérifier en solo ET en multi) (12)

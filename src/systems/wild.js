@@ -58,7 +58,7 @@ export function openWild(g) {
 }
 
 // 27/11 (lot 10) : les cailloux sont posés avec la salle (systems/cave.js, salles « pierre »).
-export const ensureRocks = g => { const S = g.S; if (!S.wild || !S.wild.seed) newRoom(g, 0); return S.wild.rocks; };
+const ensureRocks = g => { const S = g.S; if (!S.wild || !S.wild.seed) newRoom(g, 0); return S.wild.rocks; };
 export function hitZRock(g, x, y) {
   const S = g.S, k = key(x, y), o = S.wild && S.wild.rocks[k];
   if (!o) return false;

@@ -10,7 +10,7 @@ import { isRepaired } from './repair.js';
 import { MSG } from '../data/messages.js';
 
 export const CUISINE_COUT = { money: 1000, wood: 50, stone: 50, tissu: 10 };
-export const CUISINE_VITESSE = 0.6;   // 💡 temps de cuisson × 0,6 (le chaudron : 4 s)
+const CUISINE_VITESSE = 0.6;   // 💡 temps de cuisson × 0,6 (le chaudron : 4 s)
 export const CUISINE_BONUS = 1.4;     // 💡 énergie et vie × 1,4
 export const PLACARDS_CASES = 48;     // 💡 deux fois un coffre
 export const PLAT_CUISINE = out => 'cuisine_' + out;
@@ -19,7 +19,7 @@ for (const r of Object.values(POT_RECIPES)) {
   const it = ITEMS[r.out]; if (!it || !it.eat || ITEMS[PLAT_CUISINE(r.out)]) continue;
   ITEMS[PLAT_CUISINE(r.out)] = { n: it.n + ' (cuisine)', p: Math.round(it.p * 1.2), i: it.i, eat: Object.fromEntries(Object.entries(it.eat).map(([k, v]) => [k, Math.round(v * CUISINE_BONUS)])), cuisine: true };
 }
-export const estNourriture = id => !!(ITEMS[id] && ITEMS[id].eat);
+const estNourriture = id => !!(ITEMS[id] && ITEMS[id].eat);
 export const cuisineOk = S => !!S.cuisine;
 export function peutConstruireCuisine(S) {
   if (S.cuisine) return { ok: false, why: 'built' };

@@ -8,7 +8,7 @@ export const SALOON_NAME = 'BALOON';   // 25/11 (l'utilisateur) : le saloon d'Ed
 export const BJ_BET = 5, BJ_WIN = 10, BJ_ROUNDS = 5;
 export const GAME_SEAT = { ...agC('bar', { x: 8, y: 9.4 }), dir: 1 };          // Franck, assis au sud de la table de jeu (tuiles J)
 export const FRANCK_FROM = 1200, FRANCK_TO = 1410;          // 💡 20 h → 23 h 30, presque tous les soirs
-export const KITCHEN = { x: 13, y: 1 };                     // porte de la cuisine (tuile Q, fermée pour l'instant)
+const KITCHEN = { x: 13, y: 1 };                     // porte de la cuisine (tuile Q, fermée pour l'instant)
 
 // Franck au saloon : le soir, sauf le dimanche (💡) et sauf s'il fait sa petite sortie de la quête « Aider Franck à sortir ».
 export function franckAtSaloon(g) {

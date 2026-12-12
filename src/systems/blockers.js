@@ -8,7 +8,7 @@ import { scatter } from './inventory.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const FOREST_TREE_HP = 12, NEED_TIER = 2;   // (NEED_TIER : ancien palier, plus utilisé ; voir NEED dans data/tools.js)
 export const forestOpen = S => !!(S.flags && S.flags.foretTree);
-export const TOO_WEAK = { axe: '🪓 Ma hache n’est pas assez costaude pour ce tronc… Il me faudrait une hache en cuivre (forge d’Igor).', pick: '⛏️ Ma pioche n’est pas assez costaude pour ce rocher… Il me faudrait une pioche en cuivre (forge d’Igor).' };
+const TOO_WEAK = { axe: '🪓 Ma hache n’est pas assez costaude pour ce tronc… Il me faudrait une hache en cuivre (forge d’Igor).', pick: '⛏️ Ma pioche n’est pas assez costaude pour ce rocher… Il me faudrait une pioche en cuivre (forge d’Igor).' };
 // Coup de hache sur l'arbre qui barre le chemin de la forêt. Renvoie 'blocked' / 'weak' / 'hit' / 'open'.
 export function chopForestBlocker(g, x, y) {
   const S = g.S;
