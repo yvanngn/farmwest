@@ -1,3 +1,4 @@
+import { MSG, fill } from '../data/messages.js';
 import { bigRock, mergeRockHits } from '../systems/bigrock.js';
 import { stair, mergeStair } from '../systems/stair.js';
 import { battleState, noteBattle, onJoin, onAllyAct } from '../systems/battle.js';
@@ -87,7 +88,7 @@ export function createMultiplayer({ sb: api, uid, g, world = CFG.WORLD }) {
       });
       api.on('presence', ({ state }) => { lastSent = '';   // quelqu'un arrive : on renvoie sa position (sinon il ne nous voit qu'au premier pas)
         applyPresence(g.others, state, uid, Date.now());
-        for (const w of versionWarnings(g.others, VERSION_TAG, seenV)) g.bus.emit('toast', `⚠️ ${w.name} joue avec la version ${w.v} et toi la ${VERSION_TAG} : recharge le jeu (ou demande-lui de le faire) pour jouer sur la même carte.`);
+        for (const w of versionWarnings(g.others, VERSION_TAG, seenV)) g.bus.emit('toast', fill(MSG.reseau.version, { nom: w.name, v: w.v, mienne: VERSION_TAG }));
         for (const k in state) for (const m of state[k]) if (m && m.rock) mergeRockHits(g.S, m.rock); });
       if (api.sleep && api.on) {   // 03/12 (patch 0.6.0, lot 2) : l'heure vient du serveur
         g.netClock = true; g.sendSleep = v => api.sleep(v); api.on('clock', m => applyClock(g, m));

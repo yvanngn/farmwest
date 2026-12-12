@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.128** — 2026-12-13 00:05 — Textes du marché entre joueurs et du multijoueur dans le registre
 - **0.6.127** — 2026-12-12 23:54 — Audit corrigé : champs de sauvegarde, code mort, tests ; habitants sans aucun saut
 - **0.6.126** — 2026-12-12 23:19 — Audit des routines : toutes les fêtes de l'année
 - **0.6.125** — 2026-12-12 22:52 — Habitants : marche fluide vers la fête et les placements imposés, audit des routines

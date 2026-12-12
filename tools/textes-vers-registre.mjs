@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative, basename } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname, WRITE = process.argv.includes('--ecrire');
-const files = ['src/systems', 'src/ui'].flatMap(d => readdirSync(join(ROOT, d)).filter(f => f.endsWith('.js')).map(f => join(ROOT, d, f)));
+const files = ['src/systems', 'src/ui', 'src/net'].flatMap(d => readdirSync(join(ROOT, d)).filter(f => f.endsWith('.js')).map(f => join(ROOT, d, f)));   // 13/12 : le réseau aussi
 const OUT = join(ROOT, 'src/data/messages.js');
 const existing = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
 const FR = /[ ’'][a-zàâçéèêëîïôûùü]{2,}/i;

@@ -3,6 +3,25 @@
 // {nom} = valeur glissée par le jeu (fill). Généré au départ par tools/textes-vers-registre.mjs ; on peut ensuite le modifier à la main.
 export { fill } from './etaltexts.js';
 export const MSG = {
+  marche: {   // 13/12 : marché entre joueurs (src/net/market.js)
+    invalide: 'Quantité et prix invalides',
+    pasAssez: "Tu n'en as pas assez",
+    venteKo: 'Mise en vente impossible : {erreur}',
+    publiee: 'Annonce publiée 🏷️',
+    argent: "Pas assez d'argent",
+    sacPlein: 'Sac plein 🎒',
+    dejaVendue: 'Annonce déjà vendue',
+    achete: 'Acheté à {nom} 🤝',
+    placeSac: 'Libère une place dans le sac',
+    annulKo: 'Annulation impossible',
+    retiree: 'Annonce retirée',
+    encaisseKo: 'Encaissement impossible',
+    encaisse: 'Ventes encaissées : +{n} $',
+    rien: 'Aucune vente à encaisser',
+  },
+  reseau: {   // 13/12 : multijoueur (src/net/multiplayer.js)
+    version: '⚠️ {nom} joue avec la version {v} et toi la {mienne} : recharge le jeu (ou demande-lui de le faire) pour jouer sur la même carte.',
+  },
   actions: {
     tocTocPersonne: '🚪 Toc toc… Personne ne répond. {name} n\'est pas chez {de}.',
     tocTocEntrouvre: '🚪 Toc toc… {name} entrouvre la porte. (Pour entrer : {ENTER_HEARTS} ❤️)',
