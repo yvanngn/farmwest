@@ -1,12 +1,12 @@
 import { CFG } from '../config.js';
 import { LEVELS } from '../systems/level.js';
-import { intX2, CACHE_CHEST_AT } from '../world/scenes.js';
+import { intX2, CACHE_CHEST_AT, townFx } from '../world/scenes.js';
 import { cabX2 } from '../systems/home.js';
 
 // État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre.
 export function defaultState() {
   return {
-    v: CFG.VERSION, townX2: true, housesX2: true, ecoleX2: true, intX2: true, cabX2: true, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
+    v: CFG.VERSION, townX2: true, housesX2: true, ecoleX2: true, intX2: true, cabX2: true, townSerre: true, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
        // 25/11 : boost = coup de vitesse du coca { speed, left (ms) }
       bigRock: { hits: 0, letter: false, read: false, met: false },
       plage: { day: null, loot: {} },   // 29/11 : coquillages et crabes du jour sur la plage
@@ -78,6 +78,7 @@ export function migrate(raw) {
     if (s.cachette && s.cachette.chest && s.cachette.chest.x < 7 && s.cachette.chest.y < 6) { s.cachette = { ...s.cachette, chest: { ...s.cachette.chest, x: CACHE_CHEST_AT.x, y: CACHE_CHEST_AT.y } }; }
     s.intX2 = true;
   }
+  if (!raw.townSerre) { if (raw.scene === 'town' && typeof s.x === 'number') s.x = 2 * townFx(s.x / 2); s.townSerre = true; }   // 12/12 : centre-ville resserré
   if (!raw.cabX2) { cabX2(s); s.cabX2 = true; }   // 12/12 : cabane doublée : le héros resté dedans et les meubles posés sont recalés
   if (!raw.vus) s.vus = { '*': 1 };   // 04/12 : partie d'avant l'Aide progressive : ses joueurs ont déjà exploré
   const d = defaultState();

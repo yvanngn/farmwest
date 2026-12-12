@@ -291,8 +291,8 @@ export const LAYOUTS = {
 // Coordonnées finales (cases). TOWN_SX / TOWN_SY ne servent plus qu'aux vieux repères exprimés sur le plan d'origine.
 export const TOWN_SX = 2.47, TOWN_SY = 2.2;
 export const tX = v => Math.round(v * TOWN_SX), tY = v => Math.round(v * TOWN_SY);
-const TOWN_W0 = 84, TOWN_H0 = 56;   // plan d'origine (agrandi ×2 en fin de fichier, 08/12)
-export const TOWN_W = TOWN_W0 * 2, TOWN_H = TOWN_H0 * 2;   // 02/12 (soir) : resserré (moins de vide entre le haut et le bas)
+let TOWN_W0 = 84; const TOWN_H0 = 56;   // plan d'origine (agrandi ×2 en fin de fichier, 08/12)
+export let TOWN_W = TOWN_W0 * 2; export const TOWN_H = TOWN_H0 * 2;   // 02/12 (soir) : resserré (moins de vide entre le haut et le bas)
 export const TOWN_STREET = [11, 13], TOWN_AVENUE = [41, 42], TOWN_SHOPS_ROW = [38, 39];
 export const TOWN_RING = { cx: 41.5, cy: 24.5, r: 9 };   // promenade ronde autour de la mairie (anneau pavé de 2 cases)
 export const TOWN_PLAZA = [33, 17, 50, 32];   // le cœur pavé, dans l'anneau
@@ -314,22 +314,38 @@ export const TOWN_B = {
 };
 export const TOWN_BENCHES = [[36, 16], [47, 16], [32, 24], [51, 24], [36, 32], [47, 32]];   // sur la promenade (bancs « b »)
 export const TOWN_LAMPS = [[11, 8], [26, 8], [54, 8], [62, 8], [33, 15], [50, 15], [33, 33], [50, 33], [12, 36], [70, 36], [18, 50], [60, 50]];
+// 12/12 (l'utilisateur : « recentre les bâtiments du centre-ville, il y a beaucoup de vide entre eux ») : le plan d'origine passe de 84 à 68 cases
+// de large ; chaque bâtiment garde sa taille, son centre est rapproché (townFx), puis on écarte ceux qui se toucheraient (2 cases au moins).
+// Tous les repères suivent townFx : avenue, anneau, bancs, lampadaires, rues de buildTown, habitants, arrivées.
+export const TOWN_SERRE = 16;
+export const townFx = x => x * (83 - TOWN_SERRE) / 83;
+const tFi = x => Math.round(townFx(x));
+{
+  for (const b of Object.values(TOWN_B)) b.x = Math.round(townFx(b.x + b.w / 2) - b.w / 2);
+  const bs = Object.values(TOWN_B).sort((p, q) => p.x - q.x);
+  for (let n = 0; n < 4; n++) for (const p of bs) for (const q of bs) if (p !== q && q.x >= p.x && q.y < p.y + p.h + 1 && p.y < q.y + q.h + 1 && q.x < p.x + p.w + 2) q.x = p.x + p.w + 2;
+  TOWN_AVENUE[0] = tFi(TOWN_AVENUE[0]); TOWN_AVENUE[1] = TOWN_AVENUE[0] + 1;
+  TOWN_B.W.x = TOWN_AVENUE[0] - 2; TOWN_B.F.x = TOWN_AVENUE[0] - 1;   // la mairie et la fontaine restent sur l'avenue
+  TOWN_RING.cx = TOWN_AVENUE[0] + .5; TOWN_PLAZA[0] = tFi(TOWN_PLAZA[0]); TOWN_PLAZA[2] = tFi(TOWN_PLAZA[2]);
+  for (const p of [...TOWN_BENCHES, ...TOWN_LAMPS]) p[0] = tFi(p[0]);
+  TOWN_W0 -= TOWN_SERRE; TOWN_W = TOWN_W0 * 2;
+}
 function buildTown() {
   const W = TOWN_W0, H = TOWN_H0, R = TOWN_RING;
   const m = Array.from({ length: H }, () => Array(W).fill('g'));
   const pave0 = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m[y] && m[y][x] != null) m[y][x] = '.'; };
   const put = (ch, x0, y0, w = 1, h = 1) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (m[y] && m[y][x] != null) m[y][x] = ch; };
   pave0(0, TOWN_STREET[0], W - 1, TOWN_STREET[1]);   // grande rue (gare à l'ouest → pont du rond-point à l'est)
-  pave0(2, 7, 70, 7);   // trottoir des marchés
-  for (const x of [11, 26, 54, 62]) pave0(x, 8, x, TOWN_STREET[0] - 1);   // ruelles des marchés jusqu'à la grande rue
+  pave0(tFi(2), 7, tFi(70), 7);   // trottoir des marchés
+  for (const x of [11, 26, 54, 62].map(tFi)) pave0(x, 8, x, TOWN_STREET[0] - 1);   // ruelles des marchés jusqu'à la grande rue
   pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue : grande rue → mairie → sortie sud (plage)
   pave0(TOWN_AVENUE[0] - 1, H - 6, TOWN_AVENUE[1] + 1, H - 2);   // (élargie devant la sortie de quatre cases)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x + .5 - R.cx, (y + .5 - R.cy) * 1.15); if (d >= R.r - 1 && d < R.r + 1) m[y][x] = '.'; }   // la promenade ronde
-  pave0(36, 22, 47, 25); pave0(37, 17, 46, 17); pave0(38, 29, 45, 30);   // le parvis de la mairie, autour de la fontaine
+  pave0(tFi(36), 22, tFi(47), 25); pave0(tFi(37), 17, tFi(46), 17); pave0(tFi(38), 29, tFi(45), 30);   // le parvis de la mairie, autour de la fontaine
   pave0(4, TOWN_SHOPS_ROW[0], W - 6, TOWN_SHOPS_ROW[1]);   // rue du bas (artisanat ↔ shérif, par l'avenue)
-  pave0(8, 49, 76, 49);   // rue du sud (bâtiments excentrés)
+  pave0(tFi(8), 49, tFi(76), 49);   // rue du sud (bâtiments excentrés)
   for (const [k, b] of Object.entries(TOWN_B)) if (k !== 'F' && k !== 'W') pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h);   // trottoir devant chaque porte
-  const link = (x, y0, y1) => pave0(x, Math.min(y0, y1), x, Math.max(y0, y1));
+  const link = (x0, y0, y1, x = tFi(x0)) => pave0(x, Math.min(y0, y1), x, Math.max(y0, y1));
   link(8, 26, 37); link(18, 32, 37); link(64, 26, 37); link(74, 32, 37);   // artisanat et shérif → rue du bas
   link(8, 14, 21); link(64, 14, 21);   // et → grande rue
   link(13, 46, 49); link(23, 48, 49); link(31, 46, 49); link(54, 46, 49); link(63, 48, 49); link(72, 46, 49);   // le sud → rue du sud
@@ -344,7 +360,7 @@ function buildTown() {
   // la nature entre les quartiers : arbres et jardinières sur la pelouse, jamais collés à une porte ni à un chemin
   const free = (x, y, r) => { for (let j = y - r; j <= y + r; j++) for (let i = x - r; i <= x + r; i++) if (!m[j] || m[j][i] !== 'g') return false; return true; };
   for (let y = 4; y < H - 4; y += 4) for (let x = 4 + ((y / 4) % 2) * 3; x < W - 4; x += 6) if (free(x, y, 1)) put((x + y) % 5 === 0 ? 'f' : 'T', x, y);
-  for (const [x, y] of [[36, 20], [47, 20], [36, 27], [47, 27], [34, 24], [49, 24]]) if (m[y][x] === 'g') put('f', x, y);   // fleurs dans l'anneau
+  for (const [x, y] of [[36, 20], [47, 20], [36, 27], [47, 27], [34, 24], [49, 24]].map(([x, y]) => [tFi(x), y])) if (m[y][x] === 'g') put('f', x, y);   // fleurs dans l'anneau
   // Farmwest (7b) : le centre-ville sur son plateau — falaise en terrasses au nord (^), rivière à l'est et au sud (w), ponts en bois (=)
   for (let x = 0; x < W; x++) { m[0][x] = '^'; m[1][x] = '^'; }
   for (let y = 2; y < H; y++) m[y][W - 2] = y === TOWN_STREET[0] ? '=' : 'w';
