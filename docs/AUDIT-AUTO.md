@@ -1,24 +1,24 @@
-# Audit automatique du code — 05/12/2026 00:17:46 (v0.6.47)
+# Audit automatique du code — 12/12/2026 23:27:55 (v0.6.126)
 
 Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé). Ce sont des **pistes** : chaque ligne se vérifie avant de supprimer ou corriger (noms construits à la volée, chargements dynamiques).
 
 | Contrôle | Nombre |
 |---|---|
 | Fichiers de src/ jamais chargés par le jeu | 1 |
-| Exports jamais utilisés | 40 |
-| Images / sons jamais cités (sûr / probable) | 0 / 1 (0 Mo) |
+| Exports jamais utilisés | 48 |
+| Images / sons jamais cités (sûr / probable) | 0 / 19 (0 Mo) |
 | Images > 300 Ko | 14 |
 | Fichiers de code > 600 lignes ou 60 Ko | 8 |
 | Champs de S créés à la volée (hors defaultState()) | 42 |
 | Entorses aux règles dans src/systems | 0 |
 | Textes écrits en dur (toast / bulle) | 0 |
-| Commentaires « plus tard / provisoire / TODO » | 86 |
-| Fichiers systems/net/core sans test direct | 6 / 118 |
+| Commentaires « plus tard / provisoire / TODO » | 90 |
+| Fichiers systems/net/core sans test direct | 6 / 119 |
 
 ## Fichiers de src/ jamais chargés par le jeu (1)
 - `src/render/sheets.js` (utilisé par des tests)
 
-## Exports jamais utilisés ailleurs (40)
+## Exports jamais utilisés ailleurs (48)
 - `src/data/aide-deblocage.js` → `RUBRIQUES_AIDE` (seulement dans les tests)
 - `src/data/fish.js` → `EAU_DOUCE` (seulement dans les tests)
 - `src/data/heartscenes.js` → `HEART_LEVELS`
@@ -31,14 +31,21 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 - `src/data/wild.js` → `ROOM_MOBS`
 - `src/data/wild.js` → `ZROCK_COUNT`
 - `src/net/server.js` → `savedName` (seulement dans les tests)
+- `src/render/calques.js` → `CALQ_COIFFURES`
 - `src/render/ground.js` → `WATER`
 - `src/render/heroDoll.js` → `HAIR_LABELS`
 - `src/render/heroDoll.js` → `TOP_LABELS`
+- `src/render/perso.js` → `persoModele`
+- `src/render/tenue.js` → `MANNEQUINS` (seulement dans les tests)
+- `src/render/tenue.js` → `GESTE_OUTIL` (seulement dans les tests)
+- `src/render/tenue.js` → `rangeeGeste` (seulement dans les tests)
 - `src/systems/blockers.js` → `TOO_WEAK`
 - `src/systems/cachette.js` → `cacheOpen`
 - `src/systems/cuisine.js` → `CUISINE_VITESSE`
 - `src/systems/cuisine.js` → `estNourriture`
 - `src/systems/etal.js` → `BUYER_FROM`
+- `src/systems/etal.js` → `HAILEY_EXIT`
+- `src/systems/etal.js` → `BUYER_SPEED`
 - `src/systems/farms.js` → `neighborLot` (seulement dans les tests)
 - `src/systems/furniture.js` → `blocksAt`
 - `src/systems/grattage.js` → `TICKET_PRIX`
@@ -47,6 +54,7 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 - `src/systems/plage.js` → `BEACH_NAMES`
 - `src/systems/saloon.js` → `KITCHEN`
 - `src/systems/social.js` → `MYST_WAKE`
+- `src/systems/stand.js` → `demandsOn` (seulement dans les tests)
 - `src/systems/stand.js` → `PRICE_STEPS`
 - `src/systems/texts.js` → `validatedList` (seulement dans les tests)
 - `src/systems/texts.js` → `newCount` (seulement dans les tests)
@@ -58,7 +66,7 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 - `src/world/map.js` → `isCoop`
 - `src/world/map.js` → `isStation` (seulement dans les tests)
 - `src/world/map.js` → `isPlatform` (seulement dans les tests)
-- `src/world/scenes.js` → `tX`
+- `src/world/scenes.js` → `TOWN_H` (seulement dans les tests)
 
 ## Champs de sauvegarde créés à la volée (absents de defaultState() : à vérifier à la migration et au chargement d'une vieille partie) (42)
 - `S.agenda` (src/systems/calendar.js)
@@ -88,7 +96,7 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 - `S.museum` (src/systems/museum.js)
 - `S.placards` (src/systems/cuisine.js)
 - `S.placingF` (src/systems/actions.js, src/systems/furniture.js)
-- `S.quests` (src/systems/camp.js, src/systems/etal.js, src/systems/farming.js, src/systems/fete.js, src/systems/fishing.js, src/systems/ghost.js, src/systems/pots.js, src/systems/redrhum.js, src/systems/resto.js, src/systems/rouky.js, src/systems/time.js, src/systems/wild.js)
+- `S.quests` (src/systems/camp.js, src/systems/ecole.js, src/systems/etal.js, src/systems/farming.js, src/systems/fete.js, src/systems/fishing.js, src/systems/ghost.js, src/systems/pots.js, src/systems/redrhum.js, src/systems/resto.js, src/systems/rouky.js, src/systems/time.js, src/systems/wild.js)
 - `S.quickAuto` (src/systems/inventory.js)
 - `S.raoul` (src/systems/raoul.js)
 - `S.records` (src/systems/grattage.js)
@@ -113,7 +121,25 @@ Rien à signaler.
 ## Images et sons jamais cités — sûrs (0)
 Rien à signaler.
 
-## Images et sons peut-être inutilisés (nom cité seul, chargement construit ?) (1)
+## Images et sons peut-être inutilisés (nom cité seul, chargement construit ?) (19)
+- `assets/sheets/hero_f_axe.zones.webp` (2 Ko)
+- `assets/sheets/hero_f_pick.zones.webp` (2 Ko)
+- `assets/sheets/hero_fa_axe.zones.webp` (2 Ko)
+- `assets/sheets/hero_fa_n.zones.webp` (2 Ko)
+- `assets/sheets/hero_fa_pick.zones.webp` (2 Ko)
+- `assets/sheets/hero_fm_axe.zones.webp` (2 Ko)
+- `assets/sheets/hero_fm_n.zones.webp` (2 Ko)
+- `assets/sheets/hero_fm_pick.zones.webp` (2 Ko)
+- `assets/sheets/hero_h_axe.zones.webp` (2 Ko)
+- `assets/sheets/hero_h_pick.zones.webp` (2 Ko)
+- `assets/sheets/hero_hr_axe.zones.webp` (2 Ko)
+- `assets/sheets/hero_hr_n.zones.webp` (2 Ko)
+- `assets/sheets/hero_hr_pick.zones.webp` (2 Ko)
+- `assets/sheets/hero_hv_axe.zones.webp` (2 Ko)
+- `assets/sheets/hero_hv_n.zones.webp` (2 Ko)
+- `assets/sheets/hero_hv_pick.zones.webp` (2 Ko)
+- `assets/sheets/hero_f_n.zones.webp` (1 Ko)
+- `assets/sheets/hero_h_n.zones.webp` (1 Ko)
 - `assets/sprites/frames.json` (0 Ko)
 
 ## Images de plus de 300 Ko (téléchargées par les téléphones) (14)
@@ -129,27 +155,28 @@ Rien à signaler.
 - `assets/decors/cheval.webp` (441 Ko)
 - `assets/decors/maison_myst.webp` (399 Ko)
 - `assets/decors/cheval_noir.webp` (360 Ko)
-- `assets/carriere_haut.webp` (359 Ko)
+- `assets/carriere_haut.webp` (358 Ko)
 - `assets/decors/bat_fontaine.webp` (313 Ko)
 
 ## Fichiers de code longs (8)
-- `src/render/sheets.js` (56 lignes, 2496 Ko)
-- `src/render/mapimage.js` (3 lignes, 325 Ko)
-- `src/render/renderer.js` (1087 lignes, 115 Ko)
-- `src/world/scenes.js` (1160 lignes, 91 Ko)
-- `src/render/sprites.js` (842 lignes, 72 Ko)
-- `src/data/npcs.js` (706 lignes, 60 Ko)
-- `src/main.js` (652 lignes, 54 Ko)
+- `src/render/sheets.js` (58 lignes, 2604 Ko)
+- `src/render/mapimage.js` (3 lignes, 458 Ko)
+- `src/render/renderer.js` (1144 lignes, 122 Ko)
+- `src/world/scenes.js` (1437 lignes, 115 Ko)
+- `src/render/sprites.js` (859 lignes, 75 Ko)
+- `src/data/npcs.js` (747 lignes, 64 Ko)
+- `src/main.js` (662 lignes, 55 Ko)
 - `src/vendor/common.js` (671 lignes, 33 Ko)
 
-## Fichiers de docs de plus de 1,5 Mo (dépôt alourdi) (2)
+## Fichiers de docs de plus de 1,5 Mo (dépôt alourdi) (3)
+- `docs/sprites/calques/apercu-configs.png` (3.1 Mo)
 - `docs/sprites/carriere_haut-v4.png` (2.7 Mo)
 - `docs/sprites/carriere_haut-v3.png` (2.6 Mo)
 
 ## Systèmes sans test direct (du plus long au plus court) (6)
 - `src/net/market.js` (44 lignes, jamais chargé par un test)
-- `src/systems/placement.js` (34 lignes, touché indirectement par 97 tests)
-- `src/systems/quarry.js` (26 lignes, touché indirectement par 97 tests)
+- `src/systems/placement.js` (34 lignes, touché indirectement par 98 tests)
+- `src/systems/quarry.js` (26 lignes, touché indirectement par 98 tests)
 - `src/systems/clairiere.js` (12 lignes, jamais chargé par un test)
 - `src/core/events.js` (10 lignes, touché indirectement par 74 tests)
 - `src/core/hash.js` (3 lignes, touché indirectement par 6 tests)
@@ -168,12 +195,12 @@ Rien à signaler.
 - `src/systems/time.js`
 - `src/systems/trade.js`
 
-## Commentaires « plus tard / provisoire / TODO » par fichier (27)
-- `src/render/sheets.js` : 46
+## Commentaires « plus tard / provisoire / TODO » par fichier (28)
+- `src/render/sheets.js` : 48
 - `src/world/scenes.js` : 6
 - `src/data/npcs.js` : 5
+- `src/render/sprites.js` : 3
 - `src/data/items.js` : 2
-- `src/render/sprites.js` : 2
 - `src/systems/battle.js` : 2
 - `src/systems/fete.js` : 2
 - `src/systems/rouky.js` : 2
@@ -182,6 +209,7 @@ Rien à signaler.
 - `src/main.js` : 1
 - `src/render/decors.js` : 1
 - `src/render/mapimage.js` : 1
+- `src/render/perso.js` : 1
 - `src/render/trainimg.js` : 1
 - `src/systems/actions.js` : 1
 - `src/systems/alchemy.js` : 1
