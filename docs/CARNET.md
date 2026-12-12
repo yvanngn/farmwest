@@ -518,3 +518,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 12/12 : cabane (house, maison, étage, cave, voisins) doublée ×2 : plans par dbl() (home.js), meubles ×2 (furniture_data), sauvegardes recalées (cabX2). Reste : bar, musée, zoom caméra.
 - 12/12 : saloon (bar) et musée doublés (dessin ancien taille agrandi ×2 par tranches, sièges/vitrines/comptoir recalés) ; zoom ×2 de la caméra dans les petits intérieurs qui tiennent à l'écran (renderer.js). Grange laissée telle quelle (tunnels à casser).
 - 12/12 : commerces du centre-ville : on entre en marchant contre la façade (marcheEntre, main.js) ; fontaine rapprochée de la mairie (TOWN_B.F y 26 → 24).
+- 12/12 : routes pavées du centre-ville amincies de moitié (scenes.js, places et trottoirs de portes inchangés) ; entrée en marchant par toute la façade d'un bâtiment à porte (bar…).

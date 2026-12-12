@@ -1363,6 +1363,21 @@ export const TOWN_X2 = 2;
   const bord = (v, n) => v < 3 ? v : v > n - 3 ? v + n * (k - 1) : v * k;   // près d'un bord : même distance au bord ; ailleurs : ×2
   for (const S2 of Object.values(SCENES)) for (const d of S2.doors || []) if (d.to === 'town' && d.spawn && !d._x2) { d.spawn = { x: bord(d.spawn.x, W), y: bord(d.spawn.y, H) }; d._x2 = 1; }
   for (const d of Sc.doors) for (let y = d.y - 3; y <= d.y + 3; y++) for (let x = d.x - 3; x <= d.x + 3; x++) if (m[y] && m[y][x] === 'T') m[y][x] = 'h';   // pas d'arbre près d'une sortie
+  // 12/12 (l'utilisateur : « les routes du centre-ville doivent être deux fois moins larges ») : chaque route pavée est amincie de moitié
+  // (largeur = la plus courte des deux longueurs de pavé qui traversent la case), centrée ; l'herbe qui prend la place se traverse comme avant ; les abords des sorties et les ponts ne changent pas.
+  {
+    const NH = m.length, NW = m[0].length, rt = (x, y) => m[y] && m[y][x] === '.', hr = [], vr = [], garde = m.map(r => r.slice());
+    for (let y = 0; y < NH; y++) { hr[y] = []; for (let x = 0; x < NW; x++) { if (!rt(x, y) || (x && rt(x - 1, y))) continue; let e = x; while (rt(e + 1, y)) e++; for (let i = x; i <= e; i++) hr[y][i] = [i - x, e - x + 1]; } }
+    for (let x = 0; x < NW; x++) { for (let y = 0; y < NH; y++) { if (!rt(x, y) || (y && rt(x, y - 1))) continue; let e = y; while (rt(x, e + 1)) e++; for (let i = y; i <= e; i++) (vr[i] ||= [])[x] = [i - y, e - y + 1]; } }
+    for (let y = 6; y < NH - 6; y++) for (let x = 6; x < NW - 6; x++) {
+      if (!rt(x, y) || Object.values(TOWN_B).some(b => y === b.y + b.h && x >= b.x - 1 && x <= b.x + b.w)) continue;   // le trottoir devant chaque porte reste pavé
+      const h = hr[y][x], v = vr[y][x], [i, w] = h[1] <= v[1] ? h : v;
+      if (w > 12) continue;   // les places (pavé large) ne changent pas
+      const kp = Math.max(1, Math.ceil(w / 2)), d0 = Math.floor((w - kp) / 2);
+      if (i < d0 || i >= d0 + kp) garde[y][x] = 'g';
+    }
+    for (let y = 0; y < NH; y++) m[y] = garde[y];
+  }
   LAYOUTS.town = m.map(r => r.join(''));
 }
 
