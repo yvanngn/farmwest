@@ -44,7 +44,7 @@ export function pickAmbience(S, screen) {
   if (z === 'bar') return 'saloon';   // 04/12 (I7) : ambiances par lieu
   if (z === 'plage' || z === 'port') return 'mer';
   if (z === 'montagne' || z === 'carriere_haut' || z === 'route' || S.season === 3 && !INTERIEUR(z)) return 'vent';
-  if (z === 'rondpoint' || z === 'town' || z === 'route_ville') return 'riviere';
+  if (z === 'rondpoint' || z === 'route_ville') return 'riviere';   // 12/12 : plus au centre-ville (souffle constant « de sable » signalé par l'utilisateur)
   if ((S.minute >= 1140) && S.season < 3) return 'crickets';
   return null;
 }
