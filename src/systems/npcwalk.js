@@ -112,21 +112,28 @@ export function walkBetween(from, to, u) {
 export const GLIDE_MIN = 8;   // 💡 ≈ 6 s
 // 07/12 (soir, l'utilisateur : « ils avancent en saccade ») : la place ne change qu'une fois par minute de jeu ; en marche, on
 // glisse entre la place de cette minute et celle de la suivante (placeNext), selon la fraction de minute écoulée.
-export function placeSmooth(n, t, place, placeNext) {
-  const prev = n._last; n._virt = null; place();
+// 12/12 (l'utilisateur : « Igor va à la fête du Maire en saccade ») : placeSmooth place l'habitant, puis finSmooth (appelé APRÈS les placements
+// imposés : fête, Maire au ranch, Franck au saloon, Jade, visite d'Igor) décide de la marche ; la marche suit l'horloge réelle (tr, en minutes),
+// pour avancer même quand le temps du jeu est en pause (fête au ranch). Sans finSmooth (tests), placeSmooth fait tout comme avant.
+export function placeSmooth(n, t, place, placeNext, tr) {
+  n._virt = null; place();
   { const f = t - Math.floor(t);
     if (placeNext && n.walking && !n.glide && f > 0) {
       const A = { scene: n.scene, x: n.x, y: n.y }, keep = { ...n }; placeNext();
       const B = { scene: n.scene, x: n.x, y: n.y, walking: n.walking }; Object.assign(n, keep);
       if (B.walking && B.scene === A.scene && Math.hypot(B.x - A.x, B.y - A.y) < 3) { n.x = A.x + (B.x - A.x) * f; n.y = A.y + (B.y - A.y) * f; }
     } }
+  if (tr === undefined) finSmooth(n, t);
+}
+export function finSmooth(n, t, tr = t) {
+  const prev = n._last;
   const cur = { scene: n.scene, x: n.x, y: n.y };
-  if (prev && !n.glide && !n.walking && prev.scene !== 'none' && t - prev.t >= 0 && t - prev.t < 5 &&
-      (prev.scene !== cur.scene || Math.hypot(prev.x - cur.x, prev.y - cur.y) > 2)) n.glide = { from: { scene: prev.scene, x: prev.x, y: prev.y }, t0: t };
+  if (prev && !n.glide && !n.walking && prev.scene !== 'none' && tr - prev.t >= 0 && tr - prev.t < 5 &&
+      (prev.scene !== cur.scene || Math.hypot(prev.x - cur.x, prev.y - cur.y) > 2)) n.glide = { from: { scene: prev.scene, x: prev.x, y: prev.y }, t0: tr };
   if (n.glide) {
-    const w = t >= n.glide.t0 ? walkBetween(n.glide.from, cur, (t - n.glide.t0) / GLIDE_MIN) : null;
+    const u = (tr - n.glide.t0) / GLIDE_MIN, w = u >= 0 && u < 1 ? walkBetween(n.glide.from, cur, u) : null;   // au-delà : arrivé (jamais bloqué en route)
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; }
     else n.glide = null;
   }
-  n._last = n.scene === 'none' && n._virt ? { ...n._virt, t } : { scene: n.scene, x: n.x, y: n.y, t };
+  n._last = n.scene === 'none' && n._virt ? { ...n._virt, t: tr } : { scene: n.scene, x: n.x, y: n.y, t: tr };
 }

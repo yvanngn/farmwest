@@ -1,5 +1,5 @@
 import { ecoleTick } from './systems/ecole.js';   // 06/12 (niveau 9)
-import { placeSmooth } from './systems/npcwalk.js';
+import { placeSmooth, finSmooth } from './systems/npcwalk.js';
 import { letterTick } from './systems/golgolas.js';
 import { statsTick } from './systems/stats.js';
 import { rockLetterTick } from './systems/bigrock.js';
@@ -596,9 +596,10 @@ function frame(now) {
       if (g.dropAsked && g.dropAsked !== here) g.dropAsked = null; }
     rainBoost(g, dt);
     lerpOthers(g.others, dt);
-    for (const id in g.npcs) { const n = g.npcs[id]; placeSmooth(n, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4, () => placeNPC(n, g.S, OUT_FROM, OUT_TO), () => { const m = g.S.minute; g.S.minute = m + 1; try { placeNPC(n, g.S, OUT_FROM, OUT_TO); } finally { g.S.minute = m; } }); /* 03/12 (lot 3) : pas de téléportation ; 07/12 : glisse entre deux minutes */ if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
+    for (const id in g.npcs) { const n = g.npcs[id]; placeSmooth(n, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4, () => placeNPC(n, g.S, OUT_FROM, OUT_TO), () => { const m = g.S.minute; g.S.minute = m + 1; try { placeNPC(n, g.S, OUT_FROM, OUT_TO); } finally { g.S.minute = m; } }, now / CFG.MS_PER_MIN); /* 03/12 (lot 3) : pas de téléportation ; 07/12 : glisse entre deux minutes */ if (n.orbit && n.scene === n.orbit.scene) orbitNPC(n, now / 1000); /* essai : tour de la fontaine */ if (n.justOut) { n.justOut = false; toast(`${n.name} est sorti s'asseoir devant chez lui !`); } }
     igorPlace(g, g.S.minute + (g.timeAcc || 0) / CFG.MS_PER_MIN + (g.S.day || 0) * 1e4);   // 03/12 : Igor à côté du héros pendant sa visite
-    { const atFete = fetePlace(g); atFete || manuAtRanch(g); franckAtSaloon(g); atFete || jadeChase(g); }   // 24/11 : Jade court après Bynou   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
+    { const atFete = fetePlace(g); atFete || manuAtRanch(g); franckAtSaloon(g); atFete || jadeChase(g); }
+    for (const id in g.npcs) finSmooth(g.npcs[id], 0, now / CFG.MS_PER_MIN);   // 12/12 : la marche se décide après les placements imposés (plus de saut vers la fête)   // 24/11 : Jade court après Bynou   // 23/11 : Franck à la table de jeu du saloon, le soir   // 22/11 : tout le monde à la fête ; avant, le Maire reste à son ranch
     mp && mp.tick(now);
     for (const k in g.S.objs) { const o = g.S.objs[k]; if (o.shake > 0) o.shake -= dt; }
     if (g.S.scene === 'dedale' && g.S.dedale) for (const k in g.S.dedale.trees) { const o = g.S.dedale.trees[k]; if (o.shake > 0) o.shake -= dt; }   // lot 30b

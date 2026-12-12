@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.125** — 2026-12-12 22:52 — Habitants : marche fluide vers la fête et les placements imposés, audit des routines
 - **0.6.124** — 2026-12-12 14:30 — Centre-ville resserré (84 → 68 cases de large avant doublement)
 - **0.6.123** — 2026-12-12 14:26 — Plus de bruit de rivière au centre-ville
 - **0.6.122** — 2026-12-12 14:22 — Entrée au pas seulement devant la porte ; sorties des intérieurs doublées
