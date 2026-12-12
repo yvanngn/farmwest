@@ -5,10 +5,11 @@
 // Logique pure.
 import { hearts } from './social.js';
 import { CHEF } from '../data/npcs.js';
+import { CACHE_CHEST_AT, agC } from '../world/scenes.js';
 
 export const MANU_CACHE_HEARTS = 10;
-export const CACHE_SCENE = 'manu_cache', CACHE_CHEST = { x: 3, y: 3 };
-export const CACHE_SPAWN = { x: 3.5, y: 4.6 };                    // en entrant dans la cachette
+export const CACHE_SCENE = 'manu_cache', CACHE_CHEST = { ...CACHE_CHEST_AT };   // 12/12 : plan doublé
+export const CACHE_SPAWN = agC('manu_cache', { x: 3.5, y: 4.6 });                    // en entrant dans la cachette
 export const GOLD_LOOT = { emerald: 2, ruby: 2, truffe_blanche_l: 1, gold_ore: 5, vanille: 5, griffe_marmotte: 2 };   // 💡 ingrédients rares
 const C = S => (S.cachette ||= { told: false, open: false, taken: false });
 export const manuFriend = S => !!(S.social && S.social.chef) && hearts(S.social.chef) >= MANU_CACHE_HEARTS;

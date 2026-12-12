@@ -30,7 +30,7 @@ import { throwCoin, WISH_PRICE } from './wishes.js';
 import { HOMES, placeF, pickF, furniAt } from './furniture.js';
 import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
-import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES, behindCounter } from '../world/scenes.js';
+import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES, behindCounter, agC } from '../world/scenes.js';
 import { SARA, IGOR, HARRY } from '../data/npcs.js';
 const NPCS_ALL = { igor: IGOR, harry: HARRY, sara: SARA };
 import { sleep } from './time.js';
@@ -169,7 +169,7 @@ function actHere(g, tx, ty) {
 function act0(g, tx, ty) {
   const S = g.S, sc = S.scene || 'farm';
   if (sc === 'farm') {   // 27/11 (lot 7) : bâtiments placés par le joueur : leur porte (27/11 nuit : chez un voisin aussi, on entre dans les siens)
-    for (const id in BUILDINGS) { const p = bpos(S.built, id); if (p && p.door && p.door.x === tx && p.door.y === ty) { enterScene(g, id, BUILDINGS[id].inSpawn || { x: 4.5, y: 5.4 }); g.bus.emit('sfx', 'door'); return 'door'; } }
+    for (const id in BUILDINGS) { const p = bpos(S.built, id); if (p && p.door && p.door.x === tx && p.door.y === ty) { enterScene(g, id, agC(id, BUILDINGS[id].inSpawn || { x: 4.5, y: 5.4 })); g.bus.emit('sfx', 'door'); return 'door'; } }
   }
   // un habitant : objet en main = cadeau, sinon discussion
   const npc = findNPCAt(g, tx, ty);

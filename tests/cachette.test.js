@@ -23,7 +23,7 @@ test('25/11 : au max, Manu parle du livre ; la bibliothèque ouvre la cachette e
   assert.equal(act(g, 25, 2), 'cache'); assert.equal(S.scene, CACHE_SCENE);
   const c = S.cachette.chest; assert.ok(c.gold); assert.deepEqual(c.items, GOLD_LOOT, 'des ingrédients rares');
   assert.ok(Object.keys(GOLD_LOOT).every(id => ITEMS[id]), 'des objets qui existent');
-  S.x = 3.5; S.y = 4.6; S.dir = 1; assert.equal(act(g, 3, 3), 'chest');
+  S.x = 5.5; S.y = 5.6; S.dir = 1; assert.equal(act(g, 5, 4), 'chest');   // 12/12 : pièce doublée
   assert.equal(pickUpChest(g, c), false, 'on le vide d’abord');
   S.inv = {}; for (const id in GOLD_LOOT) takeOut(g, c, id, 99);
   assert.equal(S.inv.emerald, GOLD_LOOT.emerald); assert.ok(pickUpChest(g, c)); assert.equal(S.inv.chest_gold, 1); assert.ok(S.cachette.taken);

@@ -166,7 +166,7 @@ export const LAYOUTS = {
     '#WWWWW#',
     '#K...K#',
     '#.....#',
-    '#..T..#',
+    '#...T.#',   // 12/12 : la table n'est plus devant la porte
     '###D###'
   ],
   // Maison de Myst : sombre, bibliothèque (K), fauteuil (A), lit (B), plante (P) ; la pièce secrète viendra plus tard
@@ -1211,11 +1211,7 @@ for (const [sc, S] of Object.entries(SCENES)) { const L = LAYOUTS[sc]; if (!S.ou
 // 21/11 (demande de l'utilisateur) : plus de fontaine au centre-ville (la place pavée reste) ; seule la fontaine du rond-point (place de la cavalerie) est gardée.
 // 02/12 (patch 0.5.0) : la fontaine revient, devant la mairie (dessinée de face : TOWN_BAT.F, bat_fontaine).
 
-// 25/11 : chez un voisin, ses bâtiments (« house@2 »…) ont la même forme que les miens.
-for (const b of ['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']) for (let l = 0; l < 4; l++) {
-  if (SCENES[b]) SCENES[b + '@' + l] = { ...SCENES[b], doors: SCENES[b].doors.map(d => d.to === 'farm' ? { ...d, to: 'farm:' + l } : d) };
-  if (LAYOUTS[b]) LAYOUTS[b + '@' + l] = LAYOUTS[b];
-}
+// (les copies « house@2 »… des voisins sont faites plus bas, après l'agrandissement des pièces : elles ont la même taille que les miennes)
 
 // 05/12 (demande de l'utilisateur) : la place de l'étal et le rond-point de la fontaine échangent leur place dans la région.
 // On arrive de la ville (route) sur la place de l'étal ; au nord, le rond-point de la fontaine, puis les fermes. La diligence
@@ -1278,7 +1274,7 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // le hall de la gare, la clinique, le restaurant et la cabane de Rouky sont doublés à leur tour, ET les meubles de toutes les pièces
 // agrandies sont dessinés deux fois plus grands (chaque case de meuble devient 2 × 2 cases ; l'escalier 'e' reste une case : il porte la porte).
 export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
-  ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
+  ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage', 'coop', 'pigsty', 'barn', 'manu_cache']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
 const DIM0 = {};   // tailles d'origine
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };
 const agY = (s, y) => { const H = DIM0[s].H; return y <= 1 ? y : y >= H - 1 ? 2 * H - 4 : 2 + 2 * (y - 2); };
@@ -1319,6 +1315,18 @@ for (const s of AGRANDIS) {
 }
 Object.assign(SHOP_SPAWN, agC('shop_forge', { ...SHOP_SPAWN })); Object.assign(VENDOR_POS, agC('shop_forge', { ...VENDOR_POS }));   // 12/12 : arrivée dans une boutique et place du vendeur, sur le plan doublé (toutes les boutiques ont le même)
 for (const [n, Sc] of Object.entries(SCENES)) for (const d of Sc.doors || []) if (AGRANDIS.has(d.to) && d.spawn && !d._ag) { d.spawn = agC(d.to, d.spawn); d._ag = 1; }
+// 25/11 : chez un voisin, ses bâtiments (« house@2 »…) ont la même forme que les miens (12/12 : copiés après l'agrandissement).
+for (const b of ['house', 'maison', 'grange', 'coop', 'barn', 'pigsty']) for (let l = 0; l < 4; l++) {
+  if (SCENES[b]) SCENES[b + '@' + l] = { ...SCENES[b], doors: SCENES[b].doors.map(d => d.to === 'farm' ? { ...d, to: 'farm:' + l } : d) };
+  if (LAYOUTS[b]) LAYOUTS[b + '@' + l] = LAYOUTS[b];
+}
+// 12/12 : la cachette de Manu (coffre en or) et les anciennes positions des pièces doublées (sauvegardes d'avant)
+export const CACHE_CHEST_AT = agT('manu_cache', 3, 3);
+export const INT_X2 = new Set([...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage', 'coop', 'pigsty', 'barn', 'manu_cache']);
+export function intX2(sc, x, y) {   // ancienne position (plan simple) → plan doublé ; null si la scène n'a pas changé ou si la position est déjà au nouveau plan
+  const b = typeof sc === 'string' ? sc.split('@')[0] : ''; if (!INT_X2.has(b) || !DIM0[b] || typeof x !== 'number' || typeof y !== 'number') return null;
+  return x < DIM0[b].W && y < DIM0[b].H ? agC(b, { x, y }) : null;
+}
 
 // 08/12 (l'utilisateur : « les bâtiments du centre-ville sont petits ») : le centre-ville est agrandi deux fois (chaque case → 2 × 2).
 // Les bâtiments, les rues et les places doublent ; le héros et les habitants gardent leur taille. Arbres, bancs, lampadaires et

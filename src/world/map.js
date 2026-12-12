@@ -69,7 +69,7 @@ export function ground(x, y) {
 }
 
 import { stepOpen } from '../systems/stair.js';
-import { tileAt, SOLID_TILES, FOREST_CHEST, syncForest } from './scenes.js';
+import { tileAt, SOLID_TILES, FOREST_CHEST, syncForest, CACHE_CHEST_AT } from './scenes.js';
 import { abriSolide, mausoleeSolide, tombeSolide } from '../systems/fantome.js';
 import { ecoleSolide } from '../systems/ecole.js';   // 04/12
 import { AXE_GROVE, BIG_TREE } from '../data/repairs.js';
@@ -95,7 +95,7 @@ export function isSolid(S, x, y) {
   if (S.tent && (S.scene || 'farm') === 'farm' && S.tent.x === x && S.tent.y === y) return true;   // tente
   if ((S.scene || 'farm') === 'farm' && (BUSH_SET.has(x + ',' + y) || (S.fires || []).some(f => f.x === x && f.y === y) || (S.chests || []).some(c => c.x === x && c.y === y))) return true;   // buissons, feux, coffres
   if (S.scene === 'carriere_haut' && stepOpen(S, S.scene, x, y)) return false;   // 29/11 : marche de l'escalier déjà creusée
-  if (S.scene === 'manu_cache' && x === 3 && y === 3 && !(S.cachette && S.cachette.taken)) return true;   // 25/11 : le coffre en or
+  if (S.scene === 'manu_cache' && x === CACHE_CHEST_AT.x && y === CACHE_CHEST_AT.y && !(S.cachette && S.cachette.taken)) return true;   // 25/11 : le coffre en or
   const FL = (S.furni && S.furni[S.scene]) || VIEW_FURNI[S.scene];
   if (FL && FL.some(p => FURN[p.id] && !FURN[p.id].walk && cellsOf(p).some(([a, b]) => a === x && b === y))) return true;   // 27/11 (soir) : meubles posés dans la maison
   if (S.scene === 'wild' && S.wild && S.wild.rocks && S.wild.rocks[x + ',' + y]) return true;

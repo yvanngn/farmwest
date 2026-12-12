@@ -35,3 +35,16 @@ test('12/12 : intérieurs doublés (boutiques, gare, clinique, resto, Rouky) et 
   assert.ok(behindCounter('shop_general', 8, 3) && behindCounter('shop_general', 8, 2) && !behindCounter('shop_general', 8, 6));
   assert.equal(LAYOUTS.ed[2][13], 'e'); assert.equal(LAYOUTS.ed[3][13], '.', 'l’escalier reste une case (il porte la porte)');
 });
+
+test('12/12 : bâtiments d’animaux et cachette doublés ; une vieille sauvegarde est recalée une seule fois', async () => {
+  const { migrate } = await import('../src/core/state.js');
+  const { SCENES, LAYOUTS, CACHE_CHEST_AT, tileAt } = await import('../src/world/scenes.js');
+  assert.equal(SCENES.coop.W, 18); assert.equal(SCENES['coop@2'].W, 18, 'chez un voisin aussi');
+  assert.equal(LAYOUTS['pigsty@1'], LAYOUTS.pigsty);
+  assert.equal(tileAt('manu_cache', CACHE_CHEST_AT.x, CACHE_CHEST_AT.y), '.', 'le coffre est posé sur le sol');
+  const vieille = migrate({ scene: 'coop', x: 4.5, y: 5.4 });
+  assert.deepEqual([vieille.x, vieille.y], [8, 8.8]); assert.equal(vieille.intX2, true);
+  const deja = migrate({ scene: 'coop', x: 8, y: 8.8, intX2: true }); assert.deepEqual([deja.x, deja.y], [8, 8.8]);
+  const trop = migrate({ scene: 'shop_general', x: 9, y: 8.4 }); assert.deepEqual([trop.x, trop.y], [9, 8.4], 'déjà au nouveau plan : on ne recale pas');
+  const coffre = migrate({ scene: 'farm', cachette: { chest: { x: 3, y: 3, items: {} } } }); assert.deepEqual([coffre.cachette.chest.x, coffre.cachette.chest.y], [CACHE_CHEST_AT.x, CACHE_CHEST_AT.y]);
+});

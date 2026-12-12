@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.116** — 2026-12-12 11:55 — Poulailler, porcherie, bergerie et cachette de Manu doublés ; sauvegardes recalées
 - **0.6.115** — 2026-12-12 11:49 — Maison du Maire doublée (ranch), bibliothèques en plusieurs éléments
 - **0.6.114** — 2026-12-12 11:42 — Tests adaptés aux intérieurs doublés
 - **0.6.113** — 2026-12-12 11:38 — Intérieurs doublés (boutiques, mairie, clinique, resto, Rouky) et meubles ×2 partout ; toucher le pas de la porte de la mairie entre

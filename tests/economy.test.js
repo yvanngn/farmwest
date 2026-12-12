@@ -81,7 +81,7 @@ test('04/12 : le charpentier vend les bâtiments contre de l’argent (niveau re
   assert.equal(act(g, 30, 13), 'placed'); assert.deepEqual(S.built.coop, { x: 29, y: 12 }); assert.equal(S.toPlace, null);
   assert.equal(isSolid(S, 30, 12), true, 'le bâtiment occupe sa place'); assert.equal(canBuild(S, 'coop').why, 'built');
   S.x = 30.5; S.y = 14.8; assert.equal(act(g, 30, 13), 'door'); assert.equal(S.scene, 'coop');
-  act(g, 4, 6); assert.equal(S.scene, 'farm'); assert.ok(Math.abs(S.x - 30.5) < .01 && S.y > 14, 'on ressort devant la porte');
+  act(g, 7, 10); assert.equal(S.scene, 'farm'); assert.ok(Math.abs(S.x - 30.5) < .01 && S.y > 14, 'on ressort devant la porte');
   // pas sur un chemin
   S.toPlace = 'pigsty'; S.x = 16.5; S.y = 12.8; assert.equal(act(g, 16, 11), 'blocked');
 });
@@ -94,7 +94,7 @@ test('bâtiments : prix doublés et un intérieur avec mangeoire pour chacun', (
   assert.equal(S.scene, 'pigsty');
   assert.equal(act(g, 2, 2), 'feedAll');
   assert.deepEqual(S.animals.map(a => !!a.fed), [true, false, false], 'la mangeoire de la porcherie ne nourrit que les cochons');
-  act(g, 4, 6); assert.equal(S.scene, 'farm');
+  act(g, 7, 10); assert.equal(S.scene, 'farm');
   act(g, 3, 7); assert.equal(S.scene, 'barn');   // 07/12 (soir) : bergerie à gauche par défaut (la grange a pris sa place)
 });
 

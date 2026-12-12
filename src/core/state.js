@@ -1,10 +1,11 @@
 import { CFG } from '../config.js';
 import { LEVELS } from '../systems/level.js';
+import { intX2, CACHE_CHEST_AT } from '../world/scenes.js';
 
 // État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre.
 export function defaultState() {
   return {
-    v: CFG.VERSION, townX2: true, housesX2: true, ecoleX2: true, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
+    v: CFG.VERSION, townX2: true, housesX2: true, ecoleX2: true, intX2: true, boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
        // 25/11 : boost = coup de vitesse du coca { speed, left (ms) }
       bigRock: { hits: 0, letter: false, read: false, met: false },
       plage: { day: null, loot: {} },   // 29/11 : coquillages et crabes du jour sur la plage
@@ -71,6 +72,11 @@ export function migrate(raw) {
   const s = Object.assign(defaultState(), raw);
   if (!raw.townX2) { if (raw.scene === 'town' && typeof s.x === 'number') { s.x *= 2; s.y *= 2; } s.townX2 = true; }   // 08/12 : centre-ville agrandi ×2 : le héros resté en ville est recalé
   if (!raw.housesX2 || !raw.ecoleX2) { if ([...(raw.housesX2 ? [] : ['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson']), 'ecole'].includes(raw.scene)) { s.x = 4; s.y = 6; } s.housesX2 = true; s.ecoleX2 = true; }   // 08/12 : maisons agrandies
+  if (!raw.intX2) {   // 12/12 : boutiques, clinique, resto, ranch, bâtiments d'animaux, cachette doublés : le héros resté dedans et le coffre de la cachette sont recalés
+    const p = intX2(raw.scene, s.x, s.y); if (p) { s.x = p.x; s.y = p.y; }
+    if (s.cachette && s.cachette.chest && s.cachette.chest.x < 7 && s.cachette.chest.y < 6) { s.cachette = { ...s.cachette, chest: { ...s.cachette.chest, x: CACHE_CHEST_AT.x, y: CACHE_CHEST_AT.y } }; }
+    s.intX2 = true;
+  }
   if (!raw.vus) s.vus = { '*': 1 };   // 04/12 : partie d'avant l'Aide progressive : ses joueurs ont déjà exploré
   const d = defaultState();
   const base = { ...d.look }; if (raw.look && raw.look.extra === undefined) { delete base.extra; delete base.extraC; }   // ancien format : la salopette venait de look.overalls
