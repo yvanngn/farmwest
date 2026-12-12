@@ -106,13 +106,13 @@ test('établi : cassé au départ, réparé par le charpentier, puis on fabrique
   const { g, S, toasts } = makeGame({ state: { workbench: false, money: 1000, inv: { wood: 22, stone: 5 }, scene: 'house' } });
   const i = RECIPES.findIndex(r => r.out === 'fence');
   assert.equal(craft(g, i), false, 'pas d’établi');
-  assert.equal(act(g, 9, 7), 'broken');
+  assert.equal(act(g, 18, 12), 'broken');
   assert.match(toasts().at(-1), /charpentier/);
   assert.equal(repairBench(g), true);
   assert.deepEqual([S.money, S.inv.wood, S.inv.stone], [200, 2, undefined]);
   assert.equal(canRepairBench(S).why, 'built');
   const opened = []; g.bus.on('open', w => opened.push(w));
-  assert.equal(act(g, 9, 7), 'workshop');
+  assert.equal(act(g, 18, 12), 'workshop');
   assert.deepEqual(opened, ['workshop']);
   assert.equal(craft(g, i), true);
   assert.equal(migrate({ name: 'x' }).workbench, true, 'ancienne partie : établi déjà là');

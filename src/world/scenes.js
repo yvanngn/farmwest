@@ -1273,9 +1273,9 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // 12/12 (l'utilisateur : « les intérieurs sont trop petits, on ne voit pas bien les meubles ») : toutes les boutiques, la mairie, la prison,
 // le hall de la gare, la clinique, le restaurant et la cabane de Rouky sont doublés à leur tour, ET les meubles de toutes les pièces
 // agrandies sont dessinés deux fois plus grands (chaque case de meuble devient 2 × 2 cases ; l'escalier 'e' reste une case : il porte la porte).
-export const AGRANDIS = new Set(['house', 'luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
+export const AGRANDIS = new Set(['bar', 'musee_int', 'house', 'luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
   ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage', 'coop', 'pigsty', 'barn', 'manu_cache']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
-const DIM0 = {};   // tailles d'origine
+export const DIM0 = {}, LAYOUT0 = {};   // tailles et plans d'origine (le saloon et le musée sont dessinés à l'ancienne taille puis agrandis : interiors.js)
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };
 const agY = (s, y) => { const H = DIM0[s].H; return y <= 1 ? y : y >= H - 1 ? 2 * H - 4 : 2 + 2 * (y - 2); };
 export const agT = (s, x, y) => AGRANDIS.has(s) && DIM0[s] ? { x: agX(s, x), y: agY(s, y) } : { x, y };
@@ -1286,7 +1286,7 @@ export function agC(s, p) {   // point continu (arrivée, place d'un habitant)
 }
 for (const s of AGRANDIS) {
   const L = LAYOUTS[s], Sc = SCENES[s]; if (!L || !Sc) continue;
-  const H = L.length, W = L[0].length; DIM0[s] = { W, H };
+  const H = L.length, W = L[0].length; DIM0[s] = { W, H }; LAYOUT0[s] = L;
   const NW = 2 * W - 2, NH = 2 * H - 3, mur = c => c === '#' || c === 'W';
   const m = Array.from({ length: NH }, (_, y) => Array.from({ length: NW }, (_, x) => '.'));
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // murs : recopiés sur leurs nouvelles cases

@@ -49,16 +49,18 @@ export function giveRelics(g) {
 }
 // Vitrines (2 cases de large chacune) → collections 0 à 4.
 export const CASE_X = [[1, 2], [4, 5], [7, 8], [13, 14], [16, 17], [19, 20]];   // 03/12 : six vitrines
+const ox = t => t < 1 ? t : Math.floor((t - 1) / 2) + 1;   // 12/12 : musée doublé : case du plan d'origine
 export function showCase(g, tx) {
-  const k = CASE_X.findIndex(([a, b]) => tx >= a && tx <= b); if (k < 0) return null;
+  tx = ox(tx); const k = CASE_X.findIndex(([a, b]) => tx >= a && tx <= b); if (k < 0) return null;
   const C = COLLECTIONS[k], M = museum(g.S), n = C.items.filter(([id]) => M.given.includes(id)).length;
   g.bus.emit('say', { name: `${C.i} ${C.n}`, color: '#c9b28a', lines: [`${n} / ${C.items.length} pièces.`, C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').slice(0, 4).join(' · '), C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').slice(4).join(' · ')] });
   return 'case';
 }
 export function museumAct(g, tx, ty) {
   if (g.S.scene !== 'musee_int') return null;
-  if (ty === 2) return showCase(g, tx);
-  if (ty === 5 && tx >= 9 && tx <= 12) { const shut = counterClosed(g.S, 'museum', g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } return giveRelics(g); }   // 27/11 : Ivan, 9 h – 18 h
+  const oy = ty < 2 ? ty : Math.floor((ty - 2) / 2) + 2, ux = ox(tx);
+  if (oy === 2) return showCase(g, tx);
+  if (oy === 5 && ux >= 9 && ux <= 12) { const shut = counterClosed(g.S, 'museum', g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } return giveRelics(g); }   // 27/11 : Ivan, 9 h – 18 h
   return null;
 }
 // Compteur affiché dans le menu des quêtes.

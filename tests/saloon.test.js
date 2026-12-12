@@ -12,7 +12,7 @@ test('saloon : bar, scène, table de jeu, cuisine fermée', () => {
   const L = LAYOUTS.bar.join('');
   for (const c of 'KXJQ') assert.ok(L.includes(c), c);
   const { g, S } = makeGame({ state: { scene: 'bar', intro: { step: 'done' } } });
-  assert.equal(act(g, 13, 1), 'locked', 'la cuisine est fermée pour l’instant');
+  assert.equal(act(g, 25, 1), 'locked', 'la cuisine est fermée pour l’instant');
 });
 test('black jack : valeurs des mains', () => {
   assert.equal(handValue([0, 12]), 21, 'as + roi');

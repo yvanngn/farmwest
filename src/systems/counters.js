@@ -14,7 +14,7 @@ export const hoursOf = shop => HOURS[shop] || [COUNTER_FROM, COUNTER_TO];
 export const counterOpen = (S, shop) => { const [a, b] = isSunday(S) && SUNDAY_OPEN[shop] ? SUNDAY_OPEN[shop] : hoursOf(shop); return (!isSunday(S) || !!SUNDAY_OPEN[shop]) && S.minute >= a && S.minute < b; };
 export const shopOfVendor = id => id === 'ivan' ? 'museum' : Object.keys(SHOP_VENDOR).find(k => SHOP_VENDOR[k] === id) || null;
 const sceneOfShop = shop => shop === 'museum' ? 'musee_int' : 'shop_' + shop;   // 02/12 (soir) : Luna derrière le guichet de la mairie (shop_mairie)
-const SPOT = { museum: { x: 10.5, y: 4.4 }, sheriff: agC('shop_sheriff', { x: 6.5, y: 3.6 }) };   // derrière le comptoir du musée ; Jojo devant son bureau
+const SPOT = { museum: agC('musee_int', { x: 10.5, y: 4.4 }), sheriff: agC('shop_sheriff', { x: 6.5, y: 3.6 }) };   // derrière le comptoir du musée ; Jojo devant son bureau
 export const IVAN_READ = agC('shop_library', { x: 2.5, y: 4.6 }), MARY_SPOT = agC('shop_library', { x: 4.5, y: 2.6 });   // 12/12 : sur le plan doublé   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
 // Michou : 3 jours par semaine, il joue du ukulélé devant sa boutique ; dès qu'il nous voit, il rentre (pour la journée).
 const hash = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return ((n ^ (n >>> 13)) >>> 0); };

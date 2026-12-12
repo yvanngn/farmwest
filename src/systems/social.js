@@ -5,7 +5,7 @@ import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
 import '../world/agrandir-npcs.js';   // 08/12 : places des habitants dans leurs maisons agrandies
-import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES } from '../world/scenes.js';
+import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES, agC } from '../world/scenes.js';
 import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
 import { TASTES_PLUS, BIRTHDAY_MULT, BIRTHDAY } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
@@ -225,7 +225,7 @@ export function routineSpot(n, k) {
   if (k === 'place') return ecart(LEISURE_SAT[h % LEISURE_SAT.length]);
   if (k === 'dimanche') return ecart(LEISURE_SUN[h % LEISURE_SUN.length]);
   if (k === 'mairie') return { scene: 'town', x: TOWN_B.W.x + TOWN_B.W.w / 2, y: TOWN_B.W.y + TOWN_B.W.h + .7 };   // 02/12 : devant la porte de la mairie
-  if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length] }; }
+  if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...agC('bar', SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length]) }; }
   return { scene: 'none' };
 }
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {

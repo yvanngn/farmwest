@@ -3,7 +3,7 @@ import { COLLECTIONS } from '../data/relics.js';
 import { CASE_X } from '../systems/museum.js';
 // Intérieurs pré-rendus (maison, poulailler, porcherie, bergerie) à partir des plans de world/scenes.js.
 import { CFG } from '../config.js';
-import { LAYOUTS, SCENES } from '../world/scenes.js';
+import { LAYOUTS, SCENES, DIM0, LAYOUT0 } from '../world/scenes.js';
 import { rng } from '../world/map.js';
 import { shade, disc } from './pixel.js';
 const T = CFG.T;
@@ -38,8 +38,15 @@ const THEME = {
 };
 
 const NO_SPR = new Set(['bar', 'musee_int']);   // 07/12 : pièces dessinées à part
-export function buildInterior(name, S = {}) {
-  const L = LAYOUTS[name], { W, H } = SCENES[name], th = THEME[name] || THEME[name.split('@')[0]] || THEME.house;   // 27/11 : chez un voisin (house@1…), le thème de la pièce d'origine (l'erreur « beam » cassait le dessin)
+export function buildInterior(name, S = {}, old) {
+  if (!old && (name === 'bar' || name === 'musee_int') && DIM0[name]) {   // 12/12 : saloon et musée dessinés à l'ancienne taille, puis agrandis ×2 (murs de même épaisseur)
+    const { W: w0, H: h0 } = DIM0[name], o = buildInterior(name, S, { L: LAYOUT0[name], W: w0, H: h0 }), W = SCENES[name].W, H = SCENES[name].H;
+    const c = document.createElement('canvas'); c.width = W * T; c.height = H * T; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    const xs = [[0, 1, 1], [1, w0 - 1, 2], [w0 - 1, w0, 1]], ys = [[0, 2, 1], [2, h0 - 1, 2], [h0 - 1, h0, 1]];   // [début, fin, facteur] en cases
+    let X = 0; for (const [a, b, k] of xs) { let Y = 0; for (const [u, v, j] of ys) { g.drawImage(o, a * T, u * T, (b - a) * T, (v - u) * T, X, Y, (b - a) * T * k, (v - u) * T * j); Y += (v - u) * T * j; } X += (b - a) * T * k; }
+    return c;
+  }
+  const L = old ? old.L : LAYOUTS[name], { W, H } = old || SCENES[name], th = THEME[name] || THEME[name.split('@')[0]] || THEME.house;   // 27/11 : chez un voisin (house@1…), le thème de la pièce d'origine (l'erreur « beam » cassait le dessin)
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d'), r = rng(7);
   const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };

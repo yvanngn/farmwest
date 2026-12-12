@@ -480,6 +480,7 @@ let swing = null;
     if (scene === 'sentier' || scene === 'carriere_haut') prechargerCarriere();   // 05/12 : l'image de la carrière se charge à l'approche
     if (scene === 'carriere_haut' && S.stair) paintDug(cache, S.stair.hits);   // 29/11 : marches creusées
     scale = baseScale * (scene === 'carriere_haut' ? .78 : 1);   // 04/12 (l'utilisateur) : on recule un peu dans la carrière (image moins pixellisée)
+    if (!sky && !SC.rooms && SC.W * T * baseScale * 2 <= cv.width && SC.H * T * baseScale * 2 <= cv.height) scale = baseScale * 2;   // 12/12 (l'utilisateur : « on ne voit pas bien les meubles ») : un petit intérieur est vu deux fois plus gros (le héros aussi), tant qu'il tient entier à l'écran
     const vw = cv.width / scale, vh = cv.height / scale, MW = SC.W * T, MH = SC.H * T;
     // 21/11 : caméra façon Stardew Valley — centrée sur le héros, mais elle s'arrête aux bords de la zone (on ne voit jamais
     // le vide au-delà) ; une zone plus petite que l'écran est centrée. La caméra ne bouge pas quand un dialogue s'ouvre.
