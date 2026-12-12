@@ -75,7 +75,8 @@ import { isBirthday } from './systems/social.js';
 import { autoPickup } from './systems/grange.js';
 import { pickTestSword } from './systems/wild.js';
 import { ensureNature, rainbowTick, pickFlower, digTreasure } from './systems/nature.js';
-import { doorAt, syncForest, syncZones } from './world/scenes.js';   // 04/12 (I8) : syncForest, syncZones
+import { doorAt, syncForest, syncZones } from './world/scenes.js';
+import { marcheEntre } from './systems/entree.js';   // 04/12 (I8) : syncForest, syncZones
 import { pickDrops, dropsAt, swapDrop, stackSize } from './systems/inventory.js';
 import { netDropsIn } from './systems/netdrops.js';
 import { updateWild } from './systems/wild.js';
@@ -576,7 +577,7 @@ function frame(now) {
     // on entre directement en marchant vers une porte (si c'est possible)
     { const S = g.S, k = input.keys, moving = k.up || k.down || k.left || k.right || k.ax || k.ay, ft = facingTile(S);
       g.doorCd = Math.max(0, (g.doorCd || 0) - dt);
-      if (moving && !dialog.isOpen && g.doorCd <= 0 && doorAt(S.scene || 'farm', ft.tx, ft.ty) && Math.hypot(ft.tx + .5 - S.x, ft.ty + .5 - S.y) < 1.25) { g.doorCd = 1; act(g, ft.tx, ft.ty); } }
+      if (moving && !dialog.isOpen && g.doorCd <= 0 && (doorAt(S.scene || 'farm', ft.tx, ft.ty) || marcheEntre(S.scene, ft.tx, ft.ty)) && Math.hypot(ft.tx + .5 - S.x, ft.ty + .5 - S.y) < 1.25) { g.doorCd = 1; act(g, ft.tx, ft.ty); } }
     // objets au sol : ramassés en passant ; sac plein → proposer un échange (une fois par case)
     { const S = g.S, tx = Math.floor(S.x), ty = Math.floor(S.y - .2), here = tx + ',' + ty;
       // 04/12 (chantier qualité, test à deux) : les objets posés par un AUTRE joueur se ramassent aussi en passant (avant, seulement si l'on avait

@@ -40,3 +40,8 @@ test('la forge s\'ouvre (la lettre G ne sert de grotte gelée que sur la montagn
   const { act } = await import('../src/systems/actions.js');
   assert.ok(true, typeof act);
 });
+
+test('12/12 : marcher contre la façade d’un commerce du centre-ville entre (marcheEntre)', async () => {
+  const { marcheEntre } = await import('../src/systems/entree.js'), { TOWN_B, SHOP_OF } = await import('../src/world/scenes.js');
+  const b = TOWN_B.W; assert.ok(SHOP_OF.W); assert.equal(marcheEntre('town', b.x + 2, b.y + b.h - 1), true); assert.equal(marcheEntre('town', b.x + 2, b.y + b.h + 3), false); assert.equal(marcheEntre('farm', 3, 3), false);
+});

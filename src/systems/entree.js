@@ -30,3 +30,6 @@ export function entranceTile(sc, tx, ty) {
   const d = (SCENES.town.doors || []).find(o => o.x >= b.x && o.x < b.x + b.w && o.y >= b.y && o.y < b.y + b.h);
   return d ? { tx: d.x, ty: d.y } : null;
 }
+
+// 12/12 (l'utilisateur : « la mairie n'est pas accessible en entrant direct ») : en marchant contre la façade d'un commerce du centre-ville, on entre (comme pour une porte)
+export const marcheEntre = (sc, tx, ty) => sc === 'town' && !!SHOP_OF[tileAt(sc, tx, ty)];

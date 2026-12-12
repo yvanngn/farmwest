@@ -302,7 +302,7 @@ export const TOWN_B = {
   M: { x: 3, y: 4, w: 7, h: 3 }, O: { x: 13, y: 4, w: 5, h: 3 }, V: { x: 20, y: 4, w: 5, h: 3 }, Z: { x: 28, y: 4, w: 5, h: 3 },
   U: { x: 48, y: 4, w: 5, h: 3 }, A: { x: 56, y: 4, w: 5, h: 3 }, N: { x: 64, y: 4, w: 5, h: 3 },
   // au centre : la mairie et sa fontaine
-  W: { x: 39, y: 18, w: 5, h: 4 }, F: { x: 40, y: 26, w: 4, h: 3 },   // (4 cases libres devant la porte de la mairie)
+  W: { x: 39, y: 18, w: 5, h: 4 }, F: { x: 40, y: 24, w: 4, h: 3 },   // 12/12 (l'utilisateur : « réduis l'espace autour de la fontaine ») : 2 cases libres (4 une fois doublé) entre la mairie et la fontaine
   // l'artisanat, en bas à gauche (en quinconce)
   J: { x: 6, y: 22, w: 5, h: 3 }, G: { x: 16, y: 28, w: 5, h: 3 },
   // le shérif et la prison, en bas à droite
