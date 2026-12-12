@@ -13,7 +13,7 @@ test('25/11 : niveau 7 — lettre d’Igor, gros four à bâtir, patron, pantalo
   const read = { tisane: true, tisaneRead: true, seeds: true, seedsRead: true, rouky: true, roukyRead: true, monstres: true, monstresRead: true };
   const { g, S } = makeGame({ state: { money: 1000, mail: { cadeau2: true, cadeau2Read: true, cadeau3: true, cadeau3Read: true, cadeau4: true, cadeau4Read: true, cadeau5: true, cadeau5Read: true, cadeau6: true, cadeau6Read: true, ...read }, inv: { stone: 110, wood: 30, tissu: 3 }, recipes: [], scene: 'shop_forge' } });
   const n = { name: 'Igor', color: '#e0884a' };
-  assert.equal(tileAt('shop_forge', 7, 4), 'O', 'le gros four est dans la forge');
+  assert.equal(tileAt('shop_forge', 13, 6), 'O', 'le gros four est dans la forge');
   assert.equal(igorForgeTalk(g, n), false, 'avant la lettre : rien'); assert.equal(useFour(g), 'ruine');
   assert.equal(levelMails(g, 6), 0); assert.equal(levelMails(g, 7), 1); assert.equal(openMailbox(g), 'forge'); assert.ok(questVisible(S, 'forge'));
   assert.equal(igorForgeTalk(g, n), true); assert.equal(igorForgeTalk(g, n), false, 'une seule fois');

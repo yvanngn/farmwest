@@ -11,6 +11,14 @@ test('toucher la façade d\'un magasin vise la case devant la porte (bas du plan
   }
 });
 
+test('12/12 : toucher le pas de la porte ou le bas de l’escalier (juste sous le plan) entre aussi, à la mairie comme ailleurs', () => {
+  for (const k of Object.keys(SHOP_OF)) {
+    const b = TOWN_B[k]; if (!b) continue;
+    for (const dx of [-1, 0, 1]) assert.deepEqual(entranceTile('town', townDoorX(b) + dx, b.y + b.h), { tx: townDoorX(b), ty: b.y + b.h - 1 }, k + ' ' + dx);
+    assert.equal(entranceTile('town', townDoorX(b), b.y + b.h + 1), null, k + ' : deux rangées plus bas, c’est la rue');
+  }
+});
+
 test('toucher une porte vise cette porte ; le sol nu ne vise rien', () => {
   const d = SCENES.town.doors[0];
   assert.deepEqual(entranceTile('town', d.x, d.y), { tx: d.x, ty: d.y });

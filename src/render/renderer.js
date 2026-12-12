@@ -192,7 +192,7 @@ import { BIG_ROCK } from '../world/scenes.js';
 import { drawBeachLoot } from './plageloot.js';
 import { ROCK_HITS } from '../systems/bigrock.js';
 import { TOWN_B as TOWN_B2 } from '../world/scenes.js';
-import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS, PLACE_AVIS } from '../world/scenes.js';
+import { STAND_POS, DUMP_POS, SHOP_VENDOR, VENDOR_POS, PLACE_AVIS, agC } from '../world/scenes.js';
 import { IGOR, HARRY, SUZIE, HAILEY } from '../data/npcs.js';
 import { suzieAtStand, SUZIE_STAND, SUZIE_IDLE_DIR } from '../systems/etal.js';
 import { raoulHere } from '../systems/raoul.js';
@@ -786,7 +786,7 @@ let swing = null;
       if (drawDecor(ctx, 'boite_lettres', x + 8, y + 16, 18)) { if (un) drawMailIcon(ctx, x + 8, y - 22, now); return; } /* 04/12 : image fournie (Gemini) ; 05/12 : plus grande, grosse enveloppe au-dessus quand il y a du courrier */
       ctx.fillStyle = '#5a3a22'; ctx.fillRect(x + 7, y + 4, 2, 12); ctx.fillStyle = '#3a5a8a'; ctx.fillRect(x + 3, y - 2, 10, 7); ctx.fillStyle = '#5a7aaa'; ctx.fillRect(x + 3, y - 2, 10, 2); ctx.fillStyle = '#1e2a40'; ctx.fillRect(x + 3, y + 5, 10, 1);
       ctx.fillStyle = un ? '#e0402a' : '#8a2a1a'; ctx.fillRect(x + 12, un ? y - 6 : y, 2, un ? 6 : 4); if (un) { ctx.fillRect(x + 12, y - 6, 4, 2); drawMailIcon(ctx, x + 8, y - 20, now); } } });
-    if (scene === 'shop_gare') list.push({ z: 2.8, d: () => drawChar(ctx, 4.5 * T - 6, 2.8 * T - 19, COCHER_LOOK, 0, 0) });   // 01/12 : le cocher fait guichetier (planche cocher_v3)
+    if (scene === 'shop_gare') { const c0 = agC('shop_gare', { x: 4.5, y: 2.8 }); list.push({ z: c0.y, d: () => drawChar(ctx, c0.x * T - 6, c0.y * T - 19, COCHER_LOOK, 0, 0) }); }   // 12/12 : plan doublé   // 01/12 : le cocher fait guichetier (planche cocher_v3)
     if (scene === 'gare' && decor('bat_gare')) list.push({ z: 4.95, d: () => drawDecor(ctx, 'bat_gare', 10 * T, 5 * T + 7, 150) });   // 01/12 : la gare, dessinée de face
     if (scene === 'gare' && !(S.golgo && S.golgo.read)) list.push({ z: 13, d: () => { const x = 10 * T, y = 12 * T + 8; ctx.fillStyle = '#6a4426'; ctx.fillRect(x - 2, y, 36, 4); ctx.fillRect(x - 2, y + 7, 36, 4); ctx.fillStyle = '#4a2e1a'; ctx.fillRect(x, y - 4, 3, 18); ctx.fillRect(x + 29, y - 4, 3, 18); } });   // planches qui barrent le chemin du sud
     if (!forestOpen(S) && (scene === 'farm' || scene === 'farm:0')) {   // 19/11 : énorme arbre tombé en travers du chemin de la forêt

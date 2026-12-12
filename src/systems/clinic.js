@@ -1,10 +1,12 @@
 // À bout de forces (énergie à 0) : on se réveille à la clinique, soigné par Hailey, avec 10 % de frais.
 import { CFG } from '../config.js';
+import { agC } from '../world/scenes.js';
 import { HAILEY } from '../data/npcs.js';
 import { routinePlace, routineDay } from './social.js';
 
 export const CLINIC_FEE = 0.1, CLINIC_ENERGY = 0.5;   // 💡 énergie rendue après les soins
-export const CLINIC_BED = { x: 8.5, y: 4.4 };   // 23/11 : dans le bureau de Hailey, à côté des lits
+export const CLINIC_BED = agC('clinique', { x: 8.5, y: 4.4 });   // 12/12 : sur le plan doublé
+//   // 23/11 : dans le bureau de Hailey, à côté des lits
 
 // Hailey travaille-t-elle en ce moment ? Sinon (jour de repos, nuit), elle vient quand même mais le tarif est doublé.
 export function haileyOff(S) {

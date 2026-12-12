@@ -1077,6 +1077,8 @@ LAYOUTS.shop_prison = ['##########', '#WWWWWWWW#', '#jjj..jjj#', '#jjj..jjj#', '
 LAYOUTS.shop_mairie = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#P......P#', '####DD####'];   // 02/12 (soir) : le guichet de Luna (registre, fêtes, projets)   // pas un magasin : on y voit Jojo (et la cellule)
 export const SHOP_SPAWN = { x: 5, y: 5.2 };
 export const VENDOR_POS = { x: 4.5, y: 2.8 };
+// 12/12 : la case « derrière le comptoir » (rangée 2 et colonnes 3 à 6 sur l'ancien plan) : on parle au vendeur en la touchant
+export const behindCounter = (sc, tx, ty) => { const a = agT(sc, 3, 2), b = agT(sc, 6, 2), k = AGRANDIS.has(sc) ? 1 : 0; return ty >= a.y && ty <= a.y + k && tx >= a.x && tx <= b.x + k; };
 // 20/11 (demande de l'utilisateur) : plus de chemins qui ne mènent à rien. Un chemin qui touche un bord sans sortie est
 // retiré, jusqu'au premier croisement (les couloirs de 2 cases de large sont traités ensemble).
 const GROUND = c => c === '.' || c === 'F';
@@ -1272,7 +1274,11 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // l'agrandit : chaque case intérieure devient 2 × 2 cases, les murs gardent leur épaisseur, et chaque meuble garde sa taille
 // (posé dans le coin haut-gauche de son nouveau carré). Portes et points d'arrivée suivent (agC / agT). La cabane du joueur
 // et la maison qu'on agrandit soi-même (meubles posés par le joueur) ne changent pas.
-export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole']);   // 08/12 : l'école aussi
+// 12/12 (l'utilisateur : « les intérieurs sont trop petits, on ne voit pas bien les meubles ») : toutes les boutiques, la mairie, la prison,
+// le hall de la gare, la clinique, le restaurant et la cabane de Rouky sont doublés à leur tour, ET les meubles de toutes les pièces
+// agrandies sont dessinés deux fois plus grands (chaque case de meuble devient 2 × 2 cases ; l'escalier 'e' reste une case : il porte la porte).
+export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
+  ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky']);   // 08/12 : l'école aussi
 const DIM0 = {};   // tailles d'origine
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };
 const agY = (s, y) => { const H = DIM0[s].H; return y <= 1 ? y : y >= H - 1 ? 2 * H - 4 : 2 + 2 * (y - 2); };
@@ -1291,7 +1297,8 @@ for (const s of AGRANDIS) {
     const c = L[y][x], inner = x > 0 && x < W - 1 && y > 1 && y < H - 1;
     if (inner && !mur(c)) continue;
     const X = agX(s, x), Y = agY(s, y), w = x > 0 && x < W - 1 ? 2 : 1, h = y > 1 && y < H - 1 ? 2 : 1;
-    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) m[Y + dy][X + dx] = c === 'D' && dx > 0 ? '#' : c;
+    const large = c === 'D' && (L[y][x - 1] === 'D' || L[y][x + 1] === 'D');   // 12/12 : porte de 2 cases (boutiques) → 4 cases ; porte d'une case (maisons) : inchangée
+    for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) m[Y + dy][X + dx] = c === 'D' && dx > 0 && !large ? '#' : c;
   }
   const vu = new Set();   // meubles : chaque groupe garde sa forme et sa taille
   for (let y = 2; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
@@ -1299,12 +1306,16 @@ for (const s of AGRANDIS) {
     const pts = [], pile = [[x, y]]; vu.add(x + ',' + y);
     while (pile.length) { const [a, b] = pile.pop(); pts.push([a, b]); for (const [u, v] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) if (u > 0 && u < W - 1 && v > 1 && v < H - 1 && L[v][u] === c && !vu.has(u + ',' + v)) { vu.add(u + ',' + v); pile.push([u, v]); } }
     const x0 = Math.min(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), X = agX(s, x0), Y = agY(s, y0);
-    for (const [a, b] of pts) { const u = X + a - x0, v = Y + b - y0; if (u > 0 && u < NW - 1 && v > 1 && v < NH - 1) m[v][u] = c; }
+    for (const [a, b] of pts) {
+      if (c === 'e') { const u = X + a - x0, v = Y + b - y0; if (u > 0 && u < NW - 1 && v > 1 && v < NH - 1) m[v][u] = c; continue; }   // escalier : une case (sa porte)
+      for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { const u = agX(s, a) + dx, v = agY(s, b) + dy; if (u > 0 && u < NW - 1 && v > 1 && v < NH - 1) m[v][u] = c; }   // 12/12 : meuble ×2
+    }
   }
   LAYOUTS[s] = m.map(r => r.join(''));
   Sc.W = NW; Sc.H = NH;
-  for (const d of Sc.doors) Object.assign(d, agT(s, d.x, d.y));
+  Sc.doors = Sc.doors.flatMap(d => { const o = { ...d }, t = agT(s, d.x, d.y); Object.assign(o, t); const wide = L[d.y] && L[d.y][d.x] === 'D' && (L[d.y][d.x - 1] === 'D' || L[d.y][d.x + 1] === 'D'); return wide ? [o, { ...o, x: t.x + 1 }] : [o]; });   // 12/12 : une porte de 2 cases en fait 4
 }
+Object.assign(SHOP_SPAWN, agC('shop_forge', { ...SHOP_SPAWN })); Object.assign(VENDOR_POS, agC('shop_forge', { ...VENDOR_POS }));   // 12/12 : arrivée dans une boutique et place du vendeur, sur le plan doublé (toutes les boutiques ont le même)
 for (const [n, Sc] of Object.entries(SCENES)) for (const d of Sc.doors || []) if (AGRANDIS.has(d.to) && d.spawn && !d._ag) { d.spawn = agC(d.to, d.spawn); d._ag = 1; }
 
 // 08/12 (l'utilisateur : « les bâtiments du centre-ville sont petits ») : le centre-ville est agrandi deux fois (chaque case → 2 × 2).

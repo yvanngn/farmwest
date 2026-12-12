@@ -21,3 +21,17 @@ test('gare : on entre par la façade, le hall a un guichet et des bancs', () => 
   assert.ok(L.some(r => r.includes('K')) && L.some(r => r.includes('B')));
   assert.equal(SCENES.shop_gare.doors[0].to, 'gare');
 });
+
+test('12/12 : intérieurs doublés (boutiques, gare, clinique, resto, Rouky) et meubles deux fois plus grands', async () => {
+  const { SCENES, LAYOUTS, SHOP_SPAWN, VENDOR_POS, AGRANDIS, behindCounter, tileAt } = await import('../src/world/scenes.js');
+  for (const sc of ['shop_general', 'shop_gare', 'shop_mairie', 'shop_prison', 'shop_sheriff', 'shop_library', 'clinique', 'resto', 'rouky']) assert.ok(AGRANDIS.has(sc), sc);
+  assert.equal(SCENES.shop_general.W, 18); assert.equal(SCENES.shop_general.H, 11);
+  assert.equal(SCENES.shop_general.doors.length, 4, 'la porte de 2 cases en fait 4');
+  for (const d of SCENES.shop_general.doors) assert.equal(tileAt('shop_general', d.x, d.y), 'D');
+  assert.equal(LAYOUTS.shop_general[4].match(/K/g).length, 12, 'comptoir : 6 cases → 12, sur 2 rangées');
+  assert.equal(LAYOUTS.shop_general[5].match(/K/g).length, 12);
+  assert.equal(tileAt('shop_general', Math.floor(SHOP_SPAWN.x), Math.floor(SHOP_SPAWN.y)), '.', 'on arrive sur le sol');
+  assert.equal(tileAt('shop_general', Math.floor(VENDOR_POS.x), Math.floor(VENDOR_POS.y)), '.', 'le vendeur est derrière le comptoir');
+  assert.ok(behindCounter('shop_general', 8, 3) && behindCounter('shop_general', 8, 2) && !behindCounter('shop_general', 8, 6));
+  assert.equal(LAYOUTS.ed[2][13], 'e'); assert.equal(LAYOUTS.ed[3][13], '.', 'l’escalier reste une case (il porte la porte)');
+});

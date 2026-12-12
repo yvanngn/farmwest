@@ -9,12 +9,17 @@ export function entranceTile(sc, tx, ty) {
   if (sc !== 'town') return null;
   const t = tileAt(sc, tx, ty);
   let k = SHOP_OF[t] || BAT_FERMES[t] ? t : null;
+  // 12/12 : la rangée juste devant la porte (le pas de la porte, le bas de l'escalier de la mairie) entre aussi
+  if (!k) for (const q of Object.keys(TOWN_B)) { const b = TOWN_B[q]; if ((SHOP_OF[q] || BAT_FERMES[q]) && ty === b.y + b.h && Math.abs(tx - townDoorX(b)) <= 1) { k = q; break; } }
   if (!k) {
     const px = (tx + .5) * 16, py = (ty + .5) * 16;
     for (const q of [...Object.keys(TOWN_BAT), 'R']) {
       const b = TOWN_B[q], n = q === 'R' ? (decor('saloon') ? 'saloon' : null) : batSprite(q); if (!b || !n) continue;
       const W = q === 'R' ? 270 : batWidth(q, b), bot = (b.y + b.h) * 16 + 7;
-      if (Math.abs(px - (b.x + b.w / 2) * 16) <= W / 2 && py <= bot && py >= bot - decorH(n, W)) { k = q; break; }
+      // 12/12 (l'utilisateur : « la mairie, où je dois appuyer pour rentrer ») : l'escalier et le pas de la porte dépassent d'un pixel sous le plan
+      // du bâtiment ; toucher la rangée devant la porte (à deux cases près (largeur de l'escalier)) entre aussi, au lieu de ne rien faire
+      const devantPorte = Math.abs(tx - townDoorX(b)) <= 2 ? 9 : 0;
+      if (Math.abs(px - (b.x + b.w / 2) * 16) <= W / 2 && py <= bot + devantPorte && py >= bot - decorH(n, W)) { k = q; break; }
     }
   }
   if (!k) return null;

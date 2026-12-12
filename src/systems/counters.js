@@ -2,7 +2,7 @@
 // part ailleurs ; on n'achète que s'il est derrière, aux heures d'ouverture : 9 h – 18 h, fermé le dimanche. Exceptions : Raoul
 // (la halle, ses deux soirs) et Franck (coursier de nuit) ; la bibliothèque de Mary ouvre de 12 h à 23 h.
 // Le magasin d'amélioration est supprimé. Logique pure.
-import { SHOP_VENDOR, VENDOR_POS } from '../world/scenes.js';
+import { SHOP_VENDOR, VENDOR_POS, agC } from '../world/scenes.js';
 import { ROUTINES } from '../data/routines.js';
 import { walkBetween, WALK_MIN } from './npcwalk.js';
 export const COUNTER_FROM = 9 * 60, COUNTER_TO = 18 * 60;
@@ -14,8 +14,8 @@ export const hoursOf = shop => HOURS[shop] || [COUNTER_FROM, COUNTER_TO];
 export const counterOpen = (S, shop) => { const [a, b] = isSunday(S) && SUNDAY_OPEN[shop] ? SUNDAY_OPEN[shop] : hoursOf(shop); return (!isSunday(S) || !!SUNDAY_OPEN[shop]) && S.minute >= a && S.minute < b; };
 export const shopOfVendor = id => id === 'ivan' ? 'museum' : Object.keys(SHOP_VENDOR).find(k => SHOP_VENDOR[k] === id) || null;
 const sceneOfShop = shop => shop === 'museum' ? 'musee_int' : 'shop_' + shop;   // 02/12 (soir) : Luna derrière le guichet de la mairie (shop_mairie)
-const SPOT = { museum: { x: 10.5, y: 4.4 }, sheriff: { x: 6.5, y: 3.6 } };   // derrière le comptoir du musée ; Jojo devant son bureau
-export const IVAN_READ = { x: 2.5, y: 4.6 }, MARY_SPOT = { x: 4.5, y: 2.6 };   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
+const SPOT = { museum: { x: 10.5, y: 4.4 }, sheriff: agC('shop_sheriff', { x: 6.5, y: 3.6 }) };   // derrière le comptoir du musée ; Jojo devant son bureau
+export const IVAN_READ = agC('shop_library', { x: 2.5, y: 4.6 }), MARY_SPOT = agC('shop_library', { x: 4.5, y: 2.6 });   // 12/12 : sur le plan doublé   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
 // Michou : 3 jours par semaine, il joue du ukulélé devant sa boutique ; dès qu'il nous voit, il rentre (pour la journée).
 const hash = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return ((n ^ (n >>> 13)) >>> 0); };
 export const ukuleleDay = S => { const w = Math.floor((dayN(S) - 1) / 7), d = (dayN(S) - 1) % 7, days = new Set(); for (let k = 0; days.size < 3; k++) days.add(hash(w * 31 + k + 7) % 6); return days.has(d); };

@@ -30,7 +30,7 @@ import { throwCoin, WISH_PRICE } from './wishes.js';
 import { HOMES, placeF, pickF, furniAt } from './furniture.js';
 import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
-import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES } from '../world/scenes.js';
+import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES, behindCounter } from '../world/scenes.js';
 import { SARA, IGOR, HARRY } from '../data/npcs.js';
 const NPCS_ALL = { igor: IGOR, harry: HARRY, sara: SARA };
 import { sleep } from './time.js';
@@ -258,12 +258,12 @@ function act0(g, tx, ty) {
   if (sc === 'bar' && tileAt(sc, tx, ty) === 'J') { const f = g.npcs.franck; if (f && f.scene === 'bar') { talk(g, 'franck'); return 'talk'; } g.bus.emit('toast', MSG.actions.tableJeuFranck); return 'look'; }   // 23/11
   if (sc === 'place') { const t = tileAt(sc, tx, ty), ui = t === '$' ? 'stand' : t === '!' ? 'calendar' : t === '%' ? 'board' : null; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } }   // 19/11 : la place du panneau
   if (sc === 'gare' && tileAt(sc, tx, ty) === 'G') { enterScene(g, 'shop_gare', SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 01/12 : on entre dans la gare
-  if (sc === 'shop_gare' && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) { g.bus.emit('sfx', 'ui'); return useStop(g, enterScene); }   // 01/12 : le cocher au guichet
+  if (sc === 'shop_gare' && (tileAt(sc, tx, ty) === 'K' || behindCounter(sc, tx, ty))) { g.bus.emit('sfx', 'ui'); return useStop(g, enterScene); }   // 01/12 : le cocher au guichet
   if (sc === 'town') { const t = tileAt(sc, tx, ty), shop = SHOP_OF[t];
     if (shop) { enterScene(g, 'shop_' + shop, SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 20/11 : on entre dans le magasin
     if (BAT_FERMES[t]) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', BAT_FERMES[t].msg); return 'locked'; }
     const ui = UI_TILES[t]; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } return 'none'; }
-  if (SCENES[sc] && SCENES[sc].shop && (tileAt(sc, tx, ty) === 'K' || (ty === 2 && tx >= 3 && tx <= 6))) {   // le comptoir (ou le vendeur derrière)
+  if (SCENES[sc] && SCENES[sc].shop && (tileAt(sc, tx, ty) === 'K' || behindCounter(sc, tx, ty))) {   // le comptoir (ou le vendeur derrière)
     const ui = SCENES[sc].shop, v = SHOP_VENDOR[ui] && (g.npcs[SHOP_VENDOR[ui]] || NPCS_ALL[SHOP_VENDOR[ui]]);
     if (BAT_BY_SHOP[ui]) { g.bus.emit('sfx', 'ui'); g.bus.emit('toast', BAT_FERMES[BAT_BY_SHOP[ui]].msg); return 'look'; }   // 02/12 (soir) : banque, poste, prison : on entre, le guichet est fermé pour l'instant
     if (ui === 'market') { const r = raoulTalk(g); if (r) return r; }   // 25/11 : Raoul le voyageur (2 soirs par semaine)
