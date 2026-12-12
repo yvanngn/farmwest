@@ -1273,7 +1273,7 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // 12/12 (l'utilisateur : « les intérieurs sont trop petits, on ne voit pas bien les meubles ») : toutes les boutiques, la mairie, la prison,
 // le hall de la gare, la clinique, le restaurant et la cabane de Rouky sont doublés à leur tour, ET les meubles de toutes les pièces
 // agrandies sont dessinés deux fois plus grands (chaque case de meuble devient 2 × 2 cases ; l'escalier 'e' reste une case : il porte la porte).
-export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
+export const AGRANDIS = new Set(['house', 'luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
   ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage', 'coop', 'pigsty', 'barn', 'manu_cache']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
 const DIM0 = {};   // tailles d'origine
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };

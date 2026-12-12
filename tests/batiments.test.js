@@ -48,3 +48,13 @@ test('12/12 : bâtiments d’animaux et cachette doublés ; une vieille sauvegar
   const trop = migrate({ scene: 'shop_general', x: 9, y: 8.4 }); assert.deepEqual([trop.x, trop.y], [9, 8.4], 'déjà au nouveau plan : on ne recale pas');
   const coffre = migrate({ scene: 'farm', cachette: { chest: { x: 3, y: 3, items: {} } } }); assert.deepEqual([coffre.cachette.chest.x, coffre.cachette.chest.y], [CACHE_CHEST_AT.x, CACHE_CHEST_AT.y]);
 });
+
+test('12/12 : cabane doublée — meubles ×2, sauvegarde d’avant recalée (cabX2)', async () => {
+  const { cabX2 } = await import('../src/systems/home.js');
+  const { FURN } = await import('../src/data/furniture_data.js');
+  assert.equal(FURN.table.w, 4); assert.equal(FURN.tapis.h, 4);
+  const s = { scene: 'maison', x: 7.5, y: 9.4, furni: { maison: [{ id: 'table', x: 3, y: 4, r: 0 }] } };
+  cabX2(s);
+  assert.deepEqual([s.x, s.y], [14, 16.8]); assert.deepEqual([s.furni.maison[0].x, s.furni.maison[0].y], [5, 6]);
+  const h = { scene: 'house', x: 5.5, y: 7.4 }; cabX2(h); assert.deepEqual([h.x, h.y], [10, 12.8]);
+});

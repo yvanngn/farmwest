@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.117** — 2026-12-12 12:00 — Cabane du joueur doublée (plans, meubles, sauvegardes recalées)
 - **0.6.116** — 2026-12-12 11:55 — Poulailler, porcherie, bergerie et cachette de Manu doublés ; sauvegardes recalées
 - **0.6.115** — 2026-12-12 11:49 — Maison du Maire doublée (ranch), bibliothèques en plusieurs éléments
 - **0.6.114** — 2026-12-12 11:42 — Tests adaptés aux intérieurs doublés

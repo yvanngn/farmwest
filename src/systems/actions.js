@@ -231,7 +231,7 @@ function act0(g, tx, ty) {
     const shop = d.to === 'musee_int' ? 'museum' : /^shop_/.test(d.to) ? d.to.slice(5) : null;
     if (shop && ['museum', 'animals', 'bakery', 'butcher', 'fishmonger', 'general', 'library', 'carpenter'].includes(shop)) { const shut = counterClosed(S, shop, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } } }
   if (d && HOME_OWNER[d.to] && !canEnterHome(S, HOME_OWNER[d.to])) return knock(g, HOME_OWNER[d.to]);
-  if (d && d.to === 'house' && isRepaired(S, 'house2')) { enterScene(g, 'maison', { x: 7.5, y: 9.4 }); return 'door'; }   // 18/11 : la cabane agrandie
+  if (d && d.to === 'house' && isRepaired(S, 'house2')) { enterScene(g, 'maison', { x: 14, y: 16.8 }); return 'door'; }   // 18/11 : la cabane agrandie
   if (d && d.to === 'farm' && BUILDINGS[sc] && bpos(S.built, sc)) { const p = bpos(S.built, sc); enterScene(g, 'farm', { x: p.door.x + .5, y: p.door.y + 1.9 }); return 'door'; }   // 27/11 (lot 7) : on ressort devant le bâtiment, là où il a été placé
   if (d && !(sc === 'farm' && BUILDINGS[d.to] && !(S.built && S.built[d.to]))) { enterScene(g, d.to, d.spawn); return 'door'; }
   if (sc === 'grange') { const r = grangeAction(g, tx, ty); if (r !== 'none') return r; }

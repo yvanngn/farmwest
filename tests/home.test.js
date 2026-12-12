@@ -14,11 +14,11 @@ test('maison : coût croissant, pièces, étage au niveau 5 et cave au niveau 10
   assert.equal(S.home.lvl, 10); assert.equal(levelUp(S), false); assert.equal(isRepaired(S, 'home'), true);
   assert.equal(floorOf(4), 'maison'); assert.equal(floorOf(5), 'maison_etage'); assert.equal(floorOf(10), 'maison_cave');
   const P = homeLayouts(S.home, LAYOUTS.maison);
-  assert.equal(P.maison[0].length, 16 + 3 * 8); assert.equal(P.maison_etage[0].length, 10 + 5 * 8); assert.equal(P.maison_cave[0].length, 18);
-  for (const L of Object.values(P)) assert.ok(L.every(r => r.length === L[0].length) && L.length === 11);
+  assert.equal(P.maison[0].length, 2 * (16 + 3 * 8) - 2); assert.equal(P.maison_etage[0].length, 2 * (10 + 5 * 8) - 2); assert.equal(P.maison_cave[0].length, 2 * 18 - 2);   // 12/12 : cabane doublée
+  for (const L of Object.values(P)) assert.ok(L.every(r => r.length === L[0].length) && L.length === 19);
   applyHome(S);
-  assert.equal(SCENES.maison.W, 40); assert.ok(SCENES.maison.doors.some(d => d.to === 'maison_etage')); assert.ok(SCENES.maison_cave.dark);
-  assert.equal(LAYOUTS.maison[9][14], 'e');
+  assert.equal(SCENES.maison.W, 78); assert.ok(SCENES.maison.doors.some(d => d.to === 'maison_etage')); assert.ok(SCENES.maison_cave.dark);
+  assert.equal(LAYOUTS.maison[16][27], 'e');
 });
 
 test('27/11 (soir) : chez un voisin, sa maison a ses pièces (reçues avec sa ferme), et ses meubles avec', async () => {
@@ -26,5 +26,5 @@ test('27/11 (soir) : chez un voisin, sa maison a ses pièces (reçues avec sa fe
   assert.ok(FARM_KEYS.includes('home') && FARM_KEYS.includes('furni'));
   const g = { S: { farmLot: 0 } };
   assert.ok(receiveFarm(g, { lot: 2, data: { home: { lvl: 4, rooms: ['L', 'T', 'carre'] }, furni: { maison: [{ id: 'table', x: 3, y: 3, r: 0 }] } } }));
-  assert.equal(LAYOUTS['maison@2'][0].length, 16 + 3 * 8); assert.equal(SCENES['maison@2'].W, 40);
+  assert.equal(LAYOUTS['maison@2'][0].length, 2 * (16 + 3 * 8) - 2); assert.equal(SCENES['maison@2'].W, 78);
 });
