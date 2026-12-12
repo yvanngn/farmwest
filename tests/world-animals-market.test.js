@@ -107,9 +107,9 @@ test('village : portail, halle du marché et panneau d’affichage', () => {
   S.scene = 'place'; S.x = SC.PLACE_AVIS.x + .5; S.y = SC.PLACE_AVIS.y + 1.5;   // 01/12 : le panneau d'affichage est sur la place (plus au centre-ville)
   assert.equal(act(g, SC.PLACE_AVIS.x, SC.PLACE_AVIS.y), 'board'); S.scene = 'town'; S.x = SC.TOWN_B.M.x + .5; S.y = SC.TOWN_B.M.y + 1.5;
   assert.equal(act(g, SC.TOWN_B.M.x, SC.TOWN_B.M.y + 1), 'door', '20/11 : on entre dans la halle'); assert.equal(S.scene, 'shop_market');
-  assert.equal(act(g, 4, 3), 'closed', '27/11 : la halle est à Raoul (ses soirs)');
+  assert.equal(act(g, 8, 4), 'closed', '27/11 : la halle est à Raoul (ses soirs)');   // 12/12 : boutique doublée
   assert.deepEqual(opened, ['board']);
-  assert.equal(act(g, 4, 6), 'door'); assert.equal(S.scene, 'town'); S.x = 16.5; S.y = 10.5;
+  assert.equal(act(g, 8, 10), 'door'); assert.equal(S.scene, 'town'); S.x = 16.5; S.y = 10.5;
   assert.ok(!isSolid(S, 20, 8), 'la place est praticable');
   assert.equal(act(g, SC.TOWN_W - 1, SC.TOWN_STREET[0]), 'door');
   assert.equal(S.scene, 'route_ville', '20/11 : une route mène au rond-point');

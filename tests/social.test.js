@@ -214,8 +214,8 @@ test('Farmwest lot 5 : restaurant, four du cuistot en panne → réparé au mart
   reg(g, CUISTOT); placeNPC(g.npcs.cuistot, S, OUT_FROM, OUT_TO); assert.equal(g.npcs.cuistot.scene, 'resto');
   const said = []; g.bus.on('say', d => said.push(d));
   tk(g, 'cuistot'); assert.ok(said.at(-1).lines.some(l => /30 pierres et 15 bois/.test(l)));
-  g.autoTools = false; S.sel = 'hand'; assert.equal(act(g, 9, 2), 'need', 'à la main : il faut le marteau');
-  g.autoTools = true; assert.equal(act(g, 9, 2), 'fixed', '25/11 : le marteau est pris tout seul'); assert.equal(S.sel, 'hammer'); assert.equal(S.inv.stone, 40 - OVEN_COST.stone); assert.equal(S.inv.wood, 20 - OVEN_COST.wood);
+  g.autoTools = false; S.sel = 'hand'; assert.equal(act(g, 17, 2), 'need', 'à la main : il faut le marteau');
+  g.autoTools = true; assert.equal(act(g, 17, 2), 'fixed', '25/11 : le marteau est pris tout seul'); assert.equal(S.sel, 'hammer'); assert.equal(S.inv.stone, 40 - OVEN_COST.stone); assert.equal(S.inv.wood, 20 - OVEN_COST.wood);
   S.social.cuistot.talked = false; tk(g, 'cuistot'); said.at(-1).onEnd();
   assert.ok(S.tools.knife, 'le couteau en récompense'); assert.ok(S.resto.knife);
   const before = { ...S.tools }; S.social.cuistot.talked = false; tk(g, 'cuistot'); assert.deepEqual(S.tools, before, 'pas deux couteaux');

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.114** — 2026-12-12 11:42 — Tests adaptés aux intérieurs doublés
 - **0.6.113** — 2026-12-12 11:38 — Intérieurs doublés (boutiques, mairie, clinique, resto, Rouky) et meubles ×2 partout ; toucher le pas de la porte de la mairie entre
 - **0.6.112** — 2026-12-11 08:39 — tests des entrées
 - **0.6.111** — 2026-12-11 08:36 — portes placées sous la porte dessinée

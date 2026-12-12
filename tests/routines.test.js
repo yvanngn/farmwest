@@ -69,7 +69,7 @@ test('27/11 (nuit) : les habitants marchent d’un lieu à l’autre (par les po
   for (const p of P.slice(1, -1)) assert.equal(isSolid({ scene: 'quartier', objs: {} }, Math.floor(p.x), Math.floor(p.y)), false);
   const w = walkBetween({ scene: 'luna', x: 5.5, y: 4.6 }, { scene: 'quartier', x: 9.5, y: 7.4 }, .25);
   assert.equal(w.scene, 'luna', 'd’abord dans sa maison, vers la porte');
-  assert.equal(walkBetween({ scene: 'luna', x: 5.5, y: 4.6 }, { scene: 'quartier', x: 9.5, y: 7.4 }, .75).scene, 'quartier');
+  assert.equal(walkBetween({ scene: 'luna', x: 5.5, y: 4.6 }, { scene: 'quartier', x: 9.5, y: 7.4 }, .9).scene, 'quartier')   // 12/12 : meubles ×2, le trajet dans la maison est plus long;
 });
 test('27/11 (nuit) : goûts complétés, cadeau d’anniversaire triple', async () => {
   const { registerNPC, gift, tasteOf, GIFT_PTS, isBirthday } = await import('../src/systems/social.js');
