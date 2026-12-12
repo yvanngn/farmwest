@@ -1278,7 +1278,7 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // le hall de la gare, la clinique, le restaurant et la cabane de Rouky sont doublés à leur tour, ET les meubles de toutes les pièces
 // agrandies sont dessinés deux fois plus grands (chaque case de meuble devient 2 × 2 cases ; l'escalier 'e' reste une case : il porte la porte).
 export const AGRANDIS = new Set(['luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
-  ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky']);   // 08/12 : l'école aussi
+  ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
 const DIM0 = {};   // tailles d'origine
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };
 const agY = (s, y) => { const H = DIM0[s].H; return y <= 1 ? y : y >= H - 1 ? 2 * H - 4 : 2 + 2 * (y - 2); };
@@ -1313,7 +1313,9 @@ for (const s of AGRANDIS) {
   }
   LAYOUTS[s] = m.map(r => r.join(''));
   Sc.W = NW; Sc.H = NH;
-  Sc.doors = Sc.doors.flatMap(d => { const o = { ...d }, t = agT(s, d.x, d.y); Object.assign(o, t); const wide = L[d.y] && L[d.y][d.x] === 'D' && (L[d.y][d.x - 1] === 'D' || L[d.y][d.x + 1] === 'D'); return wide ? [o, { ...o, x: t.x + 1 }] : [o]; });   // 12/12 : une porte de 2 cases en fait 4
+  Sc.doors = Sc.doors.flatMap(d => { const o = { ...d }; let t = agT(s, d.x, d.y);
+    if (L[d.y] && L[d.y][d.x] === 'e') { let x0 = d.x, y0 = d.y; while (L[y0 - 1] && L[y0 - 1][d.x] === 'e') y0--; while (L[d.y][x0 - 1] === 'e') x0--; t = { x: agX(s, x0) + d.x - x0, y: agY(s, y0) + d.y - y0 }; }   // l'escalier garde sa forme : sa porte suit sa case
+    Object.assign(o, t); const wide = L[d.y] && L[d.y][d.x] === 'D' && (L[d.y][d.x - 1] === 'D' || L[d.y][d.x + 1] === 'D'); return wide ? [o, { ...o, x: t.x + 1 }] : [o]; });   // 12/12 : une porte de 2 cases en fait 4
 }
 Object.assign(SHOP_SPAWN, agC('shop_forge', { ...SHOP_SPAWN })); Object.assign(VENDOR_POS, agC('shop_forge', { ...VENDOR_POS }));   // 12/12 : arrivée dans une boutique et place du vendeur, sur le plan doublé (toutes les boutiques ont le même)
 for (const [n, Sc] of Object.entries(SCENES)) for (const d of Sc.doors || []) if (AGRANDIS.has(d.to) && d.spawn && !d._ag) { d.spawn = agC(d.to, d.spawn); d._ag = 1; }

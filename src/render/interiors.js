@@ -161,7 +161,7 @@ export function buildInterior(name, S = {}) {
     if (sp) {
       g.fillStyle = 'rgba(30,15,5,.22)'; if (ch !== 'R' && ch !== 'G') g.fillRect(bb[0] + 2, bb[1] + bb[3] - 2, bb[2] - 1, 3);
       // 12/12 : un long comptoir de boutique = plusieurs éléments côte à côte (au lieu d'un seul petit meuble au milieu)
-      const im = decor(sp), n = ch === 'K' && name.startsWith('shop_') ? Math.max(1, Math.floor(bb[2] / ((bb[3] + T * .5) * im.naturalWidth / im.naturalHeight))) : 1;
+      const im = decor(sp), n = (ch === 'K' || ch === 'L') && (name.startsWith('shop_') || name.startsWith('ranch_')) ? Math.max(1, Math.floor(bb[2] / ((bb[3] + T * .5) * im.naturalWidth / im.naturalHeight))) : 1;
       for (let i = 0; i < n; i++) drawSpr(sp, [bb[0] + i * bb[2] / n, bb[1], bb[2] / n, bb[3]]);
       continue;
     }
