@@ -32,7 +32,7 @@ test('dormir sous la tente : nouvelle journée, 100 % d’énergie ; on peut la 
 
 test('maison réparée mais sans lit : on ne peut pas y dormir', () => {
   const { g, S } = makeGame({ state: { scene: 'house', minute: 1200, bed: false } });
-  const bed = (() => { for (let y = 0; y < 10; y++) for (let x = 0; x < 12; x++) if (act(g, x, y) === 'nobed') return true; return false; })();
+  const bed = (() => { for (let y = 0; y < 15; y++) for (let x = 0; x < 22; x++) if (act(g, x, y) === 'nobed') return true; return false; })();
   assert.equal(bed, true); assert.equal(S.day, 1);
 });
 

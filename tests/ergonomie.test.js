@@ -61,8 +61,8 @@ test('interagir avec le décor : un petit texte du héros', () => {
   S.scene = 'rondpoint'; S.x = 12.5; S.y = 10.6; const m0 = S.money; S.money = 0; act2(g, 12, 9);   // 27/11 (lot 12) : sans argent, on la regarde ; 21/11 : la fontaine du centre-ville est retirée ; celle du rond-point reste
   assert.equal(said.at(-1), EXAMINE.tiles.F);
   S.money = 5; assert.equal(act2(g, 12, 9), 'wish', '1 $ dans la fontaine'); assert.equal(S.money, 4); S.money = m0;
-  S.scene = 'house'; assert.equal(act2(g, 4, 4), 'journal', '19/11 : la table de la cabane porte le journal');
-  assert.notEqual(act2(g, 10, 3), 'look', 'le lit sert à dormir');
+  S.scene = 'house'; assert.equal(act2(g, 7, 8), 'journal', '19/11 : la table de la cabane porte le journal');
+  assert.notEqual(act2(g, 19, 3), 'look', 'le lit sert à dormir');
 });
 
 test('19/11 : journée un peu plus rapide (1 minute de jeu = 0,78 s), mois de 30 jours', () => {

@@ -14,9 +14,9 @@ test('entrer et sortir de la maison, dormir dans le lit', () => {
   const { g, S, sounds } = makeGame({ state: { minute: 1200 } });
   assert.equal(act(g, 21, 8), 'door');
   assert.equal(S.scene, 'house');
-  assert.ok(isSolid(S, 0, 0) && !isSolid(S, 5, 7));
-  assert.equal(act(g, 10, 2), 'sleep');
-  assert.equal(act(g, 5, 8), 'door');
+  assert.ok(isSolid(S, 0, 0) && !isSolid(S, 12, 5));
+  assert.equal(act(g, 19, 2), 'sleep');
+  assert.equal(act(g, 9, 14), 'door');
   assert.equal(S.scene, 'farm');
   assert.ok(sounds().includes('door'));
 });
