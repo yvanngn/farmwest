@@ -46,14 +46,15 @@ test('grange (une fois réparée) : les planches, la faucille, l’éboulis, la 
   const { g, S } = start({ tools: { axe: 1, pick: 1 } });
   assert.equal(act(g, GRANGE_DOOR_X, 8), 'door');
   assert.equal(S.scene, 'grange');
-  assert.equal(isSolid(S, 9, 2), true);
-  assert.equal(act(g, 9, 2), 'break');
-  assert.equal(isSolid(S, 9, 2), false, 'le passage est ouvert');
-  assert.equal(act(g, 12, 3), 'sickle');
-  assert.equal(act(g, 13, 7), 'break', 'éboulis à la pioche');
-  assert.equal(act(g, 18, 9), 'shovel');
+  // 14/12 : grange doublée (case d'origine x, y → 2x − 1, 2y − 2) : un coup casse tout le bloc de 2 × 2
+  assert.equal(isSolid(S, 17, 2), true);
+  assert.equal(act(g, 17, 2), 'break');
+  assert.equal(isSolid(S, 17, 2), false, 'le passage est ouvert'); assert.equal(isSolid(S, 18, 3), false, 'tout le bloc');
+  assert.equal(act(g, 23, 4), 'sickle');
+  assert.equal(act(g, 25, 12), 'break', 'éboulis à la pioche');
+  assert.equal(act(g, 35, 16), 'shovel');
   assert.deepEqual(S.grange.found.sort(), PICKUPS.map(p => p.tool).sort());
-  assert.equal(act(g, 20, 8), 'collapse', 'la suite des tunnels reste fermée');
+  assert.equal(act(g, 39, 14), 'collapse', 'la suite des tunnels reste fermée');
 });
 test('ancienne sauvegarde : outils gardés, pas d’accueil', () => {
   const s = migrate({ name: 'x', tools: { axe: 2, pick: 1, sickle: 1, sword: 1 } });

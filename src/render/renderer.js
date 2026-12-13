@@ -327,7 +327,7 @@ import { SIGN_SINK } from './pixfont.js';
 const T = CFG.T;
 const MAX_FX = 160;
 // Torches des tunnels (px).
-const GRANGE_LIGHTS = [[2, 1], [7, 1], [12, 1], [17, 5], [12, 7]].map(([x, y]) => ({ x: x * 16 + 8, y: y * 16 + 6, r: 70 }));
+const GRANGE_LIGHTS = [[2, 1], [7, 1], [12, 1], [17, 5], [12, 7]].map(([x, y]) => ({ x: (x < 1 ? x : 2 * x - 1) * 16 + 16, y: (y < 2 ? y : 2 * y - 2) * 16 + 10, r: 110 }));   // 14/12 : grange doublée
 
 export function createRenderer(cv, g) {
   const ctx = cv.getContext('2d');

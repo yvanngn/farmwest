@@ -58,3 +58,10 @@ test('12/12 : cabane doublée — meubles ×2, sauvegarde d’avant recalée (ca
   assert.deepEqual([s.x, s.y], [14, 16.8]); assert.deepEqual([s.furni.maison[0].x, s.furni.maison[0].y], [5, 6]);
   const h = { scene: 'house', x: 5.5, y: 7.4 }; cabX2(h); assert.deepEqual([h.x, h.y], [10, 12.8]);
 });
+
+test('14/12 : grange doublée — cases cassées des vieilles sauvegardes toujours ouvertes, héros recalé', async () => {
+  const { isBroken, og } = await import('../src/systems/grange.js'); const { migrate } = await import('../src/core/state.js');
+  const S = { grange: { found: [], broken: ['9,2'] } };
+  assert.ok(isBroken(S, 17, 2) && isBroken(S, 18, 3)); assert.deepEqual(og(18, 3), [9, 2]);
+  const s = migrate({ name: 'x', scene: 'grange', x: 5.5, y: 5.6 }); assert.ok(s.x > 9 && s.y > 8);
+});

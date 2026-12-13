@@ -1320,7 +1320,7 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // le hall de la gare, la clinique, le restaurant et la cabane de Rouky sont doublés à leur tour, ET les meubles de toutes les pièces
 // agrandies sont dessinés deux fois plus grands (chaque case de meuble devient 2 × 2 cases ; l'escalier 'e' reste une case : il porte la porte).
 export const AGRANDIS = new Set(['bar', 'musee_int', 'house', 'luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
-  ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage', 'coop', 'pigsty', 'barn', 'manu_cache']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
+  ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage', 'coop', 'pigsty', 'barn', 'manu_cache', 'grange']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
 export const DIM0 = {}, LAYOUT0 = {};   // tailles et plans d'origine (le saloon et le musée sont dessinés à l'ancienne taille puis agrandis : interiors.js)
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };
 const agY = (s, y) => { const H = DIM0[s].H; return y <= 1 ? y : y >= H - 1 ? 2 * H - 4 : 2 + 2 * (y - 2); };
@@ -1423,6 +1423,12 @@ export const TOWN_X2 = 2;
       if (i < d0 || i >= d0 + kp) garde[y][x] = 'g';
     }
     for (let y = 0; y < NH; y++) m[y] = garde[y];
+    // 14/12 : nettoyage des croisements (défauts vus en capture) : on comble les encoches (herbe entourée de pavé sur 3 côtés)
+    // et on retire les bouts de pavé sans issue (moignons de 1 à 3 cases), sauf devant une porte et près des bords.
+    const devant = (x, y) => Object.values(TOWN_B).some(b => y >= b.y + b.h && y <= b.y + b.h + 1 && x >= b.x - 1 && x <= b.x + b.w);
+    const n4 = (x, y) => (m[y][x - 1] === '.') + (m[y][x + 1] === '.') + (m[y - 1][x] === '.') + (m[y + 1][x] === '.');
+    for (let k = 0; k < 2; k++) for (let y = 6; y < NH - 6; y++) for (let x = 6; x < NW - 6; x++) if (m[y][x] === 'g' && n4(x, y) >= 3) m[y][x] = '.';
+    for (let k = 0; k < 3; k++) { const o = []; for (let y = 6; y < NH - 6; y++) for (let x = 6; x < NW - 6; x++) if (m[y][x] === '.' && n4(x, y) <= 1 && !devant(x, y)) o.push([x, y]); for (const [x, y] of o) m[y][x] = 'g'; }
   }
   LAYOUTS.town = m.map(r => r.join(''));
 }
