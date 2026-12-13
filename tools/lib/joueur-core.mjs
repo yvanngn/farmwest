@@ -51,7 +51,7 @@ import { PATTERNS } from '../../src/data/patterns.js';
 import { lacks } from '../../src/systems/skills.js';
 import { NEED } from '../../src/data/tools.js';
 import { SCENES } from '../../src/world/scenes.js';
-import { jojoTalk, updateWild, caveDoor } from '../../src/systems/wild.js';
+import { jojoTalk, updateWild, caveDoor, enterWild } from '../../src/systems/wild.js';
 import { startBattle, tickBattle, heroAct, closeBattle } from '../../src/systems/battle.js';
 import { coopTalk, coopDeposit, coopSite, COOP_NEED } from '../../src/systems/coopjob.js';
 import { buyAnimal, canBuyAnimal, build, buy as buyItem } from '../../src/systems/economy.js';
@@ -209,7 +209,7 @@ const STRATS = [
   { n: 'Jojo (épée)', serves: ['monstres.lettre', 'monstres.jojo'], want: () => g.S.mail && g.S.mail.monstresRead && !g.S.wildOpen && g.jojoDay !== day(), run: () => {
     g.jojoDay = day(); go('town'); safe('Jojo', () => jojoTalk(g, g.npcs.jojo)); pass(); go('farm'); } },
   { n: 'caverne (combats)', serves: ['monstres.caverne'], want: () => g.S.wildOpen && (g.S.tools || {}).sword && g.caveDay !== day() && g.S.hp > 0.6 * (g.S.maxHp || 100) && !tired() && foodStock() >= 2 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {   // comme un joueur : avec de quoi manger, et pas le lendemain d'une défaite
-    g.caveDay = day(); go('wild'); safe('caverne', () => updateWild(g, 0.1)); let won = 0;
+    g.caveDay = day(); enterWild(g.S); go('wild');   // comme la grille du jeu safe('caverne', () => updateWild(g, 0.1)); let won = 0;
     for (let fight = 0; fight < 4 && g.S.hp > 0.4 * (g.S.maxHp || 100) && !tired(); fight++) {
       let e = (g.enemies || []).find(e => e.hp > 0);
       for (let room = 0; !e && room < 6; room++) { safe('salle suivante', () => caveDoor(g, 'next')); safe('caverne', () => updateWild(g, 0.1)); pass(500); e = (g.enemies || []).find(e => e.hp > 0); }   // les monstres ne sont que dans certaines salles
@@ -267,7 +267,7 @@ const STRATS = [
     go('farm'); if (!n) return 'rien à acheter'; } },
   { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
     g.roomDay = day();   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
-    const keepN = id => RELICS[id] ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille' || r === 'sac_toile') ? 40 : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
+    const keepN = id => RELICS[id] || (id === 'bone' && !(g.S.tools || {}).rod) ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille' || r === 'sac_toile') ? 40 : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
     go('town');
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - k; } if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     go('place'); for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && ITEMS[id].p) safe('étal', () => listItem(g, id, g.S.inv[id] - k, 1)); }
