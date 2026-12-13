@@ -107,14 +107,12 @@ export function cueillir(g, x, y, needLine) {
   g.cueille = null;
   return true;
 }
-export const SEED_FLEUR = 0.05;   // 💡 1 chance sur 20
 export function pickFlower(g, x, y) {
   const S = g.S, N = natureAt(S, S.scene || 'farm'), k = key(x, y), id = N && N.flowers[k];
   if (!id) return null;
   const c = cueillir(g, x, y, '🌸 ' + KNIFE_FLOWER); if (c !== true) return c;
   delete N.flowers[k];
   add(g, id, 1);
-  if (g.rnd() < SEED_FLEUR) { add(g, 'wheat_seed', 1); g.bus.emit('pop', { t: '+1 🌱', x, y: y - .6 }); }   // 13/12 (l'utilisateur) : plus de graines dans les arbres ; parfois une en cueillant une plante
   gainPxp(g, XP.small, 'flower');   // lot 8
   g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: '+🌸', x, y });
   return id;
