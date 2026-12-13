@@ -530,3 +530,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 13/12 : graines de blé retirées des arbres (30 % × 2 avant) ; 5 % 💡 d'en trouver une en cueillant une fleur (SEED_FLEUR, nature.js) ; sinon au magasin, au courrier du niveau 3 et en récompense de la semaine du Maire.
 - 13/12 : graines de blé retirées aussi de la cueillette (décision de l'utilisateur) : magasin, courrier du niveau 3, semaine du Maire.
 - 13/12 : lettre de la confiture (semaine du Maire) : 30 $ + 20 bois + 15 pierres 💡 au lieu de 80 $ + 10 graines de blé.
+- 13/12 : Actions GitHub épuisées jusqu'au mois prochain : copie de test sur claude.ai (artefact « Farmwest test », solo) faite par node tools/artefact.mjs (code tel quel, images réunies en 3 paquets) ; à republier depuis sorties/artefact/.
