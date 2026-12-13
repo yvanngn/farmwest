@@ -35,7 +35,8 @@ function paintRoche(R, r, px, py, x, y, L) {
   const sol = (X, Y) => L[Y] && L[Y][X] !== undefined && L[Y][X] !== '^';
   const bas = sol(x, y + 1), haut = sol(x, y - 1), g = sol(x - 1, y), d = sol(x + 1, y);
   const TOP = ['#40444c', '#535c67', '#40444c'], v = (x * 7 + y * 13) % 3;
-  R(px, py, 16, 16, TOP[v]);
+  R(px, py, 16, 16, TOP[0]);   // 14/12 : même fond partout (une teinte par case dessinait un damier)
+  if (v === 1) for (let k = 0; k < 3; k++) R(px + (r() * 10 | 0), py + (r() * 10 | 0), 4 + (r() * 5 | 0), 3 + (r() * 4 | 0), TOP[1]);   // plaques plus claires, à cheval sur les cases
   for (let k = 0; k < 5; k++) { const a = r() * 13 | 0, b = r() * 13 | 0, w = 2 + (r() * 4 | 0); R(px + a, py + b, w, 2 + (r() * 2 | 0), r() < .5 ? '#69564c' : '#40444c'); }   // bosses
   if (r() < .3) { let a = px + 3 + (r() * 9 | 0), b = py + 2; for (let k = 0; k < 6; k++) { R(a, b, 1, 2, '#5a331e'); a += r() < .5 ? -1 : 1; b += 2; } }   // fissure
   if (bas) {   // paroi visible : strates, de plus en plus claires vers le bas (lumière de l'allée)
