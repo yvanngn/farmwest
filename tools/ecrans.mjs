@@ -66,8 +66,13 @@ async function shot(tab, file) {
 const fermer = tab => tab.ev(`document.querySelectorAll('.overlay.on').forEach(o=>{ if(o.id!=='ovTitle') o.classList.remove('on') })`);
 
 async function auditer(tab, T, nom, dir, res) {
+  if (process.env.TRACE) console.log('…', T.n, nom);
   await sleep(350);
-  const a = await tab.ev(`${AUDIT}(${T.mobile}, true)`); if (!a) return;
+  // 13/12 : un écran dont l'audit ne répond pas (page occupée) est noté et sauté, au lieu de bloquer tout l'outil
+  const a = await Promise.race([tab.ev(`${AUDIT}(${T.mobile}, true)`), sleep(15000).then(() => 'lent')]);
+  if (process.env.TRACE) console.log('…', T.n, nom, a === 'lent' ? 'LENT' : 'ok');
+  if (a === 'lent') { res.defauts.push({ taille: T.n, ecran: nom, k: 'audit', t: 'la page ne répond pas (plus de 15 s)' }); return; }
+  if (!a) return;
   const clef = nom + (a.panneau ? ' [' + a.panneau + ']' : '');
   if (res.vus.has(clef)) return; res.vus.add(clef);
   const f = join(dir, res.vus.size.toString().padStart(2, '0') + '-' + nom.replace(/[^a-zA-Z0-9àâéèêëîïôûùç]+/g, '_').slice(0, 40) + '.png'); await shot(tab, f);
