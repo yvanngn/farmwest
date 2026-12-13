@@ -8,7 +8,12 @@ const fenetre = () => {
   for (const o of document.querySelectorAll('.overlay.on')) if (o.id !== 'ovTitle' && o.id !== 'ovWheel') return o.querySelector('.panel, .box') || o;
   return null;
 };
+// 13/12 (même demande) : un message ne remplace plus celui qui s'affiche : il attend son tour (2,2 s chacun ; le même message deux fois de suite n'en fait qu'un).
+let affiche = '', afficheT = 0;
 export function toast(t) {
+  if (t === affiche && Date.now() - afficheT < 2200) return;
+  if ($('#toast').style.display === 'block' && Date.now() - afficheT < 2200) { if (attente[attente.length - 1] !== t) attente.push(t); if (attente.length > 5) attente.shift(); attendre(); return; }
+  affiche = t; afficheT = Date.now();
   const el = $('#toast'), f = fenetre(), r = f ? f.getBoundingClientRect() : null;
   if (r && r.height && r.bottom + 44 > innerHeight) { attente.push(t); if (attente.length > 4) attente.shift(); attendre(); return; }   // pas de place sous la fenêtre
   el.textContent = t;
@@ -21,6 +26,7 @@ function attendre() {
   attenteT = setInterval(() => {
     const f = fenetre(), r = f ? f.getBoundingClientRect() : null;
     if (r && r.height && r.bottom + 44 > innerHeight) return;
+    if ($('#toast').style.display === 'block' && Date.now() - afficheT < 2200) return;
     clearInterval(attenteT); attenteT = null; const t = attente.shift(); if (t) toast(t);
   }, 300);
 }

@@ -209,7 +209,7 @@ const STRATS = [
   { n: 'Jojo (épée)', serves: ['monstres.lettre', 'monstres.jojo'], want: () => g.S.mail && g.S.mail.monstresRead && !g.S.wildOpen && g.jojoDay !== day(), run: () => {
     g.jojoDay = day(); go('town'); safe('Jojo', () => jojoTalk(g, g.npcs.jojo)); pass(); go('farm'); } },
   { n: 'caverne (combats)', serves: ['monstres.caverne'], want: () => g.S.wildOpen && (g.S.tools || {}).sword && g.caveDay !== day() && g.S.hp > 0.6 * (g.S.maxHp || 100) && !tired() && foodStock() >= 2 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {   // comme un joueur : avec de quoi manger, et pas le lendemain d'une défaite
-    g.caveDay = day(); enterWild(g.S); go('wild');   // comme la grille du jeu safe('caverne', () => updateWild(g, 0.1)); let won = 0;
+    g.caveDay = day(); enterWild(g.S); go('wild'); /* comme la grille du jeu */ safe('caverne', () => updateWild(g, 0.1)); let won = 0;
     for (let fight = 0; fight < 4 && g.S.hp > 0.4 * (g.S.maxHp || 100) && !tired(); fight++) {
       let e = (g.enemies || []).find(e => e.hp > 0);
       for (let room = 0; !e && room < 6; room++) { safe('salle suivante', () => caveDoor(g, 'next')); safe('caverne', () => updateWild(g, 0.1)); pass(500); e = (g.enemies || []).find(e => e.hp > 0); }   // les monstres ne sont que dans certaines salles
