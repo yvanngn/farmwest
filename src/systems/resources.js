@@ -52,7 +52,6 @@ export function hitObject(g, x, y) {
     if (o.t === 'tree') {
       const [a, b] = TREE_KINDS[treeKind(o, x, y)].wood, n = a + (g.rnd() * (b - a + 1) | 0); scatter(g, 'wood', n, x, y);
       g.bus.emit('pop', { t: '+' + n + '🪵', x, y });
-      if (g.rnd() < 0.3) scatter(g, 'wheat_seed', 2, x, y);
     } else {
       const n = o.t === 'boulder' ? 8 + (g.rnd() * 5 | 0) : STONE_YIELD[o.t];
       scatter(g, 'stone', n, x, y);
