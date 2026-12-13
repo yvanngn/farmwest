@@ -81,7 +81,8 @@ async function auditer(tab, T, nom, dir, res) {
 }
 
 async function uneTaille(ch, srv, key) {
-  const T = TAILLES[key], tab = await ch.newTab(), dir = join(ROOT, 'sorties/ecrans', key); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+  const T = TAILLES[key], tab = await ch.newTab(); { const ev = tab.ev.bind(tab); tab.ev = e => Promise.race([ev(e), sleep(15000).then(() => 'lent')]); }   // 13/12 : aucun appel à la page ne peut bloquer l'outil
+  const dir = join(ROOT, 'sorties/ecrans', key); rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   await tab.send('Emulation.setDeviceMetricsOverride', { width: T.w, height: T.h, deviceScaleFactor: 1, mobile: T.mobile });
   if (T.mobile) await tab.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   const res = { vus: new Set(), defauts: [] };
