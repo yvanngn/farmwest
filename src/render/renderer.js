@@ -1,4 +1,4 @@
-import { townDoorX } from '../world/scenes.js';   // 11/12
+import { townDoorX, QUARRY_TORCHES } from '../world/scenes.js';   // 11/12
 import { COLLECTIONS } from '../data/relics.js';
 import { applyHome, homeKey } from '../systems/home.js';
 // 03/12 : image des objets lâchés au sol (et leur contour sombre, préparé une fois)
@@ -480,6 +480,7 @@ let swing = null;
     if (scene === 'sentier' || scene === 'carriere_haut') prechargerCarriere();   // 05/12 : l'image de la carrière se charge à l'approche
     if (scene === 'carriere_haut' && S.stair) paintDug(cache, S.stair.hits);   // 29/11 : marches creusées
     scale = baseScale * (scene === 'carriere_haut' ? .78 : 1);   // 04/12 (l'utilisateur) : on recule un peu dans la carrière (image moins pixellisée)
+    if (scene === 'carriere') scale = baseScale * 1.6;   // 13/12 (l'utilisateur : « plus zoomée »)
     if (!sky && !SC.rooms && SC.W * T * baseScale * 2 <= cv.width && SC.H * T * baseScale * 2 <= cv.height) scale = baseScale * 2;   // 12/12 (l'utilisateur : « on ne voit pas bien les meubles ») : un petit intérieur est vu deux fois plus gros (le héros aussi), tant qu'il tient entier à l'écran
     const vw = cv.width / scale, vh = cv.height / scale, MW = SC.W * T, MH = SC.H * T;
     // 21/11 : caméra façon Stardew Valley — centrée sur le héros, mais elle s'arrête aux bords de la zone (on ne voit jamais
@@ -764,7 +765,8 @@ let swing = null;
       }));
     }
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
-    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
+    if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
+    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
     for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => { ctx.save(); ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(cos.split(' ').pop(), n.x * T, n.y * T + 4); ctx.restore(); } }); continue; }
       if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
         ctx.save(); ctx.beginPath(); ctx.rect(bx - 12, by - 30, 40, 12); ctx.clip();   // (le haut de la tête seulement) drawChar(ctx, bx, by, n.look, 0, 0, now); ctx.restore();
@@ -977,8 +979,8 @@ let swing = null;
     // ---- lumière et étalonnage (espace écran) ----
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const toScreen = (wx, wy) => [(wx - camX) * scale, (wy - camY) * scale];
-    const dark = sky ? Math.min(.7, darkness(S) * 1.15) : SC.dark ? .62 : 0;
-    const LIGHTS_HERE = scene === 'grange' ? GRANGE_LIGHTS : outside ? LIGHTS.filter((l, i) => i !== 1 || (S.built && S.built.coop)) : scene === 'town' ? TOWN_LIGHTS : scene === 'wild' ? CAVE_LIGHTS : [];
+    const dark = scene === 'carriere' ? .72 : sky ? Math.min(.7, darkness(S) * 1.15) : SC.dark ? .62 : 0;   // 13/12 : la carrière de Simplet est sombre, éclairée par ses torches
+    const LIGHTS_HERE = scene === 'grange' ? GRANGE_LIGHTS : outside ? LIGHTS.filter((l, i) => i !== 1 || (S.built && S.built.coop)) : scene === 'town' ? TOWN_LIGHTS : scene === 'wild' ? CAVE_LIGHTS : scene === 'carriere' ? QUARRY_TORCHES.map((p, i) => ({ x: (p.x + .5) * T, y: (p.y + .6) * T, r: 58 + 4 * Math.sin(now / 130 + i * 1.7) })) : [];
     if (!sky) { ctx.fillStyle = 'rgba(255,180,100,.07)'; ctx.fillRect(0, 0, cv.width, cv.height); }
     if (sky && dark < .25 && (S.weather === 'sun' || !S.weather)) {   // ambiance : lumière chaude venue d'en haut à gauche, ombres de nuages qui passent
       const lg = ctx.createLinearGradient(0, 0, cv.width * .8, cv.height); lg.addColorStop(0, 'rgba(255,236,180,.13)'); lg.addColorStop(.55, 'rgba(255,236,180,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -1110,6 +1112,18 @@ function drawFete(ctx, list, S, now) {
 }
 
 // 07/12 (soir, l'utilisateur : les tombes en émoji clignotaient) : tombe en pierre (stèle arrondie) ou en bois (croix), sur sa case.
+// 13/12 (l'utilisateur : « au nord de la ferme la pancarte clignote ») : le panneau du sentier en pixels (l'émoji 🪧 clignotait)
+function drawPanneauBois(ctx, x, y) {
+  const R = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
+  R(4, 14, 9, 2, 'rgba(30,20,10,.3)'); R(7, 6, 2, 9, '#5a3a1e'); R(7, 6, 1, 9, '#7a5230');
+  R(1, 1, 14, 7, '#3e2814'); R(2, 2, 12, 5, '#a8743e'); R(2, 2, 12, 1, '#c8955a'); R(2, 4, 12, 1, '#8e5f30');
+  R(4, 3, 3, 1, '#4a2e14'); R(8, 3, 4, 1, '#4a2e14'); R(4, 5, 6, 1, '#4a2e14');
+}
+function drawTorche(ctx, x, y, now) {   // 13/12 : torche fixée à la paroi, flamme qui vacille
+  const R = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); }, f = Math.floor(now / 110) % 3;
+  R(6, 11, 4, 2, '#3a3a40'); R(7, 7, 2, 7, '#5a3a1e'); R(7, 7, 1, 7, '#7a5230');
+  R(6 - (f === 1), 3 + (f === 2), 4 + (f === 1), 4, '#ff8a1e'); R(7, 2 + f % 2, 2, 4, '#ffd23a'); R(7, 5, 2, 2, '#fff3b0');
+}
 function drawTombe(ctx, x, y, k) {
   const R = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
   R(2, 13, 12, 3, 'rgba(30,20,10,.3)'); R(3, 12, 10, 2, '#6a4a2a'); R(4, 11, 8, 1, '#8a6a3a');   // ombre et terre retournée

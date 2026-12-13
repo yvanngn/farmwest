@@ -113,7 +113,7 @@ function batirMausolee(g) {
 // Dessin (émojis, en attendant des dessins) : panneau, tombes, fantôme, abri, chantier et mausolée
 export function decorsFantome(S, LAYOUT) {
   const q = fantomeQ(S), out = [];
-  if (S.scene === 'sentier') for (const p of SENTIER_PANNEAU) out.push({ x: p.x, y: p.y, e: '🪧' });
+  if (S.scene === 'sentier') for (const p of SENTIER_PANNEAU) out.push({ x: p.x, y: p.y, e: '🪧', panneau: true });   // 13/12 : dessiné en pixels (l'émoji clignotait)
   if (S.scene === 'cimetiere') for (const t of TOMBES) out.push({ x: t.x, y: t.y, e: '🪦', tombe: t.k });   // 07/12 (soir) : dessinées en pixel (l'émoji clignotait)
   const f = fantomeIci(S); if (f) out.push({ x: f.x, y: f.y, e: '👻', grand: true, flotte: true });
   if (S.scene === 'plage' && abriDebout(S)) out.push({ x: ABRI.x, y: ABRI.y + 1, e: '🛖', grand: true });

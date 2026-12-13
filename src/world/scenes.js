@@ -729,8 +729,38 @@ export function genCarriere(graine = 20111) {
     const ways = [[x + 2, y], [x - 2, y], [x, y + 2], [x, y - 2]].filter(([a, b]) => m[b] && m[b][a] === '.').length;
     if (ways === 1 && !QUARRY_RICH.some(R => x >= R.x0 && x <= R.x1 && y >= R.y0 && y <= R.y1)) m[y][x] = 'o';
   }
-  return chamfer(m.map(r => r.join('')), '^', '.', 911 + graine - 20111);
+  // 13/12 (l'utilisateur : « plus naturel, chemins sinueux, imparfaits, plus caverneux ») : les parois sont rongées au hasard
+  // (largeurs irrégulières, renfoncements), quelques piliers de roche dans les grandes salles ; le milieu des allées (QUARRY_ROUTE) reste libre.
+  const sol = (x, y) => m[y] && (m[y][x] === '.' || m[y][x] === 'o');
+  { const pousse = [];   // bords d'allée qui avancent par endroits : les allées se resserrent et ondulent (jamais sur le milieu)
+    for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) if (m[y][x] === '.' && !QUARRY_ROUTE.has(x + ',' + y)) {
+      const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => m[y + dy][x + dx] === '^').length;
+      if (n && rnd() < .28 + .12 * n) pousse.push([x, y]);
+    }
+    for (const [x, y] of pousse) m[y][x] = '^';
+    const creuse = [];   // et quelques renfoncements dans les parois épaisses
+    for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) if (m[y][x] === '^' && sol(x, y - 1) + sol(x, y + 1) + sol(x - 1, y) + sol(x + 1, y) === 1) {
+      let roc = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) roc += m[y + dy][x + dx] === '^';
+      if (roc >= 6 && rnd() < .12) creuse.push([x, y]);
+    }
+    for (const [x, y] of creuse) m[y][x] = '.';
+  }
+  for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) {
+    if (m[y][x] !== '.' || QUARRY_ROUTE.has(x + ',' + y) || rnd() > .035) continue;
+    let plein = true; for (let dy = -2; dy <= 2 && plein; dy++) for (let dx = -2; dx <= 2; dx++) if (!sol(x + dx, y + dy)) { plein = false; break; }
+    if (plein) m[y][x] = '^';
+  }
+  const L = chamfer(m.map(r => r.join('')), '^', '.', 911 + graine - 20111);
+  // torches accrochées aux parois, le long des allées (une toutes les ~7 cases)
+  QUARRY_TORCHES.length = 0;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    if (L[y][x] !== '^' || L[y + 1][x] !== '.' || !QUARRY_ROUTE.has(x + ',' + (y + 1)) && !QUARRY_ROUTE.has(x + ',' + (y + 2))) continue;
+    if (QUARRY_TORCHES.some(p => Math.abs(p.x - x) + Math.abs(p.y - y) < 7)) continue;
+    QUARRY_TORCHES.push({ x, y });
+  }
+  return L;
 }
+export const QUARRY_TORCHES = [];
 LAYOUTS.carriere = genCarriere();
 // 29/11 (demande de l'utilisateur) : la VRAIE carrière, au nord de la ferme principale (seul chemin : la porte nord de la ferme).
 // 29/11 (2e version) : on arrive par un petit chemin (arbres, cailloux, arrêt de la diligence) jusqu'au bord de la fosse ; de là,
