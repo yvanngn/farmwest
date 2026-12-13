@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.132** — 2026-12-13 23:39 — Semaine du Maire : bois et pierres au lieu des graines
 - **0.6.131** — 2026-12-13 23:17 — Graines de blé : plus en cueillant non plus
 - **0.6.130** — 2026-12-13 21:31 — Graines de blé : plus dans les arbres, parfois en cueillant une fleur
 - **0.6.129** — 2026-12-13 20:36 — Début plus lent (niveau 2 au 2e jour), notifications l'une après l'autre

@@ -529,3 +529,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 13/12 : XP du début ralentie (niveau 2 à 240 XP au lieu de 160, niveau 3 à 560 au lieu de 420, niveau 4 à 820 au lieu de 700 ; l'agriculture reste au niveau 3) ; notifications : fil d'XP une ligne à la fois (3 s, 4,5 s pour un niveau, « (+n) » en attente), bulles du haut à la suite au lieu de s'écraser ; robot joueur réparé (commentaire qui avalait la fin d'une ligne).
 - 13/12 : graines de blé retirées des arbres (30 % × 2 avant) ; 5 % 💡 d'en trouver une en cueillant une fleur (SEED_FLEUR, nature.js) ; sinon au magasin, au courrier du niveau 3 et en récompense de la semaine du Maire.
 - 13/12 : graines de blé retirées aussi de la cueillette (décision de l'utilisateur) : magasin, courrier du niveau 3, semaine du Maire.
+- 13/12 : lettre de la confiture (semaine du Maire) : 30 $ + 20 bois + 15 pierres 💡 au lieu de 80 $ + 10 graines de blé.

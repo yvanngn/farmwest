@@ -35,7 +35,7 @@ export const WEEK1 = [
     reward: { money: 60, items: { wood: 20 } } },
   { lines: ['« Remy t’a parlé du chaudron ? Fabrique-le, cueille quelques baies et fais-les cuire : rien de tel qu’une bonne confiture ! — Manu »'],
     goals: [{ t: 'Récupérer le chaudron', done: S => (S.pots || []).length > 0 || ((S.inv || {}).chaudron || 0) > 0 }, { t: 'Faire cuire des baies au chaudron', done: S => (S.recipes || []).some(r => /^confiture/.test(r)) }],
-    reward: { money: 80, items: { wheat_seed: 10 } } },
+    reward: { money: 30, items: { wood: 20, stone: 15 } } },   // 13/12 (l'utilisateur) : plus de graines de blé ; un peu de bois, de pierre et de sous
   { lines: ['« Une semaine déjà ! Tout le village parle de toi.', 'Il est temps de retaper ta cabane et ta grange pour de bon. Bienvenue chez toi. — Manu »'],
     goals: [{ t: 'Retaper la cabane', done: S => isRepaired(S, 'house') }, { t: 'Rafistoler la grange (la pelle est dedans)', done: S => !!(S.tools && S.tools.shovel) }],
     reward: { money: 150, items: { potion: 1 } } }
