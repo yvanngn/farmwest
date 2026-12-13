@@ -28,15 +28,39 @@ function buildHautCanvas(L) {
   return c;
 }
 
+// 13/12 (l'utilisateur : « plus naturel, plus caverneux », en code pour l'instant) : roche brute de caverne (couleurs de la palette unique : sinon l'harmonisation les verdit).
+// Dessus de la roche : masse sombre bosselée ; côté allée en dessous : paroi verticale à strates éclairée par le bas ;
+// sur les côtés : bord irrégulier (blocs arrondis qui débordent), fissures et éclats ; pied de paroi assombri.
+function paintRoche(R, r, px, py, x, y, L) {
+  const sol = (X, Y) => L[Y] && L[Y][X] !== undefined && L[Y][X] !== '^';
+  const bas = sol(x, y + 1), haut = sol(x, y - 1), g = sol(x - 1, y), d = sol(x + 1, y);
+  const TOP = ['#40444c', '#535c67', '#40444c'], v = (x * 7 + y * 13) % 3;
+  R(px, py, 16, 16, TOP[v]);
+  for (let k = 0; k < 5; k++) { const a = r() * 13 | 0, b = r() * 13 | 0, w = 2 + (r() * 4 | 0); R(px + a, py + b, w, 2 + (r() * 2 | 0), r() < .5 ? '#69564c' : '#40444c'); }   // bosses
+  if (r() < .3) { let a = px + 3 + (r() * 9 | 0), b = py + 2; for (let k = 0; k < 6; k++) { R(a, b, 1, 2, '#5a331e'); a += r() < .5 ? -1 : 1; b += 2; } }   // fissure
+  if (bas) {   // paroi visible : strates, de plus en plus claires vers le bas (lumière de l'allée)
+    const C = ['#69564c', '#7b5231', '#877574', '#9c9286'];
+    for (let i = 0; i < 4; i++) R(px, py + 6 + i * 2.5, 16, 3, C[i]);
+    for (let k = 0; k < 4; k++) R(px + (r() * 14 | 0), py + 7 + (r() * 8 | 0), 2 + (r() * 3 | 0), 1, '#5a331e');   // joints de strates
+    R(px, py + 5, 16, 1, '#5a331e'); R(px, py + 15, 16, 1, '#6c4628');
+    if (!g) {} else R(px, py + 6, 2, 10, '#5a331e'); if (d) R(px + 14, py + 6, 2, 10, '#5a331e');
+  }
+  if (haut) { R(px, py, 16, 2, '#877574'); for (let k = 0; k < 4; k++) R(px + (r() * 14 | 0), py + 1, 2 + (r() * 2 | 0), 2, '#877574'); }   // arête éclairée côté allée du haut
+
+  if (g) for (let k = 0; k < 16; k += 3) R(px, py + k, 1 + (r() * 3 | 0), 3, '#5a331e');
+  if (d) for (let k = 0; k < 16; k += 3) { const e = 1 + (r() * 3 | 0); R(px + 16 - e, py + k, e, 3, '#5a331e'); }
+}
 export function buildQuarry(name, season) {
   if (name === 'carriere_haut') return buildHautCanvas(LAYOUTS[name]);
   const L0 = LAYOUTS[name], L = L0.map(r => r.replace(/%/g, '^')), H = L.length, W = L[0].length, deep = name === 'dedale';   // 21/11 : le style « canyon » servira au dédale profond (lot 30)
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
   const g = c.getContext('2d'), r = rng(name.length * 53 + season);
   const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
-  const BASE = deep ? '#c47a4e' : season === 3 ? '#d8d4cc' : '#b8ac96', D = shade(BASE, .82), Lt = shade(BASE, 1.12);
+  const BASE = deep ? '#c47a4e' : name === 'carriere' ? '#8a7a64' : season === 3 ? '#d8d4cc' : '#b8ac96',   // 13/12 : sol de terre battue plus sombre dans la caverne
+    D = shade(BASE, .82), Lt = shade(BASE, 1.12);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const ch = L[y][x], px = x * T, py = y * T;
+    if (ch === '^' && name === 'carriere') { paintRoche(R, r, px, py, x, y, L); continue; }   // 13/12 : roche de caverne
     if (ch === '^') { paintCliff(R, r, px, py, x, y, L, deep ? 1 : season); continue; }
     R(px, py, T, T, BASE);
     for (let k = 0; k < 7; k++) R(px + (r() * 15 | 0), py + (r() * 15 | 0), 1 + (r() * 2 | 0), 1, r() < .5 ? D : Lt);   // gravier

@@ -979,7 +979,7 @@ let swing = null;
     // ---- lumière et étalonnage (espace écran) ----
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const toScreen = (wx, wy) => [(wx - camX) * scale, (wy - camY) * scale];
-    const dark = scene === 'carriere' ? .72 : sky ? Math.min(.7, darkness(S) * 1.15) : SC.dark ? .62 : 0;   // 13/12 : la carrière de Simplet est sombre, éclairée par ses torches
+    const dark = scene === 'carriere' ? .82 : sky ? Math.min(.7, darkness(S) * 1.15) : SC.dark ? .62 : 0;   // 13/12 : la carrière de Simplet est sombre, éclairée par ses torches
     const LIGHTS_HERE = scene === 'grange' ? GRANGE_LIGHTS : outside ? LIGHTS.filter((l, i) => i !== 1 || (S.built && S.built.coop)) : scene === 'town' ? TOWN_LIGHTS : scene === 'wild' ? CAVE_LIGHTS : scene === 'carriere' ? QUARRY_TORCHES.map((p, i) => ({ x: (p.x + .5) * T, y: (p.y + .6) * T, r: 58 + 4 * Math.sin(now / 130 + i * 1.7) })) : [];
     if (!sky) { ctx.fillStyle = 'rgba(255,180,100,.07)'; ctx.fillRect(0, 0, cv.width, cv.height); }
     if (sky && dark < .25 && (S.weather === 'sun' || !S.weather)) {   // ambiance : lumière chaude venue d'en haut à gauche, ombres de nuages qui passent
@@ -993,7 +993,7 @@ let swing = null;
     if (dark > .02) {
       const lc = light.getContext('2d');
       lc.globalCompositeOperation = 'source-over'; lc.clearRect(0, 0, light.width, light.height);
-      lc.fillStyle = `rgba(14,14,46,${dark})`; lc.fillRect(0, 0, light.width, light.height);
+      lc.fillStyle = scene === 'carriere' ? `rgba(10,7,5,${dark})` : `rgba(14,14,46,${dark})`;   // 13/12 : noir chaud dans la caverne (le bleu de la nuit verdissait la roche) lc.fillRect(0, 0, light.width, light.height);
       lc.globalCompositeOperation = 'destination-out';
       const holes = LIGHTS_HERE.map(l => [...toScreen(l.x, l.y), l.r * scale]);
       holes.push([...toScreen(S.x * T, S.y * T - 8), 44 * scale]); // le joueur reste lisible

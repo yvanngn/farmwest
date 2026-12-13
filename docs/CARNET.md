@@ -532,3 +532,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 13/12 : lettre de la confiture (semaine du Maire) : 30 $ + 20 bois + 15 pierres 💡 au lieu de 80 $ + 10 graines de blé.
 - 13/12 : Actions GitHub épuisées jusqu'au mois prochain : copie de test sur claude.ai (artefact « Farmwest test », solo) faite par node tools/artefact.mjs (code tel quel, images réunies en 3 paquets) ; à republier depuis sorties/artefact/.
 - 13/12 : carrière de Simplet : allées irrégulières (bords qui avancent, renfoncements, piliers), sombre (0,72) avec torches aux parois (QUARRY_TORCHES, flamme qui vacille), zoom ×1,6 ; panneau du sentier dessiné en pixels (l'émoji clignotait).
+- 13/12 : carrière de Simplet : roche brute dessinée par le code (paintRoche, quarry.js : dessus bosselé, paroi à strates, fissures, bords irréguliers ; couleurs de la palette unique), sol plus sombre, obscurité 0,82 en noir chaud.
