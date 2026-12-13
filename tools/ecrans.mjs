@@ -19,7 +19,7 @@ const TAILLES = {
   ordi: { w: 1440, h: 900, mobile: false, n: 'Ordinateur 1440 × 900' },
 };
 const GRAVITE = { 'contraste': 2, 'hors écran': 3, 'caché': 3, 'clavier': 3, 'trop grand': 2, 'texte coupé': 2, 'petit': 1 };
-const DANGER = /supprim|effac|recommenc|quitter|déconn|réinitial|vendre|achet|jeter|donner|envoyer|valider|nouvelle partie|charger|rejoindre/i;
+const DANGER = /supprim|effac|recommenc|quitter|déconn|réinitial|vendre|achet|jeter|donner|envoyer|valider|nouvelle partie|charger|rejoindre|menu de test|🧭/i;   // 13/12 : le menu de test (téléportations, sauts d'heure) n'est pas pour les joueurs et faisait caler l'outil
 
 // Code envoyé dans la page : audit de ce qui est visible à l'écran (racine = panneau ouvert, ou tout le document)
 const AUDIT = `(${function (petitBouton, contraste) {
