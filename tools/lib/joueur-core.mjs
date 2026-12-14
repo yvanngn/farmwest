@@ -52,7 +52,10 @@ import { PATTERNS } from '../../src/data/patterns.js';
 import { lacks } from '../../src/systems/skills.js';
 import { NEED } from '../../src/data/tools.js';
 import { SCENES } from '../../src/world/scenes.js';
-import { jojoTalk, updateWild, caveDoor, enterWild } from '../../src/systems/wild.js';
+import { jojoTalk, updateWild, caveDoor, enterWild, enterMines } from '../../src/systems/wild.js';
+import { newRoom, bossDe } from '../../src/systems/cave.js';
+import { merlinTalk, porteMines, aMagie } from '../../src/systems/magie.js';
+import { MERLIN, COMPOS } from '../../src/data/magie.js';
 import { startBattle, tickBattle, heroAct, closeBattle } from '../../src/systems/battle.js';
 import { coopTalk, coopDeposit, coopSite, COOP_NEED } from '../../src/systems/coopjob.js';
 import { buyAnimal, canBuyAnimal, build, buy as buyItem } from '../../src/systems/economy.js';
@@ -159,6 +162,22 @@ const wantStone = () => coopLeft('stone') + need('house').stone + need('grange')
 /* première graine du sac (le blé ne se trouve plus gratuitement) */
 const semable = id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].seed && agriOk(g.S, ITEMS[id]) && (ITEMS[id].season == null || ITEMS[id].season === (g.S.season || 0));
 const graine = () => (semable('wheat_seed') ? 'wheat_seed' : null) || Object.keys(g.S.inv).find(semable);
+/* 14/12 : cherche la salle du boss (tirée au hasard) et le combat, sorts compris */
+function combatBoss(salle, boss) {
+  let e = null;
+  for (let i = 0; i < 40 && !e; i++) { safe('salle', salle); g.enemies = []; safe('caverne', () => updateWild(g, 0.1)); e = (g.enemies || []).find(o => o.type === boss && o.hp > 0); }
+  if (!e) { go('farm'); return 'pas de ' + boss; }
+  safe('combat', () => startBattle(g, e));
+  for (let t = 0; t < 4000 && g.battle && !g.battle.over; t++) {
+    clock.t += 100; safe('combat', () => tickBattle(g, 0.1)); const B = g.battle; if (!B || !B.turn) continue;
+    const hp = g.S.hp / (g.S.maxHp || 100), food = Object.keys(g.S.inv).find(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && (ITEMS[id].eat.h || ITEMS[id].eat.e >= 20));
+    const mana = g.S.magie && g.S.magie.on ? g.S.magie.mana : 0;
+    const a = hp < 0.35 && food ? { act: 'item', item: food } : hp < 0.15 ? { act: 'flee' } : mana >= 30 ? { act: 'sort', sort: 'feu', target: 0 } : { act: 'attack', target: 0 };
+    if (!safe('agir', () => heroAct(g, a))) safe('agir', () => heroAct(g, { act: 'attack', target: 0 }));
+  }
+  const how = g.battle && g.battle.over; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes: 1, hp: Math.round(g.S.hp), boss });
+  if (how === 'lose') g.lostDay = day(); collect(); go('farm'); return how === 'win' ? undefined : boss + ' : ' + (how || 'trop long');
+}
 const STRATS = [
   // 04/12 (l'utilisateur) : quêtes, puis bois et pierres tant qu'il y a de l'énergie ; ensuite (sans énergie) cueillir, cuisiner, manger
   { n: 'courrier', serves: ['champ.courrier', 'golgolas.lettre', 'forge.lettre', 'monstres.lettre'],
@@ -212,6 +231,15 @@ const STRATS = [
     go('farm'); } },
   { n: 'Jojo (épée)', serves: ['monstres.lettre', 'monstres.jojo'], want: () => g.S.mail && g.S.mail.monstresRead && !g.S.wildOpen && g.jojoDay !== day(), run: () => {
     g.jojoDay = day(); go('town'); safe('Jojo', () => jojoTalk(g, g.npcs.jojo)); pass(); go('farm'); } },
+  /* 14/12 : la magie de Merlin (lettre au niveau 8, trois boss de la caverne, potion, mines et dragon) */
+  { n: 'Merlin', serves: ['magie.tour', 'magie.potion'], want: () => g.S.mail && g.S.mail.merlinRead && !aMagie(g.S) && g.merlinDay !== day() && (!(g.S.quests.magie || {}).demande || Object.keys(COMPOS).every(id => inv(id) > 0)), run: () => {
+    g.merlinDay = day(); go('montagne'); safe('Merlin', () => merlinTalk(g, MERLIN)); pass(); go('farm'); } },
+  { n: 'boss pour Merlin', serves: ['magie.gelee', 'magie.coeur', 'magie.soie'], want: () => (g.S.quests.magie || {}).demande && !aMagie(g.S) && Object.keys(COMPOS).some(id => !inv(id)) && g.bossDay !== day() && g.S.hp > 0.9 * (g.S.maxHp || 100) && !tired() && foodStock() >= 3 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {
+    g.bossDay = day(); const id = Object.keys(COMPOS).find(id => !inv(id)), boss = COMPOS[id], n = [1, 7, 13].find(k => bossDe({ n: k }) === boss) || 1;
+    enterWild(g.S); go('wild'); return combatBoss(() => newRoom(g, n, 'W', false), boss); } },
+  { n: 'mines et dragon', serves: ['magie.porte', 'magie.dragon'], want: () => aMagie(g.S) && !(g.S.quests.magie || {}).dragon && g.mineDay !== day() && g.S.hp > 0.9 * (g.S.maxHp || 100) && !tired() && foodStock() >= 5 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {
+    g.mineDay = day(); go('montagne'); if (!safe('porte', () => porteMines(g))) return 'porte fermée'; safe('mines', () => enterMines(g)); go('wild');
+    return combatBoss(() => newRoom(g, 5, 'W', true), 'dragon'); } },
   { n: 'caverne (combats)', serves: ['monstres.caverne'], want: () => g.S.wildOpen && (g.S.tools || {}).sword && g.caveDay !== day() && g.S.hp > 0.6 * (g.S.maxHp || 100) && !tired() && foodStock() >= 2 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {   // comme un joueur : avec de quoi manger, et pas le lendemain d'une défaite
     g.caveDay = day(); enterWild(g.S); go('wild'); /* comme la grille du jeu */ safe('caverne', () => updateWild(g, 0.1)); let won = 0;
     for (let fight = 0; fight < 4 && g.S.hp > 0.4 * (g.S.maxHp || 100) && !tired(); fight++) {

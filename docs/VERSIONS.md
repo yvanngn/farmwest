@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.140** — 2026-12-14 07:45 — Manuel : magie et équipement
 - **0.6.139** — 2026-12-14 07:14 — Rejeu des quêtes : gelée royale au Roi des slimes, audits évènements et mini-jeux
 - **0.6.138** — 2026-12-14 01:22 — Magie de Merlin, équipement, mines et dragon (première version)
 - **0.6.137** — 2026-12-14 01:10 — Habitants : présentation, déjà parlé, une phrase par jour (20 chacun)

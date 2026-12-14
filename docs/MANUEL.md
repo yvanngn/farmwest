@@ -21,7 +21,7 @@ Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par 
 - **Sac → 🛠️ Outils** : tes outils et comment t'en servir ; à chaque nouvel outil, un conseil l'explique et le sac s'ouvre sur cet onglet.
 
 ## 4. Équipement
-Menu → 🎽 Équipement (caché au tout début) : tête, corps, jambes, pieds, accessoire. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
+Menu → 🎽 Équipement (caché au tout début) : **arme, casque, armure, brassières, jambières**, pieds, accessoire ; l'onglet affiche l'attaque, la défense et le mana totaux. Casques, armures, brassières et jambières (cuir, fer, écailles de dragon) tombent des boss et des monstres des mines ; chaque point de défense retire des dégâts reçus. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
 
 ## 5. La première semaine
 Chaque matin, du jour 1 au jour 7, une **lettre du Maire** arrive dans la boîte aux lettres de la ferme : 2 ou 3 objectifs du jour (tente et outils, bois et pierres, voisins, cabane, étal, cuisine, grange, cadeau, champ, établi, récolte…), suivis dans ⭐ Quêtes (« La semaine du Maire — jour N »). Tout fait : de l'argent et un petit cadeau (💡 30 à 150 $). Les objectifs « ramasser », « discuter », « vendre »… comptent ce qu'on fait après avoir lu la lettre.
@@ -89,12 +89,13 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **La grande forêt** : clairières, sentiers, plusieurs essences d'arbres (qui repoussent), cerfs et lapins qui fuient, **sangliers** qui chargent (cuir, défenses), le **Grand Sanglier** dans sa clairière (cuirasse +5, revient 7 jours après) et parfois le **troll des bois** (un jour pair sur deux au plus) qui vend composants, fourrures, massue, potion de force et coca.
 
 ## 15. La caverne sombre
-- Chaque salle (44 × 36) est **tirée au hasard** : monstres, pierre, arbres, boss (Roi des slimes), arbre ou rocher géant, labyrinthe au trésor (rare : maudit, avec monstres et gros trésor). À l'est, une salle plus profonde ; à l'ouest, celle d'avant (la forêt depuis la 1re). Une salle quittée est perdue.
+- Chaque salle (44 × 36) est **tirée au hasard** : monstres, pierre, arbres, boss (Roi des slimes vers les premières salles, Golem de pierre vers la 7e, Reine araignée vers la 13e), arbre ou rocher géant, labyrinthe au trésor (rare : maudit, avec monstres et gros trésor). À l'est, une salle plus profonde ; à l'ouest, celle d'avant (la forêt depuis la 1re). Une salle quittée est perdue.
 
 ## 16. Combat
 - On voit les monstres ; les **toucher** ouvre le combat (3 monstres au plus).
 - **Tour par tour avec jauge** : chacun agit quand sa jauge est pleine ; le temps s'arrête pendant ton choix.
 - Actions : **⚔️ Attaquer**, **💥 Techniques** (Coup puissant 4 ⚡, Balayage 6 ⚡), **🍞 Objets**, **🛡️ Se défendre**, **💨 Fuir**.
+- **✨ Magie** (une fois la potion de Merlin bue, pas en duel) : ❄️ Glace (20 💧, ralentit), 🔥 Feu (30 💧, gros dégâts), 🪨 Terre (25 💧, bouclier), 🌪️ Vent (35 💧, touche tous les ennemis).
 - Victoire : XP et butin. Défaite : réveil à la clinique.
 - **À plusieurs** : « ⚔️ Rejoindre le combat » près d'un autre joueur, 4 héros au plus.
 
@@ -195,6 +196,11 @@ Le centre-ville fait **84 × 56 cases** (patch 0.5.0) : la **mairie** au centre,
 
 ## 32. Jade et Bynou
 Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devant chez elle. Attrape le chat : 1 sucre, une fois par jour.
+
+## 32 bis. La magie de Merlin (niveau 8)
+- Au **niveau 8**, une lettre de **Merlin** ; sa **tour** est au pied de la montagne (repère sur la carte de la région).
+- Il demande trois composants des boss de la Caverne sombre : **gelée royale** (Roi des slimes), **cœur du Golem** (Golem de pierre), **soie de la Reine** (Reine araignée). Il donne alors une **potion** : la magie s'ouvre et une **barre de mana 💧** (100) apparaît, qui remonte doucement (1 point toutes les 2 minutes du jeu).
+- La magie ouvre la **porte scellée de la montagne** : les **mines**, des couloirs pleins de chauves-souris, squelettes et golems, et le **dragon** au fond (écailles, épée et armure de dragon).
 
 ## 33. Golgolas et le centre de l'elfe
 - Au **niveau 5**, une lettre (boîte aux lettres de la ferme) ouvre le passage au **sud de la gare**.
