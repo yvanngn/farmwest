@@ -1,3 +1,4 @@
+import { manaTick } from './magie.js';
 import { genre } from '../core/genre.js';   // 25/11 : rêves accordés au genre du héros
 import { mairieNewDay } from './mairie.js';
 import { bump } from './stats.js';
@@ -29,6 +30,7 @@ export function tickTime(g, dtMs) {
   while (g.timeAcc >= CFG.MS_PER_MIN) {
     g.timeAcc -= CFG.MS_PER_MIN;
     g.S.minute++;
+    manaTick(g.S);   // 14/12 : le mana remonte doucement
     if (g.S.minute === CFG.SLEEP_FROM) remind18(g);
     if (g.netClock && g.S.minute >= CFG.BED_LIMIT - 1) { g.S.minute = CFG.BED_LIMIT - 1; g.timeAcc = 0; return; }   // 03/12 (lot 2) : à plusieurs, le serveur change le jour
     if (g.S.minute >= CFG.BED_LIMIT) { newDay(g, false); toClinic(g, 'nuit'); return; }

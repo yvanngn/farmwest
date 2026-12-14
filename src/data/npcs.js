@@ -727,6 +727,9 @@ export const LONY = {
   questions: []
 };
 NPCS.lilly = LILLY; NPCS.lony = LONY;
+import { MERLIN } from './magie.js';
+export { MERLIN };
+NPCS.merlin = MERLIN;   // 14/12 : Merlin le magicien, dans sa tour au pied de la montagne
 export const LONY_TXT = {
   rencontre: ["Je m'appelle Lony. Et lui, c'est mon lapin, Mister Bunny.", "D'où je viens ? … Je préfère ne pas en parler."],
   sujet: '🐰 Le nouvel enfant de l’école ?',

@@ -1,3 +1,4 @@
+import { MINE_ROOMS, MAGIE_TEXTES } from '../data/magie.js';
 import { startBattle, JOIN_R } from './battle.js';
 // Zone de combat (Caverne sombre, la « mine ») : salles façon Zelda Game Boy, monstres par salle,
 // cochons qui tirent, cailloux à minerais. Logique pure : pas de DOM ni de hasard direct.
@@ -41,6 +42,8 @@ export function jojoTalk(g, n) {
   g.bus.emit('inv');
   return true;
 }
+// 14/12 : entrer dans les mines (porte de la montagne) : une salle neuve, en mode mines
+export function enterMines(g) { newRoom(g, 0, 'W', true); g.enemies && (g.enemies.length = 0); g.caveSeed = null; }
 export const enterWild = S => { (S.quests ||= {}).monstres = { ...(S.quests.monstres || {}), entered: true }; };
 // (ancien) Ouverture par le Maire après les lampadaires : remplacée par la lettre de Jojo (niveau 5).
 export function openWild(g) {
@@ -86,10 +89,11 @@ export function hitZRock(g, x, y) {
 // 27/11 (lot 10) : changer de salle (ouest : celle d'avant ou la forêt ; est : une nouvelle, plus profonde).
 export function caveDoor(g, dir) {
   const S = g.S, n = (S.wild && S.wild.n) || 0;
-  if (dir === 'prev' && n === 0) return 'foret';
+  if (dir === 'prev' && n === 0) return S.wild && S.wild.mine ? 'montagne' : 'foret';
+  if (dir === 'next' && S.wild && S.wild.mine && n >= MINE_ROOMS - 1) { g.bus.emit('toast', MAGIE_TEXTES.finMines); return 'fin'; }   // 14/12 : l'antre du dragon est le dernier
   newRoom(g, dir === 'next' ? n + 1 : n - 1, dir === 'next' ? 'W' : 'E');
   g.enemies.length = 0; g.caveSeed = null;
-  g.bus.emit('sfx', 'door'); g.bus.emit('toast', fill(MSG.wild.profondeur, { type: TYPE_NAMES[S.wild.type], wild: S.wild.n + 1 })); g.bus.emit('scene', 'wild');
+  g.bus.emit('sfx', 'door'); g.bus.emit('toast', S.wild.mine ? fill(MAGIE_TEXTES.mines, { n: S.wild.n + 1, total: MINE_ROOMS }) : fill(MSG.wild.profondeur, { type: TYPE_NAMES[S.wild.type], wild: S.wild.n + 1 })); g.bus.emit('scene', 'wild');
   return 'room';
 }
 

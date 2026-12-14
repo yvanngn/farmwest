@@ -1,4 +1,4 @@
-# Robot joueur — 14/12/2026 01:08:40
+# Robot joueur — 14/12/2026 01:19:43
 
 `node tools/joueur.mjs 30 7` : partie neuve, 30 journées jouées par le robot avec les vrais systèmes du jeu.
 
@@ -18,6 +18,7 @@
 | La cuisine du chef | pas encore visible | ✅ Passer voir Remy au restaurant : il veut<br>✅ Fabriquer le chaudron<br>✅ Le poser sur la ferme<br>✅ Y faire cuire des baies ou des mûres |
 | Le centre de Golgolas | ⏳ en cours | ✅ Lire la lettre de Golgolas (boîte aux le (j14)<br>· Casser la météorite devant son centre, a<br>· Apporter à Golgolas 500 bois, 500 pierre |
 | La forge d’Igor | ⛔ BLOQUÉE | ✅ Lire la lettre d’Igor (boîte aux lettres (j28)<br>✅ Aller voir Igor à son comptoir, dans la  (j28)<br>· Bâtir le gros four au fond de la forge, <br>· Acheter le patron du pantalon de forgero<br>· Forger le pantalon au gros four (50 pier |
+| La magie de Merlin | pas encore visible | · Rendre visite à Merlin, dans sa tour au <br>· Rapporter la gelée royale du Roi des sli<br>· Rapporter le cœur du Golem de pierre (pl<br>· Rapporter la soie de la Reine araignée (<br>· Boire la potion de Merlin : la magie se <br>· Ouvrir la porte scellée de la montagne, <br>· Traverser les mines et vaincre le dragon |
 | Des monstres à la caverne | ✅ finie | ✅ Lire la lettre du shérif (boîte aux lett (j8)<br>✅ Aller voir Jojo, devant son bureau au su (j8)<br>✅ Entrer dans la caverne avec l’épée (la g (j8) |
 | La canne de Rouky | ✅ finie | ✅ Aller voir Rouky, le vieux pêcheur, à la (j6)<br>✅ Trouver l’os de Rox : il est caché dans  (j21)<br>✅ Donner l'os à Rox : il te donnera sa can (j22) |
 | La semaine du Maire — jour 1 | ✅ finie | ✅ Déployer la tente à côté de la cabane (j4)<br>✅ Trouver la pioche et la hache (j1)<br>✅ Aller à la fête du Maire, ce soir au ran (j2) |

@@ -1,3 +1,5 @@
+import { MAGIE_TEXTES } from '../data/magie.js';
+const REGION_TOUR = { x: 58, y: 30 };   // 💡 repère de la tour sur la carte (cases de la région, juste à l'est de la montagne)
 import { farmLabel } from '../systems/players.js';
 // Carte de la ferme : vue d'ensemble dézoomée, 4 niveaux de zoom,
 // déplacement au doigt (glisser), pincement et molette.
@@ -53,6 +55,11 @@ export function createMapView(g, renderer, audio) {
       if (who) drawLabel(ctx, (mine ? '★ ' : '') + farmLabel(l.id, who), x0 + w / 2, y0 + h + fs * .3, fs * .62);   // 26/11 : « Ferme de Lou »
     }
     if (!useImg) for (const [t, x, y] of LABELS) { const [px, py] = P(x, y); drawLabel(ctx, t, px, py, fs * .7); }   // 19/11 : les noms des lieux reviennent (demande de l'utilisateur)
+    { const [tx, ty] = P(REGION_TOUR.x, REGION_TOUR.y), k = fs / 13;   // 14/12 : la tour de Merlin, à côté de la montagne (dessinée par-dessus l'image de la carte)
+      ctx.fillStyle = '#8a8376'; ctx.fillRect(tx - 4 * k, ty - 10 * k, 8 * k, 12 * k); ctx.fillStyle = '#6a4aaa';
+      ctx.beginPath(); ctx.moveTo(tx - 6 * k, ty - 10 * k); ctx.lineTo(tx + 6 * k, ty - 10 * k); ctx.lineTo(tx, ty - 20 * k); ctx.fill();
+      ctx.fillStyle = '#ffd86a'; ctx.fillRect(tx - 1 * k, ty - 7 * k, 2 * k, 3 * k);
+      drawLabel(ctx, MAGIE_TEXTES.tourCarte, tx, ty + fs * .5, fs * .55); }
     // moi : point rouge qui pulse ; les autres joueurs : points bleus
     for (const o of others) { if (!o.scene) continue; const sc0 = /@(\d)$/.test(o.scene) ? 'farm:' + o.scene.slice(-1) : o.scene, q = regionPos({ scene: sc0, farmLot: (sc0 || 'farm') === 'farm' ? (S.farmLot || 0) : o.farmLot, x: /@/.test(o.scene) ? null : o.x, y: o.y }), [px, py] = P(q.x, q.y); if (o.name) drawLabel(ctx, o.name, px, py - 14 * d, fs * .5); ctx.fillStyle = '#5aa8ff'; ctx.beginPath(); ctx.arc(px, py, 5 * d, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 * d; ctx.stroke(); }
     const me = regionPos(S), [mx, my] = P(me.x, me.y), pr = (6 + Math.sin(now / 200) * 1.5) * d;

@@ -1472,3 +1472,36 @@ for (const b of Object.values(TOWN_B)) {
   const back = SCENES[d.to] && (SCENES[d.to].doors || []).find(o => o.to === 'town');
   if (back && back.spawn) back.spawn = { x: d.x + .5, y: back.spawn.y };
 }
+
+// 14/12 (demande de l'utilisateur) : la tour de Merlin, au pied de la montagne (côté est du grand col), et la porte scellée
+// des mines, dans le massif de l'ouest. La porte des mines ne s'ouvre qu'avec la magie (systems/magie.js, actions.js).
+export const TOUR_MERLIN = { x: 50, y: 13, w: 4, h: 5 };       // emprise de la tour dans la montagne (porte au milieu du bas)
+export const PORTE_MINES = { x: 13, y: 16, w: 2 };             // la porte de pierre (2 cases), roche au-dessus
+LAYOUTS.tour_merlin = [
+  '################',
+  '#WWWWWWWWWWWWWW#',
+  '#LL....LL....LL#',
+  '#..............#',
+  '#...P......P...#',
+  '#......TT......#',
+  '#......TT......#',
+  '#..............#',
+  '#LL..........LL#',
+  '#..............#',
+  '#######DD#######'
+];
+SCENES.tour_merlin = { W: 16, H: 11, doors: [7, 8].map(x => ({ x, y: 10, to: 'montagne', spawn: { x: TOUR_MERLIN.x + 2, y: TOUR_MERLIN.y + TOUR_MERLIN.h + .6 } })) };
+{
+  const L = LAYOUTS.montagne.map(r => r.split('')), T0 = TOUR_MERLIN, P = PORTE_MINES;
+  // (« n » = neige épaisse, infranchissable ; « . » = chemin) : un chemin de la route jusqu'à la tour, et jusqu'à la porte des mines
+  for (let y = T0.y + T0.h; y <= 20; y++) for (let x = T0.x + 1; x <= T0.x + 2; x++) L[y][x] = '.';
+  for (let y = 19; y <= 20; y++) for (let x = 40; x <= T0.x + 2; x++) L[y][x] = '.';
+  for (let y = P.y + 1; y <= 19; y++) for (let x = P.x; x < P.x + P.w; x++) L[y][x] = '.';
+  for (let y = T0.y; y < T0.y + T0.h; y++) for (let x = T0.x; x < T0.x + T0.w; x++) L[y][x] = '^';
+  for (let y = P.y - 3; y < P.y; y++) for (let x = P.x - 1; x <= P.x + P.w; x++) L[y][x] = '^';
+  const dx = T0.x + 1; L[T0.y + T0.h - 1][dx] = 'D'; L[T0.y + T0.h - 1][dx + 1] = 'D';
+  for (let k = 0; k < P.w; k++) L[P.y][P.x + k] = 'D';
+  LAYOUTS.montagne = L.map(r => r.join(''));
+  SCENES.montagne.doors.push({ x: dx, y: T0.y + T0.h - 1, to: 'tour_merlin', spawn: { x: 7.5, y: 9.2 } }, { x: dx + 1, y: T0.y + T0.h - 1, to: 'tour_merlin', spawn: { x: 8.5, y: 9.2 } });
+  for (let k = 0; k < P.w; k++) SCENES.montagne.doors.push({ x: P.x + k, y: P.y, to: 'mines', spawn: { x: 1.8, y: 18.1 } });
+}

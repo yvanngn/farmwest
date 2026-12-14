@@ -1,3 +1,4 @@
+import * as MG from '../data/magie.js';
 import { PRESENTATIONS, JOURS, DEJA_PARLE } from '../data/jours.js';
 import { PERSO_TEXTS } from '../data/persotexts.js';   // 05/12
 import { IGOR_VISIT } from '../data/igorvisit.js';
@@ -45,7 +46,8 @@ const NAMEISH = new Set(['name', 'title', 'n', 't', 'q', 'r']);
 const isText = (k, v) => typeof v === 'string' && v.trim() !== '' && (NAMEISH.has(k) || (/\s/.test(v) && /[a-zà-ÿ]/i.test(v)));
 export const PERSOS = Object.values(N).filter(o => o && typeof o === 'object' && !Array.isArray(o) && o.id && o.name && o.look);
 const AUTRES = {
-  'Personnalisation avancée': { PERSO_TEXTS },   // 05/12   // textes hors des habitants : groupe → racine
+  'Personnalisation avancée': { PERSO_TEXTS },
+  'Magie de Merlin (14/12)': { MERLIN_MAIL: MG.MERLIN_MAIL, MERLIN_QUETE: MG.MERLIN_QUETE, MERLIN_ATTENTE: MG.MERLIN_ATTENTE, MERLIN_POTION: MG.MERLIN_POTION, MERLIN_APRES: MG.MERLIN_APRES, MAGIE_TEXTES: MG.MAGIE_TEXTES, SORTS: MG.SORTS },   // 14/12   // 05/12   // textes hors des habitants : groupe → racine
   ...Object.fromEntries(Object.entries(MSG).map(([sys, o]) => ['Messages : ' + sys, { ['MSG_' + sys]: o }])),   // 04/12 (demande de l'utilisateur)
   'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (jour 2)': { IGOR_VISIT }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },

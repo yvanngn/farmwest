@@ -1,3 +1,4 @@
+import { merlinTalk } from './magie.js';
 import { DEJA_PARLE } from '../data/jours.js';
 import { manuCacheTalk } from './cachette.js';
 import { placeAtCounter, michouSees, vendorSpot } from './counters.js';
@@ -85,6 +86,7 @@ export function talk(g, id) {
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
     say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
   if (id === 'lony' && lonyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 06/12 (niveau 9)
+  if (id === 'merlin' && merlinTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 14/12 : la quête de la magie
   if (id === 'redrhum' && rrTalk(g, n)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 04/12
   if (fetesTalk(g, id, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 04/12 (patch 0.7) : fêtes de l'année (Noël, Halloween, plage)
   if (id === 'chef' && manuCacheTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : au max d'amitié, le livre de la bibliothèque

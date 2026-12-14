@@ -6,8 +6,11 @@ import { add, has } from './inventory.js';
 import { levelOf } from './level.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const SPEED_LEVEL = 11, SPEED_BONUS = 1.05;   // 25/11 (l'utilisateur) : +5 % de vitesse au niveau 11
-export const SLOTS = { tete: '🎩 Tête', corps: '🧥 Corps', jambes: '👖 Jambes', pieds: '👢 Pieds', accessoire: '💍 Accessoire' };   // 25/11 : jambes (pantalon de la forge)
-const E = S => (S.equip ||= { tete: null, corps: null, jambes: null, pieds: null, accessoire: null });
+// 14/12 (demande de l'utilisateur) : arme, casque, armure, brassières, jambières (pour la Caverne sombre et les mines), + pieds et accessoire
+export const SLOTS = { arme: '⚔️ Arme', tete: '🪖 Casque', corps: '🛡️ Armure', bras: '🧤 Brassières', jambes: '🦵 Jambières', pieds: '👢 Pieds', accessoire: '💍 Accessoire' };   // 25/11 : jambes (pantalon de la forge)
+const E = S => { const e = (S.equip ||= {}); for (const k of Object.keys(SLOTS)) if (!(k in e)) e[k] = null; return e; };
+// Défense : somme des « def » des objets portés ; chaque point retire 1 dégât à chaque coup reçu (au moins 1 dégât).
+export const equipDef = S => Object.values(S.equip || {}).reduce((d, id) => d + ((id && ITEMS[id] && ITEMS[id].def) || 0), 0);
 export const equipped = (S, slot) => (S.equip || {})[slot] || null;
 export const equippable = S => Object.keys(S.inv || {}).filter(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
 export function equip(g, id) {

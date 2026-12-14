@@ -12,6 +12,13 @@ export const MOBS = {
   sanglier: { n: 'Sanglier', hp: 130, speed: 2.1, atk: 12, spd: 1.0, xp: 8, loot: [['cuir_sanglier', 0.7, 1], ['defense_sanglier', 0.3, 1], ['tissu', 0.08, 1]] },
   grand_sanglier: { n: 'Grand Sanglier', boss: true, hp: 700, speed: 1.2, atk: 22, spd: 0.9, xp: 80, money: [80, 150], loot: [['cuirasse_sanglier', 1, 1], ['defense_sanglier', 1, 3], ['cuir_sanglier', 1, 4]] },
   roi_slime: { n: 'Roi des slimes', boss: true, hp: 520, speed: 1.0, atk: 18, spd: 0.85, xp: 60, money: [100, 180], loot: [['ruby', .5, 1], ['emerald', .5, 1], ['slime', 1, 5], ['tissu', .6, 2]] },   // 27/11 (lot 10) : boss de la caverne 💡
+  // 14/12 : boss plus profonds de la Caverne sombre (composants de Merlin) et monstres des mines 💡
+  golem: { n: 'Golem de pierre', boss: true, hp: 900, speed: .8, atk: 24, spd: .7, xp: 90, money: [150, 250], loot: [['coeur_golem', 1, 1], ['stone', 1, 10], ['casque_fer', .5, 1]] },
+  reine_araignee: { n: 'Reine araignée', boss: true, hp: 1200, speed: 1.4, atk: 28, spd: 1.1, xp: 120, money: [200, 320], loot: [['soie_reine', 1, 1], ['tissu', 1, 4], ['brassieres_fer', .5, 1]] },
+  chauve_souris: { n: 'Chauve-souris', hp: 110, speed: 2.2, atk: 16, spd: 1.3, xp: 10, loot: [['tissu', .15, 1]] },
+  squelette: { n: 'Squelette mineur', hp: 200, speed: 1.1, atk: 22, spd: 1.0, xp: 16, money: [10, 30], loot: [['dague_cuivre', .05, 1], ['jambieres_cuir', .06, 1], ['armure_cuir', .04, 1]] },
+  golem_mine: { n: 'Golem des mines', hp: 320, speed: .8, atk: 28, spd: .8, xp: 22, loot: [['stone', 1, 4], ['iron_ore', .4, 1], ['jambieres_fer', .05, 1]] },
+  dragon: { n: 'Dragon des mines', boss: true, hp: 3000, speed: 1.0, atk: 45, spd: 1.0, xp: 400, money: [800, 1200], loot: [['ecaille_dragon', 1, 3], ['epee_dragon', 1, 1], ['armure_ecailles', 1, 1]] },
   marmotte: { n: 'Marmotte à grandes griffes', hp: 140, speed: 1.3, atk: 13, spd: 1.05, xp: 9, loot: [['griffe_marmotte', 0.35, 1], ['viande_marmotte', 0.8, 1], ['tissu', 0.12, 1]] }   // 25/11 : tissu rare (forge)
 };
 // Monstres de chaque salle (index = y * 3 + x), réapparaissent quand on revient dans la salle.

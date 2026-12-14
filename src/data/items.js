@@ -102,7 +102,7 @@ export const ITEMS = {
   cuirasse_sanglier: { n: 'Cuirasse du Grand Sanglier', p: 400, i: '🛡️', keep: true, equip: 'corps', atk: 5 },
   chapeau_fourrure: { n: 'Chapeau de fourrure', p: 70, i: '🧢', buy: 160, keep: true, equip: 'tete', atk: 1 },
   manteau_fourrure: { n: 'Manteau de fourrure', p: 100, i: '🧥', buy: 240, keep: true, equip: 'corps', atk: 2 },
-  massue_troll: { n: 'Massue du troll', p: 300, i: '🏏', buy: 650, keep: true, equip: 'accessoire', atk: 6 },
+  massue_troll: { n: 'Massue du troll', p: 300, i: '🏏', buy: 650, keep: true, equip: 'arme', atk: 6 },   // 14/12 : c'est une arme
   potion_force: { n: 'Potion de force', p: 60, i: '💪', buy: 120, eat: { e: 5 }, force: { atk: 8, ms: 5 * 60 * 1000 } }
 };
 
@@ -179,3 +179,24 @@ for (const it of Object.values(ITEMS)) if (it.eat && !it.keep) {
 
 // 27/11 (soir) : les meubles (src/systems/furniture.js) sont des objets du sac (keep : ne se mangent pas, se posent)
 for (const [id, f] of Object.entries(FURN)) ITEMS[id] ||= { n: f.n, i: f.i, p: Math.round(Object.values(f.in).reduce((a, n) => a + n, 0) * 1.5), keep: true, furni: true };
+
+// 14/12 (demande de l'utilisateur) : équipement du héros (arme, casque, armure, brassières, jambières) pour la Caverne sombre et les mines,
+// composants de la potion de Merlin, potion de magie. Valeurs 💡 ; dessins des icônes par le code (émoji) en attendant Gemini.
+Object.assign(ITEMS, {
+  dague_cuivre: { n: 'Dague de cuivre', p: 60, i: '🗡️', keep: true, equip: 'arme', atk: 4, f: 1 },
+  epee_acier: { n: 'Épée d’acier', p: 400, i: '⚔️', keep: true, equip: 'arme', atk: 12, f: 1 },
+  epee_dragon: { n: 'Lame du dragon', p: 2000, i: '🗡️', keep: true, equip: 'arme', atk: 25, f: 1 },
+  casque_cuir: { n: 'Casque de cuir', p: 50, i: '🪖', keep: true, equip: 'tete', def: 1 },
+  casque_fer: { n: 'Casque de fer', p: 250, i: '🪖', keep: true, equip: 'tete', def: 3 },
+  armure_cuir: { n: 'Armure de cuir', p: 120, i: '🦺', keep: true, equip: 'corps', def: 2, f: 1 },
+  armure_fer: { n: 'Armure de fer', p: 500, i: '🛡️', keep: true, equip: 'corps', def: 5, f: 1 },
+  armure_ecailles: { n: 'Armure d’écailles de dragon', p: 2500, i: '🐉', keep: true, equip: 'corps', def: 10, f: 1 },
+  brassieres_cuir: { n: 'Brassières de cuir', p: 40, i: '🧤', keep: true, equip: 'bras', def: 1, f: 1 },
+  brassieres_fer: { n: 'Brassières de fer', p: 200, i: '🧤', keep: true, equip: 'bras', def: 2, f: 1 },
+  jambieres_cuir: { n: 'Jambières de cuir', p: 50, i: '🦵', keep: true, equip: 'jambes', def: 1, f: 1 },
+  jambieres_fer: { n: 'Jambières de fer', p: 220, i: '🦵', keep: true, equip: 'jambes', def: 3, f: 1 },
+  gelee_royale: { n: 'Gelée royale', p: 0, i: '🟢', keep: true, f: 1 },
+  coeur_golem: { n: 'Cœur de golem', p: 0, i: '💎', keep: true },
+  soie_reine: { n: 'Soie de la Reine araignée', p: 0, i: '🕸️', keep: true, f: 1 },
+  ecaille_dragon: { n: 'Écaille de dragon', p: 300, i: '🐉', f: 1 },
+});

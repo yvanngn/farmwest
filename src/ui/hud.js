@@ -39,6 +39,7 @@ export function createHud(g, controls) {
       $('#hTime').textContent = `${weekdayName(S)} ${S.day} · ${SEASONS[S.season]}, an ${S.year || 1} · ${fmtTime(S.minute)} · ${WEATHER_LABELS[S.weather].split(' ')[0]}${where}`;
       { const b = xpBar(S); $('#hLvl').textContent = 'Niv. ' + b.level; $('#hXp').style.width = Math.round(b.p * 100) + '%'; $('#hXpRow').title = b.need ? `Expérience : ${b.cur} / ${b.need} vers le niveau ${b.level + 1}` : 'Niveau maximum';
         $('#vLvl').textContent = b.level; $('#vXp').style.width = Math.round(b.p * 100) + '%'; $('#vXpRow').title = $('#hXpRow').title; }   // lot 8 : barre d'XP fine + niveau
+      { const m = S.magie && S.magie.on; $('#hManaRow').hidden = !m; if (m) gauge('hMana', S.magie.mana / (S.magie.max || 100)); }   // 14/12 : la magie
       gauge('hEn', S.energy / S.maxE); gauge('vEn', S.energy / S.maxE); gauge('vHp', Math.max(0, S.hp) / S.maxHp);   // 20/11 : en haut à droite
       { // autres affichages de l'énergie (au choix dans les réglages) : arc autour du bouton, barre verticale, au-dessus du héros
         const r = S.energy / S.maxE, lvl = gaugeLevel(r), mode = nrjMode();

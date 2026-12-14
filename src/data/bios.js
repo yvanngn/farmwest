@@ -25,6 +25,7 @@ export const BIOS = {
   redrhum: ['', '', '', '', '', '', '', '', '', ''],   // 04/12 : Red Rhum (année 2), à écrire
   lilly: ['', '', '', '', '', '', '', '', '', ''],   // Mme Lilly Mytooth (06/12)
   lony: ['', '', '', '', '', '', '', '', '', ''],   // Lony (06/12)
+  merlin: ['', '', '', '', '', '', '', '', '', ''],   // Merlin (14/12)
   mary: ['', '', '', '', '', '', '', '', '', ''],   // Mary
 };
 // Morceaux de bio débloqués (non vides) pour un nombre de cœurs donné.

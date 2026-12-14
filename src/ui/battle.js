@@ -1,3 +1,5 @@
+import { SORTS, MAGIE_TEXTES } from '../data/magie.js';
+import { aMagie, manaDe } from '../systems/magie.js';
 // Lot 30a : écran de combat au tour par tour (fond de la zone, héros à gauche, monstres à droite, menu en bas).
 import { heroAct, closeBattle, techReady, TECHS, foodIds, joinable, joinBattle } from '../systems/battle.js';
 import { ITEMS } from '../data/items.js';
@@ -31,10 +33,11 @@ export function createBattleUI(g, audio) {
     const alive = B.foes.filter(f => f.hp > 0);
     if (pend) { M.innerHTML = '<p class="info">Quel ennemi ?</p>' + alive.map((f, i) => `<button data-k="target" data-v="${i}">${f.n} (${f.hp})</button>`).join('') + '<button data-k="back">◀</button>'; return; }
     if (sub === 'tech') { M.innerHTML = Object.entries(TECHS).map(([id, T]) => `<button data-k="tech" data-v="${id}" ${g.S.energy < T.e || !techReady(B, id) ? 'disabled' : ''} title="${T.txt}">${T.i} ${T.n} <small>${techReady(B, id) ? T.e + ' ⚡' : '⏳ ' + B.hero.cd[id] + ' tour' + (B.hero.cd[id] > 1 ? 's' : '')}</small></button>`).join('') + '<button data-k="back">◀</button>'; return; }
+    if (sub === 'sort') { M.innerHTML = Object.entries(SORTS).map(([id, P]) => `<button data-k="sort" data-v="${id}" ${manaDe(g.S) < P.cout ? 'disabled' : ''}>${P.i} ${P.n} <small>${P.cout} 💧</small></button>`).join('') + '<button data-k="back">◀</button>'; return; }   // 14/12 : magie
     if (sub === 'item') { const ids = foodIds(g.S); M.innerHTML = (ids.length ? ids.map(id => `<button data-k="item" data-v="${id}">${iconHTML(id)} ${ITEMS[id].n} ×${g.S.inv[id]}</button>`).join('') : '<p class="info">Rien à manger dans le sac.</p>') + '<button data-k="back">◀</button>'; return; }
-    M.innerHTML = '<button data-k="attack">⚔️ Attaquer</button><button data-k="sub" data-v="tech">💥 Techniques</button>' + (B.duel ? '' : '<button data-k="sub" data-v="item">🍞 Objets</button>') + '<button data-k="defend">🛡️ Se défendre</button><button data-k="flee">💨 Fuir</button>';
+    M.innerHTML = '<button data-k="attack">⚔️ Attaquer</button><button data-k="sub" data-v="tech">💥 Techniques</button>' + (aMagie(g.S) && !B.duel ? `<button data-k="sub" data-v="sort">${MAGIE_TEXTES.magieBouton} <small>${manaDe(g.S)} 💧</small></button>` : '') + (B.duel ? '' : '<button data-k="sub" data-v="item">🍞 Objets</button>') + '<button data-k="defend">🛡️ Se défendre</button><button data-k="flee">💨 Fuir</button>';
   }
-  const act = a => { const B = g.battle, n = B.foes.filter(f => f.hp > 0).length; if ((a.act === 'attack' || (a.act === 'tech' && !TECHS[a.tech].all)) && n > 1 && a.target == null) { pend = a; menu(); return; } pend = null; sub = null; heroAct(g, a); audio && audio.play && audio.play('ui'); menu(); };
+  const act = a => { const B = g.battle, n = B.foes.filter(f => f.hp > 0).length; if ((a.act === 'attack' || (a.act === 'tech' && !TECHS[a.tech].all) || (a.act === 'sort' && !SORTS[a.sort].all && SORTS[a.sort].mult)) && n > 1 && a.target == null) { pend = a; menu(); return; } pend = null; sub = null; heroAct(g, a); audio && audio.play && audio.play('ui'); menu(); };
   $('#btMenu').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset.k, v = b.dataset.v;
     if (k === 'close') { closeBattle(g); ov.classList.remove('on'); cancelAnimationFrame(raf); sub = pend = null; return; }
@@ -44,6 +47,7 @@ export function createBattleUI(g, audio) {
     if (k === 'attack' || k === 'defend' || k === 'flee') return act({ act: k });
     if (k === 'tech') return act({ act: 'tech', tech: v });
     if (k === 'item') return act({ act: 'item', item: v });
+    if (k === 'sort') return act({ act: 'sort', sort: v });
   });
   // 26/11 (demande de l'utilisateur) : animations de coups. Le héros s'élance, un éclair de coup sur la cible, les dégâts
   // s'envolent ; quand l'ennemi frappe, le héros recule en rouge et l'écran tremble.

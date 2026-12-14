@@ -1,3 +1,5 @@
+import { equipDef } from '../systems/equip.js';
+import { heroAtk } from '../systems/battle.js';
 import { playerRows } from '../systems/players.js';
 import { MANUEL } from '../data/manuel.gen.js';
 import { aideVisible } from '../data/aide-deblocage.js';   // 04/12 (U5) : onglet ❓ Aide
@@ -248,9 +250,10 @@ export function createMenu(g, opts) {
     },
     equip(S) {   // 19/11 : équipement
       const slots = Object.entries(SLOTS).map(([k, n]) => { const id = equipped(S, k), it = id && ALL_ITEMS[id];
-        return card(`<div class="t">${n}</div>${it ? `<div>${iconHTML(id)} <b>${it.n}</b>${it.speed ? ` <small>· vitesse × ${it.speed}</small>` : ''}</div><button data-unequip="${k}">Retirer</button>` : '<small>Rien</small>'}`); }).join('');
-      const bag = equippable(S).map(id => card(`<div class="t">${iconHTML(id)} <b>${ALL_ITEMS[id].n}</b></div><small>${SLOTS[ALL_ITEMS[id].equip]}</small><button data-equip="${id}">Équiper</button>`)).join('');
-      return `<p class="info">Ce que tu portes. Les objets équipés quittent le sac.</p><div class="grid">${slots}</div><h3>Dans le sac</h3>${bag ? `<div class="grid">${bag}</div>` : '<p class="info">Aucun objet à équiper.</p>'}`;
+        return card(`<div class="t">${n}</div>${it ? `<div>${iconHTML(id)} <b>${it.n}</b>${it.speed ? ` <small>· vitesse × ${it.speed}</small>` : ''}${it.atk ? ` <small>· ⚔️ +${it.atk}</small>` : ''}${it.def ? ` <small>· 🛡️ +${it.def}</small>` : ''}</div><button data-unequip="${k}">Retirer</button>` : '<small>Rien</small>'}`); }).join('');
+      const bag = equippable(S).map(id => card(`<div class="t">${iconHTML(id)} <b>${ALL_ITEMS[id].n}</b></div><small>${SLOTS[ALL_ITEMS[id].equip]}${ALL_ITEMS[id].atk ? ` · ⚔️ +${ALL_ITEMS[id].atk}` : ''}${ALL_ITEMS[id].def ? ` · 🛡️ +${ALL_ITEMS[id].def}` : ''}</small><button data-equip="${id}">Équiper</button>`)).join('');
+      const tot = `<p class="info">⚔️ Attaque ${heroAtk(S)} · 🛡️ Défense ${equipDef(S)}${S.magie && S.magie.on ? ` · 💧 Mana ${S.magie.mana}/${S.magie.max}` : ''}</p>`;   // 14/12 : le total
+      return `<p class="info">Ce que tu portes. Les objets équipés quittent le sac.</p>${tot}<div class="grid">${slots}</div><h3>Dans le sac</h3>${bag ? `<div class="grid">${bag}</div>` : '<p class="info">Aucun objet à équiper.</p>'}`;
     },
     journal(S) {   // 19/11 : les 200 dernières activités, les plus récentes en haut
       const L = journal(S).log;

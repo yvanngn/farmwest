@@ -26,6 +26,7 @@ const THEME = {
   rouky: { floor: '#9a7a58', seam: '#7a5a3a', wall: '#a8bcc8', wallD: '#8ca2b0', trim: '#5a7aa8', beam: '#3a2a20' },   // lot 12 : cabane du pêcheur
   remy: { floor: '#a87a50', seam: '#8a5e38', wall: '#dce8f0', wallD: '#c4d4e0', trim: '#a8432f', beam: '#3a2a20' },
   resto: { floor: '#b8946a', seam: '#9a7650', wall: '#f0dcc0', wallD: '#e0c8a8', trim: '#a8432f', beam: '#3a2a20' },
+  tour_merlin: { floor: '#4a4060', seam: '#3a3050', wall: '#5a4a8a', wallD: '#3e3266', trim: '#e0c040', beam: '#2a2040' },   // 14/12 : la tour de Merlin
   manu_cache: { floor: '#5a3a22', seam: '#4a2e1a', wall: '#6a4a3a', wallD: '#4e3428', trim: '#e8c26a', beam: '#2a1a10' },   // 25/11
   maison_etage: { floor: '#c49a6a', seam: '#a07850', wall: '#d8c49a', wallD: '#bca878', trim: '#6b4226', beam: '#4a2c18' },   // 27/11 (lot 8)
   maison_cave: { floor: '#6a6058', seam: '#544a42', wall: '#7a7068', wallD: '#5e554e', trim: '#4a3a2a', beam: '#2a2420' },

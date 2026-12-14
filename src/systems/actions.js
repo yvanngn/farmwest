@@ -1,3 +1,7 @@
+import { porteMines } from './magie.js';
+import { enterMines } from './wild.js';
+import { MAGIE_TEXTES, MINE_ROOMS } from '../data/magie.js';
+import { PORTE_MINES } from '../world/scenes.js';
 import { BAT_FERMES } from '../data/batiments.js';
 import { fantomeAct } from './fantome.js';
 import { ecoleAct } from './ecole.js';   // 04/12
@@ -223,8 +227,9 @@ function act0(g, tx, ty) {
   if (d && (d.to === 'foret' || (d.to === 'clairiere' && sc !== 'foret')) && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
   if (d && d.to !== 'foret' && d.to !== 'clairiere' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
   if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.grilleCaverneEst); return 'locked'; }
-  if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', fill(MSG.actions.profondeur, { type: TYPE_NAMES[S.wild.type] })); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
-  if (d && d.to === 'wild:next' || d && d.to === 'wild:prev') { if (caveDoor(g, d.to.slice(5)) === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)
+  if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0, 'W', false); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', fill(MSG.actions.profondeur, { type: TYPE_NAMES[S.wild.type] })); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
+  if (d && d.to === 'mines') { if (!porteMines(g)) return 'locked'; enterMines(g); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', fill(MAGIE_TEXTES.mines, { n: 1, total: MINE_ROOMS })); return 'door'; }   // 14/12 : les mines (magie)
+  if (d && d.to === 'wild:next' || d && d.to === 'wild:prev') { const r = caveDoor(g, d.to.slice(5)); if (r === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } if (r === 'montagne') { enterScene(g, 'montagne', { x: PORTE_MINES.x + 1, y: PORTE_MINES.y + 1.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)
   if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.desPlanchesBarrent); return 'locked'; }   // lot 13
   if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.cheminPlageEst); return 'locked'; }
   if (d && sc === 'town' && !ADMIN.on) {   // 01/12 (demande de l'utilisateur) : boutique fermée ou propriétaire absent → on n'entre pas, et on dit pourquoi (horaires)

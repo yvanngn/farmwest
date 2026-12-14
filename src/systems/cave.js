@@ -1,3 +1,4 @@
+import { MINE_ROOMS } from '../data/magie.js';
 // 27/11 (lot 10 du patch 0.3.0, [9]) : la caverne sombre refaite. Chaque salle est environ 20 fois plus grande qu'avant
 // (44 × 36 cases au lieu de 10 × 8) ; on s'y promène, la caméra suit le héros, on voit les monstres. Chaque nouvelle salle
 // est tirée au hasard (g.rnd()) avec un type (probabilités choisies par l'utilisateur, 💡). Sortie ouest : la salle d'avant
@@ -53,9 +54,10 @@ export function caveLayout(seed, type) {
 export const ENTRY = { x: 1.8, y: CMID + .1 }, EXIT = { x: CW - 1.8, y: CMID + .1 };
 
 // Nouvelle salle (profondeur n) : type, plan, cailloux, arbres, coffre, gros arbre ou rocher.
-export function newRoom(g, n, from = 'W') {
-  const S = g.S, seed = 1 + (g.rnd() * 2147483647 | 0), type = rollType(() => g.rnd());
-  S.wild = { n, seed, type, rocks: {}, trees: {}, chest: null, big: null, mobs: true };
+export function newRoom(g, n, from = 'W', mine = !!(g.S.wild && g.S.wild.mine)) {
+  // 14/12 : les mines de la montagne réutilisent les salles de la caverne : couloirs de monstres, le dragon dans le dernier
+  const S = g.S, seed = 1 + (g.rnd() * 2147483647 | 0), type = mine ? (n >= MINE_ROOMS - 1 ? 'boss' : n % 2 ? 'labyrinthe_monstres' : 'monstres') : rollType(() => g.rnd());
+  S.wild = { n, seed, type, rocks: {}, trees: {}, chest: null, big: null, mobs: true, ...(mine ? { mine: true } : {}) };
   applyCave(S);
   const L = LAYOUTS.wild, free = (x, y) => L[y] && L[y][x] === '.' && Math.abs(x - 1) > 4 && Math.abs(x - (CW - 2)) > 4 && !(S.wild.rocks[key(x, y)] || S.wild.trees[key(x, y)]) && !(Math.abs(y - CMID) < 1 && (x < 6 || x > CW - 7));
   const put = (count, f) => { for (let t = 0, k = 0; k < count && t < 4000; t++) { const x = 2 + (g.rnd() * (CW - 4) | 0), y = 2 + (g.rnd() * (CH - 4) | 0); if (free(x, y)) { f(x, y); k++; } } };
@@ -80,16 +82,18 @@ export const chestAt = (S, x, y) => { const c = S.wild && S.wild.chest; return !
 export const caveTree = (S, x, y) => (S.wild && S.wild.trees && S.wild.trees[key(x, y)]) || null;
 // Monstres de la salle (tirés à l'entrée) : plus nombreux et plus forts en profondeur ; le boss au centre.
 export const BOSS = 'roi_slime';
+// 14/12 : trois boss selon la profondeur (chacun garde un composant pour Merlin) ; le dragon au fond des mines
+export const bossDe = w => w.mine ? 'dragon' : w.n >= 12 ? 'reine_araignee' : w.n >= 6 ? 'golem' : BOSS;
 export function caveMobs(g) {
   const S = g.S, w = S.wild, L = LAYOUTS.wild, out = [];
   if (!w || !w.mobs) return out;
-  const pool = w.n < 2 ? ['slime_v', 'slime_v', 'slime_b'] : w.n < 5 ? ['slime_v', 'slime_b', 'pig'] : ['slime_b', 'pig', 'pig', 'marmotte'];
+  const pool = w.mine ? ['chauve_souris', 'squelette', 'squelette', 'golem_mine'] : w.n < 2 ? ['slime_v', 'slime_v', 'slime_b'] : w.n < 5 ? ['slime_v', 'slime_b', 'pig'] : ['slime_b', 'pig', 'pig', 'marmotte'];
   const n = has(w.type, 'monstres') ? MOB_N[0] + (g.rnd() * (MOB_N[1] - MOB_N[0] + 1) | 0) + Math.min(4, w.n >> 1) : 0;
   for (let k = 0, t = 0; k < n && t < 3000; t++) {
     const x = 3 + g.rnd() * (CW - 6), y = 3 + g.rnd() * (CH - 6);
     if (L[y | 0][x | 0] !== '.' || Math.hypot(x - S.x, y - S.y) < 8 || (w.rocks[key(x | 0, y | 0)] || w.trees[key(x | 0, y | 0)])) continue;
     const type = pool[g.rnd() * pool.length | 0]; out.push({ type, x, y, hp: MOBS[type].hp, cd: 1, hit: 0, t: g.rnd() * 3, vx: 0, vy: 0 }); k++;
   }
-  if (has(w.type, 'boss')) out.push({ type: BOSS, x: CW / 2, y: CMID + .5, hp: MOBS[BOSS].hp, cd: 1, hit: 0, t: 0, vx: 0, vy: 0, home: { x: CW / 2, y: CMID + .5 } });
+  const B = bossDe(w); if (has(w.type, 'boss') && !(B === 'dragon' && S.quests && S.quests.magie && S.quests.magie.dragon)) out.push({ type: B, x: CW / 2, y: CMID + .5, hp: MOBS[B].hp, cd: 1, hit: 0, t: 0, vx: 0, vy: 0, home: { x: CW / 2, y: CMID + .5 } });
   return out;
 }

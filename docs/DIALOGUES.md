@@ -408,503 +408,517 @@
 333. *(conversation)* Mister Bunny n'aime pas trop le bruit. 🆕
 334. *(conversation)* Je suis arrivé ici, c'est tout. 🆕
 
+## Merlin
+
+335. *(conversation)* Les étoiles m’ont annoncé ta venue. Ou alors c’était la soupe d’hier. 🆕
+336. *(conversation)* La magie, c’est de la patience et un peu de folie. 🆕
+337. *(presentation)* Ah ! Un visiteur ! Merlin, magicien de son état. Ne touche à rien, la moitié de ces fioles explose. 🆕
+
 ## Le héros (fête d’accueil)
 
-335. *(invite)* 18 h… Le Maire m'a fait dire qu'il m'attendait ce soir à son ranch. La carte devrait me montrer où c'est.
-336. *(invite)* Je ferais bien d'aller me présenter. Ce serait mal vu de ne pas y aller.
-337. *(refuse)* Non, il faut d'abord que j'aille au ranch.
-338. *(refuse)* Le Maire m'attend au ranch. Je verrai ça plus tard.
-339. *(refuse)* Pas maintenant : je dois aller au ranch.
-340. *(sleep)* Dormir maintenant ? Je dois d'abord aller me présenter au ranch absolument.
+338. *(invite)* 18 h… Le Maire m'a fait dire qu'il m'attendait ce soir à son ranch. La carte devrait me montrer où c'est.
+339. *(invite)* Je ferais bien d'aller me présenter. Ce serait mal vu de ne pas y aller.
+340. *(refuse)* Non, il faut d'abord que j'aille au ranch.
+341. *(refuse)* Le Maire m'attend au ranch. Je verrai ça plus tard.
+342. *(refuse)* Pas maintenant : je dois aller au ranch.
+343. *(sleep)* Dormir maintenant ? Je dois d'abord aller me présenter au ranch absolument.
 
 ## Manu (fête d’accueil)
 
-341. *(fetch)* Ah, te voilà enfin ! Il est minuit passé, tout le monde t'attend !
-342. *(fetch)* Allez, suis-moi au ranch. On ne fait pas attendre une fête donnée en ton honneur !
-343. *(welcome)* Te voilà, {nom} ! Bienvenue parmi nous !
-344. *(welcome)* J'ai invité tout Farmwest pour t'accueillir : il y a à manger sur les tables, de la musique… Fais comme chez toi !
-345. *(welcome)* Va donc saluer les habitants, ils sont tous là. Et ne te gêne pas pour emporter un petit quelque chose du buffet.
-346. *(welcome)* Ce soir, on ne regarde pas l'heure : la fête dure tant que tu restes au ranch.
+344. *(fetch)* Ah, te voilà enfin ! Il est minuit passé, tout le monde t'attend !
+345. *(fetch)* Allez, suis-moi au ranch. On ne fait pas attendre une fête donnée en ton honneur !
+346. *(welcome)* Te voilà, {nom} ! Bienvenue parmi nous !
+347. *(welcome)* J'ai invité tout Farmwest pour t'accueillir : il y a à manger sur les tables, de la musique… Fais comme chez toi !
+348. *(welcome)* Va donc saluer les habitants, ils sont tous là. Et ne te gêne pas pour emporter un petit quelque chose du buffet.
+349. *(welcome)* Ce soir, on ne regarde pas l'heure : la fête dure tant que tu restes au ranch.
 
 ## Habitants (chifoumi à la fête)
 
-347. *(ask)* Une partie de chifoumi ? Si tu gagnes, je t'offre un petit quelque chose.
-348. *(egal)* Égalité ! On recommence ?
-349. *(perdu)* Perdu ! Tu peux retenter ta chance quand tu veux.
-350. *(gagne)* Bien joué ! Tiens, c'est pour toi : {cadeau}.
+350. *(ask)* Une partie de chifoumi ? Si tu gagnes, je t'offre un petit quelque chose.
+351. *(egal)* Égalité ! On recommence ?
+352. *(perdu)* Perdu ! Tu peux retenter ta chance quand tu veux.
+353. *(gagne)* Bien joué ! Tiens, c'est pour toi : {cadeau}.
 
 ## Manuel
 
-351. *(avant la fête)* Ah, {notre nouvel habitant|notre nouvelle habitante} ! Ce soir, à mon ranch dans le sud, une petite fête t'attend à partir de 18 heures. Ne sois pas en retard !
+354. *(avant la fête)* Ah, {notre nouvel habitant|notre nouvelle habitante} ! Ce soir, à mon ranch dans le sud, une petite fête t'attend à partir de 18 heures. Ne sois pas en retard !
 
 ## Luna
 
-352. *(avant la fête)* Tu viens ce soir, chez le Maire ? Il paraît qu'il y aura de la musique. Ça va nous changer !
+355. *(avant la fête)* Tu viens ce soir, chez le Maire ? Il paraît qu'il y aura de la musique. Ça va nous changer !
 
 ## Hailey
 
-353. *(avant la fête)* Ce soir, tout le monde va au ranch du Maire, pour toi. Moi, j'essaierai de m'échapper de la clinique.
+356. *(avant la fête)* Ce soir, tout le monde va au ranch du Maire, pour toi. Moi, j'essaierai de m'échapper de la clinique.
 
 ## Jade
 
-354. *(avant la fête)* Ce soir, c'est la fête ! Le Maire a dit qu'il y aurait des gâteaux. Tu viens, hein ?
+357. *(avant la fête)* Ce soir, c'est la fête ! Le Maire a dit qu'il y aurait des gâteaux. Tu viens, hein ?
 
 ## Suzie
 
-355. *(avant la fête)* J'ai préparé des confitures pour la fête de ce soir. Le Maire fait les choses en grand pour toi !
+358. *(avant la fête)* J'ai préparé des confitures pour la fête de ce soir. Le Maire fait les choses en grand pour toi !
 
 ## Igor
 
-356. *(avant la fête)* Une fête ce soir, chez Manu. Moi, j'y vais pour le buffet.
+359. *(avant la fête)* Une fête ce soir, chez Manu. Moi, j'y vais pour le buffet.
 
 ## Ed
 
-357. *(avant la fête)* Ce soir, je ferme le saloon un peu plus tôt : on est tous invités au ranch du Maire, pour toi.
+360. *(avant la fête)* Ce soir, je ferme le saloon un peu plus tôt : on est tous invités au ranch du Maire, pour toi.
 
 ## Myst
 
-358. *(avant la fête)* N'oublie pas : ce soir, au ranch du Maire. Il aime qu'on vienne quand il invite.
+361. *(avant la fête)* N'oublie pas : ce soir, au ranch du Maire. Il aime qu'on vienne quand il invite.
 
 ## Franck
 
-359. *(avant la fête)* Tu viens à la fête du Maire, ce soir ? Moi, je n’y reste pas trop : j’ai ma tournée après.
+362. *(avant la fête)* Tu viens à la fête du Maire, ce soir ? Moi, je n’y reste pas trop : j’ai ma tournée après.
 
 ## Manuel
 
-360. *(à la fête)* Profite, profite ! Ce soir, tout est offert par la mairie.
+363. *(à la fête)* Profite, profite ! Ce soir, tout est offert par la mairie.
 
 ## Luna
 
-361. *(à la fête)* Salut ! Je retape une petite maison pas loin, et un jour j'aurai ma ferme à moi aussi. J'espère qu'on se croisera souvent !
+364. *(à la fête)* Salut ! Je retape une petite maison pas loin, et un jour j'aurai ma ferme à moi aussi. J'espère qu'on se croisera souvent !
 
 ## Hailey
 
-362. *(à la fête)* Bonsoir ! Si tu tombes de fatigue au milieu de la nuit, c'est chez moi qu'on t'amènera… alors couche-toi tôt !
+365. *(à la fête)* Bonsoir ! Si tu tombes de fatigue au milieu de la nuit, c'est chez moi qu'on t'amènera… alors couche-toi tôt !
 
 ## Jade
 
-363. *(à la fête)* Tu es la personne nouvelle ? Moi, c'est Jade ! Mon papa, c'est Ed, et ma maman, c'est Suzie. Tu sais jouer au chifoumi ?
+366. *(à la fête)* Tu es la personne nouvelle ? Moi, c'est Jade ! Mon papa, c'est Ed, et ma maman, c'est Suzie. Tu sais jouer au chifoumi ?
 
 ## Suzie
 
-364. *(à la fête)* Contente de te revoir ! Goûte ma confiture de mûres, sur la table : c'est la même que celle de l'étal.
+367. *(à la fête)* Contente de te revoir ! Goûte ma confiture de mûres, sur la table : c'est la même que celle de l'étal.
 
 ## Remy Gusto
 
-365. *(à la fête)* Le ragoût, c'est moi. Passe me voir à l'occasion au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.
+368. *(à la fête)* Le ragoût, c'est moi. Passe me voir à l'occasion au restaurant : je t'apprendrai à cuisiner, ça te redonnera des forces.
 
 ## Igor
 
-366. *(à la fête)* Si un jour tes outils te lâchent, passe à la forge.
+369. *(à la fête)* Si un jour tes outils te lâchent, passe à la forge.
 
 ## Harry Fordson
 
-367. *(à la fête)* Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.
+370. *(à la fête)* Je joue de la guitare pour l'occasion. Pour les meubles, c'est chez moi, au centre-ville.
 
 ## Jojo
 
-368. *(à la fête)* Jojo, le shérif. Bienvenue à Farmwest. Si quelqu'un t'embête, tu sais où me trouver : au bureau du centre-ville.
+371. *(à la fête)* Jojo, le shérif. Bienvenue à Farmwest. Si quelqu'un t'embête, tu sais où me trouver : au bureau du centre-ville.
 
 ## Rouky
 
-369. *(à la fête)* Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.
+372. *(à la fête)* Je pêche, d'habitude. Ce soir, je joue du banjo. Rox est resté garder la cabane.
 
 ## Ed
 
-370. *(à la fête)* Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.
+373. *(à la fête)* Ce soir, je tiens la caisse… celle qui fait boum-boum, pas celle de l'argent. Passe boire un coup au saloon, un de ces jours.
 
 ## Myst
 
-371. *(à la fête)* Tu t'en sors ? Je ne suis pas trop fêtes, mais je ne voulais pas manquer ton arrivée.
+374. *(à la fête)* Tu t'en sors ? Je ne suis pas trop fêtes, mais je ne voulais pas manquer ton arrivée.
 
 ## Franck
 
-372. *(à la fête)* Salut ! C’est moi, Franck, le coursier de nuit. Si tu vends à l’étal, c’est moi qui t’apporte les sous.
+375. *(à la fête)* Salut ! C’est moi, Franck, le coursier de nuit. Si tu vends à l’étal, c’est moi qui t’apporte les sous.
 
 ## Simplet
 
-373. *(à la fête)* La carrière, au nord de ta ferme, j'y passe mes journées. Il y a un mystère là-dedans, j'en suis sûr.
+376. *(à la fête)* La carrière, au nord de ta ferme, j'y passe mes journées. Il y a un mystère là-dedans, j'en suis sûr.
 
 ## Franck (black jack au saloon)
 
-374. *(salut)* … Ah. C'est toi. Tu t'assois ? Une petite partie, ça ne se refuse pas.
-375. *(pauvre)* Il faut 5 $ pour jouer. Reviens quand tu les auras.
-376. *(assez)* Cinq parties, ça suffit pour aujourd'hui. Reviens demain soir. 🆕
-377. *(mancheGagnee)* … Celle-là est pour moi.
-378. *(manchePerdue)* Hm. Bien joué.
-379. *(egalite)* Égalité. On rejoue la suivante.
-380. *(gagne)* Tu as gagné… Tiens, 10 $. Encore une ? … Non, je plaisante. Enfin, si tu veux.
-381. *(perdu)* J'ai gagné. … Désolé. C'est plus fort que moi, ce jeu.
-382. *(nul)* Match nul. Je te rends tes 5 $.
+377. *(salut)* … Ah. C'est toi. Tu t'assois ? Une petite partie, ça ne se refuse pas.
+378. *(pauvre)* Il faut 5 $ pour jouer. Reviens quand tu les auras.
+379. *(assez)* Cinq parties, ça suffit pour aujourd'hui. Reviens demain soir. 🆕
+380. *(mancheGagnee)* … Celle-là est pour moi.
+381. *(manchePerdue)* Hm. Bien joué.
+382. *(egalite)* Égalité. On rejoue la suivante.
+383. *(gagne)* Tu as gagné… Tiens, 10 $. Encore une ? … Non, je plaisante. Enfin, si tu veux.
+384. *(perdu)* J'ai gagné. … Désolé. C'est plus fort que moi, ce jeu.
+385. *(nul)* Match nul. Je te rends tes 5 $.
 
 ## La fontaine du rond-point
 
-383. *(prédiction (1 $))* Il existerait un zoo, quelque part au-delà du musée… 🆕
-384. *(prédiction (1 $))* Un jour, tu sauras fabriquer des armes. 🆕
-385. *(prédiction (1 $))* Il paraît qu’il y a une licorne boss… 🆕
-386. *(prédiction (1 $))* Un fantôme rôde… 🆕
-387. *(prédiction (1 $))* Au fond de la caverne, plus tu descends, plus les trésors brillent. 🆕
-388. *(prédiction (1 $))* Un troll passe parfois dans la grande forêt. Garde quelques pièces sur toi. 🆕
-389. *(prédiction (1 $))* Quelqu’un dans ce village cache un coffre en or. 🆕
-390. *(prédiction (1 $))* Les champignons les plus rares poussent quand les saisons changent. 🆕
-391. *(prédiction (1 $))* Un poisson légendaire n’attend que ta canne. 🆕
-392. *(prédiction (1 $))* Ta maison sera bientôt trop petite pour tous tes rêves. 🆕
+386. *(prédiction (1 $))* Il existerait un zoo, quelque part au-delà du musée… 🆕
+387. *(prédiction (1 $))* Un jour, tu sauras fabriquer des armes. 🆕
+388. *(prédiction (1 $))* Il paraît qu’il y a une licorne boss… 🆕
+389. *(prédiction (1 $))* Un fantôme rôde… 🆕
+390. *(prédiction (1 $))* Au fond de la caverne, plus tu descends, plus les trésors brillent. 🆕
+391. *(prédiction (1 $))* Un troll passe parfois dans la grande forêt. Garde quelques pièces sur toi. 🆕
+392. *(prédiction (1 $))* Quelqu’un dans ce village cache un coffre en or. 🆕
+393. *(prédiction (1 $))* Les champignons les plus rares poussent quand les saisons changent. 🆕
+394. *(prédiction (1 $))* Un poisson légendaire n’attend que ta canne. 🆕
+395. *(prédiction (1 $))* Ta maison sera bientôt trop petite pour tous tes rêves. 🆕
 
 ## Le troll des bois
 
-393. *(grande forêt)* Hrrm… Un{|e} petit{|e} humain{|e}. Le troll passe, le troll vend, le troll repart. 🆕
-394. *(grande forêt)* Cuir, défenses, fourrures, une bonne massue… et une potion qui rend fort. Regarde, mais ne traîne pas. 🆕
+396. *(grande forêt)* Hrrm… Un{|e} petit{|e} humain{|e}. Le troll passe, le troll vend, le troll repart. 🆕
+397. *(grande forêt)* Cuir, défenses, fourrures, une bonne massue… et une potion qui rend fort. Regarde, mais ne traîne pas. 🆕
 
 ## Bynou, le chat de la famille d’Ed
 
-395. *(caresse)* 🐈 Bynou ronronne et se frotte contre tes jambes.
-396. *(caresse)* 🐈 Bynou s’étire, puis te regarde d’un air important.
-397. *(caresse)* 🐈 Bynou miaule. Il a l’air d’attendre une caresse de plus.
+398. *(caresse)* 🐈 Bynou ronronne et se frotte contre tes jambes.
+399. *(caresse)* 🐈 Bynou s’étire, puis te regarde d’un air important.
+400. *(caresse)* 🐈 Bynou miaule. Il a l’air d’attendre une caresse de plus.
 
 ## Myst (quête du cabinet vétérinaire)
 
-398. *(il en parle (5 ♥))* … Je peux te dire un truc ? 🆕
-399. *(il en parle (5 ♥))* Les patrons ne veulent pas de moi. Je leur fais peur, je crois. 🆕
-400. *(il en parle (5 ♥))* Avec les bêtes, c'est différent. Elles ne me jugent pas. 🆕
-401. *(il en parle (5 ♥))* Il y a un terrain vide au centre-ville, près du restaurant. Si quelqu'un y bâtissait un cabinet… je pourrais soigner les animaux. 🆕
-402. *(le cabinet est bâti)* Tu… tu l'as construit ? Pour moi ? 🆕
-403. *(le cabinet est bâti)* Je ne sais pas quoi dire. Personne n'avait jamais fait ça. 🆕
-404. *(le cabinet est bâti)* Je vais m'occuper des animaux du village. Merci. 🆕
+401. *(il en parle (5 ♥))* … Je peux te dire un truc ? 🆕
+402. *(il en parle (5 ♥))* Les patrons ne veulent pas de moi. Je leur fais peur, je crois. 🆕
+403. *(il en parle (5 ♥))* Avec les bêtes, c'est différent. Elles ne me jugent pas. 🆕
+404. *(il en parle (5 ♥))* Il y a un terrain vide au centre-ville, près du restaurant. Si quelqu'un y bâtissait un cabinet… je pourrais soigner les animaux. 🆕
+405. *(le cabinet est bâti)* Tu… tu l'as construit ? Pour moi ? 🆕
+406. *(le cabinet est bâti)* Je ne sais pas quoi dire. Personne n'avait jamais fait ça. 🆕
+407. *(le cabinet est bâti)* Je vais m'occuper des animaux du village. Merci. 🆕
 
 ## Jade (course après Bynou)
 
-405. *(merci)* Tu l'as attrapé ! T'es trop fort(e) !
-406. *(merci)* Tiens, c'est du sucre. J'en ai plein !
+408. *(merci)* Tu l'as attrapé ! T'es trop fort(e) !
+409. *(merci)* Tiens, c'est du sucre. J'en ai plein !
 
 ## Conseil (à 18h)
 
-407. *(nuit)* 🌙 Il est 18h : la nuit tombe.
-408. *(nuit)* Dors sous ta tente pour récupérer ton énergie (touche la tente → Dormir).
-409. *(nuit)* Si tu ne dors pas, tu ne récupères rien le lendemain. Et si tu n'es pas couché(e) à 1h, ou si ton énergie tombe à 0, tu t'effondres : réveil à la clinique, avec des frais !
+410. *(nuit)* 🌙 Il est 18h : la nuit tombe.
+411. *(nuit)* Dors sous ta tente pour récupérer ton énergie (touche la tente → Dormir).
+412. *(nuit)* Si tu ne dors pas, tu ne récupères rien le lendemain. Et si tu n'es pas couché(e) à 1h, ou si ton énergie tombe à 0, tu t'effondres : réveil à la clinique, avec des frais !
 
 ## Le héros (quête Ghostbuster)
 
-410. *(nuit)* … Hou-hou… Hou-hou…
-411. *(nuit)* Un hululement, dans la nuit. Sûrement une chouette… j'espère.
-412. *(nuit)* … Hoooooou…
-413. *(nuit)* Ça, ce n'était pas une chouette.
-414. *(nuit)* … Hoooooou…
-415. *(nuit)* Encore ce bruit. Cette fois, je vais voir ce qui se passe sur la ferme.
-416. *(nuit)* On dirait… une vieille femme. Transparente. Elle pleure.
-417. *(nuit)* Elle a disparu dès que je me suis approché(e)…
-418. *(nuit)* Il me faudrait un moyen de lui parler. Mais lequel ?
+413. *(nuit)* … Hou-hou… Hou-hou…
+414. *(nuit)* Un hululement, dans la nuit. Sûrement une chouette… j'espère.
+415. *(nuit)* … Hoooooou…
+416. *(nuit)* Ça, ce n'était pas une chouette.
+417. *(nuit)* … Hoooooou…
+418. *(nuit)* Encore ce bruit. Cette fois, je vais voir ce qui se passe sur la ferme.
+419. *(nuit)* On dirait… une vieille femme. Transparente. Elle pleure.
+420. *(nuit)* Elle a disparu dès que je me suis approché(e)…
+421. *(nuit)* Il me faudrait un moyen de lui parler. Mais lequel ?
 
 ## Manu, le Maire (accueil à la gare et en diligence : gare)
 
-419. *(intro)* Bienvenue à Farmwest ! Tu dois être la personne de l'annonce. Moi, c'est Myst. 🆕
-420. *(intro)* La diligence nous attend. Monte, je t'accompagne jusqu'aux fermes.
+422. *(intro)* Bienvenue à Farmwest ! Tu dois être la personne de l'annonce. Moi, c'est Myst. 🆕
+423. *(intro)* La diligence nous attend. Monte, je t'accompagne jusqu'aux fermes.
 
 ## Manu, le Maire (accueil à la gare et en diligence : legende)
 
-421. *(intro)* Tu sais pourquoi les fermes du Nord sont vides ? On raconte qu'un fantôme rôde là-haut, la nuit.
-422. *(intro)* Depuis, personne n'a osé s'y installer. Moi, je n'y crois pas trop.
+424. *(intro)* Tu sais pourquoi les fermes du Nord sont vides ? On raconte qu'un fantôme rôde là-haut, la nuit.
+425. *(intro)* Depuis, personne n'a osé s'y installer. Moi, je n'y crois pas trop.
 
 ## Manu, le Maire (accueil à la gare et en diligence : ville)
 
-423. *(intro)* Voilà le centre-ville. Tu y trouveras de tout : le magasin général, la forge, le charpentier… et le saloon d'Ed, pour boire un coup après une longue journée.
+426. *(intro)* Voilà le centre-ville. Tu y trouveras de tout : le magasin général, la forge, le charpentier… et le saloon d'Ed, pour boire un coup après une longue journée.
 
 ## Manu, le Maire (accueil à la gare et en diligence : route)
 
-424. *(intro)* Farmwest est née avec le chemin de fer. Les premiers colons ont planté du blé à perte de vue, et la ville a poussé autour de la gare.
-425. *(intro)* Puis la mine de la carrière a fermé, les jeunes sont partis… Aujourd'hui, on compte sur les nouveaux venus comme toi pour faire revivre la vallée.
+427. *(intro)* Farmwest est née avec le chemin de fer. Les premiers colons ont planté du blé à perte de vue, et la ville a poussé autour de la gare.
+428. *(intro)* Puis la mine de la carrière a fermé, les jeunes sont partis… Aujourd'hui, on compte sur les nouveaux venus comme toi pour faire revivre la vallée.
 
 ## Manu, le Maire (accueil à la gare et en diligence : place)
 
-426. *(intro)* Ici, c'est la place du panneau. Le grand panneau donne la météo des prochains jours et les événements à venir.
-427. *(intro)* Et là, c'est l'étal de la place : mets-y tes récoltes, ton bois, tes minerais… Les habitants passent acheter. C'est comme ça que tu gagneras de l'argent.
+429. *(intro)* Ici, c'est la place du panneau. Le grand panneau donne la météo des prochains jours et les événements à venir.
+430. *(intro)* Et là, c'est l'étal de la place : mets-y tes récoltes, ton bois, tes minerais… Les habitants passent acheter. C'est comme ça que tu gagneras de l'argent.
 
 ## Manu, le Maire (accueil à la gare et en diligence : rond)
 
-428. *(intro)* Ta ferme est juste au-dessus. Il y en a 3 autres mais elles sont aussi abandonnées.
+431. *(intro)* Ta ferme est juste au-dessus. Il y en a 3 autres mais elles sont aussi abandonnées.
 
 ## Manu, le Maire (accueil à la gare et en diligence : choix)
 
-429. *(intro)* Il y a 4 fermes par ici, toutes abandonnées. Choisis la tienne : une fois prise, elle est à toi, personne d'autre ne pourra la prendre. 🆕
+432. *(intro)* Il y a 4 fermes par ici, toutes abandonnées. Choisis la tienne : une fois prise, elle est à toi, personne d'autre ne pourra la prendre. 🆕
 
 ## Manu, le Maire (accueil à la gare et en diligence : prise)
 
-430. *(intro)* Celle-là vient d'être prise par quelqu'un d'autre. Choisis-en une autre. 🆕
+433. *(intro)* Celle-là vient d'être prise par quelqu'un d'autre. Choisis-en une autre. 🆕
 
 ## Manu, le Maire (accueil à la gare et en diligence : fin)
 
-431. *(intro)* Le cocher va te déposer devant chez toi.
-432. *(intro)* Tu devrais utiliser ta tente pour les premiers jours. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.
-433. *(intro)* Ta liste des tâches ⭐ te dira quoi faire. Et le plan est dans 🗺️.
-434. *(intro)* Ah, et le Maire donne une petite fête pour toi ce soir, à son ranch. Tout le monde sera là. 🆕
-435. *(intro)* Si tu entends des bruits la nuit, ce n'est sûrement rien. Je te laisse. À plus tard.
-436. *(intro)* Le Maire n'était pas disponible pour t'accueillir : il t'a laissé un courrier dans la boîte aux lettres, en haut de la ferme. 🆕
+434. *(intro)* Le cocher va te déposer devant chez toi.
+435. *(intro)* Tu devrais utiliser ta tente pour les premiers jours. Ouvre ton sac 🎒, choisis la tente et appuie sur « Déployer », juste à côté de la cabane.
+436. *(intro)* Ta liste des tâches ⭐ te dira quoi faire. Et le plan est dans 🗺️.
+437. *(intro)* Ah, et le Maire donne une petite fête pour toi ce soir, à son ranch. Tout le monde sera là. 🆕
+438. *(intro)* Si tu entends des bruits la nuit, ce n'est sûrement rien. Je te laisse. À plus tard.
+439. *(intro)* Le Maire n'était pas disponible pour t'accueillir : il t'a laissé un courrier dans la boîte aux lettres, en haut de la ferme. 🆕
 
 ## Tous les habitants (demandes de fabrication, lot 9)
 
-437. *(demande)* Dis, tu saurais me préparer {objet} ? Je te le revaudrai.
-438. *(demande)* Toujours partant pour {objet} ? Rien ne presse, la semaine n'est pas finie.
-439. *(demande)* Oh, tu l'as ! Merci, ça me rend bien service.
-440. *(demande)* Merci encore pour ce que tu m'as apporté. Repasse la semaine prochaine, j'aurai sûrement autre chose à te demander.
-441. *(demande)* Pour l'instant, je n'ai besoin de rien !
+440. *(demande)* Dis, tu saurais me préparer {objet} ? Je te le revaudrai.
+441. *(demande)* Toujours partant pour {objet} ? Rien ne presse, la semaine n'est pas finie.
+442. *(demande)* Oh, tu l'as ! Merci, ça me rend bien service.
+443. *(demande)* Merci encore pour ce que tu m'as apporté. Repasse la semaine prochaine, j'aurai sûrement autre chose à te demander.
+444. *(demande)* Pour l'instant, je n'ai besoin de rien !
 
 ## Le héros (rêves de la nuit, lot 8)
 
-442. *(nuit)* Je rêve que la cabane est entièrement reconstruite… et que tout le monde m'applaudisse.
-443. *(nuit)* Une vieille femme pleure au bout du champ. Quand je m'approche, elle disparait.
-444. *(nuit)* Je marche dans la forêt. Les arbres se referment derrière moi… ca me fait peur.
-445. *(nuit)* J'entends un grondement sous la terre, très loin, du côté de la caverne. Comme si elle m'attendait.
-446. *(nuit)* Le grand arbre de la ferme me parle. Je ne comprends pas, mais sa voix me réconforte.
-447. *(nuit)* Je vois mes champs couverts d'épis dorés jusqu'à l'horizon. Je me sens riche.
-448. *(nuit)* Un train siffle dans la nuit. C'est celui qui m'a emmené(e). 🆕
-449. *(nuit)* Ma grange veut être plus grande
-450. *(nuit)* Des pas dans la poussière autour de la cabane. Au matin, je saurai peut-être à qui ils sont.
-451. *(nuit)* Rien. Une nuit noire et paisible, sans aucun rêve.
+445. *(nuit)* Je rêve que la cabane est entièrement reconstruite… et que tout le monde m'applaudisse.
+446. *(nuit)* Une vieille femme pleure au bout du champ. Quand je m'approche, elle disparait.
+447. *(nuit)* Je marche dans la forêt. Les arbres se referment derrière moi… ca me fait peur.
+448. *(nuit)* J'entends un grondement sous la terre, très loin, du côté de la caverne. Comme si elle m'attendait.
+449. *(nuit)* Le grand arbre de la ferme me parle. Je ne comprends pas, mais sa voix me réconforte.
+450. *(nuit)* Je vois mes champs couverts d'épis dorés jusqu'à l'horizon. Je me sens riche.
+451. *(nuit)* Un train siffle dans la nuit. C'est celui qui m'a emmené(e). 🆕
+452. *(nuit)* Ma grange veut être plus grande
+453. *(nuit)* Des pas dans la poussière autour de la cabane. Au matin, je saurai peut-être à qui ils sont.
+454. *(nuit)* Rien. Une nuit noire et paisible, sans aucun rêve.
 
 ## Le héros (arrivée en train)
 
-452. *(intro)* Après mon licenciement, j'ai voulu redonner un sens à ma vie.
-453. *(intro)* J'ai toujours rêvé de construire ma propre maison. Alors, quand j'ai vu l'annonce qui disait que cette cabane abandonnée était offerte à la personne qui voulait s'en occuper…
-454. *(intro)* Il paraît que peu de gens sont venus essayer, à cause de la fameuse rumeur comme quoi la ferme serait hantée !
+455. *(intro)* Après mon licenciement, j'ai voulu redonner un sens à ma vie.
+456. *(intro)* J'ai toujours rêvé de construire ma propre maison. Alors, quand j'ai vu l'annonce qui disait que cette cabane abandonnée était offerte à la personne qui voulait s'en occuper…
+457. *(intro)* Il paraît que peu de gens sont venus essayer, à cause de la fameuse rumeur comme quoi la ferme serait hantée !
 
 ## Quêtes (journal)
 
-455. *(secondaire « Red Rhum, le nouveau venu » : titre)* Red Rhum, le nouveau venu 🆕
-456. *(« Red Rhum, le nouveau venu » : étape)* Un jeune homme attend sur ta ferme : aller lui parler 🆕
-457. *(« Red Rhum, le nouveau venu » : étape)* Red Rhum s’est installé dans la zone résidentielle… et il t’en veut 🆕
-458. *(« Red Rhum, le nouveau venu » : étape)* Des rumeurs courent sur toi au village 🆕
-459. *(« Red Rhum, le nouveau venu » : étape)* Le train est saboté : il reste à quai 🆕
-460. *(« Red Rhum, le nouveau venu » : étape)* Red Rhum est désormais ton rival… méfie-toi de lui 🆕
-461. *(secondaire « L’enfant mystérieux » : titre)* L’enfant mystérieux 🆕
-462. *(« L’enfant mystérieux » : étape)* Parler au nouvel enfant de l’école, qui a un petit lapin 🆕
-463. *(« L’enfant mystérieux » : étape)* Demander aux habitants qui il est (3 habitants) 🆕
-464. *(« L’enfant mystérieux » : étape)* L’attendre à 16 h devant l’école et le suivre 🆕
-465. *(« L’enfant mystérieux » : étape)* Entrer dans le gros buisson de la clairière 🆕
-466. *(« L’enfant mystérieux » : étape)* Bâtir sa maison dans la zone résidentielle : 5 étapes de 100 bois et 100 pierres, au marteau 🆕
-467. *(secondaire « Le fantôme du cimetière » : titre)* Le fantôme du cimetière 🆕
-468. *(« Le fantôme du cimetière » : étape)* Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier) 🆕
-469. *(« Le fantôme du cimetière » : étape)* Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes 🆕
-470. *(« Le fantôme du cimetière » : étape)* Parler au fantôme avec le Ghostbuster 🆕
-471. *(« Le fantôme du cimetière » : étape)* Interroger les habitants : qui sait où repose son corps ? 🆕
-472. *(« Le fantôme du cimetière » : étape)* Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) 🆕
-473. *(« Le fantôme du cimetière » : étape)* Rapporter le squelette au fantôme 🆕
-474. *(« Le fantôme du cimetière » : étape)* Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
-475. *(principale « Reconstruire la cabane » : titre)* Reconstruire la cabane 🆕
-476. *(« Reconstruire la cabane » : étape)* Recevoir le marteau d’Igor 🆕
-477. *(« Reconstruire la cabane » : étape)* Retaper la cabane au marteau (bois et pierres) 🆕
-478. *(principale « Les premières cultures » : titre)* Les premières cultures 🆕
-479. *(« Les premières cultures » : étape)* Bêcher 6 carrés de terre (mode labour 🟫) 🆕
-480. *(« Les premières cultures » : étape)* Semer des graines 🆕
-481. *(« Les premières cultures » : étape)* Récolter quelque chose 🆕
-482. *(« Les premières cultures » : étape)* Vendre 3 objets à l’étal 🆕
-483. *(principale « Chez soi » : titre)* Chez soi 🆕
-484. *(« Chez soi » : étape)* Fabriquer un objet à l’établi 🆕
-485. *(« Chez soi » : étape)* Mettre un objet en vente à l’étal 🆕
-486. *(« Chez soi » : étape)* Atteindre le niveau 4 🆕
-487. *(principale « Premiers pas » : titre)* Premiers pas
-488. *(« Premiers pas » : étape)* Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane
-489. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) 🆕
-490. *(« Premiers pas » : étape)* Trouver la pioche
-491. *(« Premiers pas » : étape)* Trouver la hache
-492. *(« Premiers pas » : étape)* Aider Rémy le cuistot à réparer son four
-493. *(« Premiers pas » : étape)* Rafistoler la grange
-494. *(principale « Se présenter au Maire » : titre)* Se présenter au Maire
-495. *(« Se présenter au Maire » : étape)* Ce soir, aller au ranch du Maire
-496. *(« Se présenter au Maire » : étape)* Faire connaissance avec les habitants
-497. *(« Se présenter au Maire » : étape)* Quitter le ranch quand tu veux : le temps reprendra
-498. *(principale « Le premier champ » : titre)* Le premier champ
-499. *(« Le premier champ » : étape)* Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)
-500. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) 🆕
-501. *(« Le premier champ » : étape)* Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme
-502. *(« Le premier champ » : étape)* Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
-503. *(« Le premier champ » : étape)* Le lendemain, récolter tout le champ d’un coup à la faucille
-504. *(principale « Le premier étal » : titre)* Le premier étal
-505. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau 🆕
-506. *(« Le premier étal » : étape)* Mettre un objet en vente à l'étal
-507. *(« Le premier étal » : étape)* Attendre que quelqu’un l’achète
-508. *(principale « La cuisine du chef » : titre)* La cuisine du chef
-509. *(« La cuisine du chef » : étape)* Passer voir Remy au restaurant : il veut t’apprendre à cuisiner
-510. *(« La cuisine du chef » : étape)* Fabriquer le chaudron
-511. *(« La cuisine du chef » : étape)* Le poser sur la ferme
-512. *(« La cuisine du chef » : étape)* Y faire cuire des baies ou des mûres
-513. *(principale « Le centre de Golgolas » : titre)* Le centre de Golgolas
-514. *(« Le centre de Golgolas » : étape)* Lire la lettre de Golgolas (boîte aux lettres de la ferme)
-515. *(« Le centre de Golgolas » : étape)* Casser la météorite devant son centre, au sud de la gare
-516. *(« Le centre de Golgolas » : étape)* Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
-517. *(secondaire « Mon premier poisson » : titre)* Mon premier poisson 🆕
-518. *(« Mon premier poisson » : étape)* Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt 🆕
-519. *(secondaire « La collection de Rouky » : titre)* La collection de Rouky 🆕
-520. *(« La collection de Rouky » : étape)* Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens) 🆕
-521. *(secondaire « Le rocher du centre » : titre)* Le rocher du centre
-522. *(« Le rocher du centre » : étape)* Lire la lettre envoyée par Simplet, le mineur
-523. *(« Le rocher du centre » : étape)* Casser l'énorme rocher au centre de la carrière (un peu chaque jour, quand tu as le temps) 🆕
-524. *(« Le rocher du centre » : étape)* Descendre dans le dédale profond, sous le rocher 🆕
-525. *(secondaire « Les pages égarées » : titre)* Les pages égarées 🆕
-526. *(« Les pages égarées » : étape)* Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle) 🆕
-527. *(principale « La forge d’Igor » : titre)* La forge d’Igor 🆕
-528. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme) 🆕
-529. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville 🆕
-530. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) 🆕
-531. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge 🆕
-532. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres) 🆕
-533. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
-534. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
-535. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
-536. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
-537. *(principale « La canne de Rouky » : titre)* La canne de Rouky
-538. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
-539. *(« La canne de Rouky » : étape)* Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) 🆕
-540. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
-541. *(secondaire « Le poulailler » : titre)* Le poulailler 🆕
-542. *(« Le poulailler » : étape)* Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) 🆕
-543. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville 🆕
-544. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
-545. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
-546. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit 🆕
-547. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! 🆕
-548. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison 🆕
-549. *(secondaire « Un vrai lit » : titre)* Un vrai lit
-550. *(« Un vrai lit » : étape)* Recevoir le plan du lit (cadeau du niveau 2) 🆕
-551. *(« Un vrai lit » : étape)* Fabriquer le lit
-552. *(« Un vrai lit » : étape)* L'installer dans la cabane
-553. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
-554. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3) 🆕
-555. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
-556. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
-557. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
-558. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
-559. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
-560. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
-561. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
-562. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
-563. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
-564. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
-565. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
-566. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
-567. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
-568. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
-569. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
-570. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage 🆕
-571. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
-572. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant 🆕
-573. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four 🆕
-574. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
-575. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant 🆕
-576. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
-577. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron 🆕
-578. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron 🆕
-579. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
-580. *(« La semaine du Maire — jour 7 » : étape)* Retaper la cabane
-581. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
+458. *(secondaire « Red Rhum, le nouveau venu » : titre)* Red Rhum, le nouveau venu 🆕
+459. *(« Red Rhum, le nouveau venu » : étape)* Un jeune homme attend sur ta ferme : aller lui parler 🆕
+460. *(« Red Rhum, le nouveau venu » : étape)* Red Rhum s’est installé dans la zone résidentielle… et il t’en veut 🆕
+461. *(« Red Rhum, le nouveau venu » : étape)* Des rumeurs courent sur toi au village 🆕
+462. *(« Red Rhum, le nouveau venu » : étape)* Le train est saboté : il reste à quai 🆕
+463. *(« Red Rhum, le nouveau venu » : étape)* Red Rhum est désormais ton rival… méfie-toi de lui 🆕
+464. *(secondaire « L’enfant mystérieux » : titre)* L’enfant mystérieux 🆕
+465. *(« L’enfant mystérieux » : étape)* Parler au nouvel enfant de l’école, qui a un petit lapin 🆕
+466. *(« L’enfant mystérieux » : étape)* Demander aux habitants qui il est (3 habitants) 🆕
+467. *(« L’enfant mystérieux » : étape)* L’attendre à 16 h devant l’école et le suivre 🆕
+468. *(« L’enfant mystérieux » : étape)* Entrer dans le gros buisson de la clairière 🆕
+469. *(« L’enfant mystérieux » : étape)* Bâtir sa maison dans la zone résidentielle : 5 étapes de 100 bois et 100 pierres, au marteau 🆕
+470. *(secondaire « Le fantôme du cimetière » : titre)* Le fantôme du cimetière 🆕
+471. *(« Le fantôme du cimetière » : étape)* Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier) 🆕
+472. *(« Le fantôme du cimetière » : étape)* Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes 🆕
+473. *(« Le fantôme du cimetière » : étape)* Parler au fantôme avec le Ghostbuster 🆕
+474. *(« Le fantôme du cimetière » : étape)* Interroger les habitants : qui sait où repose son corps ? 🆕
+475. *(« Le fantôme du cimetière » : étape)* Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) 🆕
+476. *(« Le fantôme du cimetière » : étape)* Rapporter le squelette au fantôme 🆕
+477. *(« Le fantôme du cimetière » : étape)* Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
+478. *(principale « Reconstruire la cabane » : titre)* Reconstruire la cabane 🆕
+479. *(« Reconstruire la cabane » : étape)* Recevoir le marteau d’Igor 🆕
+480. *(« Reconstruire la cabane » : étape)* Retaper la cabane au marteau (bois et pierres) 🆕
+481. *(principale « Les premières cultures » : titre)* Les premières cultures 🆕
+482. *(« Les premières cultures » : étape)* Bêcher 6 carrés de terre (mode labour 🟫) 🆕
+483. *(« Les premières cultures » : étape)* Semer des graines 🆕
+484. *(« Les premières cultures » : étape)* Récolter quelque chose 🆕
+485. *(« Les premières cultures » : étape)* Vendre 3 objets à l’étal 🆕
+486. *(principale « Chez soi » : titre)* Chez soi 🆕
+487. *(« Chez soi » : étape)* Fabriquer un objet à l’établi 🆕
+488. *(« Chez soi » : étape)* Mettre un objet en vente à l’étal 🆕
+489. *(« Chez soi » : étape)* Atteindre le niveau 4 🆕
+490. *(principale « Premiers pas » : titre)* Premiers pas
+491. *(« Premiers pas » : étape)* Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane
+492. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) 🆕
+493. *(« Premiers pas » : étape)* Trouver la pioche
+494. *(« Premiers pas » : étape)* Trouver la hache
+495. *(« Premiers pas » : étape)* Aider Rémy le cuistot à réparer son four
+496. *(« Premiers pas » : étape)* Rafistoler la grange
+497. *(principale « Se présenter au Maire » : titre)* Se présenter au Maire
+498. *(« Se présenter au Maire » : étape)* Ce soir, aller au ranch du Maire
+499. *(« Se présenter au Maire » : étape)* Faire connaissance avec les habitants
+500. *(« Se présenter au Maire » : étape)* Quitter le ranch quand tu veux : le temps reprendra
+501. *(principale « Le premier champ » : titre)* Le premier champ
+502. *(« Le premier champ » : étape)* Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)
+503. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) 🆕
+504. *(« Le premier champ » : étape)* Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme
+505. *(« Le premier champ » : étape)* Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
+506. *(« Le premier champ » : étape)* Le lendemain, récolter tout le champ d’un coup à la faucille
+507. *(principale « Le premier étal » : titre)* Le premier étal
+508. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau 🆕
+509. *(« Le premier étal » : étape)* Mettre un objet en vente à l'étal
+510. *(« Le premier étal » : étape)* Attendre que quelqu’un l’achète
+511. *(principale « La cuisine du chef » : titre)* La cuisine du chef
+512. *(« La cuisine du chef » : étape)* Passer voir Remy au restaurant : il veut t’apprendre à cuisiner
+513. *(« La cuisine du chef » : étape)* Fabriquer le chaudron
+514. *(« La cuisine du chef » : étape)* Le poser sur la ferme
+515. *(« La cuisine du chef » : étape)* Y faire cuire des baies ou des mûres
+516. *(principale « Le centre de Golgolas » : titre)* Le centre de Golgolas
+517. *(« Le centre de Golgolas » : étape)* Lire la lettre de Golgolas (boîte aux lettres de la ferme)
+518. *(« Le centre de Golgolas » : étape)* Casser la météorite devant son centre, au sud de la gare
+519. *(« Le centre de Golgolas » : étape)* Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
+520. *(secondaire « Mon premier poisson » : titre)* Mon premier poisson 🆕
+521. *(« Mon premier poisson » : étape)* Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt 🆕
+522. *(secondaire « La collection de Rouky » : titre)* La collection de Rouky 🆕
+523. *(« La collection de Rouky » : étape)* Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens) 🆕
+524. *(secondaire « Le rocher du centre » : titre)* Le rocher du centre
+525. *(« Le rocher du centre » : étape)* Lire la lettre envoyée par Simplet, le mineur
+526. *(« Le rocher du centre » : étape)* Casser l'énorme rocher au centre de la carrière (un peu chaque jour, quand tu as le temps) 🆕
+527. *(« Le rocher du centre » : étape)* Descendre dans le dédale profond, sous le rocher 🆕
+528. *(secondaire « Les pages égarées » : titre)* Les pages égarées 🆕
+529. *(« Les pages égarées » : étape)* Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle) 🆕
+530. *(principale « La forge d’Igor » : titre)* La forge d’Igor 🆕
+531. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme) 🆕
+532. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville 🆕
+533. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) 🆕
+534. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge 🆕
+535. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres) 🆕
+536. *(principale « La magie de Merlin » : titre)* La magie de Merlin 🆕
+537. *(« La magie de Merlin » : étape)* Rendre visite à Merlin, dans sa tour au pied de la montagne 🆕
+538. *(« La magie de Merlin » : étape)* Rapporter la gelée royale du Roi des slimes (Caverne sombre) 🆕
+539. *(« La magie de Merlin » : étape)* Rapporter le cœur du Golem de pierre (plus profond dans la Caverne sombre) 🆕
+540. *(« La magie de Merlin » : étape)* Rapporter la soie de la Reine araignée (tout au fond de la Caverne sombre) 🆕
+541. *(« La magie de Merlin » : étape)* Boire la potion de Merlin : la magie se réveille 🆕
+542. *(« La magie de Merlin » : étape)* Ouvrir la porte scellée de la montagne, à l’ouest 🆕
+543. *(« La magie de Merlin » : étape)* Traverser les mines et vaincre le dragon 🆕
+544. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
+545. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
+546. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
+547. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
+548. *(principale « La canne de Rouky » : titre)* La canne de Rouky
+549. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
+550. *(« La canne de Rouky » : étape)* Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) 🆕
+551. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
+552. *(secondaire « Le poulailler » : titre)* Le poulailler 🆕
+553. *(« Le poulailler » : étape)* Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) 🆕
+554. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville 🆕
+555. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
+556. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
+557. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit 🆕
+558. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! 🆕
+559. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison 🆕
+560. *(secondaire « Un vrai lit » : titre)* Un vrai lit
+561. *(« Un vrai lit » : étape)* Recevoir le plan du lit (cadeau du niveau 2) 🆕
+562. *(« Un vrai lit » : étape)* Fabriquer le lit
+563. *(« Un vrai lit » : étape)* L'installer dans la cabane
+564. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
+565. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3) 🆕
+566. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
+567. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
+568. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
+569. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
+570. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
+571. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
+572. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
+573. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
+574. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
+575. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
+576. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
+577. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
+578. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
+579. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
+580. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
+581. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage 🆕
+582. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
+583. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant 🆕
+584. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four 🆕
+585. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
+586. *(« La semaine du Maire — jour 5 » : étape)* Offrir un cadeau à un habitant 🆕
+587. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
+588. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron 🆕
+589. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron 🆕
+590. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
+591. *(« La semaine du Maire — jour 7 » : étape)* Retaper la cabane
+592. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
 
 ## Courrier (graines de blé et tuto du champ)
 
-582. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
-583. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
-584. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
-585. *(courrier)* 📖 Tuto — ton premier champ :
-586. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
-587. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
-588. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
-589. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
+593. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
+594. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
+595. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
+596. *(courrier)* 📖 Tuto — ton premier champ :
+597. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
+598. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
+599. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
+600. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
 
 ## Courrier du niveau 2 (tisane)
 
-590. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
-591. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
+601. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
+602. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
 
 ## Courrier du niveau 4 (Rouky)
 
-592. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
-593. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
+603. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
+604. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
 
 ## Courrier du niveau 5 (le shérif)
 
-594. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
-595. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
-596. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
+605. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
+606. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
+607. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
 
 ## Courrier du niveau 7 (Igor)
 
-597. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
-598. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
+608. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
+609. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
 
 ## Igor (la forge)
 
-599. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
-600. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
-601. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
-602. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
+610. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
+611. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
+612. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
+613. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
 
 ## Jojo (épée et clé de la caverne)
 
-603. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
-604. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
-605. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
+614. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
+615. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
+616. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
 
 ## Courrier (lettre de Golgolas)
 
-606. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
-607. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
-608. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
+617. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
+618. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
+619. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
 
 ## Messages à l’écran
 
-609. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
-610. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
+620. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
+621. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
 
 ## Décor (le héros commente)
 
-611. *(house)* Un jour cette cabane sera plus belle.
-612. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
-613. *(fence)* Une solide clôture en bois.
-614. *(water)* L'eau est claire. Je crois voir des têtards.
-615. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
-616. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
-617. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
-618. *(gate)* J'entends des bruits visqueux.
-619. *(coop)* Le poulailler. On entend glousser là-dedans.
-620. *(pigsty)* La porcherie. Ça sent… la porcherie.
-621. *(barn)* La bergerie. Une bêle bergerie !
-622. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
-623. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
-624. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
-625. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
-626. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
-627. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
-628. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
-629. *(station)* La petite gare. Le train ne repassera pas avant un moment.
-630. *(rails)* La voie ferrée. Elle file vers le sud.
-631. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-632. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-633. *(T)* Une table en bois, avec une tasse oubliée dessus.
-634. *(P)* Une plante verte. Elle a l'air de bien se porter.
-635. *(C)* Un coffre. Vide, pour l'instant.
-636. *(N)* Un nid douillet, plein de paille.
-637. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
-638. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
-639. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-640. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-641. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-642. *(B)* Un lit fait au carré.
-643. *(F)* La fontaine du village. L'eau chante doucement.
-644. *(L)* Un lampadaire en fer forgé.
-645. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-646. *(b)* Un simple banc.
-647. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-648. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-649. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-650. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-651. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-652. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-653. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-654. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-655. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
-656. *(sea)* La mer. Des voiliers attendent la marée.
-657. *(O)* Le four du restaurant.
-658. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-659. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-660. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-661. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-662. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-663. *(rockGrange)* De la roche dure.
-664. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+622. *(house)* Un jour cette cabane sera plus belle.
+623. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
+624. *(fence)* Une solide clôture en bois.
+625. *(water)* L'eau est claire. Je crois voir des têtards.
+626. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
+627. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
+628. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
+629. *(gate)* J'entends des bruits visqueux.
+630. *(coop)* Le poulailler. On entend glousser là-dedans.
+631. *(pigsty)* La porcherie. Ça sent… la porcherie.
+632. *(barn)* La bergerie. Une bêle bergerie !
+633. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
+634. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
+635. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
+636. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+637. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
+638. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
+639. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
+640. *(station)* La petite gare. Le train ne repassera pas avant un moment.
+641. *(rails)* La voie ferrée. Elle file vers le sud.
+642. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+643. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+644. *(T)* Une table en bois, avec une tasse oubliée dessus.
+645. *(P)* Une plante verte. Elle a l'air de bien se porter.
+646. *(C)* Un coffre. Vide, pour l'instant.
+647. *(N)* Un nid douillet, plein de paille.
+648. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
+649. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
+650. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+651. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+652. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+653. *(B)* Un lit fait au carré.
+654. *(F)* La fontaine du village. L'eau chante doucement.
+655. *(L)* Un lampadaire en fer forgé.
+656. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+657. *(b)* Un simple banc.
+658. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+659. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+660. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+661. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+662. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+663. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+664. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+665. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+666. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
+667. *(sea)* La mer. Des voiliers attendent la marée.
+668. *(O)* Le four du restaurant.
+669. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+670. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+671. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+672. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+673. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+674. *(rockGrange)* De la roche dure.
+675. *(wallGrange)* Des planches couvertes de toiles d'araignée.

@@ -170,6 +170,19 @@ export const QUESTS = {
     ]
   },
   // 25/11 (niveau 5) : Franck a vu des monstres ; Jojo le shérif donne l'épée et la clé de la caverne
+  // 14/12 (demande de l'utilisateur) : la magie de Merlin, puis les mines et le dragon
+  magie: {
+    n: 'La magie de Merlin', i: '🪄', main: true, unlock: S => !!S.mail?.merlinRead,
+    steps: [
+      { id: 'tour', t: 'Rendre visite à Merlin, dans sa tour au pied de la montagne', done: S => !!S.quests?.magie?.demande },
+      { id: 'gelee', t: 'Rapporter la gelée royale du Roi des slimes (Caverne sombre)', done: S => (S.inv?.gelee_royale || 0) > 0 || !!S.magie?.on },
+      { id: 'coeur', t: 'Rapporter le cœur du Golem de pierre (plus profond dans la Caverne sombre)', done: S => (S.inv?.coeur_golem || 0) > 0 || !!S.magie?.on },
+      { id: 'soie', t: 'Rapporter la soie de la Reine araignée (tout au fond de la Caverne sombre)', done: S => (S.inv?.soie_reine || 0) > 0 || !!S.magie?.on },
+      { id: 'potion', t: 'Boire la potion de Merlin : la magie se réveille', done: S => !!S.magie?.on },
+      { id: 'porte', t: 'Ouvrir la porte scellée de la montagne, à l’ouest', done: S => !!S.quests?.magie?.porte },
+      { id: 'dragon', t: 'Traverser les mines et vaincre le dragon', done: S => !!S.quests?.magie?.dragon },
+    ]
+  },
   monstres: {
     n: 'Des monstres à la caverne', i: '🗡️', main: true, unlock: S => !!S.mail?.monstresRead,
     steps: [

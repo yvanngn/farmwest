@@ -1,3 +1,7 @@
+import { fill } from '../data/messages.js';
+import { equipDef } from './equip.js';
+import { SORTS, MAGIE_TEXTES } from '../data/magie.js';
+import { aMagie, manaDe } from './magie.js';
 // Lot 30a (décision de l'utilisateur, 21/11) : combat au tour par tour avec jauge (façon « ATB »).
 // On voit les monstres dans la zone ; les toucher ouvre l'écran de combat. Chaque combattant a une jauge qui se remplit
 // selon sa vitesse ; quand celle du héros est pleine, le temps s'arrête et on choisit : Attaquer, Techniques (énergie ⚡),
@@ -70,7 +74,8 @@ function foeHit(g, f) {
     a.hp = Math.max(0, a.hp - dmg); f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: B.foes.indexOf(f), ally: true, dmg }); say(B, `${f.n} frappe ${a.name} : −${dmg} ❤️`); if (a.hp <= 0) { a.down = true; say(B, `💫 ${a.name} s’effondre…`); }
     g.bus.emit('battle', 'hit'); return;
   }
-  const dmg = Math.max(1, Math.round((M.atk || 8) * roll(g) * (B.hero.defend ? 0.5 : 1)));
+  const dmg = Math.max(1, Math.round((M.atk || 8) * roll(g) * (B.hero.defend ? 0.5 : 1) * (B.hero.bouclier > 0 ? .5 : 1)) - equipDef(S));   // 14/12 : armure (défense) et bouclier de terre
+  if (B.hero.bouclier > 0) B.hero.bouclier--;
   S.hp = Math.max(0, S.hp - dmg); f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: B.foes.indexOf(f), dmg, parry: !!B.hero.defend });   // 26/11 : animation
   say(B, `${f.n} frappe : −${dmg} ❤️${B.hero.defend ? ' (paré)' : ''}`);
   g.bus.emit('sfx', 'hurt'); g.bus.emit('battle', 'hit');
@@ -95,6 +100,12 @@ export function heroAct(g, a) {
     if (S.energy < T.e) { say(B, `Pas assez d'énergie pour ${T.n} (${T.e} ⚡).`); return false; }
     S.energy -= T.e;
     for (const f of T.all ? targets : [tgt]) hitFoe(g, f, heroAtk(S) * T.mult, T.i);
+  } else if (a.act === 'sort') {   // 14/12 : magie (glace, feu, terre, vent), payée en mana
+    const P = SORTS[a.sort]; if (!P || !aMagie(S)) return false;
+    if (manaDe(S) < P.cout) { say(B, fill(MAGIE_TEXTES.pasAssezMana, { cout: P.cout })); return false; }
+    S.magie.mana -= P.cout;
+    if (P.effet === 'bouclier') { B.hero.bouclier = 3; say(B, MAGIE_TEXTES.bouclier); }
+    else for (const f of P.all ? targets : [tgt]) { hitFoe(g, f, heroAtk(S) * P.mult, P.i); if (P.effet === 'lent') f.atb = Math.max(0, (f.atb || 0) - .6); }
   } else if (a.act === 'item') {
     const it = ITEMS[a.item]; if (!it || !it.eat || !(S.inv[a.item] > 0)) return false;
     add(g, a.item, -1); S.energy = Math.min(S.maxE, S.energy + (it.eat.e || 0)); S.hp = Math.min(S.maxHp, S.hp + (it.eat.h || 0));
@@ -123,6 +134,7 @@ function win(g) {
   let xp = 0;
   for (const f of B.foes) {
     const M = MOBS[f.type]; xp += M.xp || 1;
+    if (f.type === 'dragon') { ((S.quests ||= {}).magie ||= {}).dragon = true; g.bus.emit('toast', MAGIE_TEXTES.dragonVaincu); }   // 14/12
     if (M.drop) { add(g, M.drop, 1); got.push(ITEMS[M.drop] ? ITEMS[M.drop].n : M.drop); }
     for (const [id, p, n] of M.loot || []) if (g.rnd() < p) { add(g, id, n || 1); got.push(ITEMS[id] ? ITEMS[id].n : id); }
     if (M.money) { const m = M.money[0] + (g.rnd() * (M.money[1] - M.money[0] + 1) | 0); S.money += m; got.push(m + ' $'); }

@@ -134,6 +134,8 @@ export function drawMob(c, e, now) {
     R(-9, -9 + bob, 3, 1, '#5b3a22'); R(-10, -11 + bob, 1, 3, '#5b3a22'); R(-8, -11 + bob, 1, 3, '#5b3a22'); // lance-pierre
     return;
   }
+  // 14/12 : nouveaux monstres (boss de la Caverne sombre, monstres des mines, dragon), dessinés par le code en attendant Gemini
+  if (NOUVEAUX[e.type]) { NOUVEAUX[e.type](R, c, px, py, e, now); return; }
   if (e.type === 'roi_slime') {   // 27/11 (lot 10) : boss de la caverne, gros slime violet couronné
     c.save(); c.translate(px, py + 3); c.scale(2.2, 2.2); drawJelly(c, 0, 0, '#9a5ad0', now, e.x, e.hit > 0, 220); c.restore();
     c.fillStyle = '#f2c832'; c.fillRect(px - 8, py - 30, 16, 5); for (const k of [-8, -2, 4]) c.fillRect(px + k, py - 35, 4, 5); c.fillStyle = '#e04a4a'; c.fillRect(px - 1, py - 29, 2, 2);
@@ -215,3 +217,30 @@ export function drawBigCave(c, b, now) {
   for (const [a, bb, r] of [[16, -6, 16], [4, 4, 11], [28, 4, 11], [16, -14, 10]]) { disc(c, x + a, y + bb, r, '#2e4a3a'); disc(c, x + a - 2, y + bb - 2, r * .6 | 0, '#4a7a5a'); }
   if ((now / 500 | 0) % 2) { R(8, -2, 2, 2, '#b8f0c8'); R(24, -8, 2, 2, '#b8f0c8'); }   // lueurs
 }
+
+const NOUVEAUX = {
+  golem(R, c, px, py, e, now) { const k = e.type === 'golem' ? 2 : 1.3, f = e.hit > 0 ? '#ffffff' : '#7a7468', d = '#4e4840', b = Math.round(Math.sin(now / 400) * k);
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 10 * k, py + 2, 20 * k, 3);
+    R(-8 * k, -18 * k + b, 16 * k, 14 * k, f); R(-6 * k, -26 * k + b, 12 * k, 8 * k, f); R(-12 * k, -16 * k + b, 4 * k, 10 * k, d); R(8 * k, -16 * k + b, 4 * k, 10 * k, d);
+    R(-7 * k, -4 * k, 5 * k, 6 * k, d); R(2 * k, -4 * k, 5 * k, 6 * k, d); R(-4 * k, -23 * k + b, 2 * k, 2 * k, '#8ad8f0'); R(2 * k, -23 * k + b, 2 * k, 2 * k, '#8ad8f0');
+    R(-2 * k, -14 * k + b, 4 * k, 4 * k, e.type === 'golem' ? '#e070b0' : '#5a544c'); },
+  reine_araignee(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ffffff' : '#3a2a3a', l = Math.floor(now / 140) % 2;
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 18, py + 2, 36, 3);
+    for (let i = 0; i < 4; i++) { const yy = -14 + i * 4; R(-22 - (i + l) % 2 * 2, yy, 10, 2, '#2a1a2a'); R(12 + (i + l) % 2 * 2, yy, 10, 2, '#2a1a2a'); }
+    R(-12, -20, 24, 16, f); R(-8, -28, 16, 10, f); R(-6, -18, 12, 8, '#8a1020'); R(-5, -25, 2, 2, '#ff4040'); R(-1, -26, 2, 2, '#ff4040'); R(3, -25, 2, 2, '#ff4040');
+    R(-6, -32, 12, 3, '#f2c832'); R(-6, -35, 2, 3, '#f2c832'); R(-1, -35, 2, 3, '#f2c832'); R(4, -35, 2, 3, '#f2c832'); },   // couronne
+  chauve_souris(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ffffff' : '#3a3040', a = Math.floor(now / 90) % 2, h = -14 + Math.round(Math.sin(now / 200 + e.x) * 3);
+    R(-3, h, 6, 6, f); R(-9, h + (a ? -2 : 2), 6, 3, f); R(3, h + (a ? -2 : 2), 6, 3, f); R(-2, h + 2, 1, 1, '#ff6060'); R(1, h + 2, 1, 1, '#ff6060'); c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(px - 4, py + 2, 8, 2); },
+  squelette(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ff8080' : '#e8e0c8', d = '#a8a090', s = Math.floor(now / 200) % 2;
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px - 6, py + 2, 12, 2);
+    R(-4, -26, 8, 7, f); R(-3, -24, 2, 2, '#1a1010'); R(1, -24, 2, 2, '#1a1010'); R(-1, -19, 2, 8, f); for (let k = 0; k < 3; k++) R(-4, -17 + k * 2, 8, 1, d);
+    R(-6, -17, 2, 8, f); R(4, -17, 2, 8, f); R(-3, -10 + s, 2, 10 - s, f); R(1, -10 + (1 - s), 2, 10 - (1 - s), f); R(6, -20, 1, 10, '#6a4a2e'); R(5, -21, 4, 2, '#9aa0a8'); },   // pioche
+  dragon(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ffffff' : '#a8302a', d = '#6a1a18', v = '#e8a040', a = Math.floor(now / 220) % 2, b = Math.round(Math.sin(now / 500) * 2);
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(px - 36, py + 2, 72, 5);
+    R(-34, -40 + b - a * 6, 22, 26, d); R(12, -40 + b - a * 6, 22, 26, d);   // ailes
+    R(-22, -30 + b, 44, 28, f); R(-16, -20 + b, 32, 16, v); R(-26, -6, 10, 8, d); R(16, -6, 10, 8, d);   // corps, ventre, pattes
+    R(16, -44 + b, 16, 16, f); R(28, -40 + b, 8, 8, f); R(20, -40 + b, 3, 3, '#f2c832'); R(18, -48 + b, 3, 5, '#e8e0c8'); R(26, -48 + b, 3, 5, '#e8e0c8');   // tête, œil, cornes
+    if (a) { R(36, -36 + b, 10, 4, '#ff8a1e'); R(44, -37 + b, 6, 6, '#ffd23a'); }   // flamme
+    R(-40, -14 + b, 18, 5, f); R(-46, -12 + b, 6, 3, d); },   // queue
+};
+NOUVEAUX.golem_mine = NOUVEAUX.golem;

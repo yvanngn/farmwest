@@ -1,3 +1,4 @@
+import { MAGIE_LEVEL, MERLIN_MAIL } from '../data/magie.js';
 // 18/11 (demande de l'utilisateur) : le lendemain du jour où l'on trouve la pelle, un courrier arrive dans la boîte aux lettres
 // de la ferme, avec en pièce jointe des graines de blé. Le lire lance la quête principale « Le premier champ » et son tuto.
 // La boîte sert aussi à la lettre de Golgolas (lot 13). Logique pure.
@@ -61,14 +62,14 @@ export const LEVEL_GIFTS = {
 };
 const M = S => (S.mail ||= {});
 export const seedMail = S => S.mail || {};
-export const hasUnread = S => !!(seedMail(S).demandes && !seedMail(S).demandesRead) || week1Unread(S) || Object.keys(LEVEL_GIFTS).some(L => seedMail(S)['cadeau' + L] && !seedMail(S)['cadeau' + L + 'Read']) || !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
+export const hasUnread = S => !!(seedMail(S).merlin && !seedMail(S).merlinRead) || !!(seedMail(S).demandes && !seedMail(S).demandesRead) || week1Unread(S) || Object.keys(LEVEL_GIFTS).some(L => seedMail(S)['cadeau' + L] && !seedMail(S)['cadeau' + L + 'Read']) || !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
 
 // Au lever du jour : si l'on avait la pelle la veille, le courrier arrive.
 // Le courrier de la tisane arrive dès qu'on atteint le niveau 3 (main.js, sur l'événement levelUp).
 // Courriers des niveaux (appelé au passage de niveau, au chargement d'une partie et chaque matin).
 export function levelMails(g, lvl) {
   const m = M(g.S); let n = 0;
-  for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL], ['luna', ALCHEMY_LEVEL], ['bottes', 11], ['zoo', 12]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
+  for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL], ['luna', ALCHEMY_LEVEL], ['bottes', 11], ['zoo', 12], ['merlin', MAGIE_LEVEL]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
   for (const L of Object.keys(LEVEL_GIFTS)) if (lvl >= +L && !m['cadeau' + L]) { m['cadeau' + L] = true; n++; }   // 27/11 (soir)
   const S = g.S, jour = ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
   if (jour >= 2 && !m.demandes && !(S.etal && S.etal.demOn)) { m.demandes = true; n++; }   // 05/12 : 2e jour sans avoir lu le panneau des demandes
@@ -91,6 +92,7 @@ export function openMailbox(g) {
     return 'seeds';
   }
   if (m.tisane && !m.tisaneRead) { m.tisaneRead = true; g.bus.emit('say', { name: 'Courrier', color: '#e6c34a', lines: TISANE_MAIL }); g.bus.emit('sfx', 'ui'); return 'tisane'; }
+  if (m.merlin && !m.merlinRead) { m.merlinRead = true; g.bus.emit('say', { name: 'Lettre de Merlin', color: '#8a6aaa', lines: MERLIN_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale); return 'merlin'; }   // 14/12
   if (m.rouky && !m.roukyRead) { m.roukyRead = true; g.bus.emit('say', { name: 'Lettre de Rouky', color: '#7aa6c8', lines: ROUKY_MAIL }); g.bus.emit('sfx', 'ui'); return 'rouky'; }
   if (m.forge && !m.forgeRead && !(m.monstres && !m.monstresRead)) { m.forgeRead = true; g.bus.emit('say', { name: 'Lettre d’Igor', color: '#e0884a', lines: FORGE_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale2); return 'forge'; }
   if (m.monstres && !m.monstresRead) { m.monstresRead = true; g.bus.emit('say', { name: 'Lettre du shérif', color: '#d8b04a', lines: MONSTRES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale3); return 'monstres'; }

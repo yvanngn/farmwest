@@ -1,4 +1,4 @@
-import { townDoorX, QUARRY_TORCHES } from '../world/scenes.js';   // 11/12
+import { townDoorX, QUARRY_TORCHES, TOUR_MERLIN, PORTE_MINES } from '../world/scenes.js';   // 11/12
 import { COLLECTIONS } from '../data/relics.js';
 import { applyHome, homeKey } from '../systems/home.js';
 // 03/12 : image des objets lâchés au sol (et leur contour sombre, préparé une fois)
@@ -765,6 +765,7 @@ let swing = null;
       }));
     }
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
+    if (scene === 'montagne') { const T0 = TOUR_MERLIN, P = PORTE_MINES; list.push({ z: T0.y + T0.h - .1, d: () => drawTourMerlin(ctx, T0.x * T, T0.y * T, now) }); list.push({ z: P.y + .9, d: () => drawPorteMines(ctx, P.x * T, P.y * T, !!(S.magie && S.magie.on), now) }); }   // 14/12
     if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
     for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } if (D.dessin) { DESSINS[D.dessin](ctx, Math.round(D.x * T), Math.round((D.y + 1) * T), now); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
     for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => drawCostume(ctx, Math.round(n.x * T), Math.round(n.y * T), cos, now) }); continue; }   // 14/12 : costume dessiné (l'émoji clignotait)
@@ -1116,6 +1117,25 @@ function drawFete(ctx, list, S, now) {
 // 14/12 : décors du fantôme et costumes d'Halloween dessinés en pixels (les émojis clignotaient et juraient avec le jeu).
 // (x, y) = milieu bas de la case du pied ; tout est posé au-dessus.
 const px = (ctx, x, y) => (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
+// 14/12 : la tour de Merlin (4 × 5 cases, toit pointu violet au-dessus) et la porte de pierre des mines (2 cases)
+function drawTourMerlin(ctx, x, y, now) {
+  const R = px(ctx, x, y);
+  R(-4, 76, 72, 6, 'rgba(20,20,40,.3)');
+  R(4, 0, 56, 80, '#8a8376'); for (let k = 0; k < 80; k += 8) { R(4, k, 56, 1, '#6e675c'); for (let j = (k / 8) % 2 ? 4 : 12; j < 60; j += 16) R(j, k, 1, 8, '#6e675c'); }   // pierres
+  R(4, 0, 6, 80, '#9a9386'); R(54, 0, 6, 80, '#625c52');
+  const lu = .7 + .3 * Math.sin(now / 400); ctx.globalAlpha = lu; R(16, 18, 8, 12, '#ffd86a'); R(40, 18, 8, 12, '#ffd86a'); R(28, 40, 8, 10, '#ffd86a'); ctx.globalAlpha = 1;   // fenêtres
+  R(16, 18, 8, 1, '#3a3a40'); R(40, 18, 8, 1, '#3a3a40');
+  R(22, 58, 20, 22, '#4a2e14'); R(22, 58, 20, 2, '#2a1a10'); R(30, 58, 1, 22, '#2a1a10'); R(37, 69, 2, 2, '#eea23a');   // porte
+  for (let k = 0; k < 14; k++) { const w = 70 - k * 5; R(32 - w / 2, -2 - k * 4, w, 4, k % 2 ? '#5a3a9a' : '#6a4aaa'); }   // toit conique
+  R(30, -62, 4, 6, '#f2c832'); R(31, -66, 2, 4, '#f2c832');   // étoile
+}
+function drawPorteMines(ctx, x, y, ouverte, now) {
+  const R = px(ctx, x, y);
+  R(-6, -18, 44, 34, '#5a544c'); R(-4, -16, 40, 2, '#7a7468'); R(-6, 14, 44, 2, 'rgba(0,0,0,.3)');   // encadrement
+  R(0, -10, 32, 26, ouverte ? '#14101a' : '#6e675c');
+  if (!ouverte) { R(15, -10, 2, 26, '#4a4440'); const a = .5 + .5 * Math.sin(now / 600); ctx.globalAlpha = .35 + .3 * a; for (const [u, v] of [[6, -4], [22, -4], [6, 6], [22, 6], [14, 0]]) R(u, v, 4, 4, '#8ad8f0'); ctx.globalAlpha = 1; }   // signes qui luisent
+  else for (let k = 0; k < 4; k++) R(4 + k * 7, 12, 3, 2, '#3a3030');   // rails des mines
+}
 export const DESSINS = {
   fantome(ctx, x, y, now) {   // drap blanc qui flotte, bas ondulé, yeux noirs
     const R = px(ctx, x, y - 6 + Math.round(Math.sin(now / 500) * 3)), o = Math.floor(now / 250) % 2;
