@@ -183,7 +183,7 @@ export const QUESTS = {
     n: 'La canne de Rouky', i: '🎣', main: true, unlock: S => !!S.quests?.rouky?.met,
     steps: [
       { id: 'voir', t: 'Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur', done: S => !!S.quests?.rouky?.met },
-      { id: 'os', t: 'Trouver un os pour Rox aide toi de la pelle 🪏', done: S => (S.inv?.bone || 0) > 0 || !!S.tools?.rod },
+      { id: 'os', t: 'Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏)', done: S => (S.inv?.bone || 0) > 0 || !!S.tools?.rod },
       { id: 'donner', t: "Donner l'os à Rox : il te donnera sa canne à pêche", done: S => !!S.tools?.rod }
     ]
   },

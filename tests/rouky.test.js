@@ -31,3 +31,14 @@ test('lot 12 : quête « La canne de Rouky » : le voir, trouver un os, le donne
   assert.ok(questProgress(S, 'rouky').done.every(Boolean));
   S.inv.bone = 1; assert.equal(petRox(g), 'rox', 'une seule canne'); assert.equal(S.inv.bone, 1);
 });
+
+test('14/12 : l’os de Rox est caché dans un tas de la ferme, seulement pendant la quête ; 10 tas de plus s’il n’en reste pas', async () => {
+  const { osCache, MOUND_LOOT, OS_TAS_EN_PLUS, ensureMounds } = await import('../src/systems/mounds.js');
+  assert.ok(!MOUND_LOOT.some(([id]) => id === 'bone'), 'plus d’os au hasard');
+  const { S } = makeGame({ state: { day: 3 } });
+  assert.equal(osCache(S), null, 'pas de quête : pas d’os');
+  (S.quests ||= {}).rouky = { met: true }; S.inv ||= {};
+  const k = osCache(S); assert.ok(k && ensureMounds(S, 'farm').at[k]);
+  S.mounds.farm.at = {}; const k2 = osCache(S); assert.ok(k2); assert.equal(Object.keys(S.mounds.farm.at).length, OS_TAS_EN_PLUS);
+  S.inv.bone = 1; assert.equal(osCache(S), null);
+});

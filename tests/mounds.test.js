@@ -18,9 +18,9 @@ test('lot 12 : une vingtaine de petits tas par zone extérieure (25/11 : ferme, 
   const [x, y] = first(S.mounds.foret); assert.equal(isSolid({ ...S, scene: 'foret' }, x, y), false, 'on marche dessus');
 });
 
-test('lot 12 : butin des tas (rien 10 %, pierres 30 %, bois 25 %, champignons 20 %, os 15 %)', () => {
+test('lot 12 : butin des tas (14/12 : plus d’os au hasard)', () => {
   assert.equal(Math.round(MOUND_LOOT.reduce((a, [, p]) => a + p, 0) * 100), 100);
-  assert.equal(pickLoot(.05), 'rien'); assert.equal(pickLoot(.2), 'stone'); assert.equal(pickLoot(.5), 'wood'); assert.equal(pickLoot(.7), 'champignon'); assert.equal(pickLoot(.9), 'bone');
+  assert.equal(pickLoot(.05), 'rien'); assert.equal(pickLoot(.3), 'stone'); assert.equal(pickLoot(.6), 'wood'); assert.equal(pickLoot(.9), 'champignon'); assert.ok(!MOUND_LOOT.some(([id]) => id === 'bone'));
 });
 
 test('lot 12 : creuser un tas à la pelle (pas sans pelle) ; il disparaît jusqu’au lendemain', () => {
@@ -28,6 +28,6 @@ test('lot 12 : creuser un tas à la pelle (pas sans pelle) ; il disparaît jusqu
   const [x, y] = first(ensureMounds(S, 'foret'));
   assert.equal(act(g, x, y), 'noshovel'); assert.ok(toasts().some(t => t.includes('pelle')));
   S.tools.shovel = 1; S.sel = 'shovel';
-  assert.equal(act(g, x, y), 'dig'); assert.equal((S.drops || []).filter(d => d.id === 'bone').reduce((a, d) => a + d.n, 0), 1, 'un os (tirage à 0,9), sorti du trou en sautant (27/11)'); assert.equal(S.inv.bone, undefined, 'pas directement dans le sac'); assert.equal(moundAt(S, 'foret', x, y), false);
+  assert.equal(act(g, x, y), 'dig'); assert.equal((S.drops || []).filter(d => d.id === 'champignon' || /_s$/.test(d.id)).reduce((a, d) => a + d.n, 0), 1, 'un champignon (tirage à 0,9), sorti du trou en sautant (27/11)'); assert.equal(S.inv.bone, undefined, 'pas directement dans le sac'); assert.equal(moundAt(S, 'foret', x, y), false);
   assert.equal(digMound(g, x, y), null, 'plus rien à creuser ici aujourd’hui');
 });
