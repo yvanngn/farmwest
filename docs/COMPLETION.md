@@ -17,7 +17,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Le centre de Golgolas** : Lire la lettre de Golgolas (boîte aux lettres de la ferme) · Casser la météorite devant son centre, au sud de la gare · Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
 - [ ] **La forge d’Igor** : Lire la lettre d’Igor (boîte aux lettres de la ferme) · Aller voir Igor à son comptoir, dans la forge du centre-ville · Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) · Acheter le patron du pantalon de forgeron au comptoir de la forge · Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
 - [ ] **Des monstres à la caverne** : Lire la lettre du shérif (boîte aux lettres de la ferme) · Aller voir Jojo, devant son bureau au sud-ouest du centre-ville · Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
-- [ ] **La canne de Rouky** : Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur · Trouver un os pour Rox aide toi de la pelle 🪏 · Donner l'os à Rox : il te donnera sa canne à pêche
+- [ ] **La canne de Rouky** : Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur · Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) · Donner l'os à Rox : il te donnera sa canne à pêche
 - [ ] **La semaine du Maire — jour 1** : Déployer la tente à côté de la cabane · Trouver la pioche et la hache · Aller à la fête du Maire, ce soir au ranch
 - [ ] **La semaine du Maire — jour 2** : Ramasser 20 bois · Ramasser 10 pierres · Discuter avec 3 habitants
 - [ ] **La semaine du Maire — jour 3** : Répondre à une demande du panneau d’affichage

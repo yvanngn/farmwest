@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.137** — 2026-12-14 01:10 — Habitants : présentation, déjà parlé, une phrase par jour (20 chacun)
 - **0.6.136** — 2026-12-14 01:03 — Fantôme, abri, mausolée et costumes dessinés ; ruelles alignées
 - **0.6.135** — 2026-12-14 00:21 — Grange doublée, croisements du centre-ville lissés
 - **0.6.134** — 2026-12-14 00:06 — Carrière de Simplet : roche de caverne dessinée par le code

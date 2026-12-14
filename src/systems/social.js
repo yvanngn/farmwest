@@ -1,3 +1,4 @@
+import { DEJA_PARLE } from '../data/jours.js';
 import { manuCacheTalk } from './cachette.js';
 import { placeAtCounter, michouSees, vendorSpot } from './counters.js';
 import { suzieAtStand, suzieWalking, SUZIE_STAND } from './etal.js';
@@ -63,12 +64,13 @@ export function nextLine(g, id) {
   // qu'une fois (histoire débloquée par les cœurs, puis conversations) ; quand il a tout dit : sa phrase d'attente.
   const said = (r.said ||= []), key = t => String(t).slice(0, 60), fresh = t => t && !said.includes(key(t)), mark = t => { said.push(key(t)); if (said.length > 400) said.shift(); return t; };
   if (!r.presented && n.presentation) { r.presented = true; const i = (n.story || []).findIndex(l => l.t === n.presentation); if (i >= 0 && !r.seen.includes(i)) r.seen.push(i); return mark(n.presentation); }
+  // 14/12 (l'utilisateur) : déjà parlé aujourd'hui → on le dit ; sinon l'histoire débloquée par les cœurs, puis la phrase du jour (n.jours, dans l'ordre)
+  if (r.talked) return n.dejaParle || DEJA_PARLE;
   if (n.story) {
-    if (!r.talked) {
-      const i = n.story.findIndex((l, k) => !r.seen.includes(k) && l.h <= hearts(r));
-      if (i >= 0) { r.seen.push(i); return mark(atWork(n) || !n.story[i].away ? n.story[i].t : n.story[i].away); }
-    } else if (r.seen.length) return n.story[r.seen[r.seen.length - 1]].t; // elle répète ce qu'elle vient de dire
+    const i = n.story.findIndex((l, k) => !r.seen.includes(k) && l.h <= hearts(r));
+    if (i >= 0) { r.seen.push(i); return mark(atWork(n) || !n.story[i].away ? n.story[i].t : n.story[i].away); }
   }
+  if (n.jours && n.jours.length) { const j = r.jour || 0; if (j < n.jours.length) { r.jour = j + 1; return mark(n.jours[j]); } }
   const lines = ((!atWork(n) && n.chatAway) || n.chat || n.dialog || []).filter(fresh);
   if (lines.length) return mark(lines[g.rnd() * lines.length | 0]);
   return n.attente || 'Rien de neuf aujourd’hui !';

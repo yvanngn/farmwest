@@ -1,3 +1,4 @@
+import { PRESENTATIONS, JOURS, DEJA_PARLE } from '../data/jours.js';
 import { PERSO_TEXTS } from '../data/persotexts.js';   // 05/12
 import { IGOR_VISIT } from '../data/igorvisit.js';
 import { CLAVIER_TXT } from '../data/clavier.js';
@@ -68,6 +69,8 @@ export function buildRegistry() {
     }
   };
   for (const n of PERSOS) {
+    if (PRESENTATIONS[n.id] && !n.presentation) n.presentation = PRESENTATIONS[n.id];   // 14/12 : vraie phrase de présentation
+    if (JOURS[n.id] && !n.jours) n.jours = JOURS[n.id];   // 14/12 : une phrase par jour
     n.presentation ??= defaultPresentation(n);   // 27/11 : chacun commence par sa phrase de présentation
     n.chat ||= [];
     n.attente ??= ATTENTE;   // 27/11 : quand il a tout dit
@@ -81,7 +84,8 @@ export function buildRegistry() {
   for (const e of out) e.base = JSON.stringify(e.get());   // valeur d'origine (pour « revenir au texte d'origine »)
   return out;
 }
-export const ATTENTE = 'Rien de neuf aujourd’hui !';   // 💡 🆕 (choix de l'utilisateur : une phrase d'attente)
+export const ATTENTE = 'Rien de neuf aujourd’hui !';
+export { DEJA_PARLE };   // 💡 🆕 (choix de l'utilisateur : une phrase d'attente)
 export const defaultPresentation = n => (n.story && n.story[0] && n.story[0].h === 0 && n.story[0].t) || (n.intro && n.intro[0]) || (n.chat && n.chat[0]) || `Bonjour ! Moi, c’est ${n.name}.`;
 
 // Une valeur envoyée par l'éditeur ou le serveur : texte court, ou liste de textes (bornés).

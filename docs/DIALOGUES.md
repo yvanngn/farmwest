@@ -752,7 +752,7 @@
 536. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
 537. *(principale « La canne de Rouky » : titre)* La canne de Rouky
 538. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
-539. *(« La canne de Rouky » : étape)* Trouver un os pour Rox aide toi de la pelle 🪏
+539. *(« La canne de Rouky » : étape)* Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) 🆕
 540. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
 541. *(secondaire « Le poulailler » : titre)* Le poulailler 🆕
 542. *(« Le poulailler » : étape)* Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) 🆕

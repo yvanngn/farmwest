@@ -247,6 +247,7 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 534. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme)
 535. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville
 536. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
+539. *(« La canne de Rouky » : étape)* Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏)
 541. *(secondaire « Le poulailler » : titre)* Le poulailler
 542. *(« Le poulailler » : étape)* Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $)
 543. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville
