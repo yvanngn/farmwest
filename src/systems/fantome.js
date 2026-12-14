@@ -115,8 +115,8 @@ export function decorsFantome(S, LAYOUT) {
   const q = fantomeQ(S), out = [];
   if (S.scene === 'sentier') for (const p of SENTIER_PANNEAU) out.push({ x: p.x, y: p.y, e: '🪧', panneau: true });   // 13/12 : dessiné en pixels (l'émoji clignotait)
   if (S.scene === 'cimetiere') for (const t of TOMBES) out.push({ x: t.x, y: t.y, e: '🪦', tombe: t.k });   // 07/12 (soir) : dessinées en pixel (l'émoji clignotait)
-  const f = fantomeIci(S); if (f) out.push({ x: f.x, y: f.y, e: '👻', grand: true, flotte: true });
-  if (S.scene === 'plage' && abriDebout(S)) out.push({ x: ABRI.x, y: ABRI.y + 1, e: '🛖', grand: true });
-  if (S.scene === 'quartier' && q.veutRester) out.push({ x: MAUSOLEE.x + 1, y: MAUSOLEE.y + 1, e: q.mausolee ? '🏛️' : '🚧', grand: true });
+  const f = fantomeIci(S); if (f) out.push({ x: f.x, y: f.y, e: '👻', dessin: 'fantome' });   // 14/12 : dessins en pixels
+  if (S.scene === 'plage' && abriDebout(S)) out.push({ x: ABRI.x + .5, y: ABRI.y + 1, e: '🛖', dessin: 'abri' });
+  if (S.scene === 'quartier' && q.veutRester) out.push({ x: MAUSOLEE.x + 1, y: MAUSOLEE.y + 1, e: q.mausolee ? '🏛️' : '🚧', dessin: q.mausolee ? 'mausolee' : 'chantier' });
   return out;
 }

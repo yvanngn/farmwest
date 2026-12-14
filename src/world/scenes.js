@@ -345,7 +345,9 @@ function buildTown() {
   pave0(4, TOWN_SHOPS_ROW[0], W - 6, TOWN_SHOPS_ROW[1]);   // rue du bas (artisanat ↔ shérif, par l'avenue)
   pave0(tFi(8), 49, tFi(76), 49);   // rue du sud (bâtiments excentrés)
   for (const [k, b] of Object.entries(TOWN_B)) if (k !== 'F' && k !== 'W') pave0(b.x - 1, b.y + b.h, b.x + b.w, b.y + b.h);   // trottoir devant chaque porte
-  const link = (x0, y0, y1, x = tFi(x0)) => pave0(x, Math.min(y0, y1), x, Math.max(y0, y1));
+  // 14/12 : depuis le resserrage, une ruelle part du milieu du bâtiment qu'elle dessert (avant : sa colonne d'origine, décalée)
+  const devantDe = (x, y) => Object.values(TOWN_B).find(b => x >= b.x - 3 && x <= b.x + b.w + 2 && y >= b.y + b.h - 1 && y <= b.y + b.h + 2);
+  const link = (x0, y0, y1, x = tFi(x0)) => { const b = devantDe(x, Math.min(y0, y1)); if (b) x = b.x + (b.w >> 1); pave0(x, Math.min(y0, y1), x, Math.max(y0, y1)); };
   link(8, 26, 37); link(18, 32, 37); link(64, 26, 37); link(74, 32, 37);   // artisanat et shérif → rue du bas
   link(8, 14, 21); link(64, 14, 21);   // et → grande rue
   link(13, 46, 49); link(23, 48, 49); link(31, 46, 49); link(54, 46, 49); link(63, 48, 49); link(72, 46, 49);   // le sud → rue du sud

@@ -766,8 +766,8 @@ let swing = null;
     }
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
     if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
-    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
-    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => { ctx.save(); ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(cos.split(' ').pop(), n.x * T, n.y * T + 4); ctx.restore(); } }); continue; }
+    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } if (D.dessin) { DESSINS[D.dessin](ctx, Math.round(D.x * T), Math.round((D.y + 1) * T), now); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
+    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => drawCostume(ctx, Math.round(n.x * T), Math.round(n.y * T), cos, now) }); continue; }   // 14/12 : costume dessiné (l'émoji clignotait)
       if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
         ctx.save(); ctx.beginPath(); ctx.rect(bx - 12, by - 30, 40, 12); ctx.clip();   // (le haut de la tête seulement) drawChar(ctx, bx, by, n.look, 0, 0, now); ctx.restore();
         ctx.save(); ctx.font = '30px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('🌳', n.x * T, n.y * T + 6); ctx.restore(); } }); continue; }
@@ -1113,6 +1113,46 @@ function drawFete(ctx, list, S, now) {
 
 // 07/12 (soir, l'utilisateur : les tombes en émoji clignotaient) : tombe en pierre (stèle arrondie) ou en bois (croix), sur sa case.
 // 13/12 (l'utilisateur : « au nord de la ferme la pancarte clignote ») : le panneau du sentier en pixels (l'émoji 🪧 clignotait)
+// 14/12 : décors du fantôme et costumes d'Halloween dessinés en pixels (les émojis clignotaient et juraient avec le jeu).
+// (x, y) = milieu bas de la case du pied ; tout est posé au-dessus.
+const px = (ctx, x, y) => (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
+export const DESSINS = {
+  fantome(ctx, x, y, now) {   // drap blanc qui flotte, bas ondulé, yeux noirs
+    const R = px(ctx, x, y - 6 + Math.round(Math.sin(now / 500) * 3)), o = Math.floor(now / 250) % 2;
+    ctx.globalAlpha = .82; R(-8, -26, 16, 4, '#e8eef8'); R(-10, -22, 20, 14, '#f4f8ff'); R(-10, -8, 4, 4 + o, '#f4f8ff'); R(-4, -8, 4, 4 - o, '#f4f8ff'); R(2, -8, 4, 4 + o, '#f4f8ff'); R(6, -8, 4, 3, '#f4f8ff');
+    R(-10, -22, 2, 14, '#c8d2e4'); R(-5, -19, 3, 4, '#1a1a2a'); R(3, -19, 3, 4, '#1a1a2a'); R(-1, -13, 3, 2, '#1a1a2a'); ctx.globalAlpha = 1;
+    R(-8, 4, 16, 2, 'rgba(0,0,0,.18)');
+  },
+  abri(ctx, x, y) {   // petit abri de planches au toit de paille
+    const R = px(ctx, x, y); R(-26, -2, 52, 4, 'rgba(30,20,10,.3)');
+    R(-22, -30, 44, 30, '#8a5a32'); for (let i = -22; i < 22; i += 6) R(i, -30, 1, 30, '#6a4524'); R(-6, -18, 12, 18, '#2a1a10');
+    for (let k = 0; k < 6; k++) R(-28 + k * 2, -44 + k * 3, 56 - k * 4, 3, k % 2 ? '#c8a050' : '#e0b860'); R(-28, -32, 56, 3, '#a07a3a');
+  },
+  chantier(ctx, x, y) {   // palissade, planches et pierres empilées
+    const R = px(ctx, x, y); R(-30, -2, 60, 4, 'rgba(30,20,10,.3)');
+    for (let i = -28; i < 28; i += 8) { R(i, -22, 6, 22, '#a8743e'); R(i, -22, 6, 2, '#c8955a'); } R(-28, -16, 56, 2, '#6a4524'); R(-28, -6, 56, 2, '#6a4524');
+    R(-10, -30, 8, 6, '#9a9386'); R(-2, -32, 9, 8, '#7a7468'); R(6, -28, 7, 5, '#8a8376'); R(-24, -26, 20, 3, '#c8955a');
+  },
+  mausolee(ctx, x, y) {   // petit temple de pierre : fronton, 4 colonnes, porte
+    const R = px(ctx, x, y); R(-34, -2, 68, 4, 'rgba(30,20,10,.3)');
+    R(-32, -6, 64, 6, '#a9a1a1'); R(-28, -40, 56, 34, '#cdc5be'); for (const c of [-26, -14, 8, 20]) { R(c, -40, 6, 34, '#dfd5c6'); R(c + 5, -40, 1, 34, '#9c9286'); }
+    R(-6, -30, 12, 24, '#40444c'); R(-32, -46, 64, 6, '#bcb7ab'); for (let k = 0; k < 5; k++) R(-28 + k * 6, -52 - k * 2, 56 - k * 12, 2, '#cdc5be'); R(-2, -60, 4, 4, '#eea23a');
+  },
+};
+// Costume d'Halloween : grande cape à capuche, couleur propre au monstre, yeux qui luisent, petit détail du monstre
+export function drawCostume(ctx, x, y, nom, now) {
+  let h = 0; for (const c of nom) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const COL = ['#3a5a2a', '#5a2a5a', '#2a3a6a', '#6a3a1a', '#4a4a4a', '#2a5a5a', '#6a1a2a', '#5a5a2a'], c = COL[h % COL.length];
+  const R = px(ctx, x, y), b = Math.round(Math.sin(now / 300) * 1);
+  R(-8, -1, 16, 3, 'rgba(0,0,0,.25)');
+  R(-7, -18 + b, 14, 18, c); R(-8, -6, 16, 6, c); R(-7, -18 + b, 2, 18, 'rgba(255,255,255,.12)'); R(5, -18 + b, 2, 18, 'rgba(0,0,0,.25)');   // cape
+  R(-6, -30 + b, 12, 13, shade(c, .8)); R(-4, -27 + b, 8, 8, '#14101a');   // capuche, visage dans l'ombre
+  const o = Math.floor(now / 900 + h) % 6 === 0 ? 1 : 2; R(-3, -24 + b, 2, o, '#ffd23a'); R(1, -24 + b, 2, o, '#ffd23a');   // yeux (clignent parfois)
+  if (/loup/i.test(nom)) { R(-6, -33 + b, 3, 4, shade(c, .7)); R(3, -33 + b, 3, 4, shade(c, .7)); }   // oreilles
+  else if (/vampire/i.test(nom)) { R(-8, -19 + b, 16, 2, '#8a1020'); }   // col rouge
+  else if (/momie/i.test(nom)) { for (let k = 0; k < 4; k++) R(-7, -16 + k * 4 + b, 14, 1, '#e8e0c8'); }   // bandelettes
+  else if (/zombie/i.test(nom)) { R(-10, -14 + b, 3, 3, '#7a9a5a'); R(7, -14 + b, 3, 3, '#7a9a5a'); }   // mains vertes
+}
 function drawPanneauBois(ctx, x, y) {
   const R = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); };
   R(4, 14, 9, 2, 'rgba(30,20,10,.3)'); R(7, 6, 2, 9, '#5a3a1e'); R(7, 6, 1, 9, '#7a5230');
