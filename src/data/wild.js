@@ -11,7 +11,7 @@ export const MOBS = {
   // 27/11 (lot 9) : grande forêt — sangliers (ils foncent sur le joueur) et le Grand Sanglier, boss des bois 💡 valeurs
   sanglier: { n: 'Sanglier', hp: 130, speed: 2.1, atk: 12, spd: 1.0, xp: 8, loot: [['cuir_sanglier', 0.7, 1], ['defense_sanglier', 0.3, 1], ['tissu', 0.08, 1]] },
   grand_sanglier: { n: 'Grand Sanglier', boss: true, hp: 700, speed: 1.2, atk: 22, spd: 0.9, xp: 80, money: [80, 150], loot: [['cuirasse_sanglier', 1, 1], ['defense_sanglier', 1, 3], ['cuir_sanglier', 1, 4]] },
-  roi_slime: { n: 'Roi des slimes', boss: true, hp: 520, speed: 1.0, atk: 18, spd: 0.85, xp: 60, money: [100, 180], loot: [['ruby', .5, 1], ['emerald', .5, 1], ['slime', 1, 5], ['tissu', .6, 2]] },   // 27/11 (lot 10) : boss de la caverne 💡
+  roi_slime: { n: 'Roi des slimes', boss: true, hp: 520, speed: 1.0, atk: 18, spd: 0.85, xp: 60, money: [100, 180], loot: [['gelee_royale', 1, 1], ['ruby', .5, 1], ['emerald', .5, 1], ['slime', 1, 5], ['tissu', .6, 2]] },   // 27/11 (lot 10) ; 14/12 : gelée royale pour Merlin : boss de la caverne 💡
   // 14/12 : boss plus profonds de la Caverne sombre (composants de Merlin) et monstres des mines 💡
   golem: { n: 'Golem de pierre', boss: true, hp: 900, speed: .8, atk: 24, spd: .7, xp: 90, money: [150, 250], loot: [['coeur_golem', 1, 1], ['stone', 1, 10], ['casque_fer', .5, 1]] },
   reine_araignee: { n: 'Reine araignée', boss: true, hp: 1200, speed: 1.4, atk: 28, spd: 1.1, xp: 120, money: [200, 320], loot: [['soie_reine', 1, 1], ['tissu', 1, 4], ['brassieres_fer', .5, 1]] },

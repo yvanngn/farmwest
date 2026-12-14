@@ -40,3 +40,20 @@ test('14/12 : boss de la Caverne sombre selon la profondeur, dragon au fond des 
   const { g, S } = makeGame({ state: {} }); newRoom(g, 5, 'W', true); assert.equal(S.wild.type, 'boss'); assert.ok(S.wild.mine);
   newRoom(g, 2, 'W', false); assert.ok(!S.wild.mine);
 });
+
+// 14/12 (rejeu de bout en bout) : chaque étape de la quête par les vrais combats
+import { QUESTS } from '../src/systems/quests.js';
+import { startBattle, heroAct } from '../src/systems/battle.js';
+const gagne = (g, type) => { const e = { type, hp: 1 }; g.enemies = [e]; startBattle(g, e); for (let i = 0; i < 20 && !g.battle.over; i++) { g.battle.turn = true; heroAct(g, { act: 'attack' }); } const ok = g.battle.over; g.battle = null; return ok; };
+test('14/12 : quête de la magie jouée de bout en bout (boss, potion, porte, dragon)', () => {
+  const { g, S } = makeGame({ state: {} });
+  const fait = () => QUESTS.magie.steps.filter(s => s.done(S)).length;
+  levelMails(g, 8); for (let i = 0; i < 12 && !S.mail.merlinRead; i++) openMailbox(g);
+  merlinTalk(g, MERLIN);
+  for (const boss of Object.values(COMPOS)) assert.ok(gagne(g, boss), boss);
+  for (const id of Object.keys(COMPOS)) assert.ok(S.inv[id] > 0, 'composant ' + id + ' tombé du boss');
+  assert.equal(merlinTalk(g, MERLIN), 'potion');
+  assert.ok(porteMines(g));
+  assert.ok(gagne(g, 'dragon')); assert.ok(S.quests.magie.dragon);
+  assert.equal(fait(), QUESTS.magie.steps.length, 'toutes les étapes cochées');
+});

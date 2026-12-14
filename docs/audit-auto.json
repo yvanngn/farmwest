@@ -1,6 +1,6 @@
 {
- "date": "12/12/2026 23:52:41",
- "version": "0.6.126",
+ "date": "14/12/2026 07:14:22",
+ "version": "0.6.138",
  "deadFiles": [
   {
    "file": "src/render/sheets.js",
@@ -268,13 +268,13 @@
   },
   {
    "file": "src/render/renderer.js",
-   "lines": 1144,
-   "kb": 122
+   "lines": 1218,
+   "kb": 129
   },
   {
    "file": "src/world/scenes.js",
-   "lines": 1437,
-   "kb": 115
+   "lines": 1508,
+   "kb": 120
   },
   {
    "file": "src/render/sprites.js",
@@ -283,7 +283,7 @@
   },
   {
    "file": "src/data/npcs.js",
-   "lines": 747,
+   "lines": 750,
    "kb": 64
   },
   {
@@ -335,7 +335,7 @@
    "file": "src/core/events.js",
    "lines": 10,
    "direct": [],
-   "indirect": 75
+   "indirect": 77
   },
   {
    "file": "src/core/game.js",
@@ -345,7 +345,7 @@
     "helpers.js",
     "jouable.test.js"
    ],
-   "indirect": 72
+   "indirect": 74
   },
   {
    "file": "src/core/genre.js",
@@ -353,7 +353,7 @@
    "direct": [
     "genre.test.js"
    ],
-   "indirect": 99
+   "indirect": 102
   },
   {
    "file": "src/core/hash.js",
@@ -363,7 +363,7 @@
   },
   {
    "file": "src/core/state.js",
-   "lines": 121,
+   "lines": 123,
    "direct": [
     "atelier-perso.test.js",
     "audit-couverture.test.js",
@@ -390,7 +390,7 @@
     "tooltuto.test.js",
     "wild.test.js"
    ],
-   "indirect": 60
+   "indirect": 62
   },
   {
    "file": "src/net/games.js",
@@ -403,7 +403,7 @@
   },
   {
    "file": "src/net/market.js",
-   "lines": 44,
+   "lines": 45,
    "direct": [
     "audit-couverture.test.js"
    ],
@@ -411,7 +411,7 @@
   },
   {
    "file": "src/net/multiplayer.js",
-   "lines": 119,
+   "lines": 120,
    "direct": [
     "debut.test.js",
     "duel.test.js",
@@ -457,7 +457,7 @@
   },
   {
    "file": "src/systems/actions.js",
-   "lines": 291,
+   "lines": 296,
    "direct": [
     "cachette.test.js",
     "camp.test.js",
@@ -504,7 +504,7 @@
     "debut.test.js",
     "rapports.test.js"
    ],
-   "indirect": 96
+   "indirect": 99
   },
   {
    "file": "src/systems/alchemy.js",
@@ -512,7 +512,7 @@
    "direct": [
     "alchemy.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/animals.js",
@@ -526,15 +526,16 @@
   },
   {
    "file": "src/systems/battle.js",
-   "lines": 227,
+   "lines": 239,
    "direct": [
     "battle.test.js",
     "dedale.test.js",
     "duel.test.js",
     "forge.test.js",
+    "magie.test.js",
     "wild.test.js"
    ],
-   "indirect": 94
+   "indirect": 96
   },
   {
    "file": "src/systems/bigrock.js",
@@ -543,7 +544,7 @@
     "carriere.test.js",
     "dedale.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/blockers.js",
@@ -566,6 +567,7 @@
    "lines": 265,
    "direct": [
     "arcade-duo.test.js",
+    "audit-evenements.test.js",
     "brawl.test.js",
     "perso.test.js",
     "stats.test.js"
@@ -579,7 +581,7 @@
     "brawl.test.js",
     "nuit27.test.js"
    ],
-   "indirect": 8
+   "indirect": 9
   },
   {
    "file": "src/systems/bynou.js",
@@ -595,12 +597,13 @@
    "direct": [
     "cachette.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/calendar.js",
    "lines": 58,
    "direct": [
+    "audit-evenements.test.js",
     "village.test.js"
    ],
    "indirect": 49
@@ -616,11 +619,12 @@
   },
   {
    "file": "src/systems/cave.js",
-   "lines": 96,
+   "lines": 100,
    "direct": [
+    "magie.test.js",
     "wild.test.js"
    ],
-   "indirect": 98
+   "indirect": 100
   },
   {
    "file": "src/systems/chantier.js",
@@ -655,7 +659,7 @@
    "direct": [
     "clinic.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/coach.js",
@@ -704,7 +708,7 @@
     "level.test.js",
     "pots.test.js"
    ],
-   "indirect": 94
+   "indirect": 97
   },
   {
    "file": "src/systems/coopjob.js",
@@ -712,7 +716,7 @@
    "direct": [
     "coopjob.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/counters.js",
@@ -721,7 +725,7 @@
     "counters.test.js",
     "routines.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/craftquests.js",
@@ -729,7 +733,7 @@
    "direct": [
     "craftquests.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/cuisine.js",
@@ -761,7 +765,7 @@
    "direct": [
     "duel.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/ecole.js",
@@ -769,7 +773,7 @@
    "direct": [
     "ecole.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/economy.js",
@@ -800,13 +804,14 @@
   },
   {
    "file": "src/systems/equip.js",
-   "lines": 30,
+   "lines": 33,
    "direct": [
     "economy.test.js",
     "equip.test.js",
-    "forge.test.js"
+    "forge.test.js",
+    "magie.test.js"
    ],
-   "indirect": 10
+   "indirect": 98
   },
   {
    "file": "src/systems/etal.js",
@@ -815,7 +820,7 @@
     "counters.test.js",
     "quetes2011.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/examine.js",
@@ -831,7 +836,7 @@
    "direct": [
     "ghost.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/farming.js",
@@ -868,6 +873,7 @@
    "file": "src/systems/fete.js",
    "lines": 166,
    "direct": [
+    "audit-evenements.test.js",
     "debut.test.js",
     "fete.test.js",
     "fetes.test.js",
@@ -875,16 +881,17 @@
     "routines.test.js",
     "social.test.js"
    ],
-   "indirect": 93
+   "indirect": 95
   },
   {
    "file": "src/systems/fetes.js",
    "lines": 188,
    "direct": [
+    "audit-evenements.test.js",
     "fetes.test.js",
     "routines.test.js"
    ],
-   "indirect": 97
+   "indirect": 99
   },
   {
    "file": "src/systems/fishing.js",
@@ -909,7 +916,7 @@
    "direct": [
     "forge.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/furniture.js",
@@ -933,7 +940,7 @@
    "direct": [
     "ghost.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/golgolas.js",
@@ -942,20 +949,22 @@
     "golgolas.test.js",
     "patch07b.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/grange.js",
-   "lines": 53,
+   "lines": 57,
    "direct": [
+    "batiments.test.js",
     "debut.test.js"
    ],
-   "indirect": 33
+   "indirect": 100
   },
   {
    "file": "src/systems/grattage.js",
    "lines": 18,
    "direct": [
+    "audit-evenements.test.js",
     "fetes.test.js"
    ],
    "indirect": 0
@@ -967,7 +976,7 @@
     "batiments.test.js",
     "home.test.js"
    ],
-   "indirect": 100
+   "indirect": 102
   },
   {
    "file": "src/systems/horses.js",
@@ -1015,7 +1024,7 @@
     "social.test.js",
     "stats.test.js"
    ],
-   "indirect": 85
+   "indirect": 88
   },
   {
    "file": "src/systems/jobs.js",
@@ -1024,7 +1033,7 @@
     "debut.test.js",
     "pots.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/journal.js",
@@ -1050,17 +1059,26 @@
     "zonetrees.test.js",
     "zoo.test.js"
    ],
-   "indirect": 91
+   "indirect": 93
+  },
+  {
+   "file": "src/systems/magie.js",
+   "lines": 43,
+   "direct": [
+    "magie.test.js"
+   ],
+   "indirect": 101
   },
   {
    "file": "src/systems/mail.js",
-   "lines": 110,
+   "lines": 112,
    "direct": [
     "alchemy.test.js",
     "carriere.test.js",
     "champ.test.js",
     "forge.test.js",
     "level.test.js",
+    "magie.test.js",
     "stand.test.js",
     "week1.test.js",
     "wild.test.js",
@@ -1083,18 +1101,19 @@
     "wild.test.js",
     "world-animals-market.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/mounds.js",
-   "lines": 79,
+   "lines": 97,
    "direct": [
     "mounds.test.js",
     "multi-maison.test.js",
     "outils.test.js",
+    "rouky.test.js",
     "zonetrees.test.js"
    ],
-   "indirect": 54
+   "indirect": 53
   },
   {
    "file": "src/systems/movement.js",
@@ -1129,7 +1148,7 @@
     "nature.test.js",
     "outils.test.js"
    ],
-   "indirect": 93
+   "indirect": 96
   },
   {
    "file": "src/systems/netclock.js",
@@ -1155,7 +1174,7 @@
     "npcwalk.test.js",
     "routines.test.js"
    ],
-   "indirect": 96
+   "indirect": 99
   },
   {
    "file": "src/systems/pages.js",
@@ -1177,7 +1196,7 @@
    "file": "src/systems/placement.js",
    "lines": 34,
    "direct": [],
-   "indirect": 99
+   "indirect": 102
   },
   {
    "file": "src/systems/plage.js",
@@ -1197,7 +1216,7 @@
     "economy.test.js",
     "outils.test.js"
    ],
-   "indirect": 94
+   "indirect": 97
   },
   {
    "file": "src/systems/players.js",
@@ -1217,7 +1236,7 @@
     "pots.test.js",
     "zonetrees.test.js"
    ],
-   "indirect": 94
+   "indirect": 97
   },
   {
    "file": "src/systems/prixCommun.js",
@@ -1231,11 +1250,11 @@
    "file": "src/systems/quarry.js",
    "lines": 26,
    "direct": [],
-   "indirect": 99
+   "indirect": 102
   },
   {
    "file": "src/systems/quests.js",
-   "lines": 254,
+   "lines": 267,
    "direct": [
     "carriere.test.js",
     "champ.test.js",
@@ -1251,6 +1270,7 @@
     "igorvisit.test.js",
     "interface.test.js",
     "level.test.js",
+    "magie.test.js",
     "pages.test.js",
     "quetes2011.test.js",
     "rouky.test.js",
@@ -1285,7 +1305,7 @@
    "direct": [
     "redrhum.test.js"
    ],
-   "indirect": 99
+   "indirect": 102
   },
   {
    "file": "src/systems/registreCommun.js",
@@ -1304,11 +1324,11 @@
     "home.test.js",
     "rapports.test.js"
    ],
-   "indirect": 95
+   "indirect": 98
   },
   {
    "file": "src/systems/resources.js",
-   "lines": 118,
+   "lines": 117,
    "direct": [
     "combat-resources.test.js",
     "debut.test.js",
@@ -1326,7 +1346,7 @@
     "quetes2011.test.js",
     "social.test.js"
    ],
-   "indirect": 96
+   "indirect": 99
   },
   {
    "file": "src/systems/rouky.js",
@@ -1335,15 +1355,16 @@
     "fishing.test.js",
     "rouky.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/saloon.js",
    "lines": 84,
    "direct": [
+    "audit-evenements.test.js",
     "saloon.test.js"
    ],
-   "indirect": 98
+   "indirect": 100
   },
   {
    "file": "src/systems/skills.js",
@@ -1354,11 +1375,11 @@
     "progression.test.js",
     "world-animals-market.test.js"
    ],
-   "indirect": 95
+   "indirect": 98
   },
   {
    "file": "src/systems/social.js",
-   "lines": 389,
+   "lines": 393,
    "direct": [
     "cachette.test.js",
     "carriere.test.js",
@@ -1376,7 +1397,7 @@
     "week.test.js",
     "world-animals-market.test.js"
    ],
-   "indirect": 84
+   "indirect": 87
   },
   {
    "file": "src/systems/stair.js",
@@ -1385,7 +1406,7 @@
     "escalier.test.js",
     "igorvisit.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/stand.js",
@@ -1404,7 +1425,7 @@
     "stats.test.js",
     "week1.test.js"
    ],
-   "indirect": 99
+   "indirect": 102
   },
   {
    "file": "src/systems/succes.js",
@@ -1417,7 +1438,7 @@
   },
   {
    "file": "src/systems/texts.js",
-   "lines": 135,
+   "lines": 141,
    "direct": [
     "nuit27.test.js",
     "pages.test.js",
@@ -1430,7 +1451,7 @@
   },
   {
    "file": "src/systems/time.js",
-   "lines": 116,
+   "lines": 118,
    "direct": [
     "clinic.test.js",
     "combat-resources.test.js",
@@ -1473,7 +1494,7 @@
    "direct": [
     "veto.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/weather.js",
@@ -1482,7 +1503,7 @@
     "patch07b.test.js",
     "time-weather.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/week1.js",
@@ -1490,21 +1511,22 @@
    "direct": [
     "week1.test.js"
    ],
-   "indirect": 62
+   "indirect": 63
   },
   {
    "file": "src/systems/wild.js",
-   "lines": 169,
+   "lines": 173,
    "direct": [
     "debut.test.js",
     "wild.test.js"
    ],
-   "indirect": 97
+   "indirect": 100
   },
   {
    "file": "src/systems/wishes.js",
    "lines": 25,
    "direct": [
+    "audit-evenements.test.js",
     "texts.test.js",
     "village.test.js"
    ],
@@ -1516,7 +1538,7 @@
    "direct": [
     "zonetrees.test.js"
    ],
-   "indirect": 98
+   "indirect": 101
   },
   {
    "file": "src/systems/zoo.js",
@@ -1524,7 +1546,7 @@
    "direct": [
     "zoo.test.js"
    ],
-   "indirect": 54
+   "indirect": 55
   }
  ],
  "netHooks": [

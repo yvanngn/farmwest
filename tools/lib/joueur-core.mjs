@@ -14,7 +14,7 @@ import { igorTick } from '../../src/systems/igorvisit.js';
 import { week1Tick, week1Rewards, readWeek1, week1Unread } from '../../src/systems/week1.js';
 import { questXpTick, seedQuestXp } from '../../src/systems/level.js';
 import { standTick, listItem } from '../../src/systems/stand.js';
-import { etalTick } from '../../src/systems/etal.js';
+import { etalTick, endEtalScene } from '../../src/systems/etal.js';
 import { feteTick, feteDue } from '../../src/systems/fete.js';
 import { deployTent, sleepTent } from '../../src/systems/camp.js';
 import { openMailbox } from '../../src/systems/mail.js';
@@ -36,6 +36,7 @@ import { BUSHES } from '../../src/data/recipes.js';
 import { FETE_FROM } from '../../src/systems/fete.js';
 import { hasUnread } from '../../src/systems/mail.js';
 import { till, plant, harvest, canTill } from '../../src/systems/farming.js';
+import { agriOk } from '../../src/systems/skills.js';
 import { isRipe } from '../../src/systems/farming.js';
 import { consume } from '../../src/systems/player.js';
 import { sellItems, buy } from '../../src/systems/economy.js';
@@ -131,7 +132,7 @@ function pass(ms = 700) {
   safe('temps', () => tickTime(g, ms)); safe('statistiques', () => statsTick(g, ms));   // (argent gagné / dépensé, comme la boucle du jeu)
   // ce que la boucle du jeu fait 4 fois par seconde (main.js, hudT)
   safe('igor', () => igorTick(g, false)); safe('semaine', () => { week1Tick(g); week1Rewards(g); });
-  safe('xp quêtes', () => questXpTick(g, QUESTS)); safe('étal', () => { standTick(g); etalTick(g); }); safe('fête', () => feteTick(g)); safe('lettres', () => { letterTick(g); rockLetterTick(g); });
+  safe('xp quêtes', () => questXpTick(g, QUESTS)); safe('étal', () => { standTick(g); etalTick(g); if (g.etalScene) { endEtalScene(g, false); g.etalScene = null; g.cutscene = false; } }); safe('fête', () => feteTick(g)); safe('lettres', () => { letterTick(g); rockLetterTick(g); });
 }
 const visited = new Set(['farm']);
   const go = (scene) => { visited.add(scene); if (g.S.scene !== scene) safe('changer de zone : ' + scene, () => enterScene(g, scene, spawnIn(g.S, scene))); pass(300); };   // point d'arrivée de la zone (comme la téléportation du mode test)
@@ -155,6 +156,9 @@ const coopLeft = k => isRepaired(g.S, 'grange') && g.S.coopJob && !g.S.coopJob.d
 const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + 5;
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
+/* première graine du sac (le blé ne se trouve plus gratuitement) */
+const semable = id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].seed && agriOk(g.S, ITEMS[id]) && (ITEMS[id].season == null || ITEMS[id].season === (g.S.season || 0));
+const graine = () => (semable('wheat_seed') ? 'wheat_seed' : null) || Object.keys(g.S.inv).find(semable);
 const STRATS = [
   // 04/12 (l'utilisateur) : quêtes, puis bois et pierres tant qu'il y a de l'énergie ; ensuite (sans énergie) cueillir, cuisiner, manger
   { n: 'courrier', serves: ['champ.courrier', 'golgolas.lettre', 'forge.lettre', 'monstres.lettre'],
@@ -247,24 +251,24 @@ const STRATS = [
   { n: 'manger', serves: [], want: () => P.eat && g.S.energy < (Math.max(0.3, P.stopE) + 0.05) * (g.S.maxE || 100) && Object.keys(g.S.inv).some(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20), run: () => {
     const id = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat).sort((a, b) => ITEMS[b].eat.e - ITEMS[a].eat.e)[0];
     const e0 = g.S.energy; safe('manger', () => consume(g, id)); clock.t += 1500; g.eating = null; g.eatE = (g.eatE || 0) + Math.max(0, g.S.energy - e0); } },
-  { n: 'champ', serves: ['champ.becher', 'champ.semer', 'champ.recolter', 'agri.becher', 'agri.semer', 'agri.recolter'], want: () => (g.S.tools || {}).shovel && (inv('wheat_seed') > 0 || Object.values(g.S.plots || {}).some(p => safe('', () => isRipe(p, clock.t)))) && g.fieldDay !== day() && !tired(), run: () => {
+  { n: 'champ', serves: ['champ.becher', 'champ.semer', 'champ.recolter', 'agri.becher', 'agri.semer', 'agri.recolter'], want: () => (g.S.tools || {}).shovel && (graine() || Object.values(g.S.plots || {}).some(p => safe('', () => isRipe(p, clock.t)))) && g.fieldDay !== day() && !tired(), run: () => {
     g.fieldDay = day(); go('farm'); let n = 0;
     if ((g.S.tools || {}).sickle) { g.S.sel = 'sickle'; for (const k of Object.keys(g.S.plots || {})) { const [x, y] = k.split(',').map(Number); if (safe('', () => isRipe(g.S.plots[k], clock.t))) { at(x, y); safe('récolter', () => harvest(g, x, y)); pass(); n++; break; } } collect(); }
     g.S.sel = 'shovel';
-    for (let y = 12; y < 24 && inv('wheat_seed') > 0 && n < 30; y++) for (let x = 14; x < 22 && inv('wheat_seed') > 0 && n < 30; x++) {
+    for (let y = 12; y < 24 && graine() && n < 30; y++) for (let x = 14; x < 22 && graine() && n < 30; x++) {
       if (g.S.objs[x + ',' + y] || (g.S.plots || {})[x + ',' + y]) continue;
       if (!safe('', () => canTill(g.S, x, y))) continue;
-      at(x, y); safe('bêcher', () => till(g, x, y)); safe('semer', () => plant(g, x, y, 'wheat_seed')); pass(400); n++;
+      at(x, y); safe('bêcher', () => till(g, x, y)); safe('semer', () => plant(g, x, y, graine())); pass(400); n++;
     }
-    if (!n) return 'rien à semer'; } },
+    if (!n) return 'rien à semer (graine ' + graine() + ')'; return 'semé ' + n + ' ' + Object.keys(g.S.plots || {}).length; } },
   { n: 'vendre aux marchands', serves: [], want: () => g.shopDay !== day() && Object.keys(g.S.inv).some(id => (g.S.inv[id] || 0) > 30 && !['wood', 'stone', 'tent'].includes(id)), run: () => {
     g.shopDay = day(); go('town');
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) if ((g.S.inv[id] || 0) > 10 && ITEMS[id] && !ITEMS[id].tool && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - 10; if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     pass(); go('farm'); } },
-  { n: 'acheter des graines', serves: ['champ.semer', 'agri.semer'], want: () => (g.S.tools || {}).shovel && inv('wheat_seed') < 5 && g.S.money > 80 && g.seedDay !== day(), run: () => {
-    g.seedDay = day(); go('town'); const ids = Object.keys(ITEMS).filter(id => ITEMS[id].seed && ITEMS[id].buy).sort((a, b) => ITEMS[a].buy - ITEMS[b].buy);
+  { n: 'acheter des graines', serves: ['champ.semer', 'agri.semer'], want: () => (g.S.tools || {}).shovel && !graine() && g.S.money > 80 && g.seedDay !== day(), run: () => {
+    g.seedDay = day(); go('town'); const ids = Object.keys(ITEMS).filter(id => ITEMS[id].seed && ITEMS[id].buy && agriOk(g.S, ITEMS[id])).sort((a, b) => (b === 'wheat_seed') - (a === 'wheat_seed') || ITEMS[a].buy - ITEMS[b].buy);
     let n = 0; for (const id of ids) { const k = Math.min(20, Math.floor((g.S.money * 0.3) / ITEMS[id].buy)); if (k > 0 && safe('acheter', () => buy(g, id, k))) { n += k; break; } }
-    go('farm'); if (!n) return 'rien à acheter'; } },
+    go('farm'); if (!n) return 'rien à acheter (sac : ' + Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length + ')'; } },
   { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
     g.roomDay = day();   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
     const keepN = id => RELICS[id] || (id === 'bone' && !(g.S.tools || {}).rod) || /_seed$/.test(id) ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille' || r === 'sac_toile') ? 40 : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;

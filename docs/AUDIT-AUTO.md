@@ -1,4 +1,4 @@
-# Audit automatique du code — 12/12/2026 23:52:41 (v0.6.126)
+# Audit automatique du code — 14/12/2026 07:14:22 (v0.6.138)
 
 Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé). Ce sont des **pistes** : chaque ligne se vérifie avant de supprimer ou corriger (noms construits à la volée, chargements dynamiques).
 
@@ -13,7 +13,7 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 | Entorses aux règles dans src/systems | 0 |
 | Textes écrits en dur (toast / bulle) | 0 |
 | Commentaires « plus tard / provisoire / TODO » | 90 |
-| Fichiers systems/net/core sans test direct | 4 / 119 |
+| Fichiers systems/net/core sans test direct | 4 / 120 |
 
 ## Fichiers de src/ jamais chargés par le jeu (1)
 - `src/render/sheets.js` (utilisé par des tests)
@@ -90,10 +90,10 @@ Rien à signaler.
 ## Fichiers de code longs (8)
 - `src/render/sheets.js` (58 lignes, 2604 Ko)
 - `src/render/mapimage.js` (3 lignes, 458 Ko)
-- `src/render/renderer.js` (1144 lignes, 122 Ko)
-- `src/world/scenes.js` (1437 lignes, 115 Ko)
+- `src/render/renderer.js` (1218 lignes, 129 Ko)
+- `src/world/scenes.js` (1508 lignes, 120 Ko)
 - `src/render/sprites.js` (859 lignes, 75 Ko)
-- `src/data/npcs.js` (747 lignes, 64 Ko)
+- `src/data/npcs.js` (750 lignes, 64 Ko)
 - `src/main.js` (662 lignes, 55 Ko)
 - `src/vendor/common.js` (671 lignes, 33 Ko)
 
@@ -103,9 +103,9 @@ Rien à signaler.
 - `docs/sprites/carriere_haut-v3.png` (2.6 Mo)
 
 ## Systèmes sans test direct (du plus long au plus court) (4)
-- `src/systems/placement.js` (34 lignes, touché indirectement par 99 tests)
-- `src/systems/quarry.js` (26 lignes, touché indirectement par 99 tests)
-- `src/core/events.js` (10 lignes, touché indirectement par 75 tests)
+- `src/systems/placement.js` (34 lignes, touché indirectement par 102 tests)
+- `src/systems/quarry.js` (26 lignes, touché indirectement par 102 tests)
+- `src/core/events.js` (10 lignes, touché indirectement par 77 tests)
 - `src/core/hash.js` (3 lignes, touché indirectement par 6 tests)
 
 ## Systèmes qui parlent au réseau (à vérifier en solo ET en multi) (12)
