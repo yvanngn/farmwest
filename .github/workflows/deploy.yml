@@ -8,7 +8,7 @@ on:
     paths-ignore: ['docs/**', '**/*.md']
   workflow_dispatch:
 # 28/11 : les séries de tests tournent en parallèle (jobs séparés) ; le déploiement attend qu'elles aient toutes réussi.
-# 04/12 : 5 jobs (jeu, serveur, test à deux, robot, Farm Ball) ; rien ne tourne si seule la documentation change.
+# 15/12 : 4 jobs (jeu, serveur, test à deux, robot) ; Farm Ball n'est plus testé dans l'Action (décision de l'utilisateur) ; rien ne tourne si seule la documentation change.
 jobs:
   tests:
     name: Tests du jeu
@@ -73,26 +73,9 @@ jobs:
         with: { node-version: 22 }
       - name: Robot qui touche l'écran au hasard (le jeu ne doit jamais se figer)
         run: node tools/robot.mjs 4 7
-  farmball:
-    name: Farm Ball à deux
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with: { fetch-depth: 0 }   # (pour comparer avec le push précédent : voir « Farm Ball à deux »)
-      - uses: actions/setup-node@v5
-        with: { node-version: 22 }
-      - name: Farm Ball à deux (seulement si le code de Farm Ball a changé)
-        env: { AVANT: '${{ github.event.before }}', EVENT: '${{ github.event_name }}' }
-        run: |
-          # 28/11 : ce test est long et sensible ; il ne sert que si Farm Ball, le relais réseau ou le test lui-même ont changé.
-          # Au moindre doute (lancement manuel, comparaison impossible, historique réécrit) : on le lance.
-          FICHIERS='^(src/systems/brawl\.js|src/systems/brawlchars\.js|src/ui/arcade\.js|src/data/arcadetexts\.js|src/net/multiplayer\.js|server/server\.js|tools/arcade-duo\.mjs)$'
-          if [ "$EVENT" != push ] || ! CHANGES=$(git diff --name-only "$AVANT" HEAD 2>/dev/null); then CHANGES=FORCE; fi
-          if [ "$CHANGES" = FORCE ] || echo "$CHANGES" | grep -Eq "$FICHIERS"; then node tools/arcade-duo.mjs
-          else echo "Farm Ball inchangé depuis le dernier push : test à deux ignoré."; fi
   deploy:
     name: Déploiement VPS
-    needs: [tests, serveur, duo, robot, farmball]
+    needs: [tests, serveur, duo, robot]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
