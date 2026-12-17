@@ -527,7 +527,6 @@ window.Engine = {
   game: g,
   registerNPC: n => registerNPC(g, n),
   talk: id => talk(g, id),
-  gift: (id, item) => gift(g, id, item, add)
 };
 
 // Boucle
