@@ -6,12 +6,13 @@
 - **5 par habitant** (24 habitants, 120 en tout), avec des objets, des lieux et des activités qui changent.
 - Annoncé par un petit mot sur le **panneau d'affichage** et une icône **petite main** au-dessus de la tête (différente du « ! » des quêtes).
 - 5 à 10 secondes, sans énergie ni pénalité ; disparaît le soir ; un peu d'amitié en plus.
+- **Routines** (validé) : elles ne changent pas. On ne tire le matin que ce qui est possible ce jour-là ; le panneau dit où et jusqu'à quelle heure ; la petite main ne s'affiche que si l'habitant est arrêté au bon endroit ; il attend pendant le coup de main ; rien les jours de fête ni pendant une scène de l'histoire (jours non comptés dans la limite de 2).
 
 ## Liste (✅ validé à l'oral, 💡 proposé)
-1. Manu : ✅ papiers envolés · ✅ affiche de travers · 💡 retrouver son chapeau emporté par le vent · 💡 tenir le ruban d'une inauguration · 💡 l'aider à répéter son discours
-2. Remy : ✅ marmite qui déborde · ✅ porter un plat · 💡 retrouver un ingrédient au marché · 💡 goûter et deviner ce qui manque · 💡 chasser une poule de la cuisine
-3. Ed : ✅ faire glisser une chope · ✅ redresser les chaises · 💡 rouler un tonneau jusqu'au saloon · 💡 réaccorder le piano · 💡 retrouver un chapeau oublié et son propriétaire
-4. Suzie : ✅ pain au bon moment · ✅ sac de farine · 💡 livrer une brioche encore chaude · 💡 éloigner les pigeons de l'étal · 💡 décorer un gâteau
+1. Manu : ✅ papiers envolés · ✅ affiche de travers · ✅ retrouver son chapeau emporté par le vent · ✅ tenir le ruban d'une inauguration · ✅ l'aider à répéter son discours
+2. Remy : ✅ marmite qui déborde · ✅ porter un plat · ✅ retrouver un ingrédient au marché · ✅ goûter et deviner ce qui manque · ✅ chasser une poule de la cuisine
+3. Ed : ✅ faire glisser une chope · ✅ redresser les chaises · ✅ rouler un tonneau jusqu'au saloon · ✅ réaccorder le piano · ✅ retrouver un chapeau oublié et son propriétaire
+4. Suzie : ✅ pain au bon moment · ✅ sac de farine · ✅ livrer une brioche encore chaude · ✅ éloigner les pigeons de l'étal · ✅ décorer un gâteau
 5. Harry : ✅ fouiller la sciure devant l'atelier (clous, crayon, très rarement une petite bague) · ✅ tenir une planche sur un chantier en ville · ✅ ramasser les tuiles tombées d'un toit · 💡 planter un clou bien droit · 💡 lui apporter son mètre oublié
 6. Igor : ✅ soufflet en rythme · ✅ tremper une pièce brûlante · 💡 rapporter un fer à cheval égaré · 💡 tenir le cheval pendant le ferrage · 💡 trier les clous par taille
 7. Hailey : ✅ bandages · ✅ trousse jusqu'au patient · 💡 cueillir une plante qui soigne · 💡 rattraper un patient qui se sauve avant la piqûre · 💡 livrer un remède
