@@ -20,11 +20,11 @@
 8. Luna : ✅ oiseaux du potager · ✅ épouvantail · ✅ rattraper une poule échappée · ✅ refermer une barrière avant que la chèvre sorte · ✅ trier ses graines mélangées
 9. Franck : ✅ enveloppe tombée · ✅ éclairer son chemin · ✅ deviner une adresse effacée · ✅ calmer un chien qui bloque le passage · ✅ porter un colis trop lourd
 10. Myst : ✅ animal blessé · ✅ chat apeuré · ✅ retirer une épine d'une patte · ✅ remettre un oisillon dans son nid · ✅ donner le biberon à un agneau
-11. Jojo : ✅ traces jusqu'à un objet volé · ✅ avis de recherche · 💡 retrouver les clés de la prison · 💡 raccompagner un client du saloon · 💡 calmer une dispute sur la place
-12. Sara : ✅ rattraper un lapin · ✅ retrouver un de ses chats · 💡 brosser un poney · 💡 remplir les gamelles dans le bon ordre · 💡 ramener un chiot à sa maison
-13. Gérald : 💡 caisse de légumes · 💡 mouches de la vitrine · 💡 récupérer une saucisse volée par un chien · 💡 cacher ses carottes quand un client arrive · 💡 peser une commande
-14. Mikou : 💡 poisson qui saute · 💡 glace qui fond · 💡 éloigner une mouette · 💡 décharger une caisse au port · 💡 ranger les poissons par taille
-15. Michou : 💡 boîtes qui tombent · 💡 rythme du ukulélé · 💡 retrouver une corde du ukulélé · 💡 compter la caisse · 💡 livrer un paquet oublié
+11. Jojo : ✅ traces jusqu'à un objet volé · ✅ avis de recherche · ✅ retrouver les clés de la prison · ✅ raccompagner un client du saloon · ✅ calmer une dispute sur la place
+12. Sara : ✅ rattraper un lapin · ✅ retrouver un de ses chats · ✅ brosser un poney · ✅ remplir les gamelles dans le bon ordre · ✅ ramener un chiot à sa maison
+13. Gérald : ✅ caisse de légumes · ✅ mouches de la vitrine · ✅ récupérer une saucisse volée par un chien · ✅ cacher ses carottes quand un client arrive · ✅ peser une commande
+14. Mikou : ✅ poisson qui saute · ✅ glace qui fond · ✅ éloigner une mouette · ✅ décharger une caisse au port · ✅ ranger les poissons par taille
+15. Michou : ✅ boîtes qui tombent · ✅ rythme du ukulélé · ✅ retrouver une corde du ukulélé · ✅ compter la caisse · ✅ livrer un paquet oublié
 16. Ivan : 💡 vase cassé · 💡 épousseter une vitrine · 💡 remettre un squelette dans l'ordre · 💡 redresser les tableaux · 💡 déterrer un fossile près du musée
 17. Mary : 💡 ranger trois livres · 💡 trouver qui fait du bruit · 💡 retrouver un livre oublié sur un banc · 💡 recoller une page arrachée · 💡 tenir l'échelle
 18. Mme Lilly : 💡 effacer le tableau · 💡 compter les craies · 💡 ramener un élève qui traîne · 💡 récupérer le ballon sur le toit · 💡 sonner la cloche à l'heure
@@ -34,3 +34,4 @@
 22. Golgolas : 💡 arroser sans noyer · 💡 ranger ses pierres · 💡 attraper une luciole au crépuscule · 💡 rester immobile pour ne pas faire fuir un cerf · 💡 replanter une pousse
 23. Merlin : 💡 fiole qui tombe · 💡 bonne couleur · 💡 rattraper son balai · 💡 rattraper son chapeau qui vole · 💡 retrouver un mot de sa formule
 24. Lony : 💡 retrouver Mister Bunny · 💡 l'accompagner à l'école · 💡 chasser le monstre sous le lit · 💡 recoudre l'oreille de Mister Bunny · 💡 faire une course
+25. Bynou (le chat) : ✅ le faire descendre d'un arbre · ✅ retrouver sa pelote de laine · ✅ le sortir d'un tonneau · ✅ le ramener chez Ed quand il s'est enfui · ✅ l'empêcher de voler un poisson chez Mikou
