@@ -34,6 +34,10 @@ import { placePot, cookPot, usePot } from '../../src/systems/pots.js';
 import { BUSHES } from '../../src/data/recipes.js';
 import { FETE_FROM } from '../../src/systems/fete.js';
 import { hasUnread } from '../../src/systems/mail.js';
+import { ghostTick } from '../../src/systems/ghost.js';   // 17/12 : le fil rouge
+import { fantomeTick, fantomeAct, parlerFantome, igorGhostbuster, ABRI, MAUSOLEE } from '../../src/systems/fantome.js';
+import { aDire } from '../../src/systems/fil.js';
+import { TRAPPES, CAVE, CAVE_COFFRE } from '../../src/data/fil.js';
 import { till, plant, harvest, canTill } from '../../src/systems/farming.js';
 import { agriOk } from '../../src/systems/skills.js';
 import { isRipe } from '../../src/systems/farming.js';
@@ -177,7 +181,18 @@ function combatBoss(salle, boss) {
   const how = g.battle && g.battle.over; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes: 1, hp: Math.round(g.S.hp), boss });
   if (how === 'lose') g.lostDay = day(); collect(); go('farm'); return how === 'win' ? undefined : boss + ' : ' + (how || 'trop long');
 }
+const gq = () => (g.S.quests && g.S.quests.ghost) || {}, chap = id => questVisible(g.S, id) && questProgress(g.S, id).cur < QUESTS[id].steps.length;
 const STRATS = [
+  // 17/12 : le fil rouge (data/fil.js), chapitre par chapitre
+  { n: 'fil : pleurs', serves: ['cabane.nuit'], want: () => !!gq().ratee, run: () => { go('farm'); safe('pleurs', () => ghostTick(g)); pass(); } },
+  { n: 'fil : cimetière', serves: ['fil2.voir', 'fil2.sourd', 'fil4.parle', 'fil7.rendu'], want: () => chap('fil2') || (chap('fil4') && inv('ghostbuster') > 0) || (chap('fil7') && gq().reste && !gq().veutRester), run: () => {
+    const m = g.S.minute; go('cimetiere'); g.S.minute = 1230; g.S.x = 20.5; g.S.y = 10.5; safe('voir', () => fantomeTick(g)); for (let i = 0; i < 2; i++) safe('parler au fantôme', () => parlerFantome(g)); g.S.minute = m; pass(); go('farm'); } },
+  { n: 'fil : témoins et indices', serves: ['fil3.femme', 'fil3.homme', 'fil5.indices', 'fil5.compris', 'fil6.aveu'], want: () => Object.keys(g.npcs).some(id => aDire(g.S, id) && (id !== 'rouky' || g.S.money >= ABRI.prix)), run: () => {
+    for (const id of Object.keys(g.npcs)) if (aDire(g.S, id)) { safe('écouter ' + id, () => talk(g, id)); pass(); } } },
+  { n: 'fil : Ghostbuster', serves: ['fil4.gb'], want: () => chap('fil4') && !inv('ghostbuster') && inv('iron_ore') >= 5 && inv('stone') >= 30 && inv('ruby') >= 3 && inv('emerald') >= 2, run: () => { safe('Ghostbuster', () => igorGhostbuster(g, g.npcs.igor)); pass(); } },
+  { n: 'fil : abri', serves: ['fil6.abri', 'fil6.malle'], want: () => gq().abriPaye && !gq().abriCasse && (g.S.tools || {}).pick && !tired(), run: () => { go('plage'); for (let i = 0; i < 500 && !tired() && !gq().abriCasse; i++) { safe('abri', () => fantomeAct(g, ABRI.x, ABRI.y)); if (i % 5 === 0) pass(400); } go('farm'); } },
+  { n: 'fil : cave', serves: ['fil7.cave', 'fil7.reste'], want: () => chap('fil7') && !gq().reste, run: () => { go('house'); safe('trappe', () => fantomeAct(g, TRAPPES.house.x, TRAPPES.house.y, enterScene)); g.S.scene = CAVE; safe('cave', () => fantomeAct(g, CAVE_COFFRE.x, CAVE_COFFRE.y)); pass(); go('farm'); } },
+  { n: 'fil : mausolée', serves: ['fil7.mausolee'], want: () => gq().veutRester && !gq().mausolee && inv('wood') >= 200 && inv('stone') >= 300, run: () => { go('quartier'); safe('mausolée', () => fantomeAct(g, MAUSOLEE.x, MAUSOLEE.y)); pass(); go('farm'); } },
   // 04/12 (l'utilisateur) : quêtes, puis bois et pierres tant qu'il y a de l'énergie ; ensuite (sans énergie) cueillir, cuisiner, manger
   { n: 'courrier', serves: ['champ.courrier', 'golgolas.lettre', 'forge.lettre', 'monstres.lettre'],
     want: () => g.mailDay !== day() || week1Unread(g.S) || hasUnread(g.S), run: () => { g.mailDay = day(); go('farm'); safe('boîte aux lettres', () => openMailbox(g)); safe('lettre du Maire', () => readWeek1(g)); pass(); } },

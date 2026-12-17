@@ -69,6 +69,7 @@ import { digMound, moundAt, ensureMounds } from './mounds.js';
 import { roxAt, petRox } from './rouky.js';
 import { chariotAt, hitChariot } from './chariots.js';
 import { offerOf } from './offres.js';
+import { aDire } from './fil.js';
 import { bynouAt, petBynou } from './bynou.js';
 import { openMailbox } from './mail.js';
 import { forestOpen, chopForestBlocker, chopGforetBlocker, gforetOpen } from './blockers.js';
@@ -158,7 +159,7 @@ export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
 function actHere(g, tx, ty) {
   if (g.S.toPlace && (g.S.scene || 'farm') === 'farm' && !g.inView) return placeBuilding(g, tx, ty, (x, y) => freeToBuild(g.S, x, y)) ? 'placed' : 'blocked';   // 27/11 (lot 7) : mode placement
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
-  { const f = fantomeAct(g, tx, ty) || ecoleAct(g, tx, ty) || creuserTrou(g, tx, ty); if (f) return f; }   // 06/12 : école, buisson et maison de Lony (niveau 9)   // (+ trous de la fête des fleurs)   // 04/12 : quête du fantôme (panneau du sentier, fantôme, abri de Rouky, mausolée)
+  { const f = fantomeAct(g, tx, ty, enterScene) || ecoleAct(g, tx, ty) || creuserTrou(g, tx, ty); if (f) return f; }   // 06/12 : école, buisson et maison de Lony (niveau 9)   // (+ trous de la fête des fleurs)   // 04/12 : quête du fantôme (panneau du sentier, fantôme, abri de Rouky, mausolée)
   { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty) || coopDeposit(g, tx, ty); if (m) return m; }   // 25/11 : chantier du poulailler   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
   if (g.autoTools !== false) {   // 25/11 : outil automatique (désactivable dans les réglages)
@@ -277,7 +278,7 @@ function act0(g, tx, ty) {
     if (ui === 'market') { const r = raoulTalk(g); if (r) return r; }   // 25/11 : Raoul le voyageur (2 soirs par semaine)
     { const shut = counterClosed(g.S, ui, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } }   // 27/11 (lot 4, [4]) : 9 h – 18 h, fermé le dimanche, vendeur derrière
     if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)
-    if (v && offerOf(S, SHOP_VENDOR[ui]) && g.npcs[SHOP_VENDOR[ui]]) { talk(g, SHOP_VENDOR[ui]); return 'talk'; }   // 17/12 : une quête à proposer passe avant le comptoir
+    if (v && (offerOf(S, SHOP_VENDOR[ui]) || aDire(S, SHOP_VENDOR[ui])) && g.npcs[SHOP_VENDOR[ui]]) { talk(g, SHOP_VENDOR[ui]); return 'talk'; }   // 17/12 : une quête à proposer passe avant le comptoir
     if (ui === 'library') { talk(g, 'mary'); return 'talk'; }   // 27/11 : à la bibliothèque, on parle à Mary (livres à venir)
     if (v) g.bus.emit('toast', fill(MSG.actions.bonjourEstFaut, { name: v.name }));
     g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; }

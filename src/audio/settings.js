@@ -21,7 +21,7 @@ export const effective = (s, ch) => (s[ch].on ? s[ch].vol : 0);
 
 // Une musique par ambiance.
 const MINE = new Set(['carriere', 'carriere_haut', 'dedale', 'wild']);
-const INTERIEUR = z => /^(shop_|house|maison|grange|coop|barn|pigsty|bar|clinique|musee_int|ranch_|ed|luna|franck|hailey|myst|remy|rouky|sara|resto|manu_cache)/.test(z);
+const INTERIEUR = z => /^(shop_|house|maison|grange|coop|barn|pigsty|bar|clinique|musee_int|ranch_|ed|luna|franck|hailey|myst|remy|rouky|sara|resto|manu_cache|cave_melodie)/.test(z);
 export function pickTrack(S, screen) {
   if (screen === 'title') return 'title';
   if (S.quests && S.quests.fete && S.quests.fete.on && (S.scene === 'ranch')) return 'fete';   // 22/11 : le concert de la fête d'accueil

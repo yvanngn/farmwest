@@ -164,7 +164,9 @@ Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vi
 
 ## 27. Quêtes
 - Le menu ⭐ Quêtes a trois onglets : **Principales**, **Secondaires** (mis en avant quand il y en a en cours) et **Terminées**.
-- **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne) · « La forge d’Igor » (niveau 7).
+- **L'histoire** (17/12, en tête du livre) : 7 chapitres, un seul ouvert à la fois. 1. La ferme dont personne ne voulait (retaper la cabane, écouter la nuit) · 2. La dame du cimetière (niveau 2) · 3. Ce que le village raconte (niveau 4 : 2 habitants sur la jeune femme disparue, 2 sur le prospecteur) · 4. Le Ghostbuster (niveau 6) · 5. L'enquête (niveau 7 : 4 indices) · 6. Le secret de Rouky (niveau 9) · 7. La cave (niveau 10). Un **!** jaune montre qui a quelque chose à raconter.
+- **Pour bien démarrer** : la semaine du Maire, « Se présenter au Maire », « Le premier étal », « Le premier champ », « Chez soi », « Les premières cultures », « Des monstres à la caverne » (niveau 5).
+- **Histoires des habitants** : « La canne de Rouky », « Le centre de Golgolas », « La forge d’Igor » (niveau 7), « La magie de Merlin » (niveau 8).
 - **Quêtes secondaires à accepter** (17/12) : un **!** jaune au-dessus d'un habitant : il a quelque chose à te demander. La quête n'entre dans ton livre que si tu l'acceptes ; si tu refuses, il en reparle le lendemain. **5 au plus** en même temps, et on peut en rendre une sans pénalité.
 - **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet vétérinaire de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 1 200 bois + 600 pierres, puis l'annoncer à Myst).
 - **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
@@ -246,7 +248,7 @@ Chaque année, une fête à la fin de chaque saison (le Maire explique la règle
 - **Halloween** : un seul essai par monstre.
 
 ## 41. Le sentier du nord et le cimetière
-Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimetière** (à droite, voir le panneau). La nuit, un fantôme y erre : le voir lance la quête « Le fantôme du cimetière ». Pour lui parler, il faut un **Ghostbuster** : Igor le fabrique dès le niveau 6 (5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes). Le fantôme cherche son corps : interroge les habitants (sujet « 👻 Le fantôme du cimetière ? »)… Le reste est à découvrir.
+Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimetière** (à droite, voir le panneau). La nuit, une femme transparente y erre et pleure : c'est le fil rouge de l'histoire (voir « Quêtes »). Pour lui parler, il faut un **Ghostbuster** : Igor le fabrique dès le niveau 6 (5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes), une fois le village interrogé. Le reste est à découvrir.
 
 ## 42. L'année 2
 Au début de la deuxième année, un nouveau venu arrive à Farmwest…

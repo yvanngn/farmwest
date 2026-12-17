@@ -3,6 +3,7 @@ import { OFFRES, OFFRE_TXT, LIVRE_MAX } from '../data/offres.js';
 import { QUESTS, questVisible, questProgress } from './quests.js';
 import { vetoUnlocked } from './veto.js';
 import { fill } from '../data/messages.js';
+import { aDire, finEnCours } from './fil.js';
 
 const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 const finie = (S, id) => questProgress(S, id).cur >= QUESTS[id].steps.length;
@@ -12,7 +13,7 @@ export function inBook(S, id) {
   if (id === 'veto') return !!(S.veto && S.veto.asked);   // Myst raconte lui-même son rêve
   return !OFFRES[id] || !!(S.qacc && S.qacc[id]) || finie(S, id);
 }
-export const sideCount = S => Object.keys(QUESTS).filter(id => !QUESTS[id].main && inBook(S, id) && !finie(S, id)).length;
+export const sideCount = S => Object.keys(OFFRES).filter(id => S.qacc && S.qacc[id] && inBook(S, id) && !finie(S, id)).length;   // seulement celles qu'on a acceptées
 // Anciennes parties : les quêtes déjà commencées restent dans le livre, les autres retournent chez l'habitant.
 export function initOffres(S) {
   if (S.qacc) return;
@@ -26,7 +27,7 @@ export function offerOf(S, npc) {
   return ids[0];
 }
 // Le « ! » au-dessus de la tête.
-export const wantsTalk = (S, npc) => !!offerOf(S, npc) || (npc === 'myst' && vetoUnlocked(S) && !(S.veto && S.veto.asked));
+export const wantsTalk = (S, npc) => !finEnCours(S) && (!!aDire(S, npc) || !!offerOf(S, npc) || (npc === 'myst' && vetoUnlocked(S) && !(S.veto && S.veto.asked)));
 export function offerTalk(g, npc, say) {
   const S = g.S, id = offerOf(S, npc); if (!id) return false;
   const non = () => { (S.qnon ||= {})[npc] = dayNum(S); };

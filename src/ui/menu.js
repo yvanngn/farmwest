@@ -22,7 +22,8 @@ import { RECIPES } from '../data/recipes.js';
 import { TOOLS } from '../data/items.js';
 import { BUILDINGS } from '../data/buildings.js';
 import { SHOPS, SELL_RATE } from '../data/shops.js';
-import { QUESTS, questProgress } from '../systems/quests.js';
+import { FIL } from '../data/fil.js';
+import { QUESTS, questProgress, filEtat } from '../systems/quests.js';
 import { inBook, sideCount, canGiveBack, giveBack } from '../systems/offres.js';
 import { OFFRE_TXT, LIVRE_MAX } from '../data/offres.js';
 import { pagesOn, pagesFound } from '../systems/pages.js';
@@ -239,6 +240,7 @@ export function createMenu(g, opts) {
       const fini = id => questProgress(S, id).cur >= QUESTS[id].steps.length;
       // 26/11 (demande de l'utilisateur) : plus de « principales / secondaires » : une seule liste « En cours » (l'histoire en tête)
       const cours = [...ids.filter(id => QUESTS[id].main && !fini(id)), ...ids.filter(id => !QUESTS[id].main && !fini(id))], over = ids.filter(fini);
+      const F = filEtat(S), ch = cours.filter(id => QUESTS[id].fil), filCarte = `<div class="qfil"><h3>${FIL.histoire} <small>${F.fait} / ${F.total}</small></h3>${ch.map(one).join('') || (F.attend ? card(`<div class="t">📖 <b>${FIL.suiteTitre}</b></div><p class="info">${FIL.suite.replace('{n}', F.attend)}</p>`) : '')}<h3>${FIL.autres}</h3></div>`;   // 17/12 : le fil rouge en tête
       const doneCard = id => card(`<div class="t">${QUESTS[id].i} <b>${QUESTS[id].n}</b> <small>✔ terminée</small></div>`);
       const pane = (k, list, f) => `<div class="qp qp-${k}">${list.map(f).join('') || '<p class="info">Aucune pour l’instant.</p>'}</div>`;
       const tab = (k, t, n, hot, on) => `<input type="radio" name="qtab" id="qt-${k}"${on ? ' checked' : ''}><label for="qt-${k}" class="${hot ? 'hot' : ''}">${t}${n ? ` <b>${n}</b>` : ''}</label>`;
@@ -248,7 +250,7 @@ export function createMenu(g, opts) {
         + (level(S) >= 8 || museum(S).found.length ? barre(CTX.carnetMusee, museum(S).given.length, Object.keys(RELICS).length, 'musee') : '')
         + barre(CTX.carnetCollection, collectionCount(S), Object.keys(ITEMS).length, 'collection'));
       return carnets + `<div class="qtabs">${tab('main', '📜 En cours', cours.length, false, true)}${tab('over', '✔ Terminées', over.length, false, false)}`
-        + `<p class="info">${OFFRE_TXT.place.replace('{n}', sideCount(S)).replace('{max}', LIVRE_MAX)}</p>${pane('main', cours, one)}${pane('over', over, doneCard)}</div>`;
+        + `<p class="info">${OFFRE_TXT.place.replace('{n}', sideCount(S)).replace('{max}', LIVRE_MAX)}</p>${filCarte}${pane('main', cours.filter(id => !QUESTS[id].fil), one)}${pane('over', over, doneCard)}</div>`;
     },
     equip(S) {   // 19/11 : équipement
       const slots = Object.entries(SLOTS).map(([k, n]) => { const id = equipped(S, k), it = id && ALL_ITEMS[id];

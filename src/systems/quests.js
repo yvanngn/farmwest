@@ -5,6 +5,8 @@ import { hearts } from './social.js';
 import { isRepaired } from './repair.js';
 import { XP, level } from './level.js';
 import { stats } from './stats.js';
+import { CHAPITRES } from '../data/fil.js';
+import { CH_STEPS, nuitEntendue } from './fil.js';
 import { vetoUnlocked, VETO_COST, VETO_HEARTS } from './veto.js';
 
 // 24/11 : est-on vraiment allé à la fête ? (les parties d'avant le 24/11 : on y a parlé à quelqu'un)
@@ -32,26 +34,15 @@ export const QUESTS = {
       { id: 'maison', t: 'Bâtir sa maison dans la zone résidentielle : 5 étapes de 100 bois et 100 pierres, au marteau', done: S => (S.quests?.lony?.etapes || 0) >= 5 }
     ]
   },
-  // 04/12 (demande de l'utilisateur) : la quête du fantôme refaite (src/systems/fantome.js) : quête secondaire, lancée en voyant
-  // le fantôme au cimetière (au nord de la ferme, par le sentier).
-  ghost: {
-    n: 'Le fantôme du cimetière', i: '👻', unlock: S => !!S.quests?.ghost?.vu,
-    steps: [
-      { id: 'vu', t: 'Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier)', done: S => !!S.quests?.ghost?.vu },
-      { id: 'gb', t: 'Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes', done: S => !!S.quests?.ghost?.parle || !!(S.inv && S.inv.ghostbuster) },
-      { id: 'parle', t: 'Parler au fantôme avec le Ghostbuster', done: S => !!S.quests?.ghost?.parle },
-      { id: 'indice', t: 'Interroger les habitants : qui sait où repose son corps ?', done: S => !!S.quests?.ghost?.indice },
-      { id: 'abri', t: 'Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups)', done: S => !!S.quests?.ghost?.abriCasse },
-      { id: 'rendu', t: 'Rapporter le squelette au fantôme', done: S => !!S.quests?.ghost?.rendu },
-      { id: 'mausolee', t: 'Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)', done: S => !!S.quests?.ghost?.mausolee }
-    ]
-  },
   // 03/12 (l'utilisateur) : au jour 2, Igor apporte le marteau et apprend à retaper la cabane (igorvisit.js)
+  // 17/12 (l'utilisateur) : chapitre 1 du fil rouge (data/fil.js) : la cabane est la toute première quête
   cabane: {
-    n: 'Reconstruire la cabane', i: '🔨', main: true, order: 8, unlock: S => S.igorVisit === 'done' && (!!(S.tools && S.tools.hammer) || isRepaired(S, 'house')),
+    n: 'Chapitre 1 — La ferme dont personne ne voulait', i: '📖', main: true, fil: 1, order: 101,
+    unlock: S => !(S.intro && S.intro.step && S.intro.step !== 'done'),
     steps: [
-      { id: 'marteau', t: 'Recevoir le marteau d’Igor', done: S => !!(S.tools && S.tools.hammer) },
+      { id: 'marteau', t: 'S’installer, et recevoir le marteau d’Igor (il passe le lendemain)', done: S => S.igorVisit !== 'wait' && !!(S.tools && S.tools.hammer) || isRepaired(S, 'house') },
       { id: 'cabane', t: 'Retaper la cabane au marteau (bois et pierres)', done: S => isRepaired(S, 'house') },
+      { id: 'nuit', t: 'Tendre l’oreille, trois nuits, sur ta ferme', done: S => nuitEntendue(S) }
     ]
   },
   // 03/12 (l'utilisateur) : deux suites après la semaine du Maire. Un objectif déjà fait avant est coché d'office.
@@ -125,7 +116,7 @@ export const QUESTS = {
   },
   // Lot 13 : la lettre de Golgolas (dès le niveau 5) ouvre la zone cachée au sud de la gare
   golgolas: {
-    n: 'Le centre de Golgolas', i: '🧙', main: true, unlock: S => !!S.golgo?.read,
+    n: 'Le centre de Golgolas', i: '🧙', xp: XP.questMain + 3 * XP.step, unlock: S => !!S.golgo?.read,
     steps: [
       { id: 'lettre', t: 'Lire la lettre de Golgolas (boîte aux lettres de la ferme)', done: S => !!S.golgo?.read },
       { id: 'meteorite', t: 'Casser la météorite devant son centre, au sud de la gare', done: S => (S.golgo?.hits || 0) >= 5000 },
@@ -160,7 +151,7 @@ export const QUESTS = {
   },
   // 25/11 (niveau 7) : la forge d'Igor
   forge: {
-    n: 'La forge d’Igor', i: '⚒️', main: true, unlock: S => !!S.mail?.forgeRead,
+    n: 'La forge d’Igor', i: '⚒️', xp: XP.questMain + 5 * XP.step, unlock: S => !!S.mail?.forgeRead,
     steps: [
       { id: 'lettre', t: 'Lire la lettre d’Igor (boîte aux lettres de la ferme)', done: S => !!S.mail?.forgeRead },
       { id: 'igor', t: 'Aller voir Igor à son comptoir, dans la forge du centre-ville', done: S => !!S.forge?.asked },
@@ -172,7 +163,7 @@ export const QUESTS = {
   // 25/11 (niveau 5) : Franck a vu des monstres ; Jojo le shérif donne l'épée et la clé de la caverne
   // 14/12 (demande de l'utilisateur) : la magie de Merlin, puis les mines et le dragon
   magie: {
-    n: 'La magie de Merlin', i: '🪄', main: true, unlock: S => !!S.mail?.merlinRead,
+    n: 'La magie de Merlin', i: '🪄', xp: XP.questMain + 7 * XP.step, unlock: S => !!S.mail?.merlinRead,
     steps: [
       { id: 'tour', t: 'Rendre visite à Merlin, dans sa tour au pied de la montagne', done: S => !!S.quests?.magie?.demande },
       { id: 'gelee', t: 'Rapporter la gelée royale du Roi des slimes (Caverne sombre)', done: S => (S.inv?.gelee_royale || 0) > 0 || !!S.magie?.on },
@@ -193,7 +184,7 @@ export const QUESTS = {
   },
   // Lot 12 : se débloque en allant voir Rouky (25/11 : seulement après sa lettre, au niveau 4)
   rouky: {
-    n: 'La canne de Rouky', i: '🎣', main: true, unlock: S => !!S.quests?.rouky?.met,
+    n: 'La canne de Rouky', i: '🎣', xp: XP.questMain + 3 * XP.step, unlock: S => !!S.quests?.rouky?.met,
     steps: [
       { id: 'voir', t: 'Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur', done: S => !!S.quests?.rouky?.met },
       { id: 'os', t: 'Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏)', done: S => (S.inv?.bone || 0) > 0 || !!S.tools?.rod },
@@ -256,6 +247,17 @@ export function questProgress(S, id) {
   const q = QUESTS[id], done = q.steps.map(s => s.done(S));
   const cur = done.indexOf(false);
   return { q, done, cur: cur < 0 ? q.steps.length : cur };
+}
+
+// 17/12 : les chapitres 2 à 7 du fil rouge : un seul ouvert à la fois (le précédent fini, et le niveau atteint).
+const TITRES = { fil2: 'La dame du cimetière', fil3: 'Ce que le village raconte', fil4: 'Le Ghostbuster', fil5: 'L’enquête', fil6: 'Le secret de Rouky', fil7: 'La cave' };
+const finie = (S, id) => QUESTS[id].steps.every(s => s.done(S));
+CHAPITRES.forEach((c, i) => { if (!i) return; const avant = CHAPITRES[i - 1].id;
+  QUESTS[c.id] = { n: `Chapitre ${i + 1} — ${TITRES[c.id]}`, i: '📖', main: true, fil: i + 1, order: 100, xp: 60, steps: CH_STEPS[c.id], unlock: S => level(S) >= c.niv && finie(S, avant) && QUESTS[avant].unlock(S) }; });
+// Où en est l'histoire : { fait, total, attend } ; attend = niveau du prochain chapitre quand il faut encore progresser (sinon null).
+export function filEtat(S) {
+  const i = CHAPITRES.findIndex(c => !finie(S, c.id)); if (i < 0) return { fait: CHAPITRES.length, total: CHAPITRES.length, attend: null };
+  return { fait: i, total: CHAPITRES.length, attend: level(S) < CHAPITRES[i].niv ? CHAPITRES[i].niv : null };
 }
 
 // 27/11 (soir, chantier « début du jeu ») : la semaine du Maire — une quête par lettre (jour 1 à 7), objectifs du jour.

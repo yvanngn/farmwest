@@ -12,6 +12,6 @@ export const OFFRES = {
 export const OFFRE_TXT = {
   oui: '⭐ D’accord, je m’en occupe !', non: 'Pas maintenant.',
   acceptee: '📜 Nouvelle quête dans ton livre : {quete}', plein: 'Tu as déjà {n} quêtes en cours, finis-en une d’abord. Je ne bouge pas !',
-  rendre: '↩️ Rendre la quête', rendue: '📜 Quête rendue : elle t’attend chez {nom}.', place: 'Quêtes secondaires : {n} / {max}'
+  rendre: '↩️ Rendre la quête', rendue: '📜 Quête rendue : elle t’attend chez {nom}.', place: 'Quêtes acceptées : {n} / {max}'
 };
 export const LIVRE_MAX = 5;   // 💡 quêtes secondaires en même temps

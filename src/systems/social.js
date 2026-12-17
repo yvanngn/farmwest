@@ -31,7 +31,8 @@ import { igorForgeTalk } from './forge.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
 import { MSG, fill } from '../data/messages.js';
 import { placeFete, fetesTalk } from './fetes.js';
-import { igorGhostbuster, sujetFantome, rumeur } from './fantome.js';
+import { igorGhostbuster, filHabitant, MAUSOLEE } from './fantome.js';
+import { placeFin, finEnCours } from './fil.js';
 import { placeLony, lonyTalk, sujetLony, rumeurLony } from './ecole.js';   // 06/12 (niveau 9)
 import { sujetPoissons, donnerPoissons } from './rouky.js';   // 04/12   // 04/12
 import { rrPlace, rrTalk, rumeurRed } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
@@ -88,6 +89,7 @@ export function talk(g, id) {
   if (id === 'merlin' && merlinTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 14/12 : la quête de la magie
   if (id === 'redrhum' && rrTalk(g, n)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 04/12
   if (fetesTalk(g, id, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 04/12 (patch 0.7) : fêtes de l'année (Noël, Halloween, plage)
+  if (!feteOn(g.S) && filHabitant(g, id, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 17/12 : le fil rouge d'abord
   if (!feteOn(g.S) && offerTalk(g, id, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 17/12 : une quête à proposer
   if (id === 'chef' && manuCacheTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : au max d'amitié, le livre de la bibliothèque
   if (id === 'harry' && coopTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le poulailler
@@ -112,10 +114,10 @@ export function talk(g, id) {
   if (!r.talked) { r.points += 20; r.talked = true; r.talks++; }
   if (q) { say([q.q], { choices: q.a.map(a => a.t), onChoose: i => answer(g, id, q.id, i) }); return q.q; }
   // Comme dans Witch'rok : la réplique reste en tête, puis on choisit un sujet ou « Rien. »
-  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const f = sujetFantome(g.S, id); if (f) topics.unshift(f); } { const l = sujetLony(g.S, id); if (l) topics.unshift(l); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); }   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
+  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const l = sujetLony(g.S, id); if (l) topics.unshift(l); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); }   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
   const ask = { t: '🛠️ Une demande ?', craft: true };   // lot 9 : demande de fabrication de la semaine
   const all = [...topics, ask];
-  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.fantome) rumeur(g, id, say); else if (tp.lony) rumeurLony(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
+  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.lony) rumeurLony(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
   return line;
 }
 
@@ -217,7 +219,13 @@ export function routineSpot(n, k) {
   if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...agC('bar', SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length]) }; }
   return { scene: 'none' };
 }
+// 17/12 : la fin du fil rouge : les cases libres devant le mausolée, les plus proches d'abord (une sur deux)
+let FIN = null;
+const placesFin = () => (FIN ||= (() => { const L = [], cx = MAUSOLEE.x + 1, cy = MAUSOLEE.y + MAUSOLEE.h + 1.5;
+  for (let y = MAUSOLEE.y - 4; y <= MAUSOLEE.y + 3; y++) for (let x = MAUSOLEE.x - 12; x <= MAUSOLEE.x + 4; x++) if ((x + y) % 2 === 0 && !(x >= MAUSOLEE.x - 1 && x <= MAUSOLEE.x + MAUSOLEE.w && y <= MAUSOLEE.y + 2 && y >= MAUSOLEE.y - 1) && !SOLID_TILES.includes(tileAt('quartier', x, y))) L.push({ x: x + .5, y: y + .8 });
+  return L.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy)); })());
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
+  if (finEnCours(S)) { const p = placeFin(S, n.id, placesFin()); if (p) { n.scene = 'quartier'; n.x = p.x; n.y = p.y; n.walking = false; n.sleeping = false; n.dir = n.x < MAUSOLEE.x ? 3 : 2; return; } }
   if (n.id === 'redrhum') { const p = rrPlace(S); n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.sleeping = false; return; }   // 04/12 : Red Rhum (année 2)
   { const p = placeFete(S, n.id); if (p) { n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; n.sleeping = false; n.dir = 0; return; } }   // 04/12 (patch 0.7) : tout le monde à la fête
   // 02/12 (l'utilisateur) : personne ne tient l'étal. Tant que Hailey ne nous l'a pas présenté, elle l'attend devant (elle y va à

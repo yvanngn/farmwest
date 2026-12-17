@@ -352,7 +352,7 @@ export const OUT_FROM = 480, OUT_TO = 1140;
 export const GHOST = { x: 22, y: 14, from: 1320, near: 2.2 };   // 💡 où et dès quelle heure (22h) l'esprit apparaît, la 3e nuit
 export const GHOST_LINES = {
   n1: ['… Hou-hou… Hou-hou…', "Un hululement, dans la nuit. Sûrement une chouette… j'espère."],
-  n2: ['… Hoooooou…', "Ça, ce n'était pas une chouette."],
+  n2: ['… Hoooooou…', "Ça, ce n'était pas une chouette. On aurait dit… des pleurs."],
   n3: ['… Hoooooou…', "Encore ce bruit. Cette fois, je vais voir ce qui se passe sur la ferme."],
   pleure: "On dirait… une vieille femme. Transparente. Elle pleure.",
   vanish: ["Elle a disparu dès que je me suis approché(e)…", "Il me faudrait un moyen de lui parler. Mais lequel ?"]

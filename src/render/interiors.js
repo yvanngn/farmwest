@@ -29,6 +29,7 @@ const THEME = {
   tour_merlin: { floor: '#4a4060', seam: '#3a3050', wall: '#5a4a8a', wallD: '#3e3266', trim: '#e0c040', beam: '#2a2040' },   // 14/12 : la tour de Merlin
   manu_cache: { floor: '#5a3a22', seam: '#4a2e1a', wall: '#6a4a3a', wallD: '#4e3428', trim: '#e8c26a', beam: '#2a1a10' },   // 25/11
   maison_etage: { floor: '#c49a6a', seam: '#a07850', wall: '#d8c49a', wallD: '#bca878', trim: '#6b4226', beam: '#4a2c18' },   // 27/11 (lot 8)
+  cave_melodie: { floor: '#4e4842', seam: '#3e3832', wall: '#5a544e', wallD: '#46403a', trim: '#2e2622', beam: '#1e1a18' },   // 17/12
   maison_cave: { floor: '#6a6058', seam: '#544a42', wall: '#7a7068', wallD: '#5e554e', trim: '#4a3a2a', beam: '#2a2420' },
   ranch_etage: { floor: '#9a6a3e', seam: '#7a4e2a', wall: '#e0c8a0', wallD: '#c8ae84', trim: '#a8432f', beam: '#3a2a20' },   // 27/11 (lot 12)
   ranch_maison: { floor: '#8a5a32', seam: '#6a4426', wall: '#c49060', wallD: '#a8774a', trim: '#a8432f', beam: '#3a2a20' },
@@ -61,6 +62,7 @@ export function buildInterior(name, S = {}, old) {
     if (t === '#') { R(px, py, T, T, th.beam); R(px, py + T - 2, T, 2, shade(th.beam, .7)); continue; }
     if (t === 'W') {
       R(px, py, T, T, th.wall);
+      if (name === 'cave_melodie') { for (let k = 0; k < T; k += 5) { R(px, py + k, T, 1, th.wallD); R(px + ((k * 3 + x * 5) % T), py + k, 1, 5, th.wallD); } if (x > 1 && x < 10 && x !== 5 && x !== 6) for (let k = 0; k < 5; k++) R(px + 2 + k * 3, py + 4 + (k + x) % 2, 1, 7, '#c8c0b0'); continue; }   // 17/12 : pierre, pas de fenêtre, des traits gravés
       if (name === 'franck') { for (let k = 2; k < T; k += 5) R(px + k, py, 1, 11, th.wallD); R(px, py + 11, T, 5, th.trim); if (x % 4 === 2) { R(px + 2, py + 1, 12, 9, '#4a3a5a'); R(px + 3, py + 2, 4, 8, '#6a5a7a'); R(px + 9, py + 2, 4, 8, '#6a5a7a'); } continue; }
       if (name === 'house' || name === 'maison' || name === 'luna') { for (let k = 2; k < T; k += 5) R(px + k, py, 1, 11, th.wallD); }
       else for (let k = 0; k < T; k += 4) R(px + k, py, 1, T, th.wallD);

@@ -169,6 +169,17 @@ export const LAYOUTS = {
     '#...T.#',   // 12/12 : la table n'est plus devant la porte
     '###D###'
   ],
+  // 17/12 : la cave de Mélodie, sous la maison du joueur (le coffret et la robe sont dessinés à part)
+  cave_melodie: [
+    '############',
+    '#WWWWWWWWWW#',
+    '#..........#',
+    '#..........#',
+    '#..........#',
+    '#..........#',
+    '#..........#',
+    '#####DD#####'
+  ],
   // Maison de Myst : sombre, bibliothèque (K), fauteuil (A), lit (B), plante (P) ; la pièce secrète viendra plus tard
   myst: [
     '#########',
@@ -936,6 +947,7 @@ export const SCENES = {
   ranch_maison: { W: 24, H: 14, doors: [{ x: 11, y: 13, to: 'ranch', spawn: { x: 7, y: 6.8 } }, { x: 21, y: 2, to: 'ranch_etage', spawn: { x: 19.5, y: 8.4 } }, { x: 22, y: 2, to: 'ranch_etage', spawn: { x: 19.5, y: 8.4 } }] },   // 27/11 (lot 12)
   ranch_etage: { W: 24, H: 10, doors: [{ x: 19, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }, { x: 20, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }] },
   manu_cache: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'ranch_maison', spawn: { x: 12.5, y: 3.6 } }] },   // 25/11 : on y entre par la bibliothèque
+  cave_melodie: { W: 12, H: 8, dark: true, doors: [{ x: 5, y: 7, to: 'house', spawn: { x: 2.25, y: 7.2 } }, { x: 6, y: 7, to: 'house', spawn: { x: 2.25, y: 7.2 } }] },   // 17/12 : la trappe
   port: { W: 36, H: 20, outdoor: true, doors: [{ x: 0, y: 6, to: 'ranch', spawn: { x: 41.4, y: 21.9 } }, { x: 0, y: 7, to: 'ranch', spawn: { x: 41.4, y: 21.9 } },
     { x: 0, y: 10, to: 'plage', spawn: { x: PLAGE_W - 2.6, y: 10 } }, { x: 0, y: 11, to: 'plage', spawn: { x: PLAGE_W - 2.6, y: 10 } },   // lot 2e : le long de la plage
     { x: 23, y: 0, to: 'montagne', spawn: { x: MONT_COL + .5, y: MONT_H - 2.2 } }, { x: 24, y: 0, to: 'montagne', spawn: { x: MONT_COL + .5, y: MONT_H - 2.2 } }] },   // lot 2e : route de l'est

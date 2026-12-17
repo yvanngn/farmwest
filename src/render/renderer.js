@@ -769,7 +769,7 @@ let swing = null;
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
     if (scene === 'montagne') { const T0 = TOUR_MERLIN, P = PORTE_MINES; list.push({ z: T0.y + T0.h - .1, d: () => drawTourMerlin(ctx, T0.x * T, T0.y * T, now) }); list.push({ z: P.y + .9, d: () => drawPorteMines(ctx, P.x * T, P.y * T, !!(S.magie && S.magie.on), now) }); }   // 14/12
     if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
-    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } if (D.dessin) { DESSINS[D.dessin](ctx, Math.round(D.x * T), Math.round((D.y + 1) * T), now); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
+    for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.sol ? 0 : D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } if (D.dessin) { DESSINS[D.dessin](ctx, Math.round(D.x * T), Math.round((D.y + 1) * T), now); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
     for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; if (wantsTalk(S, id) && !g.ride) list.push({ z: 1e5, d: () => drawAskIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) });   // 17/12 : il a une quête à proposer
       const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => drawCostume(ctx, Math.round(n.x * T), Math.round(n.y * T), cos, now) }); continue; }   // 14/12 : costume dessiné (l'émoji clignotait)
       if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
@@ -1141,6 +1141,17 @@ function drawPorteMines(ctx, x, y, ouverte, now) {
   else for (let k = 0; k < 4; k++) R(4 + k * 7, 12, 3, 2, '#3a3030');   // rails des mines
 }
 export const DESSINS = {
+  esprit(ctx, x, y, now) { drawGhost(ctx, x / T, y / T - 1, now); },   // 17/12 : Mélodie
+  trappe(ctx, x, y) {   // tapis usé, trappe de bois ferrée
+    const R = px(ctx, x, y - 16); R(-5, -3, 26, 22, '#6a3a34'); R(-4, -2, 24, 20, '#8a4a40'); for (let i = -4; i < 20; i += 4) { R(i, -5, 2, 2, '#b89a6a'); R(i, 19, 2, 2, '#b89a6a'); }
+    R(0, 0, 16, 16, '#2e1a0e'); R(1, 1, 14, 14, '#7a5230'); R(5, 1, 1, 14, '#5a3a20'); R(10, 1, 1, 14, '#5a3a20'); R(1, 1, 14, 1, '#a07848'); R(1, 4, 14, 2, '#5a5a62'); R(1, 11, 14, 2, '#5a5a62'); R(7, 7, 3, 3, '#c8a24a'); R(8, 8, 1, 1, '#1a1208');
+  },
+  robe(ctx, x, y) {   // robe blanche pliée sur un coffret
+    const R = px(ctx, x, y);
+    R(-6, -2, 28, 4, 'rgba(0,0,0,.35)'); R(-4, -10, 24, 10, '#3a2416'); R(-3, -9, 22, 8, '#6a4628'); R(6, -7, 4, 4, '#c8a24a');
+    R(-5, -16, 26, 7, '#c8c4d0'); R(-4, -17, 24, 6, '#f4f0f6'); R(-4, -13, 24, 1, '#d8d4e0'); R(2, -17, 12, 2, '#ffffff'); R(6, -18, 4, 2, '#e8b8c4');
+  },
+  coffretVide(ctx, x, y) { const R = px(ctx, x, y); R(-4, -10, 24, 10, '#3a2416'); R(-3, -9, 22, 8, '#6a4628'); R(-2, -8, 20, 3, '#1e120a'); },
   fantome(ctx, x, y, now) {   // drap blanc qui flotte, bas ondulé, yeux noirs
     const R = px(ctx, x, y - 6 + Math.round(Math.sin(now / 500) * 3)), o = Math.floor(now / 250) % 2;
     ctx.globalAlpha = .82; R(-8, -26, 16, 4, '#e8eef8'); R(-10, -22, 20, 14, '#f4f8ff'); R(-10, -8, 4, 4 + o, '#f4f8ff'); R(-4, -8, 4, 4 - o, '#f4f8ff'); R(2, -8, 4, 4 + o, '#f4f8ff'); R(6, -8, 4, 3, '#f4f8ff');

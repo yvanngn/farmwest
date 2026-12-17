@@ -49,6 +49,7 @@ import { createHotbar } from './ui/hotbar.js';
 import { createNight } from './ui/night.js';
 import { questXpTick, seedQuestXp, registerRecipeLevels } from './systems/level.js';
 import { QUESTS } from './systems/quests.js';
+import { initFil } from './systems/fil.js';
 import { initOffres } from './systems/offres.js';
 import { HAND_RECIPES as HR_LVL } from './data/recipes.js';
 import { POT_RECIPES as PR_LVL } from './data/patterns.js';
@@ -514,7 +515,7 @@ async function begin() {
   if (!g.S.intro.arrived && !g.S.intro.step) { // (anciennes parties) le héros repense à l'annonce (lot 8 : plus de train dans la ferme)
     setTimeout(() => g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines: INTRO_LINES, onEnd: () => { g.S.intro.arrived = true; } }), 2600);
   }
-  initOffres(g.S);   // 17/12
+  initOffres(g.S); initFil(g.S);   // 17/12
   if (!g.S.xpQuests) seedQuestXp(g.S, QUESTS);   // lot 8 : ce qui est déjà fait ne rapporte pas d'XP d'un coup
   syncForest(g.S); syncZones(g.S);   // 04/12 (I8) : tracés de la semaine et de la saison dès le chargement
   started = true; g.inGame = true; custom.close(); hud.show(); hotbar.show(); renderer.initWeather(); ensureOrders(g); levelMails(g, levelOf(g.S.pxp || 0));   /* 25/11 : parties déjà au niveau 3 */

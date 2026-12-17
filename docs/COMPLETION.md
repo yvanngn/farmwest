@@ -6,7 +6,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 <!-- auto:debut : généré par node tools/completion.mjs depuis les données du jeu, ne pas modifier à la main -->
 
 ## Quêtes principales
-- [ ] **Reconstruire la cabane** : Recevoir le marteau d’Igor · Retaper la cabane au marteau (bois et pierres)
+- [ ] **Chapitre 1 — La ferme dont personne ne voulait** : S’installer, et recevoir le marteau d’Igor (il passe le lendemain) · Retaper la cabane au marteau (bois et pierres) · Tendre l’oreille, trois nuits, sur ta ferme
 - [ ] **Les premières cultures** : Bêcher 6 carrés de terre (mode labour 🟫) · Semer des graines · Récolter quelque chose · Vendre 3 objets à l’étal
 - [ ] **Chez soi** : Fabriquer un objet à l’établi · Mettre un objet en vente à l’étal · Atteindre le niveau 4
 - [ ] **Premiers pas** : Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane · Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) · Trouver la pioche · Trouver la hache · Aider Rémy le cuistot à réparer son four · Rafistoler la grange
@@ -14,11 +14,13 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Le premier champ** : Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe) · Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) · Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme · Choisir les graines de blé dans le sac et glisser sur les carrés pour semer · Le lendemain, récolter tout le champ d’un coup à la faucille
 - [ ] **Le premier étal** : Rencontrer Hailey à l'étal de la place du panneau · Mettre un objet en vente à l'étal · Attendre que quelqu’un l’achète
 - [ ] **La cuisine du chef** : Passer voir Remy au restaurant : il veut t’apprendre à cuisiner · Fabriquer le chaudron · Le poser sur la ferme · Y faire cuire des baies ou des mûres
-- [ ] **Le centre de Golgolas** : Lire la lettre de Golgolas (boîte aux lettres de la ferme) · Casser la météorite devant son centre, au sud de la gare · Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
-- [ ] **La forge d’Igor** : Lire la lettre d’Igor (boîte aux lettres de la ferme) · Aller voir Igor à son comptoir, dans la forge du centre-ville · Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) · Acheter le patron du pantalon de forgeron au comptoir de la forge · Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
-- [ ] **La magie de Merlin** : Rendre visite à Merlin, dans sa tour au pied de la montagne · Rapporter la gelée royale du Roi des slimes (Caverne sombre) · Rapporter le cœur du Golem de pierre (plus profond dans la Caverne sombre) · Rapporter la soie de la Reine araignée (tout au fond de la Caverne sombre) · Boire la potion de Merlin : la magie se réveille · Ouvrir la porte scellée de la montagne, à l’ouest · Traverser les mines et vaincre le dragon
 - [ ] **Des monstres à la caverne** : Lire la lettre du shérif (boîte aux lettres de la ferme) · Aller voir Jojo, devant son bureau au sud-ouest du centre-ville · Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
-- [ ] **La canne de Rouky** : Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur · Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) · Donner l'os à Rox : il te donnera sa canne à pêche
+- [ ] **Chapitre 2 — La dame du cimetière** : Suivre les pleurs, la nuit, jusqu’au vieux cimetière (au nord de la ferme, par le sentier) · Essayer de parler au fantôme
+- [ ] **Chapitre 3 — Ce que le village raconte** : Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck) · Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo)
+- [ ] **Chapitre 4 — Le Ghostbuster** : Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes (les filons de la carrière et de la caverne) · Retourner au cimetière et parler au fantôme
+- [ ] **Chapitre 5 — L’enquête** : Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie) · Comprendre ce qui relie les deux disparus
+- [ ] **Chapitre 6 — Le secret de Rouky** : Faire parler Rouky, à la cabane du pêcheur · Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) · Ouvrir la malle de Mel
+- [ ] **Chapitre 7 — La cave** : Ouvrir la trappe de ta maison et descendre à la cave · Retrouver Mélodie · La ramener au cimetière · Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
 - [ ] **La semaine du Maire — jour 1** : Déployer la tente à côté de la cabane · Trouver la pioche et la hache · Aller à la fête du Maire, ce soir au ranch
 - [ ] **La semaine du Maire — jour 2** : Ramasser 20 bois · Ramasser 10 pierres · Discuter avec 3 habitants
 - [ ] **La semaine du Maire — jour 3** : Répondre à une demande du panneau d’affichage
@@ -30,11 +32,14 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 ## Quêtes secondaires
 - [ ] **Red Rhum, le nouveau venu** : Un jeune homme attend sur ta ferme : aller lui parler · Red Rhum s’est installé dans la zone résidentielle… et il t’en veut · Des rumeurs courent sur toi au village · Le train est saboté : il reste à quai · Red Rhum est désormais ton rival… méfie-toi de lui
 - [ ] **L’enfant mystérieux** : Parler au nouvel enfant de l’école, qui a un petit lapin · Demander aux habitants qui il est (3 habitants) · L’attendre à 16 h devant l’école et le suivre · Entrer dans le gros buisson de la clairière · Bâtir sa maison dans la zone résidentielle : 5 étapes de 100 bois et 100 pierres, au marteau
-- [ ] **Le fantôme du cimetière** : Voir le fantôme qui erre la nuit au cimetière (au nord de la ferme, par le sentier) · Faire fabriquer un Ghostbuster par Igor (dès le niveau 6) : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes · Parler au fantôme avec le Ghostbuster · Interroger les habitants : qui sait où repose son corps ? · Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) · Rapporter le squelette au fantôme · Bâtir son mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
+- [ ] **Le centre de Golgolas** : Lire la lettre de Golgolas (boîte aux lettres de la ferme) · Casser la météorite devant son centre, au sud de la gare · Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
 - [ ] **Mon premier poisson** : Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt
 - [ ] **La collection de Rouky** : Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens)
 - [ ] **Le rocher du centre** : Lire la lettre envoyée par Simplet, le mineur · Casser l'énorme rocher au centre de la carrière (un peu chaque jour, quand tu as le temps) · Descendre dans le dédale profond, sous le rocher
 - [ ] **Les pages égarées** : Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)
+- [ ] **La forge d’Igor** : Lire la lettre d’Igor (boîte aux lettres de la ferme) · Aller voir Igor à son comptoir, dans la forge du centre-ville · Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) · Acheter le patron du pantalon de forgeron au comptoir de la forge · Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres)
+- [ ] **La magie de Merlin** : Rendre visite à Merlin, dans sa tour au pied de la montagne · Rapporter la gelée royale du Roi des slimes (Caverne sombre) · Rapporter le cœur du Golem de pierre (plus profond dans la Caverne sombre) · Rapporter la soie de la Reine araignée (tout au fond de la Caverne sombre) · Boire la potion de Merlin : la magie se réveille · Ouvrir la porte scellée de la montagne, à l’ouest · Traverser les mines et vaincre le dragon
+- [ ] **La canne de Rouky** : Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur · Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) · Donner l'os à Rox : il te donnera sa canne à pêche
 - [ ] **Le poulailler** : Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) · Acheter une poule à Sara, à l’animalerie du centre-ville
 - [ ] **Agrandir la cabane** : L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
 - [ ] **La maison qui grandit** : Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! · Continuer jusqu'au niveau 10 : une cave sous la maison

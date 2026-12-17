@@ -1,0 +1,116 @@
+// 17/12 : le fil rouge (data/fil.js) : témoins, enquête, trappe, cave, fin. L'état vit dans S.quests.ghost (avec fantome.js). Logique pure.
+import { CHAPITRES, TEMOINS, ENQUETEURS, BESOIN, TRAPPES, CAVE, CAVE_SPAWN, CAVE_COFFRE, FIL } from '../data/fil.js';
+import { ghostQ } from './ghost.js';
+import { levelOf } from './level.js';
+import { add } from './inventory.js';
+import { fill } from '../data/messages.js';
+
+const lvl = S => levelOf(S.pxp || 0), NIV = id => CHAPITRES.find(c => c.id === id).niv;
+const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
+const lu = S => (S.quests && S.quests.ghost) || {};
+const entendus = S => lu(S).dit || {};
+export const nbTemoins = (S, k) => Object.keys(TEMOINS).filter(id => TEMOINS[id] === k && entendus(S)[id]).length;
+export const nbIndices = S => ENQUETEURS.filter(id => entendus(S)[id]).length;
+export const ch3Fini = S => nbTemoins(S, 'f') >= BESOIN.f && nbTemoins(S, 'h') >= BESOIN.h;
+// Ce que cet habitant peut nous apprendre maintenant : 'temoin', 'indice', 'aveu', ou null.
+export function aDire(S, id) {
+  const q = lu(S), d = entendus(S);
+  if (TEMOINS[id] && !d[id] && q.vu && !ch3Fini(S) && nbTemoins(S, TEMOINS[id]) < BESOIN[TEMOINS[id]] && lvl(S) >= NIV('fil3')) return 'temoin';
+  if (ENQUETEURS.includes(id) && !d[id] && q.parle && !q.compris && lvl(S) >= NIV('fil5')) return 'indice';
+  if (id === 'rouky' && q.compris && !q.abriPaye && !q.abriCasse && q.aveuNon !== dayNo(S) && lvl(S) >= NIV('fil6')) return 'aveu';
+  return null;
+}
+const pense = (g, lines, onEnd) => g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines, ...(onEnd ? { onEnd } : {}) });
+// L'habitant parle (avant sa conversation du jour). Renvoie true s'il avait quelque chose à dire.
+export function filTalk(g, id, say, prix = 1000, choix = ['Payer', 'Plus tard.'], textes = {}) {
+  const S = g.S, k = aDire(S, id); if (!k) return false; const q = ghostQ(S);
+  if (k === 'aveu') {
+    q.aveu = true;
+    say(FIL.rouky, { choices: choix, onChoose: i => {
+      if (i !== 0) { q.aveuNon = dayNo(S); return; }
+      if ((S.money || 0) < prix) { q.aveuNon = dayNo(S); say(textes.pas); return; }
+      S.money -= prix; q.abriPaye = true; say(textes.ok); } });
+    return true;
+  }
+  (q.dit ||= {})[id] = 1; g.bus.emit('sfx', 'collect');
+  if (k === 'temoin') { say(FIL['temoin_' + id], { onEnd: () => { if (ch3Fini(S) && !q.deux) { q.deux = true; pense(g, FIL.deuxAffaires); } } }); return true; }
+  const n = nbIndices(S), fini = n >= BESOIN.enquete; if (fini) q.compris = true;
+  say(FIL['indice_' + id], { onEnd: () => { if (fini) { g.bus.emit('sfx', 'levelup'); pense(g, FIL.compris); } else g.bus.emit('toast', fill(FIL.piste, { n, max: BESOIN.enquete })); } });
+  return true;
+}
+// ---------- La trappe et la cave ----------
+export const trappeIci = S => TRAPPES[S.scene] || null;
+export const trappeAt = (S, x, y) => { const t = trappeIci(S); return !!t && t.x === x && t.y === y; };
+export function filAct(g, tx, ty, enter) {
+  const S = g.S;
+  if (trappeAt(S, tx, ty)) {
+    const q = lu(S);
+    if (!q.malle) { pense(g, FIL.trappe); g.bus.emit('sfx', 'denied'); return 'trappe'; }
+    if (!q.cave && lvl(S) < NIV('fil7')) { pense(g, [fill(FIL.trappeTropTot[0], { n: NIV('fil7') })]); return 'trappe'; }
+    const premiere = !q.cave; ghostQ(S).cave = true; g.bus.emit('sfx', 'door');
+    if (enter) enter(g, CAVE, { ...CAVE_SPAWN }); if (premiere) pense(g, FIL.cave); return 'cave';
+  }
+  if (S.scene === CAVE && Math.abs(tx - CAVE_COFFRE.x) <= 1 && ty === CAVE_COFFRE.y) {
+    const q = ghostQ(S); if (q.reste) { pense(g, FIL.caveVide); return 'caveVide'; }
+    q.reste = true; add(g, 'squelette', 1); g.bus.emit('sfx', 'stars'); pense(g, FIL.reste); return 'reste';
+  }
+  return null;
+}
+// ---------- La fin : tout le village autour du mausolée, jusqu'à minuit ----------
+export const finEnCours = S => lu(S).finJour === dayNo(S);
+export const filFini = S => !!lu(S).mausolee;
+export function placeFin(S, id, places) {
+  if (!finEnCours(S) || id === 'redrhum' || !places.length) return null;
+  const tete = ['chef', 'rouky', 'myst'].indexOf(id); let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return places[tete >= 0 ? tete : 3 + h % Math.max(1, places.length - 3)] || null;
+}
+export function sceneFin(g, npcs) {
+  const S = g.S; ghostQ(S).finJour = dayNo(S);
+  const suite = [['chef', FIL.fin_chef], ['rouky', FIL.fin_rouky], [null, FIL.fin_melodie], ['myst', FIL.fin_myst]];
+  const joue = i => {
+    if (i >= suite.length) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', FIL.finToast); return; }
+    const [id, lines] = suite[i], n = id && npcs && npcs[id];
+    g.bus.emit('say', { name: id ? (n ? n.name : '') : '👻 Mélodie', color: n ? n.color : '#bfe8ff', voice: n && n.voice, lines: lines.map(l => l.replace('{prénom}', S.name || '')), onEnd: () => joue(i + 1) });
+  };
+  joue(0);
+}
+// Anciennes parties : ce qui était déjà fait dans l'ancienne quête du fantôme reste fait.
+export function initFil(S) {
+  const q = lu(S); if (!S.quests || !S.quests.ghost || q.fil) return; q.fil = 1;
+  const tous = ids => { q.dit ||= {}; for (const id of ids) q.dit[id] = 1; };
+  if (q.parle) { tous(Object.keys(TEMOINS)); q.deux = true; }
+  if (q.abriPaye || q.abriCasse) { tous(ENQUETEURS); q.compris = q.aveu = true; }
+  if (q.abriCasse) { q.malle = true; if ((S.inv && S.inv.squelette) || q.rendu) q.cave = q.reste = true; }
+}
+// ---------- Les chapitres (quests.js) ----------
+export const CH_STEPS = {
+  fil2: [
+    { id: 'voir', t: 'Suivre les pleurs, la nuit, jusqu’au vieux cimetière (au nord de la ferme, par le sentier)', done: S => !!lu(S).vu },
+    { id: 'sourd', t: 'Essayer de parler au fantôme', done: S => !!lu(S).sourd || !!lu(S).parle }
+  ],
+  fil3: [
+    { id: 'femme', t: 'Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck)', done: S => nbTemoins(S, 'f') >= BESOIN.f },
+    { id: 'homme', t: 'Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo)', done: S => nbTemoins(S, 'h') >= BESOIN.h }
+  ],
+  fil4: [
+    { id: 'gb', t: 'Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes (les filons de la carrière et de la caverne)', done: S => !!lu(S).parle || !!(S.inv && S.inv.ghostbuster) },
+    { id: 'parle', t: 'Retourner au cimetière et parler au fantôme', done: S => !!lu(S).parle }
+  ],
+  fil5: [
+    { id: 'indices', t: 'Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie)', done: S => nbIndices(S) >= BESOIN.enquete || !!lu(S).compris },
+    { id: 'compris', t: 'Comprendre ce qui relie les deux disparus', done: S => !!lu(S).compris }
+  ],
+  fil6: [
+    { id: 'aveu', t: 'Faire parler Rouky, à la cabane du pêcheur', done: S => !!lu(S).aveu || !!lu(S).abriPaye },
+    { id: 'abri', t: 'Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups)', done: S => !!lu(S).abriCasse },
+    { id: 'malle', t: 'Ouvrir la malle de Mel', done: S => !!lu(S).malle }
+  ],
+  fil7: [
+    { id: 'cave', t: 'Ouvrir la trappe de ta maison et descendre à la cave', done: S => !!lu(S).cave },
+    { id: 'reste', t: 'Retrouver Mélodie', done: S => !!lu(S).reste },
+    { id: 'rendu', t: 'La ramener au cimetière', done: S => !!lu(S).rendu },
+    { id: 'mausolee', t: 'Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)', done: S => !!lu(S).mausolee }
+  ]
+};
+export const nuitEntendue = S => !!lu(S).n3 || !!lu(S).vu;
+export { NIV, lvl as niveauFil };

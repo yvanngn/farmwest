@@ -9,7 +9,7 @@ import { museum } from './museum.js';
 import { hearts } from './social.js';
 import { skillLevel } from './skills.js';
 import { level } from './level.js';
-import { questProgress, QUESTS } from './quests.js';
+import { questProgress, QUESTS, filEtat } from './quests.js';
 import { RELICS, COLLECTIONS } from '../data/relics.js';
 import { MSG, fill } from '../data/messages.js';
 
@@ -52,7 +52,7 @@ export const SUCCES = [
   { id: 'cuisine', f: 'ferme', i: '🍳', n: 'Cuisine western', d: 'Faire construire la cuisine de la cabane', v: S => [S.cuisine ? 1 : 0, 1] },
   // Aventure
   { id: 'niveau10', f: 'aventure', i: '⭐', n: 'Légende de Farmwest', d: 'Atteindre le niveau 10', v: S => [level(S), 10] },
-  { id: 'fantome', f: 'aventure', i: '👻', n: 'Repose en paix', d: 'Terminer la quête du fantôme du cimetière', v: S => quete(S, 'ghost') },
+  { id: 'fantome', f: 'aventure', i: '👻', n: 'Repose en paix', d: 'Terminer l’histoire de Mélodie', v: S => { const f = filEtat(S); return [f.fait, f.total]; } },
   { id: 'rocher', f: 'aventure', i: '🪨', n: 'Plus dure sera la chute', d: 'Casser l’énorme rocher de Simplet', v: S => [Math.min(S.bigRock?.hits || 0, 10000), 10000] },
   { id: 'fetes', f: 'aventure', i: '🎉', n: 'Toujours à la fête', d: 'Gagner la pochette surprise de 4 fêtes', v: S => [Object.values(S.fetes || {}).filter(e => e.pochette).length, 4] }
 ];

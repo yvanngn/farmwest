@@ -11,5 +11,5 @@ for (const seed of [1, 4, 7]) test(`robot joueur, partie ${seed} : pas de planta
   const rep = readFileSync(new URL('../docs/JOUEUR.md', import.meta.url), 'utf8');
   assert.match(rep, /Plantages : 0\./, rep.slice(rep.indexOf('## Plantages'), rep.indexOf('## Plantages') + 2000));
   for (let d = 1; d <= 5; d++) assert.match(rep, new RegExp(`La semaine du Maire — jour ${d} \\| ✅ finie`), 'jour ' + d + ' de la semaine du Maire');
-  assert.match(rep, /Reconstruire la cabane \| ✅ finie/);
+  assert.match(rep, /Chapitre 1 — La ferme dont personne ne voulait \| ✅ finie/);
 });
