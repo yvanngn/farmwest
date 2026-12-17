@@ -46,9 +46,9 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Un vrai lit** : Recevoir le plan du lit (cadeau du niveau 2) · Fabriquer le lit · L'installer dans la cabane
 - [ ] **Un coffre pour ranger** : Recevoir le plan du coffre (cadeau du niveau 3) · Fabriquer un coffre
 - [ ] **Le cabinet vétérinaire de Myst** : Devenir ami avec Myst (5 cœurs) · Écouter Myst : il rêve de soigner les animaux · Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres) · Annoncer la nouvelle à Myst
-- [ ] **Recherché : Billy Deux-Dents** : Trouver et battre Billy Deux-Dents, à l’entrée de la caverne sombre · Prévenir Jojo, le shérif : il paie la prime (250 $)
-- [ ] **Recherché : Rosa la Rafale** : Trouver et battre Rosa la Rafale, au cœur de la caverne, après l’antre du Roi des slimes · Prévenir Jojo, le shérif : il paie la prime (500 $)
-- [ ] **Recherché : Le Vautour** : Trouver et battre Le Vautour, tout au fond de la caverne · Prévenir Jojo, le shérif : il paie la prime (1000 $)
+- [ ] **Recherché : Billy the Kick** : Trouver et battre Billy the Kick, à l’entrée de la caverne sombre · Prévenir Jojo, le shérif : il paie la prime (250 $)
+- [ ] **Recherché : Calamity Jade** : Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes · Prévenir Jojo, le shérif : il paie la prime (500 $)
+- [ ] **Recherché : Jessie Jade** : Trouver et battre Jessie Jade, tout au fond de la caverne · Prévenir Jojo, le shérif : il paie la prime (1000 $)
 - [ ] Quêtes du jour du panneau · demandes de fabrication (une par habitant et par semaine)
 
 ## Outils

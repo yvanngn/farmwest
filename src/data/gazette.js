@@ -16,7 +16,7 @@ export const GAZETTE_X = {   // effets, par numéro de coupure
 };
 export const GAZETTE = [
   'Vends cheval, presque neuf. Il recule très bien.',
-  'RECHERCHÉ : Billy Deux-Dents, voleur de tartes. Vu pour la dernière fois à l’entrée de la caverne sombre. Prime : 250 $.',
+  'RECHERCHÉ : Billy the Kick, voleur de tartes. Vu pour la dernière fois à l’entrée de la caverne sombre. Prime : 250 $.',
   'On raconte que le coq du ranch chante à midi parce qu’il fait la grasse matinée.',
   'Perdu : un éperon. Le gauche. Trouvé : un éperon. Le droit.',
   'Le coin couture : un beau chapeau de paille, douze brins, et voilà l’été !',
@@ -24,7 +24,7 @@ export const GAZETTE = [
   'Vieille carte : « De la passerelle, marche vers l’est, jusqu’à la baleine. Creuse avant d’y arriver. »',
   'Il paraîtrait que le forgeron chante des berceuses à son enclume.',
   'Cherche associé pour chercher de l’or. Doit aimer le silence et les haricots.',
-  'RECHERCHÉE : Rosa la Rafale, pilleuse de diligences. Son camp serait au cœur de la caverne, après l’antre du Roi. Prime : 500 $.',
+  'RECHERCHÉE : Calamity Jade, pilleuse de diligences et maman de la famille Jade. Son camp serait au cœur de la caverne, après l’antre du Roi. Prime : 500 $.',
   'Le train de 10 h arrivera à 11 h. Celui de 11 h ne sait pas encore.',
   'Quelqu’un a encore repeint la vache du Maire. Elle a l’air contente.',
   'Échange trois poules contre une nuit de sommeil. Le coq est offert.',
@@ -33,7 +33,7 @@ export const GAZETTE = [
   'Vieille carte : « Au ranch, à droite de l’enclos des chevaux, là où l’herbe pousse mal. »',
   'La bibliothécaire aurait dit « chut » à un orage. Il se serait arrêté.',
   'Dentiste de passage samedi. Apporter sa corde.',
-  'RECHERCHÉ : le Vautour, chef de bande. Il se terre tout au fond de la caverne, là où personne ne revient. Prime : 1 000 $.',
+  'RECHERCHÉ : Jessie Jade, chef de bande et papa de la famille Jade (aucun lien avec la petite Jade). Il se terre tout au fond de la caverne, là où personne ne revient. Prime : 1 000 $.',
   'À vendre : parapluie. N’a jamais servi, il ne pleut pas assez.',
   'Deux cow-boys se sont battus en duel. Tous les deux ont perdu leur chapeau.',
   'Avis aux voyageurs : le pont est solide. Enfin, il l’était hier.',

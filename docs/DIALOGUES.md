@@ -768,15 +768,15 @@
 549. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélodie 🆕
 550. *(« Chapitre 7 — La cave » : étape)* La ramener au cimetière 🆕
 551. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
-552. *(secondaire « Recherché : Billy Deux-Dents » : titre)* Recherché : Billy Deux-Dents 🆕
-553. *(« Recherché : Billy Deux-Dents » : étape)* Trouver et battre Billy Deux-Dents, à l’entrée de la caverne sombre 🆕
-554. *(« Recherché : Billy Deux-Dents » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $) 🆕
-555. *(secondaire « Recherché : Rosa la Rafale » : titre)* Recherché : Rosa la Rafale 🆕
-556. *(« Recherché : Rosa la Rafale » : étape)* Trouver et battre Rosa la Rafale, au cœur de la caverne, après l’antre du Roi des slimes 🆕
-557. *(« Recherché : Rosa la Rafale » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $) 🆕
-558. *(secondaire « Recherché : Le Vautour » : titre)* Recherché : Le Vautour 🆕
-559. *(« Recherché : Le Vautour » : étape)* Trouver et battre Le Vautour, tout au fond de la caverne 🆕
-560. *(« Recherché : Le Vautour » : étape)* Prévenir Jojo, le shérif : il paie la prime (1000 $) 🆕
+552. *(secondaire « Recherché : Billy the Kick » : titre)* Recherché : Billy the Kick 🆕
+553. *(« Recherché : Billy the Kick » : étape)* Trouver et battre Billy the Kick, à l’entrée de la caverne sombre 🆕
+554. *(« Recherché : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $) 🆕
+555. *(secondaire « Recherché : Calamity Jade » : titre)* Recherché : Calamity Jade 🆕
+556. *(« Recherché : Calamity Jade » : étape)* Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes 🆕
+557. *(« Recherché : Calamity Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $) 🆕
+558. *(secondaire « Recherché : Jessie Jade » : titre)* Recherché : Jessie Jade 🆕
+559. *(« Recherché : Jessie Jade » : étape)* Trouver et battre Jessie Jade, tout au fond de la caverne 🆕
+560. *(« Recherché : Jessie Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (1000 $) 🆕
 561. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
 562. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
 563. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
