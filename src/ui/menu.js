@@ -55,7 +55,7 @@ import { dollPortrait } from '../render/paperdoll.js';
 import { folkPortrait } from '../render/folk.js';
 import { startPlace } from '../systems/furniture.js';
 import { planchePortrait } from '../render/sprites.js';
-import { hearts, POINTS_PER_HEART, DEGREES, DEGREE_NAMES, tasteOf } from '../systems/social.js';
+import { hearts, POINTS_PER_HEART } from '../systems/social.js';
 import { ITEMS as ALL_ITEMS } from '../data/items.js';
 import { slots, usedSlots, stackSize } from '../systems/inventory.js';
 import { canUpgrade, upgradeTool, miningLevel, nextXp, toolTier, hasTool, skillLevel, agriOk } from '../systems/skills.js';
@@ -274,17 +274,13 @@ export function createMenu(g, opts) {
       // fiche de chaque habitant : cœurs, goûts découverts par degré, ce qu'on sait de sa vie
       const fiche = id => {
         const n = g.npcs[id], r = S.social[id]; if (!n) return '';
-        const h = hearts(r), pts = Math.max(0, r.points), known = r.known || {};
-        const all = Object.keys(ALL_ITEMS), unknown = all.filter(k => !(k in known) && tasteOf(n, k) !== 'neutre').length;
-        const rows = DEGREES.map(d => { const its = Object.keys(known).filter(k => known[k] === d); return its.length ? `<b>${DEGREE_NAMES[d]}</b><span>${its.map(k => it(k).i + ' ' + it(k).n).join(', ')}</span>` : ''; }).join('');
+        const h = hearts(r), pts = Math.max(0, r.points);
         const life = (r.seen || []).map(i => n.story && n.story[i] ? `<li>${esc(n.story[i].t)}</li>` : '').join('');
         const pp = n.look && (planchePortrait(n.look) || folkPortrait(n.look) || dollPortrait(n.look)), Z = 2;   // 22/11 : portrait pris dans la planche de l'habitant (sinon dessiné par le code)
         const pic = pp ? `<div class="portrait" style="width:${pp.w * Z}px;height:${pp.h * Z}px;background:url(${pp.url}) 0 0/100% 100% no-repeat;image-rendering:pixelated"></div>` : '';
         return card(`<div class="pnj"><div class="tete">${pic}<div class="nom" style="color:${n.color}">${esc(n.name)}</div></div>
           <div>${'❤️'.repeat(h) + '🤍'.repeat(Math.max(0, 10 - h))}</div>
-          <small>${pts % POINTS_PER_HEART}/${POINTS_PER_HEART} vers le prochain cœur · aujourd'hui : ${r.talked ? '💬 ✔' : '💬 —'} ${r.gifted ? '🎁 ✔' : '🎁 —'}</small>
-          <h4>Goûts découverts</h4>${rows ? `<div class="gouts">${rows}</div>` : '<p class="info">Offrez-lui des objets pour découvrir ses goûts.</p>'}
-          ${unknown ? `<small>${unknown} goût(s) marqué(s) encore à découvrir.</small>` : ''}
+          <small>${pts % POINTS_PER_HEART}/${POINTS_PER_HEART} vers le prochain cœur · aujourd'hui : ${r.talked ? '💬 ✔' : '💬 —'}</small>
           ${life ? `<h4>Ce que je sais ${n.de || 'de lui'}</h4><ul class="vie">${life}</ul>` : ''}
           ${(b => b.length ? `<h4>📖 Sa bio</h4><ul class="vie">${b.map(t => `<li>${esc(genre(t, S))}</li>`).join('')}</ul>` : '')(bioParts(id, h))}</div>`);   // 27/11 (lot 3, [27]) : un morceau de bio par cœur
       };
@@ -292,7 +288,7 @@ export function createMenu(g, opts) {
       if (socialSel && ids.includes(socialSel)) return `<button data-pnj="" class="pnj-back">◀ Tous les habitants</button>` + fiche(socialSel);
       const met = ids.filter(id => g.npcs[id]).sort((a, b) => S.social[b].points - S.social[a].points);
       const tile = id => { const n = g.npcs[id], r = S.social[id], h = hearts(r), pp = n.look && (planchePortrait(n.look) || folkPortrait(n.look) || dollPortrait(n.look));
-        return `<button class="pnj-tile" data-pnj="${id}">${pp ? `<span class="pnj-pic" style="background-image:url(${pp.url});aspect-ratio:${pp.w}/${pp.h}"></span>` : '<span class="pnj-pic vide">?</span>'}<b style="color:${n.color}">${esc(n.name)}</b><span class="pnj-coeurs"><i style="width:${h * 10}%"></i></span><small>❤️ ${h}/10${r.talked ? ' · 💬' : ''}${r.gifted ? ' · 🎁' : ''}</small></button>`; };
+        return `<button class="pnj-tile" data-pnj="${id}">${pp ? `<span class="pnj-pic" style="background-image:url(${pp.url});aspect-ratio:${pp.w}/${pp.h}"></span>` : '<span class="pnj-pic vide">?</span>'}<b style="color:${n.color}">${esc(n.name)}</b><span class="pnj-coeurs"><i style="width:${h * 10}%"></i></span><small>❤️ ${h}/10${r.talked ? ' · 💬' : ''}</small></button>`; };
       return '<h3>Habitants</h3>' + (met.length ? `<div class="pnj-grid">${met.map(tile).join('')}</div>` : "<p class=\"info\">Aucun habitant pour l'instant.</p>")
         + '<h3>Joueurs en ligne</h3>' + (Object.values(g.others).map(o => esc(o.name)).join('<br>') || `<p class="info">${online() ? "Personne d'autre." : 'Hors ligne.'}</p>`)
         + '<h3>Animaux</h3>' + (S.animals.map(a => `${ANIMALS[a.type].i} ${ANIMALS[a.type].n} : ${'❤️'.repeat(Math.round(a.love / 20)) || '🤍'} (${a.love}/100)`).join('<br>') || '<p class="info">Aucun animal.</p>');

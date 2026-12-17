@@ -1,3 +1,4 @@
+import { QUETE_AMI, QUETE_PTS } from '../data/amitie.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Lot 8 : expérience (XP) et niveaux du joueur. Logique pure (pas de DOM) ; l'XP vit dans S.pxp.
 // Gains (demande de l'utilisateur) : 1 XP par petit objet cassé (arbre, caillou), fleur ou champignon cueilli ;
@@ -55,7 +56,7 @@ export function questXpTick(g, QUESTS) {
   for (const id in QUESTS) {
     const q = QUESTS[id];
     q.steps.forEach((st, i) => { const k = id + ':' + i; if (!seen[k] && !st.locked && st.done(S)) { seen[k] = 1; const sx = st.xp ?? XP.step; if (q.main && sx) { total += sx; why.push(st.t); } } });   // 05/12 : une étape peut ne rien rapporter (xp: 0)
-    if (!seen[id] && q.steps.every(st => st.done(S))) { seen[id] = 1; total += q.xp ?? (q.main ? XP.questMain : XP.quest); why.push('quête « ' + q.n + ' » terminée'); }
+    if (!seen[id] && q.steps.every(st => st.done(S))) { seen[id] = 1; total += q.xp ?? (q.main ? XP.questMain : XP.quest); why.push('quête « ' + q.n + ' » terminée'); const ami = S.social && S.social[QUETE_AMI[id]]; if (ami) ami.points += QUETE_PTS; }   // 17/12 : un peu d'amitié aussi
   }
   // 25/11 : on dit d'où vient l'XP (avant, la barre montait « toute seule », par exemple en arrivant sur la place ou la nuit)
   if (total) { g.bus.emit('xpinfo', fill(MSG.level.xpQuetes, { total, raisons: why.slice(0, 2).join(' · ') + (why.length > 2 ? '…' : '') })); gainPxp(g, total, 'quest'); }

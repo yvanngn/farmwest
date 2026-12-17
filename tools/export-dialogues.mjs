@@ -39,7 +39,6 @@ for (const n of Object.values(NPCS)) {
   (n.topics || []).forEach(tp => { add('sujet (joueur)', tp.t); tp.lines.forEach(t => add('sujet', t)); });
   (n.questions || []).forEach(q => { add(`question ${q.h} ♥`, q.q); q.a.forEach(a => { add(`réponse du joueur (${a.pts > 0 ? '+' : ''}${a.pts})`, a.t); add('réaction', a.r); }); });
   (n.chat || []).forEach(t => add('conversation', t));
-  for (const [k, t] of Object.entries(n.react || {})) add(`cadeau : ${k}`, t);
   for (const k of ['already', 'night', 'thanks']) if (typeof n[k] === 'string') add(k === 'already' ? 'cadeau : déjà offert' : k, n[k]);
   // 20/11 : toutes les autres répliques (quêtes : étal de Suzie, chaudron de Remy, os de Rox…), repérées automatiquement
   const DONE = new Set(['welcomeLines', 'arrival', 'clinic', 'chest', 'ask', 'reminder', 'thanks', 'clinicRepos', 'clinicNuit', 'welcomeEnd', 'story', 'topics', 'questions', 'chat', 'react', 'already', 'night', 'traits', 'name', 'title', 'id', 'de', 'color', 'voice', 'home']);

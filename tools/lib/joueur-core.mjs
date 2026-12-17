@@ -28,7 +28,6 @@ import { repairOven, cuistotTalk } from '../../src/systems/resto.js';
 import { PICKUPS, grangeAction, BREAK_TOOL } from '../../src/systems/grange.js';
 import { tileAt } from '../../src/world/scenes.js';
 import { dailyQuest, deliverDaily } from '../../src/systems/daily.js';
-import { gift } from '../../src/systems/social.js';
 import { add } from '../../src/systems/inventory.js';
 import { craftHand, pickBush, canCraftHand as canCraftHandR } from '../../src/systems/cooking.js';
 import { placePot, cookPot, usePot } from '../../src/systems/pots.js';
@@ -260,9 +259,8 @@ const STRATS = [
     collect(); go('farm'); if (!won) return 'aucun combat gagné'; } },
   { n: 'demande du panneau', serves: ['semaine3.g0'], want: () => { const q = safe('', () => dailyQuest(g)); return q && !q.done && inv(q.item) >= q.qty; }, run: () => {
     go('place'); safe('remettre la demande', () => deliverDaily(g)); pass(); go('farm'); } },
-  { n: 'cadeau', serves: ['semaine5.g0'], want: () => !g.giftDay || g.giftDay !== day(), run: () => {
-    g.giftDay = day(); const item = ['flower', 'wood', 'stone'].find(i => inv(i) > 0); if (!item) return 'rien à offrir';
-    for (const id of Object.keys(g.npcs)) if (safe('offrir', () => gift(g, id, item, add))) break; pass(); } },
+  { n: 'saluer', serves: ['semaine5.g0'], want: () => Object.values(g.S.social || {}).filter(r => r.talks > 0).length < 6, run: () => {
+    let k = 0; for (const id of Object.keys(g.npcs)) if (!(g.S.social[id] && g.S.social[id].talks > 0) && k < 3) { k++; safe('saluer', () => talk(g, id)); pass(); } } },
   { n: 'baies', serves: ['semaine6.g1', 'cuisine.cuire'], want: () => Math.max(inv('berry'), inv('mure')) < 4 && (g.S.recipes || []).includes('chaudron') && g.berryDay !== day(), run: () => {
     g.berryDay = day(); go('farm'); for (const [x, y] of BUSHES) { at(x, y); safe('cueillir', () => pickBush(g, x, y)); pass(300); } collect(); } },   // les baies tombent au sol
   { n: 'chaudron', serves: ['semaine6.g0', 'semaine6.g1', 'cuisine.fabriquer', 'cuisine.poser', 'cuisine.cuire'], want: () => (g.S.recipes || []).includes('chaudron') && (!(g.S.pots || []).length || (Math.max(inv('berry'), inv('mure')) >= 4 && !(g.S.pots || []).some(p => p.cook))) && g.potDay !== day(), run: () => {

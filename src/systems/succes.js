@@ -43,7 +43,6 @@ export const SUCCES = [
   { id: 'ami', f: 'amities', i: '🤝', n: 'Un ami à Farmwest', d: 'Atteindre 5 cœurs avec un habitant', v: S => [Math.min(meilleurAmi(S), 5), 5] },
   { id: 'coeur', f: 'amities', i: '💖', n: 'Meilleurs amis', d: 'Atteindre 10 cœurs avec un habitant', v: S => [Math.min(meilleurAmi(S), 10), 10] },
   { id: 'village', f: 'amities', i: '🏘️', n: 'Tout le village vous aime', d: 'Atteindre 5 cœurs avec 10 habitants', v: S => [amis(S, 5), 10] },
-  { id: 'cadeaux', f: 'amities', i: '🎁', n: 'Le cœur sur la main', d: 'Offrir 100 cadeaux', v: S => [stats(S).gifts, 100] },
   // Ferme
   { id: 'recolte100', f: 'ferme', i: '🌾', n: 'Main verte', d: 'Récolter 100 fois', v: S => [somme(stats(S).harvest), 100] },
   { id: 'recolte1000', f: 'ferme', i: '🚜', n: 'Grand fermier', d: 'Récolter 1 000 fois', v: S => [somme(stats(S).harvest), 1000] },

@@ -1,7 +1,7 @@
 // 27/11 (lot 3 du patch 0.3.0, [8], demande de l'utilisateur) : statistiques du joueur (menu → 📊 Statistiques).
 // Tout est gardé dans S.stats ; chaque compteur avance par bump() (qui émet aussi « stat » sur le bus). Ce que le jeu garde
 // déjà ailleurs n'est pas recompté : poissons (S.fishLog), objets du musée (S.museum), jours passés (la date). Logique pure.
-export const defaultStats = () => ({ playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, gifts: 0, ballWin: 0, ballLose: 0, nights: 0, demandes: 0 });   // 03/12 : demandes remplies (panneau, habitants)
+export const defaultStats = () => ({ playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, ballWin: 0, ballLose: 0, nights: 0, demandes: 0 });   // 03/12 : demandes remplies (panneau, habitants)
 export const stats = S => (S.stats = { ...defaultStats(), ...(S.stats || {}) });
 export function bump(g, k, n = 1, sub) {
   const T = stats(g.S);
@@ -30,7 +30,7 @@ export function statLines(S, { ITEMS = {}, FISH = {}, museumCount = 0, recipeNam
     ['👣 Distance parcourue', `${(T.dist / 1000).toFixed(2).replace('.', ',')} km`],
     ['👾 Monstres battus', T.monsters],
     ['💰 Argent gagné', `${T.earned} $`], ['💸 Argent dépensé', `${T.spent} $`],
-    ['📅 Jours passés', days], ['🎁 Cadeaux offerts', T.gifts],
+    ['📅 Jours passés', days],
     ['⚽ Farm Ball', `${T.ballWin} gagné${T.ballWin > 1 ? 's' : ''} · ${T.ballLose} perdu${T.ballLose > 1 ? 's' : ''}`],
     ['🌙 Nuits dormies', T.nights]
   ];

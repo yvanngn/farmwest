@@ -15,12 +15,6 @@ export const LUNA = {
     naime: ['stone', 'hay'],
     deteste: ['slime']
   },
-  react: {
-    adore: "Des graines ?! Pour mon futur potager ? Merci beaucoup !",
-    aime: "Oh, merci ! Ça me fait vraiment plaisir.",
-    naime: "Ah… merci. Je vais bien lui trouver une utilité.",
-    deteste: "Euh… Tu peux le reprendre ?"
-  },
   // Questions (une seule fois chacune, effets faibles : l'amitié reste lente).
   questions: [
     { id: 'terre', h: 0, q: "Dis… tu crois qu'on peut vraiment vivre de la terre, aujourd'hui ?", a: [
@@ -54,7 +48,6 @@ export const LUNA = {
     { t: "Tu t'en sors, pour l'argent ?", h: 3, lines: ['Pas vraiment. Je compte chaque pièce.', "Mais j'y arriverai. Il le faut."] }
   ],
   chat: ["Bonne journée ! Ne travaille pas trop, hein.", "Tu sens cette odeur d'herbe ? Je ne m'en lasse pas."],
-  already: "Tu m'as déjà fait un cadeau aujourd'hui !",
   night: "Il est tard… on se voit demain ?"
 };
 // Manuel, dit Manu, le Maire (décrit par l'utilisateur ; « chef du village » avant Farmwest). Son ranch est à l'est du rond-point.
@@ -92,7 +85,6 @@ export const CHEF = {
     { t: 'Et les impôts, ça sert à quoi ?', h: 1, lines: ['À tout ! Les routes, les lampadaires, la fontaine…', '… Et quelques frais de représentation. Rien de bien important.'] }
   ],
   chat: ['Le village renaît un peu plus chaque jour.', "Tu as fouillé la grange ? On dit qu'elle s'enfonce loin sous la colline."],
-  react: { aime: 'Oh, c\'est gentil ! Merci.', neutre: 'Merci bien.', deteste: 'Hum… je vais faire semblant de ne pas avoir vu ça.' }
 };
 // Franck (25/11, décrit par l'utilisateur) : le coursier de nuit, très dépensier, joue son salaire au saloon, a des dettes.
 // Apparence, goûts, répliques et questions : 💡 propositions de Claude, à valider.
@@ -107,14 +99,6 @@ export const FRANCK = {
   home: 'franck', outScene: 'quartier', inside: { x: 5.5, y: 2.7 }, day: { x: 11.5, y: 16.4 },
   traits: ['Coursier de nuit', 'Très dépensier', 'Passe ses soirées au saloon', 'Toujours un peu à court d’argent'],   // 💡 goûts ci-dessous
   taste: { adore: ['coca'], aime: ['croissant', 'limonade', 'bread'], naime: ['slime'], deteste: ['truffle'] },
-  react: {
-    adore: 'Un coca ? Pour moi ? Toi, tu sais parler aux gens !',
-    aime: 'Oh, merci ! Ça tombe bien, je suis un peu juste ce mois-ci.',
-    neutre: 'Merci. C’est gentil.',
-    naime: 'Euh… je vais le garder pour plus tard. Beaucoup plus tard.',
-    deteste: 'J’imagine que ça fait plaisir à des gens.'
-  },
-  already: 'Tu m’as déjà fait un cadeau aujourd’hui. C’est trop. Garde !',
   story: [
     { h: 0, t: 'Salut ! Moi c’est Franck. C’est moi qui t’apporte l’argent de tes ventes, la nuit.' },
     { h: 0, t: 'Je travaille de nuit, alors si j’ai l’air d’un zombie, c’est normal.' },
@@ -572,7 +556,6 @@ export const JOJO = {
     { t: 'Tu tires bien, alors ?', h: 1, lines: ["Une pièce lancée en l'air, à trente pas. Mais je préfère ne pas avoir à le prouver."] }
   ],
   chat: ["La justice, c'est d'abord du bon sens.", "Rien à signaler. C'est comme ça que j'aime mes journées."],
-  react: { aime: 'Merci. Ça me touche, vraiment.', neutre: 'Merci bien.', naime: 'Hm. Je vais le garder… quelque part.', deteste: 'Ça, non merci.' },
   questions: []
 };
 NPCS.cuistot = CUISTOT; NPCS.harry = HARRY; NPCS.jojo = JOJO; NPCS.rouky = ROUKY; NPCS.golgolas = GOLGOLAS; NPCS.mineur = MINEUR;
@@ -649,7 +632,6 @@ export const GERALD = {
   traits: ['Boucher', 'Grand gaillard au tablier taché', 'Végétarien', 'N’aime pas son métier : il le fait pour vivre', 'Essaie de convaincre les gens d’arrêter la viande… pour pouvoir fermer sa boutique'],
   taste: { adore: ['carrot'], aime: ['bread', 'berry'], naime: [], deteste: ['viande_marmotte'] },   // 💡
   chat: ["Bienvenue à la boucherie… Tu sais, les légumes, c'est très bon aussi.", "Je vends de la viande, mais je n'en mange pas. Si tout le monde arrêtait, je pourrais enfin fermer boutique.", "Tu as déjà goûté une bonne soupe de carottes ? Rien à envier à un steak, crois-moi."],
-  react: { adore: 'Des carottes ! Enfin quelqu’un qui me comprend.', aime: 'Merci, c’est gentil.', neutre: 'Merci.', naime: 'Hm… merci quand même.', deteste: 'Ah non, pas ça. Pas à moi.' },
   questions: []
 };
 export const MIKOU = {
@@ -659,7 +641,6 @@ export const MIKOU = {
   traits: ['Poissonnière', 'Grosse blonde qui aime rire', 'Parle fort', 'Très amie avec Suzie', 'Aimerait avoir des enfants', 'Cherche un mari, mais personne en ville n’est à son goût'],
   taste: { adore: ['confiture_baies'], aime: ['bread', 'paquerette'], naime: ['slime'], deteste: [] },   // 💡
   chat: ["HA ! Bonjour toi ! Du poisson frais, pêché ce matin, approche !", "Suzie et moi, on se connaît depuis toujours. Si tu la vois, dis-lui que je passe ce soir !", "Un mari ? Ha ! Encore faudrait-il trouver quelqu'un à mon goût dans ce village !", "Des enfants, j'en voudrais une ribambelle. Une maison qui rit, voilà mon rêve."],
-  react: { adore: 'HA ! Tu me gâtes ! Viens là que je t’embrasse !', aime: 'Oh, merci, c’est adorable !', neutre: 'Merci, mon chou !', naime: 'Hé… bon, merci quand même !', deteste: 'Beurk ! Remballe-moi ça !' },
   questions: []
 };
 export const MICHOU = {
@@ -670,7 +651,6 @@ export const MICHOU = {
   taste: { adore: [], aime: ['tisane', 'jus'], naime: [], deteste: [] },   // 💡
   chat: ["Bonjour, bonjour ! Entre donc, fais comme chez toi !", "Le rock'n'roll, mon petit, ça conserve. Regarde-moi !", "Le ukulélé, c'est une guitare qui a pris le soleil. J'en joue quand les clients se font rares.", "Graines, bois, pierres, fleurs… Si ça pousse ou si ça se bâtit, Michou l'a !"],
   ukulele: ["Oh ! Un client ! J'arrive, j'arrive !"],
-  react: { aime: 'Oh, merci, c’est trop gentil !', neutre: 'Merci beaucoup !', naime: 'Ah… merci quand même, hein !', deteste: 'Oh non, ça je ne peux pas…' },
   questions: []
 };
 // 04/12 (demande de l'utilisateur) : Red Rhum arrive l'année 2 (quête src/systems/redrhum.js). Jeune homme plein de vie,
@@ -682,7 +662,6 @@ export const REDRHUM = {
   traits: ['Jeune et plein de vie', 'Cherche une vie rustique', 'Rancunier', 'Arrivé l’année 2'],
   taste: { adore: [], aime: ['coca'], naime: [], deteste: ['tisane'] },   // 💡
   chat: ['…', 'Qu’est-ce que tu veux, toi ?'],
-  react: { aime: 'Ouais… merci, j’imagine.', neutre: 'Hmpf.', naime: 'Garde ça.', deteste: 'Tu te moques de moi ?' },
   questions: []
 };
 export const IVAN = {
@@ -692,7 +671,6 @@ export const IVAN = {
   traits: ['Dit « le sage »', 'Gère le musée', 'Connaît tout, sait beaucoup de choses', 'Aime lire', 'Une vingtaine d’années', 'Amoureux de Mary'],
   taste: { adore: [], aime: ['tisane'], naime: [], deteste: ['slime'] },   // 💡
   chat: ["Bienvenue au musée. Chaque objet ici raconte une histoire… quand on sait l'écouter.", "On m'appelle « le sage ». Je crois surtout que j'ai beaucoup lu.", "Le soir, je vais lire à la bibliothèque. Pour les livres, bien sûr. Surtout pour les livres."],
-  react: { aime: 'Merci. C’est une attention précieuse.', neutre: 'Merci beaucoup.', naime: 'Hm. Intéressant… merci.', deteste: 'Je crains de ne pas pouvoir accepter ceci.' },
   questions: []
 };
 export const MARY = {
@@ -702,7 +680,6 @@ export const MARY = {
   traits: ['Bibliothécaire', 'Fille du shérif', 'Timide', 'Jolie petite brune', 'Une vingtaine d’années'],
   taste: { adore: [], aime: ['paquerette', 'tisane'], naime: [], deteste: ['slime'] },   // 💡
   chat: ["Oh… bonjour. Chut, on parle doucement ici.", "Mon père ? C'est le shérif. Il veille sur tout le monde, moi je veille sur les livres.", "Ivan vient lire presque tous les soirs. Il… il lit beaucoup."],
-  react: { aime: 'Oh… merci. C’est très gentil.', neutre: 'Merci…', naime: 'Ah… merci quand même.', deteste: 'Je… non, merci.' },
   questions: []
 };
 Object.assign(NPCS, { gerald: GERALD, mikou: MIKOU, michou: MICHOU, ivan: IVAN, mary: MARY });

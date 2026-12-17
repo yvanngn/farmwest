@@ -246,8 +246,6 @@ img.pix { width: 1.15em; height: 1.15em; image-rendering: pixelated; vertical-al
 #dlgChoices button::before { content: "▸ "; color: var(--or-vif) }
 .pnj { display: grid; gap: 6px }
 .pnj .nom { font: 400 1.35em var(--f-logo) }
-.gouts { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: .92em }
-.gouts b { color: var(--doux); font-weight: 700 }
 .vie li { margin: 3px 0 3px 1.1em; color: var(--doux); font-size: .9em }
 /* ---------- Demandes à code couleur (lot 7) ---------- */
 .legende { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px }
@@ -778,7 +776,7 @@ body:has(#ovTexts.on) #tourne { display: none }   /* 27/11 (soir) : l'éditeur d
 .pnj-coeurs { width: 80%; height: 6px; border-radius: 3px; background: rgba(0,0,0,.25); overflow: hidden } .pnj-coeurs i { display: block; height: 100%; background: linear-gradient(90deg, #e05a7a, #ff8aa0) }
 .pnj-tile small { font-size: 12px; opacity: .85 }
 .pnj-back { margin-bottom: 8px }
-@media (max-width: 700px), (max-height: 500px) { .pnj .portrait { transform: scale(1.3); transform-origin: left center; margin-right: 10px } .gouts { font-size: 1em } .vie li { font-size: 1em } }
+@media (max-width: 700px), (max-height: 500px) { .pnj .portrait { transform: scale(1.3); transform-origin: left center; margin-right: 10px }  .vie li { font-size: 1em } }
 /* 27/11 (soir) : textes nouveaux (pas encore validés) bien en évidence */
 #ovTexts .te-f.nouveau { border-color: #ffcf3a; background: rgba(255,207,58,.08) }
 #ovTexts .te-line.new textarea, #ovTexts .te-f.nouveau .te-line.one textarea { border: 2px solid #ffcf3a; background: #3a2e10 }

@@ -17,7 +17,7 @@ test('semaine du Maire : 7 lettres, une par jour, un objectif déjà fait est co
   assert.equal(week1Rewards(g), 1); assert.equal(S.money, WEEK1[0].reward.money); assert.equal(week1Rewards(g), 0, 'une seule fois');
   S.day = 2; assert.ok(week1Tick(g)); readWeek1(g);
   assert.ok(!goalsOf(S, 1)[0].ok); bump(g, 'wood', 20); assert.ok(goalsOf(S, 1)[0].ok, 'le bois compte');
-  bump(g, 'gifts', 1); S.week1.read = 5; assert.ok(goalsOf(S, 4)[0].ok, '03/12 : cadeau offert avant la lettre : coché');
+  for (let i = 0; i < 6; i++) S.social['h' + i] = { points: 0, talks: 1 }; S.week1.read = 5; assert.ok(goalsOf(S, 4)[0].ok, 'déjà faites avant la lettre : coché');
   S.day = 30; week1Tick(g); assert.equal(S.week1.got, 7, 'pas plus de 7 lettres');
 });
 

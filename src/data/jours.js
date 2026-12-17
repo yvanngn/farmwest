@@ -4,6 +4,9 @@
 // métier, vie du village, saisons, petits conseils de jeu. Tout le monde se tutoie ; aucun accord au masculin seul.
 export const DEJA_PARLE = 'On s’est déjà parlé aujourd’hui ! Repasse demain, j’aurai peut-être du nouveau.';
 
+// 17/12 (l'utilisateur) : l'habitant a tout dit → on voit qu'il manque un texte (à écrire dans ✏️ Textes).
+export const ATTENTE = '✏️ [Texte à écrire pour {nom}]';
+
 export const PRESENTATIONS = {
   chef: 'Bonjour, bonjour ! Manu, le Maire de Farmwest. Si tu as besoin de quoi que ce soit, ma porte est toujours ouverte… enfin, presque toujours.',
   cuistot: 'Salut ! Remy, le cuistot du restaurant. Si tu sens une bonne odeur en ville, c’est sûrement de chez moi que ça vient.',

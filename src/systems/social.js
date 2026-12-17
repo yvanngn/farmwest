@@ -1,6 +1,6 @@
 import { offerTalk } from './offres.js';
 import { merlinTalk } from './magie.js';
-import { DEJA_PARLE } from '../data/jours.js';
+import { DEJA_PARLE, ATTENTE } from '../data/jours.js';
 import { manuCacheTalk } from './cachette.js';
 import { placeAtCounter, michouSees, vendorSpot } from './counters.js';
 import { suzieAtStand, suzieWalking, SUZIE_STAND } from './etal.js';
@@ -10,7 +10,7 @@ import { cuistotTalk, harryTalk } from './resto.js';
 import '../world/agrandir-npcs.js';   // 08/12 : places des habitants dans leurs maisons agrandies
 import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES, agC, townFx } from '../world/scenes.js';
 import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
-import { TASTES_PLUS, BIRTHDAY_MULT, BIRTHDAY } from '../data/tastes.js';
+import { TASTES_PLUS } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
 import { add as addItem } from './inventory.js';
 import { ITEMS } from '../data/items.js';
@@ -36,12 +36,10 @@ import { placeLony, lonyTalk, sujetLony, rumeurLony } from './ecole.js';   // 06
 import { sujetPoissons, donnerPoissons } from './rouky.js';   // 04/12   // 04/12
 import { rrPlace, rrTalk, rumeurRed } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
-// 250 points = 1 cœur. Une discussion et un cadeau par jour.
+// 250 points = 1 cœur. L'amitié monte peu à peu, comme l'XP : une discussion par jour, et les quêtes (data/amitie.js).
+// 17/12 (l'utilisateur) : plus de cadeaux à offrir ; les goûts ne servent plus qu'à l'étal et aux demandes. Elle ne baisse pas si on oublie quelqu'un.
 export const POINTS_PER_HEART = 250;
-// Cadeaux : degrés de goût et effet sur l'amitié.
-export const GIFT_PTS = { adore: 80, aime: 45, neutre: 20, naime: -20, deteste: -40 };
 export const DEGREES = ['adore', 'aime', 'neutre', 'naime', 'deteste'];
-export const DEGREE_NAMES = { adore: 'Adore', aime: 'Aime', neutre: 'Neutre', naime: "N'aime pas", deteste: 'Déteste' };
 export function tasteOf(n, item) {
   const t = n.taste || {}, P = TASTES_PLUS[n.id] || {};
   for (const d of DEGREES) if ((t[d] || []).includes(item)) return d;
@@ -53,8 +51,8 @@ export function tasteOf(n, item) {
 
 export function registerNPC(g, npc) {
   g.npcs[npc.id] = { ...npc, ...(g.npcs[npc.id] || {}), ...npc };
-  g.S.social[npc.id] ||= { points: 0, talked: false, gifted: false };
-  const r = g.S.social[npc.id]; r.seen ||= []; r.known ||= {}; r.asked ||= []; r.talks ||= 0;
+  g.S.social[npc.id] ||= { points: 0, talked: false };
+  const r = g.S.social[npc.id]; r.seen ||= []; r.asked ||= []; r.talks ||= 0;
 }
 
 // Choisit la réplique du jour : la prochaine réplique d'histoire débloquée, sinon une petite phrase.
@@ -75,7 +73,7 @@ export function nextLine(g, id) {
   if (n.jours && n.jours.length) { const j = r.jour || 0; if (j < n.jours.length) { r.jour = j + 1; return mark(n.jours[j]); } }
   const lines = ((!atWork(n) && n.chatAway) || n.chat || n.dialog || []).filter(fresh);
   if (lines.length) return mark(lines[g.rnd() * lines.length | 0]);
-  return n.attente || 'Rien de neuf aujourd’hui !';
+  return fill(n.attente || ATTENTE, { nom: n.name });
 }
 
 export function talk(g, id) {
@@ -108,7 +106,7 @@ export function talk(g, id) {
   if (r.talked) { g.bus.emit('toast', fill(MSG.social.dejaParleAujourd, { name: n.name })); return 'already'; }   // 19/11 : une discussion par jour (hors quête spéciale)
   // une question de temps en temps (1 discussion sur 3), une seule fois chacune
   const q = !r.talked && r.talks % 3 === 2 && (n.questions || []).find(x => !r.asked.includes(x.id) && x.h <= hearts(r));
-  const before = !q && introDone(g.S) && !feteDone(g.S) && FETE.avant && FETE.avant[id];   // 23/11 : avant la fête, chacun en parle
+  const before = !q && (r.presented || !n.presentation) && introDone(g.S) && !feteDone(g.S) && FETE.avant && FETE.avant[id];   // 23/11 : avant la fête, chacun en parle
   const rr = !q && rumeurRed(g.S, id); if (rr) r.points = Math.max(0, r.points - 10);   // 04/12 : les rumeurs de Red Rhum (l'amitié baisse un peu)
   const line = q ? q.q : rr || before || nextLine(g, id);
   if (!r.talked) { r.points += 20; r.talked = true; r.talks++; }
@@ -128,21 +126,6 @@ export function answer(g, id, qid, i) {
   r.asked.push(qid); r.points += a.pts;
   g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: [a.r] });
   return a.pts;
-}
-
-export function gift(g, id, item, add) {
-  const r = g.S.social[id], n = g.npcs[id];
-  if (!r || !n || !(g.S.inv[item] > 0)) return false;
-  if (r.gifted) { g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: [n.already || '…'] }); return false; }
-  add(g, item, -1);
-  r.gifted = true; bump(g, 'gifts');   // 27/11 : statistiques
-  const deg = tasteOf(n, item), bday = isBirthday(id, g.S) && GIFT_PTS[deg] > 0;
-  r.points += GIFT_PTS[deg] * (bday ? BIRTHDAY_MULT : 1);   // 27/11 (nuit) : le jour de son anniversaire, un cadeau qui plaît compte triple
-  (r.known ||= {})[item] = deg; // le goût est découvert (fiche du menu)
-  g.bus.emit('sfx', GIFT_PTS[deg] > 0 ? 'collect' : 'denied');
-  const line = bday ? BIRTHDAY.line : (n.react && n.react[deg]) || n.thanks || (GIFT_PTS[deg] > 0 ? 'Merci !' : 'Ah… merci.');
-  g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: [line] });
-  return deg;
 }
 
 // 27/11 (nuit) : la prochaine scène de cœurs à jouer (null s'il n'y en a pas).
@@ -359,7 +342,7 @@ export function findNPCAt(g, tx, ty) {
 }
 
 export function socialNewDay(S) {
-  for (const id in S.social) S.social[id].talked = S.social[id].gifted = false;
+  for (const id in S.social) S.social[id].talked = false;
 }
 
 // Lot 9 : l'habitant donne (ou reprend) sa demande de fabrication de la semaine.

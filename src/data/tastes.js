@@ -10,6 +10,4 @@ export const TASTES_PLUS = {
   harry: { adore: ['iron_ore'] }, igor: { adore: ['pepite'] }, ivan: { adore: ['pepite'] }, jojo: { adore: ['croissant'] },
   mary: { adore: ['lavande'] }, michou: { adore: ['confiture_baies'] }, myst: { adore: ['truffle'] }
 };
-// Anniversaire : un cadeau compte triple (💡), et l'habitant le remarque.
-export const BIRTHDAY_MULT = 3;
-export const BIRTHDAY = { line: '🎂 Pour mon anniversaire ? Tu t’en es souvenu(e) ! Merci, ça me touche.', toast: '🎂 C’est l’anniversaire de {nom} aujourd’hui ! Un cadeau lui ferait plaisir.' };   // (textes dans l'éditeur)
+export const BIRTHDAY = { toast: '🎂 C’est l’anniversaire de {nom} aujourd’hui ! Passe donc lui dire bonjour.' };   // (textes dans l'éditeur)

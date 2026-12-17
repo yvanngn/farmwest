@@ -1,9 +1,10 @@
+import { ATTENTE } from '../src/data/jours.js';
 import { test } from 'node:test';
 import * as SC from '../src/world/scenes.js';   // 01/12 : le centre-ville a changé d'échelle : on ne code plus ses coordonnées en dur
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
 import * as __fsMod from 'node:fs'; globalThis.__fs = __fsMod;
-import { registerNPC, talk, gift, hearts, socialNewDay } from '../src/systems/social.js';
+import { registerNPC, talk, hearts, socialNewDay } from '../src/systems/social.js';
 import { add } from '../src/systems/inventory.js';
 
 const NPC = { id: 'test', name: 'Testeur', dialog: ['Bonjour'], loves: ['egg'], x: 10, y: 10 };
@@ -18,15 +19,6 @@ test('parler : +20 une seule fois par jour', () => {
   assert.equal(S.social.test.points, 40);
 });
 
-test('cadeau aimé +80, un par jour', () => {
-  const { g, S } = makeGame({ state: { inv: { egg: 2 } } });
-  registerNPC(g, NPC);
-  assert.equal(gift(g, 'test', 'egg', add), 'adore');
-  assert.equal(gift(g, 'test', 'egg', add), false);
-  assert.equal(S.social.test.points, 80);
-  assert.equal(S.inv.egg, 1);
-});
-
 test('cœurs : 250 points = 1 cœur', () => {
   assert.equal(hearts({ points: 520 }), 2);
   assert.equal(hearts({ points: -10 }), 0);
@@ -34,7 +26,7 @@ test('cœurs : 250 points = 1 cœur', () => {
 
 // ---- Lot 6 : Luna ----
 import { LUNA, OUT_FROM, OUT_TO } from '../src/data/npcs.js';
-import { placeNPC, POINTS_PER_HEART, answer, GIFT_PTS } from '../src/systems/social.js';
+import { placeNPC, POINTS_PER_HEART, answer } from '../src/systems/social.js';
 import { act } from '../src/systems/actions.js';
 import { isSolid } from '../src/world/map.js';
 
@@ -54,7 +46,7 @@ test('Luna : sa vie se dévoile une réplique par jour, et seulement avec assez 
   for (let d = 0; d < 5; d++) { socialNewDay(S); talk(g, 'luna'); }
   assert.deepEqual(S.social.luna.seen, [0, 1, 2], 'sans cœur, seulement les 3 premières');
   assert.ok(LUNA.chat.every(t => said.includes(t)), 'ses conversations, chacune une fois');
-  assert.equal(said.at(-1), LUNA.attente || 'Rien de neuf aujourd’hui !', '27/11 : plus rien à dire → phrase d’attente');
+  assert.equal(said.at(-1), (LUNA.attente || ATTENTE).replace('{nom}', LUNA.name), '27/11 : plus rien à dire → phrase d’attente');
   S.social.luna.points = 2 * POINTS_PER_HEART; socialNewDay(S); talk(g, 'luna');
   assert.equal(said.at(-1), LUNA.story[3].t, 'au premier cœur : son ancien métier');
 });
@@ -72,15 +64,6 @@ test('Luna : une question une discussion sur trois ; la réponse change un peu l
   assert.equal(answer(g, 'luna', 'terre', 0), false, 'pas deux fois');
 });
 
-test('cadeaux par degrés : adore +80, aime +45, neutre +20, n’aime pas −20, déteste −40 ; le goût est découvert', () => {
-  const { g, S } = withLuna({ inv: { carrot_seed: 1, bread: 1, egg: 1, stone: 1, slime: 1 } });
-  const r = S.social.luna, pts = [];
-  for (const it of ['carrot_seed', 'bread', 'egg', 'stone', 'slime']) { const p0 = r.points; r.gifted = false; gift(g, 'luna', it, add); pts.push(r.points - p0); }
-  assert.deepEqual(pts, [80, 45, 20, -20, -40]);
-  assert.deepEqual(r.known, { carrot_seed: 'adore', bread: 'aime', egg: 'neutre', stone: 'naime', slime: 'deteste' });
-  assert.equal(GIFT_PTS.aime, 45);
-});
-
 test('Luna : l’IA a remplacé son poste (2 cœurs), sa ferme et l’argent ensuite', () => {
   const tiers = LUNA.story.map(l => l.h);
   assert.deepEqual(tiers, [0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4]);
@@ -89,17 +72,12 @@ test('Luna : l’IA a remplacé son poste (2 cœurs), sa ferme et l’argent ens
   assert.match(LUNA.story[9].t, /argent/);
 });
 
-test('Luna : parler au bouton d’action, offrir l’objet tenu (un cadeau par jour)', () => {
-  const { g, S, said } = withLuna({ inv: { bread: 2 }, sel: 'hand' });
-  const n = g.npcs.luna, tx = Math.floor(n.x), ty = Math.floor(n.y - .3);
-  assert.equal(act(g, tx, ty), 'talk');
-  S.sel = 'bread';
-  assert.equal(act(g, tx, ty), 'gift');
-  assert.equal(S.inv.bread, 1);
-  assert.equal(said.at(-1), LUNA.react.aime, 'elle aime le pain');
-  act(g, tx, ty);
-  assert.equal(said.at(-1), LUNA.already);
-  assert.equal(S.inv.bread, 1);
+test('17/12 : plus de cadeaux — un objet en main, on discute et on garde l’objet ; une quête finie rapporte un peu d’amitié', async () => {
+  const { g, S } = withLuna({ inv: { bread: 2 }, sel: 'bread' });
+  const n = g.npcs.luna; assert.equal(act(g, Math.floor(n.x), Math.floor(n.y - .3)), 'talk'); assert.equal(S.inv.bread, 2);
+  const { questXpTick } = await import('../src/systems/level.js'), { QUETE_PTS, QUETE_AMI } = await import('../src/data/amitie.js'), { QUESTS } = await import('../src/systems/quests.js');
+  for (const id in QUETE_AMI) assert.ok(QUESTS[id], id); assert.ok(QUETE_PTS < POINTS_PER_HEART, 'une quête ne fait pas un cœur entier');
+  S.social.harry = { points: 0 }; S.xpQuests = {}; S.bed = true; S.recipes = ['lit']; questXpTick(g, { lit: QUESTS.lit }); assert.equal(S.social.harry.points, QUETE_PTS); questXpTick(g, { lit: QUESTS.lit }); assert.equal(S.social.harry.points, QUETE_PTS, 'une seule fois');
 });
 
 test('Luna : dehors le jour devant sa maison (quartier), chez elle le soir ; sa maison est solide', () => {
@@ -287,6 +265,6 @@ test('27/11 (soir) : chacun commence par sa présentation, chaque réplique une 
   const { g, S, said } = withLuna(); S.social.luna.asked = LUNA.questions.map(q => q.id);
   talk(g, 'luna'); assert.equal(said[0], LUNA.presentation);
   const seen = new Set([said[0]]);
-  for (let d = 0; d < 30; d++) { socialNewDay(S); talk(g, 'luna'); const t = said.at(-1); if (t !== LUNA.attente) { assert.ok(!seen.has(t), 'jamais deux fois : ' + t); seen.add(t); } }
-  assert.equal(said.at(-1), LUNA.attente);
+  for (let d = 0; d < 30; d++) { socialNewDay(S); talk(g, 'luna'); const t = said.at(-1); if (t !== LUNA.attente.replace('{nom}', LUNA.name)) { assert.ok(!seen.has(t), 'jamais deux fois : ' + t); seen.add(t); } }
+  assert.equal(said.at(-1), LUNA.attente.replace('{nom}', LUNA.name));
 });

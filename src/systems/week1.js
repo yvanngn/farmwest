@@ -12,7 +12,7 @@ const talks = S => Object.values(S.social || {}).reduce((a, r) => a + (r.talks |
 const tot = (S, k) => { const v = stats(S)[k]; return typeof v === 'object' ? sum(v) : (v || 0); };   // 03/12 : depuis le début de la partie (déjà fait = coché)
 const sum = o => Object.values(o || {}).reduce((a, n) => a + n, 0);
 // Compteurs relevés quand on lit la lettre (les objectifs comptent ce qu'on fait APRÈS l'avoir lue)
-export const snap = S => { const T = stats(S); return { wood: T.wood || 0, stone: T.stone || 0, talks: talks(S), gifts: T.gifts || 0, crafted: sum(T.crafted), harvest: sum(T.harvest), sold: (S.stand && S.stand.log ? S.stand.log.length : 0) }; };
+export const snap = S => { const T = stats(S); return { wood: T.wood || 0, stone: T.stone || 0, talks: talks(S), crafted: sum(T.crafted), harvest: sum(T.harvest), sold: (S.stand && S.stand.log ? S.stand.log.length : 0) }; };
 const d = (S, b, k) => (k === 'talks' ? talks(S) : k === 'sold' ? (S.stand && S.stand.log ? S.stand.log.length : 0) : k === 'crafted' || k === 'harvest' ? sum(stats(S)[k]) : (stats(S)[k] || 0)) - ((b && b[k]) || 0);
 
 // Les 7 lettres (🆕) : lignes, objectifs { t, done(S, base) }, récompense
@@ -30,8 +30,8 @@ export const WEEK1 = [
   { lines: ['« Remy, au restaurant, a un souci avec son four. Va le voir, il a sûrement besoin d’un coup de main ! — Manu »'],
     goals: [{ t: 'Passer voir Remy au restaurant', done: S => (S.recipes || []).includes('chaudron') || !!(S.social && S.social.cuistot && S.social.cuistot.talks) || !!S.resto?.knife }, { t: 'Aider Remy à réparer son four', done: S => !!S.resto?.knife || !!S.tools?.knife }],
     reward: { money: 60, items: { carrot_seed: 5 } } },
-  { lines: ['« Ici, on n’oublie jamais une attention. Offre un petit cadeau à quelqu’un du village, tu verras ! — Manu »'],
-    goals: [{ t: 'Offrir un cadeau à un habitant', done: S => tot(S, 'gifts') >= 1 }],
+  { lines: ['« Tu commences à connaître du monde ! Va donc saluer ceux que tu n’as pas encore croisés, chacun a son histoire. — Manu »'],
+    goals: [{ t: 'Faire connaissance avec 6 habitants', done: S => Object.values(S.social || {}).filter(r => r.talks > 0).length >= 6 }],
     reward: { money: 60, items: { wood: 20 } } },
   { lines: ['« Remy t’a parlé du chaudron ? Fabrique-le, cueille quelques baies et fais-les cuire : rien de tel qu’une bonne confiture ! — Manu »'],
     goals: [{ t: 'Récupérer le chaudron', done: S => (S.pots || []).length > 0 || ((S.inv || {}).chaudron || 0) > 0 }, { t: 'Faire cuire des baies au chaudron', done: S => (S.recipes || []).some(r => /^confiture/.test(r)) }],

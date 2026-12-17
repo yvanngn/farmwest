@@ -60,7 +60,7 @@ import { bookshelf, goldChestAt } from './cachette.js';
 import { fireAt, startCook, pickBush, placeFire } from './cooking.js';
 import { potAt, usePot, placePot } from './pots.js';
 import { pickFlower, hitNature, natureAt, digTreasure } from './nature.js';
-import { findNPCAt, talk, gift, hearts } from './social.js';
+import { findNPCAt, talk, hearts } from './social.js';
 import { add } from './inventory.js';
 import { TOOL_FOR } from './resources.js';
 import { zoneOpen, ZONE_LEVEL } from './level.js';
@@ -178,11 +178,10 @@ function act0(g, tx, ty) {
   if (sc === 'farm') {   // 27/11 (lot 7) : bâtiments placés par le joueur : leur porte (27/11 nuit : chez un voisin aussi, on entre dans les siens)
     for (const id in BUILDINGS) { const p = bpos(S.built, id); if (p && p.door && p.door.x === tx && p.door.y === ty) { enterScene(g, id, agC(id, BUILDINGS[id].inSpawn || { x: 4.5, y: 5.4 })); g.bus.emit('sfx', 'door'); return 'door'; } }
   }
-  // un habitant : objet en main = cadeau, sinon discussion
+  // un habitant : on discute (17/12 : plus de cadeaux)
   const npc = findNPCAt(g, tx, ty);
   if (npc) {
     if (npc.id === 'rouky' && S.sel === 'bone') { talk(g, npc.id); return 'talk'; }   // lot 12 : l'os est pour Rox
-    if (!TOOL_IDS.includes(S.sel) && S.inv[S.sel] > 0) { gift(g, npc.id, S.sel, add); return 'gift'; }
     talk(g, npc.id); return 'talk';
   }
   if (roxAt(g, tx, ty)) return petRox(g);   // lot 12 : Rox

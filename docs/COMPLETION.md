@@ -23,7 +23,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **La semaine du Maire — jour 2** : Ramasser 20 bois · Ramasser 10 pierres · Discuter avec 3 habitants
 - [ ] **La semaine du Maire — jour 3** : Répondre à une demande du panneau d’affichage
 - [ ] **La semaine du Maire — jour 4** : Passer voir Remy au restaurant · Aider Remy à réparer son four
-- [ ] **La semaine du Maire — jour 5** : Offrir un cadeau à un habitant
+- [ ] **La semaine du Maire — jour 5** : Faire connaissance avec 6 habitants
 - [ ] **La semaine du Maire — jour 6** : Récupérer le chaudron · Faire cuire des baies au chaudron
 - [ ] **La semaine du Maire — jour 7** : Retaper la cabane · Rafistoler la grange (la pelle est dedans)
 

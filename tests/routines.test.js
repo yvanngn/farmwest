@@ -71,15 +71,12 @@ test('27/11 (nuit) : les habitants marchent d’un lieu à l’autre (par les po
   assert.equal(w.scene, 'luna', 'd’abord dans sa maison, vers la porte');
   assert.equal(walkBetween({ scene: 'luna', x: 5.5, y: 4.6 }, { scene: 'quartier', x: 9.5, y: 7.4 }, .9).scene, 'quartier')   // 12/12 : meubles ×2, le trajet dans la maison est plus long;
 });
-test('27/11 (nuit) : goûts complétés, cadeau d’anniversaire triple', async () => {
-  const { registerNPC, gift, tasteOf, GIFT_PTS, isBirthday } = await import('../src/systems/social.js');
+test('27/11 (nuit) : goûts complétés (étal et demandes)', async () => {
+  const { registerNPC, tasteOf, isBirthday } = await import('../src/systems/social.js');
   const { BIRTHDAYS } = await import('../src/data/birthdays.js');
   assert.equal(tasteOf(N.JADE, 'coca'), 'adore'); assert.equal(tasteOf(N.HAILEY, 'berry_cooked'), 'aime', 'les goûts d’origine passent avant');
   const [se, d] = BIRTHDAYS.luna, { g } = makeGame({ state: { season: se, day: d, inv: { bread: 2 } } });
   registerNPC(g, N.LUNA); assert.ok(isBirthday('luna', g.S));
-  const lines = []; g.bus.on('say', x => lines.push(...x.lines));
-  gift(g, 'luna', 'bread', (gg, id, n) => { gg.S.inv[id] += n; });
-  assert.equal(g.S.social.luna.points, GIFT_PTS.aime * 3); assert.match(lines[0], /anniversaire/);
 });
 test('27/11 (nuit) : scène de cœurs à 3 cœurs, une seule fois, avec un cadeau', async () => {
   const { registerNPC, talk, POINTS_PER_HEART } = await import('../src/systems/social.js');
