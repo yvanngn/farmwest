@@ -7,6 +7,7 @@
 - Annoncé par un petit mot sur le **panneau d'affichage** et une icône **petite main** au-dessus de la tête (différente du « ! » des quêtes).
 - 5 à 10 secondes, sans énergie ni pénalité ; disparaît le soir ; un peu d'amitié en plus.
 - **Routines** (validé) : elles ne changent pas. On ne tire le matin que ce qui est possible ce jour-là ; le panneau dit où et jusqu'à quelle heure ; la petite main ne s'affiche que si l'habitant est arrêté au bon endroit ; il attend pendant le coup de main ; rien les jours de fête ni pendant une scène de l'histoire (jours non comptés dans la limite de 2).
+- **Figurants** (validé) : quand un coup de main demande quelqu'un d'autre (dispute, client du saloon, patient…), ce sont des figurants sans nom (`data/figurants.js`), jamais un habitant pris dans sa routine.
 
 ## Liste (✅ validé à l'oral, 💡 proposé)
 1. Manu : ✅ papiers envolés · ✅ affiche de travers · ✅ retrouver son chapeau emporté par le vent · ✅ tenir le ruban d'une inauguration · ✅ l'aider à répéter son discours
