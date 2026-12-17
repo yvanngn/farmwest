@@ -6,6 +6,9 @@ import { $ } from './dom.js';
 import { ITEMS } from '../data/items.js';
 import { KINDS, PROJECTS, FESTIVAL_GOAL, FESTIVALS, UNLOCKS } from '../data/requests.js';
 import { dailyQuest, deliverDaily } from '../systems/daily.js';
+import { motDuPanneau } from '../systems/coupsdemain.js';   // 17/12
+import { COUPS_TXT } from '../data/coupsdemain.js';
+import { genre } from '../core/genre.js';
 import { craftRequest, craftReady, deliverCraft, BOARD } from '../systems/craftquests.js';
 import { ensureMarket, demands, startDemands } from '../systems/stand.js';
 import { ETAL_TEXTS as TX, fill } from '../data/etaltexts.js';
@@ -28,6 +31,7 @@ export function createBoard(g, audio) {
     </div>`;
     const dq = dailyQuest(g); let dH = dq ? `<h3>📌 Quête du jour</h3><div class="grid affiches"><div class="card affiche${dq.done ? ' fait' : ''}" style="--k:#4fb07a"><span class="pastille">📌</span>${dq.done ? '<i class="tampon">FAIT</i>' : ''}<div class="t">${it(dq.item).i} ${dq.qty} × ${it(dq.item).n}</div><div><b>${dq.reward} $</b></div>`
       + (dq.done ? '<small>✅ Faite ! Nouvelle quête demain.</small>' : `<button data-daily="1" ${(S.inv[dq.item] || 0) >= dq.qty ? 'class="primaire"' : 'disabled'}>Livrer (${S.inv[dq.item] || 0}/${dq.qty})</button>`) + '</div></div>' : '';
+    { const M = motDuPanneau(S, g.npcs); if (M) dH = `<h3>${COUPS_TXT.titre}</h3><div class="grid affiches"><div class="card affiche${M.etat !== 'ouvert' ? ' fait' : ''}" style="--k:#7ab88a"><span class="pastille">✋</span>${M.etat === 'fait' ? '<i class="tampon">FAIT</i>' : ''}<small>${M.nom}</small><div class="t">${genre(M.mot, S)}</div><small>${M.etat === 'fait' ? COUPS_TXT.panneauFait : M.etat === 'fini' ? COUPS_TXT.panneauFini : M.lieu}</small></div></div>` + dH; }   // 17/12 : le coup de main du jour
     const cq = craftRequest(g, BOARD), cH = cq ? `<h3>🛠️ Demande de fabrication (cette semaine)</h3><div class="grid affiches"><div class="card affiche${cq.done ? ' fait' : ''}" style="--k:#c87a3a"><span class="pastille">🛠️</span>${cq.done ? '<i class="tampon">FAIT</i>' : ''}<div class="t">${it(cq.item).i} ${cq.qty} × ${it(cq.item).n}</div><div><b>${cq.reward} $</b> · ⭐ XP</div>`
       + (cq.done ? '<small>✅ Faite ! Une autre la semaine prochaine.</small>' : `<button data-craftq="1" ${craftReady(S, cq) ? 'class="primaire"' : 'disabled'}>Livrer (${S.inv[cq.item] || 0}/${cq.qty})</button>`) + '</div></div>' : '';   // lot 9
     dH += cH;

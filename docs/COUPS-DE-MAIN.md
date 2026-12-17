@@ -1,5 +1,8 @@
 # Coups de main (validation à l'oral avec l'utilisateur, 17/12)
 
+**Développé le 17/12 (nuit)** : `src/data/coupsdemain.js` (les 125, textes 🆕), `src/systems/coupsdemain.js` (tirage, panneau, discussion), `src/ui/coupjeux.js` (l'écran : 12 gestes et la course de Lony), `tests/coupsdemain.test.js`, robot `node tools/coups-main.mjs [filtre] [--images]`.
+💡 à valider : amitié +30 (discussion 20, quête 80 ; Bynou : +10 à Ed, Suzie et Jade) ; une chance sur deux environ chaque matin ; fini à 22 h ; bague de Harry 2 % ; les habitants cachés ne demandent rien avant qu'on les ait rencontrés ; après deux jours sans, si aucun nouveau n'est possible, un déjà vu peut revenir ; à plusieurs, chaque joueur a son coup de main.
+
 ## Règles décidées par l'utilisateur
 - **Un seul par jour au plus**, dans tout le village ; certains jours, aucun, mais **jamais plus de 2 jours de suite sans**.
 - **Tirage sans remise** : on les voit tous une fois avant d'en revoir un.

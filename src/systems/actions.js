@@ -75,6 +75,7 @@ import { chariotAt, hitChariot } from './chariots.js';
 import { offerOf } from './offres.js';
 import { aDire } from './fil.js';
 import { bynouAt, petBynou } from './bynou.js';
+import { coupPret, bynouTalk } from './coupsdemain.js';   // 17/12
 import { openMailbox } from './mail.js';
 import { forestOpen, chopForestBlocker, chopGforetBlocker, gforetOpen } from './blockers.js';
 import { farmDoor } from './farms.js';
@@ -191,7 +192,7 @@ function act0(g, tx, ty) {
     talk(g, npc.id); return 'talk';
   }
   if (roxAt(g, tx, ty)) return petRox(g);   // lot 12 : Rox
-  if (bynouAt(g.S, tx, ty, g.now())) return petBynou(g);   // 23/11 : Bynou, le chat de la famille d'Ed
+  if (bynouAt(g.S, tx, ty, g.now())) return bynouTalk(g) ? 'bynou' : petBynou(g);   // 23/11 : Bynou, le chat de la famille d'Ed
   if (sc === 'farm' && tx === MAILBOX.x && ty === MAILBOX.y) return openMailbox(g);   // lot 13 + 18/11 (courrier des graines) : boîte aux lettres de la ferme
   if (isBigRock(sc, tx, ty)) return hitBigRock(g, (to, sp) => enterScene(g, to, sp));   // lot 29 : l'énorme rocher
   if (isStep(sc, tx, ty) && !stepOpen(S, sc, tx, ty)) return hitStep(g, tx, ty);   // 29/11 : on creuse une marche
@@ -284,7 +285,7 @@ function act0(g, tx, ty) {
     if (ui === 'market') { const r = raoulTalk(g); if (r) return r; }   // 25/11 : Raoul le voyageur (2 soirs par semaine)
     { const shut = counterClosed(g.S, ui, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } }   // 27/11 (lot 4, [4]) : 9 h – 18 h, fermé le dimanche, vendeur derrière
     if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)
-    if (v && (offerOf(S, SHOP_VENDOR[ui]) || aDire(S, SHOP_VENDOR[ui])) && g.npcs[SHOP_VENDOR[ui]]) { talk(g, SHOP_VENDOR[ui]); return 'talk'; }   // 17/12 : une quête à proposer passe avant le comptoir
+    if (v && (offerOf(S, SHOP_VENDOR[ui]) || aDire(S, SHOP_VENDOR[ui]) || coupPret(g, SHOP_VENDOR[ui])) && g.npcs[SHOP_VENDOR[ui]]) { talk(g, SHOP_VENDOR[ui]); return 'talk'; }   // 17/12 : une quête à proposer passe avant le comptoir
     if (ui === 'library') { talk(g, 'mary'); return 'talk'; }   // 27/11 : à la bibliothèque, on parle à Mary (livres à venir)
     if (v) g.bus.emit('toast', fill(MSG.actions.bonjourEstFaut, { name: v.name }));
     g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; }

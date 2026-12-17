@@ -27,6 +27,7 @@ import { franckSaloonTalk } from './saloon.js';
 import { mystVetoTalk } from './veto.js';
 import { jojoTalk } from './wild.js';
 import { primeTalk } from './primes.js';
+import { coupTalk } from './coupsdemain.js';   // 17/12
 import { lunaTalk } from './alchemy.js';
 import { igorForgeTalk } from './forge.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
@@ -86,6 +87,7 @@ export function talk(g, id) {
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
     say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
+  if (!feteOn(g.S) && coupTalk(g, id, say)) return true;   // 17/12 : un coup de main (jamais avant une quête à proposer ; n'use pas la discussion du jour)
   if (id === 'lony' && lonyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 06/12 (niveau 9)
   if (id === 'merlin' && merlinTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 14/12 : la quête de la magie
   if (id === 'redrhum' && rrTalk(g, n)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 04/12

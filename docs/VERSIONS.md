@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.151** — 2026-12-18 00:02 — les coups de main : 125 petits services à rendre au village
 - **0.6.150** — 2026-12-17 23:24 — des passants et des clients en ville
 - **0.6.149** — 2026-12-17 23:15 — grand saloon et cancan, les Balton tout au bout
 - **0.6.148** — 2026-12-17 23:03 — les Balton, un vrai boss

@@ -223,6 +223,7 @@ import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
 import { wantsTalk } from '../systems/offres.js';
+import { petiteMain, bynouCoup } from '../systems/coupsdemain.js';   // 17/12
 import { HORS_LA_LOI } from '../data/horslaloi.js';
 import { figurants } from '../systems/figurants.js';
 import { pagesIci } from '../systems/fil.js';
@@ -776,7 +777,7 @@ let swing = null;
     if (scene === 'montagne') { const T0 = TOUR_MERLIN, P = PORTE_MINES; list.push({ z: T0.y + T0.h - .1, d: () => drawTourMerlin(ctx, T0.x * T, T0.y * T, now) }); list.push({ z: P.y + .9, d: () => drawPorteMines(ctx, P.x * T, P.y * T, !!(S.magie && S.magie.on), now) }); }   // 14/12
     if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
     for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.sol ? 0 : D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, D.x * T, (D.y + 1) * T, D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } if (D.dessin) { DESSINS[D.dessin](ctx, Math.round(D.x * T), Math.round((D.y + 1) * T), now); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
-    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; if (wantsTalk(S, id) && !g.ride) list.push({ z: 1e5, d: () => drawAskIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) });   // 17/12 : il a une quête à proposer
+    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; if (wantsTalk(S, id) && !g.ride) list.push({ z: 1e5, d: () => drawAskIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) }); else if (petiteMain(g, id) && !g.ride) list.push({ z: 1e5, d: () => drawHandIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) });   // 17/12 : il a une quête à proposer ; ou besoin d'un coup de main
       const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => drawCostume(ctx, Math.round(n.x * T), Math.round(n.y * T), cos, now) }); continue; }   // 14/12 : costume dessiné (l'émoji clignotait)
       if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
         ctx.save(); ctx.beginPath(); ctx.rect(bx - 12, by - 30, 40, 12); ctx.clip();   // (le haut de la tête seulement) drawChar(ctx, bx, by, n.look, 0, 0, now); ctx.restore();
@@ -906,7 +907,7 @@ let swing = null;
           R3(6, -16, 2, 2, '#6a4426'); R3(9, -15, 2, 2, '#6a4426'); return; }
         const im = treeSprite(S.season, (tx + ty) % 4); blitTree(ctx, im, px - 9, py - 28); } }); }
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
-    { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
+    { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); if (p && p.scene === scene && bynouCoup(S) && g.coupAvec !== 'bynou') list.push({ z: 1e5, d: () => drawHandIcon(ctx, Math.round(p.x * T), Math.round(p.y * T - 26), now) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     for (const f of figurants(S, now)) list.push({ z: f.y, d: () => drawChar(ctx, Math.round(f.x * T - 6), Math.round(f.y * T - 19), f.look, f.dir, f.marche ? 1 + ((now / 105 | 0) % 8) : 0, now) });   // 17/12 : figurants
     if (cancan(S)) CANCAN.x.forEach((x, i) => list.push({ z: CANCAN.y, d: () => drawCancan(ctx, x * T, CANCAN.y * T, now, i) }));   // 17/12 : danseuses du saloon
     for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 17/12 : journal de Mélodie
@@ -1255,6 +1256,13 @@ function drawAskIcon(ctx, cx, top, now) {   // 07/12 (l'utilisateur) : un grand 
   const b = Math.round(Math.sin(now / 260) * 2), x = Math.round(cx - 5), y = Math.round(top - 8 + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); };
   R(1, 0, 8, 16, 'rgba(20,12,8,.9)'); R(0, 1, 10, 14, 'rgba(20,12,8,.9)'); R(2, 18, 6, 6, 'rgba(20,12,8,.9)');   // contour
   R(2, 1, 6, 14, '#f2c230'); R(3, 1, 3, 13, '#ffe27a'); R(3, 19, 4, 4, '#f2c230'); R(4, 19, 2, 2, '#ffe27a');      // ! jaune
+}
+// 17/12 : petite main dans une bulle : quelqu'un a besoin d'un coup de main (bien différente du « ! » des quêtes).
+export function drawHandIcon(ctx, cx, top, now) {
+  const b = Math.round(Math.sin(now / 300) * 2), x = Math.round(cx - 10), y = Math.round(top - 4 + b), R = (a, c, w, h, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + c, w, h); }, N = 'rgba(20,12,8,.9)', P = '#ffe2bf', O = '#6a3a22';
+  R(1, -1, 18, 22, N); R(-1, 1, 22, 18, N); R(1, 1, 18, 18, '#5fb87c'); R(1, 17, 18, 2, '#3f9a62'); R(8, 20, 4, 3, N); R(9, 19, 2, 3, '#3f9a62');   // bulle vert clair
+  R(5, 5, 2, 7, O); R(8, 3, 2, 9, O); R(11, 4, 2, 8, O); R(14, 6, 2, 6, O); R(2, 9, 3, 2, O); R(4, 10, 12, 6, O); R(6, 16, 8, 1, O);   // contour
+  R(5, 6, 1, 6, P); R(8, 4, 1, 8, P); R(11, 5, 1, 7, P); R(14, 7, 1, 5, P); R(3, 9, 2, 1, P); R(5, 11, 10, 4, P); R(7, 15, 6, 1, P);
 }
 // 05/12 (l'utilisateur) : grosse enveloppe qui flotte au-dessus de la boîte aux lettres quand du courrier attend.
 function drawMailIcon(ctx, cx, top, now) {   // 07/12 (l'utilisateur) : deux fois plus grande

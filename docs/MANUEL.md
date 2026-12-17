@@ -172,6 +172,13 @@ Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vi
 - **Myst** : grand, long manteau noir, renfermé et timide, peu sûr de lui ; on l'entend dire qu'il a été abandonné petit. Il cherche du travail mais son allure effraie les patrons. Il aime les animaux. **À 5 cœurs**, il parle de son rêve : la quête « Le cabinet vétérinaire de Myst » demande de bâtir le **cabinet vétérinaire** sur le terrain réservé du centre-ville.
 - Les autres : **Luna**, **Franck** (coursier de nuit, joue au black jack au saloon le soir), **Hailey** (clinique), **Manu** (le Maire, ranch), **Igor** (forge), **Ed** (saloon Baloon), **Suzie** (étal), **Jade** (et son chat **Bynou**), **Remy Gusto** (restaurant), **Harry Fordson** (charpentier), **Jojo** (shérif), **Simplet** (mineur), **Golgolas**, **Rouky** et **Rox**, le **cocher**, l'**esprit** de la vieille femme (la nuit, sur la ferme).
 
+## 26 bis. Les coups de main (17/12)
+- Certains jours, quelqu'un du village a besoin d'un petit **coup de main** : rattraper des papiers, sortir le pain du four, retrouver Stella, le doudou cochon de Jade… Il y en a **un par jour au plus** dans tout le village, et jamais plus de deux jours de suite sans (les jours de fête ne comptent pas).
+- Un **petit mot sur le panneau d'affichage** dit qui demande, où, et de quelle heure à quelle heure. Sur place, une **petite main** flotte au-dessus de sa tête (le **!** jaune, lui, annonce une quête).
+- Parle-lui : « D'accord ! » ouvre un petit jeu de **5 à 10 secondes** (fouiller, attraper, appuyer au bon moment, porter, ranger…). Au doigt, à la souris, ou au clavier : flèches et Espace.
+- **On ne perd jamais** : une erreur fait recommencer, la croix remet à plus tard. Cela ne coûte pas d'énergie et donne un peu d'amitié en plus. Le soir, c'est fini, sans pénalité.
+- Il y en a **125** : 5 pour chacun des 24 habitants et 5 pour Bynou, le chat. On les voit tous avant d'en revoir un (sauf si rien d'autre n'est possible après deux jours sans).
+
 ## 27. Quêtes
 - Le menu ⭐ Quêtes a trois onglets : **Principales**, **Secondaires** (mis en avant quand il y en a en cours) et **Terminées**.
 - **L'histoire** (17/12, en tête du livre) : 7 chapitres, un seul ouvert à la fois. 1. La ferme dont personne ne voulait (retaper la cabane, écouter la nuit) · 2. La dame du cimetière (niveau 2) · 3. Ce que le village raconte (niveau 4 : 2 habitants sur la jeune femme disparue, 2 sur le prospecteur) · 4. Le Ghostbuster (niveau 6) · 5. L'enquête (niveau 7 : 4 indices) · 6. Le secret de Rouky (niveau 9) · 7. La cave (niveau 10). Un **!** jaune montre qui a quelque chose à raconter.

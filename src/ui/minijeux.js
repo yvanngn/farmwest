@@ -2,6 +2,7 @@
 // (⏳ pong, picross) ; plage : réflexe, plus gros mangeur (⏳ pêche, beauté, course, lancer de coquillage). Au doigt et à la souris.
 // ouvrirMiniJeu({ jeu, titre, contre, onFin(gagne) }) ; fermer le panneau = abandonner (perdu).
 import { RIV_TXT } from '../data/riviere.js';
+import { coup } from './coupjeux.js';   // 17/12 : coups de main
 const MOTS = ['DILIGENCE', 'SALOON', 'SHERIF', 'CACTUS', 'RANCH', 'LASSO', 'CHAPEAU', 'HARMONICA', 'DESERT', 'BISON', 'COWBOY', 'POULAILLER', 'CITROUILLE', 'SAPIN', 'TRAINEAU', 'BOTTES', 'MOULIN', 'FORGE', 'LANTERNE', 'COQUILLAGE'];
 let ov = null;
 function panneau() {
@@ -12,15 +13,15 @@ function panneau() {
 }
 const H = (t, a = {}) => { const e = document.createElement(t); Object.assign(e, a); return e; };
 
-export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = () => {}, rnd = Math.random, gain = 0 }) {
+export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = () => {}, rnd = Math.random, gain = 0, ...plus }) {
   const o = panneau(), Z = o.querySelector('#mjZone'), info = o.querySelector('#mjInfo'); let fini = false, timers = [];
   o.querySelector('#mjTitre').textContent = titre || jeu; Z.innerHTML = ''; o.classList.add('on');
   const fin = gagne => { if (fini) return; fini = true; timers.forEach(clearInterval); timers = [];
-    if (jeu !== 'grattage' && jeu !== 'batee') info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, 1300); };
+    if (jeu !== 'grattage' && jeu !== 'batee' && jeu !== 'coup') info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, jeu === 'coup' ? 900 : 1300); };
   o.querySelector('#mjFermer').onclick = () => { if (!fini) { fini = true; timers.forEach(clearInterval); o.classList.remove('on'); onFin(false); } };
-  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage, batee }[jeu];
+  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage, batee, coup }[jeu];
   if (!J) { info.textContent = 'Ce jeu arrive bientôt.'; setTimeout(() => fin(false), 900); return; }
-  J({ Z, info, fin, rnd, contre, gain, t: f => timers.push(f) });
+  J({ ...plus, ov: o, abandon: () => o.querySelector('#mjFermer').onclick(), Z, info, fin, rnd, contre, gain, t: f => timers.push(f) });
 }
 
 // 17/12 : la batée : on tourne doucement avec le doigt (ou le bouton, en rythme) ; trop vite, l'or s'en va.

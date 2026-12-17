@@ -18,6 +18,7 @@ import { JOJO_KEY } from '../src/systems/wild.js';
 import { IGOR_FORGE, IGOR_FOUR } from '../src/systems/forge.js';
 import { LETTER } from '../src/systems/golgolas.js';
 import { readdirSync } from 'node:fs';
+import { COUPS } from '../src/data/coupsdemain.js';
 import { textHash } from '../src/core/hash.js';
 
 const VALID = new URL('./dialogues_valides.txt', import.meta.url), OUT = new URL('../docs/DIALOGUES.md', import.meta.url), NEW_OUT = new URL('../docs/DIALOGUES_NOUVELLES.md', import.meta.url);
@@ -74,6 +75,7 @@ for (const [id, q] of Object.entries(QUESTS)) { all.push({ npc: 'Quêtes (journa
 for (const t of [...SEED_MAIL, ...TUTO]) all.push({ npc: 'Courrier (graines de blé et tuto du champ)', where: 'courrier', t });
 // 25/11 : courriers des niveaux 2, 4, 5 et l'épée de Jojo
 for (const [who, L] of [['Courrier du niveau 2 (tisane)', TISANE_MAIL], ['Courrier du niveau 4 (Rouky)', ROUKY_MAIL], ['Courrier du niveau 5 (le shérif)', MONSTRES_MAIL], ['Courrier du niveau 7 (Igor)', FORGE_MAIL]]) for (const t of L) all.push({ npc: who, where: 'courrier', t });
+for (const c of COUPS) for (const k of ['mot', 'dit', 'aide', 'fin']) all.push({ npc: 'Coups de main', where: `${c.id} (${{ mot: 'panneau', dit: 'demande', aide: 'consigne', fin: 'merci' }[k]})`, t: c[k] });   // 17/12
 for (const t of [...IGOR_FORGE, ...IGOR_FOUR]) all.push({ npc: 'Igor (la forge)', where: 'quête « La forge d’Igor »', t });
 for (const t of JOJO_KEY) all.push({ npc: 'Jojo (épée et clé de la caverne)', where: 'quête « Des monstres à la caverne »', t });
 for (const t of LETTER) all.push({ npc: 'Courrier (lettre de Golgolas)', where: 'courrier', t });

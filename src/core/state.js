@@ -51,6 +51,7 @@ export function defaultState() {
     craftQ: {},                      // lot 9 : demandes de fabrication de la semaine { habitant|'panneau': { week, item, qty, reward, done } }
     chariots: [], chariotVu: null, sacUp: 0,   // 17/12 : chariots cassés sur la carte, dernière zone, paliers du sac
     gazette: { on: false, found: [], tresors: [] }, primes: {}, prison: [], caveVu: [], caveBoss: {}, or: null,   // 17/12
+    coups: { vus: {}, sans: 0, jour: 0, id: null },   // 17/12 : coups de main (déjà vus, jours sans, celui du jour)
     qacc: {}, qnon: {},                          // 17/12 : quêtes secondaires acceptées ; refus du jour par habitant
     xpQuests: null                   // lot 8 : quêtes et étapes qui ont déjà rapporté de l'XP (null = à initialiser)
   };

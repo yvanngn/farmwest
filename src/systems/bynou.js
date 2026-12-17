@@ -5,6 +5,7 @@
 import { JADE, JADE_BYNOU } from '../data/npcs.js';
 import { add } from './inventory.js';
 import { placeFete } from './fetes.js';
+import { bynouCoup, placeBynou } from './coupsdemain.js';   // 17/12
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const BYNOU_HOME = { scene: 'quartier', x: 36.4, y: 17.2 };
@@ -15,11 +16,12 @@ export const SUGAR_GIFT = 1;                                   // 25/11 (l'utili
 const dayIndex = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 
 const enClasse = S => (dayIndex(S) - 1) % 7 < 5 && S.minute >= 600 && S.minute < 960;   // 07/12 : en semaine, Jade est à l'école de 10 h à 16 h
-export const chasing = S => !(S.bynou && S.bynou.caught === dayIndex(S)) && !enClasse(S) && !['rain', 'storm', 'snow'].includes(S.weather) && CHASE_HOURS.some(([a, b]) => S.minute >= a && S.minute < b);
+export const chasing = S => !bynouCoup(S) && !(S.bynou && S.bynou.caught === dayIndex(S)) && !enClasse(S) && !['rain', 'storm', 'snow'].includes(S.weather) && CHASE_HOURS.some(([a, b]) => S.minute >= a && S.minute < b);
 const loopAt = a => ({ x: CHASE_LOOP.x + Math.cos(a) * CHASE_LOOP.rx, y: CHASE_LOOP.y + Math.sin(a) * CHASE_LOOP.ry });
 const angle = now => (now / CHASE_LOOP.lapMs) * Math.PI * 2;
 
 export function bynouPos(S, now = 0) {
+  { const p = placeBynou(bynouCoup(S)); if (p) return { ...p, moving: false, f: false }; }   // 17/12 : coup de main : il n'est pas devant chez lui
   if (S.minute < 420 || S.minute >= 1260) return null;           // 💡 dehors de 7 h à 21 h
   if (chasing(S)) {   // il file autour de la cour, Jade à ses trousses
     const a = angle(now), p = loopAt(a);

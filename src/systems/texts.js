@@ -25,6 +25,7 @@ import { GAZETTE, GAZETTE_LINES } from '../data/gazette.js';
 import { HORS_LA_LOI, PRIMES_TXT } from '../data/horslaloi.js';
 import { CHEMIN, CAVERNE_TXT } from '../data/caverne.js';
 import { RIV_TXT } from '../data/riviere.js';
+import { COUPS, COUPS_TXT, COUP_LIEUX } from '../data/coupsdemain.js';
 import * as MAIL from './mail.js';
 import { JOJO_KEY } from './wild.js';
 import { IGOR_FORGE, IGOR_FOUR } from './forge.js';
@@ -50,6 +51,7 @@ const SKIP = new Set(['look', 'color', 'voice', 'id', 'home', 'scene', 'inside',
 const NAMEISH = new Set(['name', 'title', 'n', 't', 'q', 'r']);
 const isText = (k, v) => typeof v === 'string' && v.trim() !== '' && (NAMEISH.has(k) || (/\s/.test(v) && /[a-zà-ÿ]/i.test(v)));
 export const PERSOS = Object.values(N).filter(o => o && typeof o === 'object' && !Array.isArray(o) && o.id && o.name && o.look);
+const COUP_TEXTES = Object.fromEntries(COUPS.map(c => [c.id, c]));   // 17/12 : clés stables (chef1…)
 const AUTRES = {
   'Personnalisation avancée': { PERSO_TEXTS },
   'Magie de Merlin (14/12)': { MERLIN_MAIL: MG.MERLIN_MAIL, MERLIN_QUETE: MG.MERLIN_QUETE, MERLIN_ATTENTE: MG.MERLIN_ATTENTE, MERLIN_POTION: MG.MERLIN_POTION, MERLIN_APRES: MG.MERLIN_APRES, MAGIE_TEXTES: MG.MAGIE_TEXTES, SORTS: MG.SORTS },   // 14/12   // 05/12   // textes hors des habitants : groupe → racine
@@ -57,7 +59,7 @@ const AUTRES = {
   'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (jour 2)': { IGOR_VISIT }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
   'Fil rouge (Mélodie)': { FIL, JOURNAL, JOURNAL_TXT }, 'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
-  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Quêtes proposées par les habitants': { OFFRES, OFFRE_TXT }, 'Gazette de Farmwest': { GAZETTE, GAZETTE_LINES }, 'Hors-la-loi et primes': { HORS_LA_LOI, PRIMES_TXT }, 'Caverne sombre (salles)': { CHEMIN, CAVERNE_TXT }, 'Rivière et virevoltants': { RIV_TXT }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
+  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Quêtes proposées par les habitants': { OFFRES, OFFRE_TXT }, 'Coups de main': { COUPS: COUP_TEXTES, COUPS_TXT, COUP_LIEUX }, 'Gazette de Farmwest': { GAZETTE, GAZETTE_LINES }, 'Hors-la-loi et primes': { HORS_LA_LOI, PRIMES_TXT }, 'Caverne sombre (salles)': { CHEMIN, CAVERNE_TXT }, 'Rivière et virevoltants': { RIV_TXT }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
   'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 6': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },
   'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Étal vivant (Suzie et ses pigeons)': { ETAL_TEXTS }, 'Collection (carnet)': { COLLECTION_TEXTS }, 'Mairie': { MAIRIE_TEXTS }, 'Astuces du jeu': { TIPS }, 'Tutoriel et explications': { AIDE, NIGHT_TIP }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
 };
