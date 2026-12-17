@@ -28,7 +28,7 @@
 16. Ivan : ✅ vase cassé · ✅ épousseter une vitrine · ✅ remettre un squelette dans l'ordre · ✅ redresser les tableaux · ✅ déterrer un fossile près du musée
 17. Mary : ✅ ranger trois livres · ✅ trouver qui fait du bruit · ✅ retrouver un livre oublié sur un banc · ✅ recoller une page arrachée · ✅ tenir l'échelle
 18. Mme Lilly : ✅ effacer le tableau · ✅ compter les craies · ✅ ramener un élève qui traîne · ✅ récupérer le ballon sur le toit · ✅ sonner la cloche à l'heure
-19. Jade : ✅ cache-cache · ✅ cerf-volant · ✅ sauter à la corde · ✅ faire des ricochets · ✅ retrouver son doudou cochon perdu
+19. Jade : ✅ cache-cache · ✅ cerf-volant · ✅ sauter à la corde · ✅ faire des ricochets · ✅ retrouver Stella, son doudou cochon
 20. Rouky : ✅ démêler son filet · ✅ bâton à Rox · ✅ rattraper sa barque qui dérive · ✅ chercher des vers · ✅ retrouver sa botte dans l'eau
 21. Simplet : 💡 wagonnet bloqué · 💡 trier les cailloux · 💡 rallumer sa lanterne · 💡 retrouver son casque · 💡 compter avec lui jusqu'à dix
 22. Golgolas : 💡 arroser sans noyer · 💡 ranger ses pierres · 💡 attraper une luciole au crépuscule · 💡 rester immobile pour ne pas faire fuir un cerf · 💡 replanter une pousse
