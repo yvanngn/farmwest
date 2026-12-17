@@ -71,5 +71,5 @@ test('17/12 : les frères Balton — quatre dans le même combat, une seule prim
   const { startBattle } = await import('../src/systems/battle.js'), { MOBS } = await import('../src/data/wild.js'), { nbPrises } = await import('../src/systems/primes.js');
   const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 1); avis(S, 'balton'); g.enemies = caveMobs(g); const F = g.enemies.filter(e => MOBS[e.type].bande); assert.equal(F.length, 4);
   for (const f of F) assert.equal(LAYOUTS.wild[f.y | 0][f.x | 0], '.', 'sur une case libre');
-  const B = startBattle(g, F[2], []); assert.equal(B.foes.length, 4); assert.ok(capture(g, 'balton')); assert.ok(!capture(g, 'balton')); primeTalk(g, { name: 'Jojo' }); assert.equal(S.money, 100); assert.equal(nbPrises(S), 4); assert.deepEqual(S.prison, ['balton']);
+  const B = startBattle(g, F[2], []); assert.equal(B.foes.length, 4); assert.ok(capture(g, 'balton')); assert.ok(!capture(g, 'balton')); primeTalk(g, { name: 'Jojo' }); assert.equal(S.money, 500); assert.equal(nbPrises(S), 4); assert.deepEqual(S.prison, ['balton']);
 });

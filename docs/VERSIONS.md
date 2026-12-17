@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.148** — 2026-12-17 23:03 — les Balton, un vrai boss
 - **0.6.147** — 2026-12-17 23:00 — les frères Balton, primes revues
 - **0.6.146** — 2026-12-17 22:58 — hors-la-loi : Billy the Kick, Calamity Jade et Jessie Jade
 - **0.6.145** — 2026-12-17 19:03 — journal de Mélodie, gazette, caverne à chemin fixe, hors-la-loi, virevoltants, batée

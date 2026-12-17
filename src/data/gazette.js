@@ -32,7 +32,7 @@ export const GAZETTE = [
   'Concours du plus gros potiron : le gagnant ne passe plus la porte de sa grange.',
   'Vieille carte : « Au ranch, à droite de l’enclos des chevaux, là où l’herbe pousse mal. »',
   'La bibliothécaire aurait dit « chut » à un orage. Il se serait arrêté.',
-  'RECHERCHÉS : les quatre frères Balton, du plus petit au plus grand. Ils campent juste après l’entrée de la caverne sombre. Prime : 100 $ les quatre.',
+  'RECHERCHÉS : les quatre frères Balton, du plus petit au plus grand. Ils campent juste après l’entrée de la caverne sombre. Prime : 500 $ les quatre.',
   'RECHERCHÉ : Jessie Jade, bandit solitaire depuis sa séparation (aucun lien avec la petite Jade). Il se terre tout au fond de la caverne, là où personne ne revient. Prime : 300 $.',
   'À vendre : parapluie. N’a jamais servi, il ne pleut pas assez.',
   'Deux cow-boys se sont battus en duel. Tous les deux ont perdu leur chapeau.',

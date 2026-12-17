@@ -770,7 +770,7 @@
 551. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
 552. *(secondaire « Avis de recherche : Les frères Balton » : titre)* Avis de recherche : Les frères Balton 🆕
 553. *(« Avis de recherche : Les frères Balton » : étape)* Trouver et battre Les frères Balton, juste après l’entrée de la caverne sombre 🆕
-554. *(« Avis de recherche : Les frères Balton » : étape)* Prévenir Jojo, le shérif : il paie la prime (100 $) 🆕
+554. *(« Avis de recherche : Les frères Balton » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $) 🆕
 555. *(secondaire « Avis de recherche : Billy the Kick » : titre)* Avis de recherche : Billy the Kick 🆕
 556. *(« Avis de recherche : Billy the Kick » : étape)* Trouver et battre Billy the Kick, non loin de l’entrée de la caverne sombre 🆕
 557. *(« Avis de recherche : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (150 $) 🆕

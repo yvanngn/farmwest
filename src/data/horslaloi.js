@@ -2,8 +2,8 @@
 // de la caverne sombre ; battu, il se rend ; Jojo paie la prime et l'enferme. 🆕 noms et textes de Claude, 💡 valeurs. En ajouter = une entrée.
 export const HORS_LA_LOI = {
   // 17/12 (idée de l'utilisateur) : quatre frères, du plus petit au plus grand ; ils se battent ensemble et comptent pour quatre captures. h = échelle de chacun
-  balton: { n: 'Les frères Balton', prime: 100, salle: 1, bande: [['Le petit Balton', .7], ['Le moyen Balton', .85], ['Le grand Balton', 1], ['Le très grand Balton', 1.2]], look: ['#7a4a2a', '#d87838', '#4a7a52'], ou: 'juste après l’entrée de la caverne sombre',
-    mob: { hp: 45, atk: 6, spd: .7, xp: 12 }, rend: ['C’est la faute du petit ! — Non, c’est la faute du grand ! — On se rend, mais arrêtez-le, lui !'], cellule: ['Pousse-toi ! — Non, toi, pousse-toi ! — Quand est-ce qu’on mange ?'] },
+  balton: { n: 'Les frères Balton', prime: 500, salle: 1, bande: [['Le petit Balton', .7], ['Le moyen Balton', .85], ['Le grand Balton', 1], ['Le très grand Balton', 1.2]], look: ['#7a4a2a', '#d87838', '#4a7a52'], ou: 'juste après l’entrée de la caverne sombre',
+    mob: { hp: 130, atk: 10, spd: .7, xp: 25 }, rend: ['C’est la faute du petit ! — Non, c’est la faute du grand ! — On se rend, mais arrêtez-le, lui !'], cellule: ['Pousse-toi ! — Non, toi, pousse-toi ! — Quand est-ce qu’on mange ?'] },
   billy: { n: 'Billy the Kick', prime: 150, salle: 2, look: ['#8a5a32', '#c84a3a', '#4a6a8a'], ou: 'non loin de l’entrée de la caverne sombre',
     mob: { hp: 160, atk: 12, spd: .9, xp: 40 }, rend: ['Ça va, ça va, je me rends ! C’était juste une tarte !'], cellule: ['T’aurais pas une tarte ? Même petite ?'] },
   rosa: { n: 'Calamity Jade', prime: 250, salle: 5, look: ['#2a2a32', '#b03a6a', '#5a2a4a'], ou: 'au cœur de la caverne, après l’antre du Roi des slimes',
