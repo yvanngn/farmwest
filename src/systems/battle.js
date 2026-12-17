@@ -13,6 +13,7 @@ import { aMagie, manaDe } from './magie.js';
 // Tout passe par g.bus.emit('net', { event, payload }) : le réseau est branché dans main.js.
 import { equipAtk } from './forge.js';
 import { bump } from './stats.js';
+import { capture, apresCombat } from './primes.js';
 import { MOBS } from '../data/wild.js';
 import { ITEMS } from '../data/items.js';
 import { add } from './inventory.js';
@@ -138,6 +139,8 @@ function win(g) {
     if (M.drop) { add(g, M.drop, 1); got.push(ITEMS[M.drop] ? ITEMS[M.drop].n : M.drop); }
     for (const [id, p, n] of M.loot || []) if (g.rnd() < p) { add(g, id, n || 1); got.push(ITEMS[id] ? ITEMS[id].n : id); }
     if (M.money) { const m = M.money[0] + (g.rnd() * (M.money[1] - M.money[0] + 1) | 0); S.money += m; got.push(m + ' $'); }
+    if (M.horsLaLoi) capture(g, f.type);   // 17/12 : il se rend
+    if (M.boss && f.type !== 'dragon') (S.caveBoss ||= {})[f.type] = (S.year - 1) * 120 + S.season * 30 + S.day;   // 17/12 : un boss par jour
     const i = g.enemies.indexOf(f.ref); if (i >= 0) g.enemies.splice(i, 1);
   }
   if (B.foes.some(f => MOBS[f.type] && MOBS[f.type].boss)) (S.gforet ||= {}).bossWon = (S.year - 1) * 120 + S.season * 30 + S.day;   // 27/11 (lot 9) : le boss revient dans 7 jours
@@ -157,7 +160,7 @@ export function closeBattle(g) {
   g.battle = null;
   if (B.over === 'fled') { if (g.player) g.player.iframe = 2.5; for (const f of B.foes) if (f.ref) { const d = Math.hypot(f.ref.x - g.S.x, f.ref.y - g.S.y) || 1; f.ref.x += (f.ref.x - g.S.x) / d * 2; f.ref.y += (f.ref.y - g.S.y) / d * 2; } }
   if (B.over === 'lose') { toClinic(g, 'combat'); g.S.hp = Math.round(g.S.maxHp / 2); }
-  g.bus.emit('battle', 'close');
+  g.bus.emit('battle', 'close'); apresCombat(g);
   return B.over;
 }
 

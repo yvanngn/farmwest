@@ -52,6 +52,12 @@ export const ITEMS = {
   chapeau_paille: { n: 'Chapeau de paille', p: 30, i: '👒', cloth: true },
   foulard: { n: 'Foulard', p: 60, i: '🧣', cloth: true },
   gilet_laine: { n: 'Gilet de laine', p: 700, i: '🦺', cloth: true },
+  // 17/12 : virevoltants et batée (data/riviere.js) 💡 prix
+  fibre: { n: 'Fibre sèche', p: 4, i: '🌾' },
+  paillettes: { n: 'Paillettes d’or', p: 25, i: '✨' },
+  vieux_bouton: { n: 'Vieux bouton de nacre', p: 30, i: '🔘' },
+  vieille_piece: { n: 'Vieille pièce', p: 70, i: '🪙' },
+  bague_perdue: { n: 'Bague perdue', p: 150, i: '💍' },
   // 17/12 : pièces de chariot, rares (data/chariots.js) 💡 prix
   chariot_fer: { n: 'Cerclage de roue', p: 150, i: '⚙️' },
   chariot_toile: { n: 'Toile de bâche', p: 150, i: '📜' },

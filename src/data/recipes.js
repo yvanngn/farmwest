@@ -11,6 +11,7 @@ export const HAND_RECIPES = {
   // 04/12 (décision de l'utilisateur) : métier de tisseur 💡 ingrédients
   chapeau_paille: { out: 'chapeau_paille', q: 1, in: { straw: 12 }, cat: 'couture', job: 'couturier', lvl: 3 },
   foulard: { out: 'foulard', q: 1, in: { tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 5 },
+  tissu_fibre: { out: 'tissu', q: 1, in: { fibre: 6 }, cat: 'couture', job: 'couturier', lvl: 1 },   // 17/12 : appris avec le premier virevoltant
   gilet_laine: { out: 'gilet_laine', q: 1, in: { wool: 4, tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 7 },
 };
 const START_RECIPES = [];   // 20/11 : plus de feu de camp (la cuisine se fait au chaudron)

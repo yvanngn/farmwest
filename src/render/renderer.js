@@ -223,6 +223,10 @@ import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
 import { wantsTalk } from '../systems/offres.js';
+import { pagesIci } from '../systems/fil.js';
+import { croix } from '../systems/gazette.js';
+import { eclats } from '../systems/riviere.js';
+import { prisonniers, PLACES } from '../systems/primes.js';
 import { drawChariot } from './chariot.js';
 import { applyCave, caveKey } from '../systems/cave.js';
 import { buildWild, drawBigCave, drawMob, drawZRock, drawShroom, drawForestTree, drawCritter, drawTroll } from './wild.js';
@@ -901,6 +905,12 @@ let swing = null;
         const im = treeSprite(S.season, (tx + ty) % 4); blitTree(ctx, im, px - 9, py - 28); } }); }
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
+    for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 17/12 : journal de Mélodie
+    for (const c of croix(S)) list.push({ z: c.y + .1, d: () => { const x = c.x * T, y = c.y * T; ctx.fillStyle = '#7a1e14'; for (let k = 0; k < 12; k++) { ctx.fillRect(x + 2 + k, y + 2 + k, 3, 2); ctx.fillRect(x + 13 - k, y + 2 + k, 3, 2); } } });
+    for (const o of eclats(S)) list.push({ z: 0, d: () => drawEclat(ctx, o.x * T, o.y * T, now) });
+    for (const p of prisonniers(S)) list.push({ z: p.y, d: () => drawMob(ctx, { type: 'hl_' + p.id, x: p.x, y: p.y }, now) });
+    if (S.scene === 'shop_prison') for (const p of PLACES) list.push({ z: p.y + .01, d: () => { const x = p.x * T - 22, y = (p.y - 2.6) * T; for (let k = 0; k < 6; k++) { ctx.fillStyle = '#2a2a30'; ctx.fillRect(x + k * 8, y, 2, 46); ctx.fillStyle = '#7a7e88'; ctx.fillRect(x + k * 8, y, 1, 46); } ctx.fillStyle = '#3a3a42'; ctx.fillRect(x, y, 44, 3); ctx.fillRect(x, y + 43, 44, 3); } });
+    if (g.vire && g.vire.scene === S.scene) { const V = g.vire; list.push({ z: V.y, d: () => drawVire(ctx, V) }); }
     for (const C of S.chariots || []) if (C.scene === scene) { list.push({ z: C.y + .8, d: () => drawChariot(ctx, (C.x + 1.5) * T, (C.y + 1) * T, C.step) }); }   // 17/12 : chariot cassé
     { const M = MOUND_ZONES.includes(scene) && S.mounds && S.mounds[scene]; if (M && M.day === dayNumQ(S)) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
     { const nowMs = Date.now(), bub = (b, x, y) => { if (!b || nowMs > b.until) return; list.push({ z: 1e6, d: () => {   // 25/11 : bulle d'émoji ou de chat au-dessus de la tête
@@ -1139,6 +1149,16 @@ function drawPorteMines(ctx, x, y, ouverte, now) {
   R(0, -10, 32, 26, ouverte ? '#14101a' : '#6e675c');
   if (!ouverte) { R(15, -10, 2, 26, '#4a4440'); const a = .5 + .5 * Math.sin(now / 600); ctx.globalAlpha = .35 + .3 * a; for (const [u, v] of [[6, -4], [22, -4], [6, 6], [22, 6], [14, 0]]) R(u, v, 4, 4, '#8ad8f0'); ctx.globalAlpha = 1; }   // signes qui luisent
   else for (let k = 0; k < 4; k++) R(4 + k * 7, 12, 3, 2, '#3a3030');   // rails des mines
+}
+function drawPage(c, x, y, now) {   // page jaunie qui luit
+  const b = Math.round(Math.sin(now / 350) * 1.5); c.globalAlpha = .3 + .15 * Math.sin(now / 300); c.fillStyle = '#ffe9a0'; c.beginPath(); c.arc(x + 8, y + 8 + b, 11, 0, 7); c.fill(); c.globalAlpha = 1;
+  const R = (a, d, w, h, k) => { c.fillStyle = k; c.fillRect(x + a, y + d + b, w, h); }; R(2, 1, 12, 14, '#5a4020'); R(3, 2, 10, 12, '#f0e2b8'); R(10, 2, 3, 3, '#d0b880'); for (let k = 0; k < 4; k++) R(5, 5 + k * 2, 6 - (k % 2) * 2, 1, '#8a6a3a');
+}
+function drawEclat(c, x, y, now) { for (let k = 0; k < 4; k++) { const a = Math.max(0, Math.sin(now / 260 + k * 1.7)), X = x + [3, 10, 6, 12][k], Y = y + [4, 7, 12, 2][k]; c.globalAlpha = a; c.fillStyle = '#fff2a8'; c.fillRect(X - 2, Y, 5, 1); c.fillRect(X, Y - 2, 1, 5); c.fillStyle = '#ffffff'; c.fillRect(X, Y, 1, 1); } c.globalAlpha = 1; }
+function drawVire(c, V) {   // boule d'herbe sèche : rebonds et branches qui tournent
+  const h = Math.abs(Math.sin(V.t * 5)) * 7, x = Math.round(V.x * T), y = Math.round(V.y * T - 7 - h), a = V.t * Math.sign(V.vx) * 5; c.fillStyle = 'rgba(30,15,5,' + (.3 - h / 50) + ')'; c.beginPath(); c.ellipse(x, Math.round(V.y * T), 7, 2, 0, 0, 7); c.fill();
+  const P = (r, t, w, k) => { c.fillStyle = k; c.fillRect(Math.round(x + Math.cos(a + t) * r), Math.round(y + Math.sin(a + t) * r), w, w); };
+  for (let k = 0; k < 22; k++) P(8, k * .286, 2, '#5a3e1e'); for (let k = 0; k < 30; k++) P(2 + (k * 7 % 6), k * 1.1, 2, ['#c89a52', '#a87a3a', '#8a6230'][k % 3]); for (let k = 0; k < 6; k++) P(9, k * 1.05 + .3, 1, '#c89a52');
 }
 export const DESSINS = {
   esprit(ctx, x, y, now) { drawGhost(ctx, x / T, y / T - 1, now); },   // 17/12 : Mélodie

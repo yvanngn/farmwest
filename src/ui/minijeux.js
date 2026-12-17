@@ -1,6 +1,7 @@
 // 04/12 (patch 0.7, fêtes de l'année) : les mini-jeux des fêtes, dans un panneau. Noël : chifoumi, morpion, puissance 4, pendu
 // (⏳ pong, picross) ; plage : réflexe, plus gros mangeur (⏳ pêche, beauté, course, lancer de coquillage). Au doigt et à la souris.
 // ouvrirMiniJeu({ jeu, titre, contre, onFin(gagne) }) ; fermer le panneau = abandonner (perdu).
+import { RIV_TXT } from '../data/riviere.js';
 const MOTS = ['DILIGENCE', 'SALOON', 'SHERIF', 'CACTUS', 'RANCH', 'LASSO', 'CHAPEAU', 'HARMONICA', 'DESERT', 'BISON', 'COWBOY', 'POULAILLER', 'CITROUILLE', 'SAPIN', 'TRAINEAU', 'BOTTES', 'MOULIN', 'FORGE', 'LANTERNE', 'COQUILLAGE'];
 let ov = null;
 function panneau() {
@@ -15,13 +16,33 @@ export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = (
   const o = panneau(), Z = o.querySelector('#mjZone'), info = o.querySelector('#mjInfo'); let fini = false, timers = [];
   o.querySelector('#mjTitre').textContent = titre || jeu; Z.innerHTML = ''; o.classList.add('on');
   const fin = gagne => { if (fini) return; fini = true; timers.forEach(clearInterval); timers = [];
-    if (jeu !== 'grattage') info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, 1300); };
+    if (jeu !== 'grattage' && jeu !== 'batee') info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, 1300); };
   o.querySelector('#mjFermer').onclick = () => { if (!fini) { fini = true; timers.forEach(clearInterval); o.classList.remove('on'); onFin(false); } };
-  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage }[jeu];
+  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage, batee }[jeu];
   if (!J) { info.textContent = 'Ce jeu arrive bientôt.'; setTimeout(() => fin(false), 900); return; }
   J({ Z, info, fin, rnd, contre, gain, t: f => timers.push(f) });
 }
 
+// 17/12 : la batée : on tourne doucement avec le doigt (ou le bouton, en rythme) ; trop vite, l'or s'en va.
+function batee({ Z, info, fin, t }) {
+  const N = 240, c = H('canvas', { width: N, height: N, style: 'width:min(240px,58vh);height:min(240px,58vh);touch-action:none;display:block;margin:0 auto;cursor:grab' }), x = c.getContext('2d'), b = H('button', { textContent: RIV_TXT.tourner, style: 'min-height:48px;min-width:140px;margin:8px auto;display:block' });
+  info.textContent = RIV_TXT.aide; Z.append(c, b);
+  let ang = 0, v = 0, sable = 1, or = 6, prec = null, doigt = false;
+  const a = e => { const r = c.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
+  c.onpointerdown = e => { doigt = true; prec = a(e); try { c.setPointerCapture(e.pointerId); } catch (_) { /* sans capture */ } };
+  c.onpointermove = e => { if (!doigt) return; const n = a(e); let d = n - prec; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; prec = n; v += d * .55; };
+  c.onpointerup = c.onpointercancel = () => { doigt = false; };
+  b.onclick = () => { v += .16; };
+  t(setInterval(() => {
+    v *= .9; ang += v * .35; const w = Math.abs(v);   // vitesse : bien entre .12 et .9
+    if (w > .9) { or = Math.max(0, or - .07); info.textContent = RIV_TXT.vite; } else if (w > .1) { sable = Math.max(0, sable - .011); info.textContent = RIV_TXT.bien; }
+    x.clearRect(0, 0, N, N); x.save(); x.translate(N / 2, N / 2); x.rotate(ang);
+    const D = (r, col) => { x.fillStyle = col; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); };
+    D(112, '#3a3a42'); D(106, '#6a6e78'); D(92, '#4e525c'); D(84, '#5a8ab0'); if (sable > 0) D(20 + 62 * sable, '#b89a62'); for (let k = 0; k < 26 * sable; k++) { x.fillStyle = k % 2 ? '#8a7040' : '#d8c08a'; x.fillRect(Math.cos(k * 2.4) * (k * 2.6 * sable), Math.sin(k * 2.4) * (k * 2.6 * sable), 5, 5); }
+    for (let k = 0; k < Math.ceil(or); k++) { x.fillStyle = k % 2 ? '#ffe27a' : '#f2c230'; const R = 12 + k * 5; x.globalAlpha = Math.min(1, 1.15 - sable); x.fillRect(Math.cos(k * 1.9) * R, Math.sin(k * 1.9) * R, 7, 7); } x.globalAlpha = 1; x.restore();
+    if (or <= 0) fin(false); else if (sable <= 0) fin(true);
+  }, 40));
+}
 function chifoumi({ Z, info, fin, rnd, contre }) {
   let moi = 0, lui = 0; const M = ['✊', '✋', '✌️'], bat = (a, b) => (a === 0 && b === 2) || (a === 1 && b === 0) || (a === 2 && b === 1);
   info.textContent = 'Le premier à 2 manches gagne.'; const res = H('p', { className: 'info' }), row = H('div', { className: 'row' });

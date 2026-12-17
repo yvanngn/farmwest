@@ -8,6 +8,8 @@ import { hasTool, toolTier } from './skills.js';
 import { hitReady, energyCost } from '../data/tools.js';
 import { gainPxp, XP } from './level.js';
 import { bump } from './stats.js';
+import { rollCoupure } from './gazette.js';
+import { GAZETTE_CHARIOT } from '../data/gazette.js';
 import { MSG, fill } from '../data/messages.js';
 
 const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
@@ -56,7 +58,7 @@ export function hitChariot(g, x, y) {
   scatter(g, st.part, 1, cx, cy); if (st.wood) scatter(g, 'wood', st.wood, cx, cy);
   g.bus.emit('toast', MSG.chariots[st.id]); g.bus.emit('sfx', 'levelup');
   gainPxp(g, XP.small, 'chariot');
-  if (fini) bump(g, 'chariots');
+  if (fini) { bump(g, 'chariots'); rollCoupure(g, GAZETTE_CHARIOT); }
   return 'hit';
 }
 

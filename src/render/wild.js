@@ -1,3 +1,4 @@
+import { HORS_LA_LOI } from '../data/horslaloi.js';
 import { paintGrass, canopy, CANOPY } from './terrain.js';
 import { decor } from './decors.js';
 // Terres sauvages pré-rendues : herbe plus sombre et touffue, arbres serrés en bordure,
@@ -244,3 +245,12 @@ const NOUVEAUX = {
     R(-40, -14 + b, 18, 5, f); R(-46, -12 + b, 6, 3, d); },   // queue
 };
 NOUVEAUX.golem_mine = NOUVEAUX.golem;
+// 17/12 : hors-la-loi : grand chapeau, foulard sur le nez, long manteau (couleurs dans data/horslaloi.js)
+const bandit = ([ch, fo, ma]) => (R, c, px, py, e, now) => { const f = k => e.hit > 0 ? '#ffffff' : k, b = Math.floor(now / 320) % 2, s = Math.floor(now / 180) % 2 && (e.vx || e.vy);
+  c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 8, py + 2, 16, 3);
+  R(-5, -5, 4, 7, '#2a1a12'); R(1, -5 + (s ? 1 : 0), 4, 7 - (s ? 1 : 0), '#2a1a12');   // bottes
+  R(-8, -19 + b, 16, 16, '#14100e'); R(-7, -18 + b, 14, 14, f(ma)); R(-1, -18 + b, 2, 14, '#14100e'); R(-7, -9 + b, 14, 2, '#5a3a1e'); R(-1, -9 + b, 3, 2, '#e8c24a');   // manteau, ceinturon
+  R(-10, -17 + b, 3, 10, f(ma)); R(7, -17 + b, 3, 10, f(ma)); R(-10, -8 + b, 3, 3, '#e8b890'); R(7, -8 + b, 3, 3, '#e8b890');
+  R(-6, -29 + b, 12, 11, '#14100e'); R(-5, -28 + b, 10, 9, f('#e8b890')); R(-4, -26 + b, 2, 2, '#1a1010'); R(2, -26 + b, 2, 2, '#1a1010'); R(-5, -23 + b, 10, 5, f(fo)); R(-2, -19 + b, 4, 3, f(fo));   // visage, foulard
+  R(-11, -30 + b, 22, 3, '#14100e'); R(-10, -30 + b, 20, 2, f(ch)); R(-6, -37 + b, 12, 8, '#14100e'); R(-5, -36 + b, 10, 6, f(ch)); R(-5, -32 + b, 10, 1, f(fo)); };
+for (const [id, H] of Object.entries(HORS_LA_LOI)) NOUVEAUX['hl_' + id] = bandit(H.look);

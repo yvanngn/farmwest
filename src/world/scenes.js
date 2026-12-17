@@ -963,7 +963,7 @@ export const SCENES = {
   // Forêt : à l'est du centre-ville ; au-delà (est), la zone de la Caverne sombre (fermée pour l'instant).
   parc: { W: 34, H: 24, outdoor: true, doors: [{ x: 11, y: 0, to: 'ranch', spawn: { x: 16, y: 25.8 } }] },
   foret: { W: 30, H: 18, outdoor: true, doors: [{ x: 0, y: 9, to: 'clairiere', spawn: { x: 27.5, y: 9.6 } }, { x: 29, y: 9, to: 'wild', spawn: { x: 1.8, y: 18.1 } }] },   // 04/12 : à l'ouest, la grande clairière (avant : la ferme)
-  wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]) },   // 27/11 (lot 10) : salles tirées au hasard
+  wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]).concat([0, 1].map(k => ({ x: CAVE.W / 2 - 1 + k, y: 0, to: 'wild:cote', spawn: { x: CAVE.W / 2, y: 2.2 } }))) },   // 27/11 (lot 10) : salles tirées au hasard
   grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 32.5, y: 9.6 } }] },   // 07/12 (soir) : devant la grange, à l'est de la cabane
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
   clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },

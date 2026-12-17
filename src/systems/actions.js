@@ -22,7 +22,11 @@ import { repairOven } from './resto.js';
 import { buildVeto } from './veto.js';
 import { useFour, igorForgeTalk } from './forge.js';
 import { stopAt, useStop } from './coach.js';
-import { startPages } from './pages.js';
+import { startGazette, creuseCroix } from './gazette.js';
+import { prisonAct } from './primes.js';
+import { oraction } from './riviere.js';
+import { ascenseur, nomSalle } from './wild.js';
+import { coteIci } from './cave.js';
 import { pickBeach } from './plage.js';
 import { zoneTreeAlive, chopZoneTree } from './zonetrees.js';
 import { forestTreeAt, forestStump, chopForest, chopStump, isForestChest, openForestChest } from './foret.js';
@@ -159,6 +163,7 @@ export function act(g, tx, ty) { return withView(g, () => actHere(g, tx, ty)); }
 function actHere(g, tx, ty) {
   if (g.S.toPlace && (g.S.scene || 'farm') === 'farm' && !g.inView) return placeBuilding(g, tx, ty, (x, y) => freeToBuild(g.S, x, y)) ? 'placed' : 'blocked';   // 27/11 (lot 7) : mode placement
   if (g.fishing) return hook(g) || 'fishing';   // pendant la pêche : ferrer / remonter
+  { const f = oraction(g, tx, ty) || creuseCroix(g, tx, ty) || prisonAct(g, tx, ty); if (f) return f; }   // 17/12 : l'or de la rivière, les cartes au trésor, la prison
   { const f = fantomeAct(g, tx, ty, enterScene) || ecoleAct(g, tx, ty) || creuserTrou(g, tx, ty); if (f) return f; }   // 06/12 : école, buisson et maison de Lony (niveau 9)   // (+ trous de la fête des fleurs)   // 04/12 : quête du fantôme (panneau du sentier, fantôme, abri de Rouky, mausolée)
   { const m = museumAct(g, tx, ty) || feedAnimal(g, tx, ty) || coopDeposit(g, tx, ty); if (m) return m; }   // 25/11 : chantier du poulailler   // niveau 8 : le musée ; niveau 12 : le zoo
   if (stopAt(g.S.scene, tx, ty)) return useStop(g, enterScene);   // 25/11 : arrêt de la diligence (niveau 10)
@@ -231,9 +236,10 @@ function act0(g, tx, ty) {
   if (d && (d.to === 'foret' || (d.to === 'clairiere' && sc !== 'foret')) && !forestOpen(S) && !ADMIN.on) { const r = chopForestBlocker(g, tx, ty); return r === 'open' ? (enterScene(g, d.to, d.spawn), 'door') : 'locked'; }   // 19/11 : un gros arbre barre la forêt (hache en cuivre)
   if (d && d.to !== 'foret' && d.to !== 'clairiere' && ZONE_LEVEL[d.to] && !zoneOpen(S, d.to) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', d.to === 'foret' ? `🌲 Les arbres sont si serrés qu'on ne passe pas… (niveau ${ZONE_LEVEL.foret} requis)` : `🔒 La caverne attendra : niveau ${ZONE_LEVEL[d.to]} requis.`); return 'locked'; }   // lot 8 : zones débloquées par le niveau
   if (d && d.to === 'wild' && !isOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.grilleCaverneEst); return 'locked'; }
-  if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0, 'W', false); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', fill(MSG.actions.profondeur, { type: TYPE_NAMES[S.wild.type] })); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
+  if (d && d.to === 'wild') { enterWild(S); newRoom(g, 0, 'W', false); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', nomSalle(S)); ascenseur(g); return 'door'; }   // 25/11 : quête « Des monstres à la caverne » ; 27/11 (lot 10) : une salle tirée au hasard
   if (d && d.to === 'mines') { if (!porteMines(g)) return 'locked'; enterMines(g); enterScene(g, 'wild', { x: S.x, y: S.y }); g.bus.emit('toast', fill(MAGIE_TEXTES.mines, { n: 1, total: MINE_ROOMS })); return 'door'; }   // 14/12 : les mines (magie)
-  if (d && d.to === 'wild:next' || d && d.to === 'wild:prev') { const r = caveDoor(g, d.to.slice(5)); if (r === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } if (r === 'montagne') { enterScene(g, 'montagne', { x: PORTE_MINES.x + 1, y: PORTE_MINES.y + 1.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)
+  if (d && d.to === 'wild:cote' && !coteIci(S)) return 'none';
+  if (d && /^wild:/.test(d.to)) { const r = caveDoor(g, d.to.slice(5)); if (r === 'foret') { enterScene(g, 'foret', { x: 28.2, y: 9.6 }); return 'door'; } if (r === 'montagne') { enterScene(g, 'montagne', { x: PORTE_MINES.x + 1, y: PORTE_MINES.y + 1.6 }); return 'door'; } return 'door'; }   // 27/11 (lot 10)
   if (d && d.to === 'golgolas' && !golgoOpen(S) && !ADMIN.on) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.desPlanchesBarrent); return 'locked'; }   // lot 13
   if (d && d.to === 'plage' && !seaOpen(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.cheminPlageEst); return 'locked'; }
   if (d && sc === 'town' && !ADMIN.on) {   // 01/12 (demande de l'utilisateur) : boutique fermée ou propriétaire absent → on n'entre pas, et on dit pourquoi (horaires)
@@ -285,7 +291,7 @@ function act0(g, tx, ty) {
   if (isHome(sc)) {
     const t = tileAt(sc, tx, ty);
     if (t === 'B' && S.bed === false && installBed(g)) return 'bed';
-    if (t === 'T' && (sc === 'house' || sc === 'maison')) { g.bus.emit('sfx', 'ui'); if (startPages(g)) return 'journal'; g.bus.emit('open', 'journal'); return 'journal'; }   // 19/11 : le journal sur la table
+    if (t === 'T' && (sc === 'house' || sc === 'maison')) { g.bus.emit('sfx', 'ui'); if (startGazette(g)) return 'journal'; g.bus.emit('open', 'journal'); return 'journal'; }   // 19/11 : le journal sur la table
     if (t === 'K' && sc === 'maison' && cuisineOk(S)) return comptoir(g, usePot) ? 'cuisine' : 'none';   // 04/12 : la cuisine western
     if (t === 'E') { if (S.workbench) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', 'workshop'); return 'workshop'; } g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.vieilEtabliTout); return 'broken'; }
     if (t === 'B' && S.bed === false) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.pasEncoreLit); return 'nobed'; }

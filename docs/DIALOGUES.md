@@ -646,249 +646,268 @@
 427. *(« Chapitre 1 — La ferme dont personne ne voulait » : étape)* S’installer, et recevoir le marteau d’Igor (il passe le lendemain) 🆕
 428. *(« Chapitre 1 — La ferme dont personne ne voulait » : étape)* Retaper la cabane au marteau (bois et pierres) 🆕
 429. *(« Chapitre 1 — La ferme dont personne ne voulait » : étape)* Tendre l’oreille, trois nuits, sur ta ferme 🆕
-430. *(principale « Les premières cultures » : titre)* Les premières cultures 🆕
-431. *(« Les premières cultures » : étape)* Bêcher 6 carrés de terre (mode labour 🟫) 🆕
-432. *(« Les premières cultures » : étape)* Semer des graines 🆕
-433. *(« Les premières cultures » : étape)* Récolter quelque chose 🆕
-434. *(« Les premières cultures » : étape)* Vendre 3 objets à l’étal 🆕
-435. *(principale « Chez soi » : titre)* Chez soi 🆕
-436. *(« Chez soi » : étape)* Fabriquer un objet à l’établi 🆕
-437. *(« Chez soi » : étape)* Mettre un objet en vente à l’étal 🆕
-438. *(« Chez soi » : étape)* Atteindre le niveau 4 🆕
-439. *(principale « Premiers pas » : titre)* Premiers pas
-440. *(« Premiers pas » : étape)* Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane
-441. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) 🆕
-442. *(« Premiers pas » : étape)* Trouver la pioche
-443. *(« Premiers pas » : étape)* Trouver la hache
-444. *(« Premiers pas » : étape)* Aider Rémy le cuistot à réparer son four
-445. *(« Premiers pas » : étape)* Rafistoler la grange
-446. *(principale « Se présenter au Maire » : titre)* Se présenter au Maire
-447. *(« Se présenter au Maire » : étape)* Ce soir, aller au ranch du Maire
-448. *(« Se présenter au Maire » : étape)* Faire connaissance avec les habitants
-449. *(« Se présenter au Maire » : étape)* Quitter le ranch quand tu veux : le temps reprendra
-450. *(principale « Le premier champ » : titre)* Le premier champ
-451. *(« Le premier champ » : étape)* Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)
-452. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) 🆕
-453. *(« Le premier champ » : étape)* Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme
-454. *(« Le premier champ » : étape)* Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
-455. *(« Le premier champ » : étape)* Le lendemain, récolter tout le champ d’un coup à la faucille
-456. *(principale « Le premier étal » : titre)* Le premier étal
-457. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau 🆕
-458. *(« Le premier étal » : étape)* Mettre un objet en vente à l'étal
-459. *(« Le premier étal » : étape)* Attendre que quelqu’un l’achète
-460. *(principale « La cuisine du chef » : titre)* La cuisine du chef
-461. *(« La cuisine du chef » : étape)* Passer voir Remy au restaurant : il veut t’apprendre à cuisiner
-462. *(« La cuisine du chef » : étape)* Fabriquer le chaudron
-463. *(« La cuisine du chef » : étape)* Le poser sur la ferme
-464. *(« La cuisine du chef » : étape)* Y faire cuire des baies ou des mûres
-465. *(secondaire « Le centre de Golgolas » : titre)* Le centre de Golgolas
-466. *(« Le centre de Golgolas » : étape)* Lire la lettre de Golgolas (boîte aux lettres de la ferme)
-467. *(« Le centre de Golgolas » : étape)* Casser la météorite devant son centre, au sud de la gare
-468. *(« Le centre de Golgolas » : étape)* Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
-469. *(secondaire « Mon premier poisson » : titre)* Mon premier poisson 🆕
-470. *(« Mon premier poisson » : étape)* Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt 🆕
-471. *(secondaire « La collection de Rouky » : titre)* La collection de Rouky 🆕
-472. *(« La collection de Rouky » : étape)* Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens) 🆕
-473. *(secondaire « Le rocher du centre » : titre)* Le rocher du centre
-474. *(« Le rocher du centre » : étape)* Lire la lettre envoyée par Simplet, le mineur
-475. *(« Le rocher du centre » : étape)* Casser l'énorme rocher au centre de la carrière (un peu chaque jour, quand tu as le temps) 🆕
-476. *(« Le rocher du centre » : étape)* Descendre dans le dédale profond, sous le rocher 🆕
-477. *(secondaire « Les pages égarées » : titre)* Les pages égarées 🆕
-478. *(« Les pages égarées » : étape)* Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle) 🆕
-479. *(secondaire « La forge d’Igor » : titre)* La forge d’Igor 🆕
-480. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme) 🆕
-481. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville 🆕
-482. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) 🆕
-483. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge 🆕
-484. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres) 🆕
-485. *(secondaire « La magie de Merlin » : titre)* La magie de Merlin 🆕
-486. *(« La magie de Merlin » : étape)* Rendre visite à Merlin, dans sa tour au pied de la montagne 🆕
-487. *(« La magie de Merlin » : étape)* Rapporter la gelée royale du Roi des slimes (Caverne sombre) 🆕
-488. *(« La magie de Merlin » : étape)* Rapporter le cœur du Golem de pierre (plus profond dans la Caverne sombre) 🆕
-489. *(« La magie de Merlin » : étape)* Rapporter la soie de la Reine araignée (tout au fond de la Caverne sombre) 🆕
-490. *(« La magie de Merlin » : étape)* Boire la potion de Merlin : la magie se réveille 🆕
-491. *(« La magie de Merlin » : étape)* Ouvrir la porte scellée de la montagne, à l’ouest 🆕
-492. *(« La magie de Merlin » : étape)* Traverser les mines et vaincre le dragon 🆕
-493. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
-494. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
-495. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
-496. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
-497. *(secondaire « La canne de Rouky » : titre)* La canne de Rouky
-498. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
-499. *(« La canne de Rouky » : étape)* Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) 🆕
-500. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
-501. *(secondaire « Le poulailler » : titre)* Le poulailler 🆕
-502. *(« Le poulailler » : étape)* Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) 🆕
-503. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville 🆕
-504. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
-505. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
-506. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit 🆕
-507. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! 🆕
-508. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison 🆕
-509. *(secondaire « Un vrai lit » : titre)* Un vrai lit
-510. *(« Un vrai lit » : étape)* Recevoir le plan du lit (cadeau du niveau 2) 🆕
-511. *(« Un vrai lit » : étape)* Fabriquer le lit
-512. *(« Un vrai lit » : étape)* L'installer dans la cabane
-513. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
-514. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3) 🆕
-515. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
-516. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
-517. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
-518. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
-519. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
-520. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
-521. *(principale « Chapitre 2 — La dame du cimetière » : titre)* Chapitre 2 — La dame du cimetière 🆕
-522. *(« Chapitre 2 — La dame du cimetière » : étape)* Suivre les pleurs, la nuit, jusqu’au vieux cimetière (au nord de la ferme, par le sentier) 🆕
-523. *(« Chapitre 2 — La dame du cimetière » : étape)* Essayer de parler au fantôme 🆕
-524. *(principale « Chapitre 3 — Ce que le village raconte » : titre)* Chapitre 3 — Ce que le village raconte 🆕
-525. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck) 🆕
-526. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo) 🆕
-527. *(principale « Chapitre 4 — Le Ghostbuster » : titre)* Chapitre 4 — Le Ghostbuster 🆕
-528. *(« Chapitre 4 — Le Ghostbuster » : étape)* Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude (les filons de la carrière et de la caverne) 🆕
-529. *(« Chapitre 4 — Le Ghostbuster » : étape)* Retourner au cimetière et parler au fantôme 🆕
-530. *(principale « Chapitre 5 — L’enquête » : titre)* Chapitre 5 — L’enquête 🆕
-531. *(« Chapitre 5 — L’enquête » : étape)* Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie) 🆕
-532. *(« Chapitre 5 — L’enquête » : étape)* Comprendre ce qui relie les deux disparus 🆕
-533. *(principale « Chapitre 6 — Le secret de Rouky » : titre)* Chapitre 6 — Le secret de Rouky 🆕
-534. *(« Chapitre 6 — Le secret de Rouky » : étape)* Faire parler Rouky, à la cabane du pêcheur 🆕
-535. *(« Chapitre 6 — Le secret de Rouky » : étape)* Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) 🆕
-536. *(« Chapitre 6 — Le secret de Rouky » : étape)* Ouvrir la malle de Mel 🆕
-537. *(principale « Chapitre 7 — La cave » : titre)* Chapitre 7 — La cave 🆕
-538. *(« Chapitre 7 — La cave » : étape)* Ouvrir la trappe de ta maison et descendre à la cave 🆕
-539. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélodie 🆕
-540. *(« Chapitre 7 — La cave » : étape)* La ramener au cimetière 🆕
-541. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
-542. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
-543. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
-544. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
-545. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
-546. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
-547. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
-548. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
-549. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
-550. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
-551. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage 🆕
-552. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
-553. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant 🆕
-554. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four 🆕
-555. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
-556. *(« La semaine du Maire — jour 5 » : étape)* Faire connaissance avec 6 habitants 🆕
-557. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
-558. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron 🆕
-559. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron 🆕
-560. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
-561. *(« La semaine du Maire — jour 7 » : étape)* Retaper la cabane
-562. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
+430. *(« Chapitre 1 — La ferme dont personne ne voulait » : étape)* Fouiller la cabane retapée : une page dépasse du plancher 🆕
+431. *(principale « Les premières cultures » : titre)* Les premières cultures 🆕
+432. *(« Les premières cultures » : étape)* Bêcher 6 carrés de terre (mode labour 🟫) 🆕
+433. *(« Les premières cultures » : étape)* Semer des graines 🆕
+434. *(« Les premières cultures » : étape)* Récolter quelque chose 🆕
+435. *(« Les premières cultures » : étape)* Vendre 3 objets à l’étal 🆕
+436. *(principale « Chez soi » : titre)* Chez soi 🆕
+437. *(« Chez soi » : étape)* Fabriquer un objet à l’établi 🆕
+438. *(« Chez soi » : étape)* Mettre un objet en vente à l’étal 🆕
+439. *(« Chez soi » : étape)* Atteindre le niveau 4 🆕
+440. *(principale « Premiers pas » : titre)* Premiers pas
+441. *(« Premiers pas » : étape)* Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane
+442. *(« Premiers pas » : étape)* Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) 🆕
+443. *(« Premiers pas » : étape)* Trouver la pioche
+444. *(« Premiers pas » : étape)* Trouver la hache
+445. *(« Premiers pas » : étape)* Aider Rémy le cuistot à réparer son four
+446. *(« Premiers pas » : étape)* Rafistoler la grange
+447. *(principale « Se présenter au Maire » : titre)* Se présenter au Maire
+448. *(« Se présenter au Maire » : étape)* Ce soir, aller au ranch du Maire
+449. *(« Se présenter au Maire » : étape)* Faire connaissance avec les habitants
+450. *(« Se présenter au Maire » : étape)* Quitter le ranch quand tu veux : le temps reprendra
+451. *(principale « Le premier champ » : titre)* Le premier champ
+452. *(« Le premier champ » : étape)* Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)
+453. *(« Le premier champ » : étape)* Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) 🆕
+454. *(« Le premier champ » : étape)* Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme
+455. *(« Le premier champ » : étape)* Choisir les graines de blé dans le sac et glisser sur les carrés pour semer
+456. *(« Le premier champ » : étape)* Le lendemain, récolter tout le champ d’un coup à la faucille
+457. *(principale « Le premier étal » : titre)* Le premier étal
+458. *(« Le premier étal » : étape)* Rencontrer Hailey à l'étal de la place du panneau 🆕
+459. *(« Le premier étal » : étape)* Mettre un objet en vente à l'étal
+460. *(« Le premier étal » : étape)* Attendre que quelqu’un l’achète
+461. *(principale « La cuisine du chef » : titre)* La cuisine du chef
+462. *(« La cuisine du chef » : étape)* Passer voir Remy au restaurant : il veut t’apprendre à cuisiner
+463. *(« La cuisine du chef » : étape)* Fabriquer le chaudron
+464. *(« La cuisine du chef » : étape)* Le poser sur la ferme
+465. *(« La cuisine du chef » : étape)* Y faire cuire des baies ou des mûres
+466. *(secondaire « Le centre de Golgolas » : titre)* Le centre de Golgolas
+467. *(« Le centre de Golgolas » : étape)* Lire la lettre de Golgolas (boîte aux lettres de la ferme)
+468. *(« Le centre de Golgolas » : étape)* Casser la météorite devant son centre, au sud de la gare
+469. *(« Le centre de Golgolas » : étape)* Apporter à Golgolas 500 bois, 500 pierres et 200 champignons
+470. *(secondaire « Mon premier poisson » : titre)* Mon premier poisson 🆕
+471. *(« Mon premier poisson » : étape)* Lancer sa ligne dans l’eau, attendre que le bouchon plonge et ferrer aussitôt 🆕
+472. *(secondaire « La collection de Rouky » : titre)* La collection de Rouky 🆕
+473. *(« La collection de Rouky » : étape)* Apporter à Rouky un poisson de chaque sorte (étang, rivière, lac, mer, port ; chaque saison a les siens) 🆕
+474. *(secondaire « Le rocher du centre » : titre)* Le rocher du centre
+475. *(« Le rocher du centre » : étape)* Lire la lettre envoyée par Simplet, le mineur
+476. *(« Le rocher du centre » : étape)* Casser l'énorme rocher au centre de la carrière (un peu chaque jour, quand tu as le temps) 🆕
+477. *(« Le rocher du centre » : étape)* Descendre dans le dédale profond, sous le rocher 🆕
+478. *(secondaire « La Gazette de Farmwest » : titre)* La Gazette de Farmwest 🆕
+479. *(« La Gazette de Farmwest » : étape)* Retrouver les 30 coupures de la gazette (petits tas de terre, vieux chariots) 🆕
+480. *(secondaire « La forge d’Igor » : titre)* La forge d’Igor 🆕
+481. *(« La forge d’Igor » : étape)* Lire la lettre d’Igor (boîte aux lettres de la ferme) 🆕
+482. *(« La forge d’Igor » : étape)* Aller voir Igor à son comptoir, dans la forge du centre-ville 🆕
+483. *(« La forge d’Igor » : étape)* Bâtir le gros four au fond de la forge, au marteau (60 pierres, 30 bois) 🆕
+484. *(« La forge d’Igor » : étape)* Acheter le patron du pantalon de forgeron au comptoir de la forge 🆕
+485. *(« La forge d’Igor » : étape)* Forger le pantalon au gros four (50 pierres, 10 tissus : le tissu tombe parfois sur les monstres) 🆕
+486. *(secondaire « La magie de Merlin » : titre)* La magie de Merlin 🆕
+487. *(« La magie de Merlin » : étape)* Rendre visite à Merlin, dans sa tour au pied de la montagne 🆕
+488. *(« La magie de Merlin » : étape)* Rapporter la gelée royale du Roi des slimes (Caverne sombre) 🆕
+489. *(« La magie de Merlin » : étape)* Rapporter le cœur du Golem de pierre (plus profond dans la Caverne sombre) 🆕
+490. *(« La magie de Merlin » : étape)* Rapporter la soie de la Reine araignée (tout au fond de la Caverne sombre) 🆕
+491. *(« La magie de Merlin » : étape)* Boire la potion de Merlin : la magie se réveille 🆕
+492. *(« La magie de Merlin » : étape)* Ouvrir la porte scellée de la montagne, à l’ouest 🆕
+493. *(« La magie de Merlin » : étape)* Traverser les mines et vaincre le dragon 🆕
+494. *(principale « Des monstres à la caverne » : titre)* Des monstres à la caverne 🆕
+495. *(« Des monstres à la caverne » : étape)* Lire la lettre du shérif (boîte aux lettres de la ferme) 🆕
+496. *(« Des monstres à la caverne » : étape)* Aller voir Jojo, devant son bureau au sud-ouest du centre-ville 🆕
+497. *(« Des monstres à la caverne » : étape)* Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme) 🆕
+498. *(secondaire « La canne de Rouky » : titre)* La canne de Rouky
+499. *(« La canne de Rouky » : étape)* Aller voir Rouky, le vieux pêcheur, à la cabane du pêcheur
+500. *(« La canne de Rouky » : étape)* Trouver l’os de Rox : il est caché dans un des petits tas de terre de ta ferme (creuse-les à la pelle 🪏) 🆕
+501. *(« La canne de Rouky » : étape)* Donner l'os à Rox : il te donnera sa canne à pêche
+502. *(secondaire « Le poulailler » : titre)* Le poulailler 🆕
+503. *(« Le poulailler » : étape)* Acheter le poulailler chez Harry, à son atelier du centre-ville (1 500 $) 🆕
+504. *(« Le poulailler » : étape)* Acheter une poule à Sara, à l’animalerie du centre-ville 🆕
+505. *(secondaire « Agrandir la cabane » : titre)* Agrandir la cabane
+506. *(« Agrandir la cabane » : étape)* L'intérieur est tout petit et vide : agrandir la cabane, 80 bois et 30 pierres
+507. *(secondaire « La maison qui grandit » : titre)* La maison qui grandit 🆕
+508. *(« La maison qui grandit » : étape)* Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! 🆕
+509. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison 🆕
+510. *(secondaire « Un vrai lit » : titre)* Un vrai lit
+511. *(« Un vrai lit » : étape)* Recevoir le plan du lit (cadeau du niveau 2) 🆕
+512. *(« Un vrai lit » : étape)* Fabriquer le lit
+513. *(« Un vrai lit » : étape)* L'installer dans la cabane
+514. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
+515. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3) 🆕
+516. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
+517. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
+518. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
+519. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
+520. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
+521. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
+522. *(principale « Chapitre 2 — La dame du cimetière » : titre)* Chapitre 2 — La dame du cimetière 🆕
+523. *(« Chapitre 2 — La dame du cimetière » : étape)* Suivre les pleurs, la nuit, jusqu’au vieux cimetière (au nord de la ferme, par le sentier) 🆕
+524. *(« Chapitre 2 — La dame du cimetière » : étape)* Essayer de parler au fantôme 🆕
+525. *(« Chapitre 2 — La dame du cimetière » : étape)* Ramasser la page au fond du cimetière 🆕
+526. *(« Chapitre 2 — La dame du cimetière » : étape)* Chercher une autre page à l’entrée de la carrière, au nord de la ferme 🆕
+527. *(principale « Chapitre 3 — Ce que le village raconte » : titre)* Chapitre 3 — Ce que le village raconte 🆕
+528. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck) 🆕
+529. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo) 🆕
+530. *(« Chapitre 3 — Ce que le village raconte » : étape)* Chercher une page au ranch du Maire 🆕
+531. *(« Chapitre 3 — Ce que le village raconte » : étape)* Chercher une page à la montagne, au bout du chemin, vers la rivière 🆕
+532. *(principale « Chapitre 4 — Le Ghostbuster » : titre)* Chapitre 4 — Le Ghostbuster 🆕
+533. *(« Chapitre 4 — Le Ghostbuster » : étape)* Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude (les filons de la carrière et de la caverne) 🆕
+534. *(« Chapitre 4 — Le Ghostbuster » : étape)* Retourner au cimetière et parler au fantôme 🆕
+535. *(« Chapitre 4 — Le Ghostbuster » : étape)* Chercher une page sur la route de l’est, après la place 🆕
+536. *(principale « Chapitre 5 — L’enquête » : titre)* Chapitre 5 — L’enquête 🆕
+537. *(« Chapitre 5 — L’enquête » : étape)* Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie) 🆕
+538. *(« Chapitre 5 — L’enquête » : étape)* Comprendre ce qui relie les deux disparus 🆕
+539. *(« Chapitre 5 — L’enquête » : étape)* Chercher une page au centre-ville, sur la grande avenue 🆕
+540. *(« Chapitre 5 — L’enquête » : étape)* Chercher une page dans la zone résidentielle 🆕
+541. *(principale « Chapitre 6 — Le secret de Rouky » : titre)* Chapitre 6 — Le secret de Rouky 🆕
+542. *(« Chapitre 6 — Le secret de Rouky » : étape)* Faire parler Rouky, à la cabane du pêcheur 🆕
+543. *(« Chapitre 6 — Le secret de Rouky » : étape)* Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) 🆕
+544. *(« Chapitre 6 — Le secret de Rouky » : étape)* Ouvrir la malle de Mel 🆕
+545. *(« Chapitre 6 — Le secret de Rouky » : étape)* Chercher une page près de la cabane du pêcheur 🆕
+546. *(principale « Chapitre 7 — La cave » : titre)* Chapitre 7 — La cave 🆕
+547. *(« Chapitre 7 — La cave » : étape)* Ouvrir la trappe de ta maison et descendre à la cave 🆕
+548. *(« Chapitre 7 — La cave » : étape)* Lire la dernière page, dans la cave 🆕
+549. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélodie 🆕
+550. *(« Chapitre 7 — La cave » : étape)* La ramener au cimetière 🆕
+551. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
+552. *(secondaire « Recherché : Billy Deux-Dents » : titre)* Recherché : Billy Deux-Dents 🆕
+553. *(« Recherché : Billy Deux-Dents » : étape)* Trouver et battre Billy Deux-Dents, à l’entrée de la caverne sombre 🆕
+554. *(« Recherché : Billy Deux-Dents » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $) 🆕
+555. *(secondaire « Recherché : Rosa la Rafale » : titre)* Recherché : Rosa la Rafale 🆕
+556. *(« Recherché : Rosa la Rafale » : étape)* Trouver et battre Rosa la Rafale, au cœur de la caverne, après l’antre du Roi des slimes 🆕
+557. *(« Recherché : Rosa la Rafale » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $) 🆕
+558. *(secondaire « Recherché : Le Vautour » : titre)* Recherché : Le Vautour 🆕
+559. *(« Recherché : Le Vautour » : étape)* Trouver et battre Le Vautour, tout au fond de la caverne 🆕
+560. *(« Recherché : Le Vautour » : étape)* Prévenir Jojo, le shérif : il paie la prime (1000 $) 🆕
+561. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
+562. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
+563. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
+564. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
+565. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
+566. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
+567. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
+568. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
+569. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
+570. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage 🆕
+571. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
+572. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant 🆕
+573. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four 🆕
+574. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
+575. *(« La semaine du Maire — jour 5 » : étape)* Faire connaissance avec 6 habitants 🆕
+576. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
+577. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron 🆕
+578. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron 🆕
+579. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
+580. *(« La semaine du Maire — jour 7 » : étape)* Retaper la cabane
+581. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
 
 ## Courrier (graines de blé et tuto du champ)
 
-563. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
-564. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
-565. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
-566. *(courrier)* 📖 Tuto — ton premier champ :
-567. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
-568. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
-569. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
-570. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
+582. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
+583. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
+584. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
+585. *(courrier)* 📖 Tuto — ton premier champ :
+586. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
+587. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
+588. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
+589. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
 
 ## Courrier du niveau 2 (tisane)
 
-571. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
-572. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
+590. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
+591. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
 
 ## Courrier du niveau 4 (Rouky)
 
-573. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
-574. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
+592. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
+593. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
 
 ## Courrier du niveau 5 (le shérif)
 
-575. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
-576. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
-577. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
+594. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
+595. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
+596. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
 
 ## Courrier du niveau 7 (Igor)
 
-578. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
-579. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
+597. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
+598. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
 
 ## Igor (la forge)
 
-580. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
-581. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
-582. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
-583. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
+599. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
+600. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
+601. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
+602. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
 
 ## Jojo (épée et clé de la caverne)
 
-584. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
-585. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
-586. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
+603. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
+604. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
+605. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
 
 ## Courrier (lettre de Golgolas)
 
-587. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
-588. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
-589. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
+606. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
+607. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
+608. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
 
 ## Messages à l’écran
 
-590. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
-591. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
+609. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
+610. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
 
 ## Décor (le héros commente)
 
-592. *(house)* Un jour cette cabane sera plus belle.
-593. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
-594. *(fence)* Une solide clôture en bois.
-595. *(water)* L'eau est claire. Je crois voir des têtards.
-596. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
-597. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
-598. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
-599. *(gate)* J'entends des bruits visqueux.
-600. *(coop)* Le poulailler. On entend glousser là-dedans.
-601. *(pigsty)* La porcherie. Ça sent… la porcherie.
-602. *(barn)* La bergerie. Une bêle bergerie !
-603. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
-604. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
-605. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
-606. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
-607. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
-608. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
-609. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
-610. *(station)* La petite gare. Le train ne repassera pas avant un moment.
-611. *(rails)* La voie ferrée. Elle file vers le sud.
-612. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-613. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-614. *(T)* Une table en bois, avec une tasse oubliée dessus.
-615. *(P)* Une plante verte. Elle a l'air de bien se porter.
-616. *(C)* Un coffre. Vide, pour l'instant.
-617. *(N)* Un nid douillet, plein de paille.
-618. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
-619. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
-620. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-621. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-622. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-623. *(B)* Un lit fait au carré.
-624. *(F)* La fontaine du village. L'eau chante doucement.
-625. *(L)* Un lampadaire en fer forgé.
-626. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-627. *(b)* Un simple banc.
-628. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-629. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-630. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-631. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-632. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-633. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-634. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-635. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-636. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
-637. *(sea)* La mer. Des voiliers attendent la marée.
-638. *(O)* Le four du restaurant.
-639. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-640. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-641. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-642. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-643. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-644. *(rockGrange)* De la roche dure.
-645. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+611. *(house)* Un jour cette cabane sera plus belle.
+612. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
+613. *(fence)* Une solide clôture en bois.
+614. *(water)* L'eau est claire. Je crois voir des têtards.
+615. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
+616. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
+617. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
+618. *(gate)* J'entends des bruits visqueux.
+619. *(coop)* Le poulailler. On entend glousser là-dedans.
+620. *(pigsty)* La porcherie. Ça sent… la porcherie.
+621. *(barn)* La bergerie. Une bêle bergerie !
+622. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
+623. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
+624. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
+625. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+626. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
+627. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
+628. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
+629. *(station)* La petite gare. Le train ne repassera pas avant un moment.
+630. *(rails)* La voie ferrée. Elle file vers le sud.
+631. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+632. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+633. *(T)* Une table en bois, avec une tasse oubliée dessus.
+634. *(P)* Une plante verte. Elle a l'air de bien se porter.
+635. *(C)* Un coffre. Vide, pour l'instant.
+636. *(N)* Un nid douillet, plein de paille.
+637. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
+638. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
+639. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+640. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+641. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+642. *(B)* Un lit fait au carré.
+643. *(F)* La fontaine du village. L'eau chante doucement.
+644. *(L)* Un lampadaire en fer forgé.
+645. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+646. *(b)* Un simple banc.
+647. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+648. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+649. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+650. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+651. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+652. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+653. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+654. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+655. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
+656. *(sea)* La mer. Des voiliers attendent la marée.
+657. *(O)* Le four du restaurant.
+658. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+659. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+660. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+661. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+662. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+663. *(rockGrange)* De la roche dure.
+664. *(wallGrange)* Des planches couvertes de toiles d'araignée.

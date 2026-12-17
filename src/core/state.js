@@ -50,6 +50,7 @@ export function defaultState() {
     pxp: 0,                          // lot 8 : expérience du joueur (le niveau s'en déduit)
     craftQ: {},                      // lot 9 : demandes de fabrication de la semaine { habitant|'panneau': { week, item, qty, reward, done } }
     chariots: [], chariotVu: null, sacUp: 0,   // 17/12 : chariots cassés sur la carte, dernière zone, paliers du sac
+    gazette: { on: false, found: [], tresors: [] }, primes: {}, prison: [], caveVu: [], caveBoss: {}, or: null,   // 17/12
     qacc: {}, qnon: {},                          // 17/12 : quêtes secondaires acceptées ; refus du jour par habitant
     xpQuests: null                   // lot 8 : quêtes et étapes qui ont déjà rapporté de l'XP (null = à initialiser)
   };
@@ -119,6 +120,9 @@ export function migrate(raw) {
   if (s.nature) delete s.nature.carriere2;
   if (s.coopJob && !s.coopJob.done && (s.coopJob.wood || s.coopJob.stone)) { s.inv = { ...s.inv, wood: (s.inv.wood || 0) + (s.coopJob.wood || 0), stone: (s.inv.stone || 0) + (s.coopJob.stone || 0) }; s.coopJob = { ...s.coopJob, wood: 0, stone: 0 }; }   // 04/12 : plus de chantier : ce qui avait été déposé est rendu
   if (s.look) s.look.backpack = 0;   // 21/11 : plus de sac à dos sur le héros
+  if (raw.pages && !raw.gazette) s.gazette = { on: !!raw.pages.on, found: [], tresors: [] };   // 17/12 : les 100 pages (vides) deviennent la gazette
+  delete s.pages;
+  if (s.wild && !s.wild.mine && s.wild.n > 8) { s.wild = null; if (s.scene === 'wild') { s.scene = 'foret'; s.x = 28.2; s.y = 9.6; } }   // 17/12 : ancienne salle au hasard, trop profonde
   if (!raw.qacc) s.qacc = null;   // 17/12 : partie d'avant les quêtes à accepter (initOffres)
   if ((s.recipes || []).includes('sac_toile')) { s.recipes = s.recipes.filter(r => r !== 'sac_toile'); if (!s.bagToile) { s.inv = { ...s.inv }; for (const k of ['chariot_fer', 'chariot_toile', 'chariot_clous']) s.inv[k] = (s.inv[k] || 0) + 1; } }   // 17/12 : patron pas encore cousu → les pièces à la place ; sac déjà cousu : ses 2 places restent
   s.v = CFG.VERSION;

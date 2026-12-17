@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.145** — 2026-12-17 19:03 — journal de Mélodie, gazette, caverne à chemin fixe, hors-la-loi, virevoltants, batée
 - **0.6.144** — 2026-12-17 18:47 — Ghostbuster moins cher : 1 rubis et 1 émeraude
 - **0.6.143** — 2026-12-17 18:42 — Le fil rouge : l'histoire de Mélodie en 7 chapitres
 - **0.6.142** — 2026-12-17 18:25 — Chariots cassés à démonter, sac à agrandir, quêtes à accepter, cadeaux retirés

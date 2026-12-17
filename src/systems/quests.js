@@ -6,7 +6,10 @@ import { isRepaired } from './repair.js';
 import { XP, level } from './level.js';
 import { stats } from './stats.js';
 import { CHAPITRES } from '../data/fil.js';
-import { CH_STEPS, nuitEntendue } from './fil.js';
+import { CH_STEPS, nuitEntendue, PAGE_CABANE, brancheChapitres } from './fil.js';
+import { HORS_LA_LOI, PRIMES_TXT } from '../data/horslaloi.js';
+import { fill } from '../data/messages.js';
+import { COUPURES } from '../data/gazette.js';
 import { vetoUnlocked, VETO_COST, VETO_HEARTS } from './veto.js';
 
 // 24/11 : est-on vraiment allé à la fête ? (les parties d'avant le 24/11 : on y a parlé à quelqu'un)
@@ -42,7 +45,8 @@ export const QUESTS = {
     steps: [
       { id: 'marteau', t: 'S’installer, et recevoir le marteau d’Igor (il passe le lendemain)', done: S => S.igorVisit !== 'wait' && !!(S.tools && S.tools.hammer) || isRepaired(S, 'house') },
       { id: 'cabane', t: 'Retaper la cabane au marteau (bois et pierres)', done: S => isRepaired(S, 'house') },
-      { id: 'nuit', t: 'Tendre l’oreille, trois nuits, sur ta ferme', done: S => nuitEntendue(S) }
+      { id: 'nuit', t: 'Tendre l’oreille, trois nuits, sur ta ferme', done: S => nuitEntendue(S) },
+      ...PAGE_CABANE
     ]
   },
   // 03/12 (l'utilisateur) : deux suites après la semaine du Maire. Un objectif déjà fait avant est coché d'office.
@@ -145,9 +149,9 @@ export const QUESTS = {
   // 03/12 (l'utilisateur) : quête de l'escalier retirée (l'escalier est déjà là, stair.js)
 
   // 29/11 : le livre de la cabane : 100 pages égarées dans les trous (2 % par tas creusé)
-  pages: {
-    n: 'Les pages égarées', i: '📖', unlock: S => !!S.pages?.on,
-    steps: [{ id: 'pages', t: 'Retrouver les 100 pages du vieux livre, égarées dans les petits tas de terre (2 % de chances par tas creusé à la pelle)', done: S => (S.pages?.found || []).length >= 100 }]
+  pages: {   // 17/12 : la gazette (clé gardée pour les sauvegardes)
+    n: 'La Gazette de Farmwest', i: '📰', unlock: S => !!S.gazette?.on,
+    steps: [{ id: 'pages', t: `Retrouver les ${COUPURES} coupures de la gazette (petits tas de terre, vieux chariots)`, done: S => ((S.gazette && S.gazette.found) || []).length >= COUPURES }]
   },
   // 25/11 (niveau 7) : la forge d'Igor
   forge: {
@@ -254,6 +258,11 @@ const TITRES = { fil2: 'La dame du cimetière', fil3: 'Ce que le village raconte
 const finie = (S, id) => QUESTS[id].steps.every(s => s.done(S));
 CHAPITRES.forEach((c, i) => { if (!i) return; const avant = CHAPITRES[i - 1].id;
   QUESTS[c.id] = { n: `Chapitre ${i + 1} — ${TITRES[c.id]}`, i: '📖', main: true, fil: i + 1, order: 100, xp: 60, steps: CH_STEPS[c.id], unlock: S => level(S) >= c.niv && finie(S, avant) && QUESTS[avant].unlock(S) }; });
+brancheChapitres((S, ch) => ch === 'cabane' ? isRepaired(S, 'house') : QUESTS[ch].unlock(S));
+// 17/12 : une quête secondaire par avis de recherche trouvé dans la gazette
+for (const [id, H] of Object.entries(HORS_LA_LOI)) QUESTS['prime_' + id] = { n: fill(PRIMES_TXT.quete, { n: H.n }), i: '🤠', unlock: S => !!(S.primes && S.primes[id]), steps: [
+  { id: 'capturer', t: fill(PRIMES_TXT.capturer, { n: H.n, ou: H.ou }), done: S => !!(S.primes && ['pris', 'livre'].includes(S.primes[id])) },
+  { id: 'livrer', t: fill(PRIMES_TXT.livrer, { prime: H.prime }), done: S => !!(S.primes && S.primes[id] === 'livre') }] };
 // Où en est l'histoire : { fait, total, attend } ; attend = niveau du prochain chapitre quand il faut encore progresser (sinon null).
 export function filEtat(S) {
   const i = CHAPITRES.findIndex(c => !finie(S, c.id)); if (i < 0) return { fait: CHAPITRES.length, total: CHAPITRES.length, attend: null };

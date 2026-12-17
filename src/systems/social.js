@@ -26,6 +26,7 @@ import { CRAFT_LINES, FETE, FRANCK_JEU } from '../data/npcs.js';
 import { franckSaloonTalk } from './saloon.js';
 import { mystVetoTalk } from './veto.js';
 import { jojoTalk } from './wild.js';
+import { primeTalk } from './primes.js';
 import { lunaTalk } from './alchemy.js';
 import { igorForgeTalk } from './forge.js';
 import { feteOn, feteQ, canChifoumi, chifoumi, HANDS, introDone, feteDone } from './fete.js';
@@ -100,6 +101,7 @@ export function talk(g, id) {
   if (id === 'igor' && igorGhostbuster(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 04/12 : le Ghostbuster (quête du fantôme, niveau 6)
   if (id === 'igor' && igorForgeTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : la forge (niveau 7)
   if (id === 'luna' && lunaTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // niveau 9 : l'alchimie
+  if (id === 'jojo' && primeTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 17/12 : la prime
   if (id === 'jojo' && jojoTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : épée et clé de la caverne
   if (id === 'myst' && mystVetoTalk(g, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le cabinet vétérinaire
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)

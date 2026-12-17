@@ -73,6 +73,8 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 ## 11. Petits tas à creuser
 - Sur **ta ferme, en forêt, à la carrière et dans le dédale profond** ; ils reviennent chaque jour à de nouvelles places. Il faut la pelle (1 ⚡).
 - On y trouve : rien (10 %), des pierres (30 %), du bois (25 %), un champignon de saison (20 %), un **os** (15 %).
+- **La Gazette de Farmwest** (17/12) : regarde la pile de journaux sur la table de ta cabane. Ses **30 coupures** se trouvent dans les petits tas et les chariots cassés : petites annonces, ragots, patrons de couture, cartes au trésor (une croix à déterrer à la pelle), avis de recherche. C'est facultatif. Pour les relire : ☰ → 📓 Carnet → 📰.
+- **Virevoltants** (17/12) : par temps sec (pas en hiver), des boules d'herbe roulent au vent. Cours dessus pour les attraper : elles donnent des **fibres** (6 fibres = 1 tissu), rarement un objet perdu.
 
 ## 12. La carrière
 - Au nord de la ferme : un grand **dédale** aux allées larges. **6 cailloux** repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons (5 filons au plus).
@@ -89,7 +91,14 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **La grande forêt** : clairières, sentiers, plusieurs essences d'arbres (qui repoussent), cerfs et lapins qui fuient, **sangliers** qui chargent (cuir, défenses), le **Grand Sanglier** dans sa clairière (cuirasse +5, revient 7 jours après) et parfois le **troll des bois** (un jour pair sur deux au plus) qui vend composants, fourrures, massue, potion de force et coca.
 
 ## 15. La caverne sombre
-- Chaque salle (44 × 36) est **tirée au hasard** : monstres, pierre, arbres, boss (Roi des slimes vers les premières salles, Golem de pierre vers la 7e, Reine araignée vers la 13e), arbre ou rocher géant, labyrinthe au trésor (rare : maudit, avec monstres et gros trésor). À l'est, une salle plus profonde ; à l'ouest, celle d'avant (la forêt depuis la 1re). Une salle quittée est perdue.
+- **Le chemin principal** (17/12) : 9 salles, toujours les mêmes : l'entrée, le camp aux tartes, l'antre du **Roi des slimes**, la galerie des racines, le camp de la Rafale, l'antre du **Golem**, la galerie des rocs, le nid du Vautour, l'antre de la **Reine araignée**. À l'est on descend, à l'ouest on remonte.
+- **Sur le côté** (passage au nord de chaque salle) : des **galeries tirées au hasard**, pour le butin : monstres, pierre, arbres, rocher géant, labyrinthe au trésor (rare : maudit). Une galerie quittée est perdue ; par l'ouest, on revient au chemin.
+- **Le monte-charge** : chaque lieu marquant atteint devient un arrêt. En entrant dans la caverne, on choisit où descendre.
+- Un boss battu revient le lendemain.
+
+## 15 bis. Les hors-la-loi (17/12)
+- Un **avis de recherche** se trouve dans la gazette : il donne un nom et un indice. Le hors-la-loi se cache dans son repaire, dans la caverne. Battu, il **se rend**.
+- **Jojo**, le shérif, paie la prime (un **!** au-dessus de lui) et l'enferme. On peut lui parler à la **prison** (4 cellules) ; quand elle est pleine, le plus ancien part par le train.
 
 ## 16. Combat
 - On voit les monstres ; les **toucher** ouvre le combat (3 monstres au plus).
@@ -138,6 +147,7 @@ Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion d
 ## 23. Pêche
 - À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Au niveau 4, Rouky t'écrit ; aller le voir lance alors « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
 - 12 poissons (📜 → Poissons) : étang de la ferme, mer, lac gelé de la montagne.
+- **L'or de la rivière** (17/12) : avec la **batée** de la malle de Mélodie (chapitre 6), quelques endroits brillent chaque jour dans la rivière du rond-point et au lac de la montagne. Appuie sur ✋ (Espace au clavier), puis fais tourner la batée avec le doigt ou la souris, doucement. Elle donne des **paillettes** à vendre, parfois un objet perdu. Sans énergie.
 
 ## 24. Niveaux et expérience
 - **XP** (25/11) : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 25 par quête du jour ; 32 par quête secondaire ; 80 par quête principale (+8 par étape) ; la fête d'accueil 32.
@@ -165,6 +175,7 @@ Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vi
 ## 27. Quêtes
 - Le menu ⭐ Quêtes a trois onglets : **Principales**, **Secondaires** (mis en avant quand il y en a en cours) et **Terminées**.
 - **L'histoire** (17/12, en tête du livre) : 7 chapitres, un seul ouvert à la fois. 1. La ferme dont personne ne voulait (retaper la cabane, écouter la nuit) · 2. La dame du cimetière (niveau 2) · 3. Ce que le village raconte (niveau 4 : 2 habitants sur la jeune femme disparue, 2 sur le prospecteur) · 4. Le Ghostbuster (niveau 6) · 5. L'enquête (niveau 7 : 4 indices) · 6. Le secret de Rouky (niveau 9) · 7. La cave (niveau 10). Un **!** jaune montre qui a quelque chose à raconter.
+- **Le journal de Mélodie** (17/12) : 10 pages, à des endroits précis. La quête dit où chercher, et il faut les lire pour finir le chapitre. Elles luisent : il suffit de marcher dessus.
 - **Pour bien démarrer** : la semaine du Maire, « Se présenter au Maire », « Le premier étal », « Le premier champ », « Chez soi », « Les premières cultures », « Des monstres à la caverne » (niveau 5).
 - **Histoires des habitants** : « La canne de Rouky », « Le centre de Golgolas », « La forge d’Igor » (niveau 7), « La magie de Merlin » (niveau 8).
 - **Quêtes secondaires à accepter** (17/12) : un **!** jaune au-dessus d'un habitant : il a quelque chose à te demander. La quête n'entre dans ton livre que si tu l'acceptes ; si tu refuses, il en reparle le lendemain. **5 au plus** en même temps, et on peut en rendre une sans pénalité.

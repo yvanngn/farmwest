@@ -9,7 +9,7 @@ import { useEnergy } from './player.js';
 import { hasTool } from './skills.js';
 import { gainPxp, XP } from './level.js';
 import { rollRelic } from './museum.js';
-import { rollPage } from './pages.js';
+import { rollCoupure } from './gazette.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const MOUND_ZONES = ['farm', 'foret', 'carriere', 'dedale'];   // 25/11 (l'utilisateur) : la ferme, la forêt, la carrière et la caverne profonde (dédale) ; plus ailleurs
@@ -83,7 +83,7 @@ export function digMound(g, x, y) {
   if (os) { scatter(g, 'bone', 1, x, y); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mounds.chienSeraitRavi); g.bus.emit('pop', { t: '🦴', x, y }); delete S.quests.rouky.osTas; return 'bone'; }
   g.bus.emit('swing', 'shovel'); g.bus.emit('sfx', 'plant');
   const relic = rollRelic(g); if (relic) { g.bus.emit('pop', { t: '🏛️', x, y }); return relic; }   // niveau 8 : musée
-  const pg = rollPage(g); if (pg >= 0) { g.bus.emit('pop', { t: '📄', x, y }); return 'page'; }   // 29/11 : le livre de la cabane
+  const pg = rollCoupure(g); if (pg >= 0) { g.bus.emit('pop', { t: '📰', x, y }); return 'page'; }   // 29/11 : le livre de la cabane
   const id = pickLoot(g.rnd());
   if (id === 'rien') { g.bus.emit('pop', { t: '…', x, y }); g.bus.emit('toast', MSG.mounds.rienDansTas); return 'rien'; }
   const [a, b] = MOUND_QTY[id], n = a + (g.rnd() * (b - a + 1) | 0);

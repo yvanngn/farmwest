@@ -4,6 +4,7 @@ import { QUESTS, questVisible, questProgress } from './quests.js';
 import { vetoUnlocked } from './veto.js';
 import { fill } from '../data/messages.js';
 import { aDire, finEnCours } from './fil.js';
+import { aLivrer } from './primes.js';
 
 const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 const finie = (S, id) => questProgress(S, id).cur >= QUESTS[id].steps.length;
@@ -27,7 +28,7 @@ export function offerOf(S, npc) {
   return ids[0];
 }
 // Le « ! » au-dessus de la tête.
-export const wantsTalk = (S, npc) => !finEnCours(S) && (!!aDire(S, npc) || !!offerOf(S, npc) || (npc === 'myst' && vetoUnlocked(S) && !(S.veto && S.veto.asked)));
+export const wantsTalk = (S, npc) => !finEnCours(S) && (!!aDire(S, npc) || !!offerOf(S, npc) || (npc === 'jojo' && !!aLivrer(S)) || (npc === 'myst' && vetoUnlocked(S) && !(S.veto && S.veto.asked)));
 export function offerTalk(g, npc, say) {
   const S = g.S, id = offerOf(S, npc); if (!id) return false;
   const non = () => { (S.qnon ||= {})[npc] = dayNum(S); };

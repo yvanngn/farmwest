@@ -48,3 +48,18 @@ export const FIL = {
   fin_myst: ['… Les fermes du Nord ne sont plus hantées, alors.', 'Enfin, si. Mais par une amie.'],
   finToast: '📖 Fin de la première partie. La vallée continue de vivre : à toi de jouer !'
 };
+
+// 17/12 : le journal de Mélodie, dix pages à des endroits précis ; la quête dit où chercher et il faut les lire pour avancer. 🆕
+export const JOURNAL = [
+  { id: 'j1', ch: 'cabane', scene: 'house', x: 10, y: 6, ou: 'Fouiller la cabane retapée : une page dépasse du plancher', t: 'Père dit que je me marierai au printemps. Il a déjà choisi la robe. À moi, il n’a rien demandé.' },
+  { id: 'j2', ch: 'fil2', scene: 'cimetiere', x: 26, y: 9, ou: 'Ramasser la page au fond du cimetière', t: 'Au bord de la rivière, personne ne me demande qui je suis. L’eau s’en moque bien.' },
+  { id: 'j3', ch: 'fil2', scene: 'carriere_haut', x: 37, y: 49, ou: 'Chercher une autre page à l’entrée de la carrière, au nord de la ferme', t: 'Aujourd’hui, ma première paillette ! Minuscule. Je l’ai regardée jusqu’au soir. Elle est à moi. Rien qu’à moi.' },
+  { id: 'j4', ch: 'fil3', scene: 'ranch', x: 15, y: 9, ou: 'Chercher une page au ranch du Maire', t: 'Le fermier d’à côté m’a souri. Je n’avais pas prévu ça. Vraiment pas.' },
+  { id: 'j5', ch: 'fil3', scene: 'montagne', x: 51, y: 20, ou: 'Chercher une page à la montagne, au bout du chemin, vers la rivière', t: 'Il fait froid, là-haut, mais je chante pour me réchauffer. Les mains en sang, et le cœur léger.' },
+  { id: 'j6', ch: 'fil4', scene: 'route_est', x: 30, y: 3, ou: 'Chercher une page sur la route de l’est, après la place', t: 'Si je lui dis tout, je perds l’or. Si je me tais, c’est lui que je perds. Alors je ne dors plus.' },
+  { id: 'j7', ch: 'fil5', scene: 'town', x: 66, y: 25, ou: 'Chercher une page au centre-ville, sur la grande avenue', t: 'Ils parlaient de Mel, au saloon, juste devant moi. « Un drôle de gars ! » J’ai bu ma limonade. J’ai failli rire.' },
+  { id: 'j8', ch: 'fil5', scene: 'quartier', x: 10, y: 27, ou: 'Chercher une page dans la zone résidentielle', t: 'J’ai fait fabriquer une malle, avec une bonne serrure. J’y range l’autre moi quand le soleil se lève.' },
+  { id: 'j9', ch: 'fil6', scene: 'plage', x: 14, y: 6, ou: 'Chercher une page près de la cabane du pêcheur', t: 'Il m’a vue au bord de l’eau, les cheveux défaits, la batée à la main. Il n’a rien dit. C’est son silence qui me fait peur.' },
+  { id: 'j10', ch: 'fil7', scene: 'cave_melodie', x: 9, y: 5, ou: 'Lire la dernière page, dans la cave', t: 'Si quelqu’un lit ces lignes un jour : ne sois pas triste. J’ai été libre, un moment. Et c’était beau.' }
+];
+export const JOURNAL_TXT = { titre: '📖 Page de journal', trouve: '📖 Une page de journal ({n} / {max}).', onglet: '📖 Le journal de Mélodie', anonyme: '📖 Un vieux journal' };

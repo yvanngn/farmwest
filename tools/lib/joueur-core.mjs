@@ -56,6 +56,8 @@ import { lacks } from '../../src/systems/skills.js';
 import { NEED } from '../../src/data/tools.js';
 import { SCENES } from '../../src/world/scenes.js';
 import { jojoTalk, updateWild, caveDoor, enterWild, enterMines } from '../../src/systems/wild.js';
+import { JOURNAL } from '../../src/data/fil.js';
+import { pageLue, journalTick } from '../../src/systems/fil.js';
 import { newRoom, bossDe } from '../../src/systems/cave.js';
 import { merlinTalk, porteMines, aMagie } from '../../src/systems/magie.js';
 import { MERLIN, COMPOS } from '../../src/data/magie.js';
@@ -182,6 +184,7 @@ function combatBoss(salle, boss) {
   if (how === 'lose') g.lostDay = day(); collect(); go('farm'); return how === 'win' ? undefined : boss + ' : ' + (how || 'trop long');
 }
 const gq = () => (g.S.quests && g.S.quests.ghost) || {}, chap = id => questVisible(g.S, id) && questProgress(g.S, id).cur < QUESTS[id].steps.length;
+const pageADire = p => !pageLue(g.S, p.id) && (p.ch === 'cabane' ? isRepaired(g.S, 'house') : chap(p.ch) && (p.ch !== 'fil7' || gq().cave));
 const STRATS = [
   // 17/12 : le fil rouge (data/fil.js), chapitre par chapitre
   { n: 'fil : pleurs', serves: ['cabane.nuit'], want: () => !!gq().ratee, run: () => { go('farm'); safe('pleurs', () => ghostTick(g)); pass(); } },
@@ -193,6 +196,7 @@ const STRATS = [
   { n: 'fil : abri', serves: ['fil6.abri', 'fil6.malle'], want: () => gq().abriPaye && !gq().abriCasse && (g.S.tools || {}).pick && !tired(), run: () => { go('plage'); for (let i = 0; i < 500 && !tired() && !gq().abriCasse; i++) { safe('abri', () => fantomeAct(g, ABRI.x, ABRI.y)); if (i % 5 === 0) pass(400); } go('farm'); } },
   { n: 'fil : cave', serves: ['fil7.cave', 'fil7.reste'], want: () => chap('fil7') && !gq().reste, run: () => { go('house'); safe('trappe', () => fantomeAct(g, TRAPPES.house.x, TRAPPES.house.y, enterScene)); g.S.scene = CAVE; safe('cave', () => fantomeAct(g, CAVE_COFFRE.x, CAVE_COFFRE.y)); pass(); go('farm'); } },
   { n: 'fil : mausolée', serves: ['fil7.mausolee'], want: () => gq().veutRester && !gq().mausolee && inv('wood') >= 200 && inv('stone') >= 300, run: () => { go('quartier'); safe('mausolée', () => fantomeAct(g, MAUSOLEE.x, MAUSOLEE.y)); pass(); go('farm'); } },
+  { n: 'fil : pages du journal', serves: JOURNAL.map(p => p.ch + '.' + p.id), want: () => JOURNAL.some(p => pageADire(p)), run: () => { for (const p of JOURNAL) if (pageADire(p)) { go(p.scene); g.S.x = p.x + .5; g.S.y = p.y + .6; safe('page ' + p.id, () => journalTick(g)); pass(); } go('farm'); } },
   // 04/12 (l'utilisateur) : quêtes, puis bois et pierres tant qu'il y a de l'énergie ; ensuite (sans énergie) cueillir, cuisiner, manger
   { n: 'courrier', serves: ['champ.courrier', 'golgolas.lettre', 'forge.lettre', 'monstres.lettre'],
     want: () => g.mailDay !== day() || week1Unread(g.S) || hasUnread(g.S), run: () => { g.mailDay = day(); go('farm'); safe('boîte aux lettres', () => openMailbox(g)); safe('lettre du Maire', () => readWeek1(g)); pass(); } },

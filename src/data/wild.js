@@ -37,3 +37,7 @@ const ZROCK_COUNT = 34, ZROCK_P3 = 0.06, ZROCK_P2 = 0.25;
 export const ORES = ['ruby', 'emerald'];
 // Entrée : l'entrée de la caverne, tout à l'est de la ferme (fermée au début).
 export const GATE = { x: 29, y: 9 };   // au bout de la forêt (scène « foret »)
+
+// 17/12 : les hors-la-loi (data/horslaloi.js)
+import { HORS_LA_LOI } from './horslaloi.js';
+for (const [id, H] of Object.entries(HORS_LA_LOI)) MOBS['hl_' + id] = { n: H.n, horsLaLoi: id, speed: .9, loot: [], ...H.mob };

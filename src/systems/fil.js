@@ -1,5 +1,5 @@
 // 17/12 : le fil rouge (data/fil.js) : témoins, enquête, trappe, cave, fin. L'état vit dans S.quests.ghost (avec fantome.js). Logique pure.
-import { CHAPITRES, TEMOINS, ENQUETEURS, BESOIN, TRAPPES, CAVE, CAVE_SPAWN, CAVE_COFFRE, FIL } from '../data/fil.js';
+import { CHAPITRES, TEMOINS, ENQUETEURS, BESOIN, TRAPPES, CAVE, CAVE_SPAWN, CAVE_COFFRE, FIL, JOURNAL, JOURNAL_TXT } from '../data/fil.js';
 import { ghostQ } from './ghost.js';
 import { levelOf } from './level.js';
 import { add } from './inventory.js';
@@ -76,12 +76,27 @@ export function sceneFin(g, npcs) {
 }
 // Anciennes parties : ce qui était déjà fait dans l'ancienne quête du fantôme reste fait.
 export function initFil(S) {
-  const q = lu(S); if (!S.quests || !S.quests.ghost || q.fil) return; q.fil = 1;
+  const q = lu(S); if (!S.quests || !S.quests.ghost) return;
+  if (!q.fil2) { q.fil2 = 1; const pg = ids => { for (const p of JOURNAL) if (ids.includes(p.ch)) (q.pages ||= {})[p.id] ||= 1; };   // chapitres déjà passés avant le journal : leurs pages sont lues
+    if (q.sourd || q.parle) pg(['cabane', 'fil2']); if (q.parle) pg(['fil3', 'fil4']); if (q.compris) pg(['fil5']); if (q.malle || q.abriCasse) pg(['fil6']); if (q.rendu) pg(['fil7']); }
+  if (q.fil) return; q.fil = 1;
   const tous = ids => { q.dit ||= {}; for (const id of ids) q.dit[id] = 1; };
   if (q.parle) { tous(Object.keys(TEMOINS)); q.deux = true; }
   if (q.abriPaye || q.abriCasse) { tous(ENQUETEURS); q.compris = q.aveu = true; }
   if (q.abriCasse) { q.malle = true; if ((S.inv && S.inv.squelette) || q.rendu) q.cave = q.reste = true; }
 }
+// ---------- Le journal de Mélodie : des pages à des endroits précis, imposées par la quête ----------
+export const pageLue = (S, id) => !!(lu(S).pages && lu(S).pages[id]);
+export const pagesLues = S => JOURNAL.filter(p => pageLue(S, p.id));
+const ouvert = { f: () => false };   // branché par quests.js : ce chapitre est-il ouvert ?
+export const brancheChapitres = f => { ouvert.f = f; };
+export const pagesIci = S => JOURNAL.filter(p => p.scene === S.scene && !pageLue(S, p.id) && ouvert.f(S, p.ch));
+export function journalTick(g) {
+  const S = g.S, p = pagesIci(S).find(o => Math.hypot(o.x + .5 - S.x, o.y + .6 - S.y) < 1.2); if (!p) return null;
+  const q = ghostQ(S); (q.pages ||= {})[p.id] = 1; g.bus.emit('sfx', 'levelup');
+  g.bus.emit('say', { name: JOURNAL_TXT.titre, color: '#e8d8b0', lines: ['« ' + p.t + ' »'], onEnd: () => g.bus.emit('toast', fill(JOURNAL_TXT.trouve, { n: pagesLues(S).length, max: JOURNAL.length })) }); return p.id;
+}
+const pagesDe = ch => JOURNAL.filter(p => p.ch === ch).map(p => ({ id: p.id, t: p.ou, done: S => pageLue(S, p.id) }));
 // ---------- Les chapitres (quests.js) ----------
 export const CH_STEPS = {
   fil2: [
@@ -112,5 +127,7 @@ export const CH_STEPS = {
     { id: 'mausolee', t: 'Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)', done: S => !!lu(S).mausolee }
   ]
 };
+for (const ch in CH_STEPS) CH_STEPS[ch] = ch === 'fil7' ? [CH_STEPS[ch][0], ...pagesDe(ch), ...CH_STEPS[ch].slice(1)] : [...CH_STEPS[ch], ...pagesDe(ch)];
+export const PAGE_CABANE = pagesDe('cabane');
 export const nuitEntendue = S => !!lu(S).n3 || !!lu(S).vu;
 export { NIV, lvl as niveauFil };

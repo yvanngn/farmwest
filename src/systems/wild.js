@@ -9,7 +9,10 @@ import { add, scatter } from './inventory.js';
 import { damage, useEnergy } from './player.js';
 import { gainXp, toolTier, hasTool } from './skills.js';
 import { MOBS, ZROCKS, ORES, GATE } from '../data/wild.js';
-import { newRoom, applyCave, caveMobs, bigAt, chestAt, caveTree, CHEST, BIG_HP, TYPE_NAMES, CW, CH } from './cave.js';
+import { CHEMIN, CAVERNE_TXT } from '../data/caverne.js';
+import { PRIMES_TXT } from '../data/horslaloi.js';
+import { recherche } from './primes.js';
+import { salle, bossParti, newRoom, applyCave, caveMobs, bigAt, chestAt, caveTree, CHEST, BIG_HP, TYPE_NAMES, CW, CH } from './cave.js';
 import { gainPxp, XP } from './level.js';
 import { energyCost as eCost, WOOD_GAIN, hitReady as hr } from '../data/tools.js';
 import { lacks } from './skills.js';
@@ -88,13 +91,31 @@ export function hitZRock(g, x, y) {
 // Entrer dans une salle : ses monstres apparaissent (comme dans Zelda, ils reviennent si on repasse).
 // 27/11 (lot 10) : changer de salle (ouest : celle d'avant ou la forêt ; est : une nouvelle, plus profonde).
 export function caveDoor(g, dir) {
-  const S = g.S, n = (S.wild && S.wild.n) || 0;
-  if (dir === 'prev' && n === 0) return S.wild && S.wild.mine ? 'montagne' : 'foret';
-  if (dir === 'next' && S.wild && S.wild.mine && n >= MINE_ROOMS - 1) { g.bus.emit('toast', MAGIE_TEXTES.finMines); return 'fin'; }   // 14/12 : l'antre du dragon est le dernier
-  newRoom(g, dir === 'next' ? n + 1 : n - 1, dir === 'next' ? 'W' : 'E');
-  g.enemies.length = 0; g.caveSeed = null;
-  g.bus.emit('sfx', 'door'); g.bus.emit('toast', S.wild.mine ? fill(MAGIE_TEXTES.mines, { n: S.wild.n + 1, total: MINE_ROOMS }) : fill(MSG.wild.profondeur, { type: TYPE_NAMES[S.wild.type], wild: S.wild.n + 1 })); g.bus.emit('scene', 'wild');
-  return 'room';
+  const S = g.S, w = S.wild || {}, n = w.n || 0, cote = w.cote || 0;
+  if (cote) { if (dir === 'next') newRoom(g, n, 'W', false, cote + 1); else if (cote > 1) newRoom(g, n, 'E', false, cote - 1); else newRoom(g, n, 'N', false); }
+  else if (dir === 'cote') { if (!salle(S)) return 'fin'; newRoom(g, n, 'W', false, 1); }
+  else {
+    if (dir === 'prev' && n === 0) return w.mine ? 'montagne' : 'foret';
+    if (dir === 'next' && w.mine && n >= MINE_ROOMS - 1) { g.bus.emit('toast', MAGIE_TEXTES.finMines); return 'fin'; }   // 14/12 : l'antre du dragon est le dernier
+    if (dir === 'next' && !w.mine && n >= CHEMIN.length - 1) { g.bus.emit('toast', CAVERNE_TXT.fond); return 'fin'; }
+    newRoom(g, dir === 'next' ? n + 1 : n - 1, dir === 'next' ? 'W' : 'E');
+  }
+  arrive(g); return 'room';
+}
+// 17/12 : en arrivant : le nom de la salle ; une salle connue du chemin, atteinte pour la première fois, ouvre un arrêt du monte-charge.
+function arrive(g) {
+  const S = g.S, C = salle(S); g.enemies.length = 0; g.caveSeed = null;
+  g.bus.emit('sfx', 'door'); g.bus.emit('toast', nomSalle(S)); g.bus.emit('scene', 'wild');
+  if (C && C.lieu && !(S.caveVu || []).includes(C.id)) { (S.caveVu ||= []).push(C.id); g.bus.emit('toast', CAVERNE_TXT.raccourci); }
+  if (C && C.repaire && !recherche(S, C.repaire) && !(S.primes && S.primes[C.repaire])) g.bus.emit('toast', PRIMES_TXT.absent);
+  if (C && C.boss && bossParti(S, C.boss)) g.bus.emit('toast', CAVERNE_TXT.repos);
+}
+export const nomSalle = S => S.wild.mine ? fill(MAGIE_TEXTES.mines, { n: S.wild.n + 1, total: MINE_ROOMS }) : S.wild.cote ? fill(CAVERNE_TXT.cote, { n: TYPE_NAMES[S.wild.type] }) : fill(CAVERNE_TXT.entre, { n: CHEMIN[S.wild.n].n, i: S.wild.n + 1, total: CHEMIN.length });
+// Le monte-charge, proposé en entrant dès qu'on connaît une salle.
+export function ascenseur(g) {
+  const S = g.S, L = CHEMIN.map((c, i) => ({ ...c, i })).filter(c => (S.caveVu || []).includes(c.id)); if (!L.length) return false;
+  g.bus.emit('say', { name: CAVERNE_TXT.titre, color: '#c8a060', lines: CAVERNE_TXT.ascenseur, choices: [CAVERNE_TXT.entree, ...L.map(c => c.n)], onChoose: k => { const c = L[k - 1]; if (!c) return; newRoom(g, c.i, 'W', false); arrive(g); } });
+  return true;
 }
 
 // Boucle de la zone : monstres de la salle (apparus à l'entrée), ils viennent vers le joueur ; au contact, combat.

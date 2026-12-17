@@ -1,3 +1,4 @@
+import './systems/quests.js';   // en premier : quests.js et fil.js s'importent l'un l'autre (17/12)
 import { ecoleTick } from './systems/ecole.js';   // 06/12 (niveau 9)
 import { placeSmooth, finSmooth } from './systems/npcwalk.js';
 import { letterTick } from './systems/golgolas.js';
@@ -49,7 +50,8 @@ import { createHotbar } from './ui/hotbar.js';
 import { createNight } from './ui/night.js';
 import { questXpTick, seedQuestXp, registerRecipeLevels } from './systems/level.js';
 import { QUESTS } from './systems/quests.js';
-import { initFil } from './systems/fil.js';
+import { initFil, journalTick } from './systems/fil.js';
+import { bateeTick, vireTick } from './systems/riviere.js';
 import { initOffres } from './systems/offres.js';
 import { HAND_RECIPES as HR_LVL } from './data/recipes.js';
 import { POT_RECIPES as PR_LVL } from './data/patterns.js';
@@ -567,6 +569,7 @@ function frame(now) {
     const wf = g.player.walkFrame; if (wf !== lastFrame && (wf === 1 || wf === 3)) audio.play('step'); lastFrame = wf;
     if (!timePaused(g.S) && !(typeof document !== 'undefined' && document.getElementById('atelierEditeur'))) tickTime(g, dt * 1000);   // 03/12 (l'utilisateur) : temps en pause pendant l'édition des textes   // 22/11 : le temps est en pause pendant la fête d'accueil
     wander(g, dt);
+    if (!inIntro && !g.battle && !g.cutscene && !dialog.isOpen) vireTick(g, dt);   // 17/12 : virevoltants
     updateWild(g, dt); // les monstres ne vivent que dans les Caverne sombre
     updateDedale(g, dt);   // lot 30b : dédale profond (arbres, marmottes)
     updateGF(g, dt);   // 27/11 (lot 9) : grande forêt
@@ -609,7 +612,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); ecoleTick(g); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); if (!dialog.isOpen && !g.battle) { journalTick(g); bateeTick(g); } ecoleTick(g); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

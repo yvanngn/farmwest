@@ -1,3 +1,8 @@
+import '../systems/quests.js';   // en premier : quests.js et fil.js s'importent l'un l'autre
+import { JOURNAL, JOURNAL_TXT } from '../data/fil.js';
+import { pagesLues } from '../systems/fil.js';
+import { gazetteOn, coupures } from '../systems/gazette.js';
+import { GAZETTE, GAZETTE_X, GAZETTE_SORTES, GAZETTE_LINES, COUPURES } from '../data/gazette.js';
 import { equipDef } from '../systems/equip.js';
 import { heroAtk } from '../systems/battle.js';
 import { playerRows } from '../systems/players.js';
@@ -26,8 +31,6 @@ import { FIL } from '../data/fil.js';
 import { QUESTS, questProgress, filEtat } from '../systems/quests.js';
 import { inBook, sideCount, canGiveBack, giveBack } from '../systems/offres.js';
 import { OFFRE_TXT, LIVRE_MAX } from '../data/offres.js';
-import { pagesOn, pagesFound } from '../systems/pages.js';
-import { PAGES_TOTAL, PAGES_LINES, PAGES_TEXTES } from '../data/pages.js';
 import { journal, setJournalTab, storySoFar } from '../systems/journal.js';
 import { xpBar } from '../systems/level.js';
 import { SLOTS, equipped, equippable, equip, unequip } from '../systems/equip.js';
@@ -70,7 +73,7 @@ const TABS = { sac: 'Sac', journal: '📓 Journal', equip: '🎽 Équipement', p
 export function tabShown(S, k) {
   if (k === 'poissons') return !!(S.tools && S.tools.rod) || Object.keys(S.fishLog || {}).length > 0;
   if (k === 'equip') return Object.values(S.equip || {}).some(Boolean) || Object.keys(S.inv || {}).some(id => ITEMS[id] && ITEMS[id].equip && S.inv[id] > 0);
-  if (k === 'pages') return pagesOn(S);
+  if (k === 'pages') return gazetteOn(S) || pagesLues(S).length > 0;
   if (k === 'musee') return levelOf(S.pxp || 0) >= 8 || !!(S.museum && (S.museum.found.length || S.museum.given.length));   // 05/12 : le musée ouvre au niveau 8   // 29/11 : le livre de la cabane
   if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
   if (k === 'aide' || k === 'carte' || k === 'reglages' || k === 'textes' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social') return true;
@@ -93,7 +96,7 @@ export function grimoire(S) {
 }
 export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
-const TITLES = { musee: '🏛️ Musée', succes: '🏆 Succès', collection: '🗃️ Collection', pages: '📄 Pages égarées', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
+const TITLES = { musee: '🏛️ Musée', succes: '🏆 Succès', collection: '🗃️ Collection', pages: '📰 Journal et gazette', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const it = id => ITEMS[id] || { n: id, i: '❔', p: 0 };
 
@@ -263,9 +266,10 @@ export function createMenu(g, opts) {
       const L = journal(S).log;
       return `<p class="info">📓 Les ${L.length} dernières activités (200 au plus).</p><ul class="journal">` + L.slice().reverse().map(e => `<li><small>${esc(e.w)}</small> ${esc(e.t)}</li>`).join('') + '</ul>' + (L.length ? '' : '<p class="info">Rien encore… La page est blanche.</p>');
     },
-    pages(S) {   // 29/11 : les pages du vieux livre déjà retrouvées, dans l'ordre
-      const f = pagesFound(S);
-      return `<p class="info">📖 ${f.length} / ${PAGES_TOTAL} pages retrouvées. Creuse les petits tas de terre à la pelle (2 % de chances).</p>` + f.map(i => card(`<div class="t">📄 <b>Page ${i + 1}</b></div><div>${esc(PAGES_TEXTES[i] || '')}</div>`)).join('') + (f.length ? '' : `<p class="info">${esc(PAGES_LINES.vide)}</p>`);
+    pages(S) {   // 17/12 : le journal de Mélodie et la gazette
+      const J = pagesLues(S), f = coupures(S).slice().sort((a, b) => a - b), connu = !!(S.quests && S.quests.ghost && S.quests.ghost.compris);
+      const jour = J.length ? `<h3>${connu ? JOURNAL_TXT.onglet : JOURNAL_TXT.anonyme} <small>${J.length} / ${JOURNAL.length}</small></h3>` + J.map(p => card(`<div>« ${esc(p.t)} »</div>`)).join('') : '';
+      return jour + `<h3>📰 La Gazette de Farmwest <small>${f.length} / ${COUPURES}</small></h3>` + (f.map(i => { const X = GAZETTE_X[i] || { k: 'annonce' }; return card(`<div class="t"><b>${GAZETTE_SORTES[X.k]}</b>${X.k === 'carte' && (S.gazette.tresors || []).includes(i) ? ' ✔' : ''}</div><div>${esc(GAZETTE[i])}</div>`); }).join('') || `<p class="info">${esc(GAZETTE_LINES.vide)}</p>`);
     },
     histoire(S) {
       const H = storySoFar(S);
