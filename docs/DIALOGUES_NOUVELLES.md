@@ -248,7 +248,7 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 525. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck)
 526. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo)
 527. *(principale « Chapitre 4 — Le Ghostbuster » : titre)* Chapitre 4 — Le Ghostbuster
-528. *(« Chapitre 4 — Le Ghostbuster » : étape)* Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes (les filons de la carrière et de la caverne)
+528. *(« Chapitre 4 — Le Ghostbuster » : étape)* Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude (les filons de la carrière et de la caverne)
 529. *(« Chapitre 4 — Le Ghostbuster » : étape)* Retourner au cimetière et parler au fantôme
 530. *(principale « Chapitre 5 — L’enquête » : titre)* Chapitre 5 — L’enquête
 531. *(« Chapitre 5 — L’enquête » : étape)* Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie)

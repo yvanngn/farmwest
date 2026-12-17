@@ -17,7 +17,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Des monstres à la caverne** : Lire la lettre du shérif (boîte aux lettres de la ferme) · Aller voir Jojo, devant son bureau au sud-ouest du centre-ville · Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
 - [ ] **Chapitre 2 — La dame du cimetière** : Suivre les pleurs, la nuit, jusqu’au vieux cimetière (au nord de la ferme, par le sentier) · Essayer de parler au fantôme
 - [ ] **Chapitre 3 — Ce que le village raconte** : Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck) · Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo)
-- [ ] **Chapitre 4 — Le Ghostbuster** : Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes (les filons de la carrière et de la caverne) · Retourner au cimetière et parler au fantôme
+- [ ] **Chapitre 4 — Le Ghostbuster** : Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude (les filons de la carrière et de la caverne) · Retourner au cimetière et parler au fantôme
 - [ ] **Chapitre 5 — L’enquête** : Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie) · Comprendre ce qui relie les deux disparus
 - [ ] **Chapitre 6 — Le secret de Rouky** : Faire parler Rouky, à la cabane du pêcheur · Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) · Ouvrir la malle de Mel
 - [ ] **Chapitre 7 — La cave** : Ouvrir la trappe de ta maison et descendre à la cave · Retrouver Mélodie · La ramener au cimetière · Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)

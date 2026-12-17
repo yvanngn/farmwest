@@ -93,7 +93,7 @@ export const CH_STEPS = {
     { id: 'homme', t: 'Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo)', done: S => nbTemoins(S, 'h') >= BESOIN.h }
   ],
   fil4: [
-    { id: 'gb', t: 'Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes (les filons de la carrière et de la caverne)', done: S => !!lu(S).parle || !!(S.inv && S.inv.ghostbuster) },
+    { id: 'gb', t: 'Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude (les filons de la carrière et de la caverne)', done: S => !!lu(S).parle || !!(S.inv && S.inv.ghostbuster) },
     { id: 'parle', t: 'Retourner au cimetière et parler au fantôme', done: S => !!lu(S).parle }
   ],
   fil5: [

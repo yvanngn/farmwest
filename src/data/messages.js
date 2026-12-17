@@ -451,7 +451,7 @@ export const MSG = {
   fantome: {
     n3: ['Encore ces pleurs… On dirait une femme.', 'Ça vient du nord, du vieux cimetière. Et pourtant, j’ai l’impression de les entendre juste sous mes pieds.'],
     nom: '👻 Le fantôme', nomVrai: '👻 Mélodie',
-    igorDemande: ['Un fantôme, tu dis ? J’ai de quoi te bricoler un appareil pour lui parler : un Ghostbuster !', 'Apporte-moi 5 minerais de fer, 30 pierres, 3 rubis et 2 émeraudes.'],
+    igorDemande: ['Un fantôme, tu dis ? J’ai de quoi te bricoler un appareil pour lui parler : un Ghostbuster !', 'Apporte-moi 5 minerais de fer, 30 pierres, 1 rubis et 1 émeraude.'],
     igorFait: ['Et voilà ton Ghostbuster ! Approche-toi du fantôme avec ça dans le sac, et parle-lui.'],
     roukyDeja: ['Il est là, mon abri. Bon courage avec ta pioche !'],
     choixPayer: 'Payer {prix} $ pour démolir l’abri',

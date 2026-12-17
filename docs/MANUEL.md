@@ -248,7 +248,7 @@ Chaque année, une fête à la fin de chaque saison (le Maire explique la règle
 - **Halloween** : un seul essai par monstre.
 
 ## 41. Le sentier du nord et le cimetière
-Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimetière** (à droite, voir le panneau). La nuit, une femme transparente y erre et pleure : c'est le fil rouge de l'histoire (voir « Quêtes »). Pour lui parler, il faut un **Ghostbuster** : Igor le fabrique dès le niveau 6 (5 minerais de fer, 30 pierres, 3 rubis, 2 émeraudes), une fois le village interrogé. Le reste est à découvrir.
+Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimetière** (à droite, voir le panneau). La nuit, une femme transparente y erre et pleure : c'est le fil rouge de l'histoire (voir « Quêtes »). Pour lui parler, il faut un **Ghostbuster** : Igor le fabrique dès le niveau 6 (5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude), une fois le village interrogé. Le reste est à découvrir.
 
 ## 42. L'année 2
 Au début de la deuxième année, un nouveau venu arrive à Farmwest…

@@ -31,7 +31,7 @@ test('17/12 : Mélodie — les 7 chapitres se suivent, un seul ouvert à la fois
   assert.deepEqual(ouverts(), []); assert.equal(filEtat(S).attend, 2); S.pxp = LEVELS[2]; assert.deepEqual(ouverts(), ['fil2']);
   S.scene = 'cimetiere'; S.x = 20.5; S.y = 9.5; assert.equal(F.fantomeTick(g), 'vu'); assert.equal(F.parlerFantome(g), 'sourd'); assert.equal(aDire(S, 'jade'), null, 'pas avant le niveau 4');
   S.pxp = LEVELS[4]; assert.deepEqual(ouverts(), ['fil3']); for (const id of ['jade', 'hailey', 'ed', 'harry']) { assert.equal(aDire(S, id), 'temoin', id); talk(g, id); } assert.equal(aDire(S, 'jojo'), null, 'deux de chaque suffisent');
-  S.inv = { iron_ore: 5, stone: 30, ruby: 3, emerald: 2 }; assert.equal(F.igorGhostbuster(g, { name: 'Igor' }), false, 'pas avant le niveau 6'); S.pxp = LEVELS[6]; assert.deepEqual(ouverts(), ['fil4']);
+  S.inv = { iron_ore: 5, stone: 30, ruby: 1, emerald: 1 }; assert.equal(F.igorGhostbuster(g, { name: 'Igor' }), false, 'pas avant le niveau 6'); S.pxp = LEVELS[6]; assert.deepEqual(ouverts(), ['fil4']);
   assert.ok(F.igorGhostbuster(g, { name: 'Igor' })); assert.equal(F.parlerFantome(g), 'histoire');
   S.pxp = LEVELS[7]; assert.deepEqual(ouverts(), ['fil5']); for (const id of ['luna', 'mary', 'cuistot', 'suzie']) { assert.equal(aDire(S, id), 'indice', id); talk(g, id); } assert.ok(ghostQ(S).compris);
   assert.equal(aDire(S, 'rouky'), null, 'Rouky ne dit rien avant le niveau 9'); S.pxp = LEVELS[9]; assert.deepEqual(ouverts(), ['fil6']); talk(g, 'rouky'); assert.ok(ghostQ(S).abriPaye); assert.equal(S.money, 1000);
