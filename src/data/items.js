@@ -52,7 +52,10 @@ export const ITEMS = {
   chapeau_paille: { n: 'Chapeau de paille', p: 30, i: '👒', cloth: true },
   foulard: { n: 'Foulard', p: 60, i: '🧣', cloth: true },
   gilet_laine: { n: 'Gilet de laine', p: 700, i: '🦺', cloth: true },
-  sac_toile: { n: 'Sac en toile (+2 places)', p: 0, i: '👜' },
+  // 17/12 : pièces de chariot, rares (data/chariots.js) 💡 prix
+  chariot_fer: { n: 'Cerclage de roue', p: 150, i: '⚙️' },
+  chariot_toile: { n: 'Toile de bâche', p: 150, i: '📜' },
+  chariot_clous: { n: 'Clous de chariot', p: 150, i: '📌' },
   ragout: { n: 'Ragoût', p: 160, i: '🍲', eat: { e: 78, h: 13 } },
   soupe_poisson: { n: 'Soupe de poisson', p: 90, i: '🥣', eat: { e: 58 } },
   confiture_mures: { n: 'Confiture de mûres', p: 30, i: '🍯', eat: { e: 58 } },   // 16/11 : confitures (avant : soupes)

@@ -94,7 +94,6 @@ export const MSG = {
     brrFaitGlacial: '🥶 Brr… il fait glacial ! Sans manteau d’hiver, ta vie baisse doucement.',
   },
   cooking: {
-    sacToile: '👜 Sac en toile cousu : ton sac a maintenant {n} places !',
     fabrique: 'Fabriqué : {objet}',
     objetFeu: 'un feu de camp 🔥 (prends-le en main et pose-le)',
     objetCoffre: 'un coffre 📦',
@@ -232,7 +231,6 @@ export const MSG = {
   },
   mail: {
     energieMax: '💪 Énergie maximale : {maxE} !',
-    patronSac: '🧵 Nouveau patron : sac en toile (+2 places) — onglet 📜 Recettes',
     courrierAttendDans: '📬 Du courrier t’attend dans la boîte aux lettres de la ferme !',
     nouvelleQuetePrincipale: '📜 Nouvelle quête principale : Le premier champ',
     nouvelleQuetePrincipale2: '📜 Nouvelle quête principale : La forge d’Igor',
@@ -313,7 +311,7 @@ export const MSG = {
   repair: {
     manqueBoisDes: 'Il te manque du bois ou des pierres : va en chercher !',
     maisonPasseNiveau: '🏠 Ta maison passe au niveau {lvl} : choisis la forme de la nouvelle pièce !',
-    nouvellesQuetesAgrandir: '📜 Nouvelles quêtes : agrandir la cabane, fabriquer un lit et un coffre.',
+    nouvellesQuetesAgrandir: '🪚 Harry a des idées pour ta cabane : passe le voir !',
     cabaneEstPlus: '🏠 Ta cabane est plus grande : il y a de la place pour s’installer !',
     tonLitEst: '🛏️ Ton lit est installé : tu peux enfin dormir dans ta cabane !',
     trouve: 'Tu as trouvé {valeur} ! {valeur2}',
@@ -510,6 +508,16 @@ export const MSG = {
     fautMarteau: '🔨 Il faut le marteau.',
     mausoleeFantomeBois: '🏛️ Le mausolée du fantôme : {wood} bois et {stone} pierres.',
     mausoleeEstBati: '🏛️ Le mausolée est bâti ! Le fantôme est maintenant un habitant de Farmwest.',
+  },
+  // 17/12 : chariots cassés (🆕 écrits par Claude, à valider)
+  chariots: {
+    fautMarteau: '🔨 Un vieux chariot abandonné… Avec un marteau, je pourrais le démonter.',
+    roues: '🛞 Les roues sont démontées : un cerclage en fer !',
+    bache: '⛺ La bâche est décrochée : une belle toile !',
+    caisse: '🔩 La caisse est en pièces : des clous et du bois !',
+    sacAgrandi: '🎒 Ton sac a maintenant {n} places !',
+    sacTitre: 'Agrandir le sac (+{n} places)',
+    sacBouton: '🎒 Agrandir',
   },
   // 04/12 : Red Rhum (année 2) (🆕 écrits par Claude, à valider)
   redrhum: {

@@ -5,6 +5,8 @@ import { gratter } from '../systems/grattage.js';   // 04/12 : ticket à gratter
 // « Tri auto » range par type. Toucher une case : son nom et ses actions (prendre en main, utiliser, déployer).
 import { ITEMS } from '../data/items.js';
 import { slots, usedSlots, stackSize, orderedCells, moveItem, autoSort, catOf, SORT_CATS } from '../systems/inventory.js';
+import { sacCost, sacConnu, canGrowSac, growSac } from '../systems/chariots.js';
+import { SAC_STEP } from '../data/chariots.js';
 import { consume } from '../systems/player.js';
 import { deployTent } from '../systems/camp.js';
 import { iconHTML } from './icons.js';
@@ -22,6 +24,7 @@ export function createInventoryGrid(g, audio) {
     <div class="inv-tools" id="invTools" hidden></div>
     <div class="inv-main"><div class="inv-grid" id="invGrid"></div>
       <div class="inv-side"><button id="invSort" title="Ranger par type">🔀<br>Tri auto</button><small id="invInfo"></small></div></div>
+    <div class="inv-sac" id="invSac" hidden></div>
     <div class="inv-detail" id="invDetail"></div></div>`;
   document.body.appendChild(ov);
   const grid = ov.querySelector('#invGrid'), detail = ov.querySelector('#invDetail');
@@ -40,6 +43,8 @@ export function createInventoryGrid(g, audio) {
   function render() {
     ov.querySelectorAll('.inv-tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
     tools.hidden = view !== 'outils'; main.hidden = view === 'outils'; detail.hidden = view === 'outils';
+    const sac = ov.querySelector('#invSac'), cost = sacCost(g.S); sac.hidden = view === 'outils' || !cost || !sacConnu(g.S);   // 17/12 : agrandir avec les pièces de chariot
+    if (!sac.hidden) sac.innerHTML = `<b>${fill(MSG.chariots.sacTitre, { n: SAC_STEP })}</b><span>${cost.map(p => `<i class="${p.have >= p.need ? 'ok' : ''}" title="${ITEMS[p.id].n}">${iconHTML(p.id)} ${p.have}/${p.need}</i>`).join('')}</span><button data-sac="1"${canGrowSac(g.S) ? ' class="primaire"' : ' disabled'}>${MSG.chariots.sacBouton}</button>`;
     if (view === 'outils') return renderTools();
     const S = g.S, cells = orderedCells(S), n = Math.max(slots(S), cells.length);
     grid.innerHTML = Array.from({ length: n }, (_, i) => {
@@ -53,6 +58,7 @@ export function createInventoryGrid(g, audio) {
       <div class="inv-acts"><button data-a="hand">✋ En main</button>${it.eat ? '<button data-a="eat">😋 Manger</button>' : ''}${it.pochette ? '<button data-a="ouvrir" class="primaire">🎁 Ouvrir</button>' : ''}${it.gratter ? '<button data-a="gratter" class="primaire">🪙 Gratter</button>' : ''}${it.tent ? '<button data-a="tent" class="primaire">⛺ Déployer</button>' : ''}${picked === 'chest' || picked === 'campfire' || picked === 'chaudron' ? '<button data-a="place" class="primaire">📍 Poser</button>' : ''}</div>`
       : `<small>${AIDE.bagHint}</small>`;
   }
+  ov.querySelector('#invSac').onclick = e => { if (e.target.closest('[data-sac]') && growSac(g)) render(); };
   detail.onclick = e => {
     const a = e.target.closest('button')?.dataset.a; if (!a || !picked) return;
     audio.play('ui');

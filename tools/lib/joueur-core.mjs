@@ -299,7 +299,7 @@ const STRATS = [
     go('farm'); if (!n) return 'rien à acheter (sac : ' + Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length + ')'; } },
   { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
     g.roomDay = day();   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
-    const keepN = id => RELICS[id] || (id === 'bone' && !(g.S.tools || {}).rod) || /_seed$/.test(id) ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille' || r === 'sac_toile') ? 40 : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
+    const keepN = id => RELICS[id] || (id === 'bone' && !(g.S.tools || {}).rod) || /_seed$/.test(id) ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille') ? 40 : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
     go('town');
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - k; } if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     go('place'); for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && ITEMS[id].p) safe('étal', () => listItem(g, id, g.S.inv[id] - k, 1)); }
@@ -348,7 +348,7 @@ const STRATS = [
   { n: 'tisser', serves: [], want: () => g.weaveDay !== day() && lvlOf(g.S.pxp || 0) >= 3, run: () => {
     g.weaveDay = day(); let n = 0;   // 04/12 : métier de tisseur : patrons au magasin général, vêtements à vendre, sac en toile (+2 places)
     for (const id of ['p_chapeau', 'p_bonnet', 'p_foulard', 'p_gilet']) { const P = PATTERNS[id]; if (P && !(g.S.recipes || []).includes(P.recipe) && (P.lvl || 0) <= lvlOf(g.S.pxp || 0) && g.S.money > P.price + 300) { go('town'); safe('patron', () => buyPattern(g, id)); } }
-    for (const id of ['sac_toile', 'gilet_laine', 'foulard', 'bonnet', 'chapeau_paille']) for (let k = 0; k < 5 && safe('', () => canCraftHandR(g.S, id)); k++) { if (safe('tisser ' + id, () => craftHand(g, id))) n++; pass(); }
+    for (const id of ['gilet_laine', 'foulard', 'bonnet', 'chapeau_paille']) for (let k = 0; k < 5 && safe('', () => canCraftHandR(g.S, id)); k++) { if (safe('tisser ' + id, () => craftHand(g, id))) n++; pass(); }
     const clothes = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].cloth);
     if (clothes.length) { go('place'); for (const id of clothes) safe('étal', () => listItem(g, id, g.S.inv[id], 1.2)); go('farm'); }
     if (!n && !clothes.length) return 'rien à tisser'; } },

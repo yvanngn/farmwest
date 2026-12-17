@@ -16,7 +16,7 @@ export const QUEST_INFO = {
   poulailler: { niv: null, quand: 'Parler à l’habitant du chantier du poulailler, une fois la maison réparée.' },
   maison: { niv: null, quand: 'La maison agrandie (réparation « house2 »).' },
   veto: { niv: null, quand: 'Myst demande de l’aide, ou 5 cœurs avec Myst.' },
-  cabane2: { niv: null, quand: 'Quête secondaire : visible une fois la maison réparée.' },
+  cabane2: { niv: null, quand: 'Proposée par Harry une fois la cabane réparée, après le lit et le coffre.' },
   lit: { niv: null, quand: 'Quête secondaire : visible une fois la maison réparée.' },
   coffre: { niv: null, quand: 'Quête secondaire : visible une fois la maison réparée.' },
   cuisine: { niv: null, quand: 'Retirée de la liste (25/11) : Remy donne toujours le plan du chaudron.' }

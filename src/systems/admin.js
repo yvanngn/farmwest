@@ -1,3 +1,5 @@
+import { placeChariot } from './chariots.js';
+import { CHARIOT_ZONES } from '../data/chariots.js';
 // Mode test (admin) : réservé à Yvan pour tester. Pas dans la sauvegarde : activé sur l'appareil (réglages ⚙ + code).
 // Effets : tous les outils, tous les passages ouverts, déplacement ×3, un appui ferme toute une discussion.
 import { TOOLS } from '../data/items.js';
@@ -35,6 +37,7 @@ export const CHEATS = {
   full: g => { g.S.energy = g.S.maxE; g.S.hp = g.S.maxHp; return '⚡❤️ Énergie et vie au maximum'; },
   level: g => { const S = g.S, n = levelOf(S.pxp || 0); if (n >= Math.min(MAX_LEVEL, LEVEL_CAP)) return 'Niveau maximum déjà atteint'; S.pxp = LEVELS[n + 1]; g.bus.emit('inv'); return `⭐ Niveau ${n + 2}`; },
   wood: g => { g.S.inv.wood = (g.S.inv.wood || 0) + 100; g.S.inv.stone = (g.S.inv.stone || 0) + 100; g.bus.emit('inv'); return '🪵🪨 +100 bois, +100 pierres'; },
+  chariot: g => { const S = g.S, sc = CHARIOT_ZONES.includes(S.scene) ? S.scene : 'route_ville'; return placeChariot(g, sc) ? '🛞 Chariot cassé posé : ' + (sc === S.scene ? 'dans cette zone' : 'route du centre-ville') : 'Pas de place'; },   // 17/12
   hour: g => { g.S.minute = Math.min(1500, g.S.minute + 60); return '⏩ +1 heure'; },
   morning: g => { g.S.minute = 480; return '🌅 8 h'; },
   evening: g => { g.S.minute = 1200; return '🌙 20 h'; }

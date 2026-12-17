@@ -1,3 +1,4 @@
+import { chariotNewDay } from './chariots.js';
 import { manaTick } from './magie.js';
 import { genre } from '../core/genre.js';   // 25/11 : rêves accordés au genre du héros
 import { mairieNewDay } from './mairie.js';
@@ -48,7 +49,7 @@ export function newDay(g, slept) {
   if (slept) { S.energy = S.maxE; S.hp = S.maxHp; bump(g, 'nights'); }   // (statistiques : nuits dormies, lit ou tente)   // 27/11 (lot 1, [21]) : une nuit de sommeil rend toute la vie et toute l'énergie
   else g.bus.emit('toast', MSG.time.nuitPasseeDehors);   // l'énergie reste comme elle était
   S.weather = rollWeather(S.season, g.rnd()); forecastNewDay(g);   // 19/11 : la météo prévue sur le panneau de la place
-  rollRainbow(g);
+  rollRainbow(g); chariotNewDay(g);   // 17/12
   animalsNewDay(S);
   socialNewDay(S);
   regrow(g);

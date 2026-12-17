@@ -67,6 +67,8 @@ import { zoneOpen, ZONE_LEVEL } from './level.js';
 import { ADMIN } from './admin.js';
 import { digMound, moundAt, ensureMounds } from './mounds.js';
 import { roxAt, petRox } from './rouky.js';
+import { chariotAt, hitChariot } from './chariots.js';
+import { offerOf } from './offres.js';
 import { bynouAt, petBynou } from './bynou.js';
 import { openMailbox } from './mail.js';
 import { forestOpen, chopForestBlocker, chopGforetBlocker, gforetOpen } from './blockers.js';
@@ -123,6 +125,7 @@ export function autoTool(g, tx, ty) {
   const S = g.S, sc = S.scene || 'farm', k = key(tx, ty);
   if (findNPCAt(g, tx, ty)) return null;
   if (g.enemies && g.enemies.some(e => Math.hypot(e.x - S.x, e.y - S.y) < 1.8)) return 'sword';
+  if (chariotAt(S, tx, ty)) return 'hammer';   // 17/12
   if (moundAt(S, sc, tx, ty)) return 'shovel';
   if (isBigRock(sc, tx, ty) || (isStep(sc, tx, ty) && !stepOpen(S, sc, tx, ty))) return 'pick';   // 29/11 : marches de l'escalier de la carrière
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return 'pick';
@@ -188,6 +191,7 @@ function act0(g, tx, ty) {
   if (isBigRock(sc, tx, ty)) return hitBigRock(g, (to, sp) => enterScene(g, to, sp));   // lot 29 : l'énorme rocher
   if (isStep(sc, tx, ty) && !stepOpen(S, sc, tx, ty)) return hitStep(g, tx, ty);   // 29/11 : on creuse une marche
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return hitMeteor(g);   // lot 13 : la météorite
+  if (chariotAt(S, tx, ty)) return hitChariot(g, tx, ty);   // 17/12 : chariot cassé à démonter
   { ensureMounds(S, sc); const m = digMound(g, tx, ty); if (m) return m === 'noshovel' || m === 'tired' ? m : 'dig'; }   // lot 12 : petits tas
   if (pickTestSword(g, tx, ty)) return 'pick';
   if (pickFieldTool(g, tx, ty)) return 'pick';
@@ -274,6 +278,7 @@ function act0(g, tx, ty) {
     if (ui === 'market') { const r = raoulTalk(g); if (r) return r; }   // 25/11 : Raoul le voyageur (2 soirs par semaine)
     { const shut = counterClosed(g.S, ui, g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } }   // 27/11 (lot 4, [4]) : 9 h – 18 h, fermé le dimanche, vendeur derrière
     if (ui === 'forge' && v && igorForgeTalk(g, v)) return 'forgeQuest';   // 25/11 : Igor parle d'abord de la forge (niveau 7)
+    if (v && offerOf(S, SHOP_VENDOR[ui]) && g.npcs[SHOP_VENDOR[ui]]) { talk(g, SHOP_VENDOR[ui]); return 'talk'; }   // 17/12 : une quête à proposer passe avant le comptoir
     if (ui === 'library') { talk(g, 'mary'); return 'talk'; }   // 27/11 : à la bibliothèque, on parle à Mary (livres à venir)
     if (v) g.bus.emit('toast', fill(MSG.actions.bonjourEstFaut, { name: v.name }));
     g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; }

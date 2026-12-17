@@ -19,6 +19,7 @@ import { BYNOU_LINES } from './bynou.js';
 import { VETO_LINES } from './veto.js';
 import { EXAMINE } from '../data/examine.js';
 import { QUESTS } from './quests.js';
+import { OFFRES, OFFRE_TXT } from '../data/offres.js';
 import { PAGES_LINES, PAGES_TEXTES } from '../data/pages.js';
 import * as MAIL from './mail.js';
 import { JOJO_KEY } from './wild.js';
@@ -52,7 +53,7 @@ const AUTRES = {
   'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (jour 2)': { IGOR_VISIT }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
   'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
-  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Pages égarées (livre de la cabane)': { PAGES_LINES, PAGES_TEXTES }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
+  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Quêtes proposées par les habitants': { OFFRES, OFFRE_TXT }, 'Pages égarées (livre de la cabane)': { PAGES_LINES, PAGES_TEXTES }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
   'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 6': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },
   'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Étal vivant (Suzie et ses pigeons)': { ETAL_TEXTS }, 'Collection (carnet)': { COLLECTION_TEXTS }, 'Mairie': { MAIRIE_TEXTS }, 'Astuces du jeu': { TIPS }, 'Tutoriel et explications': { AIDE, NIGHT_TIP }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
 };

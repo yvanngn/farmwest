@@ -22,7 +22,9 @@ import { RECIPES } from '../data/recipes.js';
 import { TOOLS } from '../data/items.js';
 import { BUILDINGS } from '../data/buildings.js';
 import { SHOPS, SELL_RATE } from '../data/shops.js';
-import { QUESTS, questProgress, questVisible } from '../systems/quests.js';
+import { QUESTS, questProgress } from '../systems/quests.js';
+import { inBook, sideCount, canGiveBack, giveBack } from '../systems/offres.js';
+import { OFFRE_TXT, LIVRE_MAX } from '../data/offres.js';
 import { pagesOn, pagesFound } from '../systems/pages.js';
 import { PAGES_TOTAL, PAGES_LINES, PAGES_TEXTES } from '../data/pages.js';
 import { journal, setJournalTab, storySoFar } from '../systems/journal.js';
@@ -229,9 +231,9 @@ export function createMenu(g, opts) {
         return card(`<div class="t" style="font-size:1.1em">${q.i} <b>${q.n}</b></div><ol class="etapes">`
           + (ndone ? `<li class="fait">✔ ${ndone} étape${ndone > 1 ? 's' : ''} faite${ndone > 1 ? 's' : ''}</li>` : '')
           + shown.map(i => { const st = q.steps[i]; return `<li class="${i === cur ? 'encours' : 'avenir'}">${i === cur ? '▸ ' : ''}${esc(genre(st.t, g.S))}${st.locked && i === cur ? ' <small>(bientôt)</small>' : ''}</li>`; }).join('')
-          + (more > 0 ? `<li class="avenir"><small>… et ${more} étape${more > 1 ? 's' : ''} de plus</small></li>` : '') + '</ol>');
+          + (more > 0 ? `<li class="avenir"><small>… et ${more} étape${more > 1 ? 's' : ''} de plus</small></li>` : '') + '</ol>' + (canGiveBack(S, id) ? `<button data-qrend="${id}">${OFFRE_TXT.rendre}</button>` : ''));
       };
-      const ids = Object.keys(QUESTS).filter(id => questVisible(S, id) && (dn >= (QUESTS[id].from || 0) || Object.keys(S.quests?.[id] || {}).length))
+      const ids = Object.keys(QUESTS).filter(id => inBook(S, id) && (dn >= (QUESTS[id].from || 0) || Object.keys(S.quests?.[id] || {}).length))
         .sort((a, b) => (QUESTS[b].order || 0) - (QUESTS[a].order || 0));   // « Premiers pas » en tête
       // 25/11 (demande de l'utilisateur) : trois onglets — principales, secondaires (mis en avant s'il y en a en cours), terminées
       const fini = id => questProgress(S, id).cur >= QUESTS[id].steps.length;
@@ -246,7 +248,7 @@ export function createMenu(g, opts) {
         + (level(S) >= 8 || museum(S).found.length ? barre(CTX.carnetMusee, museum(S).given.length, Object.keys(RELICS).length, 'musee') : '')
         + barre(CTX.carnetCollection, collectionCount(S), Object.keys(ITEMS).length, 'collection'));
       return carnets + `<div class="qtabs">${tab('main', '📜 En cours', cours.length, false, true)}${tab('over', '✔ Terminées', over.length, false, false)}`
-        + `${pane('main', cours, one)}${pane('over', over, doneCard)}</div>`;
+        + `<p class="info">${OFFRE_TXT.place.replace('{n}', sideCount(S)).replace('{max}', LIVRE_MAX)}</p>${pane('main', cours, one)}${pane('over', over, doneCard)}</div>`;
     },
     equip(S) {   // 19/11 : équipement
       const slots = Object.entries(SLOTS).map(([k, n]) => { const id = equipped(S, k), it = id && ALL_ITEMS[id];
@@ -331,6 +333,7 @@ export function createMenu(g, opts) {
   }
   let socialSel = null;   // 27/11 (soir) : fiche ouverte dans « Liens »
   const handlers = {
+    qrend: id => giveBack(g, id),   // 17/12
     colcat: v => { colCat = v; },
     carnet: v => go(v),   // 05/12 : ouvrir un carnet depuis les quêtes   // 01/12 : onglets de la collection
     pnj: id => { socialSel = id || null; },

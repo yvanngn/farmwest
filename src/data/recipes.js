@@ -12,7 +12,6 @@ export const HAND_RECIPES = {
   chapeau_paille: { out: 'chapeau_paille', q: 1, in: { straw: 12 }, cat: 'couture', job: 'couturier', lvl: 3 },
   foulard: { out: 'foulard', q: 1, in: { tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 5 },
   gilet_laine: { out: 'gilet_laine', q: 1, in: { wool: 4, tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 7 },
-  sac_toile: { out: 'sac_toile', q: 1, in: { straw: 20, tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 6, once: true }   // patron offert au niveau 6 : +2 places, une seule fois
 };
 const START_RECIPES = [];   // 20/11 : plus de feu de camp (la cuisine se fait au chaudron)
 // Onglets des recettes, par type d'objet (les autres types viendront avec les nouvelles recettes).

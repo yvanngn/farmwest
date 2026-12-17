@@ -1,0 +1,79 @@
+// 17/12 : chariots cassés à démonter et agrandissement du sac avec leurs pièces. Logique pure.
+import { CHARIOT_ZONES, CHARIOT_CHANCE, CHARIOT_DAYS, CHARIOT_FROM, CHARIOT_W, CHARIOT_HP, CHARIOT_STEPS, PARTS, SAC_STEP, SAC_PALIERS } from '../data/chariots.js';
+import { LAYOUTS } from '../world/scenes.js';
+import { isSolid } from '../world/map.js';
+import { add, has, scatter, slots } from './inventory.js';
+import { useEnergy } from './player.js';
+import { hasTool, toolTier } from './skills.js';
+import { hitReady, energyCost } from '../data/tools.js';
+import { gainPxp, XP } from './level.js';
+import { bump } from './stats.js';
+import { MSG, fill } from '../data/messages.js';
+
+const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
+// Place libre : le chariot et une case tout autour, loin des sorties (il ne bouche jamais un passage).
+export function chariotSpot(S, sc, x, y) {
+  const L = LAYOUTS[sc]; if (!L) return false;
+  if (x < 4 || y < 3 || x + CHARIOT_W > L[0].length - 4 || y > L.length - 4) return false;
+  for (let b = y - 1; b <= y + 1; b++) for (let a = x - 1; a <= x + CHARIOT_W; a++) {
+    if ('D=wF'.includes((L[b] || '')[a] || 'D') || isSolid({ ...S, scene: sc, chariot: null }, a, b)) return false;
+    const N = S.nature && S.nature[sc]; if (N && N.flowers && N.flowers[a + ',' + b]) return false;
+  }
+  return true;
+}
+export function placeChariot(g, sc) {
+  const S = g.S, spots = [], L = LAYOUTS[sc];
+  for (let y = 0; y < L.length; y++) for (let x = 0; x < L[0].length; x++) if (chariotSpot(S, sc, x, y)) spots.push([x, y]);
+  if (!spots.length) return null;
+  const [x, y] = spots[Math.min(spots.length - 1, g.rnd() * spots.length | 0)];
+  return (S.chariot = { scene: sc, x, y, step: 0, hp: CHARIOT_HP, day: dayNum(S) });
+}
+// Chaque matin : un vieux chariot s'en va, un nouveau arrive de temps en temps (jamais deux fois de suite dans la même zone).
+export function chariotNewDay(g) {
+  const S = g.S, d = dayNum(S);
+  if (S.chariot) { if (d - S.chariot.day < CHARIOT_DAYS) return false; S.chariot = null; }
+  if (d < CHARIOT_FROM || (S.chariotVu && g.rnd() >= CHARIOT_CHANCE)) return false;
+  const zones = CHARIOT_ZONES.filter(z => z !== S.chariotVu && z !== S.scene), sc = zones[Math.min(zones.length - 1, g.rnd() * zones.length | 0)];
+  if (!placeChariot(g, sc)) return false;
+  S.chariotVu = sc; return true;
+}
+export function chariotAt(S, x, y) {
+  const C = S.chariot;
+  return C && C.scene === (S.scene || 'farm') && y === C.y && x >= C.x && x < C.x + CHARIOT_W ? C : null;
+}
+// Un coup de marteau : roues, puis bâche, puis caisse ; chaque étape donne sa pièce.
+export function hitChariot(g, x, y) {
+  const S = g.S, C = chariotAt(S, x, y); if (!C) return false;
+  if (!hasTool(S, 'hammer')) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.chariots.fautMarteau); return 'need'; }
+  if (!hitReady(g)) return 'wait';
+  const tier = Math.max(1, toolTier(S, 'hammer') || 1);
+  if (!useEnergy(g, energyCost(tier))) return 'tired';
+  C.hp -= tier; g.bus.emit('swing', 'hammer'); g.bus.emit('sfx', C.hp > 0 ? 'pick' : 'break');
+  if (C.hp > 0) return 'hit';
+  const st = CHARIOT_STEPS[C.step], cx = C.x + 1, cy = C.y;
+  C.step++; C.hp = CHARIOT_HP;
+  const fini = C.step >= CHARIOT_STEPS.length; if (fini) S.chariot = null;
+  scatter(g, st.part, 1, cx, cy); if (st.wood) scatter(g, 'wood', st.wood, cx, cy);
+  g.bus.emit('toast', MSG.chariots[st.id]); g.bus.emit('sfx', 'levelup');
+  gainPxp(g, XP.small, 'chariot');
+  if (fini) bump(g, 'chariots');
+  return 'hit';
+}
+
+/* ---------- Agrandir le sac ---------- */
+export const sacPalier = S => S.sacUp || 0;
+// Pièces du prochain palier : [{ id, need, have }], ou null quand le sac est au maximum.
+export function sacCost(S) {
+  const n = sacPalier(S); if (n >= SAC_PALIERS) return null;
+  return PARTS.map(id => ({ id, need: n + 1, have: (S.inv && S.inv[id]) || 0 }));
+}
+export const canGrowSac = S => { const c = sacCost(S); return !!c && c.every(p => p.have >= p.need); };
+// La ligne du sac n'apparaît qu'une fois une première pièce trouvée (ou un palier déjà fait).
+export const sacConnu = S => sacPalier(S) > 0 || PARTS.some(id => has(S, id) || (S.seen && S.seen[id]));
+export function growSac(g) {
+  const S = g.S; if (!canGrowSac(S)) { g.bus.emit('sfx', 'denied'); return false; }
+  for (const p of sacCost(S)) add(g, p.id, -p.need);
+  S.sacUp = sacPalier(S) + 1; S.invSlots = slots(S) + SAC_STEP;
+  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.chariots.sacAgrandi, { n: S.invSlots })); g.bus.emit('inv');
+  return true;
+}

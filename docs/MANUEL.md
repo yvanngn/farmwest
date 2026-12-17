@@ -130,7 +130,7 @@ Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’
 - **Chaudron** : dès le jour 2, en allant voir Remy au restaurant, il donne le plan (10 pierres + 5 bois) (plus de quête dédiée depuis le 25/11). On le pose sur la ferme, on y met jusqu'à 5 ingrédients, on découvre le plat (façon Breath of the Wild). 4 baies ou 3 mûres → confiture (+58 ⚡, +19 ❤️) ; avec 1 sucre → confiture sucrée (+78 ⚡, +26 ❤️). Les plats rendent de l'énergie **et de la vie**. Chaque plat découvert va dans 📜 Recettes.
 - **Établi** de la cabane : objets. Les recettes se débloquent selon le niveau ; au niveau 3, un courrier annonce le patron de la tisane (magasin général).
 - **Métiers** (10 niveaux) : Forgeron, Alchimiste, **Tisseur** (il fabrique des vêtements pour les vendre : bonnet, chapeau, foulard, gilet ; ils ne se portent pas), Joaillier, Cuisinier, Charpentier.
-- **Sac en toile** (niveau 6) : un courrier apporte son patron ; fabriqué une fois, il ajoute **2 cases** au sac.
+- **Chariots cassés** (17/12) : de temps en temps, un chariot abandonné au bord d'une route. Au marteau (✋, Espace au clavier), on démonte les roues, la bâche, puis la caisse : un **cerclage**, une **toile** et des **clous**, pièces rares (150 $ chacune). Elles servent surtout à **agrandir le sac** (menu 🎒 : +2 cases par palier, de 12 à 24 ; chaque palier demande une pièce de plus de chaque sorte).
 
 ## 22. L’alchimie (Luna, niveau 9)
 Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.
@@ -147,7 +147,7 @@ Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion d
   - **3** : les graines de blé et la quête « Le premier champ » (elle dit d'abord où trouver la pelle et la faucille : dans la grange) ;
   - **4** : la lettre de Rouky, qui t'invite à la cabane du pêcheur (avant, il ne parle pas de sa canne) ;
   - **5** : **+20 d'énergie maximale (120)** par courrier ; la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
-  - **6** : le patron du **sac en toile** (+2 cases) ;
+  - **6** : les **pièces d'un chariot**, de quoi agrandir le sac une première fois (+2 cases) ;
   - **7** : la lettre d'Igor → quête « La forge d'Igor » : bâtir le **gros four** au fond de sa forge (60 pierres, 30 bois, au marteau), acheter le patron du **pantalon de forgeron** à son comptoir (150 $), le forger (50 pierres, 10 **tissus** : butin rare des monstres). Le pantalon se porte (emplacement 👖 Jambes) et donne **+3 dégâts** ;
   - **10** : la **diligence** : un arrêt (panneau 🐴) place de la cavalerie, à la gare, dans la zone résidentielle, à l'entrée de la forêt, à la montagne, au port, à la cabane du pêcheur et à la carrière ; on touche le panneau et on choisit sa destination ;
 
@@ -165,6 +165,7 @@ Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vi
 ## 27. Quêtes
 - Le menu ⭐ Quêtes a trois onglets : **Principales**, **Secondaires** (mis en avant quand il y en a en cours) et **Terminées**.
 - **Principales** : « Premiers pas » (tente, nuit, pioche, hache, cabane, four de Remy, grange et pelle) · « Se présenter au Maire » (la fête du premier soir) · « Le premier étal » · « Le premier champ » · « La canne de Rouky » · « Ghostbuster » (l'esprit de la ferme ; ⏳ l'objet pour lui parler) · « Le centre de Golgolas » · « Des monstres à la caverne » (niveau 5 : lettre du shérif, épée et clé, entrer dans la caverne) · « La forge d’Igor » (niveau 7).
+- **Quêtes secondaires à accepter** (17/12) : un **!** jaune au-dessus d'un habitant : il a quelque chose à te demander. La quête n'entre dans ton livre que si tu l'acceptes ; si tu refuses, il en reparle le lendemain. **5 au plus** en même temps, et on peut en rendre une sans pénalité.
 - **Secondaires** (une fois la cabane retapée) : Agrandir la cabane · Un vrai lit · Un coffre pour ranger · « Le rocher du centre » (lettre de Simplet) · **« Le cabinet vétérinaire de Myst »** (5 cœurs avec Myst : bâtir le cabinet au marteau, 1 200 bois + 600 pierres, puis l'annoncer à Myst).
 - **Du jour** : au panneau d'affichage du centre-ville. **Demandes de fabrication** : une par habitant et par semaine (« 🛠️ Une demande ? »).
 

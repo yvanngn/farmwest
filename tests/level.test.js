@@ -98,7 +98,5 @@ test('04/12 : cadeaux des niveaux 5 (énergie max 120) et 6 (patron du sac en to
   levelMails(g, 5); for (let i = 0; i < 5 && !(S.mail.cadeau5Read); i++) openMailbox(g);
   assert.equal(S.maxE, 120); assert.equal(S.energy, 70, 'les 20 points gagnés tout de suite');
   levelMails(g, 6); for (let i = 0; i < 5 && !(S.mail.cadeau6Read); i++) openMailbox(g);
-  assert.ok(S.recipes.includes('sac_toile'));
-  assert.ok(craftHand(g, 'sac_toile')); assert.equal(S.invSlots, 14); assert.equal(S.inv.sac_toile || 0, 0);
-  assert.equal(craftHand(g, 'sac_toile'), false, 'une seule fois'); assert.equal(S.invSlots, 14);
+  assert.ok(S.inv.chariot_fer === 1 && S.inv.chariot_toile === 1 && S.inv.chariot_clous === 1, '17/12 : les pièces d’un chariot, pour agrandir le sac');
 });
