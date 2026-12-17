@@ -88,8 +88,14 @@ test('26/11 : courir — bouton d’action maintenu en marchant (ou Maj) : plus 
   const run = on => { const { g } = makeGame({ state: { scene: 'farm', x: 20.5, y: 18.5 } }); g.running = on; const x0 = g.S.x; for (let i = 0; i < 10; i++) updatePlayer(g, 0.02, { right: true }); return g.S.x - x0; };
   const walk = run(false), sprint = run(true); assert.ok(Math.abs(sprint / walk - RUN_MULT) < .01, `course ×${RUN_MULT}`);
   const fs = await import('node:fs'), c = fs.readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
-  assert.match(c, /if \(walking\(\)\) \{ g\.running = true; rep = setInterval/); assert.match(c, /else \{ g\.running = false; onAct\(false\); \}/);   // 01/12 : appui en marchant = on court ; à l'arrêt, le bouton maintenu frappe
+  assert.match(c, /if \(walking\(\)\) \{ onRun\(\); g\.running = true; rep = setInterval/); assert.match(c, /heldAct\(walking\(\)/);   // 01/12 : appui en marchant = on court ; à l'arrêt, le bouton maintenu frappe
   assert.match(c, /g\.running = false/);
+  // 17/12 : en courant contre un arbre, bouton toujours maintenu : la hache frappe
+  const { heldAct } = await import('../src/systems/movement.js');
+  const { g, S } = makeGame({ state: { scene: 'farm', x: 20.5, y: 18.5 } }); S.objs = { '22,18': { t: 'tree', k: 'oak', hp: 5, g: 1 } }; g.running = true;
+  updatePlayer(g, .02, { right: true }); assert.ok(!g.player.blocked, 'champ libre'); for (let i = 0; i < 60; i++) updatePlayer(g, .02, { right: true });
+  assert.ok(g.player.blocked && S.x < 22, 'bloqué par l’arbre');
+  assert.ok(heldAct(true, true, 'axe') && heldAct(true, true, 'pick') && heldAct(false, false, null), 'on frappe'); assert.ok(!heldAct(true, false, 'axe') && !heldAct(true, true, 'hand'), 'on continue de courir');
 });
 
 test('01/12 : on peut dormir à toute heure (plus d’attente jusqu’à 18 h, lit et tente)', async () => {

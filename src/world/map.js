@@ -155,7 +155,7 @@ export function genObjects(seed = 12345) {
 }
 // 20/11 (demande de l'utilisateur) : la hache doit toujours être accessible depuis l'entrée sud de la ferme : on retire les
 // arbres sur le chemin le moins boisé (le joueur n'a pas encore de hache pour les couper).
-export const AXE_GOALS = [[8, 31], [7, 32], [6, 31], [7, 30]];   // cases d'où l'on prend la hache (en 7,31)
+export const AXE_GOALS = [[8, 10], [7, 11], [6, 10]];   // cases d'où l'on prend la hache (en 7,10 ; 17/12 : elles étaient restées à l'ancienne place, au sud)
 export const PICK_GOALS = [[36, 6], [36, 7], [36, 5]];   // 07/12 (soir) : pioche contre le mur est de la grange (35, 6)   // 05/12 : la pioche est entre la cabane et la grange (8, 5)
 const ACCESS_GOALS = [AXE_GOALS, PICK_GOALS];
 export function clearAxeAccess(o, from = [16, CFG.H - 3]) {
@@ -182,8 +182,9 @@ export function tidyFarm(S) {
   for (const k of Object.keys(o)) { const [x, y] = k.split(',').map(Number); if (o[k].t === 'bigtree') continue;
     if (isHouse(x, y) || isGrange(x, y) || isPath(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y) || (x === GRANGE.x1 + 1 && y === 6)) { delete o[k]; n++; } }   // la place de la pioche
   n += moveBuildingsOffGrange(S);   // 06/12 : grange déplacée à droite : un bâtiment posé à cet endroit est remis plus bas
-  if (S.objs) { const ok = key(BIG_TREE.x, BIG_TREE.y); for (const k of Object.keys(S.objs)) if (S.objs[k].t === 'bigtree' && k !== ok) { delete S.objs[k]; n++; }   // 08/12 : le grand arbre déménage au nord-ouest
-    if (!S.objs[ok]) { for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [1, 2], [0, 2], [-1, 2]]) delete S.objs[key(BIG_TREE.x + dx, BIG_TREE.y + dy)]; S.objs[ok] = { t: 'bigtree' }; n++; } }
+  // 17/12 : le grand arbre ne déménage que si la hache est encore à prendre (sinon il pourrait tomber sur un champ ou un bâtiment)
+  if (S.objs && !(S.tools && S.tools.axe && Object.values(S.objs).some(b => b.t === 'bigtree'))) { const ok = key(BIG_TREE.x, BIG_TREE.y); for (const k of Object.keys(S.objs)) if (S.objs[k].t === 'bigtree' && k !== ok) { delete S.objs[k]; n++; }   // 08/12 : le grand arbre déménage au nord-ouest
+    if (!S.objs[ok]) { for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [1, 2], [0, 2], [-1, 2]]) delete S.objs[key(BIG_TREE.x + dx, BIG_TREE.y + dy)]; S.objs[ok] = { t: 'bigtree' }; n++; if (!(S.tools && S.tools.axe)) clearAxeAccess(S.objs); } }
   if ((S.scene || 'farm') === 'farm' && S.x != null && (isHouse(Math.floor(S.x), Math.floor(S.y)) || isGrange(Math.floor(S.x), Math.floor(S.y)))) { S.x = SPAWN.x; S.y = SPAWN.y; }   // le héros n'apparaît pas dans un mur
   return n;
 }

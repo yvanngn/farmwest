@@ -285,6 +285,9 @@ test('Farmwest lot 3 : train → le Maire → diligence (arrêts le temps des ex
   assert.equal(introTick(g, 1), 'locomotive', 'lot 8 : la locomotive repart une fois le héros monté'); assert.equal(g.ride.x, RIDE.gare.from, 'la diligence attend');
   n = 0; while (g.S.scene === 'gare' && n++ < 200) introTick(g, .2);
   assert.equal(g.S.scene, 'town');
+  { const { LAYOUTS } = await import('../src/world/scenes.js');   // 17/12 : la diligence reste sur le chemin, d'un bout à l'autre de chaque zone
+    for (const sc of ['town', 'route_ville']) { const L = LAYOUTS[sc], R = RIDE[sc]; assert.ok(R.to >= L[0].length - 1, sc + ' : traversée entière');
+      for (let x = 0; x < L[0].length; x++) for (const y of [R.y - 1, R.y, R.y + .6]) assert.ok('.=D'.includes(L[Math.floor(y)][x]), `${sc} : hors du chemin en ${x},${y}`); } }
   let stops = 0, guard = 0;
   while (g.S.intro.step === 'diligence' && guard++ < 2000) {
     const before = said.length, x = g.ride && g.ride.x; introTick(g, .1);
@@ -322,7 +325,9 @@ test('Farmwest lot 4 : quêtes principales (cabane, coffre, pioche, hache, pelle
   assert.ok(!ids.includes('cuisine') && !ids.includes('pelle'), 'confiture retirée ; pelle fusionnée avec la grange');
   const { g, S } = start({ repair: { house: { wood: 39, stone: 15 }, grange: { wood: 0, stone: 0 } }, inv: { wood: 5, stone: 5 }, sel: 'hammer' });
   assert.equal(questVisible(S, 'coffre'), false, 'secondaire cachée'); assert.ok(!questVisible(S, 'debut'), '03/12 : cachée (la semaine du Maire la remplace)');
+  const tries = []; g.bus.on('repairTry', id => tries.push(id));
   for (let i = 0; i < 3 && !isRepaired(S, 'house'); i++) contribute(g, 'house'); assert.ok(isRepaired(S, 'house'));
+  S.inv.wood = S.inv.stone = 0; assert.equal(contribute(g, 'grange'), false); assert.deepEqual([tries[0], tries.at(-1)], ['house', 'grange'], '17/12 : la fenêtre des matériaux s’ouvre quand on répare, même sans matériaux');
   assert.ok(!S.recipes.includes('chest'), 'le coffre s’apprend auprès de Harry (lot 6)'); assert.ok(questVisible(S, 'coffre'));
 });
 

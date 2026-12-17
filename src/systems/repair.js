@@ -28,6 +28,7 @@ export const REPAIR_ENERGY = 0.2;
 export function contribute(g, id) {
   const S = g.S, R = REPAIRS[id], st = repairState(S, id);
   if (isRepaired(S, id)) return false;
+  g.bus.emit('repairTry', id);   // 17/12 (l'utilisateur) : la fenêtre des matériaux ne s'affiche que quand on répare
   let moved = '';
   for (const [k, need] of Object.entries(needOf(S, id))) {
     const give = Math.min(REPAIR_STEP, S.inv[k] || 0, need - (st[k] || 0));

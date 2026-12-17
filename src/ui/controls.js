@@ -1,7 +1,8 @@
 // Commandes tactiles : joystick analogique (gauche), bouton d'action + accès aux roues (droite).
 import { $ } from './dom.js';
+import { heldAct } from '../systems/movement.js';
 
-export function createControls(g, input, { onAct, onTools, onItems }) {
+export function createControls(g, input, { onAct, onRun, frontTool, onTools, onItems }) {
   // 21/11 : joystick « flottant » façon Brawl Stars. On pose le doigt n'importe où sur la moitié gauche de l'écran : le
   // joystick apparaît sous le doigt ; si le doigt sort du cercle, le joystick le suit ; au-delà d'une petite zone morte,
   // on avance à pleine vitesse dans la direction du doigt. Au relâchement, il revient à sa place, en transparence.
@@ -67,7 +68,7 @@ export function createControls(g, input, { onAct, onTools, onItems }) {
   const walking = () => !!(input.keys.ax || input.keys.ay || input.keys.up || input.keys.down || input.keys.left || input.keys.right);
   bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse');
     clearInterval(rep);
-    if (walking()) { g.running = true; rep = setInterval(() => { if (walking()) g.running = true; else { g.running = false; onAct(false); } }, 340); return; }   // 01/12 : appui en marchant = on court ; dès qu'on s'arrête devant un arbre, la hache frappe (avant : rien ne se passait tant que le bouton restait maintenu)
+    if (walking()) { onRun(); g.running = true; rep = setInterval(() => { if (heldAct(walking(), g.player.blocked, g.player.blocked ? frontTool() : null)) { g.running = false; onAct(false); } else g.running = true; }, 340); return; }   // 01/12 : appui en marchant = on court ; dès qu'on s'arrête devant un arbre, la hache frappe (avant : rien ne se passait tant que le bouton restait maintenu)
     onAct(true); rep = setInterval(() => onAct(false), 340); });
   // 02/12 : un changement de plan peut « annuler » le doigt posé sur le bouton (pointercancel, capture perdue) : on ne coupe
   // la course que quand ce doigt est vraiment levé (suivi par les événements tactiles).

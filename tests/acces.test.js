@@ -117,7 +117,9 @@ test('05/12 : cabane 7 × 5 et grange 6 × 5, plus au sud ; anciennes parties ne
   assert.equal(HOUSE.x1 - HOUSE.x0 + 1, 7); assert.equal(HOUSE.y1 - HOUSE.y0 + 1, 5); assert.equal(GRANGE.x1 - GRANGE.x0 + 1, 6); assert.ok(HOUSE.y0 >= 4 && GRANGE.y0 >= 4);
   assert.ok(isHouse(HOUSE.door.x, HOUSE.door.y) && isGrange(GRANGE.door.x, GRANGE.door.y));
   const S = { scene: 'farm', x: GRANGE.x0 + 1.5, y: 6.5, objs: { [`${GRANGE.x0 + 1},6`]: { t: 'tree' }, '26,10': { t: 'rock' }, '30,30': { t: 'tree' } } };   // 07/12 : sur la grange (à l'est de la cabane)
-  tidyFarm(S); assert.deepEqual(Object.keys(S.objs).filter(k => S.objs[k].t !== 'bigtree'), ['30,30']); assert.ok(S.objs['6,5'] && S.objs['6,5'].t === 'bigtree', '08/12 : le grand arbre au nord-ouest'); assert.deepEqual([S.x, S.y], [SPAWN.x, SPAWN.y]); assert.ok(!isHouse(Math.floor(SPAWN.x), Math.floor(SPAWN.y)));
+  tidyFarm(S); assert.deepEqual(Object.keys(S.objs).filter(k => S.objs[k].t !== 'bigtree'), ['30,30']); assert.ok(S.objs['6,9'] && S.objs['6,9'].t === 'bigtree', '17/12 : le grand arbre, sous le cadre du haut à gauche');
+  { const V = { tools: { axe: 1 }, objs: { '6,5': { t: 'bigtree' } } }; tidyFarm(V); assert.deepEqual(Object.keys(V.objs), ['6,5'], 'hache déjà prise : l’arbre ne bouge pas'); V.tools = {}; tidyFarm(V); assert.deepEqual(Object.keys(V.objs), ['6,9'], 'hache à prendre : il descend'); }
+  assert.deepEqual([S.x, S.y], [SPAWN.x, SPAWN.y]); assert.ok(!isHouse(Math.floor(SPAWN.x), Math.floor(SPAWN.y)));
   assert.ok(isPath(26, 10)); assert.ok(!isPath(5, 10), '07/12 (soir) : plus de chemin vers le mur ouest');
 });
 

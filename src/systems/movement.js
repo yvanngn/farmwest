@@ -54,8 +54,13 @@ export function updatePlayer(g, dt, keys, onArrive) {
     else tryMove(S, dx / l * sp, dy / l * sp, body);
     { const T = (S.stats ||= {}); T.dist = (T.dist || 0) + Math.hypot(S.x - bx, S.y - by); }   // 27/11 : statistiques (💡 une case = 1 m)
     if (P.target && Math.hypot(S.x - bx, S.y - by) < sp * 0.1) P.target = null; // bloqué
+    P.blocked = Math.hypot(S.x - bx, S.y - by) < sp * 0.35;   // 17/12 : on pousse contre un obstacle (arbre…)
     S.dir = dirFrom(dx, dy);
     P.running = !!(g.running || keys.run);   // 27/11 (lot 5) : course (animation plus rapide et plus marquée, envoyée aux autres)
     P.walkT += dt * (g.running || keys.run ? RUN_MULT * 1.25 : 1); P.walkFrame = 1 + ((P.walkT * 1000 / 105 | 0) % 8);   // 7e : cycle de 8 images ; 19/11 : une pose toutes les 105 ms (foulée de 420 ms, façon Stardew)
-  } else { P.walkFrame = 0; P.running = false; }
+  } else { P.walkFrame = 0; P.running = P.blocked = false; }
 }
+
+// 17/12 (l'utilisateur) : bouton d'action maintenu. En marchant on court ; à l'arrêt, ou si on court droit contre un arbre ou un
+// rocher (hache ou pioche affichée sur le bouton), on frappe sans avoir à relâcher. Contre le reste (porte, habitant…) : rien.
+export const heldAct = (walking, blocked, tool) => !walking || (!!blocked && (tool === 'axe' || tool === 'pick'));

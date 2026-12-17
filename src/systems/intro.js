@@ -16,11 +16,12 @@ export const TRAIN_DOOR = { x: 2.9, y: 4.6 };   // porte du wagon, une fois le t
 export const STEP_SPEED = 2.4;                    // cases par seconde quand il descend sur le quai
 export const RIDE = {
   gare: { y: 8.6, from: 8.4, to: 23.6 },   // 21/11 : la diligence attend à droite du train (elle ne le chevauche plus)   // lot 8 : le héros monte dans la diligence au bout du quai ; la locomotive repart
-  town: { y: 10.6, from: -.5, to: 33.6 },
+  town: { y: 24.9, from: -.5, to: 136.5, speed: 12 },   // 17/12 : la grande avenue du nouveau centre-ville (rangées 22 à 26), d'un bout à l'autre ; plus vite, la ville est 4 fois plus large
   route_ville: { y: 4.9, from: -.5, to: 39.6 },   // 20/11 : la route du centre-ville
   rondpoint: { y: 9, from: -.5, to: 25.5, via: [[6, 9], [11, 13], [16, 13], [21, 9]] },   // 05/12 : elle contourne la fontaine par le sud
   place: { y: 8.9, from: -.5, to: 11 }   // 05/12 : elle s'arrête au milieu de la place, devant l'étal
 };
+export const TOWN_TALK_X = 64;   // 17/12 : Myst présente le centre-ville au milieu de l'avenue, au carrefour de la place
 export const FARM_DROP = { x: 16.5, y: 51.6 };   // 07/12 (soir, l'utilisateur : « c'est plus logique ») : au sud de la ferme, juste après le portail (16, 53)   // 07/12 : cabane à droite   // 06/12 (l'utilisateur : déposé au sud, on ne savait pas qu'il fallait monter) : devant la cabane, comme le dit le Maire
 
 // 27/11 (soir, demande de l'utilisateur) : d'abord le voyage — le train traverse la campagne (vu du dessus) pendant les pensées
@@ -97,12 +98,12 @@ export function introTick(g, dt) {
     if (!g.ride || g.ride.scene !== S.scene) startRide(g, RIDE[S.scene] ? S.scene : 'town');
     const r = g.ride, R = RIDE[r.scene];
     if (r.scene === 'town' && !r.said.legende && r.x > 1) { r.said.legende = true; myst(g, INTRO_MYST.legende); return 'legende'; }
-    if (r.scene === 'town' && r.said.legende && !r.said.ville && r.x > 6) { r.said.ville = true; myst(g, INTRO_MYST.ville); return 'ville'; }   // 20/11 : une seule présentation du centre-ville
+    if (r.scene === 'town' && r.said.legende && !r.said.ville && r.x > TOWN_TALK_X) { r.said.ville = true; myst(g, INTRO_MYST.ville); return 'ville'; }   // 20/11 : une seule présentation du centre-ville
     if (r.scene === 'route_ville' && !r.said.route && r.x > 3) { r.said.route = true; myst(g, INTRO_MYST.route, () => { r.x = RIDE.route_ville.to; g.bus.emit('fade'); }); return 'histoire'; }   // 20/11 : après l'histoire, fondu jusqu'au rond-point
     if (r.scene === 'place' && !r.said.place && r.x > 6) { r.said.place = true; myst(g, INTRO_MYST.place); return 'place'; }
     r.t += dt;
     if (r.scene === 'gare' && r.t < LOCO_LEAVE_S) return 'locomotive';   // la locomotive repart d'abord, sous les yeux du héros
-    r.x = Math.min(R.to, r.x + COACH_SPEED * dt); r.y = rideY(R, r.x); S.x = r.x; S.y = r.y;
+    r.x = Math.min(R.to, r.x + (R.speed || COACH_SPEED) * dt); r.y = rideY(R, r.x); S.x = r.x; S.y = r.y;
     if (r.x < R.to) return 'roule';
     if (r.scene === 'gare') { startRide(g, 'town'); return 'route'; }
     if (r.scene === 'town') { startRide(g, 'route_ville'); return 'pont'; }

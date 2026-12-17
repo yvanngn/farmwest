@@ -446,7 +446,7 @@ function doAction0(first = true) {
   }
   act(g, ft.tx, ft.ty);
 }
-const controls = createControls(g, input, { onAct: doAction, onTools: () => wheel.open('tools'), onItems: () => invGrid.open() });
+const controls = createControls(g, input, { onAct: doAction, onRun: () => { actHeldDlg = false; }, frontTool: () => withView(g, previewTool), onTools: () => wheel.open('tools'), onItems: () => invGrid.open() });
 const hotbar = createHotbar(g, audio);
 const hud = createHud(g, controls);
 addEventListener('keydown', e => {
