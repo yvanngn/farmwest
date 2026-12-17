@@ -556,3 +556,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 17/12 (23 h 23, validé) : **figurants** sans nom (8 tenues, planches des héros recolorées, `data/figurants.js`, `systems/figurants.js`) au saloon, à la gare, en ville le samedi (💡) ; les coups de main à plusieurs les utilisent. Liste des coups de main : reste à valider de Jojo à Lony.
 - 17/12 (23 h 30) : coups de main validés jusqu'à Rouky, plus cinq pour Bynou ; le doudou de Jade est un **cochon** (Lony a déjà le lapin Mister Bunny). Reste à confirmer : Simplet, Golgolas, Merlin, Lony, puis tout développer.
 - 17/12 : le doudou cochon de Jade s'appelle **Stella** (nom de l'utilisateur).
+- 17/12 (23 h 31) : **liste des coups de main entièrement validée** (24 habitants + Bynou, 125) ; à développer dans une nouvelle conversation (demande de l'utilisateur, pour économiser) : tout est dans `docs/COUPS-DE-MAIN.md`.

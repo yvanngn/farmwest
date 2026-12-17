@@ -9,7 +9,7 @@
 - **Routines** (validé) : elles ne changent pas. On ne tire le matin que ce qui est possible ce jour-là ; le panneau dit où et jusqu'à quelle heure ; la petite main ne s'affiche que si l'habitant est arrêté au bon endroit ; il attend pendant le coup de main ; rien les jours de fête ni pendant une scène de l'histoire (jours non comptés dans la limite de 2).
 - **Figurants** (validé) : quand un coup de main demande quelqu'un d'autre (dispute, client du saloon, patient…), ce sont des figurants sans nom (`data/figurants.js`), jamais un habitant pris dans sa routine.
 
-## Liste (✅ validé à l'oral, 💡 proposé)
+## Liste (toute validée par l’utilisateur le 17/12 ; les textes restent 🆕)
 1. Manu : ✅ papiers envolés · ✅ affiche de travers · ✅ retrouver son chapeau emporté par le vent · ✅ tenir le ruban d'une inauguration · ✅ l'aider à répéter son discours
 2. Remy : ✅ marmite qui déborde · ✅ porter un plat · ✅ retrouver un ingrédient au marché · ✅ goûter et deviner ce qui manque · ✅ chasser une poule de la cuisine
 3. Ed : ✅ faire glisser une chope · ✅ redresser les chaises · ✅ rouler un tonneau jusqu'au saloon · ✅ réaccorder le piano · ✅ retrouver un chapeau oublié et son propriétaire
@@ -30,8 +30,14 @@
 18. Mme Lilly : ✅ effacer le tableau · ✅ compter les craies · ✅ ramener un élève qui traîne · ✅ récupérer le ballon sur le toit · ✅ sonner la cloche à l'heure
 19. Jade : ✅ cache-cache · ✅ cerf-volant · ✅ sauter à la corde · ✅ faire des ricochets · ✅ retrouver Stella, son doudou cochon
 20. Rouky : ✅ démêler son filet · ✅ bâton à Rox · ✅ rattraper sa barque qui dérive · ✅ chercher des vers · ✅ retrouver sa botte dans l'eau
-21. Simplet : 💡 wagonnet bloqué · 💡 trier les cailloux · 💡 rallumer sa lanterne · 💡 retrouver son casque · 💡 compter avec lui jusqu'à dix
-22. Golgolas : 💡 arroser sans noyer · 💡 ranger ses pierres · 💡 attraper une luciole au crépuscule · 💡 rester immobile pour ne pas faire fuir un cerf · 💡 replanter une pousse
-23. Merlin : 💡 fiole qui tombe · 💡 bonne couleur · 💡 rattraper son balai · 💡 rattraper son chapeau qui vole · 💡 retrouver un mot de sa formule
-24. Lony : 💡 retrouver Mister Bunny · 💡 l'accompagner à l'école · 💡 chasser le monstre sous le lit · 💡 recoudre l'oreille de Mister Bunny · 💡 faire une course
+21. Simplet : ✅ wagonnet bloqué · ✅ trier les cailloux · ✅ rallumer sa lanterne · ✅ retrouver son casque · ✅ compter avec lui jusqu'à dix
+22. Golgolas : ✅ arroser sans noyer · ✅ ranger ses pierres · ✅ attraper une luciole au crépuscule · ✅ rester immobile pour ne pas faire fuir un cerf · ✅ replanter une pousse
+23. Merlin : ✅ fiole qui tombe · ✅ bonne couleur · ✅ rattraper son balai · ✅ rattraper son chapeau qui vole · ✅ retrouver un mot de sa formule
+24. Lony : ✅ retrouver Mister Bunny · ✅ l'accompagner à l'école · ✅ chasser le monstre sous le lit · ✅ recoudre l'oreille de Mister Bunny · ✅ faire une course
 25. Bynou (le chat) : ✅ le faire descendre d'un arbre · ✅ retrouver sa pelote de laine · ✅ le sortir d'un tonneau · ✅ le ramener chez Ed quand il s'est enfui · ✅ l'empêcher de voler un poisson chez Mikou
+
+## Pistes techniques (💡 de Claude, pour la séance de développement)
+- Quelques gestes réutilisables suffisent pour les 125 : fouiller des endroits, attraper ce qui bouge, appuyer au bon moment ou en rythme, porter d'un point à un autre, trier ou remettre dans l'ordre, retrouver quelqu'un ou quelque chose. Données `src/data/coupsdemain.js` (habitant, geste, lieu, texte), logique pure `src/systems/coupsdemain.js`, écran par `src/ui/minijeux.js` (événement `minijeu`).
+- Icône au-dessus de la tête : à côté de `drawAskIcon` / `wantsTalk` (`renderer.js`). Parler : accroche dans `talk` (`social.js`), après les quêtes et la prime de Jojo. Lieu et heures : `routines.js`, `placeNPC`. Inconnus : `data/figurants.js`. Doudou cochon de Jade : Stella.
+- Amitié : `data/amitie.js`. Textes au registre (`texts.js`), accords « (e) », tutoiement. Test : chaque lieu atteignable à pied, sans remise, jamais plus de 2 jours sans, rien les jours de fête.
+- Publier : test ciblé, `version.mjs`, manuel, `export-dialogues.mjs`, `build-index.mjs`, push sur `main` (l'Action échoue à cause du paiement GitHub : normal). Fichier de test : `ESBUILD=/opt/npm-tools/node_modules/.bin/esbuild node tools/fichier-unique.mjs` → `sorties/farmwest-test.html`, à envoyer dans le chat.
