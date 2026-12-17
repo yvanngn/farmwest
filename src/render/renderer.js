@@ -901,7 +901,7 @@ let swing = null;
         const im = treeSprite(S.season, (tx + ty) % 4); blitTree(ctx, im, px - 9, py - 28); } }); }
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
-    if (S.chariot && S.chariot.scene === scene) { const C = S.chariot; list.push({ z: C.y + .8, d: () => drawChariot(ctx, (C.x + 1.5) * T, (C.y + 1) * T, C.step) }); }   // 17/12 : chariot cassé
+    for (const C of S.chariots || []) if (C.scene === scene) { list.push({ z: C.y + .8, d: () => drawChariot(ctx, (C.x + 1.5) * T, (C.y + 1) * T, C.step) }); }   // 17/12 : chariot cassé
     { const M = MOUND_ZONES.includes(scene) && S.mounds && S.mounds[scene]; if (M && M.day === dayNumQ(S)) for (const k in M.at) { const [x, y] = k.split(',').map(Number); if (x >= x0 - 1 && x <= x1 + 1 && y >= y0 - 1 && y <= y1 + 1) list.push({ z: y + .2, d: () => drawMound(ctx, x, y) }); } }   // lot 12 : petits tas à creuser
     { const nowMs = Date.now(), bub = (b, x, y) => { if (!b || nowMs > b.until) return; list.push({ z: 1e6, d: () => {   // 25/11 : bulle d'émoji ou de chat au-dessus de la tête
         if (EMO_CATS[b.t]) { drawEmoCat(ctx, b.t, Math.round(x), Math.round(y - 10 + Math.sin(nowMs / 400) * 1.5), 1.5); return; }   // 27/11 (soir) : chat gris / chat blanc

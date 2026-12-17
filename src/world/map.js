@@ -91,7 +91,7 @@ export function isSolid(S, x, y) {
   if (inForestBlock(S, x, y) || inGforetBlock(S, x, y)) return true;
   if (S.scene === 'gforet' && S.gforet && ((S.gforet.trees && S.gforet.trees[x + ',' + y]) || (S.gforet.troll && x === S.gforet.troll.x && y === S.gforet.troll.y))) return true;   // arbres et troll de la grande forêt
   if ((S.scene || 'farm') === 'farm' && (isHedge(x, y) || isFarmFence(x, y) || isCliff(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y))) return true;   // 03/12 : la boîte aux lettres de la ferme n'est plus traversable
-  { const C = S.chariot; if (C && C.scene === S.scene && y === C.y && x >= C.x && x < C.x + 3) return true; }   // 17/12 : chariot cassé (CHARIOT_W)
+  if (S.chariots && S.chariots.some(C => C.scene === S.scene && y === C.y && x >= C.x && x < C.x + 3)) return true;   // 17/12 : chariot cassé (CHARIOT_W)
   const N = S.nature && S.nature[S.scene || 'farm'];
   if (N && N.rocks && N.rocks[x + ',' + y]) return true;   // cailloux et filons
   if (S.tent && (S.scene || 'farm') === 'farm' && S.tent.x === x && S.tent.y === y) return true;   // tente

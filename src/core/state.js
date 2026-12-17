@@ -49,7 +49,7 @@ export function defaultState() {
     lastDream: -1,                   // lot 8 : dernier rêve de la nuit (pas deux fois de suite le même)
     pxp: 0,                          // lot 8 : expérience du joueur (le niveau s'en déduit)
     craftQ: {},                      // lot 9 : demandes de fabrication de la semaine { habitant|'panneau': { week, item, qty, reward, done } }
-    chariot: null, chariotVu: null, sacUp: 0,   // 17/12 : chariot cassé du moment, dernière zone, paliers du sac
+    chariots: [], chariotVu: null, sacUp: 0,   // 17/12 : chariots cassés sur la carte, dernière zone, paliers du sac
     qacc: {}, qnon: {},                          // 17/12 : quêtes secondaires acceptées ; refus du jour par habitant
     xpQuests: null                   // lot 8 : quêtes et étapes qui ont déjà rapporté de l'XP (null = à initialiser)
   };

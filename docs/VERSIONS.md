@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.142** — 2026-12-17 18:25 — Chariots cassés à démonter, sac à agrandir, quêtes à accepter, cadeaux retirés
 - **0.6.141** — 2026-12-17 13:02 — Diligence sur la grande avenue, matériaux affichés en réparant, hache plus bas, coupe sans relâcher le bouton
 - **0.6.140** — 2026-12-14 07:45 — Manuel : magie et équipement
 - **0.6.139** — 2026-12-14 07:14 — Rejeu des quêtes : gelée royale au Roi des slimes, audits évènements et mini-jeux

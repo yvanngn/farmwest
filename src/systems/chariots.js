@@ -1,5 +1,5 @@
 // 17/12 : chariots cassés à démonter et agrandissement du sac avec leurs pièces. Logique pure.
-import { CHARIOT_ZONES, CHARIOT_CHANCE, CHARIOT_DAYS, CHARIOT_FROM, CHARIOT_W, CHARIOT_HP, CHARIOT_STEPS, PARTS, SAC_STEP, SAC_PALIERS } from '../data/chariots.js';
+import { CHARIOT_POIDS, CHARIOT_MAX, CHARIOT_CHANCE, CHARIOT_DAYS, CHARIOT_FROM, CHARIOT_W, CHARIOT_HP, CHARIOT_STEPS, PARTS, SAC_STEP, SAC_PALIERS } from '../data/chariots.js';
 import { LAYOUTS } from '../world/scenes.js';
 import { isSolid } from '../world/map.js';
 import { add, has, scatter, slots } from './inventory.js';
@@ -16,7 +16,7 @@ export function chariotSpot(S, sc, x, y) {
   const L = LAYOUTS[sc]; if (!L) return false;
   if (x < 4 || y < 3 || x + CHARIOT_W > L[0].length - 4 || y > L.length - 4) return false;
   for (let b = y - 1; b <= y + 1; b++) for (let a = x - 1; a <= x + CHARIOT_W; a++) {
-    if ('D=wF'.includes((L[b] || '')[a] || 'D') || isSolid({ ...S, scene: sc, chariot: null }, a, b)) return false;
+    if ('D=wF'.includes((L[b] || '')[a] || 'D') || isSolid({ ...S, scene: sc, chariots: [] }, a, b)) return false;
     const N = S.nature && S.nature[sc]; if (N && N.flowers && N.flowers[a + ',' + b]) return false;
   }
   return true;
@@ -26,21 +26,21 @@ export function placeChariot(g, sc) {
   for (let y = 0; y < L.length; y++) for (let x = 0; x < L[0].length; x++) if (chariotSpot(S, sc, x, y)) spots.push([x, y]);
   if (!spots.length) return null;
   const [x, y] = spots[Math.min(spots.length - 1, g.rnd() * spots.length | 0)];
-  return (S.chariot = { scene: sc, x, y, step: 0, hp: CHARIOT_HP, day: dayNum(S) });
+  const C = { scene: sc, x, y, step: 0, hp: CHARIOT_HP, day: dayNum(S) };
+  (S.chariots ||= []).push(C); return C;
 }
-// Chaque matin : un vieux chariot s'en va, un nouveau arrive de temps en temps (jamais deux fois de suite dans la même zone).
+// Chaque matin : les vieux chariots s'en vont ; de temps en temps un nouveau arrive, dans une zone qui n'en a pas et qui n'est
+// pas celle du dernier. Les zones isolées sortent plus souvent.
 export function chariotNewDay(g) {
-  const S = g.S, d = dayNum(S);
-  if (S.chariot) { if (d - S.chariot.day < CHARIOT_DAYS) return false; S.chariot = null; }
-  if (d < CHARIOT_FROM || (S.chariotVu && g.rnd() >= CHARIOT_CHANCE)) return false;
-  const zones = CHARIOT_ZONES.filter(z => z !== S.chariotVu && z !== S.scene), sc = zones[Math.min(zones.length - 1, g.rnd() * zones.length | 0)];
+  const S = g.S, d = dayNum(S), L = (S.chariots = (S.chariots || []).filter(c => d - c.day < CHARIOT_DAYS));
+  if (d < CHARIOT_FROM || L.length >= CHARIOT_MAX || (S.chariotVu && g.rnd() >= CHARIOT_CHANCE)) return false;
+  const zones = Object.entries(CHARIOT_POIDS).filter(([z]) => z !== S.chariotVu && z !== S.scene && !L.some(c => c.scene === z));
+  let t = g.rnd() * zones.reduce((a, [, p]) => a + p, 0), sc = zones[zones.length - 1][0];
+  for (const [z, p] of zones) if ((t -= p) < 0) { sc = z; break; }
   if (!placeChariot(g, sc)) return false;
   S.chariotVu = sc; return true;
 }
-export function chariotAt(S, x, y) {
-  const C = S.chariot;
-  return C && C.scene === (S.scene || 'farm') && y === C.y && x >= C.x && x < C.x + CHARIOT_W ? C : null;
-}
+export const chariotAt = (S, x, y) => (S.chariots || []).find(C => C.scene === (S.scene || 'farm') && y === C.y && x >= C.x && x < C.x + CHARIOT_W) || null;
 // Un coup de marteau : roues, puis bâche, puis caisse ; chaque étape donne sa pièce.
 export function hitChariot(g, x, y) {
   const S = g.S, C = chariotAt(S, x, y); if (!C) return false;
@@ -52,7 +52,7 @@ export function hitChariot(g, x, y) {
   if (C.hp > 0) return 'hit';
   const st = CHARIOT_STEPS[C.step], cx = C.x + 1, cy = C.y;
   C.step++; C.hp = CHARIOT_HP;
-  const fini = C.step >= CHARIOT_STEPS.length; if (fini) S.chariot = null;
+  const fini = C.step >= CHARIOT_STEPS.length; if (fini) S.chariots = S.chariots.filter(c => c !== C);
   scatter(g, st.part, 1, cx, cy); if (st.wood) scatter(g, 'wood', st.wood, cx, cy);
   g.bus.emit('toast', MSG.chariots[st.id]); g.bus.emit('sfx', 'levelup');
   gainPxp(g, XP.small, 'chariot');
