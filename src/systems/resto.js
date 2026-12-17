@@ -3,6 +3,7 @@
 import { has, add } from './inventory.js';
 import { hasTool } from './skills.js';
 import { isRepaired } from './repair.js';
+import { remyOpen } from './debut.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const OVEN_COST = { stone: 30, wood: 15 };
@@ -16,6 +17,7 @@ function giveKnife(g, n) {
 }
 // Parler au cuistot : demande, rappel, ou remerciements + couteau. Renvoie true si la quête a parlé.
 export function cuistotTalk(g, n) {
+  if (!remyOpen(g.S)) return false;   // 18/12 : Remy, le couteau et le chaudron viennent après la semaine du Maire (debut.js)
   const S = g.S, q = restoQ(S), say = (lines, extra) => g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines, ...extra });
   if (q.knife || (S.quests && S.quests.fete && S.quests.fete.done)) {   // 20/11 : quête « La cuisine du chef » : il offre le plan du chaudron (23/11 : dès le lendemain de la fête, pour cuisiner dès le jour 2)
     if ((S.recipes || []).includes('chaudron') || !n.chaudron) { if (!q.knife) return cuistotOven(g, n, q, say); return false; }

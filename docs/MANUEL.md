@@ -24,7 +24,7 @@ Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par 
 Menu → 🎽 Équipement (caché au tout début) : **arme, casque, armure, brassières, jambières**, pieds, accessoire ; l'onglet affiche l'attaque, la défense et le mana totaux. Casques, armures, brassières et jambières (cuir, fer, écailles de dragon) tombent des boss et des monstres des mines ; chaque point de défense retire des dégâts reçus. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
 
 ## 5. La première semaine
-Chaque matin, du jour 1 au jour 7, une **lettre du Maire** arrive dans la boîte aux lettres de la ferme : 2 ou 3 objectifs du jour (tente et outils, bois et pierres, voisins, cabane, étal, cuisine, grange, rencontres, champ, établi, récolte…), suivis dans ⭐ Quêtes (« La semaine du Maire — jour N »). Tout fait : de l'argent et un petit cadeau (💡 30 à 150 $). Les objectifs « ramasser », « discuter », « vendre »… comptent ce qu'on fait après avoir lu la lettre.
+Le début va **à ton rythme** (18/12) : 7 **lettres du Maire** arrivent dans la boîte aux lettres de la ferme, chacune **le matin qui suit la réussite de la précédente** (« Les lettres du Maire — n° N » dans ⭐ Quêtes). 1. La tente, la hache (au pied du grand arbre), la fête du Maire · 2. 20 bois, 3 voisins, une première vente à l'étal · 3. La pioche (elle apparaît contre la grange **le lendemain de ta première vente**), 10 pierres · 4. Une demande du panneau · 5. Six habitants · 6. Réunir 40 bois et 15 pierres : **Igor t'apporte alors le marteau**, et tu retapes la cabane · 7. Rafistoler la grange (la pelle est dedans). Chaque lettre réussie : de l'argent et un petit cadeau (💡 30 à 150 $). Si rien n'avance pendant 2 jours (💡), **Hailey** t'écrit pour te rappeler l'étal. Ensuite (💡) : le Maire te parle du four de **Remy** (couteau, chaudron).
 Aux **niveaux 2, 3 et 4**, une lettre du Maire apporte un cadeau (💡 graines de carotte, 30 bois, une lanterne) et de nouveaux meubles s'ouvrent à l'établi.
 
 ## 6. À plusieurs
@@ -52,15 +52,16 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 ## 9. Outils
 | Outil | Où on l'obtient | Sert à |
 |---|---|---|
-| Pioche | contre la grange de la ferme | casser cailloux, filons, rochers |
+| Pioche | contre la grange, le lendemain de ta première vente à l'étal | casser cailloux, filons, rochers |
 | Hache | plantée dans le grand arbre de la ferme | couper les arbres (ferme, forêt, centre-ville, ranch, palmiers de la plage) |
-| Marteau | dès le départ | réparer et bâtir (cabane, grange, four, cabinet vétérinaire…) avec bois et pierres |
-| Couteau | Remy, après la réparation de son four | cueillir fleurs et champignons (jauge) |
+| Marteau | Igor te l'apporte quand tu as 40 bois et 15 pierres (6e lettre du Maire) | réparer et bâtir (cabane, grange, four, cabinet vétérinaire…) avec bois et pierres |
+| Couteau | Remy, après la réparation de son four (après les lettres du Maire) | cueillir fleurs et champignons (jauge) |
 | Pelle | dans la grange une fois rafistolée | bêcher ; creuser les petits tas |
-| Faucille | grange | récolter, couper l'herbe |
+| Faucille | par courrier, avec ton premier blé mûr (💡 envoyée par l'étal du marché) ; avant, on récolte à la main | récolter, couper l'herbe |
 | Canne à pêche sommaire | Rouky, contre un os pour son chien Rox | pêcher |
 | Épée | Jojo le shérif, au niveau 5, avec la clé de la caverne | se battre |
 
+- **Coup parfait** (18/12) : en restant appuyé sur un arbre ou un caillou, **une étincelle brille juste avant le dernier coup**. Relâche à ce moment (doigt levé, Espace relâché, clic relâché) : **un bois ou une pierre en plus**, avec un son à part (pas d'XP en plus). Si tu restes appuyé, ça casse normalement.
 - **Pas de paliers d'outils** : ce sont les **compétences** (niveaux 1 à 10, menu → ⚒️) qui comptent. **Minage** (cailloux, filons) et **Bûcheron** (arbres, souches). Elles débloquent l'arbre tombé de la forêt (bûcheron 3) et les filons : cuivre 3, zinc 4, fer 5, cobalt 6, nickel 7, argent 8, or 10.
 - On n'a **jamais deux fois le même outil**, même à plusieurs.
 
@@ -115,8 +116,8 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres). Ensuite la **maison grandit** au marteau devant elle, niveau par niveau (💡 bois 60 + 30 × niveau, pierres 25 + 15 × niveau) : chaque niveau ajoute une pièce dont on choisit la forme (carrée, en L, en T, couloir). Étage au niveau 5, cave au niveau 10 ; dehors, la maison change aussi (paillasson et jardinière, lanterne, lucarne de l'étage, deuxième cheminée, trappe de la cave).
 - **Meubles** : ils se **fabriquent à l'établi** (bois, pierres, paille) — tabouret, caisse, plante (niveau 1), table, chaise (2), armoire, étagère, tapis de paille (3), lanterne, cheminée (4). Dans le sac : « 🪑 Poser », puis face à l'endroit voulu : ✋ pose (cadre vert = possible), ↻ tourne, ✕ annule. ✋ sur un meuble posé le reprend. Un meuble peut aller sur un tapis. Chez un voisin, on voit ses pièces et ses meubles.
 - **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
-- **Grange** : rafistoler (**60 bois + 30 pierres**) ; on y trouve la pelle et la faucille.
-- **Champ** : au **niveau 3**, un **courrier** apporte **20 graines de blé**. Avec la pelle, on active le **mode labour 🟫** et on glisse sur l'herbe pour bêcher (1 ⚡ par carré), puis on choisit les graines et on glisse pour semer.
+- **Grange** : rafistoler (**60 bois + 30 pierres**) ; on y trouve la pelle.
+- **Champ** : **une fois la cabane retapée**, un **courrier** apporte **20 graines de blé**. Avec la pelle, on active le **mode labour 🟫** et on glisse sur l'herbe pour bêcher (1 ⚡ par carré), puis on choisit les graines et on glisse pour semer.
   - **Blé** : pousse en 1 jour ; 2 blés et 3 pailles par carré ; la faucille récolte tout le champ d'un coup.
   - **Maïs, carotte, foin** : graines au magasin général ; ils poussent en quelques minutes.
 - **Animaux** (marchand d'animaux) : poule (œufs, **150 $, 3 au plus**), lapin (laine de lapin), cochon (truffes), mouton (laine), chien, chat. Il faut leur abri (poulailler, porcherie, bergerie) ; on les nourrit et on les caresse.
@@ -140,12 +141,13 @@ Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’
 - **Établi** de la cabane : objets. Les recettes se débloquent selon le niveau ; au niveau 3, un courrier annonce le patron de la tisane (magasin général).
 - **Métiers** (10 niveaux) : Forgeron, Alchimiste, **Tisseur** (il fabrique des vêtements pour les vendre : bonnet, chapeau, foulard, gilet ; ils ne se portent pas), Joaillier, Cuisinier, Charpentier.
 - **Chariots cassés** (17/12) : tous les 2 ou 3 jours, un chariot abandonné apparaît quelque part (3 au plus sur la carte, plus souvent à la montagne, au port, à la plage et sur les routes isolées) ; il reste 6 jours. Au marteau (✋, Espace au clavier), on démonte les roues, la bâche, puis la caisse : un **cerclage**, une **toile** et des **clous**, pièces rares (150 $ chacune). Elles servent surtout à **agrandir le sac** (menu 🎒 : +2 cases par palier, de 12 à 16 ; chaque palier demande une pièce de plus de chaque sorte).
+- **Chariot spécial** (18/12) : rarement (💡 un chariot sur huit environ), la caisse cache un **objet perdu** (pince de forge d'Igor, boîte d'hameçons de Rouky, louche de Remy, montre à gousset de Manu, rabot de Harry 💡). Parle à son propriétaire avec l'objet dans le sac : il le reprend, et votre amitié grandit (💡 +60).
 
 ## 22. L’alchimie (Luna, niveau 9)
 Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.
 
 ## 23. Pêche
-- À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Au niveau 4, Rouky t'écrit ; aller le voir lance alors « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
+- À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Quand tu trouves **ton premier os** (petits tas), Rouky t'écrit ; aller le voir lance alors « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
 - 12 poissons (📜 → Poissons) : étang de la ferme, mer, lac gelé de la montagne.
 - **L'or de la rivière** (17/12) : avec la **batée** de la malle de Mélodie (chapitre 6), quelques endroits brillent chaque jour dans la rivière du rond-point et au lac de la montagne. Appuie sur ✋ (Espace au clavier), puis fais tourner la batée avec le doigt ou la souris, doucement. Elle donne des **paillettes** à vendre, parfois un objet perdu. Sans énergie.
 
@@ -154,8 +156,6 @@ Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion d
 - **Niveaux 1 à 10** : 30, 160, 420, 700, 1 100, 1 520, 2 120, 2 880, 3 920, **5 280 XP**. Repères pour un joueur moyen (simulations du 04/12) : niveau 5 vers le 7e jour, **10 vers le 92e jour**.
 - **Ce que débloquent les niveaux** (25/11 ; chaque déblocage arrive par courrier, dans la boîte aux lettres de la ferme) :
   - **2** : le patron de la tisane, au magasin général ;
-  - **3** : les graines de blé et la quête « Le premier champ » (elle dit d'abord où trouver la pelle et la faucille : dans la grange) ;
-  - **4** : la lettre de Rouky, qui t'invite à la cabane du pêcheur (avant, il ne parle pas de sa canne) ;
   - **5** : **+20 d'énergie maximale (120)** par courrier ; la lettre du shérif (Franck a vu des monstres rôder) → **Jojo donne l'épée et la clé de la caverne** ; aussi les lettres de Golgolas et de Simplet ;
   - **6** : les **pièces d'un chariot**, de quoi agrandir le sac une première fois (+2 cases) ;
   - **7** : la lettre d'Igor → quête « La forge d'Igor » : bâtir le **gros four** au fond de sa forge (60 pierres, 30 bois, au marteau), acheter le patron du **pantalon de forgeron** à son comptoir (150 $), le forger (50 pierres, 10 **tissus** : butin rare des monstres). Le pantalon se porte (emplacement 👖 Jambes) et donne **+3 dégâts** ;

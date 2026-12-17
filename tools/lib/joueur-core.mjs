@@ -18,7 +18,9 @@ import { etalTick, endEtalScene } from '../../src/systems/etal.js';
 import { feteTick, feteDue } from '../../src/systems/fete.js';
 import { deployTent, sleepTent } from '../../src/systems/camp.js';
 import { openMailbox } from '../../src/systems/mail.js';
-import { pickFieldTool, contribute, isRepaired, needOf, repairState } from '../../src/systems/repair.js';
+import { remyOpen, debutTick } from '../../src/systems/debut.js';   // 18/12
+import { TENT_ZONE } from '../../src/systems/camp.js';
+import { fieldToolAt, pickFieldTool, contribute, isRepaired, needOf, repairState } from '../../src/systems/repair.js';
 import { hitObject } from '../../src/systems/resources.js';
 import { ensureNature, hitNature } from '../../src/systems/nature.js';
 import { pickDrops } from '../../src/systems/inventory.js';
@@ -140,7 +142,7 @@ function pass(ms = 700) {
   clock.t += ms;
   safe('temps', () => tickTime(g, ms)); safe('statistiques', () => statsTick(g, ms));   // (argent gagné / dépensé, comme la boucle du jeu)
   // ce que la boucle du jeu fait 4 fois par seconde (main.js, hudT)
-  safe('igor', () => igorTick(g, false)); safe('semaine', () => { week1Tick(g); week1Rewards(g); });
+  safe('igor', () => igorTick(g, false)); safe('semaine', () => { week1Tick(g); week1Rewards(g); debutTick(g); });
   safe('xp quêtes', () => questXpTick(g, QUESTS)); safe('étal', () => { standTick(g); etalTick(g); if (g.etalScene) { endEtalScene(g, false); g.etalScene = null; g.cutscene = false; } }); safe('fête', () => feteTick(g)); safe('lettres', () => { letterTick(g); rockLetterTick(g); });
 }
 const visited = new Set(['farm']);
@@ -201,9 +203,9 @@ const STRATS = [
   // 04/12 (l'utilisateur) : quêtes, puis bois et pierres tant qu'il y a de l'énergie ; ensuite (sans énergie) cueillir, cuisiner, manger
   { n: 'courrier', serves: ['champ.courrier', 'golgolas.lettre', 'forge.lettre', 'monstres.lettre'],
     want: () => g.mailDay !== day() || week1Unread(g.S) || hasUnread(g.S), run: () => { g.mailDay = day(); go('farm'); safe('boîte aux lettres', () => openMailbox(g)); safe('lettre du Maire', () => readWeek1(g)); pass(); } },
-  { n: 'tente', serves: ['debut.tente', 'semaine1.g0'], want: () => inv('tent') > 0 && !g.S.tent, run: () => { go('farm'); g.S.x = 5.5; g.S.y = 10.4; safe('tente', () => deployTent(g)); pass(); } },   // devant la cabane (TENT_ZONE, camp.js)
-  { n: 'outils au sol', serves: ['debut.pioche', 'debut.hache', 'semaine1.g1'], want: () => FIELD_TOOLS.some(t => !(g.S.tools || {})[t.tool]), run: () => {
-    go('farm'); for (const t of FIELD_TOOLS) if (!(g.S.tools || {})[t.tool]) { at(t.x, t.y); safe('outil au sol', () => pickFieldTool(g, t.x, t.y)); pass(); } } },
+  { n: 'tente', serves: ['debut.tente', 'semaine1.g0'], want: () => inv('tent') > 0 && !g.S.tent, run: () => { go('farm'); g.S.x = (TENT_ZONE.x0 + TENT_ZONE.x1) / 2 + .5; g.S.y = TENT_ZONE.y0 + 1.4; safe('tente', () => deployTent(g)); pass(); } },   // devant la cabane (TENT_ZONE, camp.js ; 18/12 : suit la cabane déplacée)
+  { n: 'outils au sol', serves: ['debut.pioche', 'debut.hache', 'semaine1.g1'], want: () => FIELD_TOOLS.some(t => fieldToolAt({ ...g.S, scene: 'farm' }, t.x, t.y)), run: () => {   // 18/12 : la pioche n'arrive que le lendemain de la première vente
+    go('farm'); for (const t of FIELD_TOOLS) if (fieldToolAt(g.S, t.x, t.y)) { at(t.x, t.y); safe('outil au sol', () => pickFieldTool(g, t.x, t.y)); pass(); } } },
   { n: 'fête du Maire', serves: ['fete.aller', 'fete.saluer', 'fete.partir', 'semaine1.g2'], want: () => feteDue(g.S), run: () => {
     go('ranch'); for (let i = 0; i < 6; i++) { const id = Object.keys(g.npcs)[i]; safe('parler à la fête', () => talk(g, id)); pass(); } go('farm'); } },
   { n: 'parler aux habitants', serves: ['semaine2.g2'], want: () => (g.talkedDay !== day()), run: () => {
@@ -237,7 +239,7 @@ const STRATS = [
       if (!N.rocks[k]) broke++;
     }
     collect(); go('farm'); if (!broke) return 'plus de cailloux cassables'; } },
-  { n: 'four de Remy', serves: ['debut.four', 'semaine4.g0', 'semaine4.g1'], want: () => !(g.S.resto && g.S.resto.knife) && ((g.S.tools || {}).hammer && inv('wood') >= 15 && inv('stone') >= 30 || (g.S.resto && g.S.resto.oven) || !(g.S.resto && g.S.resto.asked)), run: () => {
+  { n: 'four de Remy', serves: ['debut.four', 'semaine4.g0', 'semaine4.g1'], want: () => remyOpen(g.S) && !(g.S.resto && g.S.resto.knife) && ((g.S.tools || {}).hammer && inv('wood') >= 15 && inv('stone') >= 30 || (g.S.resto && g.S.resto.oven) || !(g.S.resto && g.S.resto.asked)), run: () => {
     go('resto'); const n = g.npcs.cuistot;
     if (g.S.resto && g.S.resto.oven) { safe('le dire à Remy', () => cuistotTalk(g, n)); pass(); go('farm'); return; }   // four réparé : on va le lui dire (il donne le couteau)
     safe('parler à Remy', () => cuistotTalk(g, n)); pass();

@@ -10,7 +10,8 @@ import { add, scatter } from './inventory.js';
 import { useEnergy } from './player.js';
 import { gainXp, toolTier, hasTool, lacks } from './skills.js';
 import { gainPxp, XP } from './level.js';
-import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { MSG, fill } from '../data/messages.js';
+import { sparkAfterHit } from './parfait.js';   // 18/12 : coup parfait   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const TOOL_FOR = { stump: 'axe', tree: 'axe', rock: 'pick', rock_big: 'pick', boulder: 'pick' };
 export const isStone = t => t === 'rock' || t === 'rock_big' || t === 'boulder';
@@ -39,9 +40,12 @@ export function hitObject(g, x, y) {
   if (!hitReady(g)) return 'wait';   // le geste précédent n'est pas fini
   if (!useEnergy(g, energyCost(tier))) return false;
   o.hp -= tier; o.shake = 0.25;
+  const bonus = g.parfait && o.hp <= 0 && o.t !== 'stump' ? 1 : 0;   // 18/12 : coup parfait (parfait.js) : +1 bois ou pierre, son à part, pas d'XP en plus
+  if (o.t !== 'stump') sparkAfterHit(g, o, x, y, tier); else g.spark = null;
   g.bus.emit('swing', tool);
   g.bus.emit('objHit', { x, y, t: o.t, k: o.k, broken: o.hp <= 0 });
-  g.bus.emit('sfx', o.hp <= 0 ? 'break' : o.t === 'tree' ? 'chop' : 'pick');
+  g.bus.emit('sfx', bonus ? 'parfait' : o.hp <= 0 ? 'break' : o.t === 'tree' ? 'chop' : 'pick');
+  if (bonus) { g.parfaitFait = true; g.bus.emit('toast', fill(MSG.parfait.coupParfait, { objet: isStone(o.t) ? '🪨' : '🪵' })); }
   if (isStone(o.t)) gainXp(g, 'mining', MINING_GAIN.hit); else gainXp(g, 'wood', WOOD_GAIN.hit);   // 20/11 : XP de bûcheron
   if (o.hp <= 0) {
     delete S.objs[k];
@@ -50,10 +54,10 @@ export function hitObject(g, x, y) {
     gainPxp(g, o.t === 'boulder' ? 2 * XP.small : XP.small, o.t);
     if (!isStone(o.t)) gainXp(g, 'wood', o.t === 'stump' ? WOOD_GAIN.stump : WOOD_GAIN.tree);   // 20/11 : bûcheron   // lot 8 : 1 XP par petit objet cassé (💡 2 pour un gros rocher)
     if (o.t === 'tree') {
-      const [a, b] = TREE_KINDS[treeKind(o, x, y)].wood, n = a + (g.rnd() * (b - a + 1) | 0); scatter(g, 'wood', n, x, y);
+      const [a, b] = TREE_KINDS[treeKind(o, x, y)].wood, n = a + (g.rnd() * (b - a + 1) | 0) + bonus; scatter(g, 'wood', n, x, y);
       g.bus.emit('pop', { t: '+' + n + '🪵', x, y });
     } else {
-      const n = o.t === 'boulder' ? 8 + (g.rnd() * 5 | 0) : STONE_YIELD[o.t];
+      const n = (o.t === 'boulder' ? 8 + (g.rnd() * 5 | 0) : STONE_YIELD[o.t]) + bonus;
       scatter(g, 'stone', n, x, y);
       gainXp(g, 'mining', MINING_GAIN[o.t]);
       g.bus.emit('pop', { t: '+' + n + '🪨', x, y });

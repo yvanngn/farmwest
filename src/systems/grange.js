@@ -6,6 +6,7 @@ import { tileAt, agT } from '../world/scenes.js';
 // repérés par leur case d'ORIGINE (les vieilles sauvegardes n'ont rien à changer) ; og() ramène une case doublée à son origine.
 export const og = (x, y) => [x < 1 ? x : Math.floor((x - 1) / 2) + 1, y < 2 ? y : Math.floor((y - 2) / 2) + 2];
 import { hasTool } from './skills.js';
+import { debut2 } from './rythme.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const PICKUPS = [
@@ -18,7 +19,7 @@ export const BREAK_TOOL = { p: 'axe', r: 'pick' };
 for (const p of PICKUPS) { const c = agT('grange', p.ox, p.oy); p.x = c.x; p.y = c.y; }   // dessin : coin haut-gauche du bloc
 export function grangeState(S) { return (S.grange ||= { found: [], broken: [] }); }
 export const isBroken = (S, x, y) => !!(S.grange && S.grange.broken.includes(og(x, y).join(',')));
-export const pickupAt = (S, x, y) => { const [a, b] = og(x, y); return PICKUPS.find(p => p.ox === a && p.oy === b && !grangeState(S).found.includes(p.tool)) || null; };
+export const pickupAt = (S, x, y) => { const [a, b] = og(x, y); return PICKUPS.find(p => p.ox === a && p.oy === b && !grangeState(S).found.includes(p.tool) && !(p.tool === 'sickle' && debut2(S))) || null; };   // 18/12 : la faucille arrive avec le premier blé mûr (debut.js)
 
 export function takePickup(g, p) {
   const S = g.S;

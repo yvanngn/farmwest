@@ -4,6 +4,7 @@
 export const CHARIOT_POIDS = { montagne: 4, port: 4, route_est: 3, plage: 3, route: 2, ranch: 2, route_ville: 1, rondpoint: 1 };
 export const CHARIOT_ZONES = Object.keys(CHARIOT_POIDS);
 export const CHARIOT_MAX = 3;           // 17/12 (l'utilisateur) : trois à la fois sur toute la carte, un seul par zone ; à augmenter si la carte grandit
+export const CHARIOT_PERDU = .12;        // 18/12 (l'utilisateur : rare) : 💡 un chariot sur huit environ cache un objet perdu (data/debut.js)
 export const CHARIOT_CHANCE = .4;       // chaque matin : un nouveau tous les 2 ou 3 jours
 export const CHARIOT_DAYS = 6;          // 💡 il reste 6 jours
 export const CHARIOT_FROM = 3;          // 💡 le tout premier arrive au jour 3

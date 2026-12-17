@@ -1,5 +1,6 @@
 // Nature : fleurs à cueillir, cailloux et filons à piocher (ferme, forêt, Caverne sombre ; jamais en ville),
 // et arc-en-ciel les jours de pluie avec un trésor à son pied. Logique pure.
+import { sparkAfterHit } from './parfait.js';   // 18/12 : coup parfait
 import { HAUT_ROUTE, HAUT_STAIRS, HAUT_FLOOR, syncForest, FOREST_ROUTE, LAYOUTS, QUARRY_ROUTE, QUARRY_RICH, DEDALE_ROUTE } from '../world/scenes.js';
 import { key, freeForObj, isSolid } from '../world/map.js';
 import { CFG } from '../config.js';
@@ -129,13 +130,15 @@ export function hitNature(g, x, y) {
   if (!hitReady(g)) return 'wait';   // le geste précédent n'est pas fini
   if (!useEnergy(g, energyCost(tier))) return false;
   o.hp -= tier; o.shake = 0.25;
+  const bonus = g.parfait && o.hp <= 0 ? 1 : 0; sparkAfterHit(g, o, x, y, tier, true);   // 18/12 : coup parfait (parfait.js)
   g.bus.emit('swing', 'pick'); g.bus.emit('objHit', { x, y, t: 'rock', broken: o.hp <= 0 });
-  g.bus.emit('sfx', o.hp <= 0 ? 'break' : 'pick');
+  g.bus.emit('sfx', bonus ? 'parfait' : o.hp <= 0 ? 'break' : 'pick');
+  if (bonus) { g.parfaitFait = true; g.bus.emit('toast', fill(MSG.parfait.coupParfait, { objet: '🪨' })); }
   gainXp(g, 'mining', MINING_GAIN.hit);
   if (o.hp <= 0) {
     delete N.rocks[k];
     gainPxp(g, XP.small, 'rock');   // lot 8
-    const nS = o.border ? BORDER_STONES[0] + (g.rnd() * (BORDER_STONES[1] - BORDER_STONES[0] + 1) | 0) : 1;   // 19/11 : gros caillou de bordure
+    const nS = (o.border ? BORDER_STONES[0] + (g.rnd() * (BORDER_STONES[1] - BORDER_STONES[0] + 1) | 0) : 1) + bonus;   // 19/11 : gros caillou de bordure
     if (o.border) (N.broken ||= {})[k] = dayNum(S);
     scatter(g, 'stone', nS, x, y);
     let txt = `+${nS}🪨`;

@@ -9,7 +9,7 @@ import { bump } from '../src/systems/stats.js';
 
 test('semaine du Maire : 7 lettres, une par jour, un objectif déjà fait est coché d’office (03/12), récompense une fois', () => {
   assert.equal(WEEK1.length, 7); for (const L of WEEK1) assert.ok(L.lines.length && L.goals.length >= 1 && L.reward.money > 0);   // 03/12 : semaine allégée
-  const { g, S } = makeGame({ state: { day: 1, money: 0, inv: {} } });
+  const { g, S } = makeGame({ state: { day: 1, money: 0, inv: {}, week1: { start: null, got: 0, read: 0, base: {}, done: [] } } });   // 18/12 : vieille partie (une lettre par jour) ; le rythme du joueur : rythme.test.js
   assert.ok(week1Tick(g)); assert.ok(week1Unread(S) && hasUnread(S)); assert.equal(week1Tick(g), false, 'une seule par jour');
   S.tent = { x: 1, y: 1 }; S.tools = { pick: 1, axe: 1 }; S.quests = { fete: { attended: true } };
   assert.equal(openMailbox(g), 'semaine'); assert.ok(goalsOf(S, 0).every(x => x.ok));

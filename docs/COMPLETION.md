@@ -6,12 +6,12 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 <!-- auto:debut : généré par node tools/completion.mjs depuis les données du jeu, ne pas modifier à la main -->
 
 ## Quêtes principales
-- [ ] **Chapitre 1 — La ferme dont personne ne voulait** : S’installer, et recevoir le marteau d’Igor (il passe le lendemain) · Retaper la cabane au marteau (bois et pierres) · Tendre l’oreille, trois nuits, sur ta ferme · Fouiller la cabane retapée : une page dépasse du plancher
+- [ ] **Chapitre 1 — La ferme dont personne ne voulait** : S’installer, et recevoir le marteau d’Igor · Retaper la cabane au marteau (bois et pierres) · Tendre l’oreille, trois nuits, sur ta ferme · Fouiller la cabane retapée : une page dépasse du plancher
 - [ ] **Les premières cultures** : Bêcher 6 carrés de terre (mode labour 🟫) · Semer des graines · Récolter quelque chose · Vendre 3 objets à l’étal
 - [ ] **Chez soi** : Fabriquer un objet à l’établi · Mettre un objet en vente à l’étal · Atteindre le niveau 4
 - [ ] **Premiers pas** : Ouvrir le sac 🎒, choisir la tente et « Déployer » à côté de la cabane · Dès 18h il fait nuit : dormir sous la tente (attention à être couché(e) à 1h du matin) · Trouver la pioche · Trouver la hache · Aider Rémy le cuistot à réparer son four · Rafistoler la grange
 - [ ] **Se présenter au Maire** : Ce soir, aller au ranch du Maire · Faire connaissance avec les habitants · Quitter le ranch quand tu veux : le temps reprendra
-- [ ] **Le premier champ** : Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe) · Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres) · Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme · Choisir les graines de blé dans le sac et glisser sur les carrés pour semer · Le lendemain, récolter tout le champ d’un coup à la faucille
+- [ ] **Le premier champ** : Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe) · Avoir la pelle 🪏 : elle est dans la grange (rafistole-la avec du bois et des pierres) · Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme · Choisir les graines de blé dans le sac et glisser sur les carrés pour semer · Le lendemain, récolter le champ (à la main, ou d’un coup avec la faucille)
 - [ ] **Le premier étal** : Rencontrer Hailey à l'étal de la place du panneau · Mettre un objet en vente à l'étal · Attendre que quelqu’un l’achète
 - [ ] **La cuisine du chef** : Passer voir Remy au restaurant : il veut t’apprendre à cuisiner · Fabriquer le chaudron · Le poser sur la ferme · Y faire cuire des baies ou des mûres
 - [ ] **Des monstres à la caverne** : Lire la lettre du shérif (boîte aux lettres de la ferme) · Aller voir Jojo, devant son bureau au sud-ouest du centre-ville · Entrer dans la caverne avec l’épée (la grille est tout à l’est de ta ferme)
@@ -21,13 +21,13 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Chapitre 5 — L’enquête** : Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie) · Comprendre ce qui relie les deux disparus · Chercher une page au centre-ville, sur la grande avenue · Chercher une page dans la zone résidentielle
 - [ ] **Chapitre 6 — Le secret de Rouky** : Faire parler Rouky, à la cabane du pêcheur · Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) · Ouvrir la malle de Mel · Chercher une page près de la cabane du pêcheur
 - [ ] **Chapitre 7 — La cave** : Ouvrir la trappe de ta maison et descendre à la cave · Lire la dernière page, dans la cave · Retrouver Mélodie · La ramener au cimetière · Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
-- [ ] **La semaine du Maire — jour 1** : Déployer la tente à côté de la cabane · Trouver la pioche et la hache · Aller à la fête du Maire, ce soir au ranch
-- [ ] **La semaine du Maire — jour 2** : Ramasser 20 bois · Ramasser 10 pierres · Discuter avec 3 habitants
-- [ ] **La semaine du Maire — jour 3** : Répondre à une demande du panneau d’affichage
-- [ ] **La semaine du Maire — jour 4** : Passer voir Remy au restaurant · Aider Remy à réparer son four
-- [ ] **La semaine du Maire — jour 5** : Faire connaissance avec 6 habitants
-- [ ] **La semaine du Maire — jour 6** : Récupérer le chaudron · Faire cuire des baies au chaudron
-- [ ] **La semaine du Maire — jour 7** : Retaper la cabane · Rafistoler la grange (la pelle est dedans)
+- [ ] **Les lettres du Maire — n° 1** : Déployer la tente à côté de la cabane · Trouver la hache · Aller à la fête du Maire, ce soir au ranch
+- [ ] **Les lettres du Maire — n° 2** : Ramasser 20 bois · Discuter avec 3 habitants · Faire une première vente à l’étal
+- [ ] **Les lettres du Maire — n° 3** : Trouver la pioche contre la grange · Ramasser 10 pierres
+- [ ] **Les lettres du Maire — n° 4** : Répondre à une demande du panneau d’affichage
+- [ ] **Les lettres du Maire — n° 5** : Faire connaissance avec 6 habitants
+- [ ] **Les lettres du Maire — n° 6** : Réunir 40 bois et 15 pierres : Igor t’apporte le marteau · Retaper la cabane
+- [ ] **Les lettres du Maire — n° 7** : Rafistoler la grange (la pelle est dedans)
 
 ## Quêtes secondaires
 - [ ] **Red Rhum, le nouveau venu** : Un jeune homme attend sur ta ferme : aller lui parler · Red Rhum s’est installé dans la zone résidentielle… et il t’en veut · Des rumeurs courent sur toi au village · Le train est saboté : il reste à quai · Red Rhum est désormais ton rival… méfie-toi de lui

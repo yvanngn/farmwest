@@ -381,8 +381,24 @@ export const MSG = {
     cabinetVeterinaireEst: '🐾 Le cabinet vétérinaire est construit ! Va l’annoncer à Myst.',
   },
   week1: {
-    nouvelleQueteSemaine: '📜 Nouvelle quête : La semaine du Maire — jour {valeur}',
-    jourReussiPetit: '🎁 Jour {valeur} réussi ! +{money} $ et un petit cadeau du Maire',
+    nouvelleQueteSemaine: '📜 Nouvelle quête : Les lettres du Maire — n° {valeur}',
+    jourReussiPetit: '🎁 Lettre {valeur} réussie ! +{money} $ et un petit cadeau du Maire',
+  },
+  debut: {   // 18/12 : début au rythme du joueur (systems/debut.js)
+    piocheGrange: '⛏️ Quelque chose brille contre le mur de la grange…',
+    lettreFaucille: '📬 Ton blé est mûr ! Un courrier t’attend dans la boîte aux lettres.',
+    lettreHailey: '📬 Un courrier de Hailey t’attend dans la boîte aux lettres.',
+    lettreRouky: '📬 Un os ! Un courrier t’attend dans la boîte aux lettres.',
+    lettreRemy: '📬 Un courrier du Maire t’attend dans la boîte aux lettres.',
+    lettreChamp: '📬 La cabane est retapée ! Un courrier t’attend dans la boîte aux lettres.',
+    recuFaucille: '🔪 Tu as reçu la faucille !',
+  },
+  parfait: {   // 18/12 : coup parfait (systems/parfait.js)
+    coupParfait: '✨ Coup parfait ! +1 {objet}',
+  },
+  perdu: {   // 18/12 : chariot spécial et objet perdu (systems/chariots.js)
+    trouve: '🎁 Un objet perdu dans la caisse : {objet}. Il appartient sûrement à {nom}.',
+    rendu: '💞 Tu as rendu {objet} à {nom} !',
   },
   wild: {
     trouveUneEpee: '🗡️ Tu as trouvé une épée !',

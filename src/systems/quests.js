@@ -43,7 +43,7 @@ export const QUESTS = {
     n: 'Chapitre 1 — La ferme dont personne ne voulait', i: '📖', main: true, fil: 1, order: 101,
     unlock: S => !(S.intro && S.intro.step && S.intro.step !== 'done'),
     steps: [
-      { id: 'marteau', t: 'S’installer, et recevoir le marteau d’Igor (il passe le lendemain)', done: S => S.igorVisit !== 'wait' && !!(S.tools && S.tools.hammer) || isRepaired(S, 'house') },
+      { id: 'marteau', t: 'S’installer, et recevoir le marteau d’Igor', done: S => S.igorVisit !== 'wait' && !!(S.tools && S.tools.hammer) || isRepaired(S, 'house') },
       { id: 'cabane', t: 'Retaper la cabane au marteau (bois et pierres)', done: S => isRepaired(S, 'house') },
       { id: 'nuit', t: 'Tendre l’oreille, trois nuits, sur ta ferme', done: S => nuitEntendue(S) },
       ...PAGE_CABANE
@@ -92,10 +92,10 @@ export const QUESTS = {
     n: 'Le premier champ', i: '🌾', main: true, unlock: S => !!S.mail?.seedsRead,
     steps: [
       { id: 'courrier', t: 'Lire le courrier dans la boîte aux lettres de la ferme (graines de blé en pièce jointe)', done: S => !!S.mail?.seedsRead },
-      { id: 'outils', t: 'Avoir la pelle 🪏 et la faucille : elles sont dans la grange (rafistole-la avec du bois et des pierres)', done: S => !!S.tools?.shovel && !!S.tools?.sickle },   // 25/11 : la quête du niveau 3 explique d'abord où trouver les outils
+      { id: 'outils', t: 'Avoir la pelle 🪏 : elle est dans la grange (rafistole-la avec du bois et des pierres)', done: S => !!S.tools?.shovel },   // 18/12 : la faucille arrive avec le premier blé mûr (debut.js)   // 25/11 : la quête du niveau 3 explique d'abord où trouver les outils
       { id: 'becher', t: 'Bêcher des carrés de terre à la pelle 🪏, sur l’herbe de la ferme', done: S => Object.keys(S.tilled || {}).length > 0 },
       { id: 'semer', t: 'Choisir les graines de blé dans le sac et glisser sur les carrés pour semer', done: S => Object.values(S.plots || {}).some(p => p.crop === 'wheat') || !!S.quests?.champ?.recolte },
-      { id: 'recolter', t: 'Le lendemain, récolter tout le champ d’un coup à la faucille', done: S => !!S.quests?.champ?.recolte }
+      { id: 'recolter', t: 'Le lendemain, récolter le champ (à la main, ou d’un coup avec la faucille)', done: S => !!S.quests?.champ?.recolte }
     ]
   },
   // 20/11 : Suzie, à l'étal de la place, apprend à vendre
@@ -271,7 +271,7 @@ export function filEtat(S) {
 
 // 27/11 (soir, chantier « début du jeu ») : la semaine du Maire — une quête par lettre (jour 1 à 7), objectifs du jour.
 for (const [i, L] of WEEK1.entries()) QUESTS['semaine' + (i + 1)] = {
-  n: `La semaine du Maire — jour ${i + 1}`, i: '✉️', main: true, order: 1, xp: 20,
+  n: `Les lettres du Maire — n° ${i + 1}`, i: '✉️', main: true, order: 1, xp: 20,
   unlock: S => !!S.week1 && S.week1.read > i,
   steps: L.goals.map((x, k) => ({ id: 'g' + k, t: x.t, done: S => !!S.week1 && S.week1.read > i && x.done(S, S.week1.base[i]) }))
 };

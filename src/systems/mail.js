@@ -8,7 +8,8 @@ import { ALCHEMY_LEVEL, LUNA_MAIL } from './alchemy.js';
 import { ZOO_MAIL } from './zoo.js';
 import { readLetter, golgo } from './golgolas.js';
 import { bigRock, readRockLetter } from './bigrock.js';
-import { week1Unread, readWeek1 } from './week1.js';
+import { week1Unread, readWeek1, debut2 } from './week1.js';
+import { debutUnread, readDebut } from './debut.js';   // 18/12 : début au rythme du joueur
 import { MSG, fill } from '../data/messages.js';
 import { ETAL_TEXTS } from '../data/etaltexts.js';   // 05/12 : courrier du panneau des demandes   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
@@ -63,14 +64,14 @@ export const LEVEL_GIFTS = {
 };
 const M = S => (S.mail ||= {});
 export const seedMail = S => S.mail || {};
-export const hasUnread = S => !!(seedMail(S).merlin && !seedMail(S).merlinRead) || !!(seedMail(S).demandes && !seedMail(S).demandesRead) || week1Unread(S) || Object.keys(LEVEL_GIFTS).some(L => seedMail(S)['cadeau' + L] && !seedMail(S)['cadeau' + L + 'Read']) || !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
+export const hasUnread = S => !!(seedMail(S).merlin && !seedMail(S).merlinRead) || !!(seedMail(S).demandes && !seedMail(S).demandesRead) || week1Unread(S) || debutUnread(S) || Object.keys(LEVEL_GIFTS).some(L => seedMail(S)['cadeau' + L] && !seedMail(S)['cadeau' + L + 'Read']) || !!(seedMail(S).zoo && !seedMail(S).zooRead) || !!(seedMail(S).bottes && !seedMail(S).bottesRead) || !!(seedMail(S).luna && !seedMail(S).lunaRead) || !!(seedMail(S).seeds && !seedMail(S).seedsRead) || !!(seedMail(S).tisane && !seedMail(S).tisaneRead) || !!(seedMail(S).rouky && !seedMail(S).roukyRead) || !!(seedMail(S).monstres && !seedMail(S).monstresRead) || !!(seedMail(S).forge && !seedMail(S).forgeRead) || !!(golgo(S).letter && !golgo(S).read) || !!(bigRock(S).letter && !bigRock(S).read);
 
 // Au lever du jour : si l'on avait la pelle la veille, le courrier arrive.
 // Le courrier de la tisane arrive dès qu'on atteint le niveau 3 (main.js, sur l'événement levelUp).
 // Courriers des niveaux (appelé au passage de niveau, au chargement d'une partie et chaque matin).
 export function levelMails(g, lvl) {
-  const m = M(g.S); let n = 0;
-  for (const [k, L] of [['tisane', TISANE_LEVEL], ['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL], ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL], ['luna', ALCHEMY_LEVEL], ['bottes', 11], ['zoo', 12], ['merlin', MAGIE_LEVEL]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
+  const m = M(g.S); let n = 0; const rythme = debut2(g.S);   // 18/12 : graines et lettre de Rouky suivent les progrès (debut.js)
+  for (const [k, L] of [['tisane', TISANE_LEVEL], ...(rythme ? [] : [['seeds', SEED_LEVEL], ['rouky', ROUKY_LEVEL]]), ['monstres', MONSTRES_LEVEL], ['forge', FORGE_LEVEL], ['luna', ALCHEMY_LEVEL], ['bottes', 11], ['zoo', 12], ['merlin', MAGIE_LEVEL]]) if (lvl >= L && !m[k]) { m[k] = true; n++; }
   for (const L of Object.keys(LEVEL_GIFTS)) if (lvl >= +L && !m['cadeau' + L]) { m['cadeau' + L] = true; n++; }   // 27/11 (soir)
   const S = g.S, jour = ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
   if (jour >= 2 && !m.demandes && !(S.etal && S.etal.demOn)) { m.demandes = true; n++; }   // 05/12 : 2e jour sans avoir lu le panneau des demandes
@@ -84,6 +85,7 @@ export function openMailbox(g) {
   const S = g.S, m = M(S);
   if (m.demandes && !m.demandesRead) { m.demandesRead = true; g.bus.emit('say', { name: ETAL_TEXTS.courrierDemandesTitre, color: '#7cc8c0', lines: ETAL_TEXTS.courrierDemandes }); g.bus.emit('sfx', 'ui'); return 'demandes'; }   // 05/12
   if (week1Unread(S)) { readWeek1(g); return 'semaine'; }
+  { const k = readDebut(g); if (k) return k; }   // 18/12 : faucille, coup de pouce de Hailey, Remy
   // 27/11 (soir) : la lettre du Maire du jour (semaine 1)
   if (m.seeds && !m.seedsRead) {
     m.seedsRead = true;

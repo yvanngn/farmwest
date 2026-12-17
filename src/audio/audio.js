@@ -212,6 +212,7 @@ export function createAudio(g, storage) {
     chop: t => { burst(t, 0.12, 'bandpass', 900, 0.5, 2); blip(t, 'sine', 140, 0.12, 0.35, 60); },
     pick: t => { blip(t, 'square', 1400, 0.08, 0.12, 900); burst(t, 0.1, 'highpass', 2500, 0.25); },
     break: t => { burst(t, 0.35, 'lowpass', 700, 0.5); blip(t, 'sine', 110, 0.3, 0.3, 45); },
+    parfait: t => { burst(t, 0.25, 'lowpass', 900, 0.4); [0, 7, 12, 19].forEach((s, k) => blip(t + 0.04 + k * 0.05, 'triangle', hz(36 + s), 0.22, 0.12)); },   // 18/12 : coup parfait
     plant: t => blip(t, 'sine', 520, 0.08, 0.25, 300),
     harvest: t => { blip(t, 'triangle', hz(24), 0.12, 0.22); blip(t + 0.07, 'triangle', hz(28), 0.16, 0.22); blip(t + 0.14, 'sine', hz(36), 0.25, 0.1); },
     coin: t => { blip(t, 'square', 988, 0.08, 0.12); blip(t + 0.08, 'square', 1319, 0.3, 0.12); },

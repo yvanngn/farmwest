@@ -2,7 +2,7 @@
 import { $ } from './dom.js';
 import { heldAct } from '../systems/movement.js';
 
-export function createControls(g, input, { onAct, onRun, frontTool, onTools, onItems }) {
+export function createControls(g, input, { onAct, onRun, onRelease, frontTool, onTools, onItems }) {
   // 21/11 : joystick « flottant » façon Brawl Stars. On pose le doigt n'importe où sur la moitié gauche de l'écran : le
   // joystick apparaît sous le doigt ; si le doigt sort du cercle, le joystick le suit ; au-delà d'une petite zone morte,
   // on avance à pleine vitesse dans la direction du doigt. Au relâchement, il revient à sa place, en transparence.
@@ -64,9 +64,9 @@ export function createControls(g, input, { onAct, onRun, frontTool, onTools, onI
   // Bouton d'action : un appui = une action ; maintenu = l'action se répète (couper, miner…).
   const bAct = $('#bAct'); let rep = null;
   // 26/11 (demande de l'utilisateur) : on marche et on appuie sur le bouton → on court (tant qu'il reste appuyé)
-  const stop = () => { clearInterval(rep); rep = null; bAct.classList.remove('presse'); g.running = false; };
+  const stop = () => { clearInterval(rep); rep = null; bAct.classList.remove('presse'); g.running = false; if (onRelease) onRelease(); };   // 18/12 : relâcher = coup parfait possible (parfait.js)
   const walking = () => !!(input.keys.ax || input.keys.ay || input.keys.up || input.keys.down || input.keys.left || input.keys.right);
-  bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse');
+  bAct.addEventListener('pointerdown', e => { e.preventDefault(); bAct.setPointerCapture(e.pointerId); bAct.classList.add('presse'); g.actDown = g.now();
     clearInterval(rep);
     if (walking()) { onRun(); g.running = true; rep = setInterval(() => { if (heldAct(walking(), g.player.blocked, g.player.blocked ? frontTool() : null)) { g.running = false; onAct(false); } else g.running = true; }, 340); return; }   // 01/12 : appui en marchant = on court ; dès qu'on s'arrête devant un arbre, la hache frappe (avant : rien ne se passait tant que le bouton restait maintenu)
     onAct(true); rep = setInterval(() => onAct(false), 340); });

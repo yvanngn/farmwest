@@ -222,6 +222,8 @@ import { bynouPos } from '../systems/bynou.js';
 import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete.js';
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
+import { debut2 } from '../systems/rythme.js';
+import { sparkOn } from '../systems/parfait.js';
 import { wantsTalk } from '../systems/offres.js';
 import { petiteMain, bynouCoup } from '../systems/coupsdemain.js';   // 17/12
 import { HORS_LA_LOI } from '../data/horslaloi.js';
@@ -654,6 +656,11 @@ let swing = null;
       for (let k = 0; k < 11; k++) R(2 + k, Math.round(k * .55), 2, 2, k % 3 ? '#a8774a' : '#8a5a32');   // manche qui dépasse, un peu tombant
       R(12, 5, 2, 2, '#5b3a22');
     } });
+    if (sparkOn(g) && g.spark.scene === scene) { const sp = g.spark; list.push({ z: 1e5, d: () => {   // 18/12 : coup parfait : l'étincelle avant le dernier coup (parfait.js)
+      const ms = performance.now(), cx = sp.x * T + 8, cy = sp.y * T + 2, a = .6 + .4 * Math.sin(ms / 40), r = 3 + 3 * a;
+      ctx.globalAlpha = a; ctx.fillStyle = '#fff6c0'; ctx.fillRect(cx - r, cy - .5, r * 2, 1); ctx.fillRect(cx - .5, cy - r, 1, r * 2);
+      ctx.fillRect(cx - 2, cy - 2, 1, 1); ctx.fillRect(cx + 1, cy - 2, 1, 1); ctx.fillRect(cx - 2, cy + 1, 1, 1); ctx.fillRect(cx + 1, cy + 1, 1, 1);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 1, cy - 1, 2, 2); ctx.globalAlpha = 1; } }); }
     if (scene === 'farm') for (const t of FIELD_TOOLS) if (fieldToolAt(S, t.x, t.y)) list.push({ z: 1e5, d: () => {   // 03/12 (l'utilisateur) : la pioche et la hache scintillent pour qu'on les trouve
       const ms = performance.now(), cx = t.x * T + 8, cy = t.y * T + (t.tool === 'axe' ? -2 : 4);
       for (let i = 0; i < 2; i++) { const p = ((ms / 900) + i * .5) % 1, a = Math.sin(p * Math.PI), r = 1 + a * 3.5, ox = i ? 5 : -4, oy = i ? -5 : 1;
@@ -759,7 +766,7 @@ let swing = null;
     } });
     if (scene === 'grange') {
       // outils au sol (avec un éclat) et passages encore fermés
-      for (const p of PICKUPS) if (!S.grange.found.includes(p.tool)) list.push({ z: p.y + .5, d: () => {
+      for (const p of PICKUPS) if (!S.grange.found.includes(p.tool) && !(p.tool === 'sickle' && debut2(S))) list.push({ z: p.y + .5, d: () => {
         const im = toolImg(p.tool), b = Math.round(Math.sin(now / 300) * 1.5);
         ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(p.x * T + 3, p.y * T + 12, 10, 2);
         if (im.complete) ctx.drawImage(im, p.x * T, p.y * T - 2 + b);

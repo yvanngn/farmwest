@@ -1,5 +1,5 @@
 // 17/12 : chariots cassés à démonter et agrandissement du sac avec leurs pièces. Logique pure.
-import { CHARIOT_POIDS, CHARIOT_MAX, CHARIOT_CHANCE, CHARIOT_DAYS, CHARIOT_FROM, CHARIOT_W, CHARIOT_HP, CHARIOT_STEPS, PARTS, SAC_STEP, SAC_PALIERS } from '../data/chariots.js';
+import { CHARIOT_PERDU, CHARIOT_POIDS, CHARIOT_MAX, CHARIOT_CHANCE, CHARIOT_DAYS, CHARIOT_FROM, CHARIOT_W, CHARIOT_HP, CHARIOT_STEPS, PARTS, SAC_STEP, SAC_PALIERS } from '../data/chariots.js';
 import { LAYOUTS } from '../world/scenes.js';
 import { isSolid } from '../world/map.js';
 import { add, has, scatter, slots } from './inventory.js';
@@ -11,6 +11,8 @@ import { bump } from './stats.js';
 import { rollCoupure } from './gazette.js';
 import { GAZETTE_CHARIOT } from '../data/gazette.js';
 import { MSG, fill } from '../data/messages.js';
+import { PERDUS, PERDU_POINTS } from '../data/debut.js';
+import { ITEMS } from '../data/items.js';
 
 const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 // Place libre : le chariot et une case tout autour, loin des sorties (il ne bouche jamais un passage).
@@ -29,6 +31,7 @@ export function placeChariot(g, sc) {
   if (!spots.length) return null;
   const [x, y] = spots[Math.min(spots.length - 1, g.rnd() * spots.length | 0)];
   const C = { scene: sc, x, y, step: 0, hp: CHARIOT_HP, day: dayNum(S) };
+  { const id = perduLibre(S); if (id && g.rnd() < CHARIOT_PERDU) C.perdu = id; }   // 18/12 : chariot spécial
   (S.chariots ||= []).push(C); return C;
 }
 // Chaque matin : les vieux chariots s'en vont ; de temps en temps un nouveau arrive, dans une zone qui n'en a pas et qui n'est
@@ -59,7 +62,23 @@ export function hitChariot(g, x, y) {
   g.bus.emit('toast', MSG.chariots[st.id]); g.bus.emit('sfx', 'levelup');
   gainPxp(g, XP.small, 'chariot');
   if (fini) { bump(g, 'chariots'); rollCoupure(g, GAZETTE_CHARIOT); }
+  if (fini && C.perdu) { scatter(g, C.perdu, 1, cx, cy); g.bus.emit('pop', { t: ITEMS[C.perdu].i, x: cx, y: cy }); g.bus.emit('toast', fill(MSG.perdu.trouve, { objet: ITEMS[C.perdu].n, nom: PERDUS[C.perdu].nom })); }
   return 'hit';
+}
+
+/* ---------- 18/12 (décision de l'utilisateur) : chariot spécial, objet perdu à rendre à un habitant ---------- */
+// Un objet ni rendu, ni dans le sac, ni déjà dans un chariot ou au sol.
+export function perduLibre(S) {
+  const pris = new Set([...Object.keys(S.perdus || {}), ...(S.chariots || []).map(c => c.perdu), ...(S.drops || []).map(d => d.id)].filter(Boolean));
+  return Object.keys(PERDUS).find(id => !pris.has(id) && !((S.inv || {})[id] > 0)) || null;
+}
+// En parlant au propriétaire avec son objet dans le sac : il le reprend, et l'amitié monte (une fois par objet).
+export function perduTalk(g, id, say) {
+  const S = g.S, obj = Object.keys(PERDUS).find(k => PERDUS[k].to === id && (S.inv || {})[k] > 0); if (!obj) return false;
+  add(g, obj, -1); (S.perdus ||= {})[obj] = 1;
+  const r = S.social && S.social[id]; if (r) r.points = (r.points || 0) + PERDU_POINTS;
+  say([PERDUS[obj].merci], { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.perdu.rendu, { objet: ITEMS[obj].n, nom: PERDUS[obj].nom })); } });
+  g.bus.emit('inv'); return true;
 }
 
 /* ---------- Agrandir le sac ---------- */

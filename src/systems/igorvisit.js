@@ -3,7 +3,10 @@
 // S.igorVisit : 'wait' (après l'intro) → 'due' (jour 2) → 'talk' (il parle) → 'done'. Logique pure.
 import { IGOR_VISIT } from '../data/igorvisit.js';
 import { genre } from '../core/genre.js';
-export function igorDayStart(S) { if (S.igorVisit === 'wait' && (S.day || 1) >= 2) S.igorVisit = 'due'; }
+import { debut2, CABANE_NEED } from './week1.js';
+// 18/12 (l'utilisateur) : partie au rythme du joueur : Igor vient quand la 6e lettre du Maire est lue et qu'on a de quoi retaper la cabane.
+export const igorReady = S => !debut2(S) ? (S.day || 1) >= 2 : S.week1.read >= 6 && Object.entries(CABANE_NEED).every(([k, n]) => ((S.inv || {})[k] || 0) >= n);
+export function igorDayStart(S) { if (S.igorVisit === 'wait' && igorReady(S)) S.igorVisit = 'due'; }
 // À appeler souvent : lance la visite quand on est sur sa ferme, sans bulle ni scène en cours.
 export function igorTick(g, busy) {
   const S = g.S; igorDayStart(S);

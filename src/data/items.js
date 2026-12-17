@@ -87,6 +87,11 @@ export const ITEMS = {
   bed: { n: 'Lit', p: 0, i: '🛏️', keep: true },                 // 18/11 : plan acheté chez Harry, s'installe dans la cabane
   pepite: { n: 'Pépite d’or', p: 100, i: '✨' },                // 27/11 (nuit) : rare, en creusant un tas (3 % 💡)
   bone: { n: 'Os', p: 2, i: '🦴' },                              // lot 12 : trouvé en creusant les petits tas ; Rox en raffole
+  perdu_pince: { n: 'Pince de forge perdue', p: 0, i: '🔧', keep: true, perdu: true },   // 18/12 : objets perdus des chariots spéciaux (data/debut.js) 💡
+  perdu_hamecons: { n: 'Boîte d’hameçons perdue', p: 0, i: '🪝', keep: true, perdu: true },
+  perdu_louche: { n: 'Louche perdue', p: 0, i: '🥄', keep: true, perdu: true },
+  perdu_montre: { n: 'Montre à gousset perdue', p: 0, i: '⏱️', keep: true, perdu: true },
+  perdu_rabot: { n: 'Rabot perdu', p: 0, i: '🪚', keep: true, perdu: true },
   manteau: { n: 'Manteau d’hiver', p: 150, i: '🧥', keep: true, buy: 400, equip: 'corps' },
   bottes_vent: { n: 'Bottes de vent', p: 0, i: '👢', keep: true, equip: 'pieds', speed: 3, f: 1 },   // 20/11 : ×3 (avant ×4) en marchant (offertes à Yvan ; objet à gagner plus tard)   // protège du froid de la montagne (💡 vendu à l'étal du marché)
   barbe_papa: { n: 'Barbe à papa', p: 5, i: '🍭', eat: { e: 8 } },

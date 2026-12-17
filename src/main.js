@@ -23,6 +23,8 @@ import { autoLandscape } from './ui/screen.js';
 import { setupInstall } from './ui/install.js';
 import { levelMails } from './systems/mail.js';
 import { week1Tick, week1Rewards } from './systems/week1.js';
+import { releaseHit } from './systems/parfait.js';   // 18/12 : coup parfait
+import { debutTick } from './systems/debut.js';   // 18/12 : début au rythme du joueur
 import { rotatePlace, cancelPlace } from './systems/furniture.js';
 import { levelOf } from './systems/level.js';
 import { ouvrirMiniJeu } from './ui/minijeux.js';   // 04/12 (patch 0.7)
@@ -79,7 +81,8 @@ import { BIRTHDAY } from './data/tastes.js';
 import { isBirthday } from './systems/social.js';
 import { autoPickup } from './systems/grange.js';
 import { pickTestSword } from './systems/wild.js';
-import { ensureNature, rainbowTick, pickFlower, digTreasure } from './systems/nature.js';
+import { ensureNature, rainbowTick, pickFlower, digTreasure, hitNature } from './systems/nature.js';
+import { hitObject } from './systems/resources.js';   // 18/12 : coup parfait (relâcher)
 import { doorAt, syncForest, syncZones } from './world/scenes.js';
 import { marcheEntre } from './systems/entree.js';   // 04/12 (I8) : syncForest, syncZones
 import { pickDrops, dropsAt, swapDrop, stackSize } from './systems/inventory.js';
@@ -415,6 +418,12 @@ function previewTool() {
   return t && hasTool(S, t) ? t : 'hand';
 }
 let actHeldDlg = false;
+// 18/12 (décision de l'utilisateur) : coup parfait : relâcher pendant l'étincelle donne le dernier coup tout de suite, avec un bonus.
+function actRelease() {
+  if (g.actDown == null) return; g.actDown = null;
+  if (withView(g, () => releaseHit(g, s => s.nature ? hitNature(g, s.x, s.y) : hitObject(g, s.x, s.y))) && pendingHit) { clearTimeout(pendingHit); pendingHit = null; }
+}
+addEventListener('keyup', e => { if (e.key === ' ') actRelease(); });
 function doAction(first = true) { return withView(g, () => doAction0(first)); }   // 25/11 : chez un voisin, on vise SES arbres
 function doAction0(first = true) {
   // 24/11 (demande de l'utilisateur) : pendant une bulle (habitant, conseil, scène), le bouton d'action fait avancer le texte
@@ -451,13 +460,13 @@ function doAction0(first = true) {
   }
   act(g, ft.tx, ft.ty);
 }
-const controls = createControls(g, input, { onAct: doAction, onRun: () => { actHeldDlg = false; }, frontTool: () => withView(g, previewTool), onTools: () => wheel.open('tools'), onItems: () => invGrid.open() });
+const controls = createControls(g, input, { onAct: doAction, onRun: () => { actHeldDlg = false; }, onRelease: actRelease, frontTool: () => withView(g, previewTool), onTools: () => wheel.open('tools'), onItems: () => invGrid.open() });
 const hotbar = createHotbar(g, audio);
 const hud = createHud(g, controls);
 addEventListener('keydown', e => {
   if (!started || introActive(g.S) || custom.isOpen() || title.isOpen() || dialog.isOpen || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
   const k = e.key.toLowerCase();
-  if (k === ' ') { e.preventDefault(); doAction(); }
+  if (k === ' ') { e.preventDefault(); if (!e.repeat || g.actDown == null) g.actDown = g.now(); doAction(); }
   else if (/^[1-8]$/.test(k)) { e.preventDefault(); hotbar.pick(+k - 1); }   // barre d'outils
   else if (k === 'tab') { e.preventDefault(); wheel.open('tools'); }
   else if (k === 'i') invGrid.open();
@@ -613,7 +622,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {tirerCoup(g); igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); if (!dialog.isOpen && !g.battle) { journalTick(g); bateeTick(g); } ecoleTick(g); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {tirerCoup(g); igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); if (!dialog.isOpen && !g.battle) { journalTick(g); bateeTick(g); } ecoleTick(g); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); debutTick(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

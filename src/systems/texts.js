@@ -2,6 +2,7 @@ import * as MG from '../data/magie.js';
 import { PRESENTATIONS, JOURS, DEJA_PARLE, ATTENTE } from '../data/jours.js';
 import { PERSO_TEXTS } from '../data/persotexts.js';   // 05/12
 import { IGOR_VISIT } from '../data/igorvisit.js';
+import { DEBUT_TXT, PERDUS } from '../data/debut.js';   // 18/12
 import { CLAVIER_TXT } from '../data/clavier.js';
 import { OUTILS_TXT } from '../data/outils.js';
 import { NETCLOCK_TXT } from '../data/netclock.js';
@@ -56,7 +57,7 @@ const AUTRES = {
   'Personnalisation avancée': { PERSO_TEXTS },
   'Magie de Merlin (14/12)': { MERLIN_MAIL: MG.MERLIN_MAIL, MERLIN_QUETE: MG.MERLIN_QUETE, MERLIN_ATTENTE: MG.MERLIN_ATTENTE, MERLIN_POTION: MG.MERLIN_POTION, MERLIN_APRES: MG.MERLIN_APRES, MAGIE_TEXTES: MG.MAGIE_TEXTES, SORTS: MG.SORTS },   // 14/12   // 05/12   // textes hors des habitants : groupe → racine
   ...Object.fromEntries(Object.entries(MSG).map(([sys, o]) => ['Messages : ' + sys, { ['MSG_' + sys]: o }])),   // 04/12 (demande de l'utilisateur)
-  'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (jour 2)': { IGOR_VISIT }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
+  'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (marteau)': { IGOR_VISIT }, 'Début au rythme du joueur': { DEBUT_TXT }, 'Objets perdus (chariots)': { PERDUS }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
   'Fil rouge (Mélodie)': { FIL, JOURNAL, JOURNAL_TXT }, 'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
   'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Quêtes proposées par les habitants': { OFFRES, OFFRE_TXT }, 'Coups de main': { COUPS: COUP_TEXTES, COUPS_TXT, COUP_LIEUX }, 'Gazette de Farmwest': { GAZETTE, GAZETTE_LINES }, 'Hors-la-loi et primes': { HORS_LA_LOI, PRIMES_TXT }, 'Caverne sombre (salles)': { CHEMIN, CAVERNE_TXT }, 'Rivière et virevoltants': { RIV_TXT }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },

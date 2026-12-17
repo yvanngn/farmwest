@@ -16,22 +16,29 @@ Pour le remettre à jour : relancer `node tools/simu-massive.mjs 25 120` et repo
 - **Un coup de marteau** (réparations) coûte 0,2 ⚡ ; cueillir (couteau), parler, vendre et cuisiner ne coûtent rien.
 - **L'argent de l'étal** arrive la nuit (coursier). **Les objets laissés au sol disparaissent la nuit** (sauf les outils).
 
-## Semaine 1 : la semaine du Maire (un guide, pas une obligation)
-Une lettre du Maire chaque matin dans la boîte aux lettres, avec 1 à 3 objectifs et une récompense. Le joueur moyen la finit **vers le jour 7 à 10**.
+## Semaine 1 : les lettres du Maire, au rythme du joueur (18/12)
+Plus une lettre par jour : chaque lettre arrive **le matin qui suit la réussite de la précédente** ; les outils et le premier champ suivent
+les progrès, plus le jour ni le niveau. ⚠️ Jours ci-dessous : **une seule partie du robot** (`node tools/joueur.mjs 30 1`, il joue vite),
+pas encore des médianes : relancer `node tools/simu-massive.mjs 25 120` pour les remettre à jour.
 
-| Jour | Ce qui se passe (jour médian de la 1re fois) |
-|---|---|
-| 1 | Arrivée devant la ferme ; **tente** ; **pioche** (contre la grange) et **hache** (dans le grand arbre) ; carrière, centre-ville, place, ranch ; bois et pierres. |
-| 2 | **Igor apporte le marteau** (jour 1 ou 2) ; **fête du Maire** au ranch le soir (on y rencontre les habitants) ; **couteau** (Remy, four réparé : 30 pierres + 15 bois) ; plan du **chaudron** ; fleurs. |
-| 3 | **Chaudron** fabriqué (10 pierres + 5 bois) et posé ; 1re **demande du panneau**. |
-| 4 | **Cabane retapée** (40 bois + 15 pierres au marteau) ; 1re **confiture** ; 1er objet à l'**étal** ; établi. |
-| 5 | Niveau 4 ; **courrier des graines** (niveau 3) ; 1er cadeau à un habitant. |
-| 6 | **Plage** et **Rouky** (lettre au niveau 4) ; champignons. |
-| 7 | **Grange rafistolée** (100 bois + 60 pierres) → **faucille** et **pelle** ; lettres de **Golgolas** et du **gros rocher** (niveau 5). |
+| Lettre | Objectifs | Ce qui arrive (jour du robot) |
+|---|---|---|
+| 1 | tente, **hache** (grand arbre), fête du Maire | j1-2 |
+| 2 | 20 bois, 3 voisins, **1re vente à l'étal** | j2 |
+| 3 | **pioche** (contre la grange, le lendemain de la 1re vente), 10 pierres | j3 |
+| 4 | une demande du panneau | j4 |
+| 5 | six habitants | j5 |
+| 6 | 40 bois + 15 pierres → **Igor apporte le marteau** ; cabane retapée → **courrier des graines** (premier champ) | j6 |
+| 7 | grange rafistolée → **pelle** | j8 |
+
+- **Après la semaine** (💡) : le Maire parle du four de **Remy** (couteau, chaudron, cueillette).
+- **Faucille** : par courrier avec le premier blé mûr (avant : à la main). **Canne** : la lettre de Rouky arrive avec le premier os (petits tas, pelle).
+- **Joueur lent** : si rien n'avance pendant 2 jours (💡), Hailey écrit pour rappeler l'étal.
+- Moment creux possible : entre la lettre 2 et la 1re vente (l'argent de l'étal arrive la nuit) ; la lettre de Hailey le couvre.
 
 ## Jours 8 à 30 : le premier mois
 - **Jour 8** : lettre du shérif (niveau 5) → **épée** chez Jojo → **caverne** (combats au tour par tour). Le joueur perd souvent (voir le rapport) : y aller bien nourri.
-- **Jour 8** : **champ** (bêcher à la pelle, semer, récolter à la faucille le lendemain) ; c'est l'activité la plus rentable par énergie.
+- **Jour 8** : **champ** (dès la cabane retapée ; bêcher à la pelle, semer, récolter le lendemain : la faucille arrive avec le premier blé mûr) ; c'est l'activité la plus rentable par énergie.
 - **Jour 9** : zone de **Golgolas** (météorite de 5 000 coups de pioche, puis 500 bois, 500 pierres, 200 champignons).
 - **Jour 13** : 1re récolte de blé ; **jour 14** : **canne à pêche** (os trouvé dans un petit tas, donné à Rox) → pêche.
 - Chaque jour : demande du panneau (la meilleure source d'argent), cueillette, cuisine, tas à creuser, carrière (6 cailloux repoussent par jour), bois.
