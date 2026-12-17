@@ -91,7 +91,7 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **La grande forêt** : clairières, sentiers, plusieurs essences d'arbres (qui repoussent), cerfs et lapins qui fuient, **sangliers** qui chargent (cuir, défenses), le **Grand Sanglier** dans sa clairière (cuirasse +5, revient 7 jours après) et parfois le **troll des bois** (un jour pair sur deux au plus) qui vend composants, fourrures, massue, potion de force et coca.
 
 ## 15. La caverne sombre
-- **Le chemin principal** (17/12) : 9 salles, toujours les mêmes : l'entrée, le camp aux tartes, l'antre du **Roi des slimes**, la galerie des racines, le camp de Calamity, l'antre du **Golem**, la galerie des rocs, le repaire de Jessie, l'antre de la **Reine araignée**. À l'est on descend, à l'ouest on remonte.
+- **Le chemin principal** (17/12) : 10 salles, toujours les mêmes : l'entrée, le campement des Balton, le camp aux tartes, l'antre du **Roi des slimes**, la galerie des racines, le camp de Calamity, l'antre du **Golem**, la galerie des rocs, le repaire de Jessie, l'antre de la **Reine araignée**. À l'est on descend, à l'ouest on remonte.
 - **Sur le côté** (passage au nord de chaque salle) : des **galeries tirées au hasard**, pour le butin : monstres, pierre, arbres, rocher géant, labyrinthe au trésor (rare : maudit). Une galerie quittée est perdue ; par l'ouest, on revient au chemin.
 - **Le monte-charge** : chaque lieu marquant atteint devient un arrêt. En entrant dans la caverne, on choisit où descendre.
 - Un boss battu revient le lendemain.

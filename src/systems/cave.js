@@ -106,6 +106,6 @@ export function caveMobs(g) {
     const type = pool[g.rnd() * pool.length | 0]; out.push({ type, x, y, hp: MOBS[type].hp, cd: 1, hit: 0, t: g.rnd() * 3, vx: 0, vy: 0 }); k++;
   }
   const B = bossDe(w); if (has(w.type, 'boss') && !(B !== 'dragon' && bossParti(S, B)) && !(B === 'dragon' && S.quests && S.quests.magie && S.quests.magie.dragon)) out.push({ type: B, x: CW / 2, y: CMID + .5, hp: MOBS[B].hp, cd: 1, hit: 0, t: 0, vx: 0, vy: 0, home: { x: CW / 2, y: CMID + .5 } });
-  const C = salle(S); if (C && C.repaire && recherche(S, C.repaire)) out.push({ type: 'hl_' + C.repaire, x: CW / 2, y: CMID + .5, hp: MOBS['hl_' + C.repaire].hp, cd: 1, hit: 0, t: 0, vx: 0, vy: 0, home: { x: CW / 2, y: CMID + .5 } });
+  const C = salle(S); if (C && C.repaire && recherche(S, C.repaire)) for (const t of Object.keys(MOBS).filter(t => MOBS[t].horsLaLoi === C.repaire)) { const i = MOBS[t].bande ? (+t.slice(-1) || 1) - 2.5 : 0, x = CW / 2 + i * .8, y = CMID + .5; out.push({ type: t, x, y, hp: MOBS[t].hp, cd: 1, hit: 0, t: 0, vx: 0, vy: 0, home: { x, y } }); }
   return out;
 }

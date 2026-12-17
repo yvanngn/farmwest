@@ -37,18 +37,18 @@ test('17/12 : gazette — 30 coupures sans doublon, trois avis à leur rang, pat
   assert.equal(new Set(coupures(S)).size, 30); assert.equal(rollCoupure(g, 2), -1); assert.deepEqual(Object.keys(S.primes).sort(), Object.keys(HORS_LA_LOI).sort()); for (const r of ['chapeau_paille', 'foulard', 'gilet_laine']) assert.ok(S.recipes.includes(r));
   const c = croix(S)[0]; assert.equal(creuseCroix(g, c.x, c.y), 'noshovel'); S.tools.shovel = 1; assert.equal(creuseCroix(g, c.x, c.y), 'tresor'); assert.equal(S.money, c.money); assert.equal(creuseCroix(g, c.x, c.y), null);
 });
-test('17/12 : caverne — chemin fixe de 9 salles, galeries au hasard sur le côté, monte-charge, un boss par jour', () => {
+test('17/12 : caverne — chemin fixe de 10 salles, galeries au hasard sur le côté, monte-charge, un boss par jour', () => {
   const { g, S } = makeGame({ state: { scene: 'wild' } }); g.enemies = []; newRoom(g, 0); const a = JSON.stringify(LAYOUTS.wild); assert.ok(coteIci(S));
   newRoom(g, 3); newRoom(g, 0); assert.equal(JSON.stringify(LAYOUTS.wild), a, 'même salle à chaque visite');
   for (const c of CHEMIN) { const L = caveLayout(c.seed, c.type, true).rows; assert.equal(L[0][COTE_X], 'D'); for (let y = 1; y < 18; y++) assert.equal(L[y][COTE_X], '.'); }
   for (let i = 1; i < CHEMIN.length; i++) { assert.equal(caveDoor(g, 'next'), 'room'); assert.equal(S.wild.n, i); if (CHEMIN[i].boss) assert.equal(bossDe(S.wild), CHEMIN[i].boss); }
   assert.equal(caveDoor(g, 'next'), 'fin'); assert.deepEqual(S.caveVu, CHEMIN.filter(c => c.lieu).map(c => c.id));
   S.caveBoss = { reine_araignee: (S.year - 1) * 120 + S.season * 30 + S.day }; assert.ok(!caveMobs(g).some(m => m.type === 'reine_araignee')); S.day++; assert.ok(caveMobs(g).some(m => m.type === 'reine_araignee'));
-  assert.equal(caveDoor(g, 'cote'), 'room'); assert.equal(S.wild.cote, 1); assert.ok(!coteIci(S)); caveDoor(g, 'next'); assert.equal(S.wild.cote, 2); caveDoor(g, 'prev'); caveDoor(g, 'prev'); assert.ok(!S.wild.cote); assert.equal(S.wild.n, 8); assert.ok(S.y < 4, 'on ressort par le nord');
-  let d; g.bus.on('say', x => { d = x; }); assert.ok(ascenseur(g)); assert.equal(d.choices.length, 1 + S.caveVu.length); d.onChoose(2); assert.equal(CHEMIN[S.wild.n].id, 'roi');
+  assert.equal(caveDoor(g, 'cote'), 'room'); assert.equal(S.wild.cote, 1); assert.ok(!coteIci(S)); caveDoor(g, 'next'); assert.equal(S.wild.cote, 2); caveDoor(g, 'prev'); caveDoor(g, 'prev'); assert.ok(!S.wild.cote); assert.equal(S.wild.n, 9); assert.ok(S.y < 4, 'on ressort par le nord');
+  let d; g.bus.on('say', x => { d = x; }); assert.ok(ascenseur(g)); assert.equal(d.choices.length, 1 + S.caveVu.length); d.onChoose(3); assert.equal(CHEMIN[S.wild.n].id, 'roi');
 });
 test('17/12 : hors-la-loi — avis, repaire, reddition, prime chez Jojo, cellule ; la plus ancienne part quand la prison est pleine', () => {
-  const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 1); assert.ok(!caveMobs(g).some(m => m.type === 'hl_billy'), 'sans avis, personne');
+  const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 2); assert.ok(!caveMobs(g).some(m => m.type === 'hl_billy'), 'sans avis, personne');
   avis(S, 'billy'); assert.ok(questVisible(S, 'prime_billy')); assert.ok(caveMobs(g).some(m => m.type === 'hl_billy'));
   assert.ok(capture(g, 'hl_billy')); apresCombat(g); assert.ok(wantsTalk(S, 'jojo')); assert.ok(!caveMobs(g).some(m => m.type === 'hl_billy'));
   assert.ok(primeTalk(g, { name: 'Jojo' })); assert.equal(S.money, HORS_LA_LOI.billy.prime); assert.ok(!primeTalk(g, { name: 'Jojo' })); assert.equal(questProgress(S, 'prime_billy').cur, QUESTS.prime_billy.steps.length);
@@ -65,4 +65,11 @@ test('17/12 : virevoltant — il traverse, on l’attrape : des fibres (jamais d
   const { g, S } = makeGame({ state: { scene: 'place', x: 10, y: 10, weather: 'sun', season: 0, inv: {}, recipes: [] } }); let r; for (let i = 0; i < 700 && r !== 'arrive'; i++) r = vireTick(g, .1); assert.equal(r, 'arrive');
   g.vire.x = S.x; g.vire.y = S.y; assert.equal(vireTick(g, .05), 'attrape'); assert.ok(S.inv.fibre >= 1); assert.ok(S.recipes.includes('tissu_fibre')); assert.ok(!Object.keys(S.inv).some(k => /seed/.test(k))); assert.ok(ITEMS.fibre && HAND_RECIPES.tissu_fibre.out === 'tissu');
   S.weather = 'rain'; g.vireT = 0; assert.equal(vireTick(g, 1), null); assert.ok(!g.vire);
+});
+
+test('17/12 : les frères Balton — quatre dans le même combat, une seule prime, quatre captures', async () => {
+  const { startBattle } = await import('../src/systems/battle.js'), { MOBS } = await import('../src/data/wild.js'), { nbPrises } = await import('../src/systems/primes.js');
+  const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 1); avis(S, 'balton'); g.enemies = caveMobs(g); const F = g.enemies.filter(e => MOBS[e.type].bande); assert.equal(F.length, 4);
+  for (const f of F) assert.equal(LAYOUTS.wild[f.y | 0][f.x | 0], '.', 'sur une case libre');
+  const B = startBattle(g, F[2], []); assert.equal(B.foes.length, 4); assert.ok(capture(g, 'balton')); assert.ok(!capture(g, 'balton')); primeTalk(g, { name: 'Jojo' }); assert.equal(S.money, 100); assert.equal(nbPrises(S), 4); assert.deepEqual(S.prison, ['balton']);
 });

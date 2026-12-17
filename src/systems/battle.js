@@ -44,7 +44,8 @@ const say = (B, t) => { B.log.push(t); if (B.log.length > 4) B.log.shift(); };
 
 export function startBattle(g, first, others = []) {
   if (g.battle) return g.battle;
-  const list = [first, ...others.filter(e => e !== first)].slice(0, MAX_FOES);
+  const bande = (MOBS[first.type] || {}).bande || (others.map(o => (MOBS[o.type] || {}).bande).find(Boolean));   // 17/12 : une bande se bat au complet
+  const list = bande ? (g.enemies || []).filter(e => e.hp > 0 && (MOBS[e.type] || {}).bande === bande) : [first, ...others.filter(e => e !== first)].slice(0, MAX_FOES);
   const foes = list.map(e => { const M = MOBS[e.type] || MOBS.slime_v; return { ref: e, type: e.type || 'slime_v', n: M.n, hp: e.hp ?? M.hp, max: M.hp, atb: g.rnd() * 0.4 }; });
   g.battle = { id: (g.uid || 'moi') + ':' + Math.round(g.now()), foes, hero: { atb: 0.5, defend: false }, turn: false, log: [], over: null, scene: g.S.scene, allies: {} };
   say(g.battle, foes.length > 1 ? `${foes.length} ennemis approchent !` : `${foes[0].n} attaque !`);
@@ -139,7 +140,7 @@ function win(g) {
     if (M.drop) { add(g, M.drop, 1); got.push(ITEMS[M.drop] ? ITEMS[M.drop].n : M.drop); }
     for (const [id, p, n] of M.loot || []) if (g.rnd() < p) { add(g, id, n || 1); got.push(ITEMS[id] ? ITEMS[id].n : id); }
     if (M.money) { const m = M.money[0] + (g.rnd() * (M.money[1] - M.money[0] + 1) | 0); S.money += m; got.push(m + ' $'); }
-    if (M.horsLaLoi) capture(g, f.type);   // 17/12 : il se rend
+    if (M.horsLaLoi) capture(g, M.horsLaLoi);   // 17/12 : il se rend
     if (M.boss && f.type !== 'dragon') (S.caveBoss ||= {})[f.type] = (S.year - 1) * 120 + S.season * 30 + S.day;   // 17/12 : un boss par jour
     const i = g.enemies.indexOf(f.ref); if (i >= 0) g.enemies.splice(i, 1);
   }

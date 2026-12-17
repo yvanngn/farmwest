@@ -272,86 +272,89 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 549. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélodie
 550. *(« Chapitre 7 — La cave » : étape)* La ramener au cimetière
 551. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
-552. *(secondaire « Recherché : Billy the Kick » : titre)* Recherché : Billy the Kick
-553. *(« Recherché : Billy the Kick » : étape)* Trouver et battre Billy the Kick, à l’entrée de la caverne sombre
-554. *(« Recherché : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $)
-555. *(secondaire « Recherché : Calamity Jade » : titre)* Recherché : Calamity Jade
-556. *(« Recherché : Calamity Jade » : étape)* Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes
-557. *(« Recherché : Calamity Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $)
-558. *(secondaire « Recherché : Jessie Jade » : titre)* Recherché : Jessie Jade
-559. *(« Recherché : Jessie Jade » : étape)* Trouver et battre Jessie Jade, tout au fond de la caverne
-560. *(« Recherché : Jessie Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (1000 $)
-561. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1
-562. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane
-563. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache
-564. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch
-565. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2
-566. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois
-567. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres
-568. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants
-569. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3
-570. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage
-571. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4
-572. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant
-573. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four
-574. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5
-575. *(« La semaine du Maire — jour 5 » : étape)* Faire connaissance avec 6 habitants
-576. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6
-577. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron
-578. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron
-579. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7
-581. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans)
+552. *(secondaire « Avis de recherche : Les frères Balton » : titre)* Avis de recherche : Les frères Balton
+553. *(« Avis de recherche : Les frères Balton » : étape)* Trouver et battre Les frères Balton, juste après l’entrée de la caverne sombre
+554. *(« Avis de recherche : Les frères Balton » : étape)* Prévenir Jojo, le shérif : il paie la prime (100 $)
+555. *(secondaire « Avis de recherche : Billy the Kick » : titre)* Avis de recherche : Billy the Kick
+556. *(« Avis de recherche : Billy the Kick » : étape)* Trouver et battre Billy the Kick, non loin de l’entrée de la caverne sombre
+557. *(« Avis de recherche : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (150 $)
+558. *(secondaire « Avis de recherche : Calamity Jade » : titre)* Avis de recherche : Calamity Jade
+559. *(« Avis de recherche : Calamity Jade » : étape)* Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes
+560. *(« Avis de recherche : Calamity Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $)
+561. *(secondaire « Avis de recherche : Jessie Jade » : titre)* Avis de recherche : Jessie Jade
+562. *(« Avis de recherche : Jessie Jade » : étape)* Trouver et battre Jessie Jade, tout au fond de la caverne
+563. *(« Avis de recherche : Jessie Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (300 $)
+564. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1
+565. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane
+566. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache
+567. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch
+568. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2
+569. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois
+570. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres
+571. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants
+572. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3
+573. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage
+574. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4
+575. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant
+576. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four
+577. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5
+578. *(« La semaine du Maire — jour 5 » : étape)* Faire connaissance avec 6 habitants
+579. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6
+580. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron
+581. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron
+582. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7
+584. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans)
 
 ## Courrier (graines de blé et tuto du champ)
 
-582. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver.
-586. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡.
+585. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver.
+589. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡.
 
 ## Courrier du niveau 2 (tisane)
 
-590. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie.
-591. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général »
+593. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie.
+594. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général »
 
 ## Courrier du niveau 4 (Rouky)
 
-592. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.
-593. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »
+595. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville.
+596. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky »
 
 ## Courrier du niveau 5 (le shérif)
 
-594. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest.
-595. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne.
-596. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo »
+597. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest.
+598. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne.
+599. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo »
 
 ## Courrier du niveau 7 (Igor)
 
-597. *(courrier)* « Salut ! C'est Igor, le forgeron.
-598. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor »
+600. *(courrier)* « Salut ! C'est Igor, le forgeron.
+601. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor »
 
 ## Igor (la forge)
 
-599. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement.
-600. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau.
-601. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres.
-602. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger.
+602. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement.
+603. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau.
+604. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres.
+605. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger.
 
 ## Jojo (épée et clé de la caverne)
 
-603. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille.
-604. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière.
-605. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied.
+606. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille.
+607. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière.
+608. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied.
 
 ## Courrier (lettre de Golgolas)
 
-606. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.
+609. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber.
 
 ## Messages à l’écran
 
-609. *(main.js)* 🪑 Meuble gardé dans le sac.
-610. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres !
+612. *(main.js)* 🪑 Meuble gardé dans le sac.
+613. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres !
 
 ## Décor (le héros commente)
 
-637. *(resto)* Le restaurant. Ça sent bon la cuisine.
-638. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine.
-655. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.
+640. *(resto)* Le restaurant. Ça sent bon la cuisine.
+641. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine.
+658. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça.

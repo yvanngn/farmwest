@@ -122,7 +122,7 @@ export function migrate(raw) {
   if (s.look) s.look.backpack = 0;   // 21/11 : plus de sac à dos sur le héros
   if (raw.pages && !raw.gazette) s.gazette = { on: !!raw.pages.on, found: [], tresors: [] };   // 17/12 : les 100 pages (vides) deviennent la gazette
   delete s.pages;
-  if (s.wild && !s.wild.mine && s.wild.n > 8) { s.wild = null; if (s.scene === 'wild') { s.scene = 'foret'; s.x = 28.2; s.y = 9.6; } }   // 17/12 : ancienne salle au hasard, trop profonde
+  if (s.wild && !s.wild.mine && s.wild.n > 9) { s.wild = null; if (s.scene === 'wild') { s.scene = 'foret'; s.x = 28.2; s.y = 9.6; } }   // 17/12 : ancienne salle au hasard, trop profonde
   if (!raw.qacc) s.qacc = null;   // 17/12 : partie d'avant les quêtes à accepter (initOffres)
   if ((s.recipes || []).includes('sac_toile')) { s.recipes = s.recipes.filter(r => r !== 'sac_toile'); if (!s.bagToile) { s.inv = { ...s.inv }; for (const k of ['chariot_fer', 'chariot_toile', 'chariot_clous']) s.inv[k] = (s.inv[k] || 0) + 1; } }   // 17/12 : patron pas encore cousu → les pièces à la place ; sac déjà cousu : ses 2 places restent
   s.v = CFG.VERSION;

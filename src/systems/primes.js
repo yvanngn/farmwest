@@ -3,7 +3,7 @@ import { HORS_LA_LOI, CELLULES, PRIMES_TXT } from '../data/horslaloi.js';
 import { fill } from '../data/messages.js';
 export const primes = S => S.primes || {};
 export const prison = S => S.prison || [];
-export const nbPrises = S => Object.values(primes(S)).filter(e => e === 'livre').length;
+export const nbPrises = S => Object.keys(primes(S)).filter(id => primes(S)[id] === 'livre').reduce((n, id) => n + (HORS_LA_LOI[id].bande || [0]).length, 0);   // les Balton comptent pour quatre (pénitencier : vers 10)
 export const recherche = (S, id) => primes(S)[id] === 'avis';
 export const aLivrer = S => Object.keys(primes(S)).find(id => primes(S)[id] === 'pris') || null;
 export function avis(S, id) { if (!HORS_LA_LOI[id] || primes(S)[id]) return false; (S.primes ||= {})[id] = 'avis'; return true; }

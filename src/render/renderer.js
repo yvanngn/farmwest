@@ -223,6 +223,7 @@ import { feteOn, BANNER, TABLES, STAGE, MUSICIANS, SPOTS } from '../systems/fete
 import { ITEMS as FETE_ITEMS } from '../data/items.js';
 import { PICKUPS, isBroken } from '../systems/grange.js';
 import { wantsTalk } from '../systems/offres.js';
+import { HORS_LA_LOI } from '../data/horslaloi.js';
 import { pagesIci } from '../systems/fil.js';
 import { croix } from '../systems/gazette.js';
 import { eclats } from '../systems/riviere.js';
@@ -908,7 +909,7 @@ let swing = null;
     for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 17/12 : journal de Mélodie
     for (const c of croix(S)) list.push({ z: c.y + .1, d: () => { const x = c.x * T, y = c.y * T; ctx.fillStyle = '#7a1e14'; for (let k = 0; k < 12; k++) { ctx.fillRect(x + 2 + k, y + 2 + k, 3, 2); ctx.fillRect(x + 13 - k, y + 2 + k, 3, 2); } } });
     for (const o of eclats(S)) list.push({ z: 0, d: () => drawEclat(ctx, o.x * T, o.y * T, now) });
-    for (const p of prisonniers(S)) list.push({ z: p.y, d: () => drawMob(ctx, { type: 'hl_' + p.id, x: p.x, y: p.y }, now) });
+    for (const p of prisonniers(S)) list.push({ z: p.y, d: () => { const B = (HORS_LA_LOI[p.id].bande || [0]).length; for (let k = B; k >= 1; k--) drawMob(ctx, { type: 'hl_' + p.id + (k > 1 ? k : ''), x: p.x + (B > 1 ? (k - 2.5) * .55 : 0), y: p.y }, now); } });   // les Balton : quatre dans la même cellule
     if (S.scene === 'shop_prison') for (const p of PLACES) list.push({ z: p.y + .01, d: () => { const x = p.x * T - 22, y = (p.y - 2.6) * T; for (let k = 0; k < 6; k++) { ctx.fillStyle = '#2a2a30'; ctx.fillRect(x + k * 8, y, 2, 46); ctx.fillStyle = '#7a7e88'; ctx.fillRect(x + k * 8, y, 1, 46); } ctx.fillStyle = '#3a3a42'; ctx.fillRect(x, y, 44, 3); ctx.fillRect(x, y + 43, 44, 3); } });
     if (g.vire && g.vire.scene === S.scene) { const V = g.vire; list.push({ z: V.y, d: () => drawVire(ctx, V) }); }
     for (const C of S.chariots || []) if (C.scene === scene) { list.push({ z: C.y + .8, d: () => drawChariot(ctx, (C.x + 1.5) * T, (C.y + 1) * T, C.step) }); }   // 17/12 : chariot cassé

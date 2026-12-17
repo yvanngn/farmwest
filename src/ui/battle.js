@@ -85,7 +85,7 @@ export function createBattleUI(g, audio) {
     if (fk != null && fk < .35) { ctx.save(); ctx.globalAlpha = .35 * (1 - fk / .35); ctx.fillStyle = '#ff3a28'; ctx.beginPath(); ctx.ellipse(32, 44, 10, 14, 0, 0, 7); ctx.fill(); ctx.restore(); }   // halo rouge sur le héros
     const alive = B.foes; alive.forEach((f, i) => {
       if (f.hp <= 0) return;
-      const hitShake = f.hurt > .6 ? Math.sin(now / 25) * .12 : 0, x = 6.6 + (i % 2) * 1.6 + hitShake, y = 3.3 + i * 0.95, hit = f.hurt > 0;
+      const hitShake = f.hurt > .6 ? Math.sin(now / 25) * .12 : 0, serre = alive.length > 3, x = (serre ? 5 + i * 1.25 : 6.6 + (i % 2) * 1.6) + hitShake, y = serre ? 4.2 + (i % 2) * .4 : 3.3 + i * 0.95, hit = f.hurt > 0;
       if (f.hurt > 0) f.hurt -= .05; if (f.anim > 0) f.anim -= .05;
       if (f.type === 'duel') { drawChar(ctx, (x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0)) * 16, y * 16 + 4, f.look || g.S.look, 2, ((now / 200) | 0) % 4, now); return; }   // 25/11 : duel
       drawMob(ctx, { type: f.type, x: x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0), y, hit }, now);

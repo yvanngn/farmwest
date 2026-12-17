@@ -2,6 +2,7 @@
 // (passage au nord de chaque salle), des galeries tirées au hasard, pour le butin. prof = difficulté des monstres. 💡 plan et valeurs
 export const CHEMIN = [
   { id: 'entree', n: 'L’entrée', type: 'monstres', seed: 1207, prof: 0 },
+  { id: 'balton', n: 'Le campement des Balton', type: 'monstres', seed: 2718, prof: 0, repaire: 'balton', lieu: true },
   { id: 'billy', n: 'Le camp aux tartes', type: 'monstres', seed: 4421, prof: 1, repaire: 'billy', lieu: true },
   { id: 'roi', n: 'L’antre du Roi des slimes', type: 'monstres_boss', seed: 9043, prof: 2, boss: 'roi_slime', lieu: true },
   { id: 'racines', n: 'La galerie des racines', type: 'pierre_arbres', seed: 15331, prof: 4 },

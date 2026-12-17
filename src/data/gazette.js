@@ -9,14 +9,14 @@ export const GAZETTE_LINES = {
 };
 export const GAZETTE_SORTES = { annonce: '📣 Petite annonce', ragot: '🗣️ Ragot', recette: '🧵 Patron', carte: '🗺️ Carte au trésor', avis: '🤠 Avis de recherche' };
 export const GAZETTE_X = {   // effets, par numéro de coupure
-  1: { k: 'avis', id: 'billy' }, 9: { k: 'avis', id: 'rosa' }, 18: { k: 'avis', id: 'vautour' },
+  17: { k: 'avis', id: 'balton' }, 1: { k: 'avis', id: 'billy' }, 9: { k: 'avis', id: 'rosa' }, 18: { k: 'avis', id: 'vautour' },
   4: { k: 'recette', id: 'chapeau_paille' }, 13: { k: 'recette', id: 'foulard' }, 22: { k: 'recette', id: 'gilet_laine' },
   6: { k: 'carte', scene: 'plage', x: 40, y: 12, money: 200 }, 15: { k: 'carte', scene: 'ranch', x: 38, y: 12, money: 300 }, 25: { k: 'carte', scene: 'montagne', x: 41, y: 47, money: 500 },
   2: { k: 'ragot' }, 7: { k: 'ragot' }, 11: { k: 'ragot' }, 16: { k: 'ragot' }, 20: { k: 'ragot' }, 24: { k: 'ragot' }, 28: { k: 'ragot' }
 };
 export const GAZETTE = [
   'Vends cheval, presque neuf. Il recule très bien.',
-  'RECHERCHÉ : Billy the Kick, voleur de tartes. Vu pour la dernière fois à l’entrée de la caverne sombre. Prime : 250 $.',
+  'RECHERCHÉ : Billy the Kick, voleur de tartes. Vu pour la dernière fois non loin de l’entrée de la caverne sombre. Prime : 150 $.',
   'On raconte que le coq du ranch chante à midi parce qu’il fait la grasse matinée.',
   'Perdu : un éperon. Le gauche. Trouvé : un éperon. Le droit.',
   'Le coin couture : un beau chapeau de paille, douze brins, et voilà l’été !',
@@ -24,7 +24,7 @@ export const GAZETTE = [
   'Vieille carte : « De la passerelle, marche vers l’est, jusqu’à la baleine. Creuse avant d’y arriver. »',
   'Il paraîtrait que le forgeron chante des berceuses à son enclume.',
   'Cherche associé pour chercher de l’or. Doit aimer le silence et les haricots.',
-  'RECHERCHÉE : Calamity Jade, pilleuse de diligences et maman de la famille Jade. Son camp serait au cœur de la caverne, après l’antre du Roi. Prime : 500 $.',
+  'RECHERCHÉE : Calamity Jade, pilleuse de diligences. Séparée de Jessie Jade, elle travaille seule. Son camp serait au cœur de la caverne, après l’antre du Roi. Prime : 250 $.',
   'Le train de 10 h arrivera à 11 h. Celui de 11 h ne sait pas encore.',
   'Quelqu’un a encore repeint la vache du Maire. Elle a l’air contente.',
   'Échange trois poules contre une nuit de sommeil. Le coq est offert.',
@@ -32,8 +32,8 @@ export const GAZETTE = [
   'Concours du plus gros potiron : le gagnant ne passe plus la porte de sa grange.',
   'Vieille carte : « Au ranch, à droite de l’enclos des chevaux, là où l’herbe pousse mal. »',
   'La bibliothécaire aurait dit « chut » à un orage. Il se serait arrêté.',
-  'Dentiste de passage samedi. Apporter sa corde.',
-  'RECHERCHÉ : Jessie Jade, chef de bande et papa de la famille Jade (aucun lien avec la petite Jade). Il se terre tout au fond de la caverne, là où personne ne revient. Prime : 1 000 $.',
+  'RECHERCHÉS : les quatre frères Balton, du plus petit au plus grand. Ils campent juste après l’entrée de la caverne sombre. Prime : 100 $ les quatre.',
+  'RECHERCHÉ : Jessie Jade, bandit solitaire depuis sa séparation (aucun lien avec la petite Jade). Il se terre tout au fond de la caverne, là où personne ne revient. Prime : 300 $.',
   'À vendre : parapluie. N’a jamais servi, il ne pleut pas assez.',
   'Deux cow-boys se sont battus en duel. Tous les deux ont perdu leur chapeau.',
   'Avis aux voyageurs : le pont est solide. Enfin, il l’était hier.',
@@ -47,4 +47,4 @@ export const GAZETTE = [
   'Dernière page : « La Gazette s’arrête, faute de nouvelles. Merci à vous, gens de Farmwest. Il se passera bien quelque chose un jour. »'
 ];
 export const COUPURES = GAZETTE.length;
-export const AVIS_AU = { 2: 1, 8: 9, 15: 18 };   // 💡 la 2e, la 8e et la 15e coupure trouvées sont les avis de recherche
+export const AVIS_AU = { 2: 17, 6: 1, 11: 9, 17: 18 };   // 💡 la 2e, la 6e, la 11e et la 17e coupure trouvées sont les avis de recherche

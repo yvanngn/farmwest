@@ -768,146 +768,149 @@
 549. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélodie 🆕
 550. *(« Chapitre 7 — La cave » : étape)* La ramener au cimetière 🆕
 551. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
-552. *(secondaire « Recherché : Billy the Kick » : titre)* Recherché : Billy the Kick 🆕
-553. *(« Recherché : Billy the Kick » : étape)* Trouver et battre Billy the Kick, à l’entrée de la caverne sombre 🆕
-554. *(« Recherché : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $) 🆕
-555. *(secondaire « Recherché : Calamity Jade » : titre)* Recherché : Calamity Jade 🆕
-556. *(« Recherché : Calamity Jade » : étape)* Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes 🆕
-557. *(« Recherché : Calamity Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $) 🆕
-558. *(secondaire « Recherché : Jessie Jade » : titre)* Recherché : Jessie Jade 🆕
-559. *(« Recherché : Jessie Jade » : étape)* Trouver et battre Jessie Jade, tout au fond de la caverne 🆕
-560. *(« Recherché : Jessie Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (1000 $) 🆕
-561. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
-562. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
-563. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
-564. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
-565. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
-566. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
-567. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
-568. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
-569. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
-570. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage 🆕
-571. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
-572. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant 🆕
-573. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four 🆕
-574. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
-575. *(« La semaine du Maire — jour 5 » : étape)* Faire connaissance avec 6 habitants 🆕
-576. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
-577. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron 🆕
-578. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron 🆕
-579. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
-580. *(« La semaine du Maire — jour 7 » : étape)* Retaper la cabane
-581. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
+552. *(secondaire « Avis de recherche : Les frères Balton » : titre)* Avis de recherche : Les frères Balton 🆕
+553. *(« Avis de recherche : Les frères Balton » : étape)* Trouver et battre Les frères Balton, juste après l’entrée de la caverne sombre 🆕
+554. *(« Avis de recherche : Les frères Balton » : étape)* Prévenir Jojo, le shérif : il paie la prime (100 $) 🆕
+555. *(secondaire « Avis de recherche : Billy the Kick » : titre)* Avis de recherche : Billy the Kick 🆕
+556. *(« Avis de recherche : Billy the Kick » : étape)* Trouver et battre Billy the Kick, non loin de l’entrée de la caverne sombre 🆕
+557. *(« Avis de recherche : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (150 $) 🆕
+558. *(secondaire « Avis de recherche : Calamity Jade » : titre)* Avis de recherche : Calamity Jade 🆕
+559. *(« Avis de recherche : Calamity Jade » : étape)* Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes 🆕
+560. *(« Avis de recherche : Calamity Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $) 🆕
+561. *(secondaire « Avis de recherche : Jessie Jade » : titre)* Avis de recherche : Jessie Jade 🆕
+562. *(« Avis de recherche : Jessie Jade » : étape)* Trouver et battre Jessie Jade, tout au fond de la caverne 🆕
+563. *(« Avis de recherche : Jessie Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (300 $) 🆕
+564. *(principale « La semaine du Maire — jour 1 » : titre)* La semaine du Maire — jour 1 🆕
+565. *(« La semaine du Maire — jour 1 » : étape)* Déployer la tente à côté de la cabane 🆕
+566. *(« La semaine du Maire — jour 1 » : étape)* Trouver la pioche et la hache 🆕
+567. *(« La semaine du Maire — jour 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
+568. *(principale « La semaine du Maire — jour 2 » : titre)* La semaine du Maire — jour 2 🆕
+569. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 20 bois 🆕
+570. *(« La semaine du Maire — jour 2 » : étape)* Ramasser 10 pierres 🆕
+571. *(« La semaine du Maire — jour 2 » : étape)* Discuter avec 3 habitants 🆕
+572. *(principale « La semaine du Maire — jour 3 » : titre)* La semaine du Maire — jour 3 🆕
+573. *(« La semaine du Maire — jour 3 » : étape)* Répondre à une demande du panneau d’affichage 🆕
+574. *(principale « La semaine du Maire — jour 4 » : titre)* La semaine du Maire — jour 4 🆕
+575. *(« La semaine du Maire — jour 4 » : étape)* Passer voir Remy au restaurant 🆕
+576. *(« La semaine du Maire — jour 4 » : étape)* Aider Remy à réparer son four 🆕
+577. *(principale « La semaine du Maire — jour 5 » : titre)* La semaine du Maire — jour 5 🆕
+578. *(« La semaine du Maire — jour 5 » : étape)* Faire connaissance avec 6 habitants 🆕
+579. *(principale « La semaine du Maire — jour 6 » : titre)* La semaine du Maire — jour 6 🆕
+580. *(« La semaine du Maire — jour 6 » : étape)* Récupérer le chaudron 🆕
+581. *(« La semaine du Maire — jour 6 » : étape)* Faire cuire des baies au chaudron 🆕
+582. *(principale « La semaine du Maire — jour 7 » : titre)* La semaine du Maire — jour 7 🆕
+583. *(« La semaine du Maire — jour 7 » : étape)* Retaper la cabane
+584. *(« La semaine du Maire — jour 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
 
 ## Courrier (graines de blé et tuto du champ)
 
-582. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
-583. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
-584. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
-585. *(courrier)* 📖 Tuto — ton premier champ :
-586. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
-587. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
-588. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
-589. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
+585. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
+586. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
+587. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
+588. *(courrier)* 📖 Tuto — ton premier champ :
+589. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
+590. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
+591. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
+592. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
 
 ## Courrier du niveau 2 (tisane)
 
-590. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
-591. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
+593. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
+594. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
 
 ## Courrier du niveau 4 (Rouky)
 
-592. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
-593. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
+595. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
+596. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
 
 ## Courrier du niveau 5 (le shérif)
 
-594. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
-595. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
-596. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
+597. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
+598. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
+599. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
 
 ## Courrier du niveau 7 (Igor)
 
-597. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
-598. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
+600. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
+601. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
 
 ## Igor (la forge)
 
-599. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
-600. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
-601. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
-602. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
+602. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
+603. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
+604. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
+605. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
 
 ## Jojo (épée et clé de la caverne)
 
-603. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
-604. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
-605. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
+606. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
+607. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
+608. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
 
 ## Courrier (lettre de Golgolas)
 
-606. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
-607. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
-608. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
+609. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
+610. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
+611. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
 
 ## Messages à l’écran
 
-609. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
-610. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
+612. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
+613. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
 
 ## Décor (le héros commente)
 
-611. *(house)* Un jour cette cabane sera plus belle.
-612. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
-613. *(fence)* Une solide clôture en bois.
-614. *(water)* L'eau est claire. Je crois voir des têtards.
-615. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
-616. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
-617. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
-618. *(gate)* J'entends des bruits visqueux.
-619. *(coop)* Le poulailler. On entend glousser là-dedans.
-620. *(pigsty)* La porcherie. Ça sent… la porcherie.
-621. *(barn)* La bergerie. Une bêle bergerie !
-622. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
-623. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
-624. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
-625. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
-626. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
-627. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
-628. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
-629. *(station)* La petite gare. Le train ne repassera pas avant un moment.
-630. *(rails)* La voie ferrée. Elle file vers le sud.
-631. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-632. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-633. *(T)* Une table en bois, avec une tasse oubliée dessus.
-634. *(P)* Une plante verte. Elle a l'air de bien se porter.
-635. *(C)* Un coffre. Vide, pour l'instant.
-636. *(N)* Un nid douillet, plein de paille.
-637. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
-638. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
-639. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-640. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-641. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-642. *(B)* Un lit fait au carré.
-643. *(F)* La fontaine du village. L'eau chante doucement.
-644. *(L)* Un lampadaire en fer forgé.
-645. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-646. *(b)* Un simple banc.
-647. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-648. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-649. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-650. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-651. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-652. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-653. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-654. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-655. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
-656. *(sea)* La mer. Des voiliers attendent la marée.
-657. *(O)* Le four du restaurant.
-658. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-659. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-660. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-661. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-662. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-663. *(rockGrange)* De la roche dure.
-664. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+614. *(house)* Un jour cette cabane sera plus belle.
+615. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
+616. *(fence)* Une solide clôture en bois.
+617. *(water)* L'eau est claire. Je crois voir des têtards.
+618. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
+619. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
+620. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
+621. *(gate)* J'entends des bruits visqueux.
+622. *(coop)* Le poulailler. On entend glousser là-dedans.
+623. *(pigsty)* La porcherie. Ça sent… la porcherie.
+624. *(barn)* La bergerie. Une bêle bergerie !
+625. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
+626. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
+627. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
+628. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+629. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
+630. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
+631. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
+632. *(station)* La petite gare. Le train ne repassera pas avant un moment.
+633. *(rails)* La voie ferrée. Elle file vers le sud.
+634. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+635. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+636. *(T)* Une table en bois, avec une tasse oubliée dessus.
+637. *(P)* Une plante verte. Elle a l'air de bien se porter.
+638. *(C)* Un coffre. Vide, pour l'instant.
+639. *(N)* Un nid douillet, plein de paille.
+640. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
+641. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
+642. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+643. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+644. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+645. *(B)* Un lit fait au carré.
+646. *(F)* La fontaine du village. L'eau chante doucement.
+647. *(L)* Un lampadaire en fer forgé.
+648. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+649. *(b)* Un simple banc.
+650. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+651. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+652. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+653. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+654. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+655. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+656. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+657. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+658. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
+659. *(sea)* La mer. Des voiliers attendent la marée.
+660. *(O)* Le four du restaurant.
+661. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+662. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+663. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+664. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+665. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+666. *(rockGrange)* De la roche dure.
+667. *(wallGrange)* Des planches couvertes de toiles d'araignée.

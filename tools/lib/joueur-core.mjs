@@ -58,7 +58,8 @@ import { SCENES } from '../../src/world/scenes.js';
 import { jojoTalk, updateWild, caveDoor, enterWild, enterMines } from '../../src/systems/wild.js';
 import { JOURNAL } from '../../src/data/fil.js';
 import { pageLue, journalTick } from '../../src/systems/fil.js';
-import { newRoom, bossDe } from '../../src/systems/cave.js';
+import { CHEMIN } from '../../src/data/caverne.js';
+import { newRoom } from '../../src/systems/cave.js';
 import { merlinTalk, porteMines, aMagie } from '../../src/systems/magie.js';
 import { MERLIN, COMPOS } from '../../src/data/magie.js';
 import { startBattle, tickBattle, heroAct, closeBattle } from '../../src/systems/battle.js';
@@ -253,7 +254,7 @@ const STRATS = [
   { n: 'Merlin', serves: ['magie.tour', 'magie.potion'], want: () => g.S.mail && g.S.mail.merlinRead && !aMagie(g.S) && g.merlinDay !== day() && (!(g.S.quests.magie || {}).demande || Object.keys(COMPOS).every(id => inv(id) > 0)), run: () => {
     g.merlinDay = day(); go('montagne'); safe('Merlin', () => merlinTalk(g, MERLIN)); pass(); go('farm'); } },
   { n: 'boss pour Merlin', serves: ['magie.gelee', 'magie.coeur', 'magie.soie'], want: () => (g.S.quests.magie || {}).demande && !aMagie(g.S) && Object.keys(COMPOS).some(id => !inv(id)) && g.bossDay !== day() && g.S.hp > 0.9 * (g.S.maxHp || 100) && !tired() && foodStock() >= 3 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {
-    g.bossDay = day(); const id = Object.keys(COMPOS).find(id => !inv(id)), boss = COMPOS[id], n = [1, 7, 13].find(k => bossDe({ n: k }) === boss) || 1;
+    g.bossDay = day(); const id = Object.keys(COMPOS).find(id => !inv(id)), boss = COMPOS[id], n = Math.max(0, CHEMIN.findIndex(c => c.boss === boss));
     enterWild(g.S); go('wild'); return combatBoss(() => newRoom(g, n, 'W', false), boss); } },
   { n: 'mines et dragon', serves: ['magie.porte', 'magie.dragon'], want: () => aMagie(g.S) && !(g.S.quests.magie || {}).dragon && g.mineDay !== day() && g.S.hp > 0.9 * (g.S.maxHp || 100) && !tired() && foodStock() >= 5 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {
     g.mineDay = day(); go('montagne'); if (!safe('porte', () => porteMines(g))) return 'porte fermée'; safe('mines', () => enterMines(g)); go('wild');

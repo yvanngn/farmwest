@@ -40,4 +40,4 @@ export const GATE = { x: 29, y: 9 };   // au bout de la forêt (scène « foret 
 
 // 17/12 : les hors-la-loi (data/horslaloi.js)
 import { HORS_LA_LOI } from './horslaloi.js';
-for (const [id, H] of Object.entries(HORS_LA_LOI)) MOBS['hl_' + id] = { n: H.n, horsLaLoi: id, speed: .9, loot: [], ...H.mob };
+for (const [id, H] of Object.entries(HORS_LA_LOI)) (H.bande || [[H.n]]).forEach(([n], i) => { MOBS['hl_' + id + (i ? i + 1 : '')] = { n, horsLaLoi: id, bande: H.bande && id, speed: .9, loot: [], ...H.mob }; });
