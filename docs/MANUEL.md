@@ -91,13 +91,13 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **La grande forêt** : clairières, sentiers, plusieurs essences d'arbres (qui repoussent), cerfs et lapins qui fuient, **sangliers** qui chargent (cuir, défenses), le **Grand Sanglier** dans sa clairière (cuirasse +5, revient 7 jours après) et parfois le **troll des bois** (un jour pair sur deux au plus) qui vend composants, fourrures, massue, potion de force et coca.
 
 ## 15. La caverne sombre
-- **Le chemin principal** (17/12) : 10 salles, toujours les mêmes : l'entrée, le campement des Balton, le camp aux tartes, l'antre du **Roi des slimes**, la galerie des racines, le camp de Calamity, l'antre du **Golem**, la galerie des rocs, le repaire de Jessie, l'antre de la **Reine araignée**. À l'est on descend, à l'ouest on remonte.
+- **Le chemin principal** (17/12) : 10 salles, toujours les mêmes : l'entrée, le camp aux tartes, l'antre du **Roi des slimes**, la galerie des racines, le camp de Calamity, l'antre du **Golem**, la galerie des rocs, le repaire de Jessie, le campement des Balton, l'antre de la **Reine araignée**. À l'est on descend, à l'ouest on remonte.
 - **Sur le côté** (passage au nord de chaque salle) : des **galeries tirées au hasard**, pour le butin : monstres, pierre, arbres, rocher géant, labyrinthe au trésor (rare : maudit). Une galerie quittée est perdue ; par l'ouest, on revient au chemin.
 - **Le monte-charge** : chaque lieu marquant atteint devient un arrêt. En entrant dans la caverne, on choisit où descendre.
 - Un boss battu revient le lendemain.
 
 ## 15 bis. Les hors-la-loi (17/12)
-- Un **avis de recherche** se trouve dans la gazette : il donne un nom et un indice. Le hors-la-loi se cache dans son repaire, dans la caverne. Battu, il **se rend**.
+- Un **avis de recherche** se trouve dans la gazette : il donne un nom et un indice. Le hors-la-loi se cache dans son repaire, dans la caverne. Battu, il **se rend**. Les **frères Balton**, quatre contre un, sont les derniers et les plus durs : leur avis n'arrive qu'après les trois autres captures.
 - **Jojo**, le shérif, paie la prime (un **!** au-dessus de lui) et l'enferme. On peut lui parler à la **prison** (4 cellules) ; quand elle est pleine, le plus ancien part par le train.
 
 ## 16. Combat
@@ -231,6 +231,7 @@ Deux soirs de suite par semaine (tirés au hasard, affichés sur le panneau d’
 
 ## 37. Borne d’arcade « Farm Ball » (saloon)
 La borne est à droite du saloon. 2 $ la partie, +4 $ si on gagne, remboursée en cas de match nul. **Avant la partie** : on choisit le mode (⚽ match 3 contre 3 ou ⚔️ duel, 3 KO) puis son personnage parmi « Toi » et les habitants qu'on connaît (Igor, Harry, Hailey, Luna, Remy, Jade, Myst, Ed, Suzie, Manu), chacun avec son rôle, son attaque et son super. Chrono de 3 min, puis 1 min de mort subite. 6 cartes (dont le canyon étroit, la ville fantôme et la prairie au ruisseau, où l'eau ralentit). **À deux** (partie à plusieurs) : choisis « 👥 Jouer à deux » ; dès qu'un autre joueur de la partie fait de même, le match commence, chacun avec 2 bots (chacun voit son équipe en bas et marque en haut). Foot à 3 contre 3 façon Brawl Ball : on joue en bas (bleus), on marque en haut ; 2 buts pour gagner. Caisses et hautes herbes pour se cacher. Glisser pour bouger ; 🔫 tire (ou ⚽ frappe le ballon quand on l’a : on ne tire plus) ; 💥 grosse attaque quand la jauge est pleine (4 touches). Le ballon frappé avance puis ralentit. Après un but, tout le monde revient à sa place. Clavier : flèches/ZQSD, Espace, E, Échap.
+- **Le saloon** (agrandi le 17/12) : grand bar à miroir, piano, tables de poker, table de black jack de Franck, trois bornes d'arcade, toilettes, et une scène où dansent les danseuses de cancan, le soir de 18 h à 23 h.
 
 ## 38. Duel entre joueurs (multijoueur)
 La roue 😊 (près d'un autre joueur) : 👋 😂 😮 😢 ❤️ 👍 🐰, un chat gris, un chat blanc, ⚔️ (duel de combat), 🕹️ (défi au Farm Ball : l'autre accepte, puis chacun choisit son personnage) et 💬 (message).

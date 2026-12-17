@@ -2,7 +2,8 @@
 import { GAZETTE, COUPURES, GAZETTE_CHANCE, GAZETTE_LINES, GAZETTE_X, AVIS_AU } from '../data/gazette.js';
 import { HAND_RECIPES } from '../data/recipes.js';
 import { ITEMS } from '../data/items.js';
-import { avis } from './primes.js';
+import { avis, primes } from './primes.js';
+import { HORS_LA_LOI } from '../data/horslaloi.js';
 import { fill } from '../data/messages.js';
 import { hasTool } from './skills.js';
 
@@ -17,8 +18,10 @@ export function startGazette(g) {
 // Une chance de trouver une coupure (tas creusé, chariot démonté). Renvoie son numéro, ou -1.
 export function rollCoupure(g, p = GAZETTE_CHANCE) {
   const S = g.S; if (!gazetteOn(S) || gazetteFinie(S) || g.rnd() >= p) return -1;
-  const have = new Set(coupures(S)), rang = have.size + 1; let n = AVIS_AU[rang];
-  if (n == null || have.has(n)) { const reserve = new Set(Object.entries(AVIS_AU).filter(([r]) => +r > rang).map(([, k]) => k)), left = GAZETTE.map((_, i) => i).filter(i => !have.has(i) && !reserve.has(i)); n = left[g.rnd() * left.length | 0]; }
+  const have = new Set(coupures(S)), rang = have.size + 1, pret = n => ((HORS_LA_LOI[GAZETTE_X[n].id] || {}).apres || []).every(id => primes(S)[id] === 'livre');
+  // Les avis de recherche tombent à leur rang, dans l'ordre ; celui des Balton attend en plus que les trois autres soient en prison.
+  const A = Object.entries(AVIS_AU).filter(([, n]) => !have.has(n)), du = A.find(([r, n]) => +r <= rang && pret(n)); let n = du && du[1];
+  if (n == null) { const reserve = new Set(A.map(([, k]) => k)), left = GAZETTE.map((_, i) => i).filter(i => !have.has(i) && !reserve.has(i)); if (!left.length) return -1; n = left[g.rnd() * left.length | 0]; }
   G(S).found.push(n); lire(g, n); if (gazetteFinie(S)) g.bus.emit('toast', '📰 ' + GAZETTE_LINES.fini);
   return n;
 }

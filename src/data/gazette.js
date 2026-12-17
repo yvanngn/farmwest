@@ -32,7 +32,7 @@ export const GAZETTE = [
   'Concours du plus gros potiron : le gagnant ne passe plus la porte de sa grange.',
   'Vieille carte : « Au ranch, à droite de l’enclos des chevaux, là où l’herbe pousse mal. »',
   'La bibliothécaire aurait dit « chut » à un orage. Il se serait arrêté.',
-  'RECHERCHÉS : les quatre frères Balton, du plus petit au plus grand. Ils campent juste après l’entrée de la caverne sombre. Prime : 500 $ les quatre.',
+  'RECHERCHÉS : les quatre frères Balton, du plus petit au plus grand. À quatre, ils se croient invincibles. Ils campent presque au bout de la caverne sombre, plus loin que Jessie Jade. Prime : 500 $ les quatre.',
   'RECHERCHÉ : Jessie Jade, bandit solitaire depuis sa séparation (aucun lien avec la petite Jade). Il se terre tout au fond de la caverne, là où personne ne revient. Prime : 300 $.',
   'À vendre : parapluie. N’a jamais servi, il ne pleut pas assez.',
   'Deux cow-boys se sont battus en duel. Tous les deux ont perdu leur chapeau.',
@@ -47,4 +47,4 @@ export const GAZETTE = [
   'Dernière page : « La Gazette s’arrête, faute de nouvelles. Merci à vous, gens de Farmwest. Il se passera bien quelque chose un jour. »'
 ];
 export const COUPURES = GAZETTE.length;
-export const AVIS_AU = { 2: 17, 6: 1, 11: 9, 17: 18 };   // 💡 la 2e, la 6e, la 11e et la 17e coupure trouvées sont les avis de recherche
+export const AVIS_AU = { 2: 1, 8: 9, 15: 18, 22: 17 };   // 💡 la 2e, la 8e, la 15e et la 22e (au plus tôt : après les trois autres captures) coupure trouvées sont les avis de recherche

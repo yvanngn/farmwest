@@ -10,9 +10,9 @@ import { LAYOUTS } from '../src/world/scenes.js';
 
 test('saloon : bar, scène, table de jeu, cuisine fermée', () => {
   const L = LAYOUTS.bar.join('');
-  for (const c of 'KXJQ') assert.ok(L.includes(c), c);
+  for (const c of 'KXJQpAuT') assert.ok(L.includes(c), c);
   const { g, S } = makeGame({ state: { scene: 'bar', intro: { step: 'done' } } });
-  assert.equal(act(g, 25, 1), 'locked', 'la cuisine est fermée pour l’instant');
+  assert.equal(act(g, 20, 1), 'locked', 'la cuisine est fermée pour l’instant');
 });
 test('black jack : valeurs des mains', () => {
   assert.equal(handValue([0, 12]), 21, 'as + roi');
@@ -85,4 +85,12 @@ test('25/11 : 5 parties de black jack par jour au plus avec Franck', async () =>
   for (let k = 0; k < BJ_PER_DAY; k++) assert.notEqual(startBlackjack(g, say), 'assez');
   assert.equal(bjLeft(S), 0); assert.equal(startBlackjack(g, say), 'assez', '6e partie refusée');
   S.day = 4; assert.equal(bjLeft(S), BJ_PER_DAY, 'le lendemain, ça repart');
+});
+test('17/12 : grand saloon — chaque place est libre et atteignable, Ed sert par-dessus le comptoir, cancan le soir', async () => {
+  const { SALOON_SEATS } = await import('../src/data/routines.js'), { ED } = await import('../src/data/npcs.js'), { blocked } = await import('../src/systems/movement.js'), { cancan } = await import('../src/systems/saloon.js'), { registerNPC, placeNPC } = await import('../src/systems/social.js');
+  const { g, S } = makeGame({ state: { scene: 'bar', day: 3, minute: 800, intro: { step: 'done' } } }), vu = new Set(), q = [[22, 23]];
+  while (q.length) { const [x, y] = q.pop(), k = x + ',' + y; if (vu.has(k) || blocked(S, x + .5, y + .6)) continue; vu.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
+  for (const p of SALOON_SEATS) assert.ok(vu.has((p.x | 0) + ',' + (p.y | 0)), JSON.stringify(p)); assert.ok(vu.has('20,2'), 'la cuisine'); assert.ok(vu.has('2,15') && vu.has('38,24'), 'bornes et toilettes');
+  registerNPC(g, ED); placeNPC(g.npcs.ed, S, 480, 1140); assert.equal(g.npcs.ed.scene, 'bar'); S.x = 10.5; S.y = 7.4; S.dir = 1; let dit = 0; g.bus.on('say', () => dit++); act(g, 10, 6); assert.ok(dit, 'Ed répond');
+  assert.ok(!cancan(S)); S.minute = 1200; assert.ok(cancan(S));
 });

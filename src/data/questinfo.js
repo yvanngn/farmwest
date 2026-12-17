@@ -11,7 +11,7 @@ export const QUEST_INFO = {
   golgolas: { niv: null, quand: 'Lire la lettre de Golgolas dans la boîte aux lettres.' },
   grosrocher: { niv: null, quand: 'Lire la lettre de Simplet (le rocher du centre).' },
   pages: { niv: null, quand: 'Regarder la pile de journaux sur la table de la cabane.' },
-  prime_balton: { niv: 5, quand: 'Avis de recherche : 2e coupure de la gazette.' }, prime_billy: { niv: 5, quand: 'Avis de recherche : 6e coupure de la gazette.' }, prime_rosa: { niv: 5, quand: 'Avis de recherche : 11e coupure de la gazette.' }, prime_vautour: { niv: 5, quand: 'Avis de recherche : 17e coupure de la gazette.' },
+  prime_balton: { niv: 5, quand: 'Avis de recherche : 22e coupure de la gazette au plus tôt, une fois les trois autres hors-la-loi livrés.' }, prime_billy: { niv: 5, quand: 'Avis de recherche : 2e coupure de la gazette.' }, prime_rosa: { niv: 5, quand: 'Avis de recherche : 8e coupure de la gazette.' }, prime_vautour: { niv: 5, quand: 'Avis de recherche : 15e coupure de la gazette.' },
   rouky: { niv: 4, quand: 'Courrier de Rouky au niveau 4, puis le rencontrer.' },
   monstres: { niv: 5, quand: 'Lettre du shérif au niveau 5, lue dans la boîte aux lettres.' },
   forge: { niv: 7, quand: 'Lettre d’Igor au niveau 7 (après celle du shérif), lue.' },

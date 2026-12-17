@@ -38,4 +38,4 @@ export const ROUTINES = {
 // 07/12 : ceux dont le « travail » hors comptoir est dehors (ils rentrent chez eux sous la pluie)
 export const TRAVAIL_DEHORS = ['chef', 'franck', 'igor', 'harry', 'jojo', 'luna'];
 // Places au saloon (scène « bar ») : une par habitant qui a une routine (dans l'ordre de ROUTINES), jamais deux sur la même.
-export const SALOON_SEATS = [{ x: 4.5, y: 6.6 }, { x: 9.5, y: 6.6 }, { x: 4.5, y: 8.6 }, { x: 9.5, y: 8.6 }, { x: 6.5, y: 4.6 }, { x: 1.5, y: 7.6 }, { x: 10.5, y: 5.6 }, { x: 1.5, y: 5.6 }, { x: 6.5, y: 7.6 }, { x: 8.5, y: 4.6 }, { x: 2.5, y: 9.6 }, { x: 5.5, y: 9.6 }, { x: 10.5, y: 9.6 }];
+export const SALOON_SEATS = [{ x: 4.2, y: 12.2 }, { x: 8.8, y: 12.2 }, { x: 12.2, y: 12.2 }, { x: 16.8, y: 12.2 }, { x: 28.2, y: 12.2 }, { x: 32.8, y: 12.2 }, { x: 36.2, y: 12.2 }, { x: 40.8, y: 12.2 }, { x: 8.2, y: 17.2 }, { x: 12.8, y: 17.2 }, { x: 32.2, y: 17.2 }, { x: 5.2, y: 22.2 }, { x: 9.8, y: 22.2 }];

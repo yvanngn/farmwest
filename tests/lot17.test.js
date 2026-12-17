@@ -33,8 +33,8 @@ test('17/12 : pages du journal et croix des cartes au trésor : toutes atteignab
 test('17/12 : gazette — 30 coupures sans doublon, trois avis à leur rang, patrons et cartes', () => {
   assert.equal(COUPURES, 30); assert.equal(new Set(GAZETTE).size, 30); for (const x of Object.values(GAZETTE_X)) { assert.ok(Object.keys(GAZETTE_SORTES).includes(x.k)); if (x.k === 'recette') assert.ok(HAND_RECIPES[x.id]); if (x.k === 'avis') assert.ok(HORS_LA_LOI[x.id]); }
   const { g, S } = makeGame({ state: { scene: 'plage', money: 0, tools: {} } }); assert.equal(rollCoupure(g, 2), -1, 'pas avant d’avoir lu la pile'); assert.ok(startGazette(g)); assert.ok(!startGazette(g));
-  for (let i = 1; i <= 30; i++) { const n = rollCoupure(g, 2); if (AVIS_AU[i] != null) assert.equal(n, AVIS_AU[i]); }
-  assert.equal(new Set(coupures(S)).size, 30); assert.equal(rollCoupure(g, 2), -1); assert.deepEqual(Object.keys(S.primes).sort(), Object.keys(HORS_LA_LOI).sort()); for (const r of ['chapeau_paille', 'foulard', 'gilet_laine']) assert.ok(S.recipes.includes(r));
+  for (let i = 1; i <= 29; i++) { const n = rollCoupure(g, 2); assert.notEqual(n, AVIS_AU[22], 'les Balton attendent'); if (i < 22 && AVIS_AU[i] != null) assert.equal(n, AVIS_AU[i]); }
+  assert.equal(rollCoupure(g, 2), -1); for (const id of ['billy', 'rosa', 'vautour']) S.primes[id] = 'livre'; assert.equal(rollCoupure(g, 2), AVIS_AU[22]); assert.equal(new Set(coupures(S)).size, 30); assert.equal(rollCoupure(g, 2), -1); assert.deepEqual(Object.keys(S.primes).sort(), Object.keys(HORS_LA_LOI).sort()); for (const r of ['chapeau_paille', 'foulard', 'gilet_laine']) assert.ok(S.recipes.includes(r));
   const c = croix(S)[0]; assert.equal(creuseCroix(g, c.x, c.y), 'noshovel'); S.tools.shovel = 1; assert.equal(creuseCroix(g, c.x, c.y), 'tresor'); assert.equal(S.money, c.money); assert.equal(creuseCroix(g, c.x, c.y), null);
 });
 test('17/12 : caverne — chemin fixe de 10 salles, galeries au hasard sur le côté, monte-charge, un boss par jour', () => {
@@ -45,10 +45,10 @@ test('17/12 : caverne — chemin fixe de 10 salles, galeries au hasard sur le c�
   assert.equal(caveDoor(g, 'next'), 'fin'); assert.deepEqual(S.caveVu, CHEMIN.filter(c => c.lieu).map(c => c.id));
   S.caveBoss = { reine_araignee: (S.year - 1) * 120 + S.season * 30 + S.day }; assert.ok(!caveMobs(g).some(m => m.type === 'reine_araignee')); S.day++; assert.ok(caveMobs(g).some(m => m.type === 'reine_araignee'));
   assert.equal(caveDoor(g, 'cote'), 'room'); assert.equal(S.wild.cote, 1); assert.ok(!coteIci(S)); caveDoor(g, 'next'); assert.equal(S.wild.cote, 2); caveDoor(g, 'prev'); caveDoor(g, 'prev'); assert.ok(!S.wild.cote); assert.equal(S.wild.n, 9); assert.ok(S.y < 4, 'on ressort par le nord');
-  let d; g.bus.on('say', x => { d = x; }); assert.ok(ascenseur(g)); assert.equal(d.choices.length, 1 + S.caveVu.length); d.onChoose(3); assert.equal(CHEMIN[S.wild.n].id, 'roi');
+  let d; g.bus.on('say', x => { d = x; }); assert.ok(ascenseur(g)); assert.equal(d.choices.length, 1 + S.caveVu.length); d.onChoose(2); assert.equal(CHEMIN[S.wild.n].id, 'roi');
 });
 test('17/12 : hors-la-loi — avis, repaire, reddition, prime chez Jojo, cellule ; la plus ancienne part quand la prison est pleine', () => {
-  const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 2); assert.ok(!caveMobs(g).some(m => m.type === 'hl_billy'), 'sans avis, personne');
+  const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 1); assert.ok(!caveMobs(g).some(m => m.type === 'hl_billy'), 'sans avis, personne');
   avis(S, 'billy'); assert.ok(questVisible(S, 'prime_billy')); assert.ok(caveMobs(g).some(m => m.type === 'hl_billy'));
   assert.ok(capture(g, 'hl_billy')); apresCombat(g); assert.ok(wantsTalk(S, 'jojo')); assert.ok(!caveMobs(g).some(m => m.type === 'hl_billy'));
   assert.ok(primeTalk(g, { name: 'Jojo' })); assert.equal(S.money, HORS_LA_LOI.billy.prime); assert.ok(!primeTalk(g, { name: 'Jojo' })); assert.equal(questProgress(S, 'prime_billy').cur, QUESTS.prime_billy.steps.length);
@@ -69,7 +69,7 @@ test('17/12 : virevoltant — il traverse, on l’attrape : des fibres (jamais d
 
 test('17/12 : les frères Balton — quatre dans le même combat, une seule prime, quatre captures', async () => {
   const { startBattle } = await import('../src/systems/battle.js'), { MOBS } = await import('../src/data/wild.js'), { nbPrises } = await import('../src/systems/primes.js');
-  const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 1); avis(S, 'balton'); g.enemies = caveMobs(g); const F = g.enemies.filter(e => MOBS[e.type].bande); assert.equal(F.length, 4);
+  const { g, S } = makeGame({ state: { scene: 'wild', money: 0 } }); g.enemies = []; newRoom(g, 8); avis(S, 'balton'); g.enemies = caveMobs(g); const F = g.enemies.filter(e => MOBS[e.type].bande); assert.equal(F.length, 4);
   for (const f of F) assert.equal(LAYOUTS.wild[f.y | 0][f.x | 0], '.', 'sur une case libre');
   const B = startBattle(g, F[2], []); assert.equal(B.foes.length, 4); assert.ok(capture(g, 'balton')); assert.ok(!capture(g, 'balton')); primeTalk(g, { name: 'Jojo' }); assert.equal(S.money, 500); assert.equal(nbPrises(S), 4); assert.deepEqual(S.prison, ['balton']);
 });

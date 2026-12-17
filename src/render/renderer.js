@@ -13,7 +13,7 @@ import { signBoard } from './pixfont.js';
 import { STOPS } from '../systems/coach.js';
 import { FOUR_POS } from '../systems/forge.js';
 import { drawDecor, drawDecorPart, decor, decorH, VEIN_DECOR, drawCoachDecor, TRAIN_CHIMNEY, TOWN_BAT, batSprite, BAT_W, batWidth } from './decors.js';
-import { SALOON_NAME } from '../systems/saloon.js';
+import { SALOON_NAME, CANCAN, cancan } from '../systems/saloon.js';
 import { folkSprite, CAST } from './folk.js';
 import { coachBody, coachWheel, horse, locoSprite, wagonSprite, fountainSprite, houseSprite } from './props.js';
 import { MAILBOX, METEOR_HITS } from '../systems/golgolas.js';
@@ -906,6 +906,7 @@ let swing = null;
         const im = treeSprite(S.season, (tx + ty) % 4); blitTree(ctx, im, px - 9, py - 28); } }); }
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
+    if (cancan(S)) CANCAN.x.forEach((x, i) => list.push({ z: CANCAN.y, d: () => drawCancan(ctx, x * T, CANCAN.y * T, now, i) }));   // 17/12 : danseuses du saloon
     for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 17/12 : journal de Mélodie
     for (const c of croix(S)) list.push({ z: c.y + .1, d: () => { const x = c.x * T, y = c.y * T; ctx.fillStyle = '#7a1e14'; for (let k = 0; k < 12; k++) { ctx.fillRect(x + 2 + k, y + 2 + k, 3, 2); ctx.fillRect(x + 13 - k, y + 2 + k, 3, 2); } } });
     for (const o of eclats(S)) list.push({ z: 0, d: () => drawEclat(ctx, o.x * T, o.y * T, now) });
@@ -1154,6 +1155,20 @@ function drawPorteMines(ctx, x, y, ouverte, now) {
 function drawPage(c, x, y, now) {   // page jaunie qui luit
   const b = Math.round(Math.sin(now / 350) * 1.5); c.globalAlpha = .3 + .15 * Math.sin(now / 300); c.fillStyle = '#ffe9a0'; c.beginPath(); c.arc(x + 8, y + 8 + b, 11, 0, 7); c.fill(); c.globalAlpha = 1;
   const R = (a, d, w, h, k) => { c.fillStyle = k; c.fillRect(x + a, y + d + b, w, h); }; R(2, 1, 12, 14, '#5a4020'); R(3, 2, 10, 12, '#f0e2b8'); R(10, 2, 3, 3, '#d0b880'); for (let k = 0; k < 4; k++) R(5, 5 + k * 2, 6 - (k % 2) * 2, 1, '#8a6a3a');
+}
+// 17/12 : danseuse de cancan : jupe à volants relevée, jambe levée en cadence (toutes ensemble, une jambe puis l'autre)
+function drawCancan(c, x, y, now, i) {
+  const R = (a, b, w, h, k) => { c.fillStyle = k; c.fillRect(Math.round(x + a), Math.round(y + b), w, h); }, t4 = Math.floor(now / 230) % 4, s = t4 < 2 ? 1 : -1, leve = t4 % 2, o = '#1c0f12', b = leve ? -2 : 0;
+  const [robe, clair, ch] = [['#b82a3a', '#e05a5a', '#5a2a18'], ['#2a6a9a', '#5aa0c8', '#d8a040'], ['#6a3a8a', '#9a68b8', '#2a1a18'], ['#1f7a5a', '#4ab088', '#a8482a']][i];
+  c.fillStyle = 'rgba(20,8,2,.35)'; c.beginPath(); c.ellipse(x, y, 13, 3, 0, 0, 7); c.fill();
+  const M = (a, d, w, h, k) => R(s > 0 ? a : -a - w, d, w, h, k);
+  M(-4, -12, 5, 11, o); M(-3, -12, 3, 8, '#f0c8a0'); M(-4, -4, 5, 4, '#2a1a1e');   // jambe d'appui, bottine
+  if (leve) { M(3, -17, 9, 5, o); M(3, -16, 8, 3, '#f0c8a0'); M(9, -24, 5, 10, o); M(10, -23, 3, 5, '#f0c8a0'); M(9, -28, 5, 5, '#2a1a1e'); } else { M(1, -12, 5, 11, o); M(2, -12, 3, 8, '#f0c8a0'); M(1, -4, 5, 4, '#2a1a1e'); }
+  R(-13, -21 + b, 26, 11, o); R(-12, -20 + b, 24, 9, robe); for (let k = 0; k < 6; k++) { R(-12 + k * 4, -20 + b, 1, 7, clair); R(-12 + k * 4, -13 + b + (k + t4) % 2, 4, 3, '#fdf6ee'); R(-11 + k * 4, -11 + b + (k + t4) % 2, 2, 1, '#e8c8d0'); }   // jupe, volants
+  R(-6, -30 + b, 12, 11, o); R(-5, -29 + b, 10, 10, robe); R(-1, -28 + b, 2, 8, clair); R(-5, -29 + b, 10, 2, '#fdf6ee');   // corsage
+  for (const a of [-1, 1]) { R(a < 0 ? -12 : 6, -27 + b, 6, 4, o); R(a < 0 ? -11 : 6, -26 + b, 5, 2, '#f0c8a0'); R(a < 0 ? -14 : 10, -25 + b, 4, 6, o); R(a < 0 ? -13 : 11, -24 + b, 2, 4, '#f0c8a0'); }   // bras : elle tient sa jupe
+  R(-7, -43 + b, 14, 14, o); R(-6, -42 + b, 12, 12, ch); R(-5, -38 + b, 10, 8, '#f0c8a0'); R(-5, -39 + b, 10, 2, ch); R(-3, -36 + b, 2, 3, '#2a1a18'); R(1, -36 + b, 2, 3, '#2a1a18'); R(-1, -32 + b, 3, 1, '#c03a3a'); R(-4, -33 + b, 2, 1, '#e89a88'); R(3, -33 + b, 2, 1, '#e89a88');
+  R(-4, -46 + b, 8, 4, o); R(-3, -45 + b, 6, 3, ch); R(3, -51 + b, 4, 9, o); R(4, -50 + b, 2, 8, clair); R(1, -44 + b, 3, 3, '#e8c05a');   // chignon, plume
 }
 function drawEclat(c, x, y, now) { for (let k = 0; k < 4; k++) { const a = Math.max(0, Math.sin(now / 260 + k * 1.7)), X = x + [3, 10, 6, 12][k], Y = y + [4, 7, 12, 2][k]; c.globalAlpha = a; c.fillStyle = '#fff2a8'; c.fillRect(X - 2, Y, 5, 1); c.fillRect(X, Y - 2, 1, 5); c.fillStyle = '#ffffff'; c.fillRect(X, Y, 1, 1); } c.globalAlpha = 1; }
 function drawVire(c, V) {   // boule d'herbe sèche : rebonds et branches qui tournent

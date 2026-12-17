@@ -13,12 +13,12 @@
 2. Remy : ✅ marmite qui déborde · ✅ porter un plat · ✅ retrouver un ingrédient au marché · ✅ goûter et deviner ce qui manque · ✅ chasser une poule de la cuisine
 3. Ed : ✅ faire glisser une chope · ✅ redresser les chaises · ✅ rouler un tonneau jusqu'au saloon · ✅ réaccorder le piano · ✅ retrouver un chapeau oublié et son propriétaire
 4. Suzie : ✅ pain au bon moment · ✅ sac de farine · ✅ livrer une brioche encore chaude · ✅ éloigner les pigeons de l'étal · ✅ décorer un gâteau
-5. Harry : ✅ fouiller la sciure devant l'atelier (clous, crayon, très rarement une petite bague) · ✅ tenir une planche sur un chantier en ville · ✅ ramasser les tuiles tombées d'un toit · 💡 planter un clou bien droit · 💡 lui apporter son mètre oublié
-6. Igor : ✅ soufflet en rythme · ✅ tremper une pièce brûlante · 💡 rapporter un fer à cheval égaré · 💡 tenir le cheval pendant le ferrage · 💡 trier les clous par taille
-7. Hailey : ✅ bandages · ✅ trousse jusqu'au patient · 💡 cueillir une plante qui soigne · 💡 rattraper un patient qui se sauve avant la piqûre · 💡 livrer un remède
-8. Luna : ✅ oiseaux du potager · ✅ épouvantail · 💡 rattraper une poule échappée · 💡 refermer une barrière avant que la chèvre sorte · 💡 trier ses graines mélangées
-9. Franck : ✅ enveloppe tombée · ✅ éclairer son chemin · 💡 deviner une adresse effacée · 💡 calmer un chien qui bloque le passage · 💡 porter un colis trop lourd
-10. Myst : ✅ animal blessé · ✅ chat apeuré · 💡 retirer une épine d'une patte · 💡 remettre un oisillon dans son nid · 💡 donner le biberon à un agneau
+5. Harry : ✅ fouiller la sciure devant l'atelier (clous, crayon, très rarement une petite bague) · ✅ tenir une planche sur un chantier en ville · ✅ ramasser les tuiles tombées d'un toit · ✅ planter un clou bien droit · ✅ lui apporter son mètre oublié
+6. Igor : ✅ soufflet en rythme · ✅ tremper une pièce brûlante · ✅ rapporter un fer à cheval égaré · ✅ tenir le cheval pendant le ferrage · ✅ trier les clous par taille
+7. Hailey : ✅ bandages · ✅ trousse jusqu'au patient · ✅ cueillir une plante qui soigne · ✅ rattraper un patient qui se sauve avant la piqûre · ✅ livrer un remède
+8. Luna : ✅ oiseaux du potager · ✅ épouvantail · ✅ rattraper une poule échappée · ✅ refermer une barrière avant que la chèvre sorte · ✅ trier ses graines mélangées
+9. Franck : ✅ enveloppe tombée · ✅ éclairer son chemin · ✅ deviner une adresse effacée · ✅ calmer un chien qui bloque le passage · ✅ porter un colis trop lourd
+10. Myst : ✅ animal blessé · ✅ chat apeuré · ✅ retirer une épine d'une patte · ✅ remettre un oisillon dans son nid · ✅ donner le biberon à un agneau
 11. Jojo : ✅ traces jusqu'à un objet volé · ✅ avis de recherche · 💡 retrouver les clés de la prison · 💡 raccompagner un client du saloon · 💡 calmer une dispute sur la place
 12. Sara : ✅ rattraper un lapin · ✅ retrouver un de ses chats · 💡 brosser un poney · 💡 remplir les gamelles dans le bon ordre · 💡 ramener un chiot à sa maison
 13. Gérald : 💡 caisse de légumes · 💡 mouches de la vitrine · 💡 récupérer une saucisse volée par un chien · 💡 cacher ses carottes quand un client arrive · 💡 peser une commande

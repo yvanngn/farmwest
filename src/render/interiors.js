@@ -33,7 +33,7 @@ const THEME = {
   maison_cave: { floor: '#6a6058', seam: '#544a42', wall: '#7a7068', wallD: '#5e554e', trim: '#4a3a2a', beam: '#2a2420' },
   ranch_etage: { floor: '#9a6a3e', seam: '#7a4e2a', wall: '#e0c8a0', wallD: '#c8ae84', trim: '#a8432f', beam: '#3a2a20' },   // 27/11 (lot 12)
   ranch_maison: { floor: '#8a5a32', seam: '#6a4426', wall: '#c49060', wallD: '#a8774a', trim: '#a8432f', beam: '#3a2a20' },
-  bar: { floor: '#6a4428', seam: '#4e3018', wall: '#7a3a4a', wallD: '#5a2a3a', trim: '#e8c26a', beam: '#2a1a14' },
+  bar: { floor: '#8a5a34', seam: '#7a4e2c', wall: '#7a3a4a', wallD: '#5a2a3a', trim: '#e8c26a', beam: '#2a1a14' },
   ed: { floor: '#b07a48', seam: '#8a5a32', wall: '#e8d8b8', wallD: '#d4c09c', trim: '#6a4a7a', beam: '#3a2a20' },
   ed_etage: { floor: '#c49a6a', seam: '#a07850', wall: '#f0d8e4', wallD: '#dcc0cc', trim: '#6a4a7a', beam: '#3a2a20' },
   barn: { floor: '#d4b870', seam: '#b0944c', wall: '#b8452f', wallD: '#93321f', trim: '#f0e6d0', beam: '#4a2c18' }
@@ -41,7 +41,7 @@ const THEME = {
 
 const NO_SPR = new Set(['bar', 'musee_int']);   // 07/12 : pièces dessinées à part
 export function buildInterior(name, S = {}, old) {
-  if (!old && (name === 'bar' || name === 'musee_int') && DIM0[name]) {   // 12/12 : saloon et musée dessinés à l'ancienne taille, puis agrandis ×2 (murs de même épaisseur)
+  if (!old && name === 'musee_int' && DIM0[name]) {   // 12/12 : saloon et musée dessinés à l'ancienne taille, puis agrandis ×2 (murs de même épaisseur)
     const { W: w0, H: h0 } = DIM0[name], o = buildInterior(name, S, { L: LAYOUT0[name], W: w0, H: h0 }), W = SCENES[name].W, H = SCENES[name].H;
     const c = document.createElement('canvas'); c.width = W * T; c.height = H * T; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
     const xs = [[0, 1, 1], [1, w0 - 1, 2], [w0 - 1, w0, 1]], ys = [[0, 2, 1], [2, h0 - 1, 2], [h0 - 1, h0, 1]];   // [début, fin, facteur] en cases
@@ -99,7 +99,7 @@ export function buildInterior(name, S = {}, old) {
     }
     if (t === 'D') { R(px, py, T, T, '#3b2414'); R(px + 2, py + 2, 12, 12, '#5a3a22'); R(px + 3, py + 8, 10, 1, '#d6b46a'); R(px + 4, py + 10, 8, 4, '#8a3a2a'); }
   }
-  if (name === 'bar') { drawSaloon(R, g); drawArcade(R, 14 * T, 5 * T); return c; }
+  if (name === 'bar') { drawSaloon(R, g); return c; }
   if (name === 'musee_int') { drawMuseum(R, g, S); return c; }   // 25/11 : niveau 8   // 19/11 : saloon dessiné à part
   // meubles (dessinés après le sol, par blocs)
   const seen = new Set();
@@ -198,65 +198,59 @@ function drawMuseum(R, g, S) {
   R(1 * t + 4, 1 * t + 1, 10, 9, '#8a6a2a'); R(1 * t + 5, 1 * t + 2, 8, 7, '#7aa6c8');   // petit tableau
 }
 
-// 25/11 : borne d'arcade du saloon (Farm Ball)
-function drawArcade(R, x, y) {
-  R(x + 1, y - 10, 14, 26, '#2a2440'); R(x + 2, y - 9, 12, 4, '#e0405a'); R(x + 3, y - 4, 10, 8, '#1a1a2a'); R(x + 4, y - 3, 8, 6, '#5fd05f');
-  R(x + 7, y - 1, 2, 2, '#fff'); R(x + 2, y + 5, 12, 3, '#3a3456'); R(x + 4, y + 5, 2, 2, '#ffd24a'); R(x + 9, y + 5, 2, 2, '#e0405a'); R(x + 11, y + 6, 2, 2, '#2a6ad0');
-  R(x + 1, y + 15, 14, 1, 'rgba(0,0,0,.3)');
-}
-
-// 19/11 : intérieur du saloon : scène à rideaux rouges et rampe de lumières, long comptoir et étagère à bouteilles,
-// tables rondes avec chaises, cabane des toilettes (porte à lune), lustre et crachoirs.
+// 17/12 (demande de l'utilisateur) : le grand saloon, à la taille des personnages. Bar avec miroir et bouteilles, scène à rideaux rouges,
+// piano, tables de poker, table de black jack, bornes d'arcade, toilettes, lustres.
 function drawSaloon(R, g) {
-  const t = T, sh = (x, y, w, h) => R(x, y, w, h, 'rgba(30,15,5,.25)');
-  // étagère à bouteilles derrière le comptoir (sur le mur)
-  R(8 * t, t + 2, 6 * t, 2, '#4a2c18'); R(8 * t, t + 8, 6 * t, 2, '#4a2c18');
-  for (let i = 0; i < 22; i++) { const x = 8 * t + 3 + i * 4.2 | 0, col = ['#3a7a3a', '#8a3a2a', '#c9a64e', '#5a4a8a', '#e8e0c8'][i % 5]; R(x, t - 2 + (i % 2), 2, 4 - (i % 2), col); R(x, t - 3 + (i % 2), 1, 1, '#f4ead2'); R(x + 1, t + 4, 2, 4, ['#8a3a2a', '#3a7a3a', '#c9a64e'][i % 3]); }
-  R(7 * t + 4, t + 1, 8, 10, '#8a6a2a'); R(7 * t + 5, t + 2, 6, 8, '#f2a85a');   // petit tableau
-  // scène
-  const sx = t, sy = 2 * t, sw = 5 * t, shh = 3 * t;
-  R(sx, sy, sw, shh, '#7a4a28'); for (let k = 0; k < shh; k += 4) { R(sx, sy + k, sw, 1, '#5a3418'); } R(sx, sy + shh - 4, sw, 4, '#4a2c18'); R(sx, sy + shh - 5, sw, 1, '#c99560');
-  for (let k = 0; k < 6; k++) { const x = sx + 6 + k * 13; R(x, sy + shh - 3, 3, 2, '#ffe08a'); R(x + 1, sy + shh - 3, 1, 1, '#fff6d0'); }   // rampe de lumières
-  R(sx, sy - 2, sw, 5, '#a8302b'); for (let k = 0; k < sw; k += 6) R(sx + k, sy - 2, 3, 6, '#c8402e');   // lambrequin
-  R(sx, sy, 7, shh - 6, '#a8302b'); R(sx + sw - 7, sy, 7, shh - 6, '#a8302b'); R(sx + 2, sy, 2, shh - 6, '#c8402e'); R(sx + sw - 5, sy, 2, shh - 6, '#c8402e');   // rideaux
-  R(sx + 22, sy + 10, 14, 10, '#2a1a14'); R(sx + 23, sy + 11, 12, 3, '#3a2a20'); for (let k = 0; k < 6; k++) R(sx + 24 + k * 2, sy + 18, 1, 2, k % 2 ? '#1a1010' : '#f4ead2');   // piano
-  R(sx + 48, sy + 14, 2, 14, '#3a3a40'); R(sx + 46, sy + 12, 6, 3, '#5a5a62');   // micro
+  const t = T, E = (x, y, a, b, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); }, ombre = (x, y, w, h) => R(x, y, w, h, 'rgba(20,8,2,.35)');
+  const cadre = (x, y, w, h, c, hi, lo) => { R(x - 1, y - 1, w + 2, h + 2, '#1c0f08'); R(x, y, w, h, c); R(x, y, w, 2, hi); R(x, y + h - 2, w, 2, lo); };
+  // grand tapis de la porte à la salle
+  R(19 * t, 9 * t, 6 * t, 16 * t, '#5a1a20'); R(19 * t + 3, 9 * t + 3, 6 * t - 6, 16 * t - 3, '#8a2a2e'); R(19 * t + 6, 9 * t + 6, 6 * t - 12, 1, '#e0b050'); for (const x of [19 * t + 6, 25 * t - 7]) R(x, 9 * t + 6, 1, 16 * t - 6, '#e0b050');
+  for (let k = 0; k < 10; k++) { const y = 10 * t + k * 24; R(22 * t - 2, y, 4, 8, '#c8943a'); R(22 * t - 4, y + 2, 8, 4, '#c8943a'); R(22 * t - 1, y + 3, 2, 2, '#8a2a2e'); }
+  // mur du bar : boiserie, grand miroir doré, étagères à bouteilles
+  cadre(2 * t, 4, 17 * t, 3 * t - 8, '#4e2a16', '#7a4a28', '#341a0c');
+  cadre(7 * t, 7, 7 * t, 30, '#c8943a', '#f0cc70', '#8a5f1e'); R(7 * t + 3, 10, 7 * t - 6, 24, '#8fb0ba'); R(7 * t + 3, 10, 7 * t - 6, 8, '#b4d0d4'); R(7 * t + 3, 28, 7 * t - 6, 6, '#6f8f9c');
+  for (let k = 0; k < 24; k++) { R(8 * t + 10 + k, 33 - k, 5, 1, '#d8ecec'); R(8 * t + 20 + k, 33 - k, 2, 1, '#d8ecec'); R(11 * t + 18 + k, 33 - k, 4, 1, '#cfe4e6'); }
+  R(10 * t + 3, 2, 10, 6, '#f0cc70'); R(10 * t + 5, 0, 6, 3, '#c8943a'); R(10 * t + 6, 3, 4, 3, '#b03030');   // fronton
+  const BT = ['#3f7a44', '#9a4a24', '#c9a04a', '#5a5a96', '#dcd4b8', '#7a2a3a'];
+  for (const [x0, n] of [[2 * t + 5, 8], [14 * t + 6, 8]]) for (const y of [19, 34]) { R(x0 - 3, y, 72, 3, '#8a5a30'); R(x0 - 3, y + 3, 72, 1, '#24120a');
+    for (let k = 0; k < n; k++) { const c = BT[(k * 5 + y) % 6], x = x0 + k * 9, h = 8 + (k * 7 + y) % 3; R(x - 1, y - h - 1, 6, h + 1, '#1c0f08'); R(x, y - h, 4, h, c); R(x + 1, y - h - 3, 2, 4, '#1c0f08'); R(x + 1, y - h - 2, 2, 2, c); R(x, y - h + 1, 1, h - 2, '#f4ead2'); R(x, y - 4, 4, 2, '#f0e2b8'); } }
   // comptoir
-  const bx = 8 * t, by = 3 * t;
-  sh(bx + 2, by + t - 1, 6 * t, 3);
-  R(bx, by + 3, 6 * t, t - 3, '#6b4226'); R(bx, by + 2, 6 * t, 4, '#b07a48'); R(bx, by + 2, 6 * t, 1, '#d4a070');
-  for (let k = 0; k < 6; k++) { R(bx + k * t + 3, by + 8, t - 6, 6, '#5a3820'); R(bx + k * t + 3, by + 8, t - 6, 1, '#835330'); }
-  R(bx, by + t - 2, 6 * t, 2, '#c9a64e');   // repose-pied en laiton
-  for (const [x, c] of [[bx + 10, '#e8c26a'], [bx + 40, '#c84a4a'], [bx + 70, '#e8e0c8']]) { R(x, by - 1, 3, 4, c); R(x, by - 1, 3, 1, '#fff6e0'); }   // verres
-  for (let k = 0; k < 6; k++) { const x = bx + 6 + k * t; R(x, by + t + 3, 5, 4, '#8a3a2a'); R(x + 2, by + t + 7, 1, 4, '#3a2a20'); }   // tabourets
-  // tables rondes et chaises
-  for (const [tx, ty] of [[2, 6], [7, 6], [2, 8]]) {   // 23/11 : la 4e table devient la table de jeu
-    const cx = tx * t + t, cy = ty * t + 8;
-    for (const [ox, oy] of [[-14, 0], [14, 0]]) { R(cx + ox - 3, cy + oy - 2, 6, 6, '#6b4226'); R(cx + ox - 3, cy + oy - 6, 6, 4, '#835330'); }
-    g.fillStyle = 'rgba(30,15,5,.25)'; g.beginPath(); g.ellipse(cx, cy + 6, 11, 3, 0, 0, 7); g.fill();
-    g.fillStyle = '#8a5a32'; g.beginPath(); g.ellipse(cx, cy, 11, 6, 0, 0, 7); g.fill(); g.fillStyle = '#b07a48'; g.beginPath(); g.ellipse(cx, cy - 1, 10, 4.5, 0, 0, 7); g.fill();
-    R(cx - 1, cy + 5, 2, 4, '#4a2c18'); R(cx - 4, cy - 3, 3, 3, '#e8c26a'); R(cx + 2, cy - 2, 4, 2, '#f4ead2'); R(cx + 3, cy - 3, 2, 1, '#c84a4a');   // verre, cartes
-  }
-  // 23/11 : table de jeu (tapis vert, cartes, jetons) et porte de la cuisine (fermée, écriteau)
-  { const x = 7 * t, y = 8 * t, w = 2 * t;
-    sh(x + 2, y + t - 1, w, 3);
-    R(x, y + 2, w, t - 2, '#5a3a22'); R(x + 2, y + 3, w - 4, t - 6, '#2f6a3a'); R(x + 3, y + 4, w - 6, t - 8, '#3a8048');
-    for (const [cx, cy, c] of [[x + 6, y + 6, '#f4ead2'], [x + 10, y + 7, '#f4ead2'], [x + 20, y + 6, '#f4ead2']]) { R(cx, cy, 4, 6, c); R(cx + 1, cy + 1, 2, 1, '#c84a4a'); }
-    for (const [cx, cy, c] of [[x + 15, y + 9, '#c84a4a'], [x + 17, y + 8, '#3a6ab0'], [x + 25, y + 9, '#e8c26a']]) { R(cx, cy, 3, 2, c); R(cx, cy, 3, 1, '#fff6e0'); }
-    for (const [ox, oy] of [[x - 4, y + 6], [x + w + 1, y + 6]]) { R(ox, oy, 4, 6, '#6b4226'); R(ox, oy - 4, 4, 4, '#835330'); } }
-  { const x = 13 * t, y = t;
-    R(x + 1, y - 4, t - 2, t + 3, '#5a3a22'); R(x + 3, y - 2, t - 6, t, '#835330'); R(x + 3, y + 4, t - 6, 1, '#5a3a22'); R(x + t - 6, y + 4, 2, 2, '#e8c26a');
-    R(x + 2, y - 8, t - 4, 5, '#e8dcc0'); R(x + 4, y - 7, t - 8, 1, '#3a2a20'); R(x + 4, y - 5, t - 10, 1, '#3a2a20'); }
-  // toilettes : cabane en planches, porte à lune, écriteau
-  const wx = 12 * t, wy = 7 * t;
-  sh(wx + 2, wy + 3 * t - 2, 2 * t, 3);
-  R(wx, wy - 6, 2 * t, 3 * t + 6, '#7a5236'); for (let k = 0; k < 2 * t; k += 5) R(wx + k, wy - 6, 1, 3 * t + 6, '#5a3a22');
-  R(wx - 2, wy - 8, 2 * t + 4, 4, '#4a2c18');
-  R(wx + 8, wy + 10, 16, 3 * t - 12, '#8a6a46'); R(wx + 9, wy + 11, 14, 3 * t - 14, '#a07a50'); R(wx + 20, wy + 26, 2, 3, '#e8c26a');
-  g.fillStyle = '#2a1a10'; g.beginPath(); g.arc(wx + 16, wy + 17, 3, 0, 7); g.fill(); g.fillStyle = '#a07a50'; g.beginPath(); g.arc(wx + 17.5, wy + 16, 3, 0, 7); g.fill();   // lune
-  R(wx + 9, wy - 2, 14, 7, '#e8dcc0'); R(wx + 11, wy, 2, 3, '#3a2a20'); R(wx + 14, wy, 1, 3, '#3a2a20'); R(wx + 16, wy, 1, 3, '#3a2a20'); R(wx + 18, wy, 3, 1, '#3a2a20'); R(wx + 18, wy + 2, 3, 1, '#3a2a20'); R(wx + 18, wy, 1, 3, '#3a2a20');   // « WC »
-  // crachoirs, tonneaux, lustre (au sol, son ombre)
-  for (const [x, y] of [[6 * t + 5, 5 * t + 8], [11 * t + 4, 9 * t + 6]]) { R(x, y, 6, 5, '#c9a64e'); R(x + 1, y, 4, 1, '#f5dd7a'); }
-  for (const [x, y] of [[14 * t + 2, 2 * t + 2], [14 * t + 2, 4 * t + 4]]) { R(x, y, 12, 13, '#7a4f2e'); R(x, y + 2, 12, 1, '#3a2a20'); R(x, y + 10, 12, 1, '#3a2a20'); R(x + 4, y + 5, 4, 2, '#c99560'); }
-  g.fillStyle = 'rgba(255,220,140,.10)'; g.beginPath(); g.ellipse(8 * t, 7 * t, 40, 18, 0, 0, 7); g.fill();
+  { const x = 2 * t, y = 5 * t - 4, w = 17 * t; ombre(x + 2, y + 36, w, 5); cadre(x, y, w, 35, '#6b3c1e', '#e0a868', '#3a1e0e'); R(x, y + 2, w, 8, '#b87a44'); R(x, y + 4, w, 1, '#d49a5c'); R(x, y + 10, w, 2, '#3a1e0e');
+    for (let k = 0; k < 8; k++) { const a = x + 5 + k * 34; R(a, y + 14, 27, 14, '#4a2612'); R(a + 1, y + 15, 25, 12, '#7c4824'); R(a + 1, y + 15, 25, 1, '#a0683a'); R(a + 11, y + 19, 5, 4, '#a0683a'); }
+    R(x, y + 31, w, 2, '#e8c05a'); R(x, y + 32, w, 1, '#9a6a20');
+    for (const [a, c] of [[40, '#e8b040'], [52, '#e8b040'], [150, '#c84a4a'], [214, '#f0dca0']]) { R(x + a - 1, y - 3, 8, 10, '#1c0f08'); R(x + a, y - 2, 6, 8, c); R(x + a, y - 3, 6, 2, '#fff6e0'); R(x + a + 7, y, 2, 4, '#e8e0d0'); }
+    R(x + 98, y - 8, 12, 15, '#1c0f08'); R(x + 99, y - 7, 10, 13, '#c8943a'); R(x + 100, y - 5, 8, 4, '#f4ead2'); R(x + 100, y + 1, 8, 3, '#7a4a1a');   // caisse
+    for (let k = 0; k < 8; k++) { const a = x + 18 + k * 33, b = y + 45; ombre(a - 6, b + 8, 13, 3); R(a - 1, b, 3, 10, '#24120a'); R(a - 5, b + 8, 11, 2, '#24120a'); E(a + .5, b, 8, 5, '#1c0f08'); E(a + .5, b - 1, 7, 4, '#a82e2e'); E(a - 1, b - 2, 4, 1.6, '#d85a4a'); } }
+  // porte de la cuisine
+  { const x = 20 * t + 2; cadre(x, -2, 28, 33, '#7a4a28', '#b07a48', '#4a2612'); R(x + 13, 0, 2, 30, '#341a0c'); for (const a of [4, 18]) { R(x + a, 4, 7, 8, '#341a0c'); R(x + a + 1, 5, 5, 6, '#e8c878'); R(x + a, 17, 7, 9, '#5f3619'); } }
+  // scène
+  { const x = 25 * t, y = 2 * t, w = 18 * t, h = 6 * t; ombre(x - 2, y + h, w + 2, 6);
+    R(x, 2, w, 62, '#4a1218'); for (let k = 0; k < w; k += 12) { R(x + k, 2, 5, 62, '#7a1e24'); R(x + k + 1, 2, 2, 62, '#9a2c30'); R(x + k + 9, 2, 2, 62, '#340c10'); }   // rideau du fond
+    R(x, y + 32, w, h - 32, '#9a6234'); for (let k = 32; k < h - 14; k += 7) { R(x, y + k, w, 1, '#6a3c1c'); for (let a = (k * 5) % 40; a < w; a += 48) R(x + a, y + k, 1, 7, '#6a3c1c'); } R(x, y + 32, w, 4, '#5f3619');
+    cadre(x, y + h - 15, w, 14, '#5f3619', '#e0a868', '#341a0c'); for (let k = 0; k < 18; k++) { R(x + k * 16 + 3, y + h - 11, 10, 7, '#7c4824'); }
+    for (let k = 0; k < 9; k++) { const a = x + 10 + k * 33; E(a + 4, y + h - 16, 9, 5, 'rgba(255,220,120,.35)'); R(a - 1, y + h - 20, 10, 6, '#1c0f08'); R(a, y + h - 19, 8, 4, '#ffe08a'); R(a + 2, y + h - 19, 4, 2, '#fffbe8'); }   // rampe
+    for (const a of [x, x + w - 26]) { R(a, 2, 26, h + 14, '#1c0f08'); for (let k = 0; k < 24; k += 6) { R(a + 1 + k, 2, 6, h + 13, '#b02a2a'); R(a + 2 + k, 2, 2, h + 13, '#d84a3e'); R(a + 6 + k, 2, 1, h + 13, '#7a1a1e'); } R(a, 60, 26, 5, '#e8c05a'); R(a, 64, 26, 1, '#8a5f1e'); }   // rideaux
+    R(x, -2, w, 17, '#1c0f08'); for (let k = 0; k < 18; k++) { const a = x + k * 16; R(a, 0, 15, 11, '#b02a2a'); R(a + 2, 0, 3, 11, '#d84a3e'); E(a + 7.5, 11, 7, 5, '#b02a2a'); R(a + 2, 14, 11, 2, '#e8c05a'); } }
+  // piano droit et tabouret
+  { const x = 21 * t, y = 5 * t - 2; ombre(x + 2, y + 50, 46, 4); cadre(x, y, 48, 49, '#4a2616', '#8a5630', '#241008'); R(x + 5, y + 6, 38, 13, '#341a0c'); R(x + 6, y + 7, 36, 11, '#6a3c20'); R(x + 18, y + 5, 13, 12, '#f4ead2'); for (let k = 0; k < 4; k++) R(x + 20, y + 7 + k * 2, 9, 1, '#6a5a4a');
+    R(x + 2, y + 22, 44, 11, '#1c0f08'); R(x + 3, y + 23, 42, 8, '#f8f0dc'); for (let k = 0; k < 14; k++) { R(x + 3 + k * 3, y + 23, 1, 8, '#b8ac98'); if (k % 7 !== 2 && k % 7 !== 6) R(x + 5 + k * 3, y + 23, 2, 5, '#1c0f08'); }
+    R(x + 5, y + 37, 38, 9, '#5f3619'); for (const a of [4, 40]) { R(x + a, y + 4, 5, 2, '#e8c05a'); R(x + a + 1, y - 2, 3, 6, '#fff2c0'); R(x + a + 2, y - 5, 1, 3, '#ffb040'); } E(x + 24, y + 59, 9, 5, '#1c0f08'); E(x + 24, y + 58, 8, 4, '#a82e2e'); }
+  // tables rondes : poker, verres
+  const chaise = (x, y) => { ombre(x - 7, y + 9, 15, 3); R(x - 7, y - 10, 14, 20, '#1c0f08'); R(x - 6, y - 9, 12, 8, '#8a5430'); R(x - 4, y - 7, 2, 5, '#4a2612'); R(x + 2, y - 7, 2, 5, '#4a2612'); R(x - 6, y - 1, 12, 7, '#b07644'); R(x - 6, y - 1, 12, 1, '#d49a5c'); R(x - 6, y + 6, 3, 3, '#6b3c1e'); R(x + 3, y + 6, 3, 3, '#6b3c1e'); };
+  const carte = (x, y, c) => { R(x - 1, y - 1, 7, 9, '#1c3020'); R(x, y, 5, 7, '#fbf5e4'); R(x + 1, y + 1, 2, 2, c); R(x + 2, y + 4, 2, 2, c); }, jetons = (x, y, c, n) => { for (let k = 0; k < n; k++) { R(x, y - k * 2, 5, 2, c); R(x + 1, y - k * 2, 1, 1, '#fff6e0'); } };
+  [[5, 11], [13, 11], [29, 11], [37, 11], [9, 16], [33, 16], [6, 21], [14, 21]].forEach(([a, b], i) => { const x = a * t + 24, y = b * t + 14, poker = i % 2 === 0;
+    chaise(x - 33, y + 1); chaise(x + 33, y + 1); ombre(x - 18, y + 18, 37, 4); R(x - 4, y + 8, 8, 12, '#341a0c'); E(x, y + 3, 25, 15, '#1c0f08'); E(x, y + 2, 24, 14, '#6b3c1e'); E(x, y, 24, 13, '#a86c3a');
+    E(x, y, 20, 10, poker ? '#235a34' : '#bd8048'); if (poker) { E(x, y - 1, 18, 8, '#2f7444'); carte(x - 13, y - 4, '#c03030'); carte(x - 6, y - 6, '#202028'); carte(x + 7, y - 2, '#c03030'); jetons(x + 1, y + 2, '#c84040', 3); jetons(x - 5, y + 5, '#3a6ab0', 2); jetons(x + 8, y - 5, '#e8c05a', 2); }
+    else { for (const [p, q, c] of [[-10, -2, '#e8b040'], [7, 2, '#e8b040']]) { R(x + p - 1, y + q - 7, 9, 10, '#1c0f08'); R(x + p, y + q - 6, 6, 8, c); R(x + p, y + q - 7, 6, 2, '#fff6e0'); } R(x - 1, y - 8, 4, 9, '#f4ead2'); R(x, y - 11, 2, 3, '#ffb040'); } });
+  // table de black jack
+  { const x = 24 * t, y = 16 * t - 2; ombre(x + 2, y + 34, 62, 5); cadre(x, y, 64, 34, '#6b3c1e', '#c98c50', '#341a0c'); R(x + 4, y + 4, 56, 24, '#1d4c2c'); R(x + 5, y + 5, 54, 22, '#2f7444'); for (let k = 0; k < 30; k++) R(x + 17 + k, y + 17 + Math.round(Math.sin(k / 29 * Math.PI) * 3), 1, 1, '#e8c05a');
+    carte(x + 10, y + 8, '#c03030'); carte(x + 17, y + 8, '#202028'); carte(x + 40, y + 8, '#c03030'); carte(x + 47, y + 8, '#202028'); jetons(x + 28, y + 13, '#c84040', 3); jetons(x + 34, y + 13, '#e8c05a', 2); chaise(x - 10, y + 16); chaise(x + 74, y + 16); }
+  // bornes d'arcade
+  for (const [b, col] of [[14, '#d03a56'], [17, '#3a7ad0'], [20, '#4aa050']]) { const x = t + 1, y = b * t - 16; ombre(x + 2, y + 46, 26, 4); cadre(x, y, 24, 46, '#2c2444', '#5a4c84', '#16102a'); R(x + 2, y + 2, 20, 8, col); R(x + 5, y + 4, 14, 3, '#ffe89a'); R(x + 3, y + 12, 18, 15, '#0e0c18'); R(x + 4, y + 13, 16, 13, '#4cb04c'); R(x + 4, y + 19, 16, 1, '#c8f0c0'); R(x + 11, y + 17, 3, 3, '#fff'); R(x + 6, y + 15, 3, 3, '#3a6ad0'); R(x + 15, y + 22, 3, 3, '#e04040'); R(x + 1, y + 29, 22, 6, '#4a3e70'); R(x + 5, y + 28, 2, 5, '#ddd'); R(x + 4, y + 26, 4, 3, '#e04040'); R(x + 13, y + 31, 3, 2, '#ffd24a'); R(x + 18, y + 31, 3, 2, '#4ac0e0'); R(x + 8, y + 38, 8, 5, '#16102a'); }
+  // toilettes : deux cabines en planches, portes à lune et à étoile
+  { const x = 36 * t, y = 20 * t - 20, w = 7 * t, h = 4 * t + 20; ombre(x + 2, y + h, w, 5); cadre(x, y, w, h, '#7a5030', '#b07a48', '#4a2612'); for (let k = 8; k < w; k += 8) R(x + k, y + 2, 1, h - 4, '#54331a'); R(x - 3, y - 4, w + 3, 8, '#341a0c'); R(x - 2, y - 3, w + 1, 5, '#8a5a34');
+    R(x + 38, y + 7, 36, 13, '#1c0f08'); R(x + 39, y + 8, 34, 11, '#f0e2b8'); const p = (a, b, w2, h2) => R(x + 48 + a, y + 10 + b, w2, h2, '#3a2010'); p(0, 0, 1, 7); p(3, 2, 1, 4); p(6, 0, 1, 7); p(1, 6, 2, 1); p(4, 6, 2, 1); p(10, 0, 1, 7); p(11, 0, 4, 1); p(11, 6, 4, 1);
+    [[10, 0], [64, 1]].forEach(([a, k]) => { const X = x + a, Y = y + 24; cadre(X, Y, 36, h - 26, '#a8743e', '#d49a5c', '#5f3619'); for (let q = 7; q < 36; q += 7) R(X + q, Y + 2, 1, h - 30, '#7a5030'); if (k) { R(X + 14, Y + 12, 9, 3, '#24120a'); R(X + 17, Y + 8, 3, 10, '#24120a'); R(X + 15, Y + 15, 2, 4, '#24120a'); R(X + 20, Y + 15, 2, 4, '#24120a'); } else { E(X + 18, Y + 13, 6, 6, '#24120a'); E(X + 21, Y + 11, 5, 5, '#a8743e'); } R(X + 29, Y + 30, 3, 4, '#e8c05a'); }); }
+  // crachoirs, tonneaux, plantes
+  for (const [x, y] of [[20 * t - 6, 8 * t], [34 * t, 14 * t], [19 * t - 12, 19 * t]]) { E(x + 5, y + 8, 7, 3, 'rgba(20,8,2,.35)'); E(x + 5, y + 4, 6, 4, '#8a5f1e'); E(x + 5, y + 2, 6, 3, '#e8c05a'); E(x + 5, y + 2, 4, 1.6, '#4a2c10'); }
 }

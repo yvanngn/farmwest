@@ -63,19 +63,35 @@ export const LAYOUTS = {
     '#.......#',
     '####D####'
   ],
-  // Bar d'Ed : comptoir (K), tonneaux (Z), tables (T), plante (P)
-  bar: [   // 19/11 : vrai saloon — scène (X), comptoir (K) avec Ed derrière, tables (T), toilettes (u) ; 23/11 : table de jeu (J), porte de la cuisine (Q)
-    '################',
-    '#WWWWWWWWWWWWQW#',
-    '#XXXXX.........#',
-    '#XXXXX..KKKKKK.#',
-    '#XXXXX.........#',
-    '#.............A#',
-    '#.TT...TT......#',
-    '#...........uu.#',
-    '#.TT...JJ...uu.#',
-    '#...........uu.#',
-    '#######D########'
+  // Saloon d'Ed, agrandi le 17/12 (demande de l'utilisateur) : grand bar à miroir (K), scène du cancan (X), piano (p), tables (T), table de
+  // black jack (J), trois bornes d'arcade (A), toilettes (u), porte de la cuisine (Q). Plan à taille réelle (plus dans AGRANDIS).
+  bar: [
+    '############################################',
+    '#WWWWWWWWWWWWWWWWWWWQQWWWWWWWWWWWWWWWWWWWWW#',
+    '#........................XXXXXXXXXXXXXXXXXX#',
+    '#........................XXXXXXXXXXXXXXXXXX#',
+    '#........................XXXXXXXXXXXXXXXXXX#',
+    '#.KKKKKKKKKKKKKKKKK......XXXXXXXXXXXXXXXXXX#',
+    '#.KKKKKKKKKKKKKKKKK..ppp.XXXXXXXXXXXXXXXXXX#',
+    '#....................ppp.XXXXXXXXXXXXXXXXXX#',
+    '#..........................................#',
+    '#..........................................#',
+    '#..........................................#',
+    '#....TTT.....TTT.............TTT.....TTT...#',
+    '#....TTT.....TTT.............TTT.....TTT...#',
+    '#..........................................#',
+    '#A.........................................#',
+    '#A.........................................#',
+    '#........TTT............JJJJ.....TTT.......#',
+    '#A.......TTT............JJJJ.....TTT.......#',
+    '#A.........................................#',
+    '#..........................................#',
+    '#A..................................uuuuuuu#',
+    '#A....TTT.....TTT...................uuuuuuu#',
+    '#.....TTT.....TTT...................uuuuuuu#',
+    '#...................................uuuuuuu#',
+    '#..........................................#',
+    '#####################DD#####################'
   ],
   // Maison d'Ed (rez-de-chaussée) : cuisine (K), table (T), fauteuil (A), escalier (e) vers l'étage
   ed: [
@@ -983,7 +999,7 @@ export const SCENES = {
   place: { W: 26, H: 18, outdoor: true, doors: [{ x: 12, y: 0, to: 'lot', lot: 0, dir: 'N' }, { x: 13, y: 0, to: 'lot', lot: 0, dir: 'N' },
     { x: 0, y: 8, to: 'lot', lot: 1, dir: 'W' }, { x: 0, y: 9, to: 'lot', lot: 1, dir: 'W' },
     { x: 12, y: 17, to: 'rondpoint', spawn: { x: 13, y: 1.8 } }, { x: 13, y: 17, to: 'rondpoint', spawn: { x: 13, y: 1.8 } }] },
-  bar: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'town', spawn: { x: TOWN_B.R.x + 2.5, y: TOWN_B.R.y + TOWN_B.R.h + .8 } }] },
+  bar: { W: 44, H: 26, doors: [21, 22].map(x => ({ x, y: 25, to: 'town', spawn: { x: TOWN_B.R.x + 2.5, y: TOWN_B.R.y + TOWN_B.R.h + .8 } })) },
   ed: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 34.5, y: 15.8 } }, { x: 7, y: 2, to: 'ed_etage', spawn: { x: 6.5, y: 2.8 } }] },
   ed_etage: { W: 9, H: 7, doors: [{ x: 7, y: 2, to: 'ed', spawn: { x: 6.5, y: 3.4 } }] },
   myst: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 5.5, y: 27.8 } }] },
@@ -1333,7 +1349,7 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 // 12/12 (l'utilisateur : « les intérieurs sont trop petits, on ne voit pas bien les meubles ») : toutes les boutiques, la mairie, la prison,
 // le hall de la gare, la clinique, le restaurant et la cabane de Rouky sont doublés à leur tour, ET les meubles de toutes les pièces
 // agrandies sont dessinés deux fois plus grands (chaque case de meuble devient 2 × 2 cases ; l'escalier 'e' reste une case : il porte la porte).
-export const AGRANDIS = new Set(['bar', 'musee_int', 'house', 'luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
+export const AGRANDIS = new Set(['musee_int', 'house', 'luna', 'franck', 'hailey', 'myst', 'ed', 'ed_etage', 'remy', 'lilly', 'lony', 'sara', 'buisson', 'ecole',
   ...Object.values(SHOP_OF).map(u => 'shop_' + u), 'shop_gare', 'clinique', 'resto', 'rouky', 'ranch_maison', 'ranch_etage', 'coop', 'pigsty', 'barn', 'manu_cache', 'grange']);   // 12/12 (suite) : la maison du Maire aussi   // 08/12 : l'école aussi
 export const DIM0 = {}, LAYOUT0 = {};   // tailles et plans d'origine (le saloon et le musée sont dessinés à l'ancienne taille puis agrandis : interiors.js)
 const agX = (s, x) => { const W = DIM0[s].W; return x <= 0 ? 0 : x >= W - 1 ? 2 * W - 3 : 1 + 2 * (x - 1); };

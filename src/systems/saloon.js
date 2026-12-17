@@ -1,14 +1,15 @@
 // 23/11 (demande de l'utilisateur) : le saloon d'Ed — bar, scène, table de jeu, cuisine (on y entrera plus tard).
 // Franck, un peu accro, joue souvent le soir à la table de jeu. On peut faire avec lui des parties de black jack :
 // 5 $ la partie, en 5 manches ; si on gagne plus de manches que lui, on remporte 10 $ (la mise doublée). Logique pure (g.rnd).
-import { agC } from '../world/scenes.js';
 import { FRANCK_JEU } from '../data/npcs.js';
 
 export const SALOON_NAME = 'BALOON';   // 25/11 (l'utilisateur) : le saloon d'Ed s'appelle « Baloon » (le saloon Baloon)
 export const BJ_BET = 5, BJ_WIN = 10, BJ_ROUNDS = 5;
-export const GAME_SEAT = { ...agC('bar', { x: 8, y: 9.4 }), dir: 1 };          // Franck, assis au sud de la table de jeu (tuiles J)
+export const GAME_SEAT = { x: 26, y: 18.8, dir: 1 };          // Franck, assis au sud de la table de jeu (tuiles J)
 export const FRANCK_FROM = 1200, FRANCK_TO = 1410;          // 💡 20 h → 23 h 30, presque tous les soirs
-const KITCHEN = { x: 13, y: 1 };                     // porte de la cuisine (tuile Q, fermée pour l'instant)
+// 17/12 (l'utilisateur) : des danseuses de cancan sur la scène, le soir 💡 de 18 h à 23 h
+export const CANCAN = { de: 1080, a: 1380, x: [28.5, 31.5, 35.5, 38.5], y: 6.2 };
+export const cancan = S => S.scene === 'bar' && S.minute >= CANCAN.de && S.minute < CANCAN.a;
 
 // Franck au saloon : le soir, sauf le dimanche (💡) et sauf s'il fait sa petite sortie de la quête « Aider Franck à sortir ».
 export function franckAtSaloon(g) {
