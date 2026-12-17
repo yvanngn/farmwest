@@ -125,7 +125,7 @@ import { tickTime } from './systems/time.js';
 import { wander } from './systems/animals.js';
 import { rainBoost } from './systems/farming.js';
 import { spawnEnemies, updateEnemies } from './systems/combat.js';
-import { registerNPC, talk, gift } from './systems/social.js';
+import { registerNPC, talk } from './systems/social.js';
 import { add } from './systems/inventory.js';
 import { initServer, upsertProfile, rememberName } from './net/server.js';
 import { createProfiles } from './ui/profiles.js';
