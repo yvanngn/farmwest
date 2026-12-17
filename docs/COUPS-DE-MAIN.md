@@ -25,11 +25,11 @@
 13. Gérald : ✅ caisse de légumes · ✅ mouches de la vitrine · ✅ récupérer une saucisse volée par un chien · ✅ cacher ses carottes quand un client arrive · ✅ peser une commande
 14. Mikou : ✅ poisson qui saute · ✅ glace qui fond · ✅ éloigner une mouette · ✅ décharger une caisse au port · ✅ ranger les poissons par taille
 15. Michou : ✅ boîtes qui tombent · ✅ rythme du ukulélé · ✅ retrouver une corde du ukulélé · ✅ compter la caisse · ✅ livrer un paquet oublié
-16. Ivan : 💡 vase cassé · 💡 épousseter une vitrine · 💡 remettre un squelette dans l'ordre · 💡 redresser les tableaux · 💡 déterrer un fossile près du musée
-17. Mary : 💡 ranger trois livres · 💡 trouver qui fait du bruit · 💡 retrouver un livre oublié sur un banc · 💡 recoller une page arrachée · 💡 tenir l'échelle
-18. Mme Lilly : 💡 effacer le tableau · 💡 compter les craies · 💡 ramener un élève qui traîne · 💡 récupérer le ballon sur le toit · 💡 sonner la cloche à l'heure
-19. Jade : 💡 cache-cache · 💡 cerf-volant · 💡 sauter à la corde · 💡 faire des ricochets · 💡 retrouver un doudou perdu
-20. Rouky : 💡 démêler son filet · 💡 bâton à Rox · 💡 rattraper sa barque qui dérive · 💡 chercher des vers · 💡 retrouver sa botte dans l'eau
+16. Ivan : ✅ vase cassé · ✅ épousseter une vitrine · ✅ remettre un squelette dans l'ordre · ✅ redresser les tableaux · ✅ déterrer un fossile près du musée
+17. Mary : ✅ ranger trois livres · ✅ trouver qui fait du bruit · ✅ retrouver un livre oublié sur un banc · ✅ recoller une page arrachée · ✅ tenir l'échelle
+18. Mme Lilly : ✅ effacer le tableau · ✅ compter les craies · ✅ ramener un élève qui traîne · ✅ récupérer le ballon sur le toit · ✅ sonner la cloche à l'heure
+19. Jade : ✅ cache-cache · ✅ cerf-volant · ✅ sauter à la corde · ✅ faire des ricochets · ✅ retrouver son doudou lapin perdu
+20. Rouky : ✅ démêler son filet · ✅ bâton à Rox · ✅ rattraper sa barque qui dérive · ✅ chercher des vers · ✅ retrouver sa botte dans l'eau
 21. Simplet : 💡 wagonnet bloqué · 💡 trier les cailloux · 💡 rallumer sa lanterne · 💡 retrouver son casque · 💡 compter avec lui jusqu'à dix
 22. Golgolas : 💡 arroser sans noyer · 💡 ranger ses pierres · 💡 attraper une luciole au crépuscule · 💡 rester immobile pour ne pas faire fuir un cerf · 💡 replanter une pousse
 23. Merlin : 💡 fiole qui tombe · 💡 bonne couleur · 💡 rattraper son balai · 💡 rattraper son chapeau qui vole · 💡 retrouver un mot de sa formule
