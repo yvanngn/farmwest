@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.159** — 2026-12-18 21:30 — Merlin a sa planche
 - **0.6.158** — 2026-12-18 21:08 — Arrêt pour parler, un message à la fois, contacts rencontrés, Harry
 - **0.6.157** — 2026-12-18 20:56 — Centre-ville : figurants et page du journal recalés
 - **0.6.156** — 2026-12-18 20:51 — Centre-ville resserré

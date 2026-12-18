@@ -3,7 +3,7 @@
 // Textes écrits par Claude (🆕, à valider dans ✏️ Textes) ; valeurs chiffrées 💡.
 export const MERLIN = {
   id: 'merlin', name: 'Merlin', title: 'magicien', de: 'de lui', color: '#8a6aaa', voice: 'voiceChef',
-  look: { folk: 'merlin', body: 'h' },
+  look: { planche: 'merlin_v3', folk: 'merlin', body: 'h' },   // 18/12 : sa planche (Gemini)
   home: 'tour_merlin', stay: true, inside: { x: 7.5, y: 3.6 },
   traits: ['sage', 'distrait', 'curieux'],
   taste: { adore: ['emerald', 'ruby'], aime: ['tisane', 'potion_vie'], naime: ['slime'], deteste: ['viande_marmotte'] },
