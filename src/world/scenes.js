@@ -346,7 +346,7 @@ export const TOWN_LAMPS = [[11, 8], [26, 8], [54, 8], [62, 8], [33, 15], [50, 15
 // Tous les repères suivent townFx : avenue, anneau, bancs, lampadaires, rues de buildTown, habitants, arrivées.
 // 18/12 (l'utilisateur : « le centre-ville est beaucoup trop grand, on met trop de temps à aller dans un bâtiment ») : resserré encore,
 // en largeur (84 → 58) et en hauteur (56 → 44) ; les bâtiments gardent leur taille. townFy fait pour la hauteur ce que townFx fait pour la largeur.
-export const TOWN_SERRE = 26, TOWN_SERRE_Y = 12;
+export const TOWN_SERRE = 30, TOWN_SERRE_Y = 15;
 export const townFx = x => x * (83 - TOWN_SERRE) / 83;
 export const townFy = y => y * (55 - TOWN_SERRE_Y) / 55;
 const tFi = x => Math.round(townFx(x)), tFy = y => Math.round(townFy(y));

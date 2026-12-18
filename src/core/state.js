@@ -1,12 +1,12 @@
 import { CFG } from '../config.js';
 import { LEVELS } from '../systems/level.js';
-import { intX2, CACHE_CHEST_AT, townFx, agC, townRecale } from '../world/scenes.js';
+import { intX2, CACHE_CHEST_AT, townFx, agC, townRecale, TOWN_STREET } from '../world/scenes.js';
 import { cabX2 } from '../systems/home.js';
 
 // État sauvegardé d'un joueur. Tout ce qui doit persister vit ici, rien d'autre.
 export function defaultState() {
   return {
-    v: CFG.VERSION, townX2: true, saloon2: true, housesX2: true, ecoleX2: true, intX2: true, cabX2: true, townSerre: true, townSerre2: true, grangeX2: true, magie: null, agenda: null, bagToile: null, blackjack: null, buffs: null, bynou: null, coopJob: null, cuisine: null, daily: null, dedale: null, equip: null, fetes: null, flags: null, force: null, forecast: null, foret: null, forge: null, furni: null, gforet: null, golgo: null, home: null, journal: null, mail: null, michouIn: null, mounds: null, museum: null, placards: null, placingF: null, quests: null, quickAuto: null, raoul: null, records: null, resto: null, stand: null, succes: null, toPlace: null, treeSeed: null, veto: null, week1: null, wishes: null, zones: null, zoo: null, ztrees: null,   /* 12/12 : champs créés à la volée par les systèmes (audit) : null = « pas encore créé » (chaque système fait S.x ||= …) */ boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
+    v: CFG.VERSION, townX2: true, saloon2: true, housesX2: true, ecoleX2: true, intX2: true, cabX2: true, townSerre: true, townSerre2: true, townSerre3: true, grangeX2: true, magie: null, agenda: null, bagToile: null, blackjack: null, buffs: null, bynou: null, coopJob: null, cuisine: null, daily: null, dedale: null, equip: null, fetes: null, flags: null, force: null, forecast: null, foret: null, forge: null, furni: null, gforet: null, golgo: null, home: null, journal: null, mail: null, michouIn: null, mounds: null, museum: null, placards: null, placingF: null, quests: null, quickAuto: null, raoul: null, records: null, resto: null, stand: null, succes: null, toPlace: null, treeSeed: null, veto: null, week1: null, wishes: null, zones: null, zoo: null, ztrees: null,   /* 12/12 : champs créés à la volée par les systèmes (audit) : null = « pas encore créé » (chaque système fait S.x ||= …) */ boost: null, quick: [], name: 'Cloud Jimny',   // 25/11 : quick = barre rapide d'objets (mode outil automatique)
        // 25/11 : boost = coup de vitesse du coca { speed, left (ms) }
       bigRock: { hits: 0, letter: false, read: false, met: false },
       plage: { day: null, loot: {} },   // 29/11 : coquillages et crabes du jour sur la plage
@@ -85,7 +85,8 @@ export function migrate(raw) {
   if (s.equip && s.equip.accessoire === 'massue_troll' && !s.equip.arme) { s.equip.arme = 'massue_troll'; s.equip.accessoire = null; }   // 14/12 : la massue est une arme
   if (!raw.grangeX2) { const p = typeof s.scene === 'string' && s.scene.split('@')[0] === 'grange' && typeof s.x === 'number' ? agC('grange', { x: s.x, y: s.y }) : null; if (p) { s.x = p.x; s.y = p.y; } s.grangeX2 = true; }   // 14/12 : grange doublée
   if (!raw.townSerre) { if (raw.scene === 'town' && typeof s.x === 'number') s.x = 2 * townFx(s.x / 2); s.townSerre = true; }
-  if (!raw.townSerre2) { if (raw.scene === 'town' && typeof s.x === 'number') Object.assign(s, townRecale(s.x, s.y)); s.townSerre2 = true; }   // 18/12 : centre-ville resserré encore   // 12/12 : centre-ville resserré
+  if (!raw.townSerre2) { if (raw.scene === 'town' && typeof s.x === 'number') Object.assign(s, townRecale(s.x, s.y)); s.townSerre2 = true; }
+  if (!raw.townSerre3) { if (raw.townSerre2 && raw.scene === 'town') { s.x = 3.5; s.y = TOWN_STREET[0] + 1.5; } s.townSerre3 = true; }   // 18/12 (soir) : centre-ville resserré encore : on repart du bout de la grande rue   // 18/12 : centre-ville resserré encore   // 12/12 : centre-ville resserré
   if (!raw.saloon2) { if (raw.scene === 'bar') { s.x = 22; s.y = 23.8; } s.saloon2 = true; }   // 17/12 : saloon redessiné : le héros resté dedans est remis à l'entrée
   if (!raw.cabX2) { cabX2(s); s.cabX2 = true; }   // 12/12 : cabane doublée : le héros resté dedans et les meubles posés sont recalés
   if (!raw.vus) s.vus = { '*': 1 };   // 04/12 : partie d'avant l'Aide progressive : ses joueurs ont déjà exploré
