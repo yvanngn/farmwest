@@ -18,7 +18,7 @@ import { etalTick, endEtalScene } from '../../src/systems/etal.js';
 import { feteTick, feteDue } from '../../src/systems/fete.js';
 import { deployTent, sleepTent } from '../../src/systems/camp.js';
 import { openMailbox } from '../../src/systems/mail.js';
-import { remyOpen, debutTick } from '../../src/systems/debut.js';   // 18/12
+import { remyOpen, debutTick, buyFaucille, faucilleEnVente, FAUCILLE_PRIX } from '../../src/systems/debut.js';   // 18/12
 import { TENT_ZONE } from '../../src/systems/camp.js';
 import { fieldToolAt, pickFieldTool, contribute, isRepaired, needOf, repairState } from '../../src/systems/repair.js';
 import { hitObject } from '../../src/systems/resources.js';
@@ -301,6 +301,8 @@ const STRATS = [
     const e0 = g.S.energy; safe('manger', () => consume(g, id)); clock.t += 1500; g.eating = null; g.eatE = (g.eatE || 0) + Math.max(0, g.S.energy - e0); } },
   { n: 'champ', serves: ['champ.becher', 'champ.semer', 'champ.recolter', 'agri.becher', 'agri.semer', 'agri.recolter'], want: () => (g.S.tools || {}).shovel && (graine() || Object.values(g.S.plots || {}).some(p => safe('', () => isRipe(p, clock.t)))) && g.fieldDay !== day() && !tired(), run: () => {
     g.fieldDay = day(); go('farm'); let n = 0;
+    if (faucilleEnVente(g.S) && g.S.money >= FAUCILLE_PRIX + 50) { go('shop_forge'); safe('faucille', () => buyFaucille(g)); go('farm'); }   // 18/12 : faucille chez Igor
+    if (!(g.S.tools || {}).sickle) { g.S.sel = 'hand'; for (const k of Object.keys(g.S.plots || {})) { const [x, y] = k.split(',').map(Number); if (safe('', () => isRipe(g.S.plots[k], clock.t))) { at(x, y); safe('récolter', () => harvest(g, x, y)); pass(); n++; } } collect(); }
     if ((g.S.tools || {}).sickle) { g.S.sel = 'sickle'; for (const k of Object.keys(g.S.plots || {})) { const [x, y] = k.split(',').map(Number); if (safe('', () => isRipe(g.S.plots[k], clock.t))) { at(x, y); safe('récolter', () => harvest(g, x, y)); pass(); n++; break; } } collect(); }
     g.S.sel = 'shovel';
     for (let y = 12; y < 24 && graine() && n < 30; y++) for (let x = 14; x < 22 && graine() && n < 30; x++) {

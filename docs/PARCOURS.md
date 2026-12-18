@@ -31,14 +31,14 @@ pas encore des médianes : relancer `node tools/simu-massive.mjs 25 120` pour le
 | 6 | 40 bois + 15 pierres → **Igor apporte le marteau** ; cabane retapée → **courrier des graines** (premier champ) | j6 |
 | 7 | grange rafistolée → **pelle** | j8 |
 
-- **Après la semaine** (💡) : le Maire parle du four de **Remy** (couteau, chaudron, cueillette).
-- **Faucille** : par courrier avec le premier blé mûr (avant : à la main). **Canne** : la lettre de Rouky arrive avec le premier os (petits tas, pelle).
-- **Joueur lent** : si rien n'avance pendant 2 jours (💡), Hailey écrit pour rappeler l'étal.
+- **Après la première récolte de blé** (18/12) : le Maire parle de **Remy**, qui a besoin de farine (four, couteau, chaudron, cueillette).
+- **Faucille** : à la forge d'Igor, 200 $ ; un message le dit au premier blé mûr (avant : à la main). **Canne** : la lettre de Rouky arrive avec le premier os (petits tas, pelle).
+- **Joueur lent** : si rien n'avance pendant 2 jours (💡), Hailey écrit pour rappeler ce qui manque à l'étape en cours (une lettre par étape).
 - Moment creux possible : entre la lettre 2 et la 1re vente (l'argent de l'étal arrive la nuit) ; la lettre de Hailey le couvre.
 
 ## Jours 8 à 30 : le premier mois
 - **Jour 8** : lettre du shérif (niveau 5) → **épée** chez Jojo → **caverne** (combats au tour par tour). Le joueur perd souvent (voir le rapport) : y aller bien nourri.
-- **Jour 8** : **champ** (dès la cabane retapée ; bêcher à la pelle, semer, récolter le lendemain : la faucille arrive avec le premier blé mûr) ; c'est l'activité la plus rentable par énergie.
+- **Jour 8** : **champ** (dès la cabane retapée ; bêcher à la pelle, semer, récolter le lendemain : la faucille s'achète chez Igor, 200 $, sinon récolte à la main ; la première récolte de blé fait venir la lettre de Remy) ; c'est l'activité la plus rentable par énergie.
 - **Jour 9** : zone de **Golgolas** (météorite de 5 000 coups de pioche, puis 500 bois, 500 pierres, 200 champignons).
 - **Jour 13** : 1re récolte de blé ; **jour 14** : **canne à pêche** (os trouvé dans un petit tas, donné à Rox) → pêche.
 - Chaque jour : demande du panneau (la meilleure source d'argent), cueillette, cuisine, tas à creuser, carrière (6 cailloux repoussent par jour), bois.

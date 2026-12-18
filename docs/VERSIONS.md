@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.153** — 2026-12-18 13:49 — Faucille chez Igor, lettres de Hailey par étape, Remy après le blé, objet perdu à 75 $
 - **0.6.152** — 2026-12-18 00:33 — Coup parfait, début au rythme du joueur, chariot spécial
 - **0.6.151** — 2026-12-18 00:02 — les coups de main : 125 petits services à rendre au village
 - **0.6.150** — 2026-12-17 23:24 — des passants et des clients en ville

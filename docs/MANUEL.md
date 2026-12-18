@@ -24,7 +24,7 @@ Au début, on choisit **homme ou femme** et la **couleur des cheveux**. Nom par 
 Menu → 🎽 Équipement (caché au tout début) : **arme, casque, armure, brassières, jambières**, pieds, accessoire ; l'onglet affiche l'attaque, la défense et le mana totaux. Casques, armures, brassières et jambières (cuir, fer, écailles de dragon) tombent des boss et des monstres des mines ; chaque point de défense retire des dégâts reçus. Le manteau d'hiver (magasin général) protège du froid ⏳ ; les **bottes de vent** font marcher 3 fois plus vite.
 
 ## 5. La première semaine
-Le début va **à ton rythme** (18/12) : 7 **lettres du Maire** arrivent dans la boîte aux lettres de la ferme, chacune **le matin qui suit la réussite de la précédente** (« Les lettres du Maire — n° N » dans ⭐ Quêtes). 1. La tente, la hache (au pied du grand arbre), la fête du Maire · 2. 20 bois, 3 voisins, une première vente à l'étal · 3. La pioche (elle apparaît contre la grange **le lendemain de ta première vente**), 10 pierres · 4. Une demande du panneau · 5. Six habitants · 6. Réunir 40 bois et 15 pierres : **Igor t'apporte alors le marteau**, et tu retapes la cabane · 7. Rafistoler la grange (la pelle est dedans). Chaque lettre réussie : de l'argent et un petit cadeau (💡 30 à 150 $). Si rien n'avance pendant 2 jours (💡), **Hailey** t'écrit pour te rappeler l'étal. Ensuite (💡) : le Maire te parle du four de **Remy** (couteau, chaudron).
+Le début va **à ton rythme** (18/12) : 7 **lettres du Maire** arrivent dans la boîte aux lettres de la ferme, chacune **le matin qui suit la réussite de la précédente** (« Les lettres du Maire — n° N » dans ⭐ Quêtes). 1. La tente, la hache (au pied du grand arbre), la fête du Maire · 2. 20 bois, 3 voisins, une première vente à l'étal · 3. La pioche (elle apparaît contre la grange **le lendemain de ta première vente**), 10 pierres · 4. Une demande du panneau · 5. Six habitants · 6. Réunir 40 bois et 15 pierres : **Igor t'apporte alors le marteau**, et tu retapes la cabane · 7. Rafistoler la grange (la pelle est dedans). Chaque lettre réussie : de l'argent et un petit cadeau (💡 30 à 150 $). Si rien n'avance pendant 2 jours (💡), **Hailey** t'écrit pour te rappeler ce qui manque à l'étape en cours (une lettre par étape). Après ta **première récolte de blé**, le Maire te parle de **Remy** : il a besoin de farine, et son four lui donne du souci (couteau, chaudron).
 Aux **niveaux 2, 3 et 4**, une lettre du Maire apporte un cadeau (💡 graines de carotte, 30 bois, une lanterne) et de nouveaux meubles s'ouvrent à l'établi.
 
 ## 6. À plusieurs
@@ -57,7 +57,7 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 | Marteau | Igor te l'apporte quand tu as 40 bois et 15 pierres (6e lettre du Maire) | réparer et bâtir (cabane, grange, four, cabinet vétérinaire…) avec bois et pierres |
 | Couteau | Remy, après la réparation de son four (après les lettres du Maire) | cueillir fleurs et champignons (jauge) |
 | Pelle | dans la grange une fois rafistolée | bêcher ; creuser les petits tas |
-| Faucille | par courrier, avec ton premier blé mûr (💡 envoyée par l'étal du marché) ; avant, on récolte à la main | récolter, couper l'herbe |
+| Faucille | à acheter à la forge d'Igor, **200 $** (un message le dit quand ton premier blé est mûr) ; avant, on récolte à la main | récolter, couper l'herbe |
 | Canne à pêche sommaire | Rouky, contre un os pour son chien Rox | pêcher |
 | Épée | Jojo le shérif, au niveau 5, avec la clé de la caverne | se battre |
 
@@ -75,7 +75,7 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - Sur **ta ferme, en forêt, à la carrière et dans le dédale profond** ; ils reviennent chaque jour à de nouvelles places. Il faut la pelle (1 ⚡).
 - On y trouve : rien (10 %), des pierres (30 %), du bois (25 %), un champignon de saison (20 %), un **os** (15 %).
 - **La Gazette de Farmwest** (17/12) : regarde la pile de journaux sur la table de ta cabane. Ses **30 coupures** se trouvent dans les petits tas et les chariots cassés : petites annonces, ragots, patrons de couture, cartes au trésor (une croix à déterrer à la pelle), avis de recherche. C'est facultatif. Pour les relire : ☰ → 📓 Carnet → 📰.
-- **Virevoltants** (17/12) : par temps sec (pas en hiver), des boules d'herbe roulent au vent. Cours dessus pour les attraper : elles donnent des **fibres** (6 fibres = 1 tissu), rarement un objet perdu.
+- **Virevoltants** (17/12) : par temps sec (pas en hiver), des boules d'herbe roulent au vent. Cours dessus pour les attraper : elles donnent des **fibres** (6 fibres = 1 tissu), rarement un objet perdu. Jamais de graines, et ça ne coûte pas d'énergie.
 
 ## 12. La carrière
 - Au nord de la ferme : un grand **dédale** aux allées larges. **6 cailloux** repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons (5 filons au plus).
@@ -141,7 +141,7 @@ Sara tient le marchand d’animaux du centre-ville en journée. Passionnée d’
 - **Établi** de la cabane : objets. Les recettes se débloquent selon le niveau ; au niveau 3, un courrier annonce le patron de la tisane (magasin général).
 - **Métiers** (10 niveaux) : Forgeron, Alchimiste, **Tisseur** (il fabrique des vêtements pour les vendre : bonnet, chapeau, foulard, gilet ; ils ne se portent pas), Joaillier, Cuisinier, Charpentier.
 - **Chariots cassés** (17/12) : tous les 2 ou 3 jours, un chariot abandonné apparaît quelque part (3 au plus sur la carte, plus souvent à la montagne, au port, à la plage et sur les routes isolées) ; il reste 6 jours. Au marteau (✋, Espace au clavier), on démonte les roues, la bâche, puis la caisse : un **cerclage**, une **toile** et des **clous**, pièces rares (150 $ chacune). Elles servent surtout à **agrandir le sac** (menu 🎒 : +2 cases par palier, de 12 à 16 ; chaque palier demande une pièce de plus de chaque sorte).
-- **Chariot spécial** (18/12) : rarement (💡 un chariot sur huit environ), la caisse cache un **objet perdu** (pince de forge d'Igor, boîte d'hameçons de Rouky, louche de Remy, montre à gousset de Manu, rabot de Harry 💡). Parle à son propriétaire avec l'objet dans le sac : il le reprend, et votre amitié grandit (💡 +60).
+- **Chariot spécial** (18/12) : rarement (💡 un chariot sur huit environ), la caisse cache un **objet perdu** (pince de forge d'Igor, boîte d'hameçons de Rouky, louche de Remy, montre à gousset de Manu, rabot de Harry 💡). Parle à son propriétaire avec l'objet dans le sac : il le reprend et te donne **75 $**.
 
 ## 22. L’alchimie (Luna, niveau 9)
 Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion de vie** (3 pâquerettes + 2 bois, au chaudron). Chaque potion donne +20 PV max pendant 15 minutes réelles ; les effets se cumulent.

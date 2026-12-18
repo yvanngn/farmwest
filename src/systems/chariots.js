@@ -11,7 +11,7 @@ import { bump } from './stats.js';
 import { rollCoupure } from './gazette.js';
 import { GAZETTE_CHARIOT } from '../data/gazette.js';
 import { MSG, fill } from '../data/messages.js';
-import { PERDUS, PERDU_POINTS } from '../data/debut.js';
+import { PERDUS, PERDU_ARGENT } from '../data/debut.js';
 import { ITEMS } from '../data/items.js';
 
 const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
@@ -76,8 +76,8 @@ export function perduLibre(S) {
 export function perduTalk(g, id, say) {
   const S = g.S, obj = Object.keys(PERDUS).find(k => PERDUS[k].to === id && (S.inv || {})[k] > 0); if (!obj) return false;
   add(g, obj, -1); (S.perdus ||= {})[obj] = 1;
-  const r = S.social && S.social[id]; if (r) r.points = (r.points || 0) + PERDU_POINTS;
-  say([PERDUS[obj].merci], { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.perdu.rendu, { objet: ITEMS[obj].n, nom: PERDUS[obj].nom })); } });
+  S.money = (S.money || 0) + PERDU_ARGENT;   // 18/12 (13 h 41) : 75 $, plus d'amitié
+  say([PERDUS[obj].merci], { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.perdu.rendu, { objet: ITEMS[obj].n, nom: PERDUS[obj].nom, argent: PERDU_ARGENT })); } });
   g.bus.emit('inv'); return true;
 }
 

@@ -386,19 +386,20 @@ export const MSG = {
   },
   debut: {   // 18/12 : début au rythme du joueur (systems/debut.js)
     piocheGrange: '⛏️ Quelque chose brille contre le mur de la grange…',
-    lettreFaucille: '📬 Ton blé est mûr ! Un courrier t’attend dans la boîte aux lettres.',
+    igorFaucille: '🌾 Ton blé est mûr ! Igor vend une faucille à sa forge : elle fauche tout le champ d’un coup.',
+    faucilleCher: '💰 La faucille coûte 200 $.',
     lettreHailey: '📬 Un courrier de Hailey t’attend dans la boîte aux lettres.',
     lettreRouky: '📬 Un os ! Un courrier t’attend dans la boîte aux lettres.',
     lettreRemy: '📬 Un courrier du Maire t’attend dans la boîte aux lettres.',
     lettreChamp: '📬 La cabane est retapée ! Un courrier t’attend dans la boîte aux lettres.',
-    recuFaucille: '🔪 Tu as reçu la faucille !',
+    recuFaucille: '🔪 Tu as la faucille !',
   },
   parfait: {   // 18/12 : coup parfait (systems/parfait.js)
     coupParfait: '✨ Coup parfait ! +1 {objet}',
   },
   perdu: {   // 18/12 : chariot spécial et objet perdu (systems/chariots.js)
     trouve: '🎁 Un objet perdu dans la caisse : {objet}. Il appartient sûrement à {nom}.',
-    rendu: '💞 Tu as rendu {objet} à {nom} !',
+    rendu: '💰 Tu as rendu {objet} à {nom} : +{argent} $ !',
   },
   wild: {
     trouveUneEpee: '🗡️ Tu as trouvé une épée !',

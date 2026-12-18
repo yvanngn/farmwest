@@ -17,6 +17,8 @@ import { genre } from '../core/genre.js';
 import { TIPS } from '../data/tips.js';
 import { FISH, ZONE_NAMES } from '../data/fish.js';
 import { deployTent } from '../systems/camp.js';
+import { buyFaucille, faucilleEnVente, FAUCILLE_PRIX } from '../systems/debut.js';   // 18/12 (13 h 41) : faucille vendue chez Igor
+import { DEBUT_TXT } from '../data/debut.js';
 // Menu : sac, fabrication, boutique, forge, marché, liens.
 import { $ } from './dom.js';
 import { iconHTML } from './icons.js';
@@ -112,6 +114,7 @@ export function createMenu(g, opts) {
     if (!ps.length) return '';
     return '<h3>📜 Patrons</h3><div class="grid">' + ps.map(([id, p]) => { const r = p.pot ? POT_RECIPES[p.recipe] : HAND_RECIPES[p.recipe], o = it(r.out), own = hasPattern(S, id);
       return card(`<div class="t">📜 <b>${p.n}</b></div><div>${o.i} ${o.n} : ${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}`).join(' ')}</div><div>${p.price} $ · ${JOBS[p.job].i} ${JOBS[p.job].n}${p.pot ? ' · chaudron 🍲' : ''}</div>${own ? '<small>✅ Déjà appris</small>' : p.soon ? '<button disabled>⏳ Bientôt</button>' : p.lvl && level(S) < p.lvl ? `<button disabled>🔒 Niveau ${p.lvl}</button>` : `<button data-pattern="${id}" ${S.money >= p.price ? '' : 'disabled'}>Acheter le patron</button>`}`); }).join('') + '</div>'; };
+  const faucilleCard = S => faucilleEnVente(S) ? '<div class="grid">' + card(`<div class="t">🔪 <b>${DEBUT_TXT.faucilleShop}</b></div><div>${FAUCILLE_PRIX} $ · ${DEBUT_TXT.faucilleInfo}</div><div class="row" style="margin:0"><button data-faucille="1" ${S.money >= FAUCILLE_PRIX ? '' : 'disabled'}>${DEBUT_TXT.acheter}</button></div>`) + '</div>' : '';   // 18/12
   const sellBtn = shop => `<p class="row" style="margin:4px 0"><button data-sellto="${shop}">💰 Vendre ici (${SELL_RATE.shop * 100} % du prix)</button></p>`;   // 20/11
   const views = {
     aide: S => { const ouv = MANUEL.filter(x => aideVisible(S, x.t)), n = MANUEL.length - ouv.length;   // 04/12 : l'aide s'ouvre au fil de la découverte
@@ -119,7 +122,7 @@ export function createMenu(g, opts) {
     joueurs: S => `<p class="info">👥 Les joueurs de la partie${S.game && S.game.code ? ' (code ' + esc(S.game.code) + ')' : ''}. Dernière connexion : dernière sauvegarde.</p><div id="plList"><p class="info">⏳ Chargement…</p></div>`,
     trollShop: S => `<p class="info">Le troll a étalé sa marchandise sur une souche. Il ne repassera pas avant un moment…</p>${shopGrid(S, 'troll')}`,   // 27/11 (lot 9)
     saloonShop: S => `<p class="info">Les boissons d’Ed : elles rendent de l’énergie. Le coca donne en plus un coup de vitesse (+50 %) pendant 5 minutes.</p>${shopGrid(S, 'saloon')}`,   // 25/11
-    igorShop: S => `<p class="info">Patrons et outils du forgeron.</p>${sellBtn('forge')}${patternGrid(S, 'forge')}${shopGrid(S, 'forge')}`,
+    igorShop: S => `<p class="info">Patrons et outils du forgeron.</p>${sellBtn('forge')}${faucilleCard(S)}${patternGrid(S, 'forge')}${shopGrid(S, 'forge')}`,
     bakery: S => `<p class="info">Farine et patrons : le pain se prépare au chaudron.</p>${sellBtn('bakery')}${patternGrid(S, 'bakery')}${shopGrid(S, 'bakery')}`,
     butcher: S => `<p class="info">De la bonne viande pour vos futurs plats.</p>${sellBtn('butcher')}${patternGrid(S, 'butcher')}${shopGrid(S, 'butcher')}`,
     fishmonger: S => `<p class="info">Arrivage du jour.</p>${sellBtn('fishmonger')}${patternGrid(S, 'fishmonger')}${shopGrid(S, 'fishmonger')}`,
@@ -343,7 +346,7 @@ export function createMenu(g, opts) {
     use: id => consume(g, id), quick: id => toggleQuick(g, id),   // 25/11 : barre rapide
     // 27/11 (lot 1 du patch 0.3.0) : le commentaire ci-dessus avalait la suite de la ligne : acheter un patron (Harry), fabriquer,
     // déployer la tente, acheter au magasin… ne faisaient plus rien. Une poignée par ligne désormais.
-    deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; recPage = 0; }, rpage: d => { recPage = Math.max(0, recPage + +d); }, buy: id => buy(g, id), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
+    deploy: () => { if (deployTent(g)) $('#ovBag').classList.remove('on'); }, craft: i => craft(g, +i), hcraft: id => craftHand(g, id), rcat: c => { recCat = c; recPage = 0; }, rpage: d => { recPage = Math.max(0, recPage + +d); }, buy: id => buy(g, id), faucille: () => buyFaucille(g), pattern: id => buyPattern(g, id), buy5: id => buy(g, id, 5), animal: id => buyAnimal(g, id),
     sellto: s => { document.getElementById('ovBag').classList.remove('on'); g.bus.emit('open', 'sellTo:' + s); }, equip: id => equip(g, id), unequip: k => unequip(g, k),
     bag: () => buyBag(g), bench: () => repairBench(g), cuisine: () => construireCuisine(g), build: id => build(g, id), stack: () => buyStack(g), up: id => upgradeTool(g, id)
   };

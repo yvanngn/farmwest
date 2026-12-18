@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { makeGame, ramasse } from './helpers.js';
 import { CFG } from '../src/config.js';
 import { WEEK1, W, week1Tick, readWeek1, week1Rewards, CABANE_NEED, debut2 } from '../src/systems/week1.js';
-import { debutTick, pickVisible, remyOpen, NUDGE_DAYS } from '../src/systems/debut.js';
+import { debutTick, pickVisible, remyOpen, NUDGE_DAYS, buyFaucille, FAUCILLE_PRIX } from '../src/systems/debut.js';
 import { openMailbox, levelMails } from '../src/systems/mail.js';
 import { fieldToolAt } from '../src/systems/repair.js';
 import { FIELD_TOOLS, REPAIRS } from '../src/data/repairs.js';
@@ -15,7 +15,7 @@ import { hitObject } from '../src/systems/resources.js';
 import { releaseHit, sparkOn, PARFAIT } from '../src/systems/parfait.js';
 import { placeChariot, hitChariot, perduLibre, perduTalk } from '../src/systems/chariots.js';
 import { CHARIOT_STEPS } from '../src/data/chariots.js';
-import { PERDUS } from '../src/data/debut.js';
+import { PERDUS, PERDU_ARGENT, DEBUT_TXT } from '../src/data/debut.js';
 import { talk } from '../src/systems/social.js';
 
 const PICK = FIELD_TOOLS.find(t => t.tool === 'pick');
@@ -52,24 +52,36 @@ test('18/12 : Igor apporte le marteau à la 6e lettre, quand on a de quoi retape
   said[0].onEnd(); assert.equal(S.tools.hammer, 1);
 });
 
-test('18/12 : premier champ quand la cabane est retapée ; faucille avec le premier blé mûr', () => {
-  const { g, S, clock } = makeGame({ state: { pxp: 0, tools: { shovel: 1 } } }); W(S);
+test('18/12 : premier champ quand la cabane est retapée ; faucille achetée chez Igor (200 $), annoncée au premier blé mûr', () => {
+  const { g, S, clock, toasts } = makeGame({ state: { pxp: 0, money: 0, tools: { shovel: 1 } } }); W(S);
   levelMails(g, 5); assert.ok(!S.mail.seeds && !S.mail.rouky, 'plus au niveau');
   S.repair = { house: { ...REPAIRS.house.need } }; debutTick(g); assert.ok(S.mail.seeds);
   assert.equal(openMailbox(g), 'seeds'); assert.ok(S.inv.wheat_seed > 0);
-  S.plots = { '5,5': { crop: 'wheat', t0: clock.t - 1e9 } }; debutTick(g); assert.ok(S.mail.faucille);
-  assert.equal(openMailbox(g), 'faucille'); assert.equal(S.tools.sickle, 1);
+  S.plots = { '5,5': { crop: 'wheat', t0: clock.t - 1e9 } }; debutTick(g);
+  assert.ok(!S.mail.faucille, 'plus par courrier'); assert.ok(toasts().some(t => /Igor/.test(t) && /faucille/.test(t)), 'un message dit qu’Igor en vend');
+  assert.equal(FAUCILLE_PRIX, 200); assert.equal(buyFaucille(g), false, 'pas assez d’argent'); assert.ok(!S.tools.sickle);
+  S.money = 250; assert.equal(buyFaucille(g), true); assert.equal(S.tools.sickle, 1); assert.equal(S.money, 50);
+  assert.equal(buyFaucille(g), false, 'une seule');
   const P = PICKUPS.find(p => p.tool === 'sickle'); assert.equal(pickupAt(S, P.x, P.y), null, 'plus de faucille dans la grange');
 });
 
-test('18/12 : lettre de Rouky au premier os ; coup de pouce de Hailey ; Remy après la semaine', () => {
+test('18/12 : lettre de Rouky au premier os ; Hailey rappelle ce qui manque à chaque étape ; Remy après la première récolte de blé', () => {
   const { g, S } = makeGame({ state: { day: 1, tools: {} } }); week1Tick(g); readWeek1(g);
   S.inv.bone = 1; debutTick(g); assert.ok(S.mail.rouky);
   S.day = 1 + NUDGE_DAYS - 1; debutTick(g); assert.ok(!S.mail.hailey);
-  S.day = 1 + NUDGE_DAYS; debutTick(g); assert.ok(S.mail.hailey, 'rien n’avance depuis 2 jours'); assert.equal(openMailbox(g), 'hailey');
+  S.day = 1 + NUDGE_DAYS; debutTick(g); assert.ok(S.mail.hailey, 'rien n’avance depuis 2 jours');
+  const said = []; g.bus.on('say', x => said.push(x)); assert.equal(openMailbox(g), 'hailey'); assert.deepEqual(said.at(-1).lines, DEBUT_TXT.haileyEtapes[0]);
+  S.day += 5; debutTick(g); assert.ok(S.mail.haileyRead, 'une seule lettre par étape');
+  assert.equal(DEBUT_TXT.haileyEtapes.length, WEEK1.length, 'un texte par étape');
+  // étape 2 (bois, voisins, étal) : réussie la 1re, lue la 2e, puis bloqué 2 jours
+  S.tent = { x: 1, y: 1 }; S.tools = { axe: 1 }; S.quests = { fete: { attended: true } }; week1Rewards(g); S.day++; week1Tick(g); readWeek1(g);
+  debutTick(g); assert.ok(S.mail.haileyRead, 'pas le jour même'); S.day += NUDGE_DAYS; debutTick(g); assert.ok(!S.mail.haileyRead);
+  openMailbox(g); assert.deepEqual(said.at(-1).lines, DEBUT_TXT.haileyEtapes[1]);
+  assert.ok(/40 bois/.test(DEBUT_TXT.haileyEtapes[5].join()) && /Igor/.test(DEBUT_TXT.haileyEtapes[5].join()));
   assert.ok(!remyOpen(S)); const n = { name: 'Remy', ask: ['a'], reminder: 'r' }; assert.equal(cuistotTalk(g, n), false, 'Remy n’en parle pas encore');
-  S.week1.done = WEEK1.map((_, i) => i); S.week1.doneDay = { 6: S.day }; debutTick(g); assert.ok(!S.mail.remy, 'pas le jour même');
-  S.day++; debutTick(g); assert.ok(S.mail.remy); assert.equal(openMailbox(g), 'remy'); assert.ok(remyOpen(S)); assert.equal(cuistotTalk(g, n), true);
+  S.week1.done = WEEK1.map((_, i) => i); S.day++; debutTick(g); assert.ok(!S.mail.remy, 'plus après la 7e lettre');
+  S.stats = { ...(S.stats || {}), harvest: { wheat: 3 } }; debutTick(g); assert.ok(S.mail.remy, 'après la première récolte de blé');
+  assert.equal(openMailbox(g), 'remy'); assert.ok(/farine/.test(said.at(-1).lines.join())); assert.ok(remyOpen(S)); assert.equal(cuistotTalk(g, n), true);
 });
 
 test('18/12 : coup parfait — relâcher pendant l’étincelle : +1 bois, son à part, pas d’XP en plus ; rester appuyé : normal', () => {
@@ -93,14 +105,14 @@ test('18/12 : coup parfait — relâcher pendant l’étincelle : +1 bois, son �
   } finally { CFG.HIT_MS = ms0; }
 });
 
-test('18/12 : chariot spécial — un objet perdu dans la caisse, rendu à son habitant (amitié)', () => {
+test('18/12 : chariot spécial — un objet perdu dans la caisse, rendu à son habitant (75 $, pas d’amitié)', () => {
   const { g, S } = makeGame({ rnd: () => 0 }); S.tools = { hammer: 1 }; S.sel = 'hammer';
   const C = placeChariot(g, 'route_ville'); assert.ok(C.perdu && PERDUS[C.perdu]);
   S.scene = C.scene; for (let i = 0; i < 200 && S.chariots.length; i++) hitChariot(g, C.x, C.y);
   ramasse(g); const id = C.perdu, to = PERDUS[id].to; assert.equal(S.inv[id], 1);
   assert.notEqual(perduLibre(S), id, 'jamais deux fois le même en même temps');
-  S.social[to] = S.social[to] || { points: 0, talks: 0 }; const avant = S.social[to].points; const said = [];
-  assert.equal(perduTalk(g, to, (l, x) => said.push(l)), true); assert.ok(!S.inv[id]); assert.ok(S.social[to].points > avant); assert.ok(S.perdus[id]);
+  S.social[to] = S.social[to] || { points: 0, talks: 0 }; const avant = S.social[to].points, m0 = S.money || 0; const said = [];
+  assert.equal(perduTalk(g, to, (l, x) => said.push(l)), true); assert.ok(!S.inv[id]); assert.equal(S.social[to].points, avant, 'plus d’amitié'); assert.equal(S.money, m0 + PERDU_ARGENT); assert.equal(PERDU_ARGENT, 75); assert.ok(S.perdus[id]);
   assert.equal(perduTalk(g, to, () => {}), false); assert.ok(CHARIOT_STEPS.length);
   const r = makeGame({ rnd: () => .99 }); assert.ok(!placeChariot(r.g, 'route_ville').perdu, 'rare');
   assert.equal(typeof talk, 'function');
