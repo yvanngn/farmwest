@@ -12,6 +12,7 @@ import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES, agC, townF
 import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
 import { TASTES_PLUS } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
+import { remyTalk } from './remy.js';
 import { add as addItem } from './inventory.js';
 import { ITEMS } from '../data/items.js';
 import { BIRTHDAYS } from '../data/birthdays.js';
@@ -88,6 +89,7 @@ export function talk(g, id) {
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
     say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.recette && !(g.S.recipes ||= []).includes(sc.recette)) { g.S.recipes.push(sc.recette); g.bus.emit('toast', fill(MSG.social.recette, { name: n.name })); } if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
+  if (id === 'cuistot' && remyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 18/12 : l'histoire de Remy
   if (perduTalk(g, id, say)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 18/12 : chariot spécial : on rend l'objet perdu
   if (!feteOn(g.S) && coupTalk(g, id, say)) return true;   // 17/12 : un coup de main (jamais avant une quête à proposer ; n'use pas la discussion du jour)
   if (id === 'lony' && lonyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 06/12 (niveau 9)

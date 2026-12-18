@@ -228,7 +228,9 @@ import { wantsTalk } from '../systems/offres.js';
 import { petiteMain, bynouCoup } from '../systems/coupsdemain.js';   // 17/12
 import { HORS_LA_LOI } from '../data/horslaloi.js';
 import { figurants } from '../systems/figurants.js';
-import { pagesIci } from '../systems/fil.js';
+import { pagesIci, tracesIci, lettreIci } from '../systems/fil.js';
+import { remyIci } from '../systems/remy.js';
+import { LETTRE } from '../data/fil.js';
 import { croix } from '../systems/gazette.js';
 import { eclats } from '../systems/riviere.js';
 import { prisonniers, PLACES } from '../systems/primes.js';
@@ -917,7 +919,8 @@ let swing = null;
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); if (p && p.scene === scene && bynouCoup(S) && g.coupAvec !== 'bynou') list.push({ z: 1e5, d: () => drawHandIcon(ctx, Math.round(p.x * T), Math.round(p.y * T - 26), now) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     for (const f of figurants(S, now)) list.push({ z: f.y, d: () => drawChar(ctx, Math.round(f.x * T - 6), Math.round(f.y * T - 19), f.look, f.dir, f.marche ? 1 + ((now / 105 | 0) % 8) : 0, now) });   // 17/12 : figurants
     if (cancan(S)) CANCAN.x.forEach((x, i) => list.push({ z: CANCAN.y, d: () => drawCancan(ctx, x * T, CANCAN.y * T, now, i) }));   // 17/12 : danseuses du saloon
-    for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 17/12 : journal de Mélody
+    for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });
+    for (const p of [...tracesIci(S), ...(lettreIci(S) ? [LETTRE] : []), ...remyIci(S)]) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 18/12 : traces de Dale, lettre du père, raiponce et dodo : ils luisent comme les pages   // 17/12 : journal de Mélody
     for (const c of croix(S)) list.push({ z: c.y + .1, d: () => { const x = c.x * T, y = c.y * T; ctx.fillStyle = '#7a1e14'; for (let k = 0; k < 12; k++) { ctx.fillRect(x + 2 + k, y + 2 + k, 3, 2); ctx.fillRect(x + 13 - k, y + 2 + k, 3, 2); } } });
     for (const o of eclats(S)) list.push({ z: 0, d: () => drawEclat(ctx, o.x * T, o.y * T, now) });
     for (const p of prisonniers(S)) list.push({ z: p.y, d: () => { const B = (HORS_LA_LOI[p.id].bande || [0]).length; for (let k = B; k >= 1; k--) drawMob(ctx, { type: 'hl_' + p.id + (k > 1 ? k : ''), x: p.x + (B > 1 ? (k - 2.5) * .55 : 0), y: p.y }, now); } });   // les Balton : quatre dans la même cellule

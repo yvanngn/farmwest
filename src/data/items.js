@@ -23,6 +23,10 @@ export const ITEMS = {
   popcorn: { n: 'Pop-corn', p: 30, i: '🍿', eat: { e: 26 } },   // 04/12 : 1 maïs, au chaudron
   // 04/12 (patch 0.7, fêtes de l'année) : la pochette surprise (s'ouvre dans le sac : 100 $ et 4 objets) et les bonbons d'Halloween
   ghostbuster: { n: 'Ghostbuster', p: 0, i: '📡', unique: true },   // 04/12 : fabriqué par Igor (quête du fantôme)
+  // 18/12 : l'histoire de Remy (data/remy.js)
+  raiponce: { n: 'Raiponce', p: 0, i: '🌿', keep: true }, viande_dodo: { n: 'Viande de dodo', p: 0, i: '🍗', keep: true },
+  veloute_raiponce: { n: 'Velouté de raiponce', p: 80, i: '🥣', eat: { e: 40 } }, plat_dodo: { n: 'Dodo rôti façon Gusto', p: 120, i: '🍖', eat: { e: 60 } },
+  spaghetti_gusto: { n: 'Spaghettis du chef Gusto', p: 150, i: '🍝', eat: { e: 80 } },
   squelette: { n: 'La robe et la pépite de Mélody', p: 0, i: '👗', unique: true },
   ticket_gratter: { n: 'Ticket à gratter', p: 0, i: '🎟️', buy: 10, gratter: true },   // 04/12 : 10 $ chez Michou, se gratte dans le sac (systems/grattage.js)
   petite_pochette: { n: 'Petite pochette surprise', p: 15, i: '🎁', pochette: true },   // 04/12 : Rouky, pour chaque nouveau poisson (30 $ dedans)
