@@ -33,7 +33,7 @@ test('une musique par ambiance', () => {
   assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 1 }), 'ete'); assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 2 }), 'automne');
   assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0, scene: 'dedale' }), 'mine'); assert.equal(pickTrack({ minute: 1300, weather: 'sun', season: 0, scene: 'bar' }), 'saloon');
   assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0, scene: 'shop_bank' }), 'ville'); assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 0, scene: 'port' }), 'mer');
-  assert.equal(pickAmbience({ minute: 600, weather: 'sun', season: 0, scene: 'montagne' }), 'vent'); assert.equal(pickAmbience({ minute: 600, weather: 'sun', season: 0, scene: 'plage' }), 'mer');
+  assert.equal(pickAmbience({ minute: 600, weather: 'sun', season: 0, scene: 'montagne' }), null, '18/12 : plus de vent constant'); assert.equal(pickAmbience({ minute: 600, weather: 'sun', season: 0, scene: 'plage' }), null);
   assert.equal(pickTrack({ minute: 600, weather: 'sun', season: 3 }), 'winter');
   assert.equal(pickTrack({ minute: 1300, weather: 'sun', season: 0 }), 'night');
   assert.equal(pickTrack({ minute: 600, weather: 'storm', season: 1 }), 'rain');

@@ -39,12 +39,8 @@ export function pickTrack(S, screen) {
 // Ambiances en boucle (bruitages).
 export function pickAmbience(S, screen) {
   if (screen === 'title') return null;
-  if (isWet(S.weather)) return 'rain';
-  const z = String(S.scene || 'farm').split(/[:@]/)[0];
-  if (z === 'bar') return 'saloon';   // 04/12 (I7) : ambiances par lieu
-  if (z === 'plage' || z === 'port') return 'mer';
-  if (z === 'montagne' || z === 'carriere_haut' || z === 'route' || S.season === 3 && !INTERIEUR(z)) return 'vent';
-  if (z === 'rondpoint' || z === 'route_ville') return 'riviere';   // 12/12 : plus au centre-ville (souffle constant « de sable » signalé par l'utilisateur)
+  // 18/12 (l'utilisateur : « le vent constant est presque pénible ») : plus de bruits de fond en souffle (vent, pluie, rivière, mer, brouhaha) ; seuls les grillons du soir restent
+  const z = String(S.scene || 'farm').split(/[:@]/)[0]; if (INTERIEUR(z) || isWet(S.weather)) return null;
   if ((S.minute >= 1140) && S.season < 3) return 'crickets';
   return null;
 }
