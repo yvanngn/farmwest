@@ -1,5 +1,5 @@
 // Généré par tools/build-index.mjs — ne pas modifier à la main.
-const CACHE = 'farmwest-0.6.160', IMAGES = 'farmwest-images';
+const CACHE = 'farmwest-0.6.161', IMAGES = 'farmwest-images';
 // 07/12 (soir, l'utilisateur : décor disparu après un retour avec un réseau instable) : les images (décors, planches) vont dans un
 // cache gardé d'une version à l'autre ; une image versionnée (?r= ou ?h=) se prend d'abord dans ce cache, sans réseau.
 const isImg = u => /\/assets\/|\.(webp|png|jpg)$/.test(u.pathname);

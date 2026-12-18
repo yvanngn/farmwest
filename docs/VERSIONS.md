@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.161** — 2026-12-18 22:36 — Billy the Kick a sa planche
 - **0.6.160** — 2026-12-18 22:24 — Red Rhum a sa planche
 - **0.6.159** — 2026-12-18 21:30 — Merlin a sa planche
 - **0.6.158** — 2026-12-18 21:08 — Arrêt pour parler, un message à la fois, contacts rencontrés, Harry

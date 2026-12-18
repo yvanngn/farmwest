@@ -8,7 +8,9 @@ import { LAYOUTS } from '../world/scenes.js';
 import { rng } from '../world/map.js';
 import { shade, disc } from './pixel.js';
 import { GRASS } from './ground.js';
-import { drawJelly, treeSprite, pineSprite, blitTree } from './sprites.js';
+import { drawJelly, treeSprite, pineSprite, blitTree, drawChar } from './sprites.js';
+// 18/12 : hors-la-loi dessinés d'après leur planche Gemini (comme les habitants) ; les autres gardent le dessin du code
+const HL_PLANCHE = { hl_billy: 'billy_v3' };
 const T = CFG.T;
 
 // Caverne sombre : sol de pierre, parois rocheuses avec arêtes éclairées, piliers, cristaux,
@@ -97,6 +99,8 @@ function paintForestTree(c, ox, oy, season, v) {
 // 03/12 : bêtes dessinées (Gemini) : bande de 4 images (profil gauche pour les bêtes, rebond de face pour les gelées)
 const MOB_IMG = { pig: ['mob_pig', 16], sanglier: ['mob_sanglier', 22], grand_sanglier: ['mob_sanglier', 38], marmotte: ['mob_marmotte', 16], slime_v: ['mob_slime_v', 16], slime_b: ['mob_slime_b', 16], roi_slime: ['mob_roi_slime', 34] };
 export function drawMob(c, e, now) {
+  if (HL_PLANCHE[e.type]) { const mv = Math.abs(e.vx || 0) + Math.abs(e.vy || 0) > .01, d = (e.vx || 0) > 0 || e.dir === 'right' ? 3 : (e.vx || 0) < 0 || e.dir === 'left' ? 2 : 0;
+    if (e.hit > 0) c.filter = 'brightness(3)'; drawChar(c, Math.round(e.x * T - 6), Math.round(e.y * T - 19), { planche: HL_PLANCHE[e.type] }, d, mv ? 1 + Math.floor(now / 130) % 4 : 0); c.filter = 'none'; return; }
   { const M = MOB_IMG[e.type], im = M && decor(M[0]);
     if (im) { const fw = im.naturalWidth / 4, fh = im.naturalHeight, w = M[1] * fw / fh, h = M[1], px = Math.round(e.x * T), py = Math.round(e.y * T), slime = e.type.includes('slime'), f = Math.floor(now / (slime ? 160 : 130) + e.x) % 4;
       c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px - w / 3, py + 2, w * 2 / 3, 2);
