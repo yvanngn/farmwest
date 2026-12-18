@@ -149,7 +149,7 @@ Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion d
 ## 23. Pêche
 - À la **cabane du pêcheur** (au sud du centre-ville) vivent **Rouky** et son chien **Rox**. Quand tu trouves **ton premier os** (petits tas), Rouky t'écrit ; aller le voir lance alors « La canne de Rouky » : un os (petits tas) pour Rox → **canne à pêche sommaire** (lente ; les poissons rares ne mordent pas).
 - 12 poissons (📜 → Poissons) : étang de la ferme, mer, lac gelé de la montagne.
-- **L'or de la rivière** (17/12) : avec la **batée** de la malle de Mélodie (chapitre 6), quelques endroits brillent chaque jour dans la rivière du rond-point et au lac de la montagne. Appuie sur ✋ (Espace au clavier), puis fais tourner la batée avec le doigt ou la souris, doucement. Elle donne des **paillettes** à vendre, parfois un objet perdu. Sans énergie.
+- **L'or de la rivière** (17/12) : avec la **batée** de la malle de Mélody (chapitre 6), quelques endroits brillent chaque jour dans la rivière du rond-point et au lac de la montagne. Appuie sur ✋ (Espace au clavier), puis fais tourner la batée avec le doigt ou la souris, doucement. Elle donne des **paillettes** à vendre, parfois un objet perdu. Sans énergie.
 
 ## 24. Niveaux et expérience
 - **XP** (25/11) : 1 par arbre, caillou, fleur ou champignon ; 5 par objet fabriqué ou plat ; 25 par quête du jour ; 32 par quête secondaire ; 80 par quête principale (+8 par étape) ; la fête d'accueil 32.
@@ -182,7 +182,7 @@ Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vi
 ## 27. Quêtes
 - Le menu ⭐ Quêtes a trois onglets : **Principales**, **Secondaires** (mis en avant quand il y en a en cours) et **Terminées**.
 - **L'histoire** (17/12, en tête du livre) : 7 chapitres, un seul ouvert à la fois. 1. La ferme dont personne ne voulait (retaper la cabane, écouter la nuit) · 2. La dame du cimetière (niveau 2) · 3. Ce que le village raconte (niveau 4 : 2 habitants sur la jeune femme disparue, 2 sur le prospecteur) · 4. Le Ghostbuster (niveau 6) · 5. L'enquête (niveau 7 : 4 indices) · 6. Le secret de Rouky (niveau 9) · 7. La cave (niveau 10). Un **!** jaune montre qui a quelque chose à raconter.
-- **Le journal de Mélodie** (17/12) : 10 pages, à des endroits précis. La quête dit où chercher, et il faut les lire pour finir le chapitre. Elles luisent : il suffit de marcher dessus.
+- **Le journal de Mélody** (17/12) : 10 pages, à des endroits précis. La quête dit où chercher, et il faut les lire pour finir le chapitre. Elles luisent : il suffit de marcher dessus.
 - **Pour bien démarrer** : la semaine du Maire, « Se présenter au Maire », « Le premier étal », « Le premier champ », « Chez soi », « Les premières cultures », « Des monstres à la caverne » (niveau 5).
 - **Histoires des habitants** : « La canne de Rouky », « Le centre de Golgolas », « La forge d’Igor » (niveau 7), « La magie de Merlin » (niveau 8).
 - **Quêtes secondaires à accepter** (17/12) : un **!** jaune au-dessus d'un habitant : il a quelque chose à te demander. La quête n'entre dans ton livre que si tu l'acceptes ; si tu refuses, il en reparle le lendemain. **5 au plus** en même temps, et on peut en rendre une sans pénalité.

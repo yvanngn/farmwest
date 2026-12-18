@@ -185,7 +185,7 @@ export const LAYOUTS = {
     '#...T.#',   // 12/12 : la table n'est plus devant la porte
     '###D###'
   ],
-  // 17/12 : la cave de Mélodie, sous la maison du joueur (le coffret et la robe sont dessinés à part)
+  // 17/12 : la cave de Mélody, sous la maison du joueur (le coffret et la robe sont dessinés à part)
   cave_melodie: [
     '############',
     '#WWWWWWWWWW#',

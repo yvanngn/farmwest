@@ -70,7 +70,7 @@ export function sceneFin(g, npcs) {
   const joue = i => {
     if (i >= suite.length) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', FIL.finToast); return; }
     const [id, lines] = suite[i], n = id && npcs && npcs[id];
-    g.bus.emit('say', { name: id ? (n ? n.name : '') : '👻 Mélodie', color: n ? n.color : '#bfe8ff', voice: n && n.voice, lines: lines.map(l => l.replace('{prénom}', S.name || '')), onEnd: () => joue(i + 1) });
+    g.bus.emit('say', { name: id ? (n ? n.name : '') : '👻 Mélody', color: n ? n.color : '#bfe8ff', voice: n && n.voice, lines: lines.map(l => l.replace('{prénom}', S.name || '')), onEnd: () => joue(i + 1) });
   };
   joue(0);
 }
@@ -85,7 +85,7 @@ export function initFil(S) {
   if (q.abriPaye || q.abriCasse) { tous(ENQUETEURS); q.compris = q.aveu = true; }
   if (q.abriCasse) { q.malle = true; if ((S.inv && S.inv.squelette) || q.rendu) q.cave = q.reste = true; }
 }
-// ---------- Le journal de Mélodie : des pages à des endroits précis, imposées par la quête ----------
+// ---------- Le journal de Mélody : des pages à des endroits précis, imposées par la quête ----------
 export const pageLue = (S, id) => !!(lu(S).pages && lu(S).pages[id]);
 export const pagesLues = S => JOURNAL.filter(p => pageLue(S, p.id));
 const ouvert = { f: () => false };   // branché par quests.js : ce chapitre est-il ouvert ?
@@ -112,17 +112,17 @@ export const CH_STEPS = {
     { id: 'parle', t: 'Retourner au cimetière et parler au fantôme', done: S => !!lu(S).parle }
   ],
   fil5: [
-    { id: 'indices', t: 'Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie)', done: S => nbIndices(S) >= BESOIN.enquete || !!lu(S).compris },
+    { id: 'indices', t: 'Réunir 4 indices sur Mélody et Dale (Luna, Mary, Igor, Remy, Suzie)', done: S => nbIndices(S) >= BESOIN.enquete || !!lu(S).compris },
     { id: 'compris', t: 'Comprendre ce qui relie les deux disparus', done: S => !!lu(S).compris }
   ],
   fil6: [
     { id: 'aveu', t: 'Faire parler Rouky, à la cabane du pêcheur', done: S => !!lu(S).aveu || !!lu(S).abriPaye },
     { id: 'abri', t: 'Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups)', done: S => !!lu(S).abriCasse },
-    { id: 'malle', t: 'Ouvrir la malle de Mel', done: S => !!lu(S).malle }
+    { id: 'malle', t: 'Ouvrir la malle de Dale', done: S => !!lu(S).malle }
   ],
   fil7: [
     { id: 'cave', t: 'Ouvrir la trappe de ta maison et descendre à la cave', done: S => !!lu(S).cave },
-    { id: 'reste', t: 'Retrouver Mélodie', done: S => !!lu(S).reste },
+    { id: 'reste', t: 'Retrouver Mélody', done: S => !!lu(S).reste },
     { id: 'rendu', t: 'La ramener au cimetière', done: S => !!lu(S).rendu },
     { id: 'mausolee', t: 'Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)', done: S => !!lu(S).mausolee }
   ]

@@ -20,9 +20,9 @@
 | Chapitre 2 — La dame du cimetière | ✅ finie | ✅ Suivre les pleurs, la nuit, jusqu’au vie (j4)<br>✅ Essayer de parler au fantôme (j4)<br>✅ Ramasser la page au fond du cimetière (j4)<br>✅ Chercher une autre page à l’entrée de la (j4) |
 | Chapitre 3 — Ce que le village raconte | ✅ finie | ✅ Écouter 2 habitants parler d’une jeune f (j5)<br>✅ Écouter 2 habitants parler d’un prospect (j5)<br>✅ Chercher une page au ranch du Maire (j5)<br>✅ Chercher une page à la montagne, au bout (j5) |
 | Chapitre 4 — Le Ghostbuster | ⛔ BLOQUÉE | · Demander un Ghostbuster à Igor : 5 miner<br>· Retourner au cimetière et parler au fant<br>✅ Chercher une page sur la route de l’est, (j9) |
-| Chapitre 5 — L’enquête | pas encore visible | · Réunir 4 indices sur Mélodie et Mel (Lun<br>· Comprendre ce qui relie les deux disparu<br>· Chercher une page au centre-ville, sur l<br>· Chercher une page dans la zone résidenti |
-| Chapitre 6 — Le secret de Rouky | pas encore visible | · Faire parler Rouky, à la cabane du pêche<br>· Payer Rouky (1 000 $) et démolir son abr<br>· Ouvrir la malle de Mel<br>· Chercher une page près de la cabane du p |
-| Chapitre 7 — La cave | pas encore visible | · Ouvrir la trappe de ta maison et descend<br>· Lire la dernière page, dans la cave<br>· Retrouver Mélodie<br>· La ramener au cimetière<br>· Lui bâtir un mausolée dans la zone résid |
+| Chapitre 5 — L’enquête | pas encore visible | · Réunir 4 indices sur Mélody et Dale (Lun<br>· Comprendre ce qui relie les deux disparu<br>· Chercher une page au centre-ville, sur l<br>· Chercher une page dans la zone résidenti |
+| Chapitre 6 — Le secret de Rouky | pas encore visible | · Faire parler Rouky, à la cabane du pêche<br>· Payer Rouky (1 000 $) et démolir son abr<br>· Ouvrir la malle de Dale<br>· Chercher une page près de la cabane du p |
+| Chapitre 7 — La cave | pas encore visible | · Ouvrir la trappe de ta maison et descend<br>· Lire la dernière page, dans la cave<br>· Retrouver Mélody<br>· La ramener au cimetière<br>· Lui bâtir un mausolée dans la zone résid |
 | Les lettres du Maire — n° 1 | ✅ finie | ✅ Déployer la tente à côté de la cabane (j1)<br>✅ Trouver la hache (j1)<br>✅ Aller à la fête du Maire, ce soir au ran (j2) |
 | Les lettres du Maire — n° 2 | ✅ finie | ✅ Ramasser 20 bois (j2)<br>✅ Discuter avec 3 habitants (j2)<br>✅ Faire une première vente à l’étal (j2) |
 | Les lettres du Maire — n° 3 | ✅ finie | ✅ Trouver la pioche contre la grange (j3)<br>✅ Ramasser 10 pierres (j3) |

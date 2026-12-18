@@ -467,7 +467,7 @@ export const MSG = {
   },
   fantome: {
     n3: ['Encore ces pleurs… On dirait une femme.', 'Ça vient du nord, du vieux cimetière. Et pourtant, j’ai l’impression de les entendre juste sous mes pieds.'],
-    nom: '👻 Le fantôme', nomVrai: '👻 Mélodie',
+    nom: '👻 Le fantôme', nomVrai: '👻 Mélody',
     igorDemande: ['Un fantôme, tu dis ? J’ai de quoi te bricoler un appareil pour lui parler : un Ghostbuster !', 'Apporte-moi 5 minerais de fer, 30 pierres, 1 rubis et 1 émeraude.'],
     igorFait: ['Et voilà ton Ghostbuster ! Approche-toi du fantôme avec ça dans le sac, et parle-lui.'],
     roukyDeja: ['Il est là, mon abri. Bon courage avec ta pioche !'],
@@ -477,7 +477,7 @@ export const MSG = {
     sourd: ['Je lui parle, mais elle ne m’entend pas…', 'Les gens du village savent peut-être qui elle était.'],
     histoire: ['… Tu m’entends ? Enfin quelqu’un qui m’entend !', 'J’erre ici depuis si longtemps… J’ai oublié jusqu’à mon nom. Je me souviens de l’or dans la rivière, d’une robe que je ne voulais pas porter…', 'Et du noir. Mon corps n’est pas dans ce cimetière. Il fait noir, là où il est.', 'Retrouve qui j’étais. Aide-moi, je t’en prie.'],
     attente: ['Je me souviens de l’or, d’une robe, et du noir… Sais-tu enfin qui j’étais ?'],
-    rendu: ['Ma robe… ma pépite. Mélodie. Je m’appelais Mélodie !', 'Je voulais juste être libre. Merci. Merci du fond du cœur.', 'Je me sens… apaisée. Je croyais que je partirais, mais je suis encore là.', 'Peut-être que ma place est ici, finalement, parmi vous.'],
+    rendu: ['Ma robe… ma pépite. Mélody. Je m’appelais Mélody !', 'Je voulais juste être libre. Merci. Merci du fond du cœur.', 'Je me sens… apaisée. Je croyais que je partirais, mais je suis encore là.', 'Peut-être que ma place est ici, finalement, parmi vous.'],
     rester: ['J’aimerais rester au village, si on veut bien de moi. Juste un petit coin à moi…', 'Un mausolée, dans la zone résidentielle, en bas à droite ? Ce serait parfait. (200 bois et 300 pierres, au marteau.)'],
     habitant: ['Bonsoir, voisin ! Quelle belle nuit, n’est-ce pas ?', 'Merci encore pour mon mausolée. Je n’ai jamais été aussi bien… mort.', 'Les vivants sont bien bruyants, mais je commence à les aimer.', 'La nuit, je retourne à la rivière. Il reste de l’or, tu sais. Mais je ne te dirai pas où !'],
     panneau: '🪧 ↑ La carrière  ·  → Le cimetière',
@@ -511,8 +511,8 @@ export const MSG = {
     tropFatigue: '⚡ Trop fatigué(e).',
     abriTientBon: '🛖 L’abri tient bon… {coups} / {coups2}',
     fautMarteau: '🔨 Il faut le marteau.',
-    mausoleeFantomeBois: '🏛️ Le mausolée de Mélodie : {wood} bois et {stone} pierres.',
-    mausoleeEstBati: '🏛️ Le mausolée est bâti ! Mélodie est maintenant une habitante de Farmwest.',
+    mausoleeFantomeBois: '🏛️ Le mausolée de Mélody : {wood} bois et {stone} pierres.',
+    mausoleeEstBati: '🏛️ Le mausolée est bâti ! Mélody est maintenant une habitante de Farmwest.',
   },
   // 17/12 : chariots cassés (🆕 écrits par Claude, à valider)
   chariots: {

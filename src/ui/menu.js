@@ -269,7 +269,7 @@ export function createMenu(g, opts) {
       const L = journal(S).log;
       return `<p class="info">📓 Les ${L.length} dernières activités (200 au plus).</p><ul class="journal">` + L.slice().reverse().map(e => `<li><small>${esc(e.w)}</small> ${esc(e.t)}</li>`).join('') + '</ul>' + (L.length ? '' : '<p class="info">Rien encore… La page est blanche.</p>');
     },
-    pages(S) {   // 17/12 : le journal de Mélodie et la gazette
+    pages(S) {   // 17/12 : le journal de Mélody et la gazette
       const J = pagesLues(S), f = coupures(S).slice().sort((a, b) => a - b), connu = !!(S.quests && S.quests.ghost && S.quests.ghost.compris);
       const jour = J.length ? `<h3>${connu ? JOURNAL_TXT.onglet : JOURNAL_TXT.anonyme} <small>${J.length} / ${JOURNAL.length}</small></h3>` + J.map(p => card(`<div>« ${esc(p.t)} »</div>`)).join('') : '';
       return jour + `<h3>📰 La Gazette de Farmwest <small>${f.length} / ${COUPURES}</small></h3>` + (f.map(i => { const X = GAZETTE_X[i] || { k: 'annonce' }; return card(`<div class="t"><b>${GAZETTE_SORTES[X.k]}</b>${X.k === 'carte' && (S.gazette.tresors || []).includes(i) ? ' ✔' : ''}</div><div>${esc(GAZETTE[i])}</div>`); }).join('') || `<p class="info">${esc(GAZETTE_LINES.vide)}</p>`);

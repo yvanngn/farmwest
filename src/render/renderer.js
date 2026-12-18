@@ -917,7 +917,7 @@ let swing = null;
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); if (p && p.scene === scene && bynouCoup(S) && g.coupAvec !== 'bynou') list.push({ z: 1e5, d: () => drawHandIcon(ctx, Math.round(p.x * T), Math.round(p.y * T - 26), now) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
     for (const f of figurants(S, now)) list.push({ z: f.y, d: () => drawChar(ctx, Math.round(f.x * T - 6), Math.round(f.y * T - 19), f.look, f.dir, f.marche ? 1 + ((now / 105 | 0) % 8) : 0, now) });   // 17/12 : figurants
     if (cancan(S)) CANCAN.x.forEach((x, i) => list.push({ z: CANCAN.y, d: () => drawCancan(ctx, x * T, CANCAN.y * T, now, i) }));   // 17/12 : danseuses du saloon
-    for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 17/12 : journal de Mélodie
+    for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 17/12 : journal de Mélody
     for (const c of croix(S)) list.push({ z: c.y + .1, d: () => { const x = c.x * T, y = c.y * T; ctx.fillStyle = '#7a1e14'; for (let k = 0; k < 12; k++) { ctx.fillRect(x + 2 + k, y + 2 + k, 3, 2); ctx.fillRect(x + 13 - k, y + 2 + k, 3, 2); } } });
     for (const o of eclats(S)) list.push({ z: 0, d: () => drawEclat(ctx, o.x * T, o.y * T, now) });
     for (const p of prisonniers(S)) list.push({ z: p.y, d: () => { const B = (HORS_LA_LOI[p.id].bande || [0]).length; for (let k = B; k >= 1; k--) drawMob(ctx, { type: 'hl_' + p.id + (k > 1 ? k : ''), x: p.x + (B > 1 ? (k - 2.5) * .55 : 0), y: p.y }, now); } });   // les Balton : quatre dans la même cellule
@@ -1187,7 +1187,7 @@ function drawVire(c, V) {   // boule d'herbe sèche : rebonds et branches qui to
   for (let k = 0; k < 22; k++) P(8, k * .286, 2, '#5a3e1e'); for (let k = 0; k < 30; k++) P(2 + (k * 7 % 6), k * 1.1, 2, ['#c89a52', '#a87a3a', '#8a6230'][k % 3]); for (let k = 0; k < 6; k++) P(9, k * 1.05 + .3, 1, '#c89a52');
 }
 export const DESSINS = {
-  esprit(ctx, x, y, now) { drawGhost(ctx, x / T, y / T - 1, now); },   // 17/12 : Mélodie
+  esprit(ctx, x, y, now) { drawGhost(ctx, x / T, y / T - 1, now); },   // 17/12 : Mélody
   trappe(ctx, x, y) {   // tapis usé, trappe de bois ferrée
     const R = px(ctx, x, y - 16); R(-5, -3, 26, 22, '#6a3a34'); R(-4, -2, 24, 20, '#8a4a40'); for (let i = -4; i < 20; i += 4) { R(i, -5, 2, 2, '#b89a6a'); R(i, 19, 2, 2, '#b89a6a'); }
     R(0, 0, 16, 16, '#2e1a0e'); R(1, 1, 14, 14, '#7a5230'); R(5, 1, 1, 14, '#5a3a20'); R(10, 1, 1, 14, '#5a3a20'); R(1, 1, 14, 1, '#a07848'); R(1, 4, 14, 2, '#5a5a62'); R(1, 11, 14, 2, '#5a5a62'); R(7, 7, 3, 3, '#c8a24a'); R(8, 8, 1, 1, '#1a1208');

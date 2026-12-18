@@ -23,7 +23,7 @@ export const ITEMS = {
   popcorn: { n: 'Pop-corn', p: 30, i: '🍿', eat: { e: 26 } },   // 04/12 : 1 maïs, au chaudron
   // 04/12 (patch 0.7, fêtes de l'année) : la pochette surprise (s'ouvre dans le sac : 100 $ et 4 objets) et les bonbons d'Halloween
   ghostbuster: { n: 'Ghostbuster', p: 0, i: '📡', unique: true },   // 04/12 : fabriqué par Igor (quête du fantôme)
-  squelette: { n: 'La robe et la pépite de Mélodie', p: 0, i: '👗', unique: true },
+  squelette: { n: 'La robe et la pépite de Mélody', p: 0, i: '👗', unique: true },
   ticket_gratter: { n: 'Ticket à gratter', p: 0, i: '🎟️', buy: 10, gratter: true },   // 04/12 : 10 $ chez Michou, se gratte dans le sac (systems/grattage.js)
   petite_pochette: { n: 'Petite pochette surprise', p: 15, i: '🎁', pochette: true },   // 04/12 : Rouky, pour chaque nouveau poisson (30 $ dedans)
   pochette_surprise: { n: 'Pochette surprise', p: 50, i: '🎁', pochette: true },

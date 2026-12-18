@@ -258,19 +258,19 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 534. *(« Chapitre 4 — Le Ghostbuster » : étape)* Retourner au cimetière et parler au fantôme
 535. *(« Chapitre 4 — Le Ghostbuster » : étape)* Chercher une page sur la route de l’est, après la place
 536. *(principale « Chapitre 5 — L’enquête » : titre)* Chapitre 5 — L’enquête
-537. *(« Chapitre 5 — L’enquête » : étape)* Réunir 4 indices sur Mélodie et Mel (Luna, Mary, Igor, Remy, Suzie)
+537. *(« Chapitre 5 — L’enquête » : étape)* Réunir 4 indices sur Mélody et Dale (Luna, Mary, Igor, Remy, Suzie)
 538. *(« Chapitre 5 — L’enquête » : étape)* Comprendre ce qui relie les deux disparus
 539. *(« Chapitre 5 — L’enquête » : étape)* Chercher une page au centre-ville, sur la grande avenue
 540. *(« Chapitre 5 — L’enquête » : étape)* Chercher une page dans la zone résidentielle
 541. *(principale « Chapitre 6 — Le secret de Rouky » : titre)* Chapitre 6 — Le secret de Rouky
 542. *(« Chapitre 6 — Le secret de Rouky » : étape)* Faire parler Rouky, à la cabane du pêcheur
 543. *(« Chapitre 6 — Le secret de Rouky » : étape)* Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups)
-544. *(« Chapitre 6 — Le secret de Rouky » : étape)* Ouvrir la malle de Mel
+544. *(« Chapitre 6 — Le secret de Rouky » : étape)* Ouvrir la malle de Dale
 545. *(« Chapitre 6 — Le secret de Rouky » : étape)* Chercher une page près de la cabane du pêcheur
 546. *(principale « Chapitre 7 — La cave » : titre)* Chapitre 7 — La cave
 547. *(« Chapitre 7 — La cave » : étape)* Ouvrir la trappe de ta maison et descendre à la cave
 548. *(« Chapitre 7 — La cave » : étape)* Lire la dernière page, dans la cave
-549. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélodie
+549. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélody
 550. *(« Chapitre 7 — La cave » : étape)* La ramener au cimetière
 551. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau)
 552. *(secondaire « Avis de recherche : Les frères Balton » : titre)* Avis de recherche : Les frères Balton

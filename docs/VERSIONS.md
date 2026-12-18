@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.154** — 2026-12-18 17:20 — Mélodie devient Mélody, Mel devient Dale
 - **0.6.153** — 2026-12-18 13:49 — Faucille chez Igor, lettres de Hailey par étape, Remy après le blé, objet perdu à 75 $
 - **0.6.152** — 2026-12-18 00:33 — Coup parfait, début au rythme du joueur, chariot spécial
 - **0.6.151** — 2026-12-18 00:02 — les coups de main : 125 petits services à rendre au village
@@ -10,9 +11,9 @@ Semver horodaté (heure de Paris). Patch automatique à chaque publication ; min
 - **0.6.148** — 2026-12-17 23:03 — les Balton, un vrai boss
 - **0.6.147** — 2026-12-17 23:00 — les frères Balton, primes revues
 - **0.6.146** — 2026-12-17 22:58 — hors-la-loi : Billy the Kick, Calamity Jade et Jessie Jade
-- **0.6.145** — 2026-12-17 19:03 — journal de Mélodie, gazette, caverne à chemin fixe, hors-la-loi, virevoltants, batée
+- **0.6.145** — 2026-12-17 19:03 — journal de Mélody, gazette, caverne à chemin fixe, hors-la-loi, virevoltants, batée
 - **0.6.144** — 2026-12-17 18:47 — Ghostbuster moins cher : 1 rubis et 1 émeraude
-- **0.6.143** — 2026-12-17 18:42 — Le fil rouge : l'histoire de Mélodie en 7 chapitres
+- **0.6.143** — 2026-12-17 18:42 — Le fil rouge : l'histoire de Mélody en 7 chapitres
 - **0.6.142** — 2026-12-17 18:25 — Chariots cassés à démonter, sac à agrandir, quêtes à accepter, cadeaux retirés
 - **0.6.141** — 2026-12-17 13:02 — Diligence sur la grande avenue, matériaux affichés en réparant, hache plus bas, coupe sans relâcher le bouton
 - **0.6.140** — 2026-12-14 07:45 — Manuel : magie et équipement
