@@ -7,7 +7,7 @@ export const REMY_ETAPES = [
     lignes: ['Regarde mon tablier : plus de trous que de tissu. Et mes casseroles sont cabossées.', 'Si tu me trouvais 5 tissus et 5 minerais de fer, je me ferais une vraie tenue de chef. Et Igor me forgerait des ustensiles dignes de ce nom.'],
     fin: ['Une tenue neuve, des casseroles qui brillent… Je me sens enfin cuisinier.', 'Merci. Tu verras, mes plats vont changer.'] },
   { id: 'raiponce', h: 5, titre: 'La raiponce', demande: { raiponce: 1 },
-    lignes: ['Ça fait des années que je cherche un plat. Il lui manque une herbe : la raiponce.', 'On dit qu’elle pousse tout en haut de la montagne, sur le sentier de la grotte gelée. Tu me la rapporterais ?'],
+    lignes: ['Ça fait des années que je cherche un plat. Il lui manque une herbe : la raiponce.', 'On dit qu’elle pousse dans un vallon caché de la montagne, au-delà de la rivière. Tu me la rapporterais ?'],
     fin: ['La raiponce… elle sent exactement comme dans mes souvenirs.', 'Goûte. Ce velouté, je le rate depuis dix ans. Le voilà enfin.'], cadeau: ['veloute_raiponce', 1] },
   { id: 'dodo', h: 8, titre: 'Le dodo du Far West', demande: { viande_dodo: 1 },
     lignes: ['Tu as déjà entendu parler du dodo du Far West ? Un gros oiseau qui ne vole pas, près du lac gelé de la montagne.', 'Personne n’en a jamais cuisiné. Rapporte-m’en, et je te ferai un plat que personne n’a goûté.'],
@@ -27,5 +27,5 @@ export const REMY_TXT = {
   dodo: '🦤 Tu attrapes le dodo du Far West !',
   plusTard: 'Reviens me voir avec ce qu’il faut.'
 };
-// Où les trouver (montagne) : la raiponce sur le sentier de la grotte gelée, le dodo au bord du lac gelé (💡)
-export const RAIPONCE = { scene: 'montagne', x: 40, y: 8 }, DODO = { scene: 'montagne', x: 19, y: 30, tousLes: 3 };
+// Où les trouver (montagne) : la raiponce dans le vallon caché (mont_cache), le dodo au bord du lac gelé (💡)
+export const RAIPONCE = { scene: 'mont_cache', x: 14, y: 12 }, DODO = { scene: 'montagne', x: 19, y: 30, tousLes: 3 };

@@ -1,4 +1,5 @@
 import { zoneTreeAt } from '../world/zonetrees.js';
+const MONT_Z = ['mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];   // 18/12 : les nouvelles zones de la montagne
 import { decor, drawDecor, batSprite, TOWN_BAT } from './decors.js';
 import { fountainSprite, facadeSprite, houseSprite , blit } from './props.js';
 import { paintGrass, paintOchre, paintRoad, paintPlanks, softEdge, OCHRE, paintRiver, paintBridge, paintCliff, autotile, ROAD, canopy, dress, roofFor, softPatches, barrel } from './terrain.js';
@@ -371,7 +372,7 @@ export function buildBiome(name, season) {
     const ch = L[y][x], px = x * T, py = y * T;
     if (ch === '=') { paintBridge(R, r, px, py, x, y, L); continue; }   // 04/12 : pont sur la rivière de la montagne
     if (ch === 'w') {
-      const lac = name === 'montagne' && x < 56;   // 04/12 : à l'est, la rivière (qui ne gèle pas)
+      const lac = (name === 'montagne' && x < 56) || MONT_Z.includes(name);   // 04/12 : à l'est, la rivière (qui ne gèle pas)
       const sea0 = name === 'plage' ? L.findIndex(row => row.includes('w')) : 0, dep = name === 'plage' ? Math.min(5, Math.floor((y - sea0) * 6 / Math.max(1, H - sea0))) : 0;   // 29/11 : la mer s'assombrit au large
       R(px, py, T, T, lac ? '#a8d4ec' : name === 'plage' ? ['#6ccae6', '#55b6e0', '#43a0d2', '#358ac0', '#2c78ae', '#25689c'][dep] : (y > H - 4 ? '#2f7ab8' : '#3f92cc'));
       for (let k = 0; k < 3; k++) R(px + (r() * 12 | 0), py + (r() * 14 | 0), 4, 1, lac ? '#d8eef8' : '#7cc0ec');
@@ -380,7 +381,7 @@ export function buildBiome(name, season) {
       continue;
     }
     if (ch === 'G') { R(px, py, T, T, '#5a5560'); R(px + (r() * 10 | 0), py + (r() * 10 | 0), 5, 4, '#6e6a76'); R(px, py, T, 2, '#f4f8fc'); continue; }
-    if (ch === '^' && name === 'montagne') {   // 05/12 : massif rocheux ; neige sur le haut, ombre sur le bas, plus clair au cœur
+    if (ch === '^' && (name === 'montagne' || MONT_Z.includes(name))) {   // 05/12 : massif rocheux ; neige sur le haut, ombre sur le bas, plus clair au cœur
       const up = y > 0 && L[y - 1][x] !== '^', dn = y < H - 1 && L[y + 1][x] !== '^', deep = !up && !dn && L[y][x - 1] === '^' && L[y][x + 1] === '^';
       R(px, py, T, T, deep ? '#6c6878' : '#5a5664'); for (let k = 0; k < 3; k++) R(px + (r() * 12 | 0), py + (r() * 12 | 0), 4, 3, ['#7a7686', '#4a4654', '#8a8696'][k]);
       if (up) { R(px, py, T, 5, '#f4f8fc'); R(px + (r() * 10 | 0), py + 5, 5, 2, '#dfe8f0'); }
@@ -392,7 +393,7 @@ export function buildBiome(name, season) {
     if (name === 'plage' && (ch === 's' || ch === 'Z') && (x * 3 + y * 7) % 5 === 0) R(px + 1 + (x % 3), py + 9 + (y % 4), 11, 1, '#f7ebc2');   // rides de sable
     if (name === 'plage' && ch === 's' && r() < .07) { R(px + (r() * 12 | 0), py + (r() * 12 | 0), 2, 1, '#cdb67c'); }   // grains plus sombres
     if (name === 'plage' && ch === 'a') { R(px, py, T, T, 'rgba(90,70,40,.12)'); if (r() < .4) R(px + (r() * 9 | 0), py + 4 + (r() * 8 | 0), 6, 1, 'rgba(255,255,255,.28)'); }   // sable mouillé luisant
-    if (name === 'montagne' && ch === 'n' && r() < .04) { R(px + 5, py + 8, 4, 3, '#9aa4b0'); R(px + 5, py + 8, 4, 1, '#ffffff'); }
+    if ((name === 'montagne' || MONT_Z.includes(name)) && ch === 'n' && r() < .04) { R(px + 5, py + 8, 4, 3, '#9aa4b0'); R(px + 5, py + 8, 4, 1, '#ffffff'); }
   }
   if (name === 'plage') { const sea = L.findIndex(row => row.includes('w')); for (let x = 0; x < W * T; x += 3) R(x, sea * T - 1 + Math.round(Math.sin(x / 9) * 2), 3, 3, '#ffffff'); }   // écume (la mer est au sud)
   if (name === 'plage') {   // 29/11 : plus joli : vagues, écume, algues, bois flotté, étoiles de mer, herbes de dune, squelette de baleine

@@ -12,7 +12,7 @@ test('18/12 : Remy, quatre temps aux paliers de cœurs, plat du dodo refaisable'
   assert.equal(remyTalk(g, say, 3), true, 'il demande'); assert.equal(remyTalk(g, say, 3), false, 'une seule fois');
   S.inv = { tissu: 5, iron_ore: 5 }; assert.equal(remyTalk(g, say, 3), true); assert.ok(S.remy.fait.tenue && !S.inv.tissu);
   remyTalk(g, say, 5); assert.ok(S.remy.vu.raiponce);
-  S.scene = RAIPONCE.scene; assert.equal(remyIci(S).length, 1); S.x = RAIPONCE.x + .5; S.y = RAIPONCE.y + .6; assert.equal(remyTick(g), 'raiponce');
+  S.scene = RAIPONCE.scene; assert.equal(remyIci(S).length, 1); S.scene = 'montagne'; S.scene = RAIPONCE.scene; S.x = RAIPONCE.x + .5; S.y = RAIPONCE.y + .6; assert.equal(remyTick(g), 'raiponce'); S.scene = DODO.scene;
   assert.equal(remyTalk(g, say, 5), true); assert.equal(S.inv.veloute_raiponce, 1);
   remyTalk(g, say, 8); S.x = DODO.x + .5; S.y = DODO.y + .6; assert.equal(remyTick(g), 'dodo');
   assert.equal(remyTalk(g, say, 8), true); assert.equal(S.inv.plat_dodo, 1);

@@ -1125,6 +1125,48 @@ openDoors('musee', [[15, 23], [16, 23]], 'zoo', { x: 16.9, y: 1.8 }, line(15, 13
 // 04/12 (demande de l'utilisateur) : une rivière descend de l'ouest de la caverne sombre (montagne) jusqu'à la mer, au sud,
 // en passant à l'ouest du musée et du zoo. Un pont (=) partout où elle coupe un chemin ; vers le zoo, le pont est coupé (~)
 // pour le moment (le zoo ouvrira plus tard).
+
+// 18/12 (l'utilisateur : « une montagne beaucoup plus grande, en plusieurs zones : promenade, cueillette, grottes pour de futurs
+// donjons, et un endroit caché pour la raiponce ») : à l'est de la rivière, un sentier mène à trois nouvelles zones.
+// mont_sentier (promenade, belvédères) → mont_prairie (cueillette, à l'est) · mont_grottes (au nord, entrées de grottes fermées pour l'instant)
+// · mont_cache (le vallon caché, au sud, par une trouée entre deux rochers). Mêmes cases que la montagne (n neige, ^ roche, T sapin, w lac).
+export const MONT_ZONES = ['mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];
+export const estMont = sc => sc === 'montagne' || MONT_ZONES.includes(sc);
+function montZone(W, H, seed, blobs, paths, extra) {
+  const m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 'T' : 'n')));
+  for (const [cx, cy, rx, ry] of blobs) for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (Math.hypot((x - cx) / rx, (y - cy) / ry) + .18 * Math.sin(x * 1.7 + y * .9 + seed) < 1) m[y][x] = '^';
+  for (const [x0, y0, x1, y1] of paths) for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) m[y][x] = '.';
+  let r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  for (let k = 0; k < W * H / 45; k++) { const x = 2 + Math.floor(rnd() * (W - 4)), y = 2 + Math.floor(rnd() * (H - 4)); if (m[y][x] === 'n' && m[y][x - 1] !== '.' && m[y][x + 1] !== '.' && m[y - 1][x] !== '.' && m[y + 1][x] !== '.') m[y][x] = 'T'; }
+  if (extra) extra(m);
+  return m;
+}
+{ const L = LAYOUTS.montagne.map(r => r.split('')), W = L[0].length;
+  for (const y of [MONT_ROW, MONT_ROW + 1]) { for (let x = MONT_COL + 2; x < W; x++) L[y][x] = '.'; L[y][W - 1] = 'D'; }
+  LAYOUTS.montagne = L.map(r => r.join(''));
+  SCENES.montagne.doors.push(...[MONT_ROW, MONT_ROW + 1].map(y => ({ x: W - 1, y, to: 'mont_sentier', spawn: { x: 1.6, y: 20.9 } }))); }
+LAYOUTS.mont_sentier = montZone(60, 42, 3, [[14, 8, 10, 5], [44, 9, 9, 6], [30, 34, 7, 4], [52, 32, 6, 5]], [[0, 20, 59, 21], [29, 0, 30, 20], [12, 21, 13, 41], [44, 14, 45, 20]], m => {
+  for (const [x, y] of [[20, 17], [38, 17], [44, 13]]) m[y][x] = 'b';   // bancs des belvédères
+  m[20][0] = m[21][0] = 'D'; m[20][59] = m[21][59] = 'D'; m[0][29] = m[0][30] = 'D';
+  for (let y = 22; y < 41; y++) for (const x of [11, 14]) if (m[y][x] === 'n') m[y][x] = '^';   // la trouée vers le vallon : bordée de rochers
+  m[41][12] = m[41][13] = 'D';
+}).map(r => r.join(''));
+LAYOUTS.mont_prairie = montZone(54, 40, 7, [[46, 6, 7, 4], [8, 34, 6, 4]], [[0, 20, 30, 21], [30, 8, 31, 32]], m => { m[20][0] = m[21][0] = 'D'; }).map(r => r.join(''));
+LAYOUTS.mont_grottes = montZone(56, 40, 11, [[10, 8, 9, 6], [28, 6, 10, 5], [46, 9, 9, 6], [14, 30, 6, 4], [44, 30, 7, 4]], [[29, 12, 30, 39], [9, 15, 48, 16], [9, 15, 10, 15], [47, 15, 48, 15]], m => {
+  for (const [gx, gy] of [[8, 11], [26, 9], [46, 12]]) for (let y = gy; y < gy + 3; y++) for (let x = gx; x < gx + 4; x++) m[y][x] = 'G';   // trois entrées de grottes (futurs donjons)
+  for (const [gx, gy] of [[8, 11], [26, 9], [46, 12]]) for (let y = gy + 3; y < 15; y++) for (const x of [gx + 1, gx + 2]) m[y][x] = '.';
+  m[39][29] = m[39][30] = 'D';
+}).map(r => r.join(''));
+LAYOUTS.mont_cache = montZone(30, 22, 5, [[5, 5, 5, 4], [25, 5, 5, 4], [5, 17, 4, 3], [25, 17, 4, 3]], [[14, 0, 15, 14]], m => {
+  for (let y = 8; y < 16; y++) for (let x = 9; x < 21; x++) if (Math.hypot((x - 14.5) / 6, (y - 12) / 4) < 1) m[y][x] = '.';   // la clairière
+  m[0][14] = m[0][15] = 'D';
+}).map(r => r.join(''));
+const dz = (to, xs, y, sp) => xs.map(x => ({ x, y, to, spawn: sp }));
+SCENES.mont_sentier = { W: 60, H: 42, outdoor: true, cold: true, doors: [...[20, 21].map(y => ({ x: 0, y, to: 'montagne', spawn: { x: MONT_W - 1.6, y: MONT_ROW + .9 } })), ...[20, 21].map(y => ({ x: 59, y, to: 'mont_prairie', spawn: { x: 1.6, y: 20.9 } })),
+  ...dz('mont_grottes', [29, 30], 0, { x: 29.9, y: 38.2 }), ...dz('mont_cache', [12, 13], 41, { x: 14.9, y: 1.8 })] };
+SCENES.mont_prairie = { W: 54, H: 40, outdoor: true, cold: true, doors: [20, 21].map(y => ({ x: 0, y, to: 'mont_sentier', spawn: { x: 58.2, y: 20.9 } })) };
+SCENES.mont_grottes = { W: 56, H: 40, outdoor: true, cold: true, doors: dz('mont_sentier', [29, 30], 39, { x: 29.9, y: 1.8 }) };
+SCENES.mont_cache = { W: 30, H: 22, outdoor: true, cold: true, doors: dz('mont_sentier', [14, 15], 0, { x: 12.9, y: 39.2 }) };
 export const RIVIERE = { montagne: [60, 61], musee: [1, 2], zoo: [2, 3] };   // 05/12 : montagne agrandie (avant 23, 24)
 for (const [sc, xs] of Object.entries(RIVIERE)) {
   const L = LAYOUTS[sc];

@@ -510,7 +510,7 @@ let swing = null;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#16121f'; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.setTransform(scale, 0, 0, scale, -camX * scale, -camY * scale);
     if (sky && (camX < 0 || camY < 0 || camX + vw > MW || camY + vh > MH)) {   // 20/11 : au-delà du bord, des arbres (ou des rochers) plutôt que du noir
-      const pat = edgePattern(scene === 'carriere' || scene === 'carriere_haut' || scene === 'dedale' || scene === 'montagne' ? 'roche' : 'bois', S.season);
+      const pat = edgePattern(scene === 'carriere' || scene === 'carriere_haut' || scene === 'dedale' || scene === 'montagne' || scene.startsWith('mont_') ? 'roche' : 'bois', S.season);
       if (pat) { ctx.fillStyle = pat; const x0 = Math.floor(camX) - T, y0 = Math.floor(camY) - T, x1 = camX + vw + T, y1 = camY + vh + T;
         if (x0 < 0) ctx.fillRect(x0, y0, -x0, y1 - y0); if (x1 > MW) ctx.fillRect(MW, y0, x1 - MW, y1 - y0);
         if (y0 < 0) ctx.fillRect(0, y0, MW, -y0); if (y1 > MH) ctx.fillRect(0, MH, MW, y1 - MH); }

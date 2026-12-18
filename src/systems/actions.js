@@ -263,7 +263,7 @@ function act0(g, tx, ty) {
   if (sc === 'foret') { const r = pickShroom(g, tx, ty); return r === 'progress' ? 'progress' : r ? 'pick' : r === false ? 'noknife' : 'none'; }
   if (sc === 'parc') { const t = tileAt(sc, tx, ty), k = parcAt(t); if (k === 'maze') return startMaze(g, t) ? 'maze' : 'none'; if (k === 'ride') return ride(g, t) ? 'ride' : 'none'; if (k === 'game') return startGame(g, t) ? 'game' : 'none'; if (k === 'stall') return buyStall(g, t) ? 'buy' : 'none'; }
   if (sc === 'grotte_clairiere' && tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', MSG.actions.grottePlace); return 'locked'; }   // 07/12 : grotte bouchée par un gros rocher   // 05/12 : petite grotte fermée
-  if (sc === 'montagne' && tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', MSG.actions.uneGrotteGelee); return 'locked'; }
+  if ((sc === 'montagne' || sc === 'mont_grottes') && tileAt(sc, tx, ty) === 'G') { g.bus.emit('toast', MSG.actions.uneGrotteGelee); return 'locked'; }
   if (sc === 'wild' && caveChestAt(S, tx, ty)) return openCaveChest(g, tx, ty) ? 'chest' : 'none';   // 27/11 (lot 10)
   if (sc === 'wild' && bigAt(S, tx, ty)) { const r = hitBig(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }
   if (sc === 'wild' && caveTree(S, tx, ty)) { const r = chopCave(g, tx, ty); return r === 'wait' ? 'wait' : r ? 'hit' : 'none'; }

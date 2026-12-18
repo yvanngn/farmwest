@@ -35,7 +35,7 @@ export function examineText(S, tx, ty) {
   if (sc === 'town') return t === 'R' ? K.bar : t === 'E' ? K.sheriff : t === 'T' ? K.treeTown : t === 'L' ? (S.village && S.village.done.includes('lampadaires') ? K.Lon : K.L) : K[t] || null;
   if (sc === 'foret') return null;   // 27/11 (lot 1, [24]) : les arbres de la forêt se coupent (pas de commentaire à chaque coup) ; seul le gros arbre qui barre le passage parle (blockers.js)
   if (sc === 'plage' && t === 'Z') return K.whale;   // 29/11 : le squelette de baleine
-  if (['montagne', 'plage', 'parc', 'rondpoint', 'ranch', 'port'].includes(sc) && t === 'T') return K.treeTown;
+  if (['montagne', 'mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache', 'plage', 'parc', 'rondpoint', 'ranch', 'port'].includes(sc) && t === 'T') return K.treeTown;
   if (['rondpoint', 'ranch', 'port'].includes(sc)) return { F: K.F, P: K.signWest, f: K.fenceRanch, H: K.ranchHouse, B: K.ranchBarn, E: K.warehouse, w: K.sea }[t] || null;   // Farmwest, lot 2
   if (sc === 'wild') return t === 'T' ? K.treeWild : t === '#' ? K.rockWild : null;
   if (sc === 'grange') return t === '#' ? K.rockGrange : t === 'W' ? K.wallGrange : null;
