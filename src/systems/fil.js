@@ -1,5 +1,5 @@
 // 17/12 : le fil rouge (data/fil.js) : témoins, enquête, trappe, cave, fin. L'état vit dans S.quests.ghost (avec fantome.js). Logique pure.
-import { townRecale } from '../world/scenes.js';
+import { TOWN_AVENUE, TOWN_SHOPS_ROW } from '../world/scenes.js';
 import { CHAPITRES, TRACES, LETTRE, TEMOINS, ENQUETEURS, BESOIN, TRAPPES, CAVE, CAVE_SPAWN, CAVE_COFFRE, FIL, JOURNAL, JOURNAL_TXT } from '../data/fil.js';
 import { ghostQ } from './ghost.js';
 import { levelOf } from './level.js';
@@ -28,7 +28,7 @@ export function aDire(S, id) {
 }
 const fini = { f: () => false };   // branché par quests.js : ce chapitre est-il fini ?
 export const brancheFini = f => { fini.f = f; };
-{ const j = JOURNAL.find(p => p.scene === 'town'); if (j && !j._serre) Object.assign(j, townRecale(j.x, j.y), { _serre: 1 }); }   // 18/12 : centre-ville resserré
+{ const j = JOURNAL.find(p => p.scene === 'town'); if (j) Object.assign(j, { x: TOWN_AVENUE[0], y: TOWN_SHOPS_ROW[0] + 1 }); }   // sur la grande avenue, au croisement de la rue du bas   // 18/12 : centre-ville resserré
 const pense = (g, lines, onEnd) => g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines, ...(onEnd ? { onEnd } : {}) });
 // L'habitant parle (avant sa conversation du jour). Renvoie true s'il avait quelque chose à dire.
 export function filTalk(g, id, say, prix = 1000, choix = ['Payer', 'Plus tard.'], textes = {}) {

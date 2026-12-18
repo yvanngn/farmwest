@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.157** — 2026-12-18 20:56 — Centre-ville : figurants et page du journal recalés
 - **0.6.156** — 2026-12-18 20:51 — Centre-ville resserré
 - **0.6.155** — 2026-12-18 17:28 — 10 chapitres au rythme du joueur
 - **0.6.154** — 2026-12-18 17:20 — Mélodie devient Mélody, Mel devient Dale

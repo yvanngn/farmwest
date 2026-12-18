@@ -1,6 +1,10 @@
 // 17/12 : figurants (data/figurants.js). Purs : tirés du jour et du lieu (tous les joueurs voient les mêmes), rien dans la sauvegarde.
 import { FIGURANTS, FIG_LIEUX, FIG_PLACES, FIG_VITESSE, FIG_PAUSE } from '../data/figurants.js';
 import { rng } from '../world/map.js';
+import { townRecale, TOWN_STREET } from '../world/scenes.js';
+// 18/12 : centre-ville resserré : les places écrites pour l'ancienne grande rue (rangées 22 à 27) passent sur la nouvelle
+if (!FIG_PLACES.town._serre) { FIG_PLACES.town = FIG_PLACES.town.map(p => { const X = v => townRecale(v, 0).x, y = TOWN_STREET[0] + .3 + (p.y - 22.2) / 5.2 * 2.3;
+  return p.a != null ? { ...p, a: X(p.a), b: X(p.b), y } : { ...p, x: X(p.x), y }; }); FIG_PLACES.town._serre = 1; }
 import { isWet } from './weather.js';
 
 const dayNum = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
