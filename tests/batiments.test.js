@@ -28,8 +28,8 @@ test('12/12 : intérieurs doublés (boutiques, gare, clinique, resto, Rouky) et 
   assert.equal(SCENES.shop_general.W, 18); assert.equal(SCENES.shop_general.H, 11);
   assert.equal(SCENES.shop_general.doors.length, 4, 'la porte de 2 cases en fait 4');
   for (const d of SCENES.shop_general.doors) assert.equal(tileAt('shop_general', d.x, d.y), 'D');
-  assert.equal(LAYOUTS.shop_general[4].match(/K/g).length, 12, 'comptoir : 6 cases → 12, sur 2 rangées');
-  assert.equal(LAYOUTS.shop_general[5].match(/K/g).length, 12);
+  assert.equal(LAYOUTS.shop_general[4].match(/K/g).length, 8, '18/12 : comptoir de 4 cases → 8, sur 2 rangées');
+  assert.equal(LAYOUTS.shop_general[5].match(/K/g).length, 8);
   assert.equal(tileAt('shop_general', Math.floor(SHOP_SPAWN.x), Math.floor(SHOP_SPAWN.y)), '.', 'on arrive sur le sol');
   assert.equal(tileAt('shop_general', Math.floor(VENDOR_POS.x), Math.floor(VENDOR_POS.y)), '.', 'le vendeur est derrière le comptoir');
   assert.ok(behindCounter('shop_general', 8, 3) && behindCounter('shop_general', 8, 2) && !behindCounter('shop_general', 8, 6));

@@ -160,6 +160,7 @@ export function buildInterior(name, S = {}, old) {
     E: S.workbench ? 'meuble_etabli' : 'meuble_etabli_casse', O: S.resto && S.resto.oven ? 'meuble_four' : 'meuble_four_casse',   // 07/12 : établi et four, cassés puis réparés
     A: 'meuble_canape', X: 'meuble_cartons', ...(base === 'pigsty' ? { G: 'meuble_bauge' } : {}),
     Z: 'meuble_tonneaux', L: 'meuble_rayonnages', M: 'meuble_vitrine', u: 'meuble_chaises', c: 'meuble_table_examen', j: 'meuble_banc_prison', Y: 'meuble_paille', H: base === 'pigsty' ? 'meuble_auge' : 'meuble_mangeoire', N: 'meuble_nid' };   // 07/12 : dans la porcherie, H est l'auge des cochons (G y est la bauge de boue)
+  if (base.startsWith('shop_') && base !== 'shop_gare') { SPR.K = 'meuble_vitrine'; SPR.q = 'meuble_bureau'; }   // 18/12 (l'utilisateur) : un comptoir de boutique, pas un plan de cuisine
   const spr = ch => !NO_SPR.has(base) && SPR[ch] && decor(SPR[ch]) ? SPR[ch] : null;
   const drawSpr = (n, [x, y, w, h]) => { const im = decor(n), k = Math.min(w / im.naturalWidth, (h + T * .5) / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k; g.imageSmoothingEnabled = true; if (base === 'myst') g.filter = 'brightness(.55) saturate(.6) hue-rotate(-25deg) contrast(1.15)'; g.drawImage(im, x + (w - dw) / 2, y + h - dh, dw, dh); g.filter = 'none'; };   // 07/12 (l'utilisateur) : chez Myst, des meubles sombres comme lui   // 07/12 : garde ses proportions, ne dépasse pas d'une demi-case vers le haut
   for (const ch of Object.keys(draw)) {

@@ -1146,12 +1146,29 @@ retarget('plage', 'town', 'route_plage', { x: 4.9, y: 42.2 });
 // 20/11 (demande de l'utilisateur) : on entre dans les magasins du centre-ville et on parle au vendeur, derrière son comptoir
 // (personne derrière tant que le personnage n'existe pas). Comptoir (K) : ouvre le magasin.
 export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara', bakery: 'suzie', butcher: 'gerald', fishmonger: 'mikou', general: 'michou', library: 'mary', sheriff: 'jojo', mairie: 'luna' };   // 02/12 : Luna tient le guichet de la mairie   // 25/11 : Sara à l'animalerie ; 27/11 (lot 4, [6]) : choix de l'utilisateur
+// 18/12 (l'utilisateur : « chaque boutique a la même structure, avec des meubles qui ne vont pas ») : un plan par boutique.
+// K comptoir (une vitrine), v la place du vendeur (juste derrière le comptoir), L rayonnages, Z tonneaux, X cartons, T tables,
+// u chaises, A canapé, q bureau, Y paille, H mangeoire, N nids, O four, P plantes. Portes en bas au milieu, comme avant.
+export const SHOP_PLANS = {
+  market:     ['##########', '#WWWWWWWW#', '#ZZ.v..XX#', '#KKKK....#', '#......ZZ#', '#P.....XP#', '####DD####'],
+  general:    ['##########', '#WWWWWWWW#', '#LL...v.L#', '#L..KKKK.#', '#L.......#', '#XX....XP#', '####DD####'],
+  forge:      ['##########', '#WWWWWWWW#', '#Z.v....Z#', '#KKK.....#', '#.....XO.#', '#P......Z#', '####DD####'],
+  carpenter:  ['##########', '#WWWWWWWW#', '#XX....v.#', '#TT..KKKK#', '#........#', '#ZZ....XP#', '####DD####'],
+  animals:    ['##########', '#WWWWWWWW#', '#YY.v...N#', '#..KKKK..#', '#HH......#', '#YY....P.#', '####DD####'],
+  bakery:     ['##########', '#WWWWWWWW#', '#v.....LL#', '#KK.....T#', '#........#', '#P.u..u.P#', '####DD####'],
+  butcher:    ['##########', '#WWWWWWWW#', '#ZZ..v...#', '#..KKKKK.#', '#........#', '#P.X..X.P#', '####DD####'],
+  fishmonger: ['##########', '#WWWWWWWW#', '#Z.....vZ#', '#Z..KKKKK#', '#........#', '#ZZ.....P#', '####DD####'],
+  bank:       ['##########', '#WWWWWWWW#', '#qq.v...q#', '#.KKKK...#', '#........#', '#AA....uP#', '####DD####'],
+  post:       ['##########', '#WWWWWWWW#', '#XXX..v..#', '#....KKKK#', '#X.......#', '#XX...uuP#', '####DD####']
+};
+export const SHOP_V = {}, SHOP_K = {};   // place du vendeur (plan simple) et comptoir de chaque boutique : [x premier K, x dernier K, rangée du vendeur]
 export const SHOP_OF = { G: 'forge', M: 'market', U: 'general', I: 'library', E: 'sheriff', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger', B: 'bank', N: 'post', K: 'prison', W: 'mairie' };   // 02/12 (soir) : tous les bâtiments s'entrent par la porte
 export const SHOP_NAMES = { bank: 'La banque', post: 'La poste', prison: 'La prison', mairie: 'La mairie', market: 'La halle du marché', forge: 'La forge d’Igor', general: 'Le magasin général de Michou', library: 'La bibliothèque', sheriff: 'Le bureau du shérif', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
 for (const [ch, ui] of Object.entries(SHOP_OF)) {
   const B = TOWN_B[ch], sc = 'shop_' + ui;
-  LAYOUTS[sc] = ['##########', '#WWWWWWWW#', '#C......C#', '#.KKKKKK.#', '#........#', '#P......P#', '####DD####'];
-  if (ui === 'forge') LAYOUTS[sc][4] = '#......O.#';   // 25/11 : le gros four d'Igor (niveau 7), au fond à droite
+  LAYOUTS[sc] = SHOP_PLANS[ui] ? SHOP_PLANS[ui].map(r => r.replace('v', '.')) : ['##########', '#WWWWWWWW#', '#C......C#', '#.KKKKKK.#', '#........#', '#P......P#', '####DD####'];
+  if (SHOP_PLANS[ui]) { const y = SHOP_PLANS[ui].findIndex(r => r.includes('v')), x = SHOP_PLANS[ui][y].indexOf('v'), r3 = SHOP_PLANS[ui][y + 1];
+    SHOP_V[ui] = { x: x + .5, y: y + .8 }; SHOP_K[sc] = [r3.indexOf('K'), r3.lastIndexOf('K'), y]; }
   SCENES[sc] = { W: 10, H: 7, shop: ui, doors: [4, 5].map(x => ({ x, y: 6, to: 'town', spawn: { x: B.x + B.w / 2, y: B.y + B.h + .8 } })) };
 }
 // 27/11 (lot 4, [6]) : la bibliothèque (rayonnages L, comptoir de Mary, tables de lecture) et le bureau du shérif (cellule de prison j, bureau q).
@@ -1166,7 +1183,7 @@ LAYOUTS.shop_mairie = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '
 export const SHOP_SPAWN = { x: 5, y: 5.2 };
 export const VENDOR_POS = { x: 4.5, y: 2.8 };
 // 12/12 : la case « derrière le comptoir » (rangée 2 et colonnes 3 à 6 sur l'ancien plan) : on parle au vendeur en la touchant
-export const behindCounter = (sc, tx, ty) => { const a = agT(sc, 3, 2), b = agT(sc, 6, 2), k = AGRANDIS.has(sc) ? 1 : 0; return ty >= a.y && ty <= a.y + k && tx >= a.x && tx <= b.x + k; };
+export const behindCounter = (sc, tx, ty) => { const K = SHOP_K[sc] || [3, 6, 2], a = agT(sc, K[0], K[2]), b = agT(sc, K[1], K[2]), k = AGRANDIS.has(sc) ? 1 : 0; return ty >= a.y && ty <= a.y + k && tx >= a.x && tx <= b.x + k; };
 // 20/11 (demande de l'utilisateur) : plus de chemins qui ne mènent à rien. Un chemin qui touche un bord sans sortie est
 // retiré, jusqu'au premier croisement (les couloirs de 2 cases de large sont traités ensemble).
 const GROUND = c => c === '.' || c === 'F';

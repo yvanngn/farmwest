@@ -2,7 +2,7 @@
 // part ailleurs ; on n'achète que s'il est derrière, aux heures d'ouverture : 9 h – 18 h, fermé le dimanche. Exceptions : Raoul
 // (la halle, ses deux soirs) et Franck (coursier de nuit) ; la bibliothèque de Mary ouvre de 12 h à 23 h.
 // Le magasin d'amélioration est supprimé. Logique pure.
-import { SHOP_VENDOR, VENDOR_POS, agC } from '../world/scenes.js';
+import { SHOP_VENDOR, VENDOR_POS, agC, SHOP_V } from '../world/scenes.js';
 import { ROUTINES } from '../data/routines.js';
 import { walkBetween, WALK_MIN } from './npcwalk.js';
 export const COUNTER_FROM = 9 * 60, COUNTER_TO = 18 * 60;
@@ -15,6 +15,7 @@ export const counterOpen = (S, shop) => { const [a, b] = isSunday(S) && SUNDAY_O
 export const shopOfVendor = id => id === 'ivan' ? 'museum' : Object.keys(SHOP_VENDOR).find(k => SHOP_VENDOR[k] === id) || null;
 const sceneOfShop = shop => shop === 'museum' ? 'musee_int' : 'shop_' + shop;   // 02/12 (soir) : Luna derrière le guichet de la mairie (shop_mairie)
 const SPOT = { museum: agC('musee_int', { x: 10.5, y: 4.4 }), sheriff: agC('shop_sheriff', { x: 6.5, y: 3.6 }) };   // derrière le comptoir du musée ; Jojo devant son bureau
+const VS = {}; const vSpot = shop => SHOP_V[shop] ? (VS[shop] ||= agC('shop_' + shop, { ...SHOP_V[shop] })) : null;   // 18/12 : derrière le comptoir de chaque boutique
 export const IVAN_READ = agC('shop_library', { x: 2.5, y: 4.6 }), MARY_SPOT = agC('shop_library', { x: 4.5, y: 2.6 });   // 12/12 : sur le plan doublé   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
 // Michou : 3 jours par semaine, il joue du ukulélé devant sa boutique ; dès qu'il nous voit, il rentre (pour la journée).
 const hash = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return ((n ^ (n >>> 13)) >>> 0); };
@@ -31,7 +32,7 @@ export function michouSees(S, door) {
 // mais dont la routine dit « travail », reste dans sa boutique (à l'arrière), au lieu de disparaître.
 export function vendorSpot(n) {
   const shop = shopOfVendor(n.id); if (!shop) return null;
-  return { scene: sceneOfShop(shop), ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS) };
+  return { scene: sceneOfShop(shop), ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || vSpot(shop) || VENDOR_POS) };
 }
 export function placeAtCounter(n, S, door, awayOf = null) {
   const shop = shopOfVendor(n.id);
@@ -41,7 +42,7 @@ export function placeAtCounter(n, S, door, awayOf = null) {
   if (n.id === 'ivan' && !isSunday(S) && S.minute >= hoursOf('library')[1] && S.minute < hoursOf('library')[1] + WALK_MIN) { const w = walkBetween({ scene: 'shop_library', ...IVAN_READ }, { scene: 'none', x: 0, y: 0 }, (S.minute - hoursOf('library')[1]) / WALK_MIN); if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return true; } }   // 04/12 : il sort par la porte   // le soir, il lit à la bibliothèque (pour Mary)
   // 01/12 (demande de l'utilisateur) : un vendeur n'apparaît pas d'un coup à l'ouverture (ni ne disparaît à la fermeture) : il entre par la porte de sa boutique et marche jusqu'à son comptoir (et inversement)
   if (shop && !(n.id === 'harry' && S.coopJob && !S.coopJob.done) && !(n.id === 'michou' && michouOutside(S, door))) {
-    const [a, b] = hoursOf(shop), sc = sceneOfShop(shop), spot = { scene: sc, ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS) }, away0 = awayOf && awayOf(), away = away0 && away0.scene !== 'none' ? away0 : { scene: 'none', x: 0, y: 0 };   // 04/12 : il part vers sa prochaine étape (ou en vient), pas vers nulle part
+    const [a, b] = hoursOf(shop), sc = sceneOfShop(shop), spot = { scene: sc, ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || vSpot(shop) || VENDOR_POS) }, away0 = awayOf && awayOf(), away = away0 && away0.scene !== 'none' ? away0 : { scene: 'none', x: 0, y: 0 };   // 04/12 : il part vers sa prochaine étape (ou en vient), pas vers nulle part
     const w = counterOpen({ ...S, minute: a }, shop) && S.minute >= a && S.minute < a + WALK_MIN ? walkBetween(away, spot, (S.minute - a) / WALK_MIN)
       : counterOpen({ ...S, minute: b - 1 }, shop) && S.minute >= b && S.minute < b + WALK_MIN ? walkBetween(spot, away, (S.minute - b) / WALK_MIN) : null;
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return true; }
@@ -50,7 +51,7 @@ export function placeAtCounter(n, S, door, awayOf = null) {
   if (n.id === 'harry' && S.coopJob && !S.coopJob.done) return false;   // Harry est sur le chantier du poulailler (dessiné là-bas)
   if (n.id === 'michou' && michouOutside(S, door)) { n.ukulele = true; return put('town', door); }
   n.ukulele = false;
-  return put(sceneOfShop(shop), shop === 'library' ? MARY_SPOT : SPOT[shop] || VENDOR_POS);
+  return put(sceneOfShop(shop), shop === 'library' ? MARY_SPOT : SPOT[shop] || vSpot(shop) || VENDOR_POS);
 }
 // Peut-on acheter à ce comptoir ? null si oui, sinon le message à afficher.
 export function counterClosed(S, shop, npcs = {}) {

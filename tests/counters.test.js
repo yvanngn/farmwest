@@ -24,9 +24,9 @@ test('27/11 (lot 4, [4]) : un vendeur à son comptoir n’est nulle part ailleur
 
 test('27/11 (lot 4, [4]) : on n’achète qu’aux heures d’ouverture (9 h – 18 h, pas le dimanche), vendeur derrière', () => {
   const { g, S, toasts } = makeGame({ state: { scene: 'shop_carpenter', x: 8.5, y: 6.4, minute: 600, day: 1 } }); registerNPC(g, HARRY);   // 12/12 : boutique doublée (comptoir en (3..14, 4..5))
-  placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(act(g, 8, 4), 'talk', '17/12 : il propose d’abord sa quête'); S.qnon = { harry: 1 }; assert.equal(act(g, 8, 4), 'carpenter');
-  S.minute = 1100; placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(act(g, 8, 4), 'closed'); assert.match(toasts().at(-1), /9 h et 18 h/);
-  S.minute = 600; S.day = 7; assert.ok(isSunday(S)); assert.equal(act(g, 8, 4), 'closed'); assert.match(toasts().at(-1), /dimanche/);
+  placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(act(g, 12, 4), 'talk', '17/12 : il propose d’abord sa quête'); S.qnon = { harry: 1 }; assert.equal(act(g, 12, 4), 'carpenter');
+  S.minute = 1100; placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(act(g, 12, 4), 'closed'); assert.match(toasts().at(-1), /9 h et 18 h/);
+  S.minute = 600; S.day = 7; assert.ok(isSunday(S)); assert.equal(act(g, 12, 4), 'closed'); assert.match(toasts().at(-1), /dimanche/);
   S.day = 1; S.coopJob = { wood: 0, stone: 0 }; placeNPC(g.npcs.harry, S, 480, 1140); assert.equal(counterClosed(S, 'carpenter', g.npcs), '🔒 Harry Fordson n’est pas là.', 'sur le chantier du poulailler');
 });
 
