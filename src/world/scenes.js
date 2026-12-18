@@ -354,7 +354,7 @@ const tFi = x => Math.round(townFx(x)), tFy = y => Math.round(townFy(y));
 export const townRecale = (x, y) => ({ x: 2 * townFx(x / 2 / (67 / 83)), y: 2 * townFy(y / 2) });
 {
   for (const b of Object.values(TOWN_B)) { b.x = Math.max(3, Math.round(townFx(b.x + b.w / 2) - b.w / 2)); b.y = Math.round(townFy(b.y + b.h / 2) - b.h / 2); }
-  for (const k of 'MOVZUAN') TOWN_B[k].y = 3;   // les marchés, sous la falaise
+  { const Y = { M: 3, O: 2, V: 4, Z: 3, U: 2, A: 4, N: 3 }; for (const k of 'MOVZUAN') TOWN_B[k].y = Y[k]; }   // les marchés, sous la falaise ; 18/12 (l'utilisateur : « l'alignement fait très maquette ») : en quinconce
   const bs = Object.values(TOWN_B).sort((p, q) => p.x - q.x);
   for (let n = 0; n < 4; n++) for (const p of bs) for (const q of bs) if (p !== q && q.x >= p.x && q.y < p.y + p.h + 1 && p.y < q.y + q.h + 1 && q.x < p.x + p.w + 2) q.x = p.x + p.w + 2;
   TOWN_AVENUE[0] = tFi(TOWN_AVENUE[0]); TOWN_AVENUE[1] = TOWN_AVENUE[0] + 1;
@@ -363,7 +363,7 @@ export const townRecale = (x, y) => ({ x: 2 * townFx(x / 2 / (67 / 83)), y: 2 * 
   for (const p of [...TOWN_BENCHES, ...TOWN_LAMPS]) p[0] = tFi(p[0]);
   TOWN_W0 -= TOWN_SERRE; TOWN_W = TOWN_W0 * 2;
   for (const a of [TOWN_STREET, TOWN_SHOPS_ROW]) { const n = a[1] - a[0]; a[0] = tFy(a[0]); a[1] = a[0] + n; }
-  TOWN_STREET[0] = TOWN_B.M.y + TOWN_B.M.h + 2; TOWN_STREET[1] = TOWN_STREET[0] + 1;   // la grande rue : 2 cases sous le trottoir des marchés
+  TOWN_STREET[0] = Math.max(...[...'MOVZUAN'].map(k => TOWN_B[k].y + TOWN_B[k].h)) + 2; TOWN_STREET[1] = TOWN_STREET[0] + 1;   // la grande rue : 2 cases sous le trottoir des marchés
   TOWN_RING.cy = townFy(TOWN_RING.cy); TOWN_PLAZA[1] = tFy(TOWN_PLAZA[1]); TOWN_PLAZA[3] = tFy(TOWN_PLAZA[3]);
   TOWN_B.W.y = Math.round(TOWN_RING.cy - 5); TOWN_B.F.y = TOWN_B.W.y + TOWN_B.W.h + 2;   // la mairie et sa fontaine dans l'anneau
   for (const p of [...TOWN_BENCHES, ...TOWN_LAMPS]) p[1] = tFy(p[1]);
@@ -375,7 +375,8 @@ function buildTown() {
   const pave0 = (x0, y0, x1, y1) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m[y] && m[y][x] != null) m[y][x] = '.'; };
   const put = (ch, x0, y0, w = 1, h = 1) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (m[y] && m[y][x] != null) m[y][x] = ch; };
   pave0(0, TOWN_STREET[0], W - 1, TOWN_STREET[1]);   // grande rue (gare à l'ouest → pont du rond-point à l'est)
-  const TROT = TOWN_B.M.y + TOWN_B.M.h; pave0(tFi(2), TROT, tFi(70), TROT);   // trottoir des marchés
+  const TROT = Math.max(...[...'MOVZUAN'].map(k => TOWN_B[k].y + TOWN_B[k].h)); pave0(tFi(2), TROT, tFi(70), TROT);   // trottoir des marchés
+  for (const k of 'MOVZUAN') { const b = TOWN_B[k], x = b.x + (b.w >> 1); pave0(x, b.y + b.h, x, TROT); }   // 18/12 : chaque marché en retrait rejoint le trottoir
   for (const x of [11, 26, 54, 62].map(tFi)) pave0(x, TROT + 1, x, TOWN_STREET[0] - 1);   // ruelles des marchés jusqu'à la grande rue
   pave0(TOWN_AVENUE[0], TOWN_STREET[1], TOWN_AVENUE[1], H - 2);   // avenue : grande rue → mairie → sortie sud (plage)
   pave0(TOWN_AVENUE[0] - 1, H - 6, TOWN_AVENUE[1] + 1, H - 2);   // (élargie devant la sortie de quatre cases)
