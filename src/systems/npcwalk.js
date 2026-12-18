@@ -29,8 +29,11 @@ export function scenePath(sc, a, b) {
         prev.set(k, K(x, y)); q.push([nx, ny]);
       }
     }
-    if (prev.has(goal)) {
-      const cells = []; for (let k = goal; k !== -1; k = prev.get(k)) cells.push({ x: k % W + .5, y: Math.floor(k / W) + .6 });
+    // 18/12 (l'utilisateur : « un habitant traverse les bâtiments ») : arrivée injoignable → on va jusqu'à la case joignable la plus proche
+    let fin = goal; if (!prev.has(goal) && SCENES[sc] && SCENES[sc].outdoor) {   // (dedans, derrière un comptoir : on garde la ligne droite)
+      let best = Infinity; for (const k of prev.keys()) { const d = Math.hypot(k % W - bx, Math.floor(k / W) - by); if (d < best) { best = d; fin = k; } } }
+    if (prev.has(fin)) {
+      const cells = []; for (let k = fin; k !== -1; k = prev.get(k)) cells.push({ x: k % W + .5, y: Math.floor(k / W) + .6 });
       cells.reverse(); cells[0] = { x: a.x, y: a.y }; cells[cells.length - 1] = { x: b.x, y: b.y };
       out = cells.filter((p, i) => i === 0 || i === cells.length - 1 || !(cells[i - 1].x === p.x && cells[i + 1].x === p.x) && !(cells[i - 1].y === p.y && cells[i + 1].y === p.y));   // on garde les coins
     }
@@ -125,10 +128,12 @@ export function placeSmooth(n, t, place, placeNext, tr) {
     } }
   if (tr === undefined) finSmooth(n, t);
 }
+// 18/12 : la ligne droite seulement si rien de plein ne la coupe (sinon, le chemin case par case)
+const libre = (A, B) => { const S0 = { scene: A.scene, objs: {} }, n = Math.ceil(Math.hypot(B.x - A.x, B.y - A.y) * 3); for (let i = 1; i < n; i++) { const x = A.x + (B.x - A.x) * i / n, y = A.y + (B.y - A.y) * i / n; if (isSolid(S0, Math.floor(x), Math.floor(y))) return false; } return true; };
 const droit = (A, B, u) => A.scene === B.scene ? { scene: B.scene, x: A.x + (B.x - A.x) * u, y: A.y + (B.y - A.y) * u, dir: Math.abs(B.x - A.x) > Math.abs(B.y - A.y) ? (B.x > A.x ? 3 : 2) : (B.y > A.y ? 0 : 1) } : null;
 // court trajet dans la même zone : en ligne droite (le chemin case par case partirait du centre d'une case : petit saut)
 const glisse = (A, B, u) => { const d = A.scene === B.scene ? Math.hypot(B.x - A.x, B.y - A.y) : Infinity;
-  if (d < 6) return droit(A, B, u); const w = walkBetween(A, B, u); if (w && A.scene === B.scene && u < .1 && Math.hypot(w.x - A.x, w.y - A.y) > 1) return droit(A, B, u); return w || droit(A, B, u); };
+  if (d < 6 && libre(A, B)) return droit(A, B, u); if (d < 6) { const p = along(scenePath(A.scene, A, B), u); return { scene: A.scene, ...p }; } const w = walkBetween(A, B, u); if (w && A.scene === B.scene && u < .1 && Math.hypot(w.x - A.x, w.y - A.y) > 1) return droit(A, B, u); return w || droit(A, B, u); };
 // trajet entre zones : à 6 cases par minute de jeu (3 fois le pas), au moins GLIDE_MIN, 40 min au plus
 const longTrajet = (A, B) => { const M = morceaux(A, B); return M ? Math.min(40, Math.max(GLIDE_MIN, M.reduce((s, m) => s + m.l, 0) / 6)) : GLIDE_MIN; };
 export function finSmooth(n, t, tr = t) {

@@ -19,3 +19,10 @@ test('18/12 : Remy, quatre temps aux paliers de cœurs, plat du dodo refaisable'
   S.day += DODO.tousLes; assert.equal(remyTick(g), 'dodo', 'le dodo revient'); assert.equal(remyTalk(g, say, 9), true, 'il le recuisine'); assert.equal(S.inv.plat_dodo, 2);
   assert.equal(remyTalk(g, say, 10), true); assert.ok(S.remy.fait.lettre); assert.equal(S.inv.spaghetti_gusto, 2);
 });
+
+test('18/12 : en ville, un trajet ne traverse jamais un bâtiment (même vers une place injoignable)', async () => {
+  const { scenePath } = await import('../src/systems/npcwalk.js'), { isSolid } = await import('../src/world/map.js'), { TOWN_B, TOWN_STREET } = await import('../src/world/scenes.js');
+  const S0 = { scene: 'town', objs: {} }, a = { x: 4.5, y: TOWN_STREET[0] + 1.5 };
+  for (const b of Object.values(TOWN_B)) { const p = scenePath('town', a, { x: b.x + b.w / 2, y: b.y + b.h / 2 });
+    for (let i = 1; i < p.length - 1; i++) assert.ok(!isSolid(S0, Math.floor(p[i].x), Math.floor(p[i].y)), 'coin du trajet dans un bâtiment'); }
+});
