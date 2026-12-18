@@ -3,8 +3,7 @@
 // Le passage de niveau y est plus gros, en doré. Tout reste noté dans le journal (journal.js écoute « xpinfo »).
 export function createXpFeed(g) {
   const box = document.createElement('div'); box.id = 'xpFeed'; document.body.appendChild(box);
-  const place = () => { const r = document.getElementById('hXpRow'); if (!r || r.hidden) { box.style.top = ''; box.style.right = ''; return; }
-    const b = r.getBoundingClientRect(); box.style.top = Math.round(b.bottom + 4) + 'px'; box.style.right = Math.round(window.innerWidth - b.right) + 'px'; };
+  const place = () => {};   // 18/12 : place fixe (en bas à gauche, css)
   // 13/12 (l'utilisateur : « 3 ou 4 notifications d'un coup à droite sans savoir ce qui a été dit ») : une seule ligne à la fois,
   // dans l'ordre, chacune le temps d'être lue (3 s, 4,5 s pour un niveau) ; « (+n) » dit combien attendent derrière.
   const file = []; let occupe = false;
