@@ -39,7 +39,7 @@ import { hasUnread } from '../../src/systems/mail.js';
 import { ghostTick } from '../../src/systems/ghost.js';   // 17/12 : le fil rouge
 import { fantomeTick, fantomeAct, parlerFantome, igorGhostbuster, ABRI, MAUSOLEE } from '../../src/systems/fantome.js';
 import { aDire } from '../../src/systems/fil.js';
-import { TRAPPES, CAVE, CAVE_COFFRE } from '../../src/data/fil.js';
+import { TRAPPES, CAVE, CAVE_COFFRE, TRACES, LETTRE } from '../../src/data/fil.js';
 import { till, plant, harvest, canTill } from '../../src/systems/farming.js';
 import { agriOk } from '../../src/systems/skills.js';
 import { isRipe } from '../../src/systems/farming.js';
@@ -193,12 +193,15 @@ const STRATS = [
   { n: 'fil : pleurs', serves: ['cabane.nuit'], want: () => !!gq().ratee, run: () => { go('farm'); safe('pleurs', () => ghostTick(g)); pass(); } },
   { n: 'fil : cimetière', serves: ['fil2.voir', 'fil2.sourd', 'fil4.parle', 'fil7.rendu'], want: () => chap('fil2') || (chap('fil4') && inv('ghostbuster') > 0) || (chap('fil7') && gq().reste && !gq().veutRester), run: () => {
     const m = g.S.minute; go('cimetiere'); g.S.minute = 1230; g.S.x = 20.5; g.S.y = 10.5; safe('voir', () => fantomeTick(g)); for (let i = 0; i < 2; i++) safe('parler au fantôme', () => parlerFantome(g)); g.S.minute = m; pass(); go('farm'); } },
-  { n: 'fil : témoins et indices', serves: ['fil3.femme', 'fil3.homme', 'fil5.indices', 'fil5.compris', 'fil6.aveu'], want: () => Object.keys(g.npcs).some(id => aDire(g.S, id) && (id !== 'rouky' || g.S.money >= ABRI.prix)), run: () => {
+  { n: 'fil : témoins et indices', serves: ['fil3.femme', 'fil3.homme', 'fil5.indices', 'fil6.aveu', 'preuve.compris'], want: () => Object.keys(g.npcs).some(id => aDire(g.S, id) && (id !== 'rouky' || g.S.money >= ABRI.prix)), run: () => {
     for (const id of Object.keys(g.npcs)) if (aDire(g.S, id)) { safe('écouter ' + id, () => talk(g, id)); pass(); } } },
   { n: 'fil : Ghostbuster', serves: ['fil4.gb'], want: () => chap('fil4') && !inv('ghostbuster') && inv('iron_ore') >= 5 && inv('stone') >= 30 && inv('ruby') >= 1 && inv('emerald') >= 1, run: () => { safe('Ghostbuster', () => igorGhostbuster(g, g.npcs.igor)); pass(); } },
   { n: 'fil : abri', serves: ['fil6.abri', 'fil6.malle'], want: () => gq().abriPaye && !gq().abriCasse && (g.S.tools || {}).pick && !tired(), run: () => { go('plage'); for (let i = 0; i < 500 && !tired() && !gq().abriCasse; i++) { safe('abri', () => fantomeAct(g, ABRI.x, ABRI.y)); if (i % 5 === 0) pass(400); } go('farm'); } },
   { n: 'fil : cave', serves: ['fil7.cave', 'fil7.reste'], want: () => chap('fil7') && !gq().reste, run: () => { go('house'); safe('trappe', () => fantomeAct(g, TRAPPES.house.x, TRAPPES.house.y, enterScene)); g.S.scene = CAVE; safe('cave', () => fantomeAct(g, CAVE_COFFRE.x, CAVE_COFFRE.y)); pass(); go('farm'); } },
   { n: 'fil : mausolée', serves: ['fil7.mausolee'], want: () => gq().veutRester && !gq().mausolee && inv('wood') >= 200 && inv('stone') >= 300, run: () => { go('quartier'); safe('mausolée', () => fantomeAct(g, MAUSOLEE.x, MAUSOLEE.y)); pass(); go('farm'); } },
+  // 18/12 : chapitres 6 (traces de Dale) et 9 (lettre du père) : on marche sur l'endroit
+  { n: 'fil : traces et lettre', serves: [...TRACES.map(t => 'dale.' + t.id), 'pere.lettre'], want: () => (chap('dale') && TRACES.some(t => !(gq().traces || {})[t.id])) || (chap('pere') && !gq().pere), run: () => {
+    for (const o of [...TRACES.filter(t => chap('dale') && !(gq().traces || {})[t.id]), ...(chap('pere') && !gq().pere ? [LETTRE] : [])]) { go(o.scene); g.S.x = o.x + .5; g.S.y = o.y + .6; safe('trace', () => journalTick(g)); pass(); } go('farm'); } },
   { n: 'fil : pages du journal', serves: JOURNAL.map(p => p.ch + '.' + p.id), want: () => JOURNAL.some(p => pageADire(p)), run: () => { for (const p of JOURNAL) if (pageADire(p)) { go(p.scene); g.S.x = p.x + .5; g.S.y = p.y + .6; safe('page ' + p.id, () => journalTick(g)); pass(); } go('farm'); } },
   // 04/12 (l'utilisateur) : quêtes, puis bois et pierres tant qu'il y a de l'énergie ; ensuite (sans énergie) cueillir, cuisiner, manger
   { n: 'courrier', serves: ['champ.courrier', 'golgolas.lettre', 'forge.lettre', 'monstres.lettre'],

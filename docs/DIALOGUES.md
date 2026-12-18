@@ -742,677 +742,683 @@
 523. *(« Chapitre 2 — La dame du cimetière » : étape)* Suivre les pleurs, la nuit, jusqu’au vieux cimetière (au nord de la ferme, par le sentier) 🆕
 524. *(« Chapitre 2 — La dame du cimetière » : étape)* Essayer de parler au fantôme 🆕
 525. *(« Chapitre 2 — La dame du cimetière » : étape)* Ramasser la page au fond du cimetière 🆕
-526. *(« Chapitre 2 — La dame du cimetière » : étape)* Chercher une autre page à l’entrée de la carrière, au nord de la ferme 🆕
-527. *(principale « Chapitre 3 — Ce que le village raconte » : titre)* Chapitre 3 — Ce que le village raconte 🆕
-528. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck) 🆕
-529. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo) 🆕
-530. *(« Chapitre 3 — Ce que le village raconte » : étape)* Chercher une page au ranch du Maire 🆕
-531. *(« Chapitre 3 — Ce que le village raconte » : étape)* Chercher une page à la montagne, au bout du chemin, vers la rivière 🆕
-532. *(principale « Chapitre 4 — Le Ghostbuster » : titre)* Chapitre 4 — Le Ghostbuster 🆕
-533. *(« Chapitre 4 — Le Ghostbuster » : étape)* Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude (les filons de la carrière et de la caverne) 🆕
-534. *(« Chapitre 4 — Le Ghostbuster » : étape)* Retourner au cimetière et parler au fantôme 🆕
-535. *(« Chapitre 4 — Le Ghostbuster » : étape)* Chercher une page sur la route de l’est, après la place 🆕
-536. *(principale « Chapitre 5 — L’enquête » : titre)* Chapitre 5 — L’enquête 🆕
-537. *(« Chapitre 5 — L’enquête » : étape)* Réunir 4 indices sur Mélody et Dale (Luna, Mary, Igor, Remy, Suzie) 🆕
-538. *(« Chapitre 5 — L’enquête » : étape)* Comprendre ce qui relie les deux disparus 🆕
-539. *(« Chapitre 5 — L’enquête » : étape)* Chercher une page au centre-ville, sur la grande avenue 🆕
-540. *(« Chapitre 5 — L’enquête » : étape)* Chercher une page dans la zone résidentielle 🆕
-541. *(principale « Chapitre 6 — Le secret de Rouky » : titre)* Chapitre 6 — Le secret de Rouky 🆕
-542. *(« Chapitre 6 — Le secret de Rouky » : étape)* Faire parler Rouky, à la cabane du pêcheur 🆕
-543. *(« Chapitre 6 — Le secret de Rouky » : étape)* Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) 🆕
-544. *(« Chapitre 6 — Le secret de Rouky » : étape)* Ouvrir la malle de Dale 🆕
-545. *(« Chapitre 6 — Le secret de Rouky » : étape)* Chercher une page près de la cabane du pêcheur 🆕
-546. *(principale « Chapitre 7 — La cave » : titre)* Chapitre 7 — La cave 🆕
-547. *(« Chapitre 7 — La cave » : étape)* Ouvrir la trappe de ta maison et descendre à la cave 🆕
-548. *(« Chapitre 7 — La cave » : étape)* Lire la dernière page, dans la cave 🆕
-549. *(« Chapitre 7 — La cave » : étape)* Retrouver Mélody 🆕
-550. *(« Chapitre 7 — La cave » : étape)* La ramener au cimetière 🆕
-551. *(« Chapitre 7 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
-552. *(secondaire « Avis de recherche : Les frères Balton » : titre)* Avis de recherche : Les frères Balton 🆕
-553. *(« Avis de recherche : Les frères Balton » : étape)* Trouver et battre Les frères Balton, presque au bout de la caverne, après le repaire de Jessie 🆕
-554. *(« Avis de recherche : Les frères Balton » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $) 🆕
-555. *(secondaire « Avis de recherche : Billy the Kick » : titre)* Avis de recherche : Billy the Kick 🆕
-556. *(« Avis de recherche : Billy the Kick » : étape)* Trouver et battre Billy the Kick, non loin de l’entrée de la caverne sombre 🆕
-557. *(« Avis de recherche : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (150 $) 🆕
-558. *(secondaire « Avis de recherche : Calamity Jade » : titre)* Avis de recherche : Calamity Jade 🆕
-559. *(« Avis de recherche : Calamity Jade » : étape)* Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes 🆕
-560. *(« Avis de recherche : Calamity Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $) 🆕
-561. *(secondaire « Avis de recherche : Jessie Jade » : titre)* Avis de recherche : Jessie Jade 🆕
-562. *(« Avis de recherche : Jessie Jade » : étape)* Trouver et battre Jessie Jade, tout au fond de la caverne 🆕
-563. *(« Avis de recherche : Jessie Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (300 $) 🆕
-564. *(principale « Les lettres du Maire — n° 1 » : titre)* Les lettres du Maire — n° 1 🆕
-565. *(« Les lettres du Maire — n° 1 » : étape)* Déployer la tente à côté de la cabane 🆕
-566. *(« Les lettres du Maire — n° 1 » : étape)* Trouver la hache
-567. *(« Les lettres du Maire — n° 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
-568. *(principale « Les lettres du Maire — n° 2 » : titre)* Les lettres du Maire — n° 2 🆕
-569. *(« Les lettres du Maire — n° 2 » : étape)* Ramasser 20 bois 🆕
-570. *(« Les lettres du Maire — n° 2 » : étape)* Discuter avec 3 habitants 🆕
-571. *(« Les lettres du Maire — n° 2 » : étape)* Faire une première vente à l’étal 🆕
-572. *(principale « Les lettres du Maire — n° 3 » : titre)* Les lettres du Maire — n° 3 🆕
-573. *(« Les lettres du Maire — n° 3 » : étape)* Trouver la pioche contre la grange 🆕
-574. *(« Les lettres du Maire — n° 3 » : étape)* Ramasser 10 pierres 🆕
-575. *(principale « Les lettres du Maire — n° 4 » : titre)* Les lettres du Maire — n° 4 🆕
-576. *(« Les lettres du Maire — n° 4 » : étape)* Répondre à une demande du panneau d’affichage 🆕
-577. *(principale « Les lettres du Maire — n° 5 » : titre)* Les lettres du Maire — n° 5 🆕
-578. *(« Les lettres du Maire — n° 5 » : étape)* Faire connaissance avec 6 habitants 🆕
-579. *(principale « Les lettres du Maire — n° 6 » : titre)* Les lettres du Maire — n° 6 🆕
-580. *(« Les lettres du Maire — n° 6 » : étape)* Réunir 40 bois et 15 pierres : Igor t’apporte le marteau 🆕
-581. *(« Les lettres du Maire — n° 6 » : étape)* Retaper la cabane
-582. *(principale « Les lettres du Maire — n° 7 » : titre)* Les lettres du Maire — n° 7 🆕
-583. *(« Les lettres du Maire — n° 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
+526. *(principale « Chapitre 3 — Ce que le village raconte » : titre)* Chapitre 3 — Ce que le village raconte 🆕
+527. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’une jeune femme disparue (Jade, Hailey, Franck) 🆕
+528. *(« Chapitre 3 — Ce que le village raconte » : étape)* Écouter 2 habitants parler d’un prospecteur disparu (Ed, Harry, Jojo) 🆕
+529. *(« Chapitre 3 — Ce que le village raconte » : étape)* Chercher une autre page à l’entrée de la carrière, au nord de la ferme 🆕
+530. *(principale « Chapitre 4 — Le Ghostbuster » : titre)* Chapitre 4 — Le Ghostbuster 🆕
+531. *(« Chapitre 4 — Le Ghostbuster » : étape)* Demander un Ghostbuster à Igor : 5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude (les filons de la carrière et de la caverne) 🆕
+532. *(« Chapitre 4 — Le Ghostbuster » : étape)* Retourner au cimetière et parler au fantôme 🆕
+533. *(« Chapitre 4 — Le Ghostbuster » : étape)* Chercher une page au ranch du Maire 🆕
+534. *(principale « Chapitre 5 — L’enquête » : titre)* Chapitre 5 — L’enquête 🆕
+535. *(« Chapitre 5 — L’enquête » : étape)* Réunir 4 indices sur Mélody et Dale (Luna, Mary, Igor, Remy, Suzie) 🆕
+536. *(« Chapitre 5 — L’enquête » : étape)* Chercher une page à la montagne, au bout du chemin, vers la rivière 🆕
+537. *(principale « Chapitre 6 — Sur les traces de Dale » : titre)* Chapitre 6 — Sur les traces de Dale 🆕
+538. *(« Chapitre 6 — Sur les traces de Dale » : étape)* Chercher la vieille concession de Dale, à l’entrée de la carrière 🆕
+539. *(« Chapitre 6 — Sur les traces de Dale » : étape)* Suivre ses traces jusqu’à la montagne, vers la rivière 🆕
+540. *(« Chapitre 6 — Sur les traces de Dale » : étape)* Chercher une page sur la route de l’est, après la place 🆕
+541. *(principale « Chapitre 7 — Le secret de Rouky » : titre)* Chapitre 7 — Le secret de Rouky 🆕
+542. *(« Chapitre 7 — Le secret de Rouky » : étape)* Faire parler Rouky, à la cabane du pêcheur 🆕
+543. *(« Chapitre 7 — Le secret de Rouky » : étape)* Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups) 🆕
+544. *(« Chapitre 7 — Le secret de Rouky » : étape)* Ouvrir la malle de Dale 🆕
+545. *(« Chapitre 7 — Le secret de Rouky » : étape)* Chercher une page au centre-ville, sur la grande avenue 🆕
+546. *(principale « Chapitre 8 — La preuve » : titre)* Chapitre 8 — La preuve 🆕
+547. *(« Chapitre 8 — La preuve » : étape)* Demander à Luna, à la mairie, un papier signé de la main de Dale 🆕
+548. *(« Chapitre 8 — La preuve » : étape)* Chercher une page dans la zone résidentielle 🆕
+549. *(principale « Chapitre 9 — Le père » : titre)* Chapitre 9 — Le père 🆕
+550. *(« Chapitre 9 — Le père » : étape)* Fouiller encore la cabane : quelque chose est glissé sous le plancher 🆕
+551. *(« Chapitre 9 — Le père » : étape)* Chercher une page près de la cabane du pêcheur 🆕
+552. *(principale « Chapitre 10 — La cave » : titre)* Chapitre 10 — La cave 🆕
+553. *(« Chapitre 10 — La cave » : étape)* Ouvrir la trappe de ta maison et descendre à la cave 🆕
+554. *(« Chapitre 10 — La cave » : étape)* Lire la dernière page, dans la cave 🆕
+555. *(« Chapitre 10 — La cave » : étape)* Retrouver Mélody 🆕
+556. *(« Chapitre 10 — La cave » : étape)* La ramener au cimetière 🆕
+557. *(« Chapitre 10 — La cave » : étape)* Lui bâtir un mausolée dans la zone résidentielle (200 bois, 300 pierres, au marteau) 🆕
+558. *(secondaire « Avis de recherche : Les frères Balton » : titre)* Avis de recherche : Les frères Balton 🆕
+559. *(« Avis de recherche : Les frères Balton » : étape)* Trouver et battre Les frères Balton, presque au bout de la caverne, après le repaire de Jessie 🆕
+560. *(« Avis de recherche : Les frères Balton » : étape)* Prévenir Jojo, le shérif : il paie la prime (500 $) 🆕
+561. *(secondaire « Avis de recherche : Billy the Kick » : titre)* Avis de recherche : Billy the Kick 🆕
+562. *(« Avis de recherche : Billy the Kick » : étape)* Trouver et battre Billy the Kick, non loin de l’entrée de la caverne sombre 🆕
+563. *(« Avis de recherche : Billy the Kick » : étape)* Prévenir Jojo, le shérif : il paie la prime (150 $) 🆕
+564. *(secondaire « Avis de recherche : Calamity Jade » : titre)* Avis de recherche : Calamity Jade 🆕
+565. *(« Avis de recherche : Calamity Jade » : étape)* Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes 🆕
+566. *(« Avis de recherche : Calamity Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (250 $) 🆕
+567. *(secondaire « Avis de recherche : Jessie Jade » : titre)* Avis de recherche : Jessie Jade 🆕
+568. *(« Avis de recherche : Jessie Jade » : étape)* Trouver et battre Jessie Jade, tout au fond de la caverne 🆕
+569. *(« Avis de recherche : Jessie Jade » : étape)* Prévenir Jojo, le shérif : il paie la prime (300 $) 🆕
+570. *(principale « Les lettres du Maire — n° 1 » : titre)* Les lettres du Maire — n° 1 🆕
+571. *(« Les lettres du Maire — n° 1 » : étape)* Déployer la tente à côté de la cabane 🆕
+572. *(« Les lettres du Maire — n° 1 » : étape)* Trouver la hache
+573. *(« Les lettres du Maire — n° 1 » : étape)* Aller à la fête du Maire, ce soir au ranch 🆕
+574. *(principale « Les lettres du Maire — n° 2 » : titre)* Les lettres du Maire — n° 2 🆕
+575. *(« Les lettres du Maire — n° 2 » : étape)* Ramasser 20 bois 🆕
+576. *(« Les lettres du Maire — n° 2 » : étape)* Discuter avec 3 habitants 🆕
+577. *(« Les lettres du Maire — n° 2 » : étape)* Faire une première vente à l’étal 🆕
+578. *(principale « Les lettres du Maire — n° 3 » : titre)* Les lettres du Maire — n° 3 🆕
+579. *(« Les lettres du Maire — n° 3 » : étape)* Trouver la pioche contre la grange 🆕
+580. *(« Les lettres du Maire — n° 3 » : étape)* Ramasser 10 pierres 🆕
+581. *(principale « Les lettres du Maire — n° 4 » : titre)* Les lettres du Maire — n° 4 🆕
+582. *(« Les lettres du Maire — n° 4 » : étape)* Répondre à une demande du panneau d’affichage 🆕
+583. *(principale « Les lettres du Maire — n° 5 » : titre)* Les lettres du Maire — n° 5 🆕
+584. *(« Les lettres du Maire — n° 5 » : étape)* Faire connaissance avec 6 habitants 🆕
+585. *(principale « Les lettres du Maire — n° 6 » : titre)* Les lettres du Maire — n° 6 🆕
+586. *(« Les lettres du Maire — n° 6 » : étape)* Réunir 40 bois et 15 pierres : Igor t’apporte le marteau 🆕
+587. *(« Les lettres du Maire — n° 6 » : étape)* Retaper la cabane
+588. *(principale « Les lettres du Maire — n° 7 » : titre)* Les lettres du Maire — n° 7 🆕
+589. *(« Les lettres du Maire — n° 7 » : étape)* Rafistoler la grange (la pelle est dedans) 🆕
 
 ## Courrier (graines de blé et tuto du champ)
 
-584. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
-585. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
-586. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
-587. *(courrier)* 📖 Tuto — ton premier champ :
-588. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
-589. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
-590. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
-591. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
+590. *(courrier)* « Bonjour, et bienvenue sur ta ferme ! Il paraît que tu t'y plais : il est temps d'apprendre à cultiver. 🆕
+591. *(courrier)* Je t'envoie de quoi commencer : des graines de blé. Le blé pousse en un jour, c'est parfait pour débuter.
+592. *(courrier)* Bêche quelques carrés de terre, sème, et reviens le lendemain avec ta faucille. Bonne récolte ! — L'étal du marché »
+593. *(courrier)* 📖 Tuto — ton premier champ :
+594. *(courrier)* 1. Avec la pelle 🪏, active le mode labour 🟫 puis glisse le doigt sur l'herbe de ta ferme : chaque carré bêché coûte 1 ⚡. 🆕
+595. *(courrier)* 2. Ouvre le sac 🎒 et choisis les graines de blé 🌱, puis glisse le doigt sur tes carrés : tout se plante d'un coup.
+596. *(courrier)* 3. Le blé pousse en 1 jour. Le lendemain, prends la faucille et touche un épi mûr : tout le champ est récolté, sans bouger.
+597. *(courrier)* 4. Tu peux vendre la paille 🟫 à l'étal.
 
 ## Courrier du niveau 2 (tisane)
 
-592. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
-593. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
+598. *(courrier)* « Bonjour ! Le magasin général a reçu un nouveau patron : la tisane fleurie. 🆕
+599. *(courrier)* Deux baies, deux pâquerettes, et une tasse qui réchauffe le cœur et le corps. Passe nous voir ! — Le magasin général » 🆕
 
 ## Courrier du niveau 4 (Rouky)
 
-594. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
-595. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
+600. *(courrier)* « Bien le bonjour. C'est Rouky, le vieux pêcheur de la cabane, au sud du centre-ville. 🆕
+601. *(courrier)* On m'a dit que tu te débrouillais bien. Passe me voir : j'ai une vieille canne à pêche qui s'ennuie… et un chien qui a une idée en tête. — Rouky » 🆕
 
 ## Courrier du niveau 5 (le shérif)
 
-596. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
-597. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
-598. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
+602. *(courrier)* « Bonjour. Ici Jojo, shérif de Farmwest. 🆕
+603. *(courrier)* Franck, le coursier de nuit, dit avoir vu des monstres rôder le soir, du côté de la vieille grille de la caverne. 🆕
+604. *(courrier)* Passe me voir à mon bureau, au sud-ouest du centre-ville. J'ai besoin de quelqu'un de courageux. — Jojo » 🆕
 
 ## Courrier du niveau 7 (Igor)
 
-599. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
-600. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
+605. *(courrier)* « Salut ! C'est Igor, le forgeron. 🆕
+606. *(courrier)* Tu commences à avoir de la poigne : passe à ma forge, au centre-ville. Je vais t'apprendre à fabriquer ton propre équipement. — Igor » 🆕
 
 ## Coups de main
 
-601. *(chef1 (panneau))* Mes papiers se sont envolés. Qui m’aide à les rattraper ? 🆕
-602. *(chef1 (demande))* Mes papiers ! Le vent les emporte. Tu m’aides ? 🆕
-603. *(chef1 (consigne))* Touche les papiers qui volent. 🆕
-604. *(chef1 (merci))* Tous les papiers sont là. Merci, tu me sauves la journée ! 🆕
-605. *(chef2 (panneau))* L’affiche de la mairie penche. Il me faut un coup d’œil. 🆕
-606. *(chef2 (demande))* Cette affiche penche toujours d’un côté. Tu la tiens bien droite pendant que je la cloue ? 🆕
-607. *(chef2 (consigne))* Garde l’affiche bien droite. 🆕
-608. *(chef2 (merci))* Parfait, elle est droite. Merci ! 🆕
-609. *(chef3 (panneau))* Mon chapeau s’est envolé. Aidez-moi à le rattraper ! 🆕
-610. *(chef3 (demande))* Mon chapeau ! Il roule plus vite que moi. Tu peux l’attraper ? 🆕
-611. *(chef3 (consigne))* Touche le chapeau à chaque fois qu’il passe. 🆕
-612. *(chef3 (merci))* Mon chapeau ! Sans lui, personne ne me reconnaît. Merci ! 🆕
-613. *(chef4 (panneau))* Une petite inauguration aujourd’hui : il me faut quelqu’un pour le ruban. 🆕
-614. *(chef4 (demande))* Tiens le ruban avec moi. On coupe pile au bon moment, d’accord ? 🆕
-615. *(chef4 (consigne))* Coupe quand le curseur est dans le vert. 🆕
-616. *(chef4 (merci))* Et voilà, c’est inauguré ! Merci pour le ruban. 🆕
-617. *(chef5 (panneau))* Je répète mon discours et j’oublie toujours des mots. 🆕
-618. *(chef5 (demande))* Je répète mon discours, mais il me manque toujours un mot. Tu me souffles ? 🆕
-619. *(chef5 (consigne))* Choisis le mot qui manque. 🆕
-620. *(chef5 (merci))* Avec toi, je le connais par cœur. Merci ! 🆕
-621. *(cuistot1 (panneau))* Ma marmite déborde tout le temps. Un coup de main en cuisine ? 🆕
-622. *(cuistot1 (demande))* La marmite va déborder ! Baisse le feu au bon moment, vite ! 🆕
-623. *(cuistot1 (consigne))* Baisse le feu quand le curseur est dans le vert. 🆕
-624. *(cuistot1 (merci))* Rien n’a débordé. La soupe est sauvée, merci ! 🆕
-625. *(cuistot2 (panneau))* J’ai un plat à porter et deux mains seulement. 🆕
-626. *(cuistot2 (demande))* Tu portes ce plat jusqu’à la table ? Ne bouscule personne ! 🆕
-627. *(cuistot2 (consigne))* Emmène le plat à la table sans toucher les clients. 🆕
-628. *(cuistot2 (merci))* Arrivé entier et encore chaud. Merci ! 🆕
-629. *(cuistot3 (panneau))* Il me manque une tomate pour ma sauce. Elle est au marché, quelque part. 🆕
-630. *(cuistot3 (demande))* J’ai laissé une belle tomate dans une caisse du marché. Laquelle ? Je ne sais plus ! 🆕
-631. *(cuistot3 (consigne))* Fouille les caisses pour trouver la tomate. 🆕
-632. *(cuistot3 (merci))* La voilà ! Ma sauce va être parfaite. Merci ! 🆕
-633. *(cuistot4 (panneau))* Il manque quelque chose dans mes plats. Qui veut goûter ? 🆕
-634. *(cuistot4 (demande))* Goûte ça, et dis-moi ce qui manque. Sois franc{|he} ! 🆕
-635. *(cuistot4 (consigne))* Choisis ce qui manque. 🆕
-636. *(cuistot4 (merci))* Mais oui, c’était ça ! Tu as un bon palais, merci. 🆕
-637. *(cuistot5 (panneau))* Une poule est entrée dans ma cuisine. Au secours ! 🆕
-638. *(cuistot5 (demande))* Une poule dans ma cuisine ! Aide-moi à la faire sortir, avant qu’elle goûte tout. 🆕
-639. *(cuistot5 (consigne))* Touche la poule chaque fois qu’elle passe. 🆕
-640. *(cuistot5 (merci))* Dehors, la poule ! Merci, ma cuisine est à moi. 🆕
-641. *(ed1 (panneau))* Qui sait faire glisser une chope jusqu’au bout du comptoir ? 🆕
-642. *(ed1 (demande))* Fais glisser cette chope jusqu’au client. Ni trop fort, ni trop doucement ! 🆕
-643. *(ed1 (consigne))* Lance la chope quand le curseur est dans le vert. 🆕
-644. *(ed1 (merci))* Pile devant lui, sans une goutte par terre. Bravo et merci ! 🆕
-645. *(ed2 (panneau))* Les chaises du saloon sont dans tous les sens. 🆕
-646. *(ed2 (demande))* Quelle pagaille, ces chaises ! Tu les ranges, de la plus petite à la plus grande ? 🆕
-647. *(ed2 (consigne))* Touche les chaises de la plus petite à la plus grande. 🆕
-648. *(ed2 (merci))* On dirait presque un salon chic. Merci ! 🆕
-649. *(ed3 (panneau))* Un tonneau à rouler jusqu’au saloon. 🆕
-650. *(ed3 (demande))* Ce tonneau doit arriver au saloon. Tu le fais rouler ? Attention aux cailloux ! 🆕
-651. *(ed3 (consigne))* Emmène le tonneau au saloon en évitant les cailloux. 🆕
-652. *(ed3 (merci))* Le tonneau est arrivé, et mes pieds sont entiers. Merci ! 🆕
-653. *(ed4 (panneau))* Le piano du saloon sonne faux. Il me faut une oreille. 🆕
-654. *(ed4 (demande))* Le piano sonne faux. Joue la note bien en rythme pendant que je tourne la clé. 🆕
-655. *(ed4 (consigne))* Joue quand le cercle touche l’anneau. 🆕
-656. *(ed4 (merci))* Écoute ça, il chante juste ! Merci. 🆕
-657. *(ed5 (panneau))* Un chapeau oublié au saloon. À qui est-il ? 🆕
-658. *(ed5 (demande))* Quelqu’un a oublié ce chapeau. Tu m’aides à trouver à qui il est ? 🆕
-659. *(ed5 (consigne))* Regarde bien le chapeau, puis réponds. 🆕
-660. *(ed5 (merci))* C’était bien le sien ! Il te remercie, et moi aussi. 🆕
-661. *(suzie1 (panneau))* Mon pain doit sortir du four pile au bon moment. 🆕
-662. *(suzie1 (demande))* Le pain est au four. Tu le sors quand il est bien doré ? Ni avant, ni après ! 🆕
-663. *(suzie1 (consigne))* Sors le pain quand le curseur est dans le vert. 🆕
-664. *(suzie1 (merci))* Doré comme il faut ! Merci, ça sent bon dans toute la rue. 🆕
-665. *(suzie2 (panneau))* Un gros sac de farine à porter à la boulangerie. 🆕
-666. *(suzie2 (demande))* Ce sac de farine est trop lourd pour moi. Tu le portes jusqu’au pétrin ? 🆕
-667. *(suzie2 (consigne))* Porte le sac jusqu’à la table en évitant les caisses. 🆕
-668. *(suzie2 (merci))* Merci ! Tu as un peu de farine sur le nez. 🆕
-669. *(suzie3 (panneau))* Une brioche à livrer tant qu’elle est chaude. 🆕
-670. *(suzie3 (demande))* Cette brioche sort du four. Tu cours la livrer tant qu’elle est chaude ? Gare aux chiens gourmands ! 🆕
-671. *(suzie3 (consigne))* Livre la brioche sans croiser les chiens. 🆕
-672. *(suzie3 (merci))* Livrée encore chaude ! Merci, tu es rapide. 🆕
-673. *(suzie4 (panneau))* Des pigeons tournent autour de mon étal. 🆕
-674. *(suzie4 (demande))* Ces pigeons vont manger tout mon pain ! Tu les éloignes ? 🆕
-675. *(suzie4 (consigne))* Touche les pigeons pour les faire partir. 🆕
-676. *(suzie4 (merci))* Ouste, les gourmands ! Merci, le pain est sauvé. 🆕
-677. *(suzie5 (panneau))* Un gâteau à décorer, et je manque de mains. 🆕
-678. *(suzie5 (demande))* On décore ce gâteau dans l’ordre : le chocolat, la crème, la fraise, puis la bougie. Tu te souviendras ? 🆕
-679. *(suzie5 (consigne))* Pose les décorations dans l’ordre montré. 🆕
-680. *(suzie5 (merci))* Il est magnifique ! Merci, j’ose à peine le couper. 🆕
-681. *(harry1 (panneau))* J’ai perdu des clous dans la sciure, devant l’atelier. 🆕
-682. *(harry1 (demande))* Des clous sont tombés dans la sciure, avec mon crayon sûrement. Tu fouilles avec moi ? 🆕
-683. *(harry1 (consigne))* Fouille les tas de sciure : il y a trois clous. 🆕
-684. *(harry1 (merci))* Tu as de bons yeux ! Merci, plus personne ne marchera dessus. 🆕
-685. *(harry2 (panneau))* Il me faut quelqu’un pour tenir une planche. 🆕
-686. *(harry2 (demande))* Tiens cette planche bien à plat, je la fixe. Ne tremble pas ! 🆕
-687. *(harry2 (consigne))* Garde la planche bien droite. 🆕
-688. *(harry2 (merci))* Droite comme un i. Merci, c’est du bon travail. 🆕
-689. *(harry3 (panneau))* Des tuiles glissent d’un toit. Attention aux têtes ! 🆕
-690. *(harry3 (demande))* Le toit perd ses tuiles ! Attrape-les avant qu’elles cassent. 🆕
-691. *(harry3 (consigne))* Touche les tuiles pendant qu’elles tombent. 🆕
-692. *(harry3 (merci))* Pas une de cassée. Merci, le toit sera vite réparé. 🆕
-693. *(harry4 (panneau))* Un clou à planter, bien droit. 🆕
-694. *(harry4 (demande))* Montre-moi comment tu plantes un clou. Des coups réguliers, et bien droits ! 🆕
-695. *(harry4 (consigne))* Tape quand le cercle touche l’anneau. 🆕
-696. *(harry4 (merci))* Bien droit ! Tu ferais un bon charpentier{|, ou une bonne charpentière}. Merci ! 🆕
-697. *(harry5 (panneau))* J’ai oublié mon mètre quelque part. Sans lui, je ne mesure rien. 🆕
-698. *(harry5 (demande))* Je ne retrouve plus mon mètre. Il doit être dans une de ces caisses. Tu regardes ? 🆕
-699. *(harry5 (consigne))* Fouille les caisses pour trouver le mètre. 🆕
-700. *(harry5 (merci))* Mon mètre ! Je vais pouvoir mesurer droit. Merci. 🆕
-701. *(igor1 (panneau))* Il me faut des bras pour le soufflet. 🆕
-702. *(igor1 (demande))* Le feu baisse. Actionne le soufflet, bien régulier ! 🆕
-703. *(igor1 (consigne))* Souffle quand le cercle touche l’anneau. 🆕
-704. *(igor1 (merci))* Voilà un feu comme je les aime ! Merci. 🆕
-705. *(igor2 (panneau))* Une pièce à tremper, au bon moment. 🆕
-706. *(igor2 (demande))* Cette pièce est brûlante. Trempe-la quand elle est bien rouge, pas après ! 🆕
-707. *(igor2 (consigne))* Trempe la pièce quand le curseur est dans le vert. 🆕
-708. *(igor2 (merci))* Pschhh ! Parfait. Elle sera solide, merci. 🆕
-709. *(igor3 (panneau))* Un cheval a perdu son fer dans l’herbe. 🆕
-710. *(igor3 (demande))* Un cheval a perdu un fer dans les buissons. Tu m’aides à le retrouver ? 🆕
-711. *(igor3 (consigne))* Fouille les buissons pour trouver le fer à cheval. 🆕
-712. *(igor3 (merci))* Le voilà ! On dit que ça porte bonheur. Merci. 🆕
-713. *(igor4 (panneau))* Un cheval à ferrer, et il ne tient pas en place. 🆕
-714. *(igor4 (demande))* Tiens le cheval pendant que je le ferre. Doucement, il sent quand on a peur. 🆕
-715. *(igor4 (consigne))* Garde le cheval bien calme, au milieu. 🆕
-716. *(igor4 (merci))* Il n’a pas bougé d’un poil. Merci, tu sais y faire. 🆕
-717. *(igor5 (panneau))* Mes clous sont tous mélangés. 🆕
-718. *(igor5 (demande))* Mes clous sont tout mélangés. Range-les, du plus petit au plus grand ! 🆕
-719. *(igor5 (consigne))* Touche les clous du plus petit au plus grand. 🆕
-720. *(igor5 (merci))* Enfin rangés ! Merci, ça va m’éviter de grogner. 🆕
-721. *(hailey1 (panneau))* Des bandages à faire à la clinique. 🆕
-722. *(hailey1 (demande))* Tu m’aides à enrouler ce bandage ? Un tour, puis un autre, sans serrer trop fort. 🆕
-723. *(hailey1 (consigne))* Enroule quand le cercle touche l’anneau. 🆕
-724. *(hailey1 (merci))* Un bandage impeccable. Merci pour lui ! 🆕
-725. *(hailey2 (panneau))* Ma trousse doit vite arriver chez un patient. 🆕
-726. *(hailey2 (demande))* Un patient attend ma trousse. Tu la lui portes ? Vite, mais sans tomber ! 🆕
-727. *(hailey2 (consigne))* Porte la trousse au patient en évitant les cailloux. 🆕
-728. *(hailey2 (merci))* Il va déjà mieux. Merci d’avoir fait si vite ! 🆕
-729. *(hailey3 (panneau))* Je cherche une plante qui soigne. 🆕
-730. *(hailey3 (demande))* Il pousse par ici une plante qui calme la douleur. Tu la cherches avec moi ? 🆕
-731. *(hailey3 (consigne))* Fouille les buissons pour trouver la plante. 🆕
-732. *(hailey3 (merci))* C’est bien celle-là ! Merci, elle va soulager du monde. 🆕
-733. *(hailey4 (panneau))* Un patient a peur des piqûres. Il court vite. 🆕
-734. *(hailey4 (demande))* Mon patient se sauve dès qu’il voit la seringue ! Tu le rattrapes ? 🆕
-735. *(hailey4 (consigne))* Touche le patient chaque fois qu’il passe. 🆕
-736. *(hailey4 (merci))* Tu vois, ça ne faisait même pas mal. Merci à toi ! 🆕
-737. *(hailey5 (panneau))* Des remèdes à livrer, sans se tromper. 🆕
-738. *(hailey5 (demande))* Deux patients, des remèdes différents : un rhume et une bosse. Tu donnes à chacun le bon ? 🆕
-739. *(hailey5 (consigne))* Donne chaque remède au bon malade : le rhume ou la bosse. 🆕
-740. *(hailey5 (merci))* Chacun a le bon remède. Merci, c’était important. 🆕
-741. *(luna1 (panneau))* Des oiseaux mangent mon potager. 🆕
-742. *(luna1 (demande))* Les oiseaux picorent tout mon potager ! Tu les fais partir, sans leur faire peur trop fort ? 🆕
-743. *(luna1 (consigne))* Touche les oiseaux pour les faire partir. 🆕
-744. *(luna1 (merci))* Ils reviendront, mais mes carottes sont sauvées. Merci ! 🆕
-745. *(luna2 (panneau))* Un épouvantail à remonter. 🆕
-746. *(luna2 (demande))* Le vent a démonté mon épouvantail. Le bois, la paille, la chemise, puis le chapeau. Tu m’aides ? 🆕
-747. *(luna2 (consigne))* Remonte l’épouvantail dans l’ordre montré. 🆕
-748. *(luna2 (merci))* Il a fière allure ! Merci, les oiseaux vont réfléchir. 🆕
-749. *(luna3 (panneau))* Une de mes poules s’est échappée. 🆕
-750. *(luna3 (demande))* Une poule s’est sauvée ! Elle court partout. Tu l’attrapes ? 🆕
-751. *(luna3 (consigne))* Touche la poule chaque fois qu’elle passe. 🆕
-752. *(luna3 (merci))* Retour au poulailler, petite coquine. Merci ! 🆕
-753. *(luna4 (panneau))* Ma barrière est ouverte et la chèvre le sait. 🆕
-754. *(luna4 (demande))* La chèvre a vu que la barrière était ouverte. Ferme-la avant elle ! 🆕
-755. *(luna4 (consigne))* Ferme la barrière quand le curseur est dans le vert. 🆕
-756. *(luna4 (merci))* Juste à temps ! Merci, elle boude déjà. 🆕
-757. *(luna5 (panneau))* Mes graines sont toutes mélangées. 🆕
-758. *(luna5 (demande))* J’ai renversé mes graines. Les jaunes sont du maïs, les orange des carottes. Tu les tries ? 🆕
-759. *(luna5 (consigne))* Jaune : maïs. Orange : carotte. 🆕
-760. *(luna5 (merci))* Chaque graine dans son sachet. Merci, tu as des doigts de fée. 🆕
-761. *(franck1 (panneau))* Une enveloppe est tombée de ma sacoche. 🆕
-762. *(franck1 (demande))* Mes enveloppes ! Ma sacoche était mal fermée. Tu m’aides à les rattraper ? 🆕
-763. *(franck1 (consigne))* Touche les enveloppes qui s’envolent. 🆕
-764. *(franck1 (merci))* Le compte est bon. Merci, personne n’en saura rien. 🆕
-765. *(franck2 (panneau))* Ma tournée passe par un chemin très sombre. 🆕
-766. *(franck2 (demande))* On n’y voit rien sur ce chemin. Tu passes devant avec la lanterne ? 🆕
-767. *(franck2 (consigne))* Éclaire le chemin jusqu’à la boîte aux lettres, sans buter sur les rochers. 🆕
-768. *(franck2 (merci))* Sans toi, je serais dans le fossé. Merci ! 🆕
-769. *(franck3 (panneau))* Une adresse effacée par la pluie. Qui sait lire ça ? 🆕
-770. *(franck3 (demande))* La pluie a effacé ces adresses. Tu arrives à deviner pour qui c’est ? 🆕
-771. *(franck3 (consigne))* Devine à qui va la lettre. 🆕
-772. *(franck3 (merci))* Mais oui, c’est évident ! Merci, j’allais tout faire de travers. 🆕
-773. *(franck4 (panneau))* Un chien bloque le passage et il me fixe. 🆕
-774. *(franck4 (demande))* Ce chien ne me laisse pas passer. Reste calme à côté de lui, il finira par s’asseoir. 🆕
-775. *(franck4 (consigne))* Ne touche à rien tant que le chien n’est pas calmé. 🆕
-776. *(franck4 (merci))* Il remue la queue ! Merci, ma tournée peut continuer. 🆕
-777. *(franck5 (panneau))* Un colis bien trop lourd pour moi. 🆕
-778. *(franck5 (demande))* Je ne sais pas ce qu’il y a dans ce colis, mais ça pèse ! Tu m’aides à le porter ? 🆕
-779. *(franck5 (consigne))* Porte le colis jusqu’au bout en évitant les cailloux. 🆕
-780. *(franck5 (merci))* Ouf, mon dos te remercie. Et moi aussi ! 🆕
-781. *(myst1 (panneau))* Un petit animal est blessé. Il faut des gestes doux. 🆕
-782. *(myst1 (demande))* Ce lapin s’est blessé à la patte. Aide-moi, avec des gestes bien doux. 🆕
-783. *(myst1 (consigne))* Soigne quand le cercle touche l’anneau. 🆕
-784. *(myst1 (merci))* Il pourra de nouveau sauter. Merci pour lui. 🆕
-785. *(myst2 (panneau))* Un chat a très peur. Il ne faut pas le brusquer. 🆕
-786. *(myst2 (demande))* Ce chat a peur de tout. Ne bouge pas : il viendra vers toi s’il le décide. 🆕
-787. *(myst2 (consigne))* Ne touche à rien : laisse le chat approcher. 🆕
-788. *(myst2 (merci))* Il t’a choisi(e). Ça ne s’oublie pas. Merci. 🆕
-789. *(myst3 (panneau))* Une épine dans une patte, à retirer d’un geste sûr. 🆕
-790. *(myst3 (demande))* Il a une épine dans la patte. Je le tiens ; toi, tu la retires d’un coup net. 🆕
-791. *(myst3 (consigne))* Retire l’épine quand le curseur est dans le vert. 🆕
-792. *(myst3 (merci))* C’est fini, mon grand. Merci, tu as la main sûre. 🆕
-793. *(myst4 (panneau))* Un oisillon est tombé du nid. 🆕
-794. *(myst4 (demande))* Cet oisillon est tombé du nid. Tu le remontes, tout doucement ? 🆕
-795. *(myst4 (consigne))* Ramène l’oisillon à son nid en évitant les cactus. 🆕
-796. *(myst4 (merci))* Il est bien au chaud. Sa mère revient déjà. Merci. 🆕
-797. *(myst5 (panneau))* Un agneau à nourrir au biberon. 🆕
-798. *(myst5 (demande))* Cet agneau a faim. Tiens le biberon, ni trop haut ni trop bas. 🆕
-799. *(myst5 (consigne))* Garde le biberon bien au milieu. 🆕
-800. *(myst5 (merci))* Il a tout bu, et il dort déjà. Merci. 🆕
-801. *(jojo1 (panneau))* Un objet volé, et des traces toutes fraîches. 🆕
-802. *(jojo1 (demande))* Le voleur a laissé des traces. Suis-les dans l’ordre, elles mènent à ce qu’il a caché. 🆕
-803. *(jojo1 (consigne))* Suis les traces dans l’ordre, de 1 à 5. 🆕
-804. *(jojo1 (merci))* L’objet était au bout des traces. Beau travail, merci ! 🆕
-805. *(jojo2 (panneau))* Un avis de recherche à poser bien en vue. 🆕
-806. *(jojo2 (demande))* Tiens cet avis bien droit, que je le cloue. Il faut que tout le monde le voie. 🆕
-807. *(jojo2 (consigne))* Garde l’avis bien droit. 🆕
-808. *(jojo2 (merci))* On le voit de loin. Merci pour le coup de main ! 🆕
-809. *(jojo3 (panneau))* Je cherche les clés de la prison. N’en parlez à personne. 🆕
-810. *(jojo3 (demande))* Ne le répète pas : j’ai perdu les clés de la prison. Tu m’aides, discrètement ? 🆕
-811. *(jojo3 (consigne))* Fouille les caisses pour trouver les clés. 🆕
-812. *(jojo3 (merci))* Mes clés ! Pas un mot là-dessus, hein ? Merci. 🆕
-813. *(jojo4 (panneau))* Un client du saloon ne retrouve plus sa maison. 🆕
-814. *(jojo4 (demande))* Ce brave homme a trop chanté au saloon. Tu le raccompagnes chez lui ? 🆕
-815. *(jojo4 (consigne))* Ramène-le chez lui en évitant les cactus. 🆕
-816. *(jojo4 (merci))* Il est au lit, bottes aux pieds. Merci ! 🆕
-817. *(jojo5 (panneau))* Une dispute sur la place. Il faut des mots gentils. 🆕
-818. *(jojo5 (demande))* Ces deux-là se disputent depuis une heure. Trouve les mots qui calment. 🆕
-819. *(jojo5 (consigne))* Choisis la phrase qui calme. 🆕
-820. *(jojo5 (merci))* Ils se serrent la main ! Merci, tu ferais un{|e} bon{|ne} shérif. 🆕
-821. *(sara1 (panneau))* Un lapin s’est sauvé de l’animalerie. 🆕
-822. *(sara1 (demande))* Un lapin s’est sauvé ! Il est rapide. Tu m’aides ? 🆕
-823. *(sara1 (consigne))* Touche le lapin chaque fois qu’il passe. 🆕
-824. *(sara1 (merci))* Te voilà, toi ! Merci, il est tout essoufflé. 🆕
-825. *(sara2 (panneau))* Un de mes chats joue à cache-cache. Il gagne toujours. 🆕
-826. *(sara2 (demande))* Il me manque un chat. Il adore les caisses. Tu cherches avec moi ? 🆕
-827. *(sara2 (consigne))* Fouille les caisses pour trouver le chat. 🆕
-828. *(sara2 (merci))* Il dormait, évidemment. Merci ! 🆕
-829. *(sara3 (panneau))* Un poney plein de boue à brosser. 🆕
-830. *(sara3 (demande))* Ce poney s’est roulé dans la boue. Tu le brosses avec moi ? Il adore ça. 🆕
-831. *(sara3 (consigne))* Frotte les taches de boue pour les enlever. 🆕
-832. *(sara3 (merci))* Il brille ! Merci, il est très fier de lui. 🆕
-833. *(sara4 (panneau))* L’heure des gamelles, et il y a un ordre à respecter. 🆕
-834. *(sara4 (demande))* Ils mangent toujours dans le même ordre : la poule, le lapin, le chat, le chien. Sinon, c’est la bagarre ! 🆕
-835. *(sara4 (consigne))* Remplis les gamelles dans l’ordre montré. 🆕
-836. *(sara4 (merci))* Tout le monde mange en paix. Merci ! 🆕
-837. *(sara5 (panneau))* Un chiot s’est trompé de maison. 🆕
-838. *(sara5 (demande))* Ce chiot n’est pas à moi, il s’est perdu. Tu le ramènes chez lui ? Il te suivra. 🆕
-839. *(sara5 (consigne))* Ramène le chiot chez lui en évitant les cailloux. 🆕
-840. *(sara5 (merci))* Il est rentré ! Merci, sa famille le cherchait partout. 🆕
-841. *(gerald1 (panneau))* Une caisse de légumes, pour… pour un ami. 🆕
-842. *(gerald1 (demande))* Cette caisse de légumes ? C’est pour un ami. Tu ranges les orange d’un côté, les verts de l’autre ? 🆕
-843. *(gerald1 (consigne))* Les orange à gauche, les verts à droite. 🆕
-844. *(gerald1 (merci))* Merci. Et pas un mot sur les légumes, d’accord ? 🆕
-845. *(gerald2 (panneau))* Des mouches devant ma vitrine. Ça fait mauvais genre. 🆕
-846. *(gerald2 (demande))* Ces mouches me rendent fou. Tu les chasses de la vitrine ? 🆕
-847. *(gerald2 (consigne))* Touche les mouches pour les chasser. 🆕
-848. *(gerald2 (merci))* Plus une seule ! Merci, la vitrine est propre. 🆕
-849. *(gerald3 (panneau))* Un chien a filé avec une saucisse. 🆕
-850. *(gerald3 (demande))* Ce chien m’a volé une saucisse ! Rattrape-le ! 🆕
-851. *(gerald3 (consigne))* Touche le chien chaque fois qu’il passe. 🆕
-852. *(gerald3 (merci))* Bon, il peut la garder. Elle est un peu mâchée. Merci quand même ! 🆕
-853. *(gerald4 (panneau))* Il me faut quelqu’un de discret. Très discret. 🆕
-854. *(gerald4 (demande))* Un client arrive ! Cache mes carottes sous le comptoir, vite, il ne doit rien voir ! 🆕
-855. *(gerald4 (consigne))* Cache une carotte quand le curseur est dans le vert. 🆕
-856. *(gerald4 (merci))* Ouf ! Il n’a rien vu. Un boucher qui croque des carottes, tu imagines ? Merci. 🆕
-857. *(gerald5 (panneau))* Une commande à peser au gramme près. 🆕
-858. *(gerald5 (demande))* Ma balance est capricieuse. Garde-la bien à l’équilibre pendant que je pèse. 🆕
-859. *(gerald5 (consigne))* Garde la balance à l’équilibre. 🆕
-860. *(gerald5 (merci))* Le poids est juste. Merci, le client sera content. 🆕
-861. *(mikou1 (panneau))* Mes poissons sont un peu trop frais : ils sautent. 🆕
-862. *(mikou1 (demande))* Il est tellement frais qu’il saute encore ! Attrape-le ! 🆕
-863. *(mikou1 (consigne))* Touche les poissons quand ils sautent. 🆕
-864. *(mikou1 (merci))* De retour dans le bac ! Merci, tu as les mains rapides. 🆕
-865. *(mikou2 (panneau))* Ma glace fond, et mes poissons s’inquiètent. 🆕
-866. *(mikou2 (demande))* La glace fond ! Porte-la vite jusqu’à l’étal ! 🆕
-867. *(mikou2 (consigne))* Porte la glace à la vitrine en évitant les caisses. 🆕
-868. *(mikou2 (merci))* Encore bien froide ! Merci, les poissons aussi te remercient. 🆕
-869. *(mikou3 (panneau))* Une mouette surveille mes sardines. 🆕
-870. *(mikou3 (demande))* Encore ces mouettes ! Elles attendent que je tourne le dos. Tu les éloignes ? 🆕
-871. *(mikou3 (consigne))* Touche les mouettes pour les éloigner. 🆕
-872. *(mikou3 (merci))* Elles iront pêcher elles-mêmes. Merci ! 🆕
-873. *(mikou4 (panneau))* Une caisse à décharger au port. 🆕
-874. *(mikou4 (demande))* Une caisse à bouger sur le port. Tu la portes jusqu’à la barque ? Attention aux crabes ! 🆕
-875. *(mikou4 (consigne))* Porte la caisse jusqu’à la barque en évitant les crabes. 🆕
-876. *(mikou4 (merci))* Arrivée au sec. Merci ! 🆕
-877. *(mikou5 (panneau))* Mes poissons à ranger par taille. 🆕
-878. *(mikou5 (demande))* Un bel étal, c’est un étal bien rangé. Du plus petit au plus grand, s’il te plaît ! 🆕
-879. *(mikou5 (consigne))* Touche les poissons du plus petit au plus grand. 🆕
-880. *(mikou5 (merci))* Superbe ! On dirait un orchestre. Merci. 🆕
-881. *(michou1 (panneau))* Ma pile de boîtes bouge toute seule. 🆕
-882. *(michou1 (demande))* Oh là là, la pile s’écroule ! Attrape les boîtes ! 🆕
-883. *(michou1 (consigne))* Touche les boîtes pendant qu’elles tombent. 🆕
-884. *(michou1 (merci))* Aucune bosse ! Merci, je ferai une pile moins haute. 🆕
-885. *(michou2 (panneau))* Je cherche quelqu’un pour battre la mesure. 🆕
-886. *(michou2 (demande))* Je joue un nouvel air de ukulélé. Tu tapes dans tes mains, bien en rythme ? 🆕
-887. *(michou2 (consigne))* Tape quand le cercle touche l’anneau. 🆕
-888. *(michou2 (merci))* Quel duo ! Merci, j’avais besoin de ça. 🆕
-889. *(michou3 (panneau))* Une corde de mon ukulélé a disparu. 🆕
-890. *(michou3 (demande))* Une corde de mon ukulélé a sauté, et elle a roulé je ne sais où. Tu la vois ? 🆕
-891. *(michou3 (consigne))* Fouille les caisses pour trouver la corde. 🆕
-892. *(michou3 (merci))* La voilà ! Merci, la musique peut reprendre. 🆕
-893. *(michou4 (panneau))* Je recompte ma caisse et je trouve toujours autre chose. 🆕
-894. *(michou4 (demande))* J’ai compté trois fois, et j’ai trois résultats. Tu comptes les pièces pour moi ? 🆕
-895. *(michou4 (consigne))* Compte les pièces, puis choisis le bon nombre. 🆕
-896. *(michou4 (merci))* C’est bien ça ! Merci, je vais pouvoir dormir. 🆕
-897. *(michou5 (panneau))* Un client a oublié son paquet. 🆕
-898. *(michou5 (demande))* Ce client est parti sans son paquet ! Tu cours le lui donner ? 🆕
-899. *(michou5 (consigne))* Porte le paquet au client sans croiser les chiens. 🆕
-900. *(michou5 (merci))* Il ne s’était rendu compte de rien. Merci ! 🆕
-901. *(ivan1 (panneau))* Un vase cassé à recoller. Chut. 🆕
-902. *(ivan1 (demande))* Ce vase est… tombé. Aide-moi à recoller les morceaux dans l’ordre, avant les visiteurs. 🆕
-903. *(ivan1 (consigne))* Touche les morceaux dans l’ordre, de 1 à 4. 🆕
-904. *(ivan1 (merci))* On ne voit presque rien. Merci, ça reste entre nous. 🆕
-905. *(ivan2 (panneau))* Une vitrine couverte de poussière. 🆕
-906. *(ivan2 (demande))* La poussière cache mes trésors. Tu passes un coup de chiffon sur la vitrine ? 🆕
-907. *(ivan2 (consigne))* Frotte la poussière pour l’enlever. 🆕
-908. *(ivan2 (merci))* On voit enfin ce qu’il y a dedans. Merci ! 🆕
-909. *(ivan3 (panneau))* Un squelette mal remonté. Il me manque la tête au bon endroit. 🆕
-910. *(ivan3 (demande))* Quelqu’un a remonté ce squelette à l’envers. De la tête à la queue, tu m’aides ? 🆕
-911. *(ivan3 (consigne))* Remets les os dans l’ordre montré. 🆕
-912. *(ivan3 (merci))* Il a retrouvé la tête sur les épaules. Merci ! 🆕
-913. *(ivan4 (panneau))* Les tableaux du musée penchent. 🆕
-914. *(ivan4 (demande))* Ce tableau penche, et ça me donne le tournis. Tu le tiens droit pendant que je règle le clou ? 🆕
-915. *(ivan4 (consigne))* Garde le tableau bien droit. 🆕
-916. *(ivan4 (merci))* Enfin droit ! Merci, je respire. 🆕
-917. *(ivan5 (panneau))* Un fossile près du musée. Venez avec un pinceau ! 🆕
-918. *(ivan5 (demande))* Regarde, un os dépasse de la terre ! Dégage-le doucement avec moi. 🆕
-919. *(ivan5 (consigne))* Frotte la terre pour découvrir le fossile. 🆕
-920. *(ivan5 (merci))* Quelle merveille ! Merci, c’est un beau jour pour le musée. 🆕
-921. *(mary1 (panneau))* Trois livres à remettre à leur place. 🆕
-922. *(mary1 (demande))* Ces trois livres ont leur place sur l’étagère : le rouge, le vert, puis le bleu. Tu les ranges ? 🆕
-923. *(mary1 (consigne))* Range les livres dans l’ordre montré. 🆕
-924. *(mary1 (merci))* Chaque livre à sa place. Merci, j’aime ce silence-là. 🆕
-925. *(mary2 (panneau))* Quelqu’un fait du bruit à la bibliothèque. 🆕
-926. *(mary2 (demande))* Chut… tu entends ? Quelqu’un ronfle derrière les étagères. Trouve qui ! 🆕
-927. *(mary2 (consigne))* Cherche derrière les étagères. 🆕
-928. *(mary2 (merci))* Le voilà ! Merci, on peut de nouveau lire en paix. 🆕
-929. *(mary3 (panneau))* Un livre oublié sur un banc. 🆕
-930. *(mary3 (demande))* Un lecteur a oublié un livre sur un banc, mais il ne sait plus lequel. Tu regardes ? 🆕
-931. *(mary3 (consigne))* Regarde les bancs pour trouver le livre. 🆕
-932. *(mary3 (merci))* Il n’a même pas pris le soleil. Merci ! 🆕
-933. *(mary4 (panneau))* Une page arrachée à recoller. 🆕
-934. *(mary4 (demande))* Cette page s’est arrachée. Tiens-la bien en face pendant que la colle sèche. 🆕
-935. *(mary4 (consigne))* Garde la page bien en place. 🆕
-936. *(mary4 (merci))* On ne voit plus rien. Merci pour ce livre. 🆕
-937. *(mary5 (panneau))* Il me faut quelqu’un pour tenir l’échelle. 🆕
-938. *(mary5 (demande))* Le livre est tout en haut. Tu tiens l’échelle ? Bien droite, surtout ! 🆕
-939. *(mary5 (consigne))* Garde l’échelle bien droite. 🆕
-940. *(mary5 (merci))* J’ai mon livre, et je suis entière. Merci ! 🆕
-941. *(lilly1 (panneau))* Un tableau plein de craie à effacer. 🆕
-942. *(lilly1 (demande))* Le tableau est couvert de craie. Tu l’effaces pendant que je prépare la leçon ? 🆕
-943. *(lilly1 (consigne))* Frotte la craie pour l’effacer. 🆕
-944. *(lilly1 (merci))* Un tableau tout neuf ! Merci, tu as un bon point. 🆕
-945. *(lilly2 (panneau))* Il me manque toujours une craie. Qui sait compter ? 🆕
-946. *(lilly2 (demande))* Je crois qu’il me manque des craies. Tu les comptes ? Applique-toi ! 🆕
-947. *(lilly2 (consigne))* Compte les craies, puis choisis le bon nombre. 🆕
-948. *(lilly2 (merci))* Très bien compté ! Merci, dix sur dix. 🆕
-949. *(lilly3 (panneau))* Un élève traîne en chemin. 🆕
-950. *(lilly3 (demande))* La leçon commence, et un élève regarde encore les oiseaux ! Tu me le ramènes ? 🆕
-951. *(lilly3 (consigne))* Ramène l’élève à l’école sans qu’il croise les oiseaux. 🆕
-952. *(lilly3 (merci))* Enfin assis ! Merci, la leçon peut commencer. 🆕
-953. *(lilly4 (panneau))* Un ballon coincé sur le toit de l’école. 🆕
-954. *(lilly4 (demande))* Les enfants ont envoyé leur ballon sur le toit. Il redescend en rebondissant, attrape-le ! 🆕
-955. *(lilly4 (consigne))* Touche le ballon pendant qu’il tombe. 🆕
-956. *(lilly4 (merci))* Le ballon est sauvé ! Merci de la part de toute la classe. 🆕
-957. *(lilly5 (panneau))* La cloche de l’école doit sonner à l’heure. 🆕
-958. *(lilly5 (demande))* C’est l’heure ! Tire la corde de la cloche, à coups bien réguliers. 🆕
-959. *(lilly5 (consigne))* Sonne quand le cercle touche l’anneau. 🆕
-960. *(lilly5 (merci))* À la seconde près ! Merci. 🆕
-961. *(jade1 (panneau))* Qui veut jouer à cache-cache ? Signé : Jade. 🆕
-962. *(jade1 (demande))* On joue à cache-cache ? Compte, et cherche-moi ! Tu ne me trouveras jamais ! 🆕
-963. *(jade1 (consigne))* Cherche Jade dans les buissons. 🆕
-964. *(jade1 (merci))* Oh, tu m’as trouvée ! Encore ! Non ? Bon… merci ! 🆕
-965. *(jade2 (panneau))* Mon cerf-volant tombe tout le temps. Signé : Jade. 🆕
-966. *(jade2 (demande))* Mon cerf-volant part toujours de travers. Tu m’aides à le garder dans le vent ? 🆕
-967. *(jade2 (consigne))* Garde le cerf-volant bien au milieu du vent. 🆕
-968. *(jade2 (merci))* Il est monté plus haut que le saloon ! Merci ! 🆕
-969. *(jade3 (panneau))* Il me faut quelqu’un pour tourner la corde. Signé : Jade. 🆕
-970. *(jade3 (demande))* Tu tournes la corde et moi, je saute ! Pas trop vite, hein ? 🆕
-971. *(jade3 (consigne))* Tourne la corde quand le cercle touche l’anneau. 🆕
-972. *(jade3 (merci))* Six d’affilée ! C’est mon record ! Merci ! 🆕
-973. *(jade4 (panneau))* Qui sait faire des ricochets ? Signé : Jade. 🆕
-974. *(jade4 (demande))* Papi Ed fait trois ricochets. Moi, zéro. Tu me montres ? 🆕
-975. *(jade4 (consigne))* Lance le caillou quand le curseur est dans le vert. 🆕
-976. *(jade4 (merci))* Trois ricochets ! Je vais le dire à papi. Merci ! 🆕
-977. *(jade5 (panneau))* J’ai perdu Stella, mon doudou cochon. Signé : Jade. 🆕
-978. *(jade5 (demande))* Je ne trouve plus Stella, mon doudou cochon. Elle doit avoir très peur, toute seule… 🆕
-979. *(jade5 (consigne))* Fouille partout pour trouver Stella. 🆕
-980. *(jade5 (merci))* Stella ! Elle dit que tu es son héro{s|ïne}. Merci, merci ! 🆕
-981. *(rouky1 (panneau))* Mon filet est plein de nœuds. 🆕
-982. *(rouky1 (demande))* Regarde-moi ces nœuds ! Défais-les dans l’ordre, sinon ça recommence. 🆕
-983. *(rouky1 (consigne))* Défais les nœuds dans l’ordre, de 1 à 5. 🆕
-984. *(rouky1 (merci))* Plus un seul nœud. Merci, les poissons vont râler. 🆕
-985. *(rouky2 (panneau))* Rox veut jouer et mon bras fatigue. 🆕
-986. *(rouky2 (demande))* Rox n’arrête jamais. Tu lui lances le bâton ? Loin, sinon il te regarde de travers. 🆕
-987. *(rouky2 (consigne))* Lance quand le curseur est dans le vert. 🆕
-988. *(rouky2 (merci))* Regarde-le, il dort déjà. Merci ! 🆕
-989. *(rouky3 (panneau))* Ma barque part sans moi. 🆕
-990. *(rouky3 (demande))* Ma barque s’en va ! Attrape la corde et tire, à coups réguliers ! 🆕
-991. *(rouky3 (consigne))* Tire quand le cercle touche l’anneau. 🆕
-992. *(rouky3 (merci))* La voilà au sec. Merci, elle est pressée, celle-là. 🆕
-993. *(rouky4 (panneau))* Plus un ver dans ma boîte. 🆕
-994. *(rouky4 (demande))* Sans vers, pas de poissons. Tu creuses un peu avec moi ? Il m’en faut trois. 🆕
-995. *(rouky4 (consigne))* Fouille les tas de terre : il y a trois vers. 🆕
-996. *(rouky4 (merci))* Bien dodus ! Merci, ça va mordre. 🆕
-997. *(rouky5 (panneau))* Ma botte est à l’eau. Sans moi dedans, heureusement. 🆕
-998. *(rouky5 (demande))* Ma botte flotte là-bas ! Attrape-la quand une vague la soulève. 🆕
-999. *(rouky5 (consigne))* Touche la botte quand elle sort de l’eau. 🆕
-1000. *(rouky5 (merci))* Un peu humide, mais c’est la mienne. Merci ! 🆕
-1001. *(mineur1 (panneau))* Mon wagonnet ne veut plus avancer. 🆕
-1002. *(mineur1 (demande))* Le wagonnet est coincé. On pousse ensemble ? À trois. Ou à deux. Enfin, en même temps ! 🆕
-1003. *(mineur1 (consigne))* Pousse quand le cercle touche l’anneau. 🆕
-1004. *(mineur1 (merci))* Il roule ! Merci. On est forts, nous deux. 🆕
-1005. *(mineur2 (panneau))* Des cailloux à trier. Moi, je les trouve tous jolis. 🆕
-1006. *(mineur2 (demande))* Il faut séparer les cailloux et le cuivre. Moi, je les trouve tous jolis. Tu m’aides ? 🆕
-1007. *(mineur2 (consigne))* Les cailloux à gauche, le cuivre à droite. 🆕
-1008. *(mineur2 (merci))* Oh, c’est beau, rangé comme ça. Merci ! 🆕
-1009. *(mineur3 (panneau))* Ma lanterne s’est éteinte. Il fait noir. 🆕
-1010. *(mineur3 (demande))* Ma lanterne s’est éteinte, et je n’aime pas trop le noir. Tu la rallumes ? 🆕
-1011. *(mineur3 (consigne))* Allume quand le curseur est dans le vert. 🆕
-1012. *(mineur3 (merci))* Ah, je vois mes pieds ! Merci. 🆕
-1013. *(mineur4 (panneau))* Je cherche mon casque. Il était sur ma tête, je crois. 🆕
-1014. *(mineur4 (demande))* J’ai perdu mon casque. J’ai regardé sur ma tête, il n’y est pas. Tu cherches ? 🆕
-1015. *(mineur4 (consigne))* Cherche derrière les rochers pour trouver le casque. 🆕
-1016. *(mineur4 (merci))* Mon casque ! Merci. Je vais le garder sur la tête, cette fois. 🆕
-1017. *(mineur5 (panneau))* J’apprends à compter jusqu’à dix. Après sept, c’est dur. 🆕
-1018. *(mineur5 (demande))* Je sais compter jusqu’à sept ! Après, ça se mélange. On compte jusqu’à dix ensemble ? 🆕
-1019. *(mineur5 (consigne))* Touche les nombres dans l’ordre, de 1 à 10. 🆕
-1020. *(mineur5 (merci))* Dix ! J’ai dit dix ! Merci, je vais le raconter à tout le monde. 🆕
-1021. *(golgolas1 (panneau))* Une jeune plante a soif, mais pas trop. 🆕
-1022. *(golgolas1 (demande))* Cette plante a soif. Donne-lui de l’eau, mais ne la noie pas. Écoute-la. 🆕
-1023. *(golgolas1 (consigne))* Arrose quand le curseur est dans le vert. 🆕
-1024. *(golgolas1 (merci))* Elle te sourit. Si, si. Merci. 🆕
-1025. *(golgolas2 (panneau))* Mes pierres ont perdu leur ordre. 🆕
-1026. *(golgolas2 (demande))* Mes pierres ont été dérangées. De la plus petite à la plus grande, et le calme reviendra. 🆕
-1027. *(golgolas2 (consigne))* Touche les pierres de la plus petite à la plus grande. 🆕
-1028. *(golgolas2 (merci))* L’harmonie est revenue. Merci. 🆕
-1029. *(golgolas3 (panneau))* Au crépuscule, les lucioles dansent. 🆕
-1030. *(golgolas3 (demande))* Les lucioles se réveillent. Attrape-en quelques-unes, doucement ; nous les relâcherons ensuite. 🆕
-1031. *(golgolas3 (consigne))* Touche les lucioles qui volent. 🆕
-1032. *(golgolas3 (merci))* Regarde-les repartir… Merci d’avoir été si dou{x|ce}. 🆕
-1033. *(golgolas4 (panneau))* Un cerf passe parfois ici. Il faut savoir attendre. 🆕
-1034. *(golgolas4 (demande))* Un cerf approche. Reste immobile, comme un arbre. 🆕
-1035. *(golgolas4 (consigne))* Ne touche à rien : laisse le cerf approcher. 🆕
-1036. *(golgolas4 (merci))* Il t’a regardé{|e} dans les yeux. C’est un grand honneur. Merci. 🆕
-1037. *(golgolas5 (panneau))* Une pousse déracinée à replanter. 🆕
-1038. *(golgolas5 (demande))* Le vent a déraciné cette pousse. Le trou, la pousse, la terre, puis l’eau. Veux-tu m’aider ? 🆕
-1039. *(golgolas5 (consigne))* Replante la pousse dans l’ordre montré. 🆕
-1040. *(golgolas5 (merci))* Dans cent ans, elle fera de l’ombre. Merci. 🆕
-1041. *(merlin1 (panneau))* Mes fioles tombent de l’étagère. Toutes seules, je le jure. 🆕
-1042. *(merlin1 (demande))* Mes fioles ! Attrape-les, et surtout, n’en renverse pas sur tes chaussures ! 🆕
-1043. *(merlin1 (consigne))* Touche les fioles pendant qu’elles tombent. 🆕
-1044. *(merlin1 (merci))* Aucune explosion. Une belle journée ! Merci. 🆕
-1045. *(merlin2 (panneau))* Une potion de la mauvaise couleur. 🆕
-1046. *(merlin2 (demande))* Je ne sais plus quelles couleurs mélanger. Si je me trompe, tout devient mauve. Tu m’aides ? 🆕
-1047. *(merlin2 (consigne))* Choisis la bonne couleur. 🆕
-1048. *(merlin2 (merci))* La bonne couleur du premier coup ! Enfin, presque. Merci. 🆕
-1049. *(merlin3 (panneau))* Mon balai s’est sauvé. Encore. 🆕
-1050. *(merlin3 (demande))* Mon balai refuse de balayer, il préfère courir ! Attrape-le ! 🆕
-1051. *(merlin3 (consigne))* Touche le balai chaque fois qu’il passe. 🆕
-1052. *(merlin3 (merci))* Au coin, vilain balai ! Merci. 🆕
-1053. *(merlin4 (panneau))* Mon chapeau vole, et je ne suis pas dessous. 🆕
-1054. *(merlin4 (demande))* J’ai éternué un sort, et mon chapeau s’est envolé. Tu peux me l’attraper ? 🆕
-1055. *(merlin4 (consigne))* Touche le chapeau qui vole. 🆕
-1056. *(merlin4 (merci))* Ah, ma tête avait froid. Merci ! 🆕
-1057. *(merlin5 (panneau))* Un mot de ma formule s’est échappé. 🆕
-1058. *(merlin5 (demande))* J’ai la formule sur le bout de la langue, mais il manque des mots. Tu les retrouves ? 🆕
-1059. *(merlin5 (consigne))* Choisis le mot qui manque. 🆕
-1060. *(merlin5 (merci))* Mais oui, bien sûr ! Merci. Reste un peu loin, au cas où. 🆕
-1061. *(lony1 (panneau))* J’ai perdu Mister Bunny. Signé : Lony. 🆕
-1062. *(lony1 (demande))* Mister Bunny a disparu. Il n’aime pas être seul. Tu m’aides à le chercher ? 🆕
-1063. *(lony1 (consigne))* Cherche Mister Bunny dans les buissons. 🆕
-1064. *(lony1 (merci))* Mister Bunny ! Il dit qu’il n’a même pas eu peur. Merci. 🆕
-1065. *(lony2 (panneau))* Je n’aime pas aller à l’école tout seul. Signé : Lony. 🆕
-1066. *(lony2 (demande))* Tu veux bien faire le chemin de l’école avec moi ? Je connais la route, mais à deux, c’est mieux. 🆕
-1067. *(lony2 (consigne))* Accompagne Lony jusqu’à l’école en évitant les cailloux. 🆕
-1068. *(lony2 (merci))* On est arrivés ! Merci. Demain, je saurai le faire. 🆕
-1069. *(lony3 (panneau))* Il y a un monstre sous mon lit. Signé : Lony. 🆕
-1070. *(lony3 (demande))* Il y a un monstre sous mon lit. Mister Bunny l’a vu aussi. Tu le chasses ? 🆕
-1071. *(lony3 (consigne))* Touche le monstre chaque fois qu’il passe. 🆕
-1072. *(lony3 (merci))* Il est parti ! C’était peut-être une chaussette. Merci. 🆕
-1073. *(lony4 (panneau))* L’oreille de Mister Bunny est décousue. Signé : Lony. 🆕
-1074. *(lony4 (demande))* L’oreille de Mister Bunny s’est décousue. Tu sais coudre ? Doucement, il est courageux, mais quand même. 🆕
-1075. *(lony4 (consigne))* Couds quand le cercle touche l’anneau. 🆕
-1076. *(lony4 (merci))* Il entend encore mieux qu’avant. Merci ! 🆕
-1077. *(lony5 (panneau))* Qui veut faire la course avec moi ? Signé : Lony. 🆕
-1078. *(lony5 (demande))* On fait la course ? Jusqu’au bout, là-bas ! Prêt{|e} ? 🆕
-1079. *(lony5 (consigne))* Appuie vite sur ◀ et ▶, l’un après l’autre (au clavier : les flèches). 🆕
-1080. *(lony5 (merci))* Ouah, on a couru comme le vent ! Merci, c’était trop bien. 🆕
-1081. *(bynou1 (panneau))* Bynou est monté dans un arbre et n’ose plus descendre. Signé : Jade. 🆕
-1082. *(bynou1 (demande))* Bynou miaule, tout en haut d’un arbre. Il n’ose plus descendre. 🆕
-1083. *(bynou1 (consigne))* Ne touche à rien : laisse Bynou descendre. 🆕
-1084. *(bynou1 (merci))* Bynou est en bas. Il fait comme si de rien n’était. 🆕
-1085. *(bynou2 (panneau))* Bynou a perdu sa pelote de laine. Signé : Jade. 🆕
-1086. *(bynou2 (demande))* Bynou tourne en rond et miaule devant les buissons. Il a perdu sa pelote. 🆕
-1087. *(bynou2 (consigne))* Fouille les buissons pour trouver la pelote. 🆕
-1088. *(bynou2 (merci))* Bynou attrape sa pelote et ronronne très fort. 🆕
-1089. *(bynou3 (panneau))* Bynou est coincé dans un tonneau. Signé : Suzie. 🆕
-1090. *(bynou3 (demande))* Une queue dépasse d’un tonneau. C’est Bynou, et il est coincé ! 🆕
-1091. *(bynou3 (consigne))* Tire doucement quand le curseur est dans le vert. 🆕
-1092. *(bynou3 (merci))* Bynou sort d’un bond et secoue ses moustaches. 🆕
-1093. *(bynou4 (panneau))* Bynou s’est enfui en ville. Ramenez-le à la maison ! Signé : Ed. 🆕
-1094. *(bynou4 (demande))* Bynou est bien loin de chez lui ! Il a l’air prêt à te suivre. 🆕
-1095. *(bynou4 (consigne))* Ramène Bynou chez Ed sans croiser les chiens. 🆕
-1096. *(bynou4 (merci))* Bynou est rentré. Ed lui a déjà servi à manger. 🆕
-1097. *(bynou5 (panneau))* Un chat rôde autour de mes poissons. Signé : Mikou. 🆕
-1098. *(bynou5 (demande))* Bynou fixe les poissons de Mikou. Il remue déjà le derrière… 🆕
-1099. *(bynou5 (consigne))* Protège le poisson quand le curseur est dans le vert. 🆕
-1100. *(bynou5 (merci))* Bynou repart la tête haute. Le poisson est sauvé. 🆕
+607. *(chef1 (panneau))* Mes papiers se sont envolés. Qui m’aide à les rattraper ? 🆕
+608. *(chef1 (demande))* Mes papiers ! Le vent les emporte. Tu m’aides ? 🆕
+609. *(chef1 (consigne))* Touche les papiers qui volent. 🆕
+610. *(chef1 (merci))* Tous les papiers sont là. Merci, tu me sauves la journée ! 🆕
+611. *(chef2 (panneau))* L’affiche de la mairie penche. Il me faut un coup d’œil. 🆕
+612. *(chef2 (demande))* Cette affiche penche toujours d’un côté. Tu la tiens bien droite pendant que je la cloue ? 🆕
+613. *(chef2 (consigne))* Garde l’affiche bien droite. 🆕
+614. *(chef2 (merci))* Parfait, elle est droite. Merci ! 🆕
+615. *(chef3 (panneau))* Mon chapeau s’est envolé. Aidez-moi à le rattraper ! 🆕
+616. *(chef3 (demande))* Mon chapeau ! Il roule plus vite que moi. Tu peux l’attraper ? 🆕
+617. *(chef3 (consigne))* Touche le chapeau à chaque fois qu’il passe. 🆕
+618. *(chef3 (merci))* Mon chapeau ! Sans lui, personne ne me reconnaît. Merci ! 🆕
+619. *(chef4 (panneau))* Une petite inauguration aujourd’hui : il me faut quelqu’un pour le ruban. 🆕
+620. *(chef4 (demande))* Tiens le ruban avec moi. On coupe pile au bon moment, d’accord ? 🆕
+621. *(chef4 (consigne))* Coupe quand le curseur est dans le vert. 🆕
+622. *(chef4 (merci))* Et voilà, c’est inauguré ! Merci pour le ruban. 🆕
+623. *(chef5 (panneau))* Je répète mon discours et j’oublie toujours des mots. 🆕
+624. *(chef5 (demande))* Je répète mon discours, mais il me manque toujours un mot. Tu me souffles ? 🆕
+625. *(chef5 (consigne))* Choisis le mot qui manque. 🆕
+626. *(chef5 (merci))* Avec toi, je le connais par cœur. Merci ! 🆕
+627. *(cuistot1 (panneau))* Ma marmite déborde tout le temps. Un coup de main en cuisine ? 🆕
+628. *(cuistot1 (demande))* La marmite va déborder ! Baisse le feu au bon moment, vite ! 🆕
+629. *(cuistot1 (consigne))* Baisse le feu quand le curseur est dans le vert. 🆕
+630. *(cuistot1 (merci))* Rien n’a débordé. La soupe est sauvée, merci ! 🆕
+631. *(cuistot2 (panneau))* J’ai un plat à porter et deux mains seulement. 🆕
+632. *(cuistot2 (demande))* Tu portes ce plat jusqu’à la table ? Ne bouscule personne ! 🆕
+633. *(cuistot2 (consigne))* Emmène le plat à la table sans toucher les clients. 🆕
+634. *(cuistot2 (merci))* Arrivé entier et encore chaud. Merci ! 🆕
+635. *(cuistot3 (panneau))* Il me manque une tomate pour ma sauce. Elle est au marché, quelque part. 🆕
+636. *(cuistot3 (demande))* J’ai laissé une belle tomate dans une caisse du marché. Laquelle ? Je ne sais plus ! 🆕
+637. *(cuistot3 (consigne))* Fouille les caisses pour trouver la tomate. 🆕
+638. *(cuistot3 (merci))* La voilà ! Ma sauce va être parfaite. Merci ! 🆕
+639. *(cuistot4 (panneau))* Il manque quelque chose dans mes plats. Qui veut goûter ? 🆕
+640. *(cuistot4 (demande))* Goûte ça, et dis-moi ce qui manque. Sois franc{|he} ! 🆕
+641. *(cuistot4 (consigne))* Choisis ce qui manque. 🆕
+642. *(cuistot4 (merci))* Mais oui, c’était ça ! Tu as un bon palais, merci. 🆕
+643. *(cuistot5 (panneau))* Une poule est entrée dans ma cuisine. Au secours ! 🆕
+644. *(cuistot5 (demande))* Une poule dans ma cuisine ! Aide-moi à la faire sortir, avant qu’elle goûte tout. 🆕
+645. *(cuistot5 (consigne))* Touche la poule chaque fois qu’elle passe. 🆕
+646. *(cuistot5 (merci))* Dehors, la poule ! Merci, ma cuisine est à moi. 🆕
+647. *(ed1 (panneau))* Qui sait faire glisser une chope jusqu’au bout du comptoir ? 🆕
+648. *(ed1 (demande))* Fais glisser cette chope jusqu’au client. Ni trop fort, ni trop doucement ! 🆕
+649. *(ed1 (consigne))* Lance la chope quand le curseur est dans le vert. 🆕
+650. *(ed1 (merci))* Pile devant lui, sans une goutte par terre. Bravo et merci ! 🆕
+651. *(ed2 (panneau))* Les chaises du saloon sont dans tous les sens. 🆕
+652. *(ed2 (demande))* Quelle pagaille, ces chaises ! Tu les ranges, de la plus petite à la plus grande ? 🆕
+653. *(ed2 (consigne))* Touche les chaises de la plus petite à la plus grande. 🆕
+654. *(ed2 (merci))* On dirait presque un salon chic. Merci ! 🆕
+655. *(ed3 (panneau))* Un tonneau à rouler jusqu’au saloon. 🆕
+656. *(ed3 (demande))* Ce tonneau doit arriver au saloon. Tu le fais rouler ? Attention aux cailloux ! 🆕
+657. *(ed3 (consigne))* Emmène le tonneau au saloon en évitant les cailloux. 🆕
+658. *(ed3 (merci))* Le tonneau est arrivé, et mes pieds sont entiers. Merci ! 🆕
+659. *(ed4 (panneau))* Le piano du saloon sonne faux. Il me faut une oreille. 🆕
+660. *(ed4 (demande))* Le piano sonne faux. Joue la note bien en rythme pendant que je tourne la clé. 🆕
+661. *(ed4 (consigne))* Joue quand le cercle touche l’anneau. 🆕
+662. *(ed4 (merci))* Écoute ça, il chante juste ! Merci. 🆕
+663. *(ed5 (panneau))* Un chapeau oublié au saloon. À qui est-il ? 🆕
+664. *(ed5 (demande))* Quelqu’un a oublié ce chapeau. Tu m’aides à trouver à qui il est ? 🆕
+665. *(ed5 (consigne))* Regarde bien le chapeau, puis réponds. 🆕
+666. *(ed5 (merci))* C’était bien le sien ! Il te remercie, et moi aussi. 🆕
+667. *(suzie1 (panneau))* Mon pain doit sortir du four pile au bon moment. 🆕
+668. *(suzie1 (demande))* Le pain est au four. Tu le sors quand il est bien doré ? Ni avant, ni après ! 🆕
+669. *(suzie1 (consigne))* Sors le pain quand le curseur est dans le vert. 🆕
+670. *(suzie1 (merci))* Doré comme il faut ! Merci, ça sent bon dans toute la rue. 🆕
+671. *(suzie2 (panneau))* Un gros sac de farine à porter à la boulangerie. 🆕
+672. *(suzie2 (demande))* Ce sac de farine est trop lourd pour moi. Tu le portes jusqu’au pétrin ? 🆕
+673. *(suzie2 (consigne))* Porte le sac jusqu’à la table en évitant les caisses. 🆕
+674. *(suzie2 (merci))* Merci ! Tu as un peu de farine sur le nez. 🆕
+675. *(suzie3 (panneau))* Une brioche à livrer tant qu’elle est chaude. 🆕
+676. *(suzie3 (demande))* Cette brioche sort du four. Tu cours la livrer tant qu’elle est chaude ? Gare aux chiens gourmands ! 🆕
+677. *(suzie3 (consigne))* Livre la brioche sans croiser les chiens. 🆕
+678. *(suzie3 (merci))* Livrée encore chaude ! Merci, tu es rapide. 🆕
+679. *(suzie4 (panneau))* Des pigeons tournent autour de mon étal. 🆕
+680. *(suzie4 (demande))* Ces pigeons vont manger tout mon pain ! Tu les éloignes ? 🆕
+681. *(suzie4 (consigne))* Touche les pigeons pour les faire partir. 🆕
+682. *(suzie4 (merci))* Ouste, les gourmands ! Merci, le pain est sauvé. 🆕
+683. *(suzie5 (panneau))* Un gâteau à décorer, et je manque de mains. 🆕
+684. *(suzie5 (demande))* On décore ce gâteau dans l’ordre : le chocolat, la crème, la fraise, puis la bougie. Tu te souviendras ? 🆕
+685. *(suzie5 (consigne))* Pose les décorations dans l’ordre montré. 🆕
+686. *(suzie5 (merci))* Il est magnifique ! Merci, j’ose à peine le couper. 🆕
+687. *(harry1 (panneau))* J’ai perdu des clous dans la sciure, devant l’atelier. 🆕
+688. *(harry1 (demande))* Des clous sont tombés dans la sciure, avec mon crayon sûrement. Tu fouilles avec moi ? 🆕
+689. *(harry1 (consigne))* Fouille les tas de sciure : il y a trois clous. 🆕
+690. *(harry1 (merci))* Tu as de bons yeux ! Merci, plus personne ne marchera dessus. 🆕
+691. *(harry2 (panneau))* Il me faut quelqu’un pour tenir une planche. 🆕
+692. *(harry2 (demande))* Tiens cette planche bien à plat, je la fixe. Ne tremble pas ! 🆕
+693. *(harry2 (consigne))* Garde la planche bien droite. 🆕
+694. *(harry2 (merci))* Droite comme un i. Merci, c’est du bon travail. 🆕
+695. *(harry3 (panneau))* Des tuiles glissent d’un toit. Attention aux têtes ! 🆕
+696. *(harry3 (demande))* Le toit perd ses tuiles ! Attrape-les avant qu’elles cassent. 🆕
+697. *(harry3 (consigne))* Touche les tuiles pendant qu’elles tombent. 🆕
+698. *(harry3 (merci))* Pas une de cassée. Merci, le toit sera vite réparé. 🆕
+699. *(harry4 (panneau))* Un clou à planter, bien droit. 🆕
+700. *(harry4 (demande))* Montre-moi comment tu plantes un clou. Des coups réguliers, et bien droits ! 🆕
+701. *(harry4 (consigne))* Tape quand le cercle touche l’anneau. 🆕
+702. *(harry4 (merci))* Bien droit ! Tu ferais un bon charpentier{|, ou une bonne charpentière}. Merci ! 🆕
+703. *(harry5 (panneau))* J’ai oublié mon mètre quelque part. Sans lui, je ne mesure rien. 🆕
+704. *(harry5 (demande))* Je ne retrouve plus mon mètre. Il doit être dans une de ces caisses. Tu regardes ? 🆕
+705. *(harry5 (consigne))* Fouille les caisses pour trouver le mètre. 🆕
+706. *(harry5 (merci))* Mon mètre ! Je vais pouvoir mesurer droit. Merci. 🆕
+707. *(igor1 (panneau))* Il me faut des bras pour le soufflet. 🆕
+708. *(igor1 (demande))* Le feu baisse. Actionne le soufflet, bien régulier ! 🆕
+709. *(igor1 (consigne))* Souffle quand le cercle touche l’anneau. 🆕
+710. *(igor1 (merci))* Voilà un feu comme je les aime ! Merci. 🆕
+711. *(igor2 (panneau))* Une pièce à tremper, au bon moment. 🆕
+712. *(igor2 (demande))* Cette pièce est brûlante. Trempe-la quand elle est bien rouge, pas après ! 🆕
+713. *(igor2 (consigne))* Trempe la pièce quand le curseur est dans le vert. 🆕
+714. *(igor2 (merci))* Pschhh ! Parfait. Elle sera solide, merci. 🆕
+715. *(igor3 (panneau))* Un cheval a perdu son fer dans l’herbe. 🆕
+716. *(igor3 (demande))* Un cheval a perdu un fer dans les buissons. Tu m’aides à le retrouver ? 🆕
+717. *(igor3 (consigne))* Fouille les buissons pour trouver le fer à cheval. 🆕
+718. *(igor3 (merci))* Le voilà ! On dit que ça porte bonheur. Merci. 🆕
+719. *(igor4 (panneau))* Un cheval à ferrer, et il ne tient pas en place. 🆕
+720. *(igor4 (demande))* Tiens le cheval pendant que je le ferre. Doucement, il sent quand on a peur. 🆕
+721. *(igor4 (consigne))* Garde le cheval bien calme, au milieu. 🆕
+722. *(igor4 (merci))* Il n’a pas bougé d’un poil. Merci, tu sais y faire. 🆕
+723. *(igor5 (panneau))* Mes clous sont tous mélangés. 🆕
+724. *(igor5 (demande))* Mes clous sont tout mélangés. Range-les, du plus petit au plus grand ! 🆕
+725. *(igor5 (consigne))* Touche les clous du plus petit au plus grand. 🆕
+726. *(igor5 (merci))* Enfin rangés ! Merci, ça va m’éviter de grogner. 🆕
+727. *(hailey1 (panneau))* Des bandages à faire à la clinique. 🆕
+728. *(hailey1 (demande))* Tu m’aides à enrouler ce bandage ? Un tour, puis un autre, sans serrer trop fort. 🆕
+729. *(hailey1 (consigne))* Enroule quand le cercle touche l’anneau. 🆕
+730. *(hailey1 (merci))* Un bandage impeccable. Merci pour lui ! 🆕
+731. *(hailey2 (panneau))* Ma trousse doit vite arriver chez un patient. 🆕
+732. *(hailey2 (demande))* Un patient attend ma trousse. Tu la lui portes ? Vite, mais sans tomber ! 🆕
+733. *(hailey2 (consigne))* Porte la trousse au patient en évitant les cailloux. 🆕
+734. *(hailey2 (merci))* Il va déjà mieux. Merci d’avoir fait si vite ! 🆕
+735. *(hailey3 (panneau))* Je cherche une plante qui soigne. 🆕
+736. *(hailey3 (demande))* Il pousse par ici une plante qui calme la douleur. Tu la cherches avec moi ? 🆕
+737. *(hailey3 (consigne))* Fouille les buissons pour trouver la plante. 🆕
+738. *(hailey3 (merci))* C’est bien celle-là ! Merci, elle va soulager du monde. 🆕
+739. *(hailey4 (panneau))* Un patient a peur des piqûres. Il court vite. 🆕
+740. *(hailey4 (demande))* Mon patient se sauve dès qu’il voit la seringue ! Tu le rattrapes ? 🆕
+741. *(hailey4 (consigne))* Touche le patient chaque fois qu’il passe. 🆕
+742. *(hailey4 (merci))* Tu vois, ça ne faisait même pas mal. Merci à toi ! 🆕
+743. *(hailey5 (panneau))* Des remèdes à livrer, sans se tromper. 🆕
+744. *(hailey5 (demande))* Deux patients, des remèdes différents : un rhume et une bosse. Tu donnes à chacun le bon ? 🆕
+745. *(hailey5 (consigne))* Donne chaque remède au bon malade : le rhume ou la bosse. 🆕
+746. *(hailey5 (merci))* Chacun a le bon remède. Merci, c’était important. 🆕
+747. *(luna1 (panneau))* Des oiseaux mangent mon potager. 🆕
+748. *(luna1 (demande))* Les oiseaux picorent tout mon potager ! Tu les fais partir, sans leur faire peur trop fort ? 🆕
+749. *(luna1 (consigne))* Touche les oiseaux pour les faire partir. 🆕
+750. *(luna1 (merci))* Ils reviendront, mais mes carottes sont sauvées. Merci ! 🆕
+751. *(luna2 (panneau))* Un épouvantail à remonter. 🆕
+752. *(luna2 (demande))* Le vent a démonté mon épouvantail. Le bois, la paille, la chemise, puis le chapeau. Tu m’aides ? 🆕
+753. *(luna2 (consigne))* Remonte l’épouvantail dans l’ordre montré. 🆕
+754. *(luna2 (merci))* Il a fière allure ! Merci, les oiseaux vont réfléchir. 🆕
+755. *(luna3 (panneau))* Une de mes poules s’est échappée. 🆕
+756. *(luna3 (demande))* Une poule s’est sauvée ! Elle court partout. Tu l’attrapes ? 🆕
+757. *(luna3 (consigne))* Touche la poule chaque fois qu’elle passe. 🆕
+758. *(luna3 (merci))* Retour au poulailler, petite coquine. Merci ! 🆕
+759. *(luna4 (panneau))* Ma barrière est ouverte et la chèvre le sait. 🆕
+760. *(luna4 (demande))* La chèvre a vu que la barrière était ouverte. Ferme-la avant elle ! 🆕
+761. *(luna4 (consigne))* Ferme la barrière quand le curseur est dans le vert. 🆕
+762. *(luna4 (merci))* Juste à temps ! Merci, elle boude déjà. 🆕
+763. *(luna5 (panneau))* Mes graines sont toutes mélangées. 🆕
+764. *(luna5 (demande))* J’ai renversé mes graines. Les jaunes sont du maïs, les orange des carottes. Tu les tries ? 🆕
+765. *(luna5 (consigne))* Jaune : maïs. Orange : carotte. 🆕
+766. *(luna5 (merci))* Chaque graine dans son sachet. Merci, tu as des doigts de fée. 🆕
+767. *(franck1 (panneau))* Une enveloppe est tombée de ma sacoche. 🆕
+768. *(franck1 (demande))* Mes enveloppes ! Ma sacoche était mal fermée. Tu m’aides à les rattraper ? 🆕
+769. *(franck1 (consigne))* Touche les enveloppes qui s’envolent. 🆕
+770. *(franck1 (merci))* Le compte est bon. Merci, personne n’en saura rien. 🆕
+771. *(franck2 (panneau))* Ma tournée passe par un chemin très sombre. 🆕
+772. *(franck2 (demande))* On n’y voit rien sur ce chemin. Tu passes devant avec la lanterne ? 🆕
+773. *(franck2 (consigne))* Éclaire le chemin jusqu’à la boîte aux lettres, sans buter sur les rochers. 🆕
+774. *(franck2 (merci))* Sans toi, je serais dans le fossé. Merci ! 🆕
+775. *(franck3 (panneau))* Une adresse effacée par la pluie. Qui sait lire ça ? 🆕
+776. *(franck3 (demande))* La pluie a effacé ces adresses. Tu arrives à deviner pour qui c’est ? 🆕
+777. *(franck3 (consigne))* Devine à qui va la lettre. 🆕
+778. *(franck3 (merci))* Mais oui, c’est évident ! Merci, j’allais tout faire de travers. 🆕
+779. *(franck4 (panneau))* Un chien bloque le passage et il me fixe. 🆕
+780. *(franck4 (demande))* Ce chien ne me laisse pas passer. Reste calme à côté de lui, il finira par s’asseoir. 🆕
+781. *(franck4 (consigne))* Ne touche à rien tant que le chien n’est pas calmé. 🆕
+782. *(franck4 (merci))* Il remue la queue ! Merci, ma tournée peut continuer. 🆕
+783. *(franck5 (panneau))* Un colis bien trop lourd pour moi. 🆕
+784. *(franck5 (demande))* Je ne sais pas ce qu’il y a dans ce colis, mais ça pèse ! Tu m’aides à le porter ? 🆕
+785. *(franck5 (consigne))* Porte le colis jusqu’au bout en évitant les cailloux. 🆕
+786. *(franck5 (merci))* Ouf, mon dos te remercie. Et moi aussi ! 🆕
+787. *(myst1 (panneau))* Un petit animal est blessé. Il faut des gestes doux. 🆕
+788. *(myst1 (demande))* Ce lapin s’est blessé à la patte. Aide-moi, avec des gestes bien doux. 🆕
+789. *(myst1 (consigne))* Soigne quand le cercle touche l’anneau. 🆕
+790. *(myst1 (merci))* Il pourra de nouveau sauter. Merci pour lui. 🆕
+791. *(myst2 (panneau))* Un chat a très peur. Il ne faut pas le brusquer. 🆕
+792. *(myst2 (demande))* Ce chat a peur de tout. Ne bouge pas : il viendra vers toi s’il le décide. 🆕
+793. *(myst2 (consigne))* Ne touche à rien : laisse le chat approcher. 🆕
+794. *(myst2 (merci))* Il t’a choisi(e). Ça ne s’oublie pas. Merci. 🆕
+795. *(myst3 (panneau))* Une épine dans une patte, à retirer d’un geste sûr. 🆕
+796. *(myst3 (demande))* Il a une épine dans la patte. Je le tiens ; toi, tu la retires d’un coup net. 🆕
+797. *(myst3 (consigne))* Retire l’épine quand le curseur est dans le vert. 🆕
+798. *(myst3 (merci))* C’est fini, mon grand. Merci, tu as la main sûre. 🆕
+799. *(myst4 (panneau))* Un oisillon est tombé du nid. 🆕
+800. *(myst4 (demande))* Cet oisillon est tombé du nid. Tu le remontes, tout doucement ? 🆕
+801. *(myst4 (consigne))* Ramène l’oisillon à son nid en évitant les cactus. 🆕
+802. *(myst4 (merci))* Il est bien au chaud. Sa mère revient déjà. Merci. 🆕
+803. *(myst5 (panneau))* Un agneau à nourrir au biberon. 🆕
+804. *(myst5 (demande))* Cet agneau a faim. Tiens le biberon, ni trop haut ni trop bas. 🆕
+805. *(myst5 (consigne))* Garde le biberon bien au milieu. 🆕
+806. *(myst5 (merci))* Il a tout bu, et il dort déjà. Merci. 🆕
+807. *(jojo1 (panneau))* Un objet volé, et des traces toutes fraîches. 🆕
+808. *(jojo1 (demande))* Le voleur a laissé des traces. Suis-les dans l’ordre, elles mènent à ce qu’il a caché. 🆕
+809. *(jojo1 (consigne))* Suis les traces dans l’ordre, de 1 à 5. 🆕
+810. *(jojo1 (merci))* L’objet était au bout des traces. Beau travail, merci ! 🆕
+811. *(jojo2 (panneau))* Un avis de recherche à poser bien en vue. 🆕
+812. *(jojo2 (demande))* Tiens cet avis bien droit, que je le cloue. Il faut que tout le monde le voie. 🆕
+813. *(jojo2 (consigne))* Garde l’avis bien droit. 🆕
+814. *(jojo2 (merci))* On le voit de loin. Merci pour le coup de main ! 🆕
+815. *(jojo3 (panneau))* Je cherche les clés de la prison. N’en parlez à personne. 🆕
+816. *(jojo3 (demande))* Ne le répète pas : j’ai perdu les clés de la prison. Tu m’aides, discrètement ? 🆕
+817. *(jojo3 (consigne))* Fouille les caisses pour trouver les clés. 🆕
+818. *(jojo3 (merci))* Mes clés ! Pas un mot là-dessus, hein ? Merci. 🆕
+819. *(jojo4 (panneau))* Un client du saloon ne retrouve plus sa maison. 🆕
+820. *(jojo4 (demande))* Ce brave homme a trop chanté au saloon. Tu le raccompagnes chez lui ? 🆕
+821. *(jojo4 (consigne))* Ramène-le chez lui en évitant les cactus. 🆕
+822. *(jojo4 (merci))* Il est au lit, bottes aux pieds. Merci ! 🆕
+823. *(jojo5 (panneau))* Une dispute sur la place. Il faut des mots gentils. 🆕
+824. *(jojo5 (demande))* Ces deux-là se disputent depuis une heure. Trouve les mots qui calment. 🆕
+825. *(jojo5 (consigne))* Choisis la phrase qui calme. 🆕
+826. *(jojo5 (merci))* Ils se serrent la main ! Merci, tu ferais un{|e} bon{|ne} shérif. 🆕
+827. *(sara1 (panneau))* Un lapin s’est sauvé de l’animalerie. 🆕
+828. *(sara1 (demande))* Un lapin s’est sauvé ! Il est rapide. Tu m’aides ? 🆕
+829. *(sara1 (consigne))* Touche le lapin chaque fois qu’il passe. 🆕
+830. *(sara1 (merci))* Te voilà, toi ! Merci, il est tout essoufflé. 🆕
+831. *(sara2 (panneau))* Un de mes chats joue à cache-cache. Il gagne toujours. 🆕
+832. *(sara2 (demande))* Il me manque un chat. Il adore les caisses. Tu cherches avec moi ? 🆕
+833. *(sara2 (consigne))* Fouille les caisses pour trouver le chat. 🆕
+834. *(sara2 (merci))* Il dormait, évidemment. Merci ! 🆕
+835. *(sara3 (panneau))* Un poney plein de boue à brosser. 🆕
+836. *(sara3 (demande))* Ce poney s’est roulé dans la boue. Tu le brosses avec moi ? Il adore ça. 🆕
+837. *(sara3 (consigne))* Frotte les taches de boue pour les enlever. 🆕
+838. *(sara3 (merci))* Il brille ! Merci, il est très fier de lui. 🆕
+839. *(sara4 (panneau))* L’heure des gamelles, et il y a un ordre à respecter. 🆕
+840. *(sara4 (demande))* Ils mangent toujours dans le même ordre : la poule, le lapin, le chat, le chien. Sinon, c’est la bagarre ! 🆕
+841. *(sara4 (consigne))* Remplis les gamelles dans l’ordre montré. 🆕
+842. *(sara4 (merci))* Tout le monde mange en paix. Merci ! 🆕
+843. *(sara5 (panneau))* Un chiot s’est trompé de maison. 🆕
+844. *(sara5 (demande))* Ce chiot n’est pas à moi, il s’est perdu. Tu le ramènes chez lui ? Il te suivra. 🆕
+845. *(sara5 (consigne))* Ramène le chiot chez lui en évitant les cailloux. 🆕
+846. *(sara5 (merci))* Il est rentré ! Merci, sa famille le cherchait partout. 🆕
+847. *(gerald1 (panneau))* Une caisse de légumes, pour… pour un ami. 🆕
+848. *(gerald1 (demande))* Cette caisse de légumes ? C’est pour un ami. Tu ranges les orange d’un côté, les verts de l’autre ? 🆕
+849. *(gerald1 (consigne))* Les orange à gauche, les verts à droite. 🆕
+850. *(gerald1 (merci))* Merci. Et pas un mot sur les légumes, d’accord ? 🆕
+851. *(gerald2 (panneau))* Des mouches devant ma vitrine. Ça fait mauvais genre. 🆕
+852. *(gerald2 (demande))* Ces mouches me rendent fou. Tu les chasses de la vitrine ? 🆕
+853. *(gerald2 (consigne))* Touche les mouches pour les chasser. 🆕
+854. *(gerald2 (merci))* Plus une seule ! Merci, la vitrine est propre. 🆕
+855. *(gerald3 (panneau))* Un chien a filé avec une saucisse. 🆕
+856. *(gerald3 (demande))* Ce chien m’a volé une saucisse ! Rattrape-le ! 🆕
+857. *(gerald3 (consigne))* Touche le chien chaque fois qu’il passe. 🆕
+858. *(gerald3 (merci))* Bon, il peut la garder. Elle est un peu mâchée. Merci quand même ! 🆕
+859. *(gerald4 (panneau))* Il me faut quelqu’un de discret. Très discret. 🆕
+860. *(gerald4 (demande))* Un client arrive ! Cache mes carottes sous le comptoir, vite, il ne doit rien voir ! 🆕
+861. *(gerald4 (consigne))* Cache une carotte quand le curseur est dans le vert. 🆕
+862. *(gerald4 (merci))* Ouf ! Il n’a rien vu. Un boucher qui croque des carottes, tu imagines ? Merci. 🆕
+863. *(gerald5 (panneau))* Une commande à peser au gramme près. 🆕
+864. *(gerald5 (demande))* Ma balance est capricieuse. Garde-la bien à l’équilibre pendant que je pèse. 🆕
+865. *(gerald5 (consigne))* Garde la balance à l’équilibre. 🆕
+866. *(gerald5 (merci))* Le poids est juste. Merci, le client sera content. 🆕
+867. *(mikou1 (panneau))* Mes poissons sont un peu trop frais : ils sautent. 🆕
+868. *(mikou1 (demande))* Il est tellement frais qu’il saute encore ! Attrape-le ! 🆕
+869. *(mikou1 (consigne))* Touche les poissons quand ils sautent. 🆕
+870. *(mikou1 (merci))* De retour dans le bac ! Merci, tu as les mains rapides. 🆕
+871. *(mikou2 (panneau))* Ma glace fond, et mes poissons s’inquiètent. 🆕
+872. *(mikou2 (demande))* La glace fond ! Porte-la vite jusqu’à l’étal ! 🆕
+873. *(mikou2 (consigne))* Porte la glace à la vitrine en évitant les caisses. 🆕
+874. *(mikou2 (merci))* Encore bien froide ! Merci, les poissons aussi te remercient. 🆕
+875. *(mikou3 (panneau))* Une mouette surveille mes sardines. 🆕
+876. *(mikou3 (demande))* Encore ces mouettes ! Elles attendent que je tourne le dos. Tu les éloignes ? 🆕
+877. *(mikou3 (consigne))* Touche les mouettes pour les éloigner. 🆕
+878. *(mikou3 (merci))* Elles iront pêcher elles-mêmes. Merci ! 🆕
+879. *(mikou4 (panneau))* Une caisse à décharger au port. 🆕
+880. *(mikou4 (demande))* Une caisse à bouger sur le port. Tu la portes jusqu’à la barque ? Attention aux crabes ! 🆕
+881. *(mikou4 (consigne))* Porte la caisse jusqu’à la barque en évitant les crabes. 🆕
+882. *(mikou4 (merci))* Arrivée au sec. Merci ! 🆕
+883. *(mikou5 (panneau))* Mes poissons à ranger par taille. 🆕
+884. *(mikou5 (demande))* Un bel étal, c’est un étal bien rangé. Du plus petit au plus grand, s’il te plaît ! 🆕
+885. *(mikou5 (consigne))* Touche les poissons du plus petit au plus grand. 🆕
+886. *(mikou5 (merci))* Superbe ! On dirait un orchestre. Merci. 🆕
+887. *(michou1 (panneau))* Ma pile de boîtes bouge toute seule. 🆕
+888. *(michou1 (demande))* Oh là là, la pile s’écroule ! Attrape les boîtes ! 🆕
+889. *(michou1 (consigne))* Touche les boîtes pendant qu’elles tombent. 🆕
+890. *(michou1 (merci))* Aucune bosse ! Merci, je ferai une pile moins haute. 🆕
+891. *(michou2 (panneau))* Je cherche quelqu’un pour battre la mesure. 🆕
+892. *(michou2 (demande))* Je joue un nouvel air de ukulélé. Tu tapes dans tes mains, bien en rythme ? 🆕
+893. *(michou2 (consigne))* Tape quand le cercle touche l’anneau. 🆕
+894. *(michou2 (merci))* Quel duo ! Merci, j’avais besoin de ça. 🆕
+895. *(michou3 (panneau))* Une corde de mon ukulélé a disparu. 🆕
+896. *(michou3 (demande))* Une corde de mon ukulélé a sauté, et elle a roulé je ne sais où. Tu la vois ? 🆕
+897. *(michou3 (consigne))* Fouille les caisses pour trouver la corde. 🆕
+898. *(michou3 (merci))* La voilà ! Merci, la musique peut reprendre. 🆕
+899. *(michou4 (panneau))* Je recompte ma caisse et je trouve toujours autre chose. 🆕
+900. *(michou4 (demande))* J’ai compté trois fois, et j’ai trois résultats. Tu comptes les pièces pour moi ? 🆕
+901. *(michou4 (consigne))* Compte les pièces, puis choisis le bon nombre. 🆕
+902. *(michou4 (merci))* C’est bien ça ! Merci, je vais pouvoir dormir. 🆕
+903. *(michou5 (panneau))* Un client a oublié son paquet. 🆕
+904. *(michou5 (demande))* Ce client est parti sans son paquet ! Tu cours le lui donner ? 🆕
+905. *(michou5 (consigne))* Porte le paquet au client sans croiser les chiens. 🆕
+906. *(michou5 (merci))* Il ne s’était rendu compte de rien. Merci ! 🆕
+907. *(ivan1 (panneau))* Un vase cassé à recoller. Chut. 🆕
+908. *(ivan1 (demande))* Ce vase est… tombé. Aide-moi à recoller les morceaux dans l’ordre, avant les visiteurs. 🆕
+909. *(ivan1 (consigne))* Touche les morceaux dans l’ordre, de 1 à 4. 🆕
+910. *(ivan1 (merci))* On ne voit presque rien. Merci, ça reste entre nous. 🆕
+911. *(ivan2 (panneau))* Une vitrine couverte de poussière. 🆕
+912. *(ivan2 (demande))* La poussière cache mes trésors. Tu passes un coup de chiffon sur la vitrine ? 🆕
+913. *(ivan2 (consigne))* Frotte la poussière pour l’enlever. 🆕
+914. *(ivan2 (merci))* On voit enfin ce qu’il y a dedans. Merci ! 🆕
+915. *(ivan3 (panneau))* Un squelette mal remonté. Il me manque la tête au bon endroit. 🆕
+916. *(ivan3 (demande))* Quelqu’un a remonté ce squelette à l’envers. De la tête à la queue, tu m’aides ? 🆕
+917. *(ivan3 (consigne))* Remets les os dans l’ordre montré. 🆕
+918. *(ivan3 (merci))* Il a retrouvé la tête sur les épaules. Merci ! 🆕
+919. *(ivan4 (panneau))* Les tableaux du musée penchent. 🆕
+920. *(ivan4 (demande))* Ce tableau penche, et ça me donne le tournis. Tu le tiens droit pendant que je règle le clou ? 🆕
+921. *(ivan4 (consigne))* Garde le tableau bien droit. 🆕
+922. *(ivan4 (merci))* Enfin droit ! Merci, je respire. 🆕
+923. *(ivan5 (panneau))* Un fossile près du musée. Venez avec un pinceau ! 🆕
+924. *(ivan5 (demande))* Regarde, un os dépasse de la terre ! Dégage-le doucement avec moi. 🆕
+925. *(ivan5 (consigne))* Frotte la terre pour découvrir le fossile. 🆕
+926. *(ivan5 (merci))* Quelle merveille ! Merci, c’est un beau jour pour le musée. 🆕
+927. *(mary1 (panneau))* Trois livres à remettre à leur place. 🆕
+928. *(mary1 (demande))* Ces trois livres ont leur place sur l’étagère : le rouge, le vert, puis le bleu. Tu les ranges ? 🆕
+929. *(mary1 (consigne))* Range les livres dans l’ordre montré. 🆕
+930. *(mary1 (merci))* Chaque livre à sa place. Merci, j’aime ce silence-là. 🆕
+931. *(mary2 (panneau))* Quelqu’un fait du bruit à la bibliothèque. 🆕
+932. *(mary2 (demande))* Chut… tu entends ? Quelqu’un ronfle derrière les étagères. Trouve qui ! 🆕
+933. *(mary2 (consigne))* Cherche derrière les étagères. 🆕
+934. *(mary2 (merci))* Le voilà ! Merci, on peut de nouveau lire en paix. 🆕
+935. *(mary3 (panneau))* Un livre oublié sur un banc. 🆕
+936. *(mary3 (demande))* Un lecteur a oublié un livre sur un banc, mais il ne sait plus lequel. Tu regardes ? 🆕
+937. *(mary3 (consigne))* Regarde les bancs pour trouver le livre. 🆕
+938. *(mary3 (merci))* Il n’a même pas pris le soleil. Merci ! 🆕
+939. *(mary4 (panneau))* Une page arrachée à recoller. 🆕
+940. *(mary4 (demande))* Cette page s’est arrachée. Tiens-la bien en face pendant que la colle sèche. 🆕
+941. *(mary4 (consigne))* Garde la page bien en place. 🆕
+942. *(mary4 (merci))* On ne voit plus rien. Merci pour ce livre. 🆕
+943. *(mary5 (panneau))* Il me faut quelqu’un pour tenir l’échelle. 🆕
+944. *(mary5 (demande))* Le livre est tout en haut. Tu tiens l’échelle ? Bien droite, surtout ! 🆕
+945. *(mary5 (consigne))* Garde l’échelle bien droite. 🆕
+946. *(mary5 (merci))* J’ai mon livre, et je suis entière. Merci ! 🆕
+947. *(lilly1 (panneau))* Un tableau plein de craie à effacer. 🆕
+948. *(lilly1 (demande))* Le tableau est couvert de craie. Tu l’effaces pendant que je prépare la leçon ? 🆕
+949. *(lilly1 (consigne))* Frotte la craie pour l’effacer. 🆕
+950. *(lilly1 (merci))* Un tableau tout neuf ! Merci, tu as un bon point. 🆕
+951. *(lilly2 (panneau))* Il me manque toujours une craie. Qui sait compter ? 🆕
+952. *(lilly2 (demande))* Je crois qu’il me manque des craies. Tu les comptes ? Applique-toi ! 🆕
+953. *(lilly2 (consigne))* Compte les craies, puis choisis le bon nombre. 🆕
+954. *(lilly2 (merci))* Très bien compté ! Merci, dix sur dix. 🆕
+955. *(lilly3 (panneau))* Un élève traîne en chemin. 🆕
+956. *(lilly3 (demande))* La leçon commence, et un élève regarde encore les oiseaux ! Tu me le ramènes ? 🆕
+957. *(lilly3 (consigne))* Ramène l’élève à l’école sans qu’il croise les oiseaux. 🆕
+958. *(lilly3 (merci))* Enfin assis ! Merci, la leçon peut commencer. 🆕
+959. *(lilly4 (panneau))* Un ballon coincé sur le toit de l’école. 🆕
+960. *(lilly4 (demande))* Les enfants ont envoyé leur ballon sur le toit. Il redescend en rebondissant, attrape-le ! 🆕
+961. *(lilly4 (consigne))* Touche le ballon pendant qu’il tombe. 🆕
+962. *(lilly4 (merci))* Le ballon est sauvé ! Merci de la part de toute la classe. 🆕
+963. *(lilly5 (panneau))* La cloche de l’école doit sonner à l’heure. 🆕
+964. *(lilly5 (demande))* C’est l’heure ! Tire la corde de la cloche, à coups bien réguliers. 🆕
+965. *(lilly5 (consigne))* Sonne quand le cercle touche l’anneau. 🆕
+966. *(lilly5 (merci))* À la seconde près ! Merci. 🆕
+967. *(jade1 (panneau))* Qui veut jouer à cache-cache ? Signé : Jade. 🆕
+968. *(jade1 (demande))* On joue à cache-cache ? Compte, et cherche-moi ! Tu ne me trouveras jamais ! 🆕
+969. *(jade1 (consigne))* Cherche Jade dans les buissons. 🆕
+970. *(jade1 (merci))* Oh, tu m’as trouvée ! Encore ! Non ? Bon… merci ! 🆕
+971. *(jade2 (panneau))* Mon cerf-volant tombe tout le temps. Signé : Jade. 🆕
+972. *(jade2 (demande))* Mon cerf-volant part toujours de travers. Tu m’aides à le garder dans le vent ? 🆕
+973. *(jade2 (consigne))* Garde le cerf-volant bien au milieu du vent. 🆕
+974. *(jade2 (merci))* Il est monté plus haut que le saloon ! Merci ! 🆕
+975. *(jade3 (panneau))* Il me faut quelqu’un pour tourner la corde. Signé : Jade. 🆕
+976. *(jade3 (demande))* Tu tournes la corde et moi, je saute ! Pas trop vite, hein ? 🆕
+977. *(jade3 (consigne))* Tourne la corde quand le cercle touche l’anneau. 🆕
+978. *(jade3 (merci))* Six d’affilée ! C’est mon record ! Merci ! 🆕
+979. *(jade4 (panneau))* Qui sait faire des ricochets ? Signé : Jade. 🆕
+980. *(jade4 (demande))* Papi Ed fait trois ricochets. Moi, zéro. Tu me montres ? 🆕
+981. *(jade4 (consigne))* Lance le caillou quand le curseur est dans le vert. 🆕
+982. *(jade4 (merci))* Trois ricochets ! Je vais le dire à papi. Merci ! 🆕
+983. *(jade5 (panneau))* J’ai perdu Stella, mon doudou cochon. Signé : Jade. 🆕
+984. *(jade5 (demande))* Je ne trouve plus Stella, mon doudou cochon. Elle doit avoir très peur, toute seule… 🆕
+985. *(jade5 (consigne))* Fouille partout pour trouver Stella. 🆕
+986. *(jade5 (merci))* Stella ! Elle dit que tu es son héro{s|ïne}. Merci, merci ! 🆕
+987. *(rouky1 (panneau))* Mon filet est plein de nœuds. 🆕
+988. *(rouky1 (demande))* Regarde-moi ces nœuds ! Défais-les dans l’ordre, sinon ça recommence. 🆕
+989. *(rouky1 (consigne))* Défais les nœuds dans l’ordre, de 1 à 5. 🆕
+990. *(rouky1 (merci))* Plus un seul nœud. Merci, les poissons vont râler. 🆕
+991. *(rouky2 (panneau))* Rox veut jouer et mon bras fatigue. 🆕
+992. *(rouky2 (demande))* Rox n’arrête jamais. Tu lui lances le bâton ? Loin, sinon il te regarde de travers. 🆕
+993. *(rouky2 (consigne))* Lance quand le curseur est dans le vert. 🆕
+994. *(rouky2 (merci))* Regarde-le, il dort déjà. Merci ! 🆕
+995. *(rouky3 (panneau))* Ma barque part sans moi. 🆕
+996. *(rouky3 (demande))* Ma barque s’en va ! Attrape la corde et tire, à coups réguliers ! 🆕
+997. *(rouky3 (consigne))* Tire quand le cercle touche l’anneau. 🆕
+998. *(rouky3 (merci))* La voilà au sec. Merci, elle est pressée, celle-là. 🆕
+999. *(rouky4 (panneau))* Plus un ver dans ma boîte. 🆕
+1000. *(rouky4 (demande))* Sans vers, pas de poissons. Tu creuses un peu avec moi ? Il m’en faut trois. 🆕
+1001. *(rouky4 (consigne))* Fouille les tas de terre : il y a trois vers. 🆕
+1002. *(rouky4 (merci))* Bien dodus ! Merci, ça va mordre. 🆕
+1003. *(rouky5 (panneau))* Ma botte est à l’eau. Sans moi dedans, heureusement. 🆕
+1004. *(rouky5 (demande))* Ma botte flotte là-bas ! Attrape-la quand une vague la soulève. 🆕
+1005. *(rouky5 (consigne))* Touche la botte quand elle sort de l’eau. 🆕
+1006. *(rouky5 (merci))* Un peu humide, mais c’est la mienne. Merci ! 🆕
+1007. *(mineur1 (panneau))* Mon wagonnet ne veut plus avancer. 🆕
+1008. *(mineur1 (demande))* Le wagonnet est coincé. On pousse ensemble ? À trois. Ou à deux. Enfin, en même temps ! 🆕
+1009. *(mineur1 (consigne))* Pousse quand le cercle touche l’anneau. 🆕
+1010. *(mineur1 (merci))* Il roule ! Merci. On est forts, nous deux. 🆕
+1011. *(mineur2 (panneau))* Des cailloux à trier. Moi, je les trouve tous jolis. 🆕
+1012. *(mineur2 (demande))* Il faut séparer les cailloux et le cuivre. Moi, je les trouve tous jolis. Tu m’aides ? 🆕
+1013. *(mineur2 (consigne))* Les cailloux à gauche, le cuivre à droite. 🆕
+1014. *(mineur2 (merci))* Oh, c’est beau, rangé comme ça. Merci ! 🆕
+1015. *(mineur3 (panneau))* Ma lanterne s’est éteinte. Il fait noir. 🆕
+1016. *(mineur3 (demande))* Ma lanterne s’est éteinte, et je n’aime pas trop le noir. Tu la rallumes ? 🆕
+1017. *(mineur3 (consigne))* Allume quand le curseur est dans le vert. 🆕
+1018. *(mineur3 (merci))* Ah, je vois mes pieds ! Merci. 🆕
+1019. *(mineur4 (panneau))* Je cherche mon casque. Il était sur ma tête, je crois. 🆕
+1020. *(mineur4 (demande))* J’ai perdu mon casque. J’ai regardé sur ma tête, il n’y est pas. Tu cherches ? 🆕
+1021. *(mineur4 (consigne))* Cherche derrière les rochers pour trouver le casque. 🆕
+1022. *(mineur4 (merci))* Mon casque ! Merci. Je vais le garder sur la tête, cette fois. 🆕
+1023. *(mineur5 (panneau))* J’apprends à compter jusqu’à dix. Après sept, c’est dur. 🆕
+1024. *(mineur5 (demande))* Je sais compter jusqu’à sept ! Après, ça se mélange. On compte jusqu’à dix ensemble ? 🆕
+1025. *(mineur5 (consigne))* Touche les nombres dans l’ordre, de 1 à 10. 🆕
+1026. *(mineur5 (merci))* Dix ! J’ai dit dix ! Merci, je vais le raconter à tout le monde. 🆕
+1027. *(golgolas1 (panneau))* Une jeune plante a soif, mais pas trop. 🆕
+1028. *(golgolas1 (demande))* Cette plante a soif. Donne-lui de l’eau, mais ne la noie pas. Écoute-la. 🆕
+1029. *(golgolas1 (consigne))* Arrose quand le curseur est dans le vert. 🆕
+1030. *(golgolas1 (merci))* Elle te sourit. Si, si. Merci. 🆕
+1031. *(golgolas2 (panneau))* Mes pierres ont perdu leur ordre. 🆕
+1032. *(golgolas2 (demande))* Mes pierres ont été dérangées. De la plus petite à la plus grande, et le calme reviendra. 🆕
+1033. *(golgolas2 (consigne))* Touche les pierres de la plus petite à la plus grande. 🆕
+1034. *(golgolas2 (merci))* L’harmonie est revenue. Merci. 🆕
+1035. *(golgolas3 (panneau))* Au crépuscule, les lucioles dansent. 🆕
+1036. *(golgolas3 (demande))* Les lucioles se réveillent. Attrape-en quelques-unes, doucement ; nous les relâcherons ensuite. 🆕
+1037. *(golgolas3 (consigne))* Touche les lucioles qui volent. 🆕
+1038. *(golgolas3 (merci))* Regarde-les repartir… Merci d’avoir été si dou{x|ce}. 🆕
+1039. *(golgolas4 (panneau))* Un cerf passe parfois ici. Il faut savoir attendre. 🆕
+1040. *(golgolas4 (demande))* Un cerf approche. Reste immobile, comme un arbre. 🆕
+1041. *(golgolas4 (consigne))* Ne touche à rien : laisse le cerf approcher. 🆕
+1042. *(golgolas4 (merci))* Il t’a regardé{|e} dans les yeux. C’est un grand honneur. Merci. 🆕
+1043. *(golgolas5 (panneau))* Une pousse déracinée à replanter. 🆕
+1044. *(golgolas5 (demande))* Le vent a déraciné cette pousse. Le trou, la pousse, la terre, puis l’eau. Veux-tu m’aider ? 🆕
+1045. *(golgolas5 (consigne))* Replante la pousse dans l’ordre montré. 🆕
+1046. *(golgolas5 (merci))* Dans cent ans, elle fera de l’ombre. Merci. 🆕
+1047. *(merlin1 (panneau))* Mes fioles tombent de l’étagère. Toutes seules, je le jure. 🆕
+1048. *(merlin1 (demande))* Mes fioles ! Attrape-les, et surtout, n’en renverse pas sur tes chaussures ! 🆕
+1049. *(merlin1 (consigne))* Touche les fioles pendant qu’elles tombent. 🆕
+1050. *(merlin1 (merci))* Aucune explosion. Une belle journée ! Merci. 🆕
+1051. *(merlin2 (panneau))* Une potion de la mauvaise couleur. 🆕
+1052. *(merlin2 (demande))* Je ne sais plus quelles couleurs mélanger. Si je me trompe, tout devient mauve. Tu m’aides ? 🆕
+1053. *(merlin2 (consigne))* Choisis la bonne couleur. 🆕
+1054. *(merlin2 (merci))* La bonne couleur du premier coup ! Enfin, presque. Merci. 🆕
+1055. *(merlin3 (panneau))* Mon balai s’est sauvé. Encore. 🆕
+1056. *(merlin3 (demande))* Mon balai refuse de balayer, il préfère courir ! Attrape-le ! 🆕
+1057. *(merlin3 (consigne))* Touche le balai chaque fois qu’il passe. 🆕
+1058. *(merlin3 (merci))* Au coin, vilain balai ! Merci. 🆕
+1059. *(merlin4 (panneau))* Mon chapeau vole, et je ne suis pas dessous. 🆕
+1060. *(merlin4 (demande))* J’ai éternué un sort, et mon chapeau s’est envolé. Tu peux me l’attraper ? 🆕
+1061. *(merlin4 (consigne))* Touche le chapeau qui vole. 🆕
+1062. *(merlin4 (merci))* Ah, ma tête avait froid. Merci ! 🆕
+1063. *(merlin5 (panneau))* Un mot de ma formule s’est échappé. 🆕
+1064. *(merlin5 (demande))* J’ai la formule sur le bout de la langue, mais il manque des mots. Tu les retrouves ? 🆕
+1065. *(merlin5 (consigne))* Choisis le mot qui manque. 🆕
+1066. *(merlin5 (merci))* Mais oui, bien sûr ! Merci. Reste un peu loin, au cas où. 🆕
+1067. *(lony1 (panneau))* J’ai perdu Mister Bunny. Signé : Lony. 🆕
+1068. *(lony1 (demande))* Mister Bunny a disparu. Il n’aime pas être seul. Tu m’aides à le chercher ? 🆕
+1069. *(lony1 (consigne))* Cherche Mister Bunny dans les buissons. 🆕
+1070. *(lony1 (merci))* Mister Bunny ! Il dit qu’il n’a même pas eu peur. Merci. 🆕
+1071. *(lony2 (panneau))* Je n’aime pas aller à l’école tout seul. Signé : Lony. 🆕
+1072. *(lony2 (demande))* Tu veux bien faire le chemin de l’école avec moi ? Je connais la route, mais à deux, c’est mieux. 🆕
+1073. *(lony2 (consigne))* Accompagne Lony jusqu’à l’école en évitant les cailloux. 🆕
+1074. *(lony2 (merci))* On est arrivés ! Merci. Demain, je saurai le faire. 🆕
+1075. *(lony3 (panneau))* Il y a un monstre sous mon lit. Signé : Lony. 🆕
+1076. *(lony3 (demande))* Il y a un monstre sous mon lit. Mister Bunny l’a vu aussi. Tu le chasses ? 🆕
+1077. *(lony3 (consigne))* Touche le monstre chaque fois qu’il passe. 🆕
+1078. *(lony3 (merci))* Il est parti ! C’était peut-être une chaussette. Merci. 🆕
+1079. *(lony4 (panneau))* L’oreille de Mister Bunny est décousue. Signé : Lony. 🆕
+1080. *(lony4 (demande))* L’oreille de Mister Bunny s’est décousue. Tu sais coudre ? Doucement, il est courageux, mais quand même. 🆕
+1081. *(lony4 (consigne))* Couds quand le cercle touche l’anneau. 🆕
+1082. *(lony4 (merci))* Il entend encore mieux qu’avant. Merci ! 🆕
+1083. *(lony5 (panneau))* Qui veut faire la course avec moi ? Signé : Lony. 🆕
+1084. *(lony5 (demande))* On fait la course ? Jusqu’au bout, là-bas ! Prêt{|e} ? 🆕
+1085. *(lony5 (consigne))* Appuie vite sur ◀ et ▶, l’un après l’autre (au clavier : les flèches). 🆕
+1086. *(lony5 (merci))* Ouah, on a couru comme le vent ! Merci, c’était trop bien. 🆕
+1087. *(bynou1 (panneau))* Bynou est monté dans un arbre et n’ose plus descendre. Signé : Jade. 🆕
+1088. *(bynou1 (demande))* Bynou miaule, tout en haut d’un arbre. Il n’ose plus descendre. 🆕
+1089. *(bynou1 (consigne))* Ne touche à rien : laisse Bynou descendre. 🆕
+1090. *(bynou1 (merci))* Bynou est en bas. Il fait comme si de rien n’était. 🆕
+1091. *(bynou2 (panneau))* Bynou a perdu sa pelote de laine. Signé : Jade. 🆕
+1092. *(bynou2 (demande))* Bynou tourne en rond et miaule devant les buissons. Il a perdu sa pelote. 🆕
+1093. *(bynou2 (consigne))* Fouille les buissons pour trouver la pelote. 🆕
+1094. *(bynou2 (merci))* Bynou attrape sa pelote et ronronne très fort. 🆕
+1095. *(bynou3 (panneau))* Bynou est coincé dans un tonneau. Signé : Suzie. 🆕
+1096. *(bynou3 (demande))* Une queue dépasse d’un tonneau. C’est Bynou, et il est coincé ! 🆕
+1097. *(bynou3 (consigne))* Tire doucement quand le curseur est dans le vert. 🆕
+1098. *(bynou3 (merci))* Bynou sort d’un bond et secoue ses moustaches. 🆕
+1099. *(bynou4 (panneau))* Bynou s’est enfui en ville. Ramenez-le à la maison ! Signé : Ed. 🆕
+1100. *(bynou4 (demande))* Bynou est bien loin de chez lui ! Il a l’air prêt à te suivre. 🆕
+1101. *(bynou4 (consigne))* Ramène Bynou chez Ed sans croiser les chiens. 🆕
+1102. *(bynou4 (merci))* Bynou est rentré. Ed lui a déjà servi à manger. 🆕
+1103. *(bynou5 (panneau))* Un chat rôde autour de mes poissons. Signé : Mikou. 🆕
+1104. *(bynou5 (demande))* Bynou fixe les poissons de Mikou. Il remue déjà le derrière… 🆕
+1105. *(bynou5 (consigne))* Protège le poisson quand le curseur est dans le vert. 🆕
+1106. *(bynou5 (merci))* Bynou repart la tête haute. Le poisson est sauvé. 🆕
 
 ## Igor (la forge)
 
-1101. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
-1102. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
-1103. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
-1104. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
+1107. *(quête « La forge d’Igor »)* Ah, te voilà ! Tu as eu ma lettre. J'aimerais t'apprendre à forger ton propre équipement. 🆕
+1108. *(quête « La forge d’Igor »)* Mais mon vieux four est trop petit. Il faut en bâtir un gros, là, au fond de la forge : 60 pierres et 30 bois, et un bon coup de marteau. 🆕
+1109. *(quête « La forge d’Igor »)* Ensuite, il te faudra des patrons. Je commence par celui d'un pantalon renforcé : 50 pierres et 10 tissus. Le tissu, on le trouve parfois sur les monstres. 🆕
+1110. *(quête « La forge d’Igor »)* Le voilà, ton gros four ! Choisis un patron, apporte les composants, et à toi de forger. 🆕
 
 ## Jojo (épée et clé de la caverne)
 
-1105. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
-1106. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
-1107. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
+1111. *(quête « Des monstres à la caverne »)* Ah, te voilà. Franck n'a pas rêvé : quelque chose rôde, le soir, près de la vieille grille. 🆕
+1112. *(quête « Des monstres à la caverne »)* Prends cette épée, et la clé de la grille, tout à l'est de ta ferme. La caverne sombre est derrière. 🆕
+1113. *(quête « Des monstres à la caverne »)* Sois prudent. Si ça tourne mal, Hailey saura te remettre sur pied. 🆕
 
 ## Courrier (lettre de Golgolas)
 
-1108. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
-1109. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
-1110. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
+1114. *(courrier)* « Bien le bonjour, {jeune bâtisseur|jeune bâtisseuse}. On m'a parlé de toi : il paraît que tu sais retaper ce que d'autres laissent tomber. 🆕
+1115. *(courrier)* Je m'appelle Golgolas. Je vis depuis longtemps dans un centre caché, au sud de la gare. Je me débrouillais bien… jusqu'à ce qu'une météorite l'écrase.
+1116. *(courrier)* Seul, je n'y arriverai pas. J'ai retiré les planches qui barraient le chemin, au sud de la gare. Viens, je t'en prie. — Golgolas »
 
 ## Messages à l’écran
 
-1111. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
-1112. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
+1117. *(main.js)* 🪑 Meuble gardé dans le sac. 🆕
+1118. *(main.js)* 📬 Une lettre du Maire t’attend dans la boîte aux lettres ! 🆕
 
 ## Décor (le héros commente)
 
-1113. *(house)* Un jour cette cabane sera plus belle.
-1114. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
-1115. *(fence)* Une solide clôture en bois.
-1116. *(water)* L'eau est claire. Je crois voir des têtards.
-1117. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
-1118. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
-1119. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
-1120. *(gate)* J'entends des bruits visqueux.
-1121. *(coop)* Le poulailler. On entend glousser là-dedans.
-1122. *(pigsty)* La porcherie. Ça sent… la porcherie.
-1123. *(barn)* La bergerie. Une bêle bergerie !
-1124. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
-1125. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
-1126. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
-1127. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
-1128. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
-1129. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
-1130. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
-1131. *(station)* La petite gare. Le train ne repassera pas avant un moment.
-1132. *(rails)* La voie ferrée. Elle file vers le sud.
-1133. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
-1134. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
-1135. *(T)* Une table en bois, avec une tasse oubliée dessus.
-1136. *(P)* Une plante verte. Elle a l'air de bien se porter.
-1137. *(C)* Un coffre. Vide, pour l'instant.
-1138. *(N)* Un nid douillet, plein de paille.
-1139. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
-1140. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
-1141. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
-1142. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
-1143. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
-1144. *(B)* Un lit fait au carré.
-1145. *(F)* La fontaine du village. L'eau chante doucement.
-1146. *(L)* Un lampadaire en fer forgé.
-1147. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
-1148. *(b)* Un simple banc.
-1149. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
-1150. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
-1151. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
-1152. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
-1153. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
-1154. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
-1155. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
-1156. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
-1157. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
-1158. *(sea)* La mer. Des voiliers attendent la marée.
-1159. *(O)* Le four du restaurant.
-1160. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
-1161. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
-1162. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
-1163. *(treeWild)* Des arbres serrés. Impossible de passer par là.
-1164. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
-1165. *(rockGrange)* De la roche dure.
-1166. *(wallGrange)* Des planches couvertes de toiles d'araignée.
+1119. *(house)* Un jour cette cabane sera plus belle.
+1120. *(grange)* La vieille grange. On dirait qu'elle appelle à l'aide…
+1121. *(fence)* Une solide clôture en bois.
+1122. *(water)* L'eau est claire. Je crois voir des têtards.
+1123. *(luna)* Une belle maison. Il y a encore des cartons derrière la fenêtre.
+1124. *(franck)* Les volets sont fermés. Franck dort le jour : il travaille la nuit.
+1125. *(franckOpen)* L'intérieur semble cosy ! Franck dort le jour : il travaille la nuit.
+1126. *(gate)* J'entends des bruits visqueux.
+1127. *(coop)* Le poulailler. On entend glousser là-dedans.
+1128. *(pigsty)* La porcherie. Ça sent… la porcherie.
+1129. *(barn)* La bergerie. Une bêle bergerie !
+1130. *(houseRuin)* Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.
+1131. *(grangeRuin)* La grange tient à peine debout. Impossible d'entrer pour l'instant.
+1132. *(hailey)* Une petite maison rose, avec des fleurs aux fenêtres.
+1133. *(remy)* La maison de Remy. Ça sent les herbes fraîches et le bouillon.
+1134. *(ed)* Une grande maison à étages. Un petit vélo rose attend devant la porte.
+1135. *(clinic)* La clinique du quartier. On y soigne les bobos… et les gens épuisés.
+1136. *(myst)* Une vieille maison sombre, un peu à l'écart. Les rideaux sont tirés.
+1137. *(station)* La petite gare. Le train ne repassera pas avant un moment.
+1138. *(rails)* La voie ferrée. Elle file vers le sud.
+1139. *(sheriff)* Le bureau du shérif. Une étoile dorée, des barreaux à la fenêtre. Jojo veille sur le village.
+1140. *(K)* Le plan de travail. Il ne manque plus qu'un bon repas.
+1141. *(T)* Une table en bois, avec une tasse oubliée dessus.
+1142. *(P)* Une plante verte. Elle a l'air de bien se porter.
+1143. *(C)* Un coffre. Vide, pour l'instant.
+1144. *(N)* Un nid douillet, plein de paille.
+1145. *(resto)* Le restaurant. Ça sent bon la cuisine. 🆕
+1146. *(ecole)* L’école de Mme Mytooth. Ouverte de 10 h à 16 h en semaine. 🆕
+1147. *(Y)* Une botte de foin. Ça gratte rien qu'à la regarder.
+1148. *(X)* Des cartons de déménagement. « Fragile », écrit à la main.
+1149. *(A)* Un vieux fauteuil, creusé juste là où l'on s'assoit.
+1150. *(B)* Un lit fait au carré.
+1151. *(F)* La fontaine du village. L'eau chante doucement.
+1152. *(L)* Un lampadaire en fer forgé.
+1153. *(Lon)* Un lampadaire. Il brille de nouveau, grâce à moi !
+1154. *(b)* Un simple banc.
+1155. *(f)* Des fleurs bien entretenues. Quelqu'un en prend soin.
+1156. *(treeTown)* Un grand arbre qui fait de l'ombre à la place.
+1157. *(bar)* Le saloon d’Ed. Ça sent le bois ciré et la limonade.
+1158. *(signWest)* Un panneau en bois. Les flèches indiquent les fermes, les résidences, le ranch et le centre-ville.
+1159. *(fenceRanch)* Une solide clôture de ranch. Les chevaux ont de la place pour galoper.
+1160. *(ranchHouse)* La maison du Maire. Une belle véranda… Manu ne se refuse rien.
+1161. *(ranchBarn)* La grange du ranch. Ça sent le foin et le cheval.
+1162. *(warehouse)* Un entrepôt du port. Des caisses partout, des noms de villes lointaines peints dessus.
+1163. *(whale)* Un immense squelette de baleine, échoué là depuis des lunes. Les côtes blanchies sont grandes comme des barques… Il doit y avoir une histoire derrière ça. 🆕
+1164. *(sea)* La mer. Des voiliers attendent la marée.
+1165. *(O)* Le four du restaurant.
+1166. *(cliff)* Une falaise de terre rouge. Le centre-ville est perché sur son plateau.
+1167. *(river)* La rivière fait le tour du centre-ville. L’eau est fraîche et claire.
+1168. *(treeForest)* Un grand arbre de la forêt. Avec la hache, je pourrais le couper…
+1169. *(treeWild)* Des arbres serrés. Impossible de passer par là.
+1170. *(rockWild)* Un rocher énorme. Ma pioche ne lui ferait rien.
+1171. *(rockGrange)* De la roche dure.
+1172. *(wallGrange)* Des planches couvertes de toiles d'araignée.

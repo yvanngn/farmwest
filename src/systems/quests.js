@@ -6,7 +6,8 @@ import { isRepaired } from './repair.js';
 import { XP, level } from './level.js';
 import { stats } from './stats.js';
 import { CHAPITRES } from '../data/fil.js';
-import { CH_STEPS, nuitEntendue, PAGE_CABANE, brancheChapitres } from './fil.js';
+import { CH_STEPS, nuitEntendue, PAGE_CABANE, brancheChapitres, brancheFini } from './fil.js';
+import { ghostQ } from './ghost.js';
 import { HORS_LA_LOI, PRIMES_TXT } from '../data/horslaloi.js';
 import { fill } from '../data/messages.js';
 import { COUPURES } from '../data/gazette.js';
@@ -253,20 +254,29 @@ export function questProgress(S, id) {
   return { q, done, cur: cur < 0 ? q.steps.length : cur };
 }
 
-// 17/12 : les chapitres 2 à 7 du fil rouge : un seul ouvert à la fois (le précédent fini, et le niveau atteint).
-const TITRES = { fil2: 'La dame du cimetière', fil3: 'Ce que le village raconte', fil4: 'Le Ghostbuster', fil5: 'L’enquête', fil6: 'Le secret de Rouky', fil7: 'La cave' };
+// 17/12 : le fil rouge, un seul chapitre ouvert à la fois. 18/12 (l'utilisateur) : 10 chapitres, au rythme du joueur :
+// le suivant s'ouvre « apres » jours après la fin du précédent (jour noté la première fois qu'on le voit fini), plus un niveau minimum.
+const TITRES = { fil2: 'La dame du cimetière', fil3: 'Ce que le village raconte', fil4: 'Le Ghostbuster', fil5: 'L’enquête', dale: 'Sur les traces de Dale', fil6: 'Le secret de Rouky', preuve: 'La preuve', pere: 'Le père', fil7: 'La cave' };
 const finie = (S, id) => QUESTS[id].steps.every(s => s.done(S));
+const jourNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
+// Jour où ce chapitre a été fini (noté une fois), ou null.
+export function finiLe(S, id) {
+  if (!finie(S, id)) return null; const q = ghostQ(S), f = (q.fin ||= {}); if (f[id] == null) f[id] = jourNo(S); return f[id];
+}
+const pret = (S, i) => { const c = CHAPITRES[i], d = finiLe(S, CHAPITRES[i - 1].id); return d != null && jourNo(S) >= d + c.apres; };
 CHAPITRES.forEach((c, i) => { if (!i) return; const avant = CHAPITRES[i - 1].id;
-  QUESTS[c.id] = { n: `Chapitre ${i + 1} — ${TITRES[c.id]}`, i: '📖', main: true, fil: i + 1, order: 100, xp: 60, steps: CH_STEPS[c.id], unlock: S => level(S) >= c.niv && finie(S, avant) && QUESTS[avant].unlock(S) }; });
+  QUESTS[c.id] = { n: `Chapitre ${i + 1} — ${TITRES[c.id]}`, i: '📖', main: true, fil: i + 1, order: 100, xp: 60, steps: CH_STEPS[c.id], unlock: S => QUESTS[avant].unlock(S) && pret(S, i) && level(S) >= c.niv }; });
 brancheChapitres((S, ch) => ch === 'cabane' ? isRepaired(S, 'house') : QUESTS[ch].unlock(S));
+brancheFini((S, id) => finie(S, id));
 // 17/12 : une quête secondaire par avis de recherche trouvé dans la gazette
 for (const [id, H] of Object.entries(HORS_LA_LOI)) QUESTS['prime_' + id] = { n: fill(PRIMES_TXT.quete, { n: H.n }), i: '🤠', unlock: S => !!(S.primes && S.primes[id]), steps: [
   { id: 'capturer', t: fill(PRIMES_TXT.capturer, { n: H.n, ou: H.ou }), done: S => !!(S.primes && ['pris', 'livre'].includes(S.primes[id])) },
   { id: 'livrer', t: fill(PRIMES_TXT.livrer, { prime: H.prime }), done: S => !!(S.primes && S.primes[id] === 'livre') }] };
-// Où en est l'histoire : { fait, total, attend } ; attend = niveau du prochain chapitre quand il faut encore progresser (sinon null).
+// Où en est l'histoire : { fait, total, attend, bientot } ; attend = niveau minimum qui manque ; bientot = la suite vient dans quelques jours.
 export function filEtat(S) {
   const i = CHAPITRES.findIndex(c => !finie(S, c.id)); if (i < 0) return { fait: CHAPITRES.length, total: CHAPITRES.length, attend: null };
-  return { fait: i, total: CHAPITRES.length, attend: level(S) < CHAPITRES[i].niv ? CHAPITRES[i].niv : null };
+  const ouvert = QUESTS[CHAPITRES[i].id].unlock(S);
+  return { fait: i, total: CHAPITRES.length, attend: !ouvert && level(S) < CHAPITRES[i].niv ? CHAPITRES[i].niv : null, bientot: !ouvert && level(S) >= CHAPITRES[i].niv };
 }
 
 // 27/11 (soir, chantier « début du jeu ») : la semaine du Maire — une quête par lettre (jour 1 à 7), objectifs du jour.

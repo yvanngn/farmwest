@@ -1,11 +1,15 @@
 // 17/12 : le fil rouge (data/fil.js) : témoins, enquête, trappe, cave, fin. L'état vit dans S.quests.ghost (avec fantome.js). Logique pure.
-import { CHAPITRES, TEMOINS, ENQUETEURS, BESOIN, TRAPPES, CAVE, CAVE_SPAWN, CAVE_COFFRE, FIL, JOURNAL, JOURNAL_TXT } from '../data/fil.js';
+import { CHAPITRES, TRACES, LETTRE, TEMOINS, ENQUETEURS, BESOIN, TRAPPES, CAVE, CAVE_SPAWN, CAVE_COFFRE, FIL, JOURNAL, JOURNAL_TXT } from '../data/fil.js';
 import { ghostQ } from './ghost.js';
 import { levelOf } from './level.js';
 import { add } from './inventory.js';
 import { fill } from '../data/messages.js';
 
 const lvl = S => levelOf(S.pxp || 0), NIV = id => CHAPITRES.find(c => c.id === id).niv;
+const ouvert = { f: () => false };   // branché par quests.js : ce chapitre est-il ouvert ?
+export const brancheChapitres = f => { ouvert.f = f; };
+const ch = (S, id) => ouvert.f(S, id);
+export const nbTraces = S => TRACES.filter(t => (lu(S).traces || {})[t.id]).length;
 const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 const lu = S => (S.quests && S.quests.ghost) || {};
 const entendus = S => lu(S).dit || {};
@@ -15,11 +19,14 @@ export const ch3Fini = S => nbTemoins(S, 'f') >= BESOIN.f && nbTemoins(S, 'h') >
 // Ce que cet habitant peut nous apprendre maintenant : 'temoin', 'indice', 'aveu', ou null.
 export function aDire(S, id) {
   const q = lu(S), d = entendus(S);
-  if (TEMOINS[id] && !d[id] && q.vu && !ch3Fini(S) && nbTemoins(S, TEMOINS[id]) < BESOIN[TEMOINS[id]] && lvl(S) >= NIV('fil3')) return 'temoin';
-  if (ENQUETEURS.includes(id) && !d[id] && q.parle && !q.compris && lvl(S) >= NIV('fil5')) return 'indice';
-  if (id === 'rouky' && q.compris && !q.abriPaye && !q.abriCasse && q.aveuNon !== dayNo(S) && lvl(S) >= NIV('fil6')) return 'aveu';
+  if (TEMOINS[id] && !d[id] && q.vu && !ch3Fini(S) && nbTemoins(S, TEMOINS[id]) < BESOIN[TEMOINS[id]] && ch(S, 'fil3')) return 'temoin';
+  if (ENQUETEURS.includes(id) && !d[id] && q.parle && !q.doute && ch(S, 'fil5')) return 'indice';
+  if (id === 'rouky' && !q.abriPaye && !q.abriCasse && q.aveuNon !== dayNo(S) && ch(S, 'fil6')) return 'aveu';
+  if (id === 'luna' && q.malle && !q.compris && ch(S, 'preuve')) return 'preuve';
   return null;
 }
+const fini = { f: () => false };   // branché par quests.js : ce chapitre est-il fini ?
+export const brancheFini = f => { fini.f = f; };
 const pense = (g, lines, onEnd) => g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines, ...(onEnd ? { onEnd } : {}) });
 // L'habitant parle (avant sa conversation du jour). Renvoie true s'il avait quelque chose à dire.
 export function filTalk(g, id, say, prix = 1000, choix = ['Payer', 'Plus tard.'], textes = {}) {
@@ -32,10 +39,11 @@ export function filTalk(g, id, say, prix = 1000, choix = ['Payer', 'Plus tard.']
       S.money -= prix; q.abriPaye = true; say(textes.ok); } });
     return true;
   }
+  if (k === 'preuve') { say(FIL.preuve_luna, { onEnd: () => { q.compris = true; g.bus.emit('sfx', 'levelup'); pense(g, FIL.compris); } }); return true; }
   (q.dit ||= {})[id] = 1; g.bus.emit('sfx', 'collect');
   if (k === 'temoin') { say(FIL['temoin_' + id], { onEnd: () => { if (ch3Fini(S) && !q.deux) { q.deux = true; pense(g, FIL.deuxAffaires); } } }); return true; }
-  const n = nbIndices(S), fini = n >= BESOIN.enquete; if (fini) q.compris = true;
-  say(FIL['indice_' + id], { onEnd: () => { if (fini) { g.bus.emit('sfx', 'levelup'); pense(g, FIL.compris); } else g.bus.emit('toast', fill(FIL.piste, { n, max: BESOIN.enquete })); } });
+  const n = nbIndices(S), fini = n >= BESOIN.enquete; if (fini) q.doute = true;
+  say(FIL['indice_' + id], { onEnd: () => { if (fini) { g.bus.emit('sfx', 'levelup'); pense(g, FIL.doute); } else g.bus.emit('toast', fill(FIL.piste, { n, max: BESOIN.enquete })); } });
   return true;
 }
 // ---------- La trappe et la cave ----------
@@ -46,7 +54,7 @@ export function filAct(g, tx, ty, enter) {
   if (trappeAt(S, tx, ty)) {
     const q = lu(S);
     if (!q.malle) { pense(g, FIL.trappe); g.bus.emit('sfx', 'denied'); return 'trappe'; }
-    if (!q.cave && lvl(S) < NIV('fil7')) { pense(g, [fill(FIL.trappeTropTot[0], { n: NIV('fil7') })]); return 'trappe'; }
+    if (!q.cave && !ch(S, 'fil7')) { pense(g, FIL.trappeTropTot); return 'trappe'; }
     const premiere = !q.cave; ghostQ(S).cave = true; g.bus.emit('sfx', 'door');
     if (enter) enter(g, CAVE, { ...CAVE_SPAWN }); if (premiere) pense(g, FIL.cave); return 'cave';
   }
@@ -79,20 +87,29 @@ export function initFil(S) {
   const q = lu(S); if (!S.quests || !S.quests.ghost) return;
   if (!q.fil2) { q.fil2 = 1; const pg = ids => { for (const p of JOURNAL) if (ids.includes(p.ch)) (q.pages ||= {})[p.id] ||= 1; };   // chapitres déjà passés avant le journal : leurs pages sont lues
     if (q.sourd || q.parle) pg(['cabane', 'fil2']); if (q.parle) pg(['fil3', 'fil4']); if (q.compris) pg(['fil5']); if (q.malle || q.abriCasse) pg(['fil6']); if (q.rendu) pg(['fil7']); }
-  if (q.fil) return; q.fil = 1;
+  if (!q.fil) { q.fil = 1;
   const tous = ids => { q.dit ||= {}; for (const id of ids) q.dit[id] = 1; };
   if (q.parle) { tous(Object.keys(TEMOINS)); q.deux = true; }
   if (q.abriPaye || q.abriCasse) { tous(ENQUETEURS); q.compris = q.aveu = true; }
-  if (q.abriCasse) { q.malle = true; if ((S.inv && S.inv.squelette) || q.rendu) q.cave = q.reste = true; }
+  if (q.abriCasse) { q.malle = true; if ((S.inv && S.inv.squelette) || q.rendu) q.cave = q.reste = true; } }
+  if (!q.fil10) { q.fil10 = 1;   // 18/12 : 10 chapitres. Une partie déjà avancée garde sa place (chapitres nouveaux comptés faits s'ils sont dépassés).
+    const pg = ids => { for (const p of JOURNAL) if (ids.includes(p.ch)) (q.pages ||= {})[p.id] = 1; };
+    if (q.compris && !q.doute) { q.doute = 1; q.traces = { t1: 1, t2: 1 }; pg(['fil5', 'dale']); if (q.aveu || q.abriPaye || q.abriCasse) pg(['fil6']); if (q.malle || q.abriCasse) { q.pere = 1; pg(['fil6', 'preuve', 'pere']); } }
+    (q.fin ||= {}); for (const c of CHAPITRES) if (fini.f(S, c.id)) q.fin[c.id] ??= dayNo(S) - 99; }
 }
 // ---------- Le journal de Mélody : des pages à des endroits précis, imposées par la quête ----------
 export const pageLue = (S, id) => !!(lu(S).pages && lu(S).pages[id]);
 export const pagesLues = S => JOURNAL.filter(p => pageLue(S, p.id));
-const ouvert = { f: () => false };   // branché par quests.js : ce chapitre est-il ouvert ?
-export const brancheChapitres = f => { ouvert.f = f; };
 export const pagesIci = S => JOURNAL.filter(p => p.scene === S.scene && !pageLue(S, p.id) && ouvert.f(S, p.ch));
+const pres = (S, o) => o.scene === S.scene && Math.hypot(o.x + .5 - S.x, o.y + .6 - S.y) < 1.2;
+export const tracesIci = S => ch(S, 'dale') ? TRACES.filter(t => t.scene === S.scene && !(lu(S).traces || {})[t.id]) : [];
+export const lettreIci = S => ch(S, 'pere') && !lu(S).pere && LETTRE.scene === S.scene;
 export function journalTick(g) {
-  const S = g.S, p = pagesIci(S).find(o => Math.hypot(o.x + .5 - S.x, o.y + .6 - S.y) < 1.2); if (!p) return null;
+  const S = g.S, t = tracesIci(S).find(o => pres(S, o));
+  if (t) { const q = ghostQ(S); (q.traces ||= {})[t.id] = 1; g.bus.emit('sfx', 'collect'); const n = nbTraces(S);
+    pense(g, [t.t], () => { g.bus.emit('toast', fill(FIL.trace, { n, max: TRACES.length })); if (n >= TRACES.length) pense(g, FIL.rouky_piste); }); return t.id; }
+  if (lettreIci(S) && pres(S, LETTRE)) { ghostQ(S).pere = true; g.bus.emit('sfx', 'levelup'); pense(g, FIL.lettre); return 'lettre'; }
+  const p = pagesIci(S).find(o => Math.hypot(o.x + .5 - S.x, o.y + .6 - S.y) < 1.2); if (!p) return null;
   const q = ghostQ(S); (q.pages ||= {})[p.id] = 1; g.bus.emit('sfx', 'levelup');
   g.bus.emit('say', { name: JOURNAL_TXT.titre, color: '#e8d8b0', lines: ['« ' + p.t + ' »'], onEnd: () => g.bus.emit('toast', fill(JOURNAL_TXT.trouve, { n: pagesLues(S).length, max: JOURNAL.length })) }); return p.id;
 }
@@ -112,14 +129,16 @@ export const CH_STEPS = {
     { id: 'parle', t: 'Retourner au cimetière et parler au fantôme', done: S => !!lu(S).parle }
   ],
   fil5: [
-    { id: 'indices', t: 'Réunir 4 indices sur Mélody et Dale (Luna, Mary, Igor, Remy, Suzie)', done: S => nbIndices(S) >= BESOIN.enquete || !!lu(S).compris },
-    { id: 'compris', t: 'Comprendre ce qui relie les deux disparus', done: S => !!lu(S).compris }
+    { id: 'indices', t: 'Réunir 4 indices sur Mélody et Dale (Luna, Mary, Igor, Remy, Suzie)', done: S => nbIndices(S) >= BESOIN.enquete || !!lu(S).doute }
   ],
+  dale: TRACES.map(t => ({ id: t.id, t: t.ou, done: S => !!(lu(S).traces || {})[t.id] })),
   fil6: [
     { id: 'aveu', t: 'Faire parler Rouky, à la cabane du pêcheur', done: S => !!lu(S).aveu || !!lu(S).abriPaye },
     { id: 'abri', t: 'Payer Rouky (1 000 $) et démolir son abri à la pioche (500 coups)', done: S => !!lu(S).abriCasse },
     { id: 'malle', t: 'Ouvrir la malle de Dale', done: S => !!lu(S).malle }
   ],
+  preuve: [{ id: 'compris', t: 'Demander à Luna, à la mairie, un papier signé de la main de Dale', done: S => !!lu(S).compris }],
+  pere: [{ id: 'lettre', t: LETTRE.ou, done: S => !!lu(S).pere }],
   fil7: [
     { id: 'cave', t: 'Ouvrir la trappe de ta maison et descendre à la cave', done: S => !!lu(S).cave },
     { id: 'reste', t: 'Retrouver Mélody', done: S => !!lu(S).reste },

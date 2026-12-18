@@ -18,8 +18,8 @@ test('17/12 : couché(e) avant 22 h, on entend quand même les pleurs (racontés
   for (const [d, k] of [[2, 'n1'], [3, 'n2'], [4, 'n3']]) { S.day = d; ghostNuit(S); assert.equal(ghostTick(g), k); assert.equal(ghostTick(g), null); }
   S.day = 5; ghostNuit(S); assert.equal(ghostTick(g), null, 'plus rien ensuite'); assert.ok(nuitEntendue(S));
 });
-// 17/12 (histoire de l'utilisateur) : le fil rouge en 7 chapitres, du premier jour au niveau 10
-test('17/12 : Mélodie — les 7 chapitres se suivent, un seul ouvert à la fois, jusqu’à la fin', async () => {
+// 17/12 (histoire de l'utilisateur) : le fil rouge, 10 chapitres au rythme du joueur (18/12)
+test('18/12 : Mélody — les 10 chapitres se suivent, un seul ouvert à la fois, jusqu’à la fin', async () => {
   const F = await import('../src/systems/fantome.js'), { LEVELS } = await import('../src/systems/level.js'), { talk, registerNPC, placeNPC, socialNewDay } = await import('../src/systems/social.js');
   const N = await import('../src/data/npcs.js'), { QUESTS, filEtat } = await import('../src/systems/quests.js'), { act } = await import('../src/systems/actions.js'), { aDire } = await import('../src/systems/fil.js');
   const { TRAPPES, CAVE, CAVE_COFFRE, CHAPITRES } = await import('../src/data/fil.js');
@@ -30,26 +30,31 @@ test('17/12 : Mélodie — les 7 chapitres se suivent, un seul ouvert à la fois
   const lire = ch => { const sc = S.scene; for (const p of JOURNAL.filter(p => p.ch === ch)) { S.scene = p.scene; S.x = p.x + .5; S.y = p.y + .6; assert.equal(journalTick(g), p.id); assert.equal(journalTick(g), null); } S.scene = sc; };
   const ouverts = () => CHAPITRES.filter(c => questVisible(S, c.id) && questProgress(S, c.id).cur < QUESTS[c.id].steps.length).map(c => c.id);
   assert.deepEqual(ouverts(), ['cabane'], 'la cabane est la toute première quête'); S.repair.house = { wood: 99, stone: 99 }; ghostQ(S).n3 = 4; assert.deepEqual(ouverts(), ['cabane'], 'il reste la page à lire'); lire('cabane');
-  assert.deepEqual(ouverts(), []); assert.equal(filEtat(S).attend, 2); S.pxp = LEVELS[2]; assert.deepEqual(ouverts(), ['fil2']);
-  S.scene = 'cimetiere'; S.x = 20.5; S.y = 9.5; assert.equal(F.fantomeTick(g), 'vu'); assert.equal(F.parlerFantome(g), 'sourd'); assert.equal(aDire(S, 'jade'), null, 'pas avant le niveau 4'); lire('fil2');
-  S.pxp = LEVELS[4]; assert.deepEqual(ouverts(), ['fil3']); for (const id of ['jade', 'hailey', 'ed', 'harry']) { assert.equal(aDire(S, id), 'temoin', id); talk(g, id); } assert.equal(aDire(S, 'jojo'), null, 'deux de chaque suffisent'); lire('fil3');
-  S.inv = { iron_ore: 5, stone: 30, ruby: 1, emerald: 1 }; assert.equal(F.igorGhostbuster(g, { name: 'Igor' }), false, 'pas avant le niveau 6'); S.pxp = LEVELS[6]; assert.deepEqual(ouverts(), ['fil4']);
+  const att = (ch, j) => { assert.deepEqual(ouverts(), [], 'pas encore ' + ch); assert.ok(filEtat(S).bientot || filEtat(S).attend); S.day += j; assert.deepEqual(ouverts(), [ch]); };
+  att('fil2', 2);   // 18/12 : au rythme du joueur, quelques jours après la fin du chapitre précédent
+  S.scene = 'cimetiere'; S.x = 20.5; S.y = 9.5; assert.equal(F.fantomeTick(g), 'vu'); assert.equal(F.parlerFantome(g), 'sourd'); assert.equal(aDire(S, 'jade'), null, 'pas avant le chapitre 3'); lire('fil2');
+  att('fil3', 3); for (const id of ['jade', 'hailey', 'ed', 'harry']) { assert.equal(aDire(S, id), 'temoin', id); talk(g, id); } assert.equal(aDire(S, 'jojo'), null, 'deux de chaque suffisent'); lire('fil3');
+  S.inv = { iron_ore: 5, stone: 30, ruby: 1, emerald: 1 }; ouverts(); S.day += 5; assert.deepEqual(ouverts(), [], 'le Ghostbuster demande le niveau 6'); assert.equal(filEtat(S).attend, 6); S.pxp = LEVELS[6]; assert.deepEqual(ouverts(), ['fil4']);
   assert.ok(F.igorGhostbuster(g, { name: 'Igor' })); assert.equal(F.parlerFantome(g), 'histoire'); lire('fil4');
-  S.pxp = LEVELS[7]; assert.deepEqual(ouverts(), ['fil5']); for (const id of ['luna', 'mary', 'cuistot', 'suzie']) { assert.equal(aDire(S, id), 'indice', id); talk(g, id); } assert.ok(ghostQ(S).compris); lire('fil5');
-  assert.equal(aDire(S, 'rouky'), null, 'Rouky ne dit rien avant le niveau 9'); S.pxp = LEVELS[9]; assert.deepEqual(ouverts(), ['fil6']); talk(g, 'rouky'); assert.ok(ghostQ(S).abriPaye); assert.equal(S.money, 1000);
+  att('fil5', 7); for (const id of ['luna', 'mary', 'cuistot', 'suzie']) { assert.equal(aDire(S, id), 'indice', id); talk(g, id); } assert.ok(ghostQ(S).doute && !ghostQ(S).compris, 'l’enquête finit sur le doute'); lire('fil5');
+  const { TRACES, LETTRE } = await import('../src/data/fil.js');
+  att('dale', 7); for (const t of TRACES) { S.scene = t.scene; S.x = t.x + .5; S.y = t.y + .6; assert.equal(journalTick(g), t.id); } lire('dale');
+  assert.equal(aDire(S, 'rouky'), null, 'Rouky attend son chapitre'); att('fil6', 7); talk(g, 'rouky'); assert.ok(ghostQ(S).abriPaye); assert.equal(S.money, 1000);
   S.scene = 'house'; assert.equal(act(g, TRAPPES.house.x, TRAPPES.house.y), 'trappe', 'fermée à clé'); S.scene = 'plage'; S.energy = 1000;
   for (let i = 0; i < F.ABRI.coups; i++) F.fantomeAct(g, F.ABRI.x, F.ABRI.y); assert.ok(ghostQ(S).malle && !S.inv.squelette && !F.abriSolide(S, F.ABRI.x, F.ABRI.y)); lire('fil6');
-  S.scene = 'house'; assert.equal(act(g, TRAPPES.house.x, TRAPPES.house.y), 'trappe', 'pas avant le niveau 10'); S.pxp = LEVELS[10]; assert.deepEqual(ouverts(), ['fil7']);
+  att('preuve', 7); assert.equal(aDire(S, 'luna'), 'preuve'); talk(g, 'luna'); assert.ok(ghostQ(S).compris, 'la même écriture'); lire('preuve');
+  S.scene = 'house'; assert.equal(act(g, TRAPPES.house.x, TRAPPES.house.y), 'trappe', 'pas encore'); att('pere', 7); S.scene = LETTRE.scene; S.x = LETTRE.x + .5; S.y = LETTRE.y + .6; assert.equal(journalTick(g), 'lettre'); lire('pere');
+  att('fil7', 7); S.scene = 'house';
   assert.equal(act(g, TRAPPES.house.x, TRAPPES.house.y), 'cave'); assert.equal(S.scene, CAVE); assert.equal(act(g, CAVE_COFFRE.x, CAVE_COFFRE.y), 'reste'); assert.equal(S.inv.squelette, 1); lire('fil7'); assert.equal(act(g, CAVE_COFFRE.x, CAVE_COFFRE.y), 'caveVide');
   S.scene = 'cimetiere'; const xp = S.pxp; assert.equal(F.parlerFantome(g), 'rendu'); assert.ok(S.pxp > xp); assert.equal(F.parlerFantome(g), 'rester');
   S.scene = 'quartier'; S.inv = { wood: 200, stone: 300 }; assert.equal(F.fantomeAct(g, F.MAUSOLEE.x, F.MAUSOLEE.y), 'mausoleeBati');
-  assert.deepEqual(dits.slice(-4).map(d => d.name), [N.CHEF.name, N.ROUKY.name, '👻 Mélodie', N.MYST.name], 'la scène de fin');
+  assert.deepEqual(dits.slice(-4).map(d => d.name), [N.CHEF.name, N.ROUKY.name, '👻 Mélody', N.MYST.name], 'la scène de fin');
   for (const id in g.npcs) placeNPC(g.npcs[id], S, 480, 1140); const la = Object.values(g.npcs); assert.ok(la.every(n => n.scene === 'quartier'), 'tout le village est là'); assert.ok(new Set(la.map(n => n.x + ',' + n.y)).size > la.length * .6);
-  assert.equal(filEtat(S).fait, 7); S.day++; placeNPC(g.npcs.ed, S, 480, 1140); assert.ok(F.fantomeIci(S), 'elle vit devant son mausolée');
+  assert.equal(filEtat(S).fait, 10); S.day++; placeNPC(g.npcs.ed, S, 480, 1140); assert.ok(F.fantomeIci(S), 'elle vit devant son mausolée');
 });
 test('17/12 : anciennes parties — l’ancienne quête du fantôme déjà avancée ne bloque pas le fil', async () => {
   const { initFil, ch3Fini } = await import('../src/systems/fil.js'); const { S } = makeGame(); S.quests = { ghost: { vu: true, sourd: true, parle: true, indice: true, abriPaye: true, abriCasse: true } }; S.inv.squelette = 1; initFil(S);
-  const q = S.quests.ghost; assert.ok(ch3Fini(S) && q.compris && q.malle && q.cave && q.reste);
+  const q = S.quests.ghost; assert.ok(ch3Fini(S) && q.compris && q.malle && q.cave && q.reste && q.doute && q.pere, 'les nouveaux chapitres dépassés comptent faits');
 });
 test('17/12 : la trappe et le coffret sont sur des cases libres et accessibles', async () => {
   const { TRAPPES, CAVE, CAVE_COFFRE, CAVE_SPAWN } = await import('../src/data/fil.js'), { applyHome } = await import('../src/systems/home.js'), { LAYOUTS } = await import('../src/world/scenes.js');

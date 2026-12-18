@@ -246,7 +246,7 @@ export function createMenu(g, opts) {
       const fini = id => questProgress(S, id).cur >= QUESTS[id].steps.length;
       // 26/11 (demande de l'utilisateur) : plus de « principales / secondaires » : une seule liste « En cours » (l'histoire en tête)
       const cours = [...ids.filter(id => QUESTS[id].main && !fini(id)), ...ids.filter(id => !QUESTS[id].main && !fini(id))], over = ids.filter(fini);
-      const F = filEtat(S), ch = cours.filter(id => QUESTS[id].fil), filCarte = `<div class="qfil"><h3>${FIL.histoire} <small>${F.fait} / ${F.total}</small></h3>${ch.map(one).join('') || (F.attend ? card(`<div class="t">📖 <b>${FIL.suiteTitre}</b></div><p class="info">${FIL.suite.replace('{n}', F.attend)}</p>`) : '')}<h3>${FIL.autres}</h3></div>`;   // 17/12 : le fil rouge en tête
+      const F = filEtat(S), ch = cours.filter(id => QUESTS[id].fil), filCarte = `<div class="qfil"><h3>${FIL.histoire} <small>${F.fait} / ${F.total}</small></h3>${ch.map(one).join('') || (F.attend || F.bientot ? card(`<div class="t">📖 <b>${FIL.suiteTitre}</b></div><p class="info">${F.attend ? FIL.suite.replace('{n}', F.attend) : FIL.bientot}</p>`) : '')}<h3>${FIL.autres}</h3></div>`;   // 17/12 : le fil rouge en tête
       const doneCard = id => card(`<div class="t">${QUESTS[id].i} <b>${QUESTS[id].n}</b> <small>✔ terminée</small></div>`);
       const pane = (k, list, f) => `<div class="qp qp-${k}">${list.map(f).join('') || '<p class="info">Aucune pour l’instant.</p>'}</div>`;
       const tab = (k, t, n, hot, on) => `<input type="radio" name="qtab" id="qt-${k}"${on ? ' checked' : ''}><label for="qt-${k}" class="${hot ? 'hot' : ''}">${t}${n ? ` <b>${n}</b>` : ''}</label>`;

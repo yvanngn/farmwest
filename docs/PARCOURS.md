@@ -72,3 +72,5 @@ pas encore des médianes : relancer `node tools/simu-massive.mjs 25 120` pour le
 - Même heure pour tous ; la nuit passe quand tous les joueurs sont couchés (ou à 1 h).
 - Objets au sol visibles par tous (le premier qui les ramasse les a), visites de fermes, duels, Farm Ball, échanges.
 - L'économie de chacun est indépendante (étal, panneau, cours) ; seuls les échanges et le marché entre joueurs relient les joueurs.
+
+- **Histoire (18/12)** : 10 chapitres au rythme du joueur (2 à 7 jours d'attente après chaque chapitre fini, 💡), Ghostbuster au niveau 6 ; ≈ un chapitre tous les dix jours. Le robot bloque toujours au Ghostbuster (rubis et émeraude), comme avant.
