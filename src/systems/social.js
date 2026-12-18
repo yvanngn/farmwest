@@ -8,7 +8,7 @@ import { bump } from './stats.js';
 import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
 import '../world/agrandir-npcs.js';   // 08/12 : places des habitants dans leurs maisons agrandies
-import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES, agC, townFx } from '../world/scenes.js';
+import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES, agC, townFx, townFy } from '../world/scenes.js';
 import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
 import { TASTES_PLUS } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
@@ -180,7 +180,7 @@ export function orbitNPC(n, t) {
 }
 // 19/11 : lieux de détente du week-end (samedi : la place du centre-ville ; dimanche : le parc et la plage)
 const LEISURE_SAT = TOWN_BENCHES.slice(0, 4).map(([x, y]) => ({ scene: 'town', x: x + .5, y: y + 1.4 }));   // 02/12 : bancs de la promenade (patch 0.5.0)
-const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 2 * townFx(45.5), y: 71 }];   // 08/12 : centre-ville agrandi (avant 45.5, 35.5)
+const LEISURE_SUN = [{ scene: 'plage', x: 22.5, y: 7.5 }, { scene: 'plage', x: 26.5, y: 8.5 }, { scene: 'town', x: 2 * townFx(45.5), y: 2 * townFy(35.5) }];   // 08/12 : centre-ville agrandi (avant 45.5, 35.5)
 // 27/11 (nuit) : routine d'un habitant (src/data/routines.js) → le lieu du moment, puis l'endroit exact.
 const nameHash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const rainy = S => S.weather === 'rain' || S.weather === 'storm' || S.weather === 'snow';   // 04/12 : la neige aussi garde les habitants au chaud

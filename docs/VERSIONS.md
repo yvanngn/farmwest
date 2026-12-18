@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.156** — 2026-12-18 20:51 — Centre-ville resserré
 - **0.6.155** — 2026-12-18 17:28 — 10 chapitres au rythme du joueur
 - **0.6.154** — 2026-12-18 17:20 — Mélodie devient Mélody, Mel devient Dale
 - **0.6.153** — 2026-12-18 13:49 — Faucille chez Igor, lettres de Hailey par étape, Remy après le blé, objet perdu à 75 $

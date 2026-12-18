@@ -5,7 +5,7 @@
 import { INTRO_LINES, INTRO_MYST, MYST as CHEF } from '../data/npcs.js';   // 05/12 (l'utilisateur) : Myst accueille de nouveau (du 23/11 au 05/12 : le Maire)
 import { FARM_LOTS } from '../data/buildings.js';
 import { isSolid } from '../world/map.js';
-import { VOY_P, VOY_RAIL, LAYOUTS } from '../world/scenes.js';
+import { VOY_P, VOY_RAIL, LAYOUTS, TOWN_STREET, TOWN_W } from '../world/scenes.js';
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const TRAIN_MS = 3200, GARE_PAUSE = 1500;   // GARE_PAUSE : le train reste à quai un moment avant que le héros descende (💡)            // la locomotive entre en gare et s'arrête
@@ -16,7 +16,7 @@ export const TRAIN_DOOR = { x: 2.9, y: 4.6 };   // porte du wagon, une fois le t
 export const STEP_SPEED = 2.4;                    // cases par seconde quand il descend sur le quai
 export const RIDE = {
   gare: { y: 8.6, from: 8.4, to: 23.6 },   // 21/11 : la diligence attend à droite du train (elle ne le chevauche plus)   // lot 8 : le héros monte dans la diligence au bout du quai ; la locomotive repart
-  town: { y: 24.9, from: -.5, to: 136.5, speed: 12 },   // 17/12 : la grande avenue du nouveau centre-ville (rangées 22 à 26), d'un bout à l'autre ; plus vite, la ville est 4 fois plus large
+  town: { y: TOWN_STREET[0] + 1.2, from: -.5, to: TOWN_W + .5, speed: 12 },   // 18/12 : centre-ville resserré (grande rue)   // 17/12 : la grande avenue du nouveau centre-ville (rangées 22 à 26), d'un bout à l'autre ; plus vite, la ville est 4 fois plus large
   route_ville: { y: 4.9, from: -.5, to: 39.6 },   // 20/11 : la route du centre-ville
   rondpoint: { y: 9, from: -.5, to: 25.5, via: [[6, 9], [11, 13], [16, 13], [21, 9]] },   // 05/12 : elle contourne la fontaine par le sud
   place: { y: 8.9, from: -.5, to: 11 }   // 05/12 : elle s'arrête au milieu de la place, devant l'étal
