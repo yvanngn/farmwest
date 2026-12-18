@@ -13,6 +13,7 @@ PL = [
   dict(name='luna_v3', path='docs/sprites/luna-v3.jpg', H=44, flip=False, backfix={}, speck=21),   # 22/11 : profil déjà vers la gauche  ; speck : pixels blancs entre la queue de cheval et l'épaule
   dict(name='hailey_v3', path='docs/sprites/hailey-v3.jpg', H=44, flip=False, backfix={}, pflip=(1, 2, 3)),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
   dict(name='merlin_v3', path='docs/sprites/merlin-v3.jpg', H=48, flip=False, backfix={}),   # 18/12 : Merlin le magicien (trois bandes Gemini assemblées : docs/sprites/merlin/) ; profil déjà vers la gauche ; grand avec son chapeau
+  dict(name='redrhum_v3', path='docs/sprites/redrhum-v3.jpg', H=44, flip=False, backfix={}),   # 18/12 : Red Rhum (trois bandes Gemini assemblées : docs/sprites/redrhum/) ; profil déjà vers la gauche
   dict(name='harry_v3', path='docs/sprites/harry-v3.jpg', H=46, flip=False, backfix={}, pflip=(1, 2, 3), speck=21),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
   dict(name='remy_v3', path='docs/sprites/remy-v3.jpg', H=44, flip=False, backfix={}, keep=228),   # 22/11 : le cuistot ; profil déjà vers la gauche ; keep : son tablier blanc n'est pas rongé
   dict(name='ed_v3', path='docs/sprites/ed-v3.jpg', H=46, flip=False, backfix={}, pflip=(3,), keep=228, untowel=(150, 150, 150)),   # 22/11 : profil case 4 tournée vers la droite → retournée ; torchon (présent sur une case sur deux) retiré

@@ -56,5 +56,6 @@ export const SHEETS = {
   hero_fm_pick: { fw: 51, fh: 51, sw: 62, sh: 62, n: 3, url: 'assets/sheets/hero_fm_pick.webp?h=acdbe83a', mask: 'assets/sheets/hero_fm_pick.mask.webp?h=c68a3b4d' },
   lilly_v3: { fw: 27, fh: 46, sw: 36, sh: 62, n: 4, stand: 4, url: 'assets/sheets/lilly_v3.webp?h=032f7b9d' },
   lony_v3: { fw: 21, fh: 34, sw: 30, sh: 49, n: 4, stand: 4, url: 'assets/sheets/lony_v3.webp?h=b3866d41' },
-  merlin_v3: { fw: 24, fh: 48, sw: 67, sh: 134, n: 4, stand: 4, url: 'assets/sheets/merlin_v3.webp?h=1c5e94f8' }
+  merlin_v3: { fw: 24, fh: 48, sw: 67, sh: 134, n: 4, stand: 4, url: 'assets/sheets/merlin_v3.webp?h=1c5e94f8' },
+  redrhum_v3: { fw: 23, fh: 44, sw: 63, sh: 120, n: 4, stand: 4, url: 'assets/sheets/redrhum_v3.webp?h=a3f40239' }
 };

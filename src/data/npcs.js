@@ -657,7 +657,7 @@ export const MICHOU = {
 // blond aux cheveux longs, yeux clairs, foulard ; il voulait s'installer sur notre ferme, nous en veut et cherche à nous chasser.
 export const REDRHUM = {
   id: 'redrhum', name: 'Red Rhum', title: 'nouveau venu', de: 'de lui', color: '#e0b850', voice: 'voiceFranck',
-  look: { folk: 'redrhum', body: 'h', bottom: 'pant', skin: '#f2cfae', hair: 2, hairC: '#f0d070', shirt: '#f4ecd8', vest: '#5a7a4a', pants: '#4a5a7a', shoes: '#6a4a2a' },
+  look: { planche: 'redrhum_v3', folk: 'redrhum', body: 'h', bottom: 'pant', skin: '#f2cfae', hair: 2, hairC: '#f0d070', shirt: '#f4ecd8', vest: '#5a7a4a', pants: '#4a5a7a', shoes: '#6a4a2a' },
   home: null, offDuty: 'none',
   traits: ['Jeune et plein de vie', 'Cherche une vie rustique', 'Rancunier', 'Arrivé l’année 2'],
   taste: { adore: [], aime: ['coca'], naime: [], deteste: ['tisane'] },   // 💡
