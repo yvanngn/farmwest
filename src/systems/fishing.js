@@ -4,7 +4,7 @@ import { FISH } from '../data/fish.js';
 import { isPond } from '../world/map.js';
 import { LAYOUTS } from '../world/scenes.js';
 import { add, canAdd } from './inventory.js';
-import { useEnergy } from './player.js';
+// (18/12 : la pêche ne coûte plus d'énergie)
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 // 04/12 (demande de l'utilisateur) : pêche façon World of Warcraft. On lance, on attend (5 à 15 s en moyenne) ; le bouchon
@@ -35,7 +35,7 @@ export function pickFish(S, zone, r) {
 export function cast(g, x, y) {
   const S = g.S, zone = zoneAt(S, x, y);
   if (!zone) { g.bus.emit('toast', MSG.fishing.viseEauPour); return false; }
-  if (!useEnergy(g, 2)) return false;
+  // 18/12 (règle de l’utilisateur) : une activité nouvelle (la pêche) ne coûte pas d’énergie
   const fish = pickFish(S, zone, g.rnd());
   const now = g.now(), bite = now + WAIT[0] + g.rnd() * (WAIT[1] - WAIT[0]);
   const nibbles = []; for (let k = 0, n = (g.rnd() * 3) | 0; k < n; k++) nibbles.push(now + 1500 + g.rnd() * Math.max(0, bite - now - 2500));   // 0 à 2 fausses touches

@@ -295,7 +295,8 @@ export function createMenu(g, opts) {
       };
       // 27/11 (soir, demande de l'utilisateur) : une grille de portraits (bien visible sur téléphone) ; toucher un portrait ouvre sa fiche
       if (socialSel && ids.includes(socialSel)) return `<button data-pnj="" class="pnj-back">◀ Tous les habitants</button>` + fiche(socialSel);
-      const met = ids.filter(id => g.npcs[id]).sort((a, b) => S.social[b].points - S.social[a].points);
+      const met = ids.filter(id => g.npcs[id] && S.social[id] && (S.social[id].talks || S.social[id].points)).sort(   // 18/12 (l'utilisateur) : seulement les habitants déjà rencontrés
+        (a, b) => S.social[b].points - S.social[a].points);
       const tile = id => { const n = g.npcs[id], r = S.social[id], h = hearts(r), pp = n.look && (planchePortrait(n.look) || folkPortrait(n.look) || dollPortrait(n.look));
         return `<button class="pnj-tile" data-pnj="${id}">${pp ? `<span class="pnj-pic" style="background-image:url(${pp.url});aspect-ratio:${pp.w}/${pp.h}"></span>` : '<span class="pnj-pic vide">?</span>'}<b style="color:${n.color}">${esc(n.name)}</b><span class="pnj-coeurs"><i style="width:${h * 10}%"></i></span><small>❤️ ${h}/10${r.talked ? ' · 💬' : ''}</small></button>`; };
       return '<h3>Habitants</h3>' + (met.length ? `<div class="pnj-grid">${met.map(tile).join('')}</div>` : "<p class=\"info\">Aucun habitant pour l'instant.</p>")

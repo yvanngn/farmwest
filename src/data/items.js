@@ -84,6 +84,7 @@ export const ITEMS = {
   confiture_mures_sucree: { n: 'Confiture de mûres sucrée', p: 45, i: '🍯', eat: { e: 78 } },
   chest: { n: 'Coffre', p: 0, i: '📦', keep: true },
   chest_gold: { n: 'Coffre en or', p: 1500, i: '🧰', keep: true },   // 25/11 : la cachette de Manu ; se pose comme un coffre, se vend cher (💡 1500 $)             // appris auprès d'Igor ; à poser plus tard
+  bed_fancy: { n: 'Beau lit', p: 0, i: '🛏️', keep: true },   // 18/12 : la recette de Harry (3 cœurs)
   bed: { n: 'Lit', p: 0, i: '🛏️', keep: true },                 // 18/11 : plan acheté chez Harry, s'installe dans la cabane
   pepite: { n: 'Pépite d’or', p: 100, i: '✨' },                // 27/11 (nuit) : rare, en creusant un tas (3 % 💡)
   bone: { n: 'Os', p: 2, i: '🦴' },                              // lot 12 : trouvé en creusant les petits tas ; Rox en raffole

@@ -767,11 +767,11 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 }
 body:has(#ovTexts.on) #tourne { display: none }   /* 27/11 (soir) : l'éditeur des textes marche aussi en portrait */
 /* 27/11 (soir) : « Liens » — grille de portraits, lisible sur téléphone */
-.pnj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px }
+.pnj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px }
 .pnj-tile { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 6px; border-radius: 12px; font-size: 14px; line-height: 1.15 }
 .pnj-tile > * { pointer-events: none }
-.pnj-pic { width: 64px; background: #e8dcc0 center / contain no-repeat; image-rendering: pixelated; border: 2px solid #6a4a2a; border-radius: 8px }
-.pnj-pic.vide { height: 64px; display: grid; place-items: center; font-size: 28px; color: #8a6a4a }
+.pnj-pic { width: 84px; height: 84px; aspect-ratio: auto !important; box-sizing: border-box; background: #e8dcc0 center / contain no-repeat;   /* 18/12 (l'utilisateur) : cadres tous pareils, un peu plus grands */ image-rendering: pixelated; border: 2px solid #6a4a2a; border-radius: 8px }
+.pnj-pic.vide { height: 84px; display: grid; place-items: center; font-size: 28px; color: #8a6a4a }
 .pnj-tile b { font-size: 15px; text-shadow: 0 1px 0 rgba(0,0,0,.4) }
 .pnj-coeurs { width: 80%; height: 6px; border-radius: 3px; background: rgba(0,0,0,.25); overflow: hidden } .pnj-coeurs i { display: block; height: 100%; background: linear-gradient(90deg, #e05a7a, #ff8aa0) }
 .pnj-tile small { font-size: 12px; opacity: .85 }

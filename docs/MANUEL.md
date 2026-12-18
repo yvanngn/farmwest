@@ -272,3 +272,5 @@ Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimet
 
 ## 42. L'année 2
 Au début de la deuxième année, un nouveau venu arrive à Farmwest…
+
+- **Nouveautés du 18/12 (soir)** : un habitant s'arrête quand tu lui parles (il rattrape son retard ensuite) · un seul message à la fois : les infos attendent la fin du dialogue, l'XP passe en dernier et se regroupe · la liste des habitants ne montre que ceux que tu as rencontrés · la pêche ne coûte plus d'énergie · Harry a son histoire (scènes à 3, 5, 8 et 10 cœurs) et t'apprend la recette du beau lit à 3 cœurs.

@@ -8,7 +8,11 @@ export function createXpFeed(g) {
   // 13/12 (l'utilisateur : « 3 ou 4 notifications d'un coup à droite sans savoir ce qui a été dit ») : une seule ligne à la fois,
   // dans l'ordre, chacune le temps d'être lue (3 s, 4,5 s pour un niveau) ; « (+n) » dit combien attendent derrière.
   const file = []; let occupe = false;
+  // 18/12 (l'utilisateur : « on est bombardé d'informations ») : une seule chose à la fois à l'écran : l'XP attend que le dialogue
+  // et la bulle d'info soient partis ; les gains d'XP qui attendent se regroupent en un seul « +n XP ».
+  const autreChose = () => { const d = document.getElementById('dlg'), t = document.getElementById('toast'); return (d && d.classList.contains('on')) || (t && t.style.display === 'block'); };
   const suivant = () => {
+    if (file.length && autreChose()) { occupe = true; setTimeout(suivant, 400); return; }
     const e = file.shift(); if (!e) { occupe = false; return; } occupe = true;
     place(); box.textContent = ''; const d = document.createElement('div'); d.className = 'xpLine' + (e.big ? ' big' : '');
     d.textContent = e.text + (file.length ? '  (+' + file.length + ')' : ''); box.appendChild(d);
@@ -16,6 +20,8 @@ export function createXpFeed(g) {
   };
   g.bus.on('xpinfo', e => {
     const { text, big } = typeof e === 'string' ? { text: e } : e; if (!text) return;
-    if (file.length < 8) file.push({ text, big }); if (!occupe) suivant();
+    const m = /^⭐ \+(\d+) XP/.exec(text), der = file[file.length - 1], md = der && !der.big && /^⭐ \+(\d+) XP/.exec(der.text);
+    if (m && md && !big) der.text = der.text.replace(/^⭐ \+\d+ XP/, '⭐ +' + (+md[1] + +m[1]) + ' XP');
+    else if (file.length < 8) file.push({ text, big }); if (!occupe) suivant();
   });
 }

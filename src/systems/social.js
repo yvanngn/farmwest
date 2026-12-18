@@ -87,7 +87,7 @@ export function talk(g, id) {
   n.talkDir = g.S.scene === n.scene ? (Math.abs(g.S.x - n.x) > Math.abs(g.S.y - n.y) ? (g.S.x < n.x ? 2 : 3) : (g.S.y < n.y ? 1 : 0)) : null;
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
-    say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
+    say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.recette && !(g.S.recipes ||= []).includes(sc.recette)) { g.S.recipes.push(sc.recette); g.bus.emit('toast', fill(MSG.social.recette, { name: n.name })); } if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
   if (perduTalk(g, id, say)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 18/12 : chariot spécial : on rend l'objet perdu
   if (!feteOn(g.S) && coupTalk(g, id, say)) return true;   // 17/12 : un coup de main (jamais avant une quête à proposer ; n'use pas la discussion du jour)
   if (id === 'lony' && lonyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 06/12 (niveau 9)

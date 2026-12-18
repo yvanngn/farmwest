@@ -349,6 +349,7 @@ export const MSG = {
     outilAmeliore: 'Outil amélioré : {tool} ✨',
   },
   social: {
+    recette: '📜 {name} t’a appris une recette : elle est dans l’atelier.',
     offre: '🎁 {name} t’offre : {gift} {gift2}',
     dejaParleAujourd: '💬 Tu as déjà parlé à {name} aujourd’hui. Reviens demain !',
   },

@@ -5,6 +5,13 @@
 // pas encore de scène : à écrire (même format).
 const HEART_LEVELS = [3, 5, 8];
 export const HEART_SCENES = {
+  // 18/12 (l'utilisateur) : l'histoire de Harry, en quatre temps (3, 5, 8 cœurs ; son secret à 10 cœurs) ; sa recette : un beau lit
+  harry: [
+    { h: 3, title: 'Le chantier', lines: ['Encore une charpente à finir avant ce soir… Tu peux me tenir ces poutres ?', 'Ouf. Merci. Ça faisait longtemps que je ne m’étais pas assis cinq minutes.', 'Tiens, prends ce plan : un beau lit, comme les faisait mon père. Tu le mérites.'], recette: 'beau_lit' },
+    { h: 5, title: 'Les enveloppes', lines: ['Tu m’as vu donner cette enveloppe à Manu ?', 'C’est rien. Une vieille dette. Je rembourse un peu chaque semaine.', 'N’en parle à personne, d’accord ?'] },
+    { h: 8, title: 'Le malaise', lines: ['J’ai eu un malaise à l’atelier. Rien de grave.', 'Hailey m’a donné mon remède. Il coûte une fortune, mais sans lui…', 'Je t’expliquerai, un jour. Promis.'] },
+    { h: 10, title: 'Le mal des Fordson', lines: ['Tu as le droit de savoir. Chez les Fordson, les hommes ont tous le même mal. On l’appelle le mal des Fordson.', 'Mon père l’avait, et son père avant lui. Pas de guérison : juste ce remède, très cher.', 'C’est pour ça que je dois tant à Manu. Et pour ça que je voudrais fonder une famille, tant que je peux.', 'Tu es {le seul|la seule} à savoir. Garde-le pour toi.'] }
+  ],
   hailey: [
     { h: 3, title: 'Une pause', lines: ['Tu tombes bien… J’allais justement m’asseoir cinq minutes.', 'Tu veux bien rester ? Juste le temps d’un café. Ça me change des urgences.'], gift: 'tisane' },
     { h: 5, title: 'Le jour de repos', lines: ['J’ai fait une chose incroyable : j’ai pris ma journée.', 'Je me suis promenée en forêt. J’avais oublié l’odeur des arbres.', 'C’est un peu grâce à toi. Tu me rappelles qu’il y a une vie à côté.'], gift: 'lavande' },
