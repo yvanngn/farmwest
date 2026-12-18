@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.165** — 2026-12-18 23:17 — Maisons des habitants en plusieurs pièces
 - **0.6.164** — 2026-12-18 23:08 — XP en bas à gauche, habitants recalés
 - **0.6.163** — 2026-12-18 23:03 — Boutiques toutes différentes
 - **0.6.162** — 2026-12-18 22:58 — Centre-ville encore resserré, plus de vent constant

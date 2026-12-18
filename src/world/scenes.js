@@ -1371,6 +1371,18 @@ LAYOUTS.grotte_clairiere = (() => {
 })();
 SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y => ({ x: 0, y, to: 'route_est', spawn: { x: 38.2, y: 5.9 } })) };
 
+// 18/12 (l'utilisateur : « des maisons avec des pièces, une salle de bain, pas juste un carré ») : chaque maison du quartier a
+// plusieurs pièces (chambre, salle d'eau U, cuisine ou salon), séparées par des cloisons (#) avec un passage. Plan simple 13 × 9, porte au milieu.
+const MAISONS = {"hailey": ["#############", "#WWWWWWWWWWW#", "#B..#U.#..PK#", "#B..#..#...K#", "#...##.##...#", "#P.........T#", "#..RRR....TT#", "#...........#", "######D######"],
+   "franck": ["#############", "#WWWWWWWWWWW#", "#AP..#.U#..B#", "#A...#..#..B#", "#...##.##...#", "#X.........P#", "#XX....RRR..#", "#...........#", "######D######"],
+   "luna": ["#############", "#WWWWWWWWWWW#", "#B.P....#U..#", "#B.....R#...#", "####.####.###", "#X.........P#", "#X..TT......#", "#...TT...AA.#", "######D######"],
+   "myst": ["#############", "#WWWWWWWWWWW#", "#..U#....P.B#", "#...#R.....B#", "###.####.####", "#P.........K#", "#......TT..K#", "#.AA...TT...#", "######D######"],
+   "remy": ["#############", "#WWWWWWWWWWW#", "#KKK...#..BB#", "#......#..BB#", "#..TT..#....#", "#..TT.......#", "#U.#.......P#", "#..#...RR...#", "######D######"],
+   "lilly": ["#############", "#WWWWWWWWWWW#", "#BB..#...KKK#", "#BB..#......#", "#....#..TT..#", "#.......TT..#", "#P.......#.U#", "#...CC...#..#", "######D######"],
+   "lony": ["#############", "#WWWWWWWWWWW#", "#m..#U.#..PK#", "#m..#..#...K#", "#...##.##...#", "#P.........T#", "#..RRR....TT#", "#...........#", "######D######"],
+   "sara": ["#############", "#WWWWWWWWWWW#", "#B.P....#U..#", "#B.....R#...#", "####.####.###", "#K.........P#", "#K..TT......#", "#...TT...PP.#", "######D######"]};
+for (const [h, L] of Object.entries(MAISONS)) { LAYOUTS[h] = L; const Sc = SCENES[h], sp = Sc.doors[0].spawn; Sc.W = 13; Sc.H = 9; Sc.doors = [{ x: 6, y: 8, to: Sc.doors[0].to, spawn: sp }];
+  for (const S2 of Object.values(SCENES)) for (const d of S2.doors || []) if (d.to === h) d.spawn = { x: 6.5, y: 7.2 }; }   // on entre juste devant la porte
 // 08/12 (l'utilisateur) : les maisons des habitants deux fois plus grandes. Le plan d'origine reste écrit plus haut ; ici on
 // l'agrandit : chaque case intérieure devient 2 × 2 cases, les murs gardent leur épaisseur, et chaque meuble garde sa taille
 // (posé dans le coin haut-gauche de son nouveau carré). Portes et points d'arrivée suivent (agC / agT). La cabane du joueur
