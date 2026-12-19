@@ -25,7 +25,7 @@ export function primeTalk(g, n) {
   return true;
 }
 // Les quatre cellules de la prison (une moitié de chaque bloc) : où se tient chaque prisonnier.
-export const PLACES = [{ x: 2.5, y: 4.6 }, { x: 5.5, y: 4.6 }, { x: 12.5, y: 4.6 }, { x: 15.5, y: 4.6 }];
+export const PLACES = [{ x: 2.5, y: 4.6 }, { x: 5.5, y: 4.6 }, { x: 14.5, y: 4.6 }, { x: 26.5, y: 4.6 }];
 export const prisonniers = S => S.scene === 'shop_prison' ? prison(S).slice(-CELLULES).map((id, i) => ({ id, ...PLACES[i] })) : [];
 export function prisonAct(g, tx, ty) {
   const S = g.S; if (S.scene !== 'shop_prison' || ty < 2 || ty > 5 || (tx > 6 && tx < 11) || tx < 1 || tx > 16) return null;

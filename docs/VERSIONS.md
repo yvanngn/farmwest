@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.182** — 2026-12-19 18:27 — Intérieurs à plusieurs pièces : bibliothèque, shérif, mairie, prison, gare, clinique, école, restaurant
 - **0.6.181** — 2026-12-19 18:02 — Intérieurs à pièces, plus grands
 - **0.6.180** — 2026-12-19 17:51 — Histoire de Hailey
 - **0.6.179** — 2026-12-19 17:22 — Banque : deux coffres-forts

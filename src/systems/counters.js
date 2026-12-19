@@ -16,7 +16,7 @@ export const shopOfVendor = id => id === 'ivan' ? 'museum' : Object.keys(SHOP_VE
 const sceneOfShop = shop => shop === 'museum' ? 'musee_int' : 'shop_' + shop;   // 02/12 (soir) : Luna derrière le guichet de la mairie (shop_mairie)
 const SPOT = { museum: agC('musee_int', { x: 10.5, y: 4.4 }), sheriff: agC('shop_sheriff', { x: 6.5, y: 3.6 }) };   // derrière le comptoir du musée ; Jojo devant son bureau
 const VS = {}; const vSpot = shop => SHOP_V[shop] ? (VS[shop] ||= agC('shop_' + shop, { ...SHOP_V[shop] })) : null;   // 18/12 : derrière le comptoir de chaque boutique
-export const IVAN_READ = agC('shop_library', { x: 2.5, y: 4.6 }), MARY_SPOT = agC('shop_library', { x: 4.5, y: 2.6 });   // 12/12 : sur le plan doublé   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
+export const IVAN_READ = agC('shop_library', { x: 13.5, y: 5.6 }), MARY_SPOT = agC('shop_library', { x: 5.5, y: 4.6 });   // 12/12 : sur le plan doublé   // à la bibliothèque : Ivan à une table, Mary derrière son comptoir
 // Michou : 3 jours par semaine, il joue du ukulélé devant sa boutique ; dès qu'il nous voit, il rentre (pour la journée).
 const hash = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return ((n ^ (n >>> 13)) >>> 0); };
 export const ukuleleDay = S => { const w = Math.floor((dayN(S) - 1) / 7), d = (dayN(S) - 1) % 7, days = new Set(); for (let k = 0; days.size < 3; k++) days.add(hash(w * 31 + k + 7) % 6); return days.has(d); };

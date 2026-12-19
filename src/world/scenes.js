@@ -115,14 +115,19 @@ export const LAYOUTS = {
   ],
   // Restaurant (lot 5) : la salle à gauche (tables T, plante P), la cuisine à droite derrière une cloison (#) ouverte :
   // four (O, en panne au début), plan de travail (K), étagère (C)
-  resto: [
-    '##############',
-    '#WWWWWWW#WWWW#',
-    '#.......#OKKC#',
-    '#.TT.........#',
-    '#.......#....#',
-    '#P......#....#',
-    '######D#######'
+  resto: [   // 19/12 : plusieurs pièces
+    '####################',
+    '#WWWWWWWWW#WWWWWWWW#',
+    '#.........#.OKKKC..#',
+    '#.TT..TT..#........#',
+    '#.TT..TT...........#',
+    '#.........#....KK..#',
+    '#P........#........#',
+    '#....TT...######.###',
+    '#....TT...#WWWW#...#',
+    '#.........#....#...#',
+    '#P.................#',
+    '#########DD#########',
   ],
   // Maison de Remy Gusto : cuisine de chef (K), table (T), lit (B), plante (P)
   remy: [
@@ -209,27 +214,35 @@ export const LAYOUTS = {
   // X cartons de déménagement
   // 23/11 (demande de l'utilisateur) : la clinique en deux pièces — à gauche la salle d'attente (chaises u, plante,
   // petite table), à droite le bureau de Hailey (bureau q, lits m n, armoire à pharmacie c) ; passage au milieu.
-  clinique: [
-    '#############',
-    '#WWWWW#WWWWW#',
-    '#uuuu.#m.n.c#',
-    '#P....#m.n..#',
-    '#.....#.....#',
-    '#..T..#..qq.#',
-    '#...........#',
-    '#...........#',   // 24/11 : la case devant la porte était un mur (on restait coincé dans la clinique)
-    '######D######'
+  clinique: [   // 19/12 : plusieurs pièces
+    '####################',
+    '#WWWWWW#WWWWWWWWWWW#',
+    '#uuuu..#m...m..qq.c#',
+    '#P.....#m...m......#',
+    '#......#m...m...n..#',
+    '#..T...#...........#',
+    '#..................#',
+    '##.####.......####.#',
+    '#WW.WW#.......#WW.W#',
+    '#.....#.TT....#....#',
+    '#P...............P.#',
+    '#########DD#########',
   ],
   // 06/12 (niveau 9) : l'école (pupitres T, tableau C, plante P), la maison de Mme Mytooth, le buisson de Lony (petit lit m,
   // petite cuisine K, petite salle d'eau U, tapis R) et la maison bâtie pour Lony
-  ecole: [
-    '############',
-    '#WWWWWWWWWW#',
-    '#...CCC....#',
-    '#.......qq.#',
-    '#..TT..TT..#',
-    '#P........P#',
-    '#####D######'
+  ecole: [   // 19/12 : plusieurs pièces
+    '####################',
+    '#WWWWWWWWWWWWW#WWWW#',
+    '#...CCC.......#..LL#',
+    '#.........qq..#....#',
+    '#..............P...#',
+    '#..TT..TT..TT.#....#',
+    '#..TT..TT..TT.##.###',
+    '#P...........P#W..W#',
+    '#.............#....#',
+    '#..TT..TT.........P#',
+    '#..................#',
+    '#########DD#########',
   ],
   lilly: [
     '#########',
@@ -966,12 +979,12 @@ export const SCENES = {
     { x: 43, y: 21, to: 'port', spawn: { x: 1.6, y: 7 } }, { x: 43, y: 22, to: 'port', spawn: { x: 1.6, y: 7 } },
     { x: 15, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } }, { x: 16, y: 27, to: 'parc', spawn: { x: 11.5, y: 1.8 } },   // (fermée plus bas : la fête foraine est à l'est du ranch)
     { x: 6, y: 5, to: 'ranch_maison', spawn: { x: 11.5, y: 12.4 } }, { x: 7, y: 5, to: 'ranch_maison', spawn: { x: 11.5, y: 12.4 } }] },
-  ecole: { W: 12, H: 7, doors: [{ x: 5, y: 6, to: 'town', spawn: { x: 31.5, y: 45.8 } }] },   // 06/12 (niveau 9)
+  ecole: { W: 20, H: 12, doors: [9, 10].map(x => ({ x, y: 11, to: 'town', spawn: { x: 31.5, y: 45.8 } })) },   // 06/12 (niveau 9)
   lilly: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 15.5, y: 6.8 } }] },
   buisson: { W: 7, H: 6, doors: [{ x: 3, y: 5, to: 'clairiere', spawn: { x: 15.5, y: 7.8 } }] },
   lony: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 4.5, y: 15.8 } }] },
   remy: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 20.5, y: 25.8 } }] },
-  resto: { W: 14, H: 7, doors: [{ x: 6, y: 6, to: 'town', spawn: { x: TOWN_B.Y.x + 2.5, y: TOWN_B.Y.y + TOWN_B.Y.h + .8 } }] },
+  resto: { W: 20, H: 12, doors: [9, 10].map(x => ({ x, y: 11, to: 'town', spawn: { x: TOWN_B.Y.x + 2.5, y: TOWN_B.Y.y + TOWN_B.Y.h + .8 } })) },
   rouky: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'plage', spawn: { x: 12.5, y: 5.6 } }] },   // lot 12
   ranch_maison: { W: 24, H: 14, doors: [{ x: 11, y: 13, to: 'ranch', spawn: { x: 7, y: 6.8 } }, { x: 21, y: 2, to: 'ranch_etage', spawn: { x: 19.5, y: 8.4 } }, { x: 22, y: 2, to: 'ranch_etage', spawn: { x: 19.5, y: 8.4 } }] },   // 27/11 (lot 12)
   ranch_etage: { W: 24, H: 10, doors: [{ x: 19, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }, { x: 20, y: 7, to: 'ranch_maison', spawn: { x: 21.5, y: 3.4 } }] },
@@ -985,7 +998,7 @@ export const SCENES = {
   plage: { W: PLAGE_W, H: PLAGE_H, outdoor: true, doors: [{ x: 19, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } }, { x: 20, y: 0, to: 'town', spawn: { x: 20.5, y: 29.8 } },
     { x: PLAGE_W - 1, y: 9, to: 'port', spawn: { x: 1.6, y: 10.6 } }, { x: PLAGE_W - 1, y: 10, to: 'port', spawn: { x: 1.6, y: 10.6 } },   // lot 2e : vers le port
     { x: 12, y: 4, to: 'rouky', spawn: { x: 4.5, y: 5.4 } }] },   // lot 12 : la cabane de Rouky
-  town: { W: TOWN_W0, H: TOWN_H0, outdoor: true, doors: [{ x: TOWN_B.Q.x + 2, y: TOWN_B.Q.y + 2, to: 'ecole', spawn: { x: 5.5, y: 5.4 } }, { x: TOWN_AVENUE[0], y: TOWN_H0 - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H0 - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W0 - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 6.5, y: 5.4 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
+  town: { W: TOWN_W0, H: TOWN_H0, outdoor: true, doors: [{ x: TOWN_B.Q.x + 2, y: TOWN_B.Q.y + 2, to: 'ecole', spawn: { x: 10, y: 10.2 } }, { x: TOWN_AVENUE[0], y: TOWN_H0 - 1, to: 'plage', spawn: { x: 19.5, y: 1.8 } }, { x: TOWN_AVENUE[0] + 1, y: TOWN_H0 - 1, to: 'plage', spawn: { x: 20.5, y: 1.8 } }, { x: TOWN_W0 - 1, y: TOWN_STREET[0], to: 'rondpoint', spawn: { x: 1.6, y: 9 } }, { x: 0, y: TOWN_STREET[0], to: 'gare', spawn: { x: 21.4, y: 9 } }, { x: TOWN_B.Y.x + 2, y: TOWN_B.Y.y + 2, to: 'resto', spawn: { x: 10, y: 10.2 } }, { x: TOWN_B.R.x + 2, y: TOWN_B.R.y + 2, to: 'bar', spawn: { x: 7.5, y: 9.3 } }] },   // 25/11 : ville agrandie
   house: { W: 12, H: 9, doors: [{ x: 5, y: 8, to: 'farm', spawn: { x: 21.5, y: 9.6 } }] },
   maison: { W: 16, H: 11, doors: [{ x: 7, y: 10, to: 'farm', spawn: { x: 21.5, y: 9.6 } }] },   // la cabane agrandie (même porte sur la ferme)
   coop: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 24.5, y: 10.9 } }] },
@@ -995,7 +1008,7 @@ export const SCENES = {
   wild: { W: CAVE.W, H: CAVE.H, dark: true, cave: true, doors: [CAVE.MID - 1, CAVE.MID].flatMap(y => [{ x: 0, y, to: 'wild:prev', spawn: { x: 1.8, y: CAVE.MID + .1 } }, { x: CAVE.W - 1, y, to: 'wild:next', spawn: { x: CAVE.W - 1.8, y: CAVE.MID + .1 } }]).concat([0, 1].map(k => ({ x: CAVE.W / 2 - 1 + k, y: 0, to: 'wild:cote', spawn: { x: CAVE.W / 2, y: 2.2 } }))) },   // 27/11 (lot 10) : salles tirées au hasard
   grange: { W: 22, H: 11, dark: true, doors: [{ x: 5, y: 6, to: 'farm', spawn: { x: 32.5, y: 9.6 } }] },   // 07/12 (soir) : devant la grange, à l'est de la cabane
   franck: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 10.5, y: 15.8 } }] },
-  clinique: { W: 13, H: 9, doors: [{ x: 6, y: 8, to: 'quartier', spawn: { x: 28.5, y: 6.8 } }] },
+  clinique: { W: 20, H: 12, doors: [9, 10].map(x => ({ x, y: 11, to: 'quartier', spawn: { x: 28.5, y: 6.8 } })) },
   hailey: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 26.5, y: 15.8 } }] },
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
   clairiere: { W: 30, H: 19, outdoor: true, doors: [{ x: 15, y: 6, to: 'buisson', spawn: { x: 3.5, y: 4.4 } }, ...[8, 9, 10].map(y => ({ x: 0, y, to: 'lot', lot: 0, dir: 'W' })), ...[8, 9, 10].map(y => ({ x: 29, y, to: 'foret', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12 : la grande clairière
@@ -1019,7 +1032,7 @@ export const SCENES = {
   sara: { W: 10, H: 7, doors: [4, 5].map(x => ({ x, y: 6, to: 'quartier', spawn: { x: 30.5, y: 25.8 } })) },
   luna: { W: 9, H: 7, doors: [{ x: 4, y: 6, to: 'quartier', spawn: { x: 8.5, y: 6.8 } }] },
   // Quartier résidentiel, au sud de la ferme : les maisons des habitants.
-  quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 6.5, y: 7.4 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 15, y: 5, to: 'lilly', spawn: { x: 4.5, y: 5.4 } }, { x: 4, y: 14, to: 'lony', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
+  quartier: { W: 40, H: 31, outdoor: true, doors: [{ x: 22, y: 0, to: 'rondpoint', spawn: { x: 13, y: 15.8 } }, { x: 8, y: 5, to: 'luna', spawn: { x: 4.5, y: 5.4 } }, { x: 10, y: 14, to: 'franck', spawn: { x: 4.5, y: 5.4 } }, { x: 28, y: 5, to: 'clinique', spawn: { x: 10, y: 10.2 } }, { x: 26, y: 14, to: 'hailey', spawn: { x: 4.5, y: 5.4 } }, { x: 5, y: 26, to: 'myst', spawn: { x: 4.5, y: 5.4 } }, { x: 34, y: 14, to: 'ed', spawn: { x: 4.5, y: 5.4 } }, { x: 20, y: 24, to: 'remy', spawn: { x: 4.5, y: 5.4 } }, { x: 15, y: 5, to: 'lilly', spawn: { x: 4.5, y: 5.4 } }, { x: 4, y: 14, to: 'lony', spawn: { x: 4.5, y: 5.4 } }, { x: 39, y: 8, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }, { x: 39, y: 9, to: 'montagne', spawn: { x: 1.6, y: 8.6 } }] },
   pigsty: { W: 10, H: 7, doors: [{ x: 4, y: 6, to: 'farm', spawn: { x: 20.5, y: 10.9 } }] },
   barn: { W: 12, H: 8, doors: [{ x: 5, y: 7, to: 'farm', spawn: { x: 28.5, y: 8.9 } }] }
 };
@@ -1192,7 +1205,7 @@ export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara',
 // 18/12 (l'utilisateur : « chaque boutique a la même structure, avec des meubles qui ne vont pas ») : un plan par boutique.
 // K comptoir (une vitrine), v la place du vendeur (juste derrière le comptoir), L rayonnages, Z tonneaux, X cartons, T tables,
 // u chaises, A canapé, q bureau, Y paille, H mangeoire, N nids, O four, P plantes. Portes en bas au milieu, comme avant.
-export const SHOP_PLANS = {"market": ["  ##########        ", " #WWWWWWWWWW#       ", "#.ZZ.....XX..#######", "#....v.......#WWWWW#", "#.KKKKKK.....#.ZZ..#", "#..................#", "#..................#", "#............#.XXX.#", "#..........Z.#.....#", "#P...........#######", " #..........#       ", "  #######DD#        "],
+export const SHOP_PLANS = {"library": ["####################", "#WWWWWWWWWW#WWWWWWW#", "#LL.LL.LL..#LL..LL.#", "#..........#.......#", "#....v.............#", "#..KKKKK...#..TT...#", "#..........#..TT...#", "#LL.LL.....####.####", "#..........#WWW.WWW#", "#.TT...TT...TT..LL.#", "#P.................#", "#########DD#########"],"sheriff": ["   #################", "  #WWWWWWWW#WWWWWWW#", " #..qq..L..#jjj.jjj#", "#.....v....#jjj.jjj#", "#...KKKK...#.......#", "#..........#...P...#", "#..................#", "#P.........#########", "#..........#WWWWW#  ", "#..TT..........LL#  ", " #..............#   ", "  #######DD######   "],"mairie": ["####################", "#WWWWWWW##WWWWWWWWW#", "#LL..LL.##.........#", "#..v....##..TTTT...#", "#.KKKK.........TT..#", "#.......##..TTTT...#", "#P......##.........#", "##.######P.......P##", " #.#WWWWWWWWWWWWW#  ", "#.......LL.......P# ", "#P................# ", "#########DD######## "],"prison": ["####################", "#WWWWW#WWWWW#WWWWWW#", "#jjj..#jjj..#jjj...#", "#jjj..#jjj..#jjj...#", "#.....#.....#......#", "##.####.#####.######", "#..................#", "#..................#", "#.qq.......#WWWWWWW#", "#.KK.......#....LL.#", "#P.................#", "#########DD#########"],"market": ["  ##########        ", " #WWWWWWWWWW#       ", "#.ZZ.....XX..#######", "#....v.......#WWWWW#", "#.KKKKKK.....#.ZZ..#", "#..................#", "#..................#", "#............#.XXX.#", "#..........Z.#.....#", "#P...........#######", " #..........#       ", "  #######DD#        "],
    "general": ["        ##########  ", "       #WWWWWWWWWW# ", "#######.LL.......LL#", "#WWWWW#.LL....v....#", "#LLL..#.....KKKKK..#", "#..................#", "#..................#", "#.XX..#............#", "#.....#............#", "#######...........P#", "       #..........# ", "        #DD#######  "],
    "forge": ["      ########      ", "      #WWWWWW#      ", "      #.OO...#      ", "  #######..#######  ", " #WWWWWWW..WWWWWWW# ", "#Z..v............ZZ#", "#..KKKK............#", "#..................#", "#..............XX..#", "#.P................#", " #................# ", "  #######DD#######  "],
    "carpenter": [" ###################", "#WWWWWWWWWW#WWWWWWW#", "#..........#.TTT...#", "#....v.....#.....XX#", "#..KKKKK...........#", "#..........#.......#", "#..........#########", "#..........#WWWWWWW#", "#............ZZ....#", "#.P.............XX.#", "#..........#.......#", " ########DD ####### "],
@@ -1208,20 +1221,20 @@ export const SHOP_NAMES = { bank: 'La banque', post: 'La poste', prison: 'La pri
 for (const [ch, ui] of Object.entries(SHOP_OF)) {
   const B = TOWN_B[ch], sc = 'shop_' + ui;
   LAYOUTS[sc] = SHOP_PLANS[ui] ? SHOP_PLANS[ui].map(r => r.replace('v', '.')) : ['##########', '#WWWWWWWW#', '#C......C#', '#.KKKKKK.#', '#........#', '#P......P#', '####DD####'];
-  if (SHOP_PLANS[ui]) { const y = SHOP_PLANS[ui].findIndex(r => r.includes('v')), x = SHOP_PLANS[ui][y].indexOf('v'), r3 = SHOP_PLANS[ui][y + 1];
+  if (SHOP_PLANS[ui]?.some(r => r.includes('v'))) { const y = SHOP_PLANS[ui].findIndex(r => r.includes('v')), x = SHOP_PLANS[ui][y].indexOf('v'), r3 = SHOP_PLANS[ui][y + 1];
     SHOP_V[ui] = { x: x + .5, y: y + .8 }; SHOP_K[sc] = [r3.indexOf('K'), r3.lastIndexOf('K'), y]; }
   { const L = LAYOUTS[sc], H = L.length, xs = [...L[H - 1]].map((c, i) => c === 'D' ? i : -1).filter(i => i >= 0);
     SCENES[sc] = { W: L[0].length, H, shop: ui, doors: xs.map(x => ({ x, y: H - 1, to: 'town', spawn: { x: B.x + B.w / 2, y: B.y + B.h + .8 } })) }; }
 }
 // 27/11 (lot 4, [6]) : la bibliothèque (rayonnages L, comptoir de Mary, tables de lecture) et le bureau du shérif (cellule de prison j, bureau q).
-LAYOUTS.shop_library = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#TT....TT#', '####DD####'];
+
 // 01/12 : le hall de la gare : guichet (le cocher y vend les trajets de diligence) et bancs pour attendre
-LAYOUTS.shop_gare = ['##########', '#WWWWWWWW#', '#..KKKK..#', '#........#', '#BB....BB#', '#........#', '####DD####'];
-SCENES.shop_gare = { W: 10, H: 7, shop: null, gare: true, doors: [4, 5].map(x => ({ x, y: 6, to: 'gare', spawn: { x: 10, y: 5.8 } })) };
-LAYOUTS.shop_sheriff = ['##########', '#WWWWWWWW#', '#jjj..qq.#', '#jjj.....#', '#........#', '#P......P#', '####DD####'];
+LAYOUTS.shop_gare = ["####################", "#WWWWWWWWWWWWWWWWWW#", "#............LL.XX.#", "#..KKKK............#", "#BB..BB....###.#####", "#..........#WWWWWWW#", "#..........#.BB.BB.#", "#BB..BB............#", "#..........#.......#", "#P.........#.BB..P.#", " #................# ", "  #######DD#######  "];   // 19/12 : hall et salle d'attente
+SCENES.shop_gare = { W: 20, H: 12, shop: null, gare: true, doors: [9, 10].map(x => ({ x, y: 11, to: 'gare', spawn: { x: 10, y: 5.8 } })) };
+
 SCENES.shop_sheriff.shop = null; SCENES.shop_sheriff.sheriff = true;
-LAYOUTS.shop_prison = ['##########', '#WWWWWWWW#', '#jjj..jjj#', '#jjj..jjj#', '#........#', '#P..KK..P#', '####DD####'];   // 02/12 (soir) : deux cellules, un petit bureau
-LAYOUTS.shop_mairie = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#P......P#', '####DD####'];   // 02/12 (soir) : le guichet de Luna (registre, fêtes, projets)   // pas un magasin : on y voit Jojo (et la cellule)
+   // 02/12 (soir) : deux cellules, un petit bureau
+   // 02/12 (soir) : le guichet de Luna (registre, fêtes, projets)   // pas un magasin : on y voit Jojo (et la cellule)
 export const SHOP_SPAWN = { x: 10, y: 10.2 };   // 19/12 : boutiques 20 × 12 (portes en 9 et 10)
 export const VENDOR_POS = { x: 4.5, y: 2.8 };
 // 12/12 : la case « derrière le comptoir » (rangée 2 et colonnes 3 à 6 sur l'ancien plan) : on parle au vendeur en la touchant

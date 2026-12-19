@@ -21,7 +21,7 @@ export const FIG_LIEUX = {
 export const FIG_PLACES = {
   bar: [{ x: 5.2, y: 8.2, dir: 1 }, { x: 9.3, y: 8.2, dir: 1 }, { x: 15.6, y: 8.2, dir: 1 }, { x: 30, y: 9.6, dir: 1 }, { x: 34, y: 9.8, dir: 1 }, { x: 38.5, y: 9.6, dir: 1 }, { x: 36.8, y: 17.2, dir: 2 }, { x: 13.2, y: 22.2, dir: 3 }, { x: 17.8, y: 22.2, dir: 2 }],
   gare: [{ x: 8.5, y: 7.6, dir: 2 }, { x: 15.5, y: 7.5, dir: 0 }, { x: 17.2, y: 7.5, dir: 0 }, { a: 7.5, b: 20.5, y: 10.4 }],
-  shop_gare: [{ x: 3, y: 8.6, dir: 0 }, { x: 14, y: 8.6, dir: 0 }, { x: 12.5, y: 5, dir: 1 }],
+  shop_gare: [{ x: 3, y: 9.6, dir: 0 }, { x: 10.5, y: 9.6, dir: 0 }, { x: 26, y: 13.6, dir: 0 }],
   town: [{ a: 46, b: 72, y: 22.6 }, { a: 58, b: 88, y: 24.2 }, { a: 64, b: 96, y: 27.2 }, { a: 40, b: 66, y: 26.2 }, { x: 60.5, y: 22.2, dir: 3 }, { x: 61.9, y: 22.2, dir: 2 }, { a: 72, b: 100, y: 25.4 }, { x: 78.5, y: 27.4, dir: 0 }]
 };
 export const FIG_VITESSE = 1.6, FIG_PAUSE = 4;   // cases par seconde ; secondes d'arrêt à chaque bout
