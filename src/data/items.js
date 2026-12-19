@@ -27,6 +27,7 @@ export const ITEMS = {
   raiponce: { n: 'Raiponce', p: 0, i: '🌿', keep: true }, viande_dodo: { n: 'Viande de dodo', p: 0, i: '🍗', keep: true },
   veloute_raiponce: { n: 'Velouté de raiponce', p: 80, i: '🥣', eat: { e: 40 } }, plat_dodo: { n: 'Dodo rôti façon Gusto', p: 120, i: '🍖', eat: { e: 60 } },
   spaghetti_gusto: { n: 'Spaghettis du chef Gusto', p: 150, i: '🍝', eat: { e: 80 } },
+  achillee: { n: 'Achillée des crêtes', p: 0, i: '🌼', keep: true }, tisane_hailey: { n: 'Tisane de Hailey', p: 60, i: '🍵', eat: { e: 50 } },   // 19/12 : l'histoire de Hailey
   squelette: { n: 'La robe et la pépite de Mélody', p: 0, i: '👗', unique: true },
   ticket_gratter: { n: 'Ticket à gratter', p: 0, i: '🎟️', buy: 10, gratter: true },   // 04/12 : 10 $ chez Michou, se gratte dans le sac (systems/grattage.js)
   petite_pochette: { n: 'Petite pochette surprise', p: 15, i: '🎁', pochette: true },   // 04/12 : Rouky, pour chaque nouveau poisson (30 $ dedans)
