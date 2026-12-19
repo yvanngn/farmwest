@@ -88,6 +88,8 @@ Tests : 453 (tous verts) + serveur 2 (+ 2 avec PostgreSQL). Navigateur (`tools/a
 | **Cabinet vétérinaire** | façade western du code | basse (ou image comme le saloon) |
 | **Maison** (extérieur) | ne change pas avec les niveaux (étage, cave) | moyenne |
 | **Carte de la région** | fête foraine au mauvais endroit | haute |
+| **Montagne** (19/12) : sapins enneigés, massif rocheux, entrée de la grotte (éboulis, glace), lac gelé et trous de pêche, belvédères, entrées des grottes de mont_grottes, achillée des crêtes | tout dessiné par le code | haute |
+| **Halloween** (19/12) : 12 costumes de monstres portés par les habitants, citrouilles, bougies, toiles, chauves-souris, fantômes, lanternes | émojis | haute |
 
 ## 7. Priorités proposées
 0. Relire les 137 textes 🆕 dans l'éditeur ; puis meubles des pièces de la maison et maison des voisins.
