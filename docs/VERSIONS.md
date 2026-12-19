@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.179** — 2026-12-19 17:22 — Banque : deux coffres-forts
 - **0.6.178** — 2026-12-19 15:48 — Maison de Luna
 - **0.6.177** — 2026-12-19 15:48 — Franck visible en combat
 - **0.6.176** — 2026-12-19 14:33 — Luna, Franck, la banque

@@ -116,6 +116,7 @@ export function buildInterior(name, S = {}, old) {
     P: ([x, y, w, h]) => { R(x + 4, y + 9, 8, 7, '#b0603a'); R(x + 4, y + 9, 8, 2, '#c97a4f'); disc(g, x + 8, y + 5, 5, '#3e8a34'); disc(g, x + 6, y + 4, 2, '#6bb33f'); },
     // 19/12 : le coffre-fort de la banque (gros, en acier, roue et poignée)
     '&': ([x, y, w, h]) => { R(x + 1, y + 1, w - 2, h - 2, '#4a4e58'); R(x + 2, y + 2, w - 4, h - 4, '#6a707c'); R(x + 3, y + 3, w - 6, 2, '#8a909c'); const cx = x + w / 2, cy = y + h / 2; R(cx - 5, cy - 5, 10, 10, '#3a3e48'); R(cx - 4, cy - 4, 8, 8, '#c8a040'); R(cx - 1, cy - 6, 2, 12, '#3a3e48'); R(cx - 6, cy - 1, 12, 2, '#3a3e48'); R(x + w - 6, cy - 2, 3, 6, '#2a2e38'); },
+    '%': b => draw['&'](b),   // le second coffre-fort (une lettre à part, pour ne pas fusionner les deux)
     // et ses guichets grillagés (barreaux dorés posés sur le comptoir)
     g: ([x, y, w, h]) => { R(x, y + h - 6, w, 6, '#6a4a2a'); R(x, y + h - 7, w, 1, '#8a6a3a'); for (let i = 1; i < w; i += 4) R(x + i, y, 1, h - 7, '#c8a040'); R(x, y, w, 1, '#c8a040'); },
     C: ([x, y, w, h]) => { R(x + 1, y + 4, w - 2, h - 5, '#8a5a32'); R(x + 1, y + 4, w - 2, 4, '#b07a48'); R(x + 1, y + 8, w - 2, 1, '#e8c26a'); R(x + 7, y + 7, 2, 3, '#e8c26a'); },
