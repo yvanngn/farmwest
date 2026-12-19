@@ -343,6 +343,7 @@ const MAX_FX = 160;
 // Torches des tunnels (px).
 const GRANGE_LIGHTS = [[2, 1], [7, 1], [12, 1], [17, 5], [12, 7]].map(([x, y]) => ({ x: (x < 1 ? x : 2 * x - 1) * 16 + 16, y: (y < 2 ? y : 2 * y - 2) * 16 + 10, r: 110 }));   // 14/12 : grange doublée
 
+let RIDE_C = null;   // 19/12 : petite toile du héros en selle
 export function createRenderer(cv, g) {
   const ctx = cv.getContext('2d');
   let scale = 3, baseScale = 3, dpr = 1, cache = null, cacheSeason = -1, cacheScene = '', cacheForest = '', cacheZone = '';
@@ -958,8 +959,13 @@ let swing = null;
       const pickArt = swing && (swing.tool === 'pick' || swing.tool === 'axe') && heroToolSheet(S.look, swing.tool);   // 19/11 : coup de pioche dessiné (planche fournie)
       if (pickArt) { if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawHeroPick(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19), S.look, S.dir, swing.p, swing.tool); } else {
       if (swing && S.dir === 1) drawSwing(ctx, S, swing.tool, swing.p);
-      if (monte) { const py = Math.round(S.y * T); ctx.save(); ctx.beginPath(); ctx.rect(Math.round(S.x * T) - 24, py - 80, 48, 70); ctx.clip();   // 19/12 : assis en selle : les jambes cachées, la taille sur la selle
-        if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6) + (S.dir === 2 ? 5 : S.dir === 3 ? -5 : 0), py - 19 - (S.dir >= 2 ? 4 : 3), S.look, S.dir, 0, now, !!swing);   // de profil : recalé sur la selle (19/12) ctx.restore(); if (S.dir === 0) chev(); }
+      if (monte) { const py = Math.round(S.y * T), X = Math.round(S.x * T - 6) + (S.dir === 2 ? 5 : S.dir === 3 ? -5 : 0), hy = py - 19 - (S.dir >= 2 ? 4 : 3), cl = py - 10 - hy + 40;
+        // 19/12 (l'utilisateur : « on ne voit pas les jambes ») : le héros dessiné une fois dans une petite toile : le haut sur la selle,
+        // les jambes un peu raccourcies par-dessus le flanc du cheval ; de face, la tête du cheval passe devant
+        const o = (RIDE_C ||= Object.assign(document.createElement('canvas'), { width: 48, height: 90 })).getContext('2d'); o.imageSmoothingEnabled = false; o.clearRect(0, 0, 48, 90);
+        if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(o, 18, 40, S.look, S.dir, 0, now, !!swing);
+        ctx.drawImage(RIDE_C, 0, 0, 48, cl, X - 18, hy - 40, 48, cl); if (S.dir === 0) chev();
+        ctx.drawImage(RIDE_C, 0, cl - 2, 48, 92 - cl, X - 18, py - 12, 48, Math.round((92 - cl) * .85)); }
       else if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - runBob(g.player.running, g.player.walkFrame), S.look, S.dir, g.player.walkFrame, now, !!swing); }
       { // 20/11 : énergie et vie au-dessus du héros dès qu'elles passent à l'orange (≤ 50 %), à hauteur de la tête (selon la planche)
         const re = Math.max(0, S.energy / S.maxE), rh = Math.max(0, S.hp) / S.maxHp, showE = document.body.dataset.nrj === 'tete' || re <= .5, showH = rh <= .5;

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.174** — 2026-12-19 13:56 — En selle : les jambes visibles
 - **0.6.173** — 2026-12-19 11:56 — En selle : héros recalé de profil
 - **0.6.172** — 2026-12-19 11:46 — En selle, Igor boite, Luna télégraphiste, plus de personnalisation
 - **0.6.171** — 2026-12-19 11:40 — Cheval de face et de dos
