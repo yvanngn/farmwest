@@ -1,4 +1,5 @@
 import { isBroken } from '../systems/grange.js';
+import { clotureManu } from '../systems/manu.js';
 import { zoneTreeAt } from './zonetrees.js';
 import { zoneTreeCut } from '../systems/zonetrees.js';
 import { CFG } from '../config.js';
@@ -110,6 +111,7 @@ export function isSolid(S, x, y) {
   if (S.scene && S.scene !== 'farm' && zoneTreeAt(S.scene, x, y) && zoneTreeCut(S, S.scene, x, y)) return false;   // 25/11 : arbre coupé (centre-ville, ranch, plage)
   if (S.scene && S.scene !== 'farm') { const t = tileAt(S.scene, x, y);
     if (S.scene === 'grange' && (t === 'p' || t === 'r') && S.grange && isBroken(S, x, y)) return false;
+    if (S.scene === 'ranch' && clotureManu(S, x, y)) return true;   // 19/12 : l'enclos du Maire, une fois bâti
     if (t === 'n' && MONT_ZONES.includes(S.scene)) return false;   // 19/12 (soir) : dans le sentier, la prairie, les grottes et le vallon, on marche dans la neige
     return SOLID_TILES.includes(t); }
   if (x < 0 || y < 0 || x >= CFG.W || y >= CFG.H) return true;

@@ -92,6 +92,7 @@ export const ITEMS = {
   bed_fancy: { n: 'Beau lit', p: 0, i: '🛏️', keep: true },   // 18/12 : la recette de Harry (3 cœurs)
   bed: { n: 'Lit', p: 0, i: '🛏️', keep: true },                 // 18/11 : plan acheté chez Harry, s'installe dans la cabane
   pepite: { n: 'Pépite d’or', p: 100, i: '✨' },                // 27/11 (nuit) : rare, en creusant un tas (3 % 💡)
+  lettre_manu: { n: 'Lettre du Maire', p: 0, i: '✉️' },   // 19/12 : offres de rachat à porter à Ed et Michou
   bone: { n: 'Os', p: 2, i: '🦴' },                              // lot 12 : trouvé en creusant les petits tas ; Rox en raffole
   perdu_pince: { n: 'Pince de forge perdue', p: 0, i: '🔧', keep: true, perdu: true },   // 18/12 : objets perdus des chariots spéciaux (data/debut.js) 💡
   perdu_hamecons: { n: 'Boîte d’hameçons perdue', p: 0, i: '🪝', keep: true, perdu: true },

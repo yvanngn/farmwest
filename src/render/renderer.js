@@ -1,4 +1,7 @@
 import { townDoorX, QUARRY_TORCHES, TOUR_MERLIN, PORTE_MINES } from '../world/scenes.js';   // 11/12
+import { enclosManu } from './manu.js';
+import { enclosOuvert, enclosBati } from '../systems/manu.js';
+import { ENCLOS_MANU } from '../data/manu.js';
 import { COLLECTIONS } from '../data/relics.js';
 import { applyHome, homeKey } from '../systems/home.js';
 // 03/12 : image des objets lâchés au sol (et leur contour sombre, préparé une fois)
@@ -836,6 +839,11 @@ let swing = null;
       const f = p.moving ? Math.floor(now / 140) % 4 : p.grazing ? 5 : 4, fw = im.naturalWidth / 6, fh = im.naturalHeight, w = 52, hh = w * fh / fw, x = p.x * T, y = p.y * T;
       list.push({ z: p.y, d: () => { ctx.fillStyle = 'rgba(30,15,5,.25)'; ctx.fillRect(Math.round(x - 18), Math.round(y - 1), 36, 3); ctx.save(); ctx.translate(Math.round(x), 0); if (p.left) ctx.scale(-1, 1); ctx.drawImage(im, f * fw, 0, fw, fh, -w / 2, Math.round(y - hh + 1), w, Math.round(hh)); ctx.restore(); } }); });
     else if (scene === 'ranch') HORSES.forEach((h, i) => { const p = horseAt(i, now / 1000); list.push({ z: p.y, d: () => drawHorse((x, y, w, hh, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, hh); }, Math.round(p.x * T - 12), Math.round(p.y * T - 16), h.col, { left: p.left, step: p.moving ? (now / 220 | 0) : 0, grazing: p.grazing }) }); });   // 27/11 (lot 4, [13]) : chevaux qui bougent
+    if (scene === 'ranch' && S.manu) { list.push(...enclosManu(ctx, enclosOuvert(S), enclosBati(S), S.manu.coups, now));   // 19/12 : le nouvel enclos du Maire, et ses chevaux
+      if (enclosBati(S)) ENCLOS_MANU.chevaux.forEach((col, k) => { const i = 10 + k, p = horseAt(i, now / 1000, { x0: ENCLOS_MANU.x0 + 2, x1: ENCLOS_MANU.x1 - 2, y0: ENCLOS_MANU.y0 + 1.6, y1: ENCLOS_MANU.y1 - .4 }), im = decor({ '#3a2a20': 'cheval_noir', '#e8e0d0': 'cheval_clair' }[col] || 'cheval');
+        if (im) { const fr = p.moving ? Math.floor(now / 140) % 4 : p.grazing ? 5 : 4, fw = im.naturalWidth / 6, fh = im.naturalHeight, w = 52, hh = w * fh / fw, x = p.x * T, y = p.y * T;
+          list.push({ z: p.y, d: () => { ctx.fillStyle = 'rgba(30,15,5,.25)'; ctx.fillRect(Math.round(x - 18), Math.round(y - 1), 36, 3); ctx.save(); ctx.translate(Math.round(x), 0); if (p.left) ctx.scale(-1, 1); ctx.drawImage(im, fr * fw, 0, fw, fh, -w / 2, Math.round(y - hh + 1), w, Math.round(hh)); ctx.restore(); } }); }
+        else list.push({ z: p.y, d: () => drawHorse((x, y, w, hh, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, hh); }, Math.round(p.x * T - 12), Math.round(p.y * T - 16), col, { left: p.left, step: p.moving ? (now / 220 | 0) : 0, grazing: p.grazing }) }); }); }
     if (scene === 'ranch' && feteOn(S)) drawFete(ctx, list, S, now);   // 22/11 : la fête d'accueil chez le Maire
     if (scene === 'farm' && harryOnSite(S)) { const c = coopSite(), J = S.coopJob, hx = (c.x0 + 1.5) * T, hy = (c.y1 + 1.1) * T;   // 25/11 : chantier du poulailler, Harry au marteau
       list.push({ z: c.y1 + .2, d: () => { const p = Math.min(1, (J.wood / 300 + J.stone / 200) / 2); ctx.fillStyle = '#7a5030'; for (let k = 0; k < 6; k++) ctx.fillRect(c.x0 * T + 4 + k * 7, (c.y0 + 1) * T + 10 - (k % 2) * 3, 5, 14); ctx.fillStyle = '#b07a48'; ctx.fillRect(c.x0 * T + 2, (c.y0 + 1) * T + 2, Math.round((c.x1 - c.x0 + 1) * T * p) - 4, 6); ctx.fillStyle = '#9a9a9a'; ctx.fillRect(c.x1 * T + 4, (c.y0 + 1) * T + 14, 10, 8); } });

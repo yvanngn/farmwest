@@ -39,6 +39,7 @@ import { HOMES, placeF, pickF, furniAt } from './furniture.js';
 import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
 import { lunaPorte } from './lunafranck.js';
+import { enclosAt, hammerEnclos } from './manu.js';
 import { LF_TXT } from '../data/lunafranck.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES, behindCounter, agC } from '../world/scenes.js';
 import { SARA, IGOR, HARRY } from '../data/npcs.js';
@@ -134,6 +135,7 @@ export function autoTool(g, tx, ty) {
   if (findNPCAt(g, tx, ty)) return null;
   if (g.enemies && g.enemies.some(e => Math.hypot(e.x - S.x, e.y - S.y) < 1.8)) return 'sword';
   if (chariotAt(S, tx, ty)) return 'hammer';   // 17/12
+  if (enclosAt(S, tx, ty)) return 'hammer';   // 19/12 : l'enclos du Maire
   if (moundAt(S, sc, tx, ty)) return 'shovel';
   if (isBigRock(sc, tx, ty) || (isStep(sc, tx, ty) && !stepOpen(S, sc, tx, ty))) return 'pick';   // 29/11 : marches de l'escalier de la carrière
   if (sc === 'golgolas' && tx >= METEOR.x && tx < METEOR.x + METEOR.w && ty >= METEOR.y && ty < METEOR.y + METEOR.h) return 'pick';
@@ -217,6 +219,7 @@ function act0(g, tx, ty) {
   if (S.sel === 'campfire' && sc === 'farm') return placeFire(g, tx, ty) ? 'fire' : 'missing';
   if (S.sel && S.sel.startsWith('deco_') && sc === 'farm' && !npc) return poseDeco(g, tx, ty) ? 'deco' : 'missing';   // 06/12 : décors du musée
   if (S.sel === 'tent' && sc === 'farm' && !npc) return pitchTent(g, tx, ty) ? 'pitch' : 'missing';
+  if (enclosAt(S, tx, ty)) { if (S.sel !== 'hammer' || !(S.tools && S.tools.hammer)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', AIDE.needHammer); return 'needHammer'; } return hammerEnclos(g) ? 'repair' : 'missing'; }   // 19/12 : l'enclos du Maire
   { const rp = repairAt(S, tx, ty); if (rp && !(S.tools && S.tools.hammer)) { const t = examineText(S, tx, ty); if (t) g.bus.emit('say', { name: g.S.name, color: '#ffdf8a', lines: [t] }); return 'look'; }   // 08/12 (l'utilisateur) : sans marteau, pas de « prends le marteau » : on regarde simplement la ruine
     if (rp) {
      if (S.sel !== 'hammer') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', AIDE.needHammer); return 'needHammer'; } return contribute(g, rp) ? 'repair' : 'missing'; } }
