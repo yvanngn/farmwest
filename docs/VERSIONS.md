@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.184** — 2026-12-19 20:16 — Histoire de Manu, le Maire
 - **0.6.183** — 2026-12-19 20:04 — Luna déménage ; on marche dans la neige de la montagne
 - **0.6.182** — 2026-12-19 18:27 — Intérieurs à plusieurs pièces : bibliothèque, shérif, mairie, prison, gare, clinique, école, restaurant
 - **0.6.181** — 2026-12-19 18:02 — Intérieurs à pièces, plus grands

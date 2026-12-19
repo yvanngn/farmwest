@@ -14,6 +14,7 @@ import { TASTES_PLUS } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
 import { remyTalk } from './remy.js';
 import { haileyTalk } from './hailey.js';
+import { manuTalk, offreTalk } from './manu.js';
 import { lunaTalk as lunaHistoire, franckTalk, telegrapheOk, telegrapheTalk } from './lunafranck.js';
 import { igorTalk } from './igor.js';   // 19/12
 import { edTalk, edSoinTalk } from './ed.js';   // 19/12
@@ -95,6 +96,7 @@ export function talk(g, id) {
     say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.recette && !(g.S.recipes ||= []).includes(sc.recette)) { g.S.recipes.push(sc.recette); g.bus.emit('toast', fill(MSG.social.recette, { name: n.name })); } if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
   if (id === 'luna' && lunaHistoire(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Luna
   if (id === 'franck' && franckTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Franck
+  if ((id === 'ed' || id === 'michou') && offreTalk(g, say, id)) return true;   // 19/12 : les offres de rachat du Maire
   if (id === 'hailey' && haileyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Hailey
   if (id === 'cuistot' && remyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 18/12 : l'histoire de Remy
   if ((id === 'igor' && igorTalk(g, say, hearts(r))) || (id === 'ed' && edTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed
@@ -108,6 +110,7 @@ export function talk(g, id) {
   if (!feteOn(g.S) && filHabitant(g, id, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 17/12 : le fil rouge d'abord
   if (!feteOn(g.S) && offerTalk(g, id, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 17/12 : une quête à proposer
   if (id === 'chef' && manuCacheTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : au max d'amitié, le livre de la bibliothèque
+  if (id === 'chef' && manuTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Manu
   if (id === 'harry' && coopTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le poulailler
   if (id === 'harry' && harryTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // le coffre (lot 6)
   if (id === 'golgolas' && golgolasTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 13
