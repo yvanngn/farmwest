@@ -954,7 +954,7 @@ let swing = null;
       if (sp != null && P.dir !== 1) drawSwing(ctx, P, o.swing.tool, sp); } }); }
     { const c = chevalEd(S, g.now() / 1000); if (c && c.scene === scene) list.push({ z: c.y, d: () => drawAnimal(ctx, { type: 'horse', x: c.x, y: c.y, moving: c.moving, f: c.f }, now, null) }); }   // 19/12 : le vieux cheval d'Ed
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {
-      const monte = aCheval(S); if (monte) drawAnimal(ctx, { type: 'horse', x: S.x, y: S.y + .2, moving: g.player.walkFrame > 0, f: S.dir === 2 }, now, null);   // 19/12 : à cheval   // pendant la diligence (et l'arrivée en train), le héros est dedans
+      const monte = aCheval(S); if (monte) drawAnimal(ctx, { type: 'horse', x: S.x, y: S.y + .2, moving: g.player.walkFrame > 0, f: S.dir === 2, goal: { x: S.x + (S.dir === 3 ? 1 : S.dir === 2 ? -1 : 0), y: S.y + .2 + (S.dir === 0 ? 1 : S.dir === 1 ? -1 : 0) } }, now, null);   /* 19/12 : de face et de dos aussi (rangées de la planche) */   // 19/12 : à cheval   // pendant la diligence (et l'arrivée en train), le héros est dedans
       const pickArt = swing && (swing.tool === 'pick' || swing.tool === 'axe') && heroToolSheet(S.look, swing.tool);   // 19/11 : coup de pioche dessiné (planche fournie)
       if (pickArt) { if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawHeroPick(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19), S.look, S.dir, swing.p, swing.tool); } else {
       if (swing && S.dir === 1) drawSwing(ctx, S, swing.tool, swing.p);
