@@ -959,7 +959,7 @@ let swing = null;
       if (pickArt) { if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawHeroPick(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19), S.look, S.dir, swing.p, swing.tool); } else {
       if (swing && S.dir === 1) drawSwing(ctx, S, swing.tool, swing.p);
       if (monte) { const py = Math.round(S.y * T); ctx.save(); ctx.beginPath(); ctx.rect(Math.round(S.x * T) - 24, py - 80, 48, 70); ctx.clip();   // 19/12 : assis en selle : les jambes cachées, la taille sur la selle
-        if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), py - 19 - (S.dir >= 2 ? 4 : 3), S.look, S.dir, 0, now, !!swing); ctx.restore(); if (S.dir === 0) chev(); }
+        if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6) + (S.dir === 2 ? 5 : S.dir === 3 ? -5 : 0), py - 19 - (S.dir >= 2 ? 4 : 3), S.look, S.dir, 0, now, !!swing);   // de profil : recalé sur la selle (19/12) ctx.restore(); if (S.dir === 0) chev(); }
       else if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - runBob(g.player.running, g.player.walkFrame), S.look, S.dir, g.player.walkFrame, now, !!swing); }
       { // 20/11 : énergie et vie au-dessus du héros dès qu'elles passent à l'orange (≤ 50 %), à hauteur de la tête (selon la planche)
         const re = Math.max(0, S.energy / S.maxE), rh = Math.max(0, S.hp) / S.maxHp, showE = document.body.dataset.nrj === 'tete' || re <= .5, showH = rh <= .5;
