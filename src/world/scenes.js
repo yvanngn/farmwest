@@ -939,7 +939,7 @@ LAYOUTS.port = (() => {
   return m.map(r => r.join(''));
 })();
 
-export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb%~';   // ~ : pont coupé (04/12)   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
+export const SOLID_TILES = '!#WDBKTPCHNYXMQUJAOVZFLfprEmncwGRIxyzqjuhe^k$&@vlb%~ ';   // 19/12 : ' ' le vide hors des pièces   // ~ : pont coupé (04/12)   // b : hutte de la carrière (lot 3e)   // @ énorme rocher (lot 29)   // & décharge (20/11)   // $ étal de vente (19/11)   // k boîte aux lettres (lot 8)   // ^ falaise (7b)   // e escalier (maison d'Ed)   // h haie de bordure   // + attractions du parc (R I x y z q j u)   // w eau (mer, lac), G grotte   // m n lits de la clinique, c bureau  // A = fauteuil (Franck) / marchand d'animaux (village)
 // Tuiles qui ouvrent une interface.
 export const UI_TILES = { $: 'stand', M: 'market', Q: 'board', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger' };
 
@@ -1192,18 +1192,16 @@ export const SHOP_VENDOR = { forge: 'igor', carpenter: 'harry', animals: 'sara',
 // 18/12 (l'utilisateur : « chaque boutique a la même structure, avec des meubles qui ne vont pas ») : un plan par boutique.
 // K comptoir (une vitrine), v la place du vendeur (juste derrière le comptoir), L rayonnages, Z tonneaux, X cartons, T tables,
 // u chaises, A canapé, q bureau, Y paille, H mangeoire, N nids, O four, P plantes. Portes en bas au milieu, comme avant.
-export const SHOP_PLANS = {
-  market:     ['##########', '#WWWWWWWW#', '#ZZ.v..XX#', '#KKKK....#', '#......ZZ#', '#P.....XP#', '####DD####'],
-  general:    ['##########', '#WWWWWWWW#', '#LL...v.L#', '#L..KKKK.#', '#L.......#', '#XX....XP#', '####DD####'],
-  forge:      ['##########', '#WWWWWWWW#', '#Z.v....Z#', '#KKK.....#', '#.....XO.#', '#P......Z#', '####DD####'],
-  carpenter:  ['##########', '#WWWWWWWW#', '#XX....v.#', '#TT..KKKK#', '#........#', '#ZZ....XP#', '####DD####'],
-  animals:    ['##########', '#WWWWWWWW#', '#YY.v...N#', '#..KKKK..#', '#HH......#', '#YY....P.#', '####DD####'],
-  bakery:     ['##########', '#WWWWWWWW#', '#v.....LL#', '#KK.....T#', '#........#', '#P.u..u.P#', '####DD####'],
-  butcher:    ['##########', '#WWWWWWWW#', '#ZZ..v...#', '#..KKKKK.#', '#........#', '#P.X..X.P#', '####DD####'],
-  fishmonger: ['##########', '#WWWWWWWW#', '#Z.....vZ#', '#Z..KKKKK#', '#........#', '#ZZ.....P#', '####DD####'],
-  bank:       ['##########', '#WWWWWWWW#', '#&&..v.%%#', '#&&KKKK..#', '#........#', '#q.u..u.q#', '####DD####'],   // 19/12 (l'utilisateur : « la banque ne ressemble pas à une banque ») : coffres-forts au fond, guichet grillagé, bureaux et chaises d'attente
-  post:       ['##########', '#WWWWWWWW#', '#XXX..v..#', '#....KKKK#', '#X.......#', '#XX...uuP#', '####DD####']
-};
+export const SHOP_PLANS = {"market": ["  ##########        ", " #WWWWWWWWWW#       ", "#.ZZ.....XX..#######", "#....v.......#WWWWW#", "#.KKKKKK.....#.ZZ..#", "#..................#", "#..................#", "#............#.XXX.#", "#..........Z.#.....#", "#P...........#######", " #..........#       ", "  #######DD#        "],
+   "general": ["        ##########  ", "       #WWWWWWWWWW# ", "#######.LL.......LL#", "#WWWWW#.LL....v....#", "#LLL..#.....KKKKK..#", "#..................#", "#..................#", "#.XX..#............#", "#.....#............#", "#######...........P#", "       #..........# ", "        #DD#######  "],
+   "forge": ["      ########      ", "      #WWWWWW#      ", "      #.OO...#      ", "  #######..#######  ", " #WWWWWWW..WWWWWWW# ", "#Z..v............ZZ#", "#..KKKK............#", "#..................#", "#..............XX..#", "#.P................#", " #................# ", "  #######DD#######  "],
+   "carpenter": [" ###################", "#WWWWWWWWWW#WWWWWWW#", "#..........#.TTT...#", "#....v.....#.....XX#", "#..KKKKK...........#", "#..........#.......#", "#..........#########", "#..........#WWWWWWW#", "#............ZZ....#", "#.P.............XX.#", "#..........#.......#", " ########DD ####### "],
+   "animals": ["  ##########        ", " #WWWWWWWWWW#       ", "#.YY......NN.#######", "#.....v......#WWWWW#", "#...KKKKK....#.HHH.#", "#..................#", "#..................#", "#............#.YYY.#", "#............#.....#", "#P...........#######", " #..........#       ", "  #######DD#        "],
+   "bakery": ["        ##########  ", "       #WWWWWWWWWW# ", "#######........LLL.#", "#WWWWW#..v.........#", "#OO...#..KK........#", "#........KK........#", "#............TT.u..#", "#.LLL.#......TT.u..#", "#.....#............#", "#######...........P#", "       #..........# ", "        #DD#######  "],
+   "butcher": ["      ########      ", "      #ZZWWWW#      ", "      #ZZ....#      ", "  #######..#######  ", " #WWWWWWW..WWWWWWW# ", "#ZZ....v........ZZ.#", "#...KKKKKKK........#", "#..................#", "#.............XX...#", "#.P................#", " #................# ", "  #######DD#######  "],
+   "fishmonger": [" ###################", "#WWWWWWWWWW#WWWWWWW#", "#.ZZ.......#.ZZZ...#", "#..........#.......#", "#.....v............#", "#...KKKKK..#.......#", "#..........#########", "#..........#WWWWWWW#", "#...............ZZ.#", "#.P..........XX....#", "#..........#.......#", " ########DD ####### "],
+   "bank": ["  ##########        ", " #WWWWWWWWWW#       ", "#.&&.....%%..#######", "#.&&.....%%..#WqqWW#", "#....v.......#.....#", "#..KKKKKK..........#", "#..............qq..#", "#............#.....#", "#..u...u.....#.....#", "#P...........#######", " #..........#       ", "  #######DD#        "],
+   "post": ["        ##########  ", "       #WWWWWWWWWW# ", "#######.XX.......XX#", "#WWWWW#......v.....#", "#XXX..#....KKKKKK..#", "#..................#", "#..................#", "#.XX..#.......uu...#", "#.....#............#", "#######...........P#", "       #..........# ", "        #DD#######  "]};   // 19/12 : 20 × 12, grande salle + réserve ou bureau, formes variées ; v = vendeur, ' ' = vide
 export const SHOP_V = {}, SHOP_K = {};   // place du vendeur (plan simple) et comptoir de chaque boutique : [x premier K, x dernier K, rangée du vendeur]
 export const SHOP_OF = { G: 'forge', M: 'market', U: 'general', I: 'library', E: 'sheriff', J: 'carpenter', A: 'animals', O: 'bakery', V: 'butcher', Z: 'fishmonger', B: 'bank', N: 'post', K: 'prison', W: 'mairie' };   // 02/12 (soir) : tous les bâtiments s'entrent par la porte
 export const SHOP_NAMES = { bank: 'La banque', post: 'La poste', prison: 'La prison', mairie: 'La mairie', market: 'La halle du marché', forge: 'La forge d’Igor', general: 'Le magasin général de Michou', library: 'La bibliothèque', sheriff: 'Le bureau du shérif', carpenter: 'L’atelier du charpentier', animals: 'Le marchand d’animaux', bakery: 'La boulangerie', butcher: 'La boucherie', fishmonger: 'La poissonnerie' };
@@ -1212,7 +1210,8 @@ for (const [ch, ui] of Object.entries(SHOP_OF)) {
   LAYOUTS[sc] = SHOP_PLANS[ui] ? SHOP_PLANS[ui].map(r => r.replace('v', '.')) : ['##########', '#WWWWWWWW#', '#C......C#', '#.KKKKKK.#', '#........#', '#P......P#', '####DD####'];
   if (SHOP_PLANS[ui]) { const y = SHOP_PLANS[ui].findIndex(r => r.includes('v')), x = SHOP_PLANS[ui][y].indexOf('v'), r3 = SHOP_PLANS[ui][y + 1];
     SHOP_V[ui] = { x: x + .5, y: y + .8 }; SHOP_K[sc] = [r3.indexOf('K'), r3.lastIndexOf('K'), y]; }
-  SCENES[sc] = { W: 10, H: 7, shop: ui, doors: [4, 5].map(x => ({ x, y: 6, to: 'town', spawn: { x: B.x + B.w / 2, y: B.y + B.h + .8 } })) };
+  { const L = LAYOUTS[sc], H = L.length, xs = [...L[H - 1]].map((c, i) => c === 'D' ? i : -1).filter(i => i >= 0);
+    SCENES[sc] = { W: L[0].length, H, shop: ui, doors: xs.map(x => ({ x, y: H - 1, to: 'town', spawn: { x: B.x + B.w / 2, y: B.y + B.h + .8 } })) }; }
 }
 // 27/11 (lot 4, [6]) : la bibliothèque (rayonnages L, comptoir de Mary, tables de lecture) et le bureau du shérif (cellule de prison j, bureau q).
 LAYOUTS.shop_library = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#TT....TT#', '####DD####'];
@@ -1223,7 +1222,7 @@ LAYOUTS.shop_sheriff = ['##########', '#WWWWWWWW#', '#jjj..qq.#', '#jjj.....#', 
 SCENES.shop_sheriff.shop = null; SCENES.shop_sheriff.sheriff = true;
 LAYOUTS.shop_prison = ['##########', '#WWWWWWWW#', '#jjj..jjj#', '#jjj..jjj#', '#........#', '#P..KK..P#', '####DD####'];   // 02/12 (soir) : deux cellules, un petit bureau
 LAYOUTS.shop_mairie = ['##########', '#WWWWWWWW#', '#LL....LL#', '#..KKKK..#', '#........#', '#P......P#', '####DD####'];   // 02/12 (soir) : le guichet de Luna (registre, fêtes, projets)   // pas un magasin : on y voit Jojo (et la cellule)
-export const SHOP_SPAWN = { x: 5, y: 5.2 };
+export const SHOP_SPAWN = { x: 10, y: 10.2 };   // 19/12 : boutiques 20 × 12 (portes en 9 et 10)
 export const VENDOR_POS = { x: 4.5, y: 2.8 };
 // 12/12 : la case « derrière le comptoir » (rangée 2 et colonnes 3 à 6 sur l'ancien plan) : on parle au vendeur en la touchant
 export const behindCounter = (sc, tx, ty) => { const K = SHOP_K[sc] || [3, 6, 2], a = agT(sc, K[0], K[2]), b = agT(sc, K[1], K[2]), k = AGRANDIS.has(sc) ? 1 : 0; return ty >= a.y && ty <= a.y + k && tx >= a.x && tx <= b.x + k; };
@@ -1416,16 +1415,18 @@ SCENES.grotte_clairiere = { W: 24, H: 16, outdoor: true, doors: [9, 10].map(y =>
 
 // 18/12 (l'utilisateur : « des maisons avec des pièces, une salle de bain, pas juste un carré ») : chaque maison du quartier a
 // plusieurs pièces (chambre, salle d'eau U, cuisine ou salon), séparées par des cloisons (#) avec un passage. Plan simple 13 × 9, porte au milieu.
-const MAISONS = {"hailey": ["#############", "#WWWWWWWWWWW#", "#B..#U.#..PK#", "#B..#..#...K#", "#...##.##...#", "#P.........T#", "#..RRR....TT#", "#...........#", "######D######"],
-   "franck": ["#############", "#WWWWWWWWWWW#", "#AP..#.U#..B#", "#A...#..#..B#", "#...##.##...#", "#X.........P#", "#XX....RRR..#", "#...........#", "######D######"],
-   "luna": ["#############", "#WWWWWWWWWWW#", "#B.P....#U..#", "#B.....R#...#", "####.####.###", "#X.........P#", "#X..TT......#", "#...TT...AA.#", "######D######"],
-   "myst": ["#############", "#WWWWWWWWWWW#", "#..U#....P.B#", "#...#R.....B#", "###.####.####", "#P.........K#", "#......TT..K#", "#.AA...TT...#", "######D######"],
-   "remy": ["#############", "#WWWWWWWWWWW#", "#KKK...#..BB#", "#......#..BB#", "#..TT..#....#", "#..TT.......#", "#U.#.......P#", "#..#...RR...#", "######D######"],
-   "lilly": ["#############", "#WWWWWWWWWWW#", "#BB..#...KKK#", "#BB..#......#", "#....#..TT..#", "#.......TT..#", "#P.......#.U#", "#...CC...#..#", "######D######"],
-   "lony": ["#############", "#WWWWWWWWWWW#", "#m..#U.#..PK#", "#m..#..#...K#", "#...##.##...#", "#P.........T#", "#..RRR....TT#", "#...........#", "######D######"],
-   "sara": ["#############", "#WWWWWWWWWWW#", "#B.P....#U..#", "#B.....R#...#", "####.####.###", "#K.........P#", "#K..TT......#", "#...TT...PP.#", "######D######"]};
-for (const [h, L] of Object.entries(MAISONS)) { LAYOUTS[h] = L; const Sc = SCENES[h], sp = Sc.doors[0].spawn; Sc.W = 13; Sc.H = 9; Sc.doors = [{ x: 6, y: 8, to: Sc.doors[0].to, spawn: sp }];
-  for (const S2 of Object.values(SCENES)) for (const d of S2.doors || []) if (d.to === h) d.spawn = { x: 6.5, y: 7.2 }; }   // on entre juste devant la porte
+// 19/12 (l'utilisateur, image de Stardew à l'appui : « des pièces de formes et de tailles différentes, plus grand, au moins l'écran ») :
+// plans 21 × 15 (doublés ensuite), plusieurs pièces de formes variées (coins coupés), hors des pièces le vide noir (' ').
+const MAISONS = {"hailey": ["#########            ", "#WWWWWWW######       ", "#BB...CC#WWWW#       ", "#BB.....#UU..#       ", "#.......#....#       ", "#P......#....#       ", "#.......##.###       ", "####..####.########  ", "   #..WWWW.WWWWWWWW# ", "  #...........KKK...#", "  #...TTT.........P.#", "  #...TTT...........#", "  #......RRR.AAA....#", "   #...............# ", "    ######D########  "],
+   "franck": ["            #########", "       ######WWWWWWW#", "       #WWWW#CC...BB#", "       #..UU#.....BB#", "       #....#.......#", "       #....#......P#", "       ###.##.......#", "  ########.####..####", " #WWWWWWWW.WWWW..#   ", "#...XXX...........#  ", "#.P.........TTT...#  ", "#...........TTT...#  ", "#....AAA.RRR......#  ", " #...............#   ", "  ########D######    "],
+   "luna": ["       #########     ", "       #WWWWWWW#     ", "       #....BB.#     ", " #######....BB.#     ", "#WWWWWW#.......######", "#XXX...#..RR...#WWWW#", "#..............#.UU.#", "#...................#", "#.TT...#AAA.........#", "#.TT...#.......#....#", "#......#.......#...P#", " ########...#########", "    #WWWW...WWWW#    ", "    #P........CC#    ", "    ######D######    "],
+   "myst": ["     #########       ", "     #WWWWWWW#       ", "     #.BB....#       ", "     #.BB....####### ", "######.......#WWWWWW#", "#WWWW#...RR..#...KKK#", "#.UU.#..............#", "#...................#", "#.........AAA#...TT.#", "#....#.......#...TT.#", "#P...#.......#......#", "#########...######## ", "    #WWWW...WWWW#    ", "    #CC........P#    ", "    ######D######    "],
+   "remy": ["#####################", "#WWWWW#WWWWWWW#WWWWW#", "#BB.m.#.......#KKK..#", "#BB...#.UU....#.....#", "#.....#.......#....P#", "#.....#.......#.....#", "###.######.######.###", "  #.WWWWWW.WWWWWW.#  ", "  #...............#  ", "  #..KKK..........#  ", "  #.......TTT.....#  ", "  #.......TTT.....#  ", "  #.RRR........P..#  ", "  #...............#  ", "   #######D#######   "],
+   "lilly": ["#####################", "#WWWWW#WWWWWWW#WWWWW#", "#..AAA#.......#.m.BB#", "#.....#....UU.#...BB#", "#P....#.......#.....#", "#.....#.......#.....#", "###.######.######.###", "  #.WWWWWW.WWWWWW.#  ", "  #...............#  ", "  #..........KKK..#  ", "  #.....TTT.......#  ", "  #.....TTT.......#  ", "  #..P........RRR.#  ", "  #...............#  ", "   #######D#######   "],
+   "lony": ["#########            ", "#WWWWWWW######       ", "#mm...CC#WWWW#       ", "#mm.....#UU..#       ", "#.......#....#       ", "#P......#....#       ", "#.......##.###       ", "####..####.########  ", "   #..WWWW.WWWWWWWW# ", "  #...........KKK...#", "  #...TTT.........P.#", "  #...TTT...........#", "  #......RRR.AAA....#", "   #...............# ", "    ######D########  "],
+   "sara": ["     #########       ", "     #WWWWWWW#       ", "     #.BB....#       ", "     #.BB....####### ", "######.......#WWWWWW#", "#WWWW#...RR..#...PPP#", "#.UU.#..............#", "#...................#", "#.........AAA#...TT.#", "#....#.......#...TT.#", "#P...#.......#......#", "#########...######## ", "    #WWWW...WWWW#    ", "    #CC........P#    ", "    ######D######    "]};
+for (const [h, L] of Object.entries(MAISONS)) { LAYOUTS[h] = L; const Sc = SCENES[h], sp = Sc.doors[0].spawn, W = L[0].length, H = L.length, dx = L[H - 1].indexOf('D'); Sc.W = W; Sc.H = H; Sc.doors = [{ x: dx, y: H - 1, to: Sc.doors[0].to, spawn: sp }];
+  for (const S2 of Object.values(SCENES)) for (const d of S2.doors || []) if (d.to === h) d.spawn = { x: dx + .5, y: H - 1.8 }; }   // on entre juste devant la porte
 // 08/12 (l'utilisateur) : les maisons des habitants deux fois plus grandes. Le plan d'origine reste écrit plus haut ; ici on
 // l'agrandit : chaque case intérieure devient 2 × 2 cases, les murs gardent leur épaisseur, et chaque meuble garde sa taille
 // (posé dans le coin haut-gauche de son nouveau carré). Portes et points d'arrivée suivent (agC / agT). La cabane du joueur

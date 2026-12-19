@@ -55,6 +55,7 @@ export function buildInterior(name, S = {}, old) {
 
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const t = L[y][x], px = x * T, py = y * T;
+    if (t === ' ') { R(px, py, T, T, '#0c0806'); continue; }   // 19/12 : le vide autour des pièces
     if (t === '#' && name === 'grange') { // roche
       R(px, py, T, T, '#3a3230'); for (let k = 0; k < 5; k++) R(px + (r() * 13 | 0), py + (r() * 13 | 0), 3, 2, ['#4a403c', '#2e2826', '#544844'][k % 3]);
       continue;
@@ -186,7 +187,7 @@ export function buildInterior(name, S = {}, old) {
     draw[ch](bb);
     }
   }
-  if (name === 'sara') for (const [cx, cy, col, dk] of [[2.2, 3.4, '#f0a040', '#c07020'], [6.6, 4.2, '#3a3a3a', '#1a1a1a'], [3.6, 5.3, '#f4f0e8', '#b8b0a0'], [7.4, 2.1, '#8a8a90', '#5a5a60']]) {   // 25/11 : les 4 chats de Sara
+  if (name === 'sara') for (const [cx, cy, col, dk] of [[14.2, 16.4, '#f0a040', '#c07020'], [22.6, 18.2, '#3a3a3a', '#1a1a1a'], [17.6, 21.3, '#f4f0e8', '#b8b0a0'], [26.4, 15.1, '#8a8a90', '#5a5a60']]) {   // 19/12 : dans le salon de la nouvelle maison   // 25/11 : les 4 chats de Sara
     const x = cx * T, y = cy * T; R(x, y + 4, 10, 6, col); R(x + 7, y + 1, 6, 6, col); R(x + 7, y, 2, 2, dk); R(x + 11, y, 2, 2, dk); R(x - 3, y + 3, 4, 2, col); R(x + 8, y + 3, 1, 1, '#2a5a2a'); R(x + 11, y + 3, 1, 1, '#2a5a2a'); R(x, y + 9, 10, 1, 'rgba(0,0,0,.2)');
   }
   return c;

@@ -25,14 +25,14 @@ test('gare : on entre par la façade, le hall a un guichet et des bancs', () => 
 test('12/12 : intérieurs doublés (boutiques, gare, clinique, resto, Rouky) et meubles deux fois plus grands', async () => {
   const { SCENES, LAYOUTS, SHOP_SPAWN, VENDOR_POS, AGRANDIS, behindCounter, tileAt } = await import('../src/world/scenes.js');
   for (const sc of ['shop_general', 'shop_gare', 'shop_mairie', 'shop_prison', 'shop_sheriff', 'shop_library', 'clinique', 'resto', 'rouky']) assert.ok(AGRANDIS.has(sc), sc);
-  assert.equal(SCENES.shop_general.W, 18); assert.equal(SCENES.shop_general.H, 11);
+  assert.equal(SCENES.shop_general.W, 38); assert.equal(SCENES.shop_general.H, 21);   // 19/12 : boutiques 20 × 12 avant doublement
   assert.equal(SCENES.shop_general.doors.length, 4, 'la porte de 2 cases en fait 4');
   for (const d of SCENES.shop_general.doors) assert.equal(tileAt('shop_general', d.x, d.y), 'D');
-  assert.equal(LAYOUTS.shop_general[4].match(/K/g).length, 8, '18/12 : comptoir de 4 cases → 8, sur 2 rangées');
-  assert.equal(LAYOUTS.shop_general[5].match(/K/g).length, 8);
+  assert.equal(LAYOUTS.shop_general.join('').match(/K/g).length, 20, '19/12 : comptoir de 5 cases → 10, sur 2 rangées');
   assert.equal(tileAt('shop_general', Math.floor(SHOP_SPAWN.x), Math.floor(SHOP_SPAWN.y)), '.', 'on arrive sur le sol');
-  assert.equal(tileAt('shop_general', Math.floor(VENDOR_POS.x), Math.floor(VENDOR_POS.y)), '.', 'le vendeur est derrière le comptoir');
-  assert.ok(behindCounter('shop_general', 8, 3) && behindCounter('shop_general', 8, 2) && !behindCounter('shop_general', 8, 6));
+  { const { SHOP_V, agC } = await import('../src/world/scenes.js'), v = agC('shop_general', { ...SHOP_V.general });   // 19/12 : chaque boutique a la place de son vendeur
+    assert.equal(tileAt('shop_general', Math.floor(v.x), Math.floor(v.y)), '.', 'le vendeur est derrière le comptoir');
+    assert.ok(behindCounter('shop_general', Math.floor(v.x), Math.floor(v.y)) && !behindCounter('shop_general', Math.floor(v.x), 18)); }
   assert.equal(LAYOUTS.ed[2][13], 'e'); assert.equal(LAYOUTS.ed[3][13], '.', 'l’escalier reste une case (il porte la porte)');
 });
 
@@ -45,7 +45,7 @@ test('12/12 : bâtiments d’animaux et cachette doublés ; une vieille sauvegar
   const vieille = migrate({ scene: 'coop', x: 4.5, y: 5.4 });
   assert.deepEqual([vieille.x, vieille.y], [8, 8.8]); assert.equal(vieille.intX2, true);
   const deja = migrate({ scene: 'coop', x: 8, y: 8.8, intX2: true }); assert.deepEqual([deja.x, deja.y], [8, 8.8]);
-  const trop = migrate({ scene: 'shop_general', x: 9, y: 8.4 }); assert.deepEqual([trop.x, trop.y], [9, 8.4], 'déjà au nouveau plan : on ne recale pas');
+  const trop = migrate({ scene: 'shop_general', x: 19, y: 18.4 }); assert.deepEqual([trop.x, trop.y], [19, 18.4], 'déjà au nouveau plan : on ne recale pas');
   const coffre = migrate({ scene: 'farm', cachette: { chest: { x: 3, y: 3, items: {} } } }); assert.deepEqual([coffre.cachette.chest.x, coffre.cachette.chest.y], [CACHE_CHEST_AT.x, CACHE_CHEST_AT.y]);
 });
 

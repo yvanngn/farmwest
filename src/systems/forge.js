@@ -8,7 +8,7 @@ import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre
 
 export const FORGE_LEVEL = 7;
 export const FOUR_COST = { stone: 60, wood: 30 };   // 💡 le gros four
-export const FOUR_POS = { x: 7, y: 4 };             // dans la forge (scène shop_forge)
+export const FOUR_POS = { x: 8, y: 2 };   // 19/12 : nouvelle forge (petite pièce du fond)             // dans la forge (scène shop_forge)
 // Équipements de la forge : composants (le patron s'achète chez Igor).
 export const FORGE_RECIPES = {
   pantalon_force: { in: { stone: 50, tissu: 10 } },   // pantalon +3 dégâts ; le tissu tombe rarement sur les monstres
