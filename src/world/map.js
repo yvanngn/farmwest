@@ -70,7 +70,7 @@ export function ground(x, y) {
 }
 
 import { stepOpen } from '../systems/stair.js';
-import { tileAt, SOLID_TILES, FOREST_CHEST, syncForest, CACHE_CHEST_AT } from './scenes.js';
+import { tileAt, SOLID_TILES, MONT_ZONES, FOREST_CHEST, syncForest, CACHE_CHEST_AT } from './scenes.js';
 import { abriSolide, mausoleeSolide, tombeSolide } from '../systems/fantome.js';
 import { ecoleSolide } from '../systems/ecole.js';   // 04/12
 import { AXE_GROVE, BIG_TREE } from '../data/repairs.js';
@@ -109,7 +109,9 @@ export function isSolid(S, x, y) {
   if (S.scene === 'foret' && S.foret && ((S.foret.cut && S.foret.cut[x + ',' + y] != null && (S.year - 1) * 120 + S.season * 30 + S.day - S.foret.cut[x + ',' + y] < 4) || (S.foret.gone && S.foret.gone[x + ',' + y] === (S.year - 1) * 4 + S.season))) return false;   // arbre coupé : souche 4 jours, ou souche arrachée jusqu'à la saison suivante (19/11)
   if (S.scene && S.scene !== 'farm' && zoneTreeAt(S.scene, x, y) && zoneTreeCut(S, S.scene, x, y)) return false;   // 25/11 : arbre coupé (centre-ville, ranch, plage)
   if (S.scene && S.scene !== 'farm') { const t = tileAt(S.scene, x, y);
-    if (S.scene === 'grange' && (t === 'p' || t === 'r') && S.grange && isBroken(S, x, y)) return false; return SOLID_TILES.includes(t); }
+    if (S.scene === 'grange' && (t === 'p' || t === 'r') && S.grange && isBroken(S, x, y)) return false;
+    if (t === 'n' && MONT_ZONES.includes(S.scene)) return false;   // 19/12 (soir) : dans le sentier, la prairie, les grottes et le vallon, on marche dans la neige
+    return SOLID_TILES.includes(t); }
   if (x < 0 || y < 0 || x >= CFG.W || y >= CFG.H) return true;
   return isPond(x, y) || isHouse(x, y) || isGrange(x, y) || isCliff(x, y) || isMystHouse(x, y) || isFranckHouse(x, y) || isLunaHouse(x, y) || !!buildingAt(S.built, x, y) || isFence(x, y, S.built) || isBin(x, y) || !!(S.objs && S.objs[key(x, y)]);
 }

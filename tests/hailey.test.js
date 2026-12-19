@@ -18,3 +18,12 @@ test('19/12 : Hailey en quatre temps ; la balade lance un combat, on revient ble
   assert.ok(haileyTalk(g, say, 8)); assert.ok(S.hailey.fait.balade); assert.equal(S.hp, 100, 'elle soigne');
   assert.ok(haileyTalk(g, say, 10)); assert.ok(S.hailey.fait.secret);
 });
+
+test('19/12 (soir) : dans les zones de la montagne, on marche dans la neige (plus seulement sur les sentiers)', async () => {
+  const { isSolid } = await import('../src/world/map.js');
+  const { MONT_ZONES, LAYOUTS } = await import('../src/world/scenes.js');
+  for (const sc of MONT_ZONES) { const L = LAYOUTS[sc], y = L.findIndex(r => r.includes('n')), x = L[y].indexOf('n');
+    assert.equal(isSolid({ scene: sc, objs: {} }, x, y), false, sc); }
+  const L = LAYOUTS.montagne, y = L.findIndex(r => r.includes('n'));
+  assert.equal(isSolid({ scene: 'montagne', objs: {} }, L[y].indexOf('n'), y), true, 'la grande montagne garde sa neige épaisse');
+});

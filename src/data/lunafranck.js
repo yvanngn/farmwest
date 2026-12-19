@@ -37,9 +37,12 @@ export const LF_TXT = {
   envoye: 'C’est envoyé ! Ça arrivera demain matin par la poste.',
   arrive: '📦 Ta commande par télégraphe est arrivée : {objet}.',
   papier: '📄 Un papier tombé derrière la banque… le plan d’un coup, de la main de Franck !',
+  vide: 'La maison est vide. Luna a déménagé dans sa maison neuve, sur son terrain.',
   rate: 'Il n’y a personne. Le rendez-vous, c’était le {jour}, le soir.'
 };
 // Le rendez-vous : derrière la banque, le soir (💡 jour de la semaine et heure), chaque semaine
 // Terrains vacants du quartier (pour Luna, puis pour les futurs habitants) : panneau planté, potager une fois Luna installée (💡 places)
 export const LOTS = [{ x: 34, y: 4, qui: 'luna' }, { x: 34, y: 12 }];
+// 19/12 (soir) : Luna déménage dans sa maison neuve (porte, place de jour 💡)
+export const LUNA_NEUVE = { porte: { x: 33, y: 3 }, devant: { x: 33.5, y: 4.4 }, jour: { x: 31.5, y: 4.4 } };
 export const RDV = { jour: 4, de: 21 * 60, a: 23 * 60 };   // vendredi (0 = lundi), de 21 h à 23 h

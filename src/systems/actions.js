@@ -38,6 +38,8 @@ import { throwCoin, WISH_PRICE } from './wishes.js';
 import { HOMES, placeF, pickF, furniAt } from './furniture.js';
 import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
+import { lunaPorte } from './lunafranck.js';
+import { LF_TXT } from '../data/lunafranck.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES, behindCounter, agC } from '../world/scenes.js';
 import { SARA, IGOR, HARRY } from '../data/npcs.js';
 const NPCS_ALL = { igor: IGOR, harry: HARRY, sara: SARA };
@@ -227,7 +229,8 @@ function act0(g, tx, ty) {
   if (inGforetBlock(S, tx, ty) || (sc === 'foret' && !gforetOpen(S) && doorAt(sc, tx, ty)?.to === 'gforet')) { const r = chopGforetBlocker(g, tx, ty); return r === 'open' || r === 'hit' ? 'hit' : 'locked'; }   // 27/11 (lot 9, [25])
   if (sc === 'gforet' && gforetTree(S, tx, ty)) return chopG(g, tx, ty) ? 'hit' : 'none';
   if (sc === 'gforet' && trollAt(S, tx, ty)) return trollTalk(g) ? 'talk' : 'none';
-  let d = doorAt(sc, tx, ty);
+  let d = lunaPorte(S, sc, tx, ty, doorAt(sc, tx, ty));   // 19/12 (soir) : Luna a déménagé
+  if (d === 'vide') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', LF_TXT.vide); return 'locked'; }
   { const fd0 = d && farmDoor(S, d), dest = fd0 ? fd0.to : d && d.to; if (dest && !feteAllows(S, sc, dest)) return feteRefuse(g); }   // 22/11 : invité chez le Maire → seulement vers le ranch
   { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.passageEstFerme); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)
     if (fd.lot == null) d = { ...d, to: fd.to, spawn: fd.spawn };
