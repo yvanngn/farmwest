@@ -235,6 +235,7 @@ import { pagesIci, tracesIci, lettreIci } from '../systems/fil.js';
 import { remyIci } from '../systems/remy.js';
 import { rdvIci, rdvSpot } from '../systems/lunafranck.js';
 import { achilleeIci } from '../systems/hailey.js';
+import { mtImg } from './town.js';
 import { LOTS } from '../data/lunafranck.js';
 import { harnaisIci, chevalEd, aCheval } from '../systems/ed.js';   // 19/12 : histoire d'Ed (harnais, vieux cheval, monture)
 import { LETTRE } from '../data/fil.js';
@@ -938,7 +939,8 @@ let swing = null;
         ctx.fillStyle = '#5a3a1e'; ctx.fillRect(hx + 16, hy + 26, 8, 14); ctx.fillStyle = '#f0e0a0'; ctx.fillRect(hx + 5, hy + 20, 7, 6); ctx.fillRect(hx + 28, hy + 20, 7, 6); return; }
       ctx.fillStyle = '#5a3a1e'; ctx.fillRect(x + 7, y - 4, 2, 12); ctx.fillStyle = luna ? '#c8e0a0' : '#d8b878'; ctx.fillRect(x + 1, y - 8, 14, 7); ctx.fillStyle = '#5a3a1e'; ctx.fillRect(x + 3, y - 6, 10, 1); ctx.fillRect(x + 3, y - 4, 7, 1); } });
     for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });
-    for (const p of [...tracesIci(S), ...(lettreIci(S) ? [LETTRE] : []), ...remyIci(S), ...harnaisIci(S), ...(rdvIci(S) ? [rdvSpot()] : []), ...achilleeIci(S)]) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 18/12 : traces de Dale, lettre du père, raiponce et dodo : ils luisent comme les pages   // 17/12 : journal de Mélody
+    for (const p of [...tracesIci(S), ...(lettreIci(S) ? [LETTRE] : []), ...remyIci(S), ...harnaisIci(S), ...(rdvIci(S) ? [rdvSpot()] : []), ...(decor('mt_achillee') ? [] : achilleeIci(S))]) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });
+    if (decor('mt_achillee')) for (const p of achilleeIci(S)) list.push({ z: p.y + .3, d: () => { const a = .35 + .25 * Math.sin(now / 300); ctx.fillStyle = 'rgba(255,240,160,' + a.toFixed(2) + ')'; ctx.fillRect(Math.round(p.x * T - 7), Math.round(p.y * T - 3), 14, 4); mtImg(ctx, 'mt_achillee', p.x * T, p.y * T + 3); } });   // 19/12 : l'achillée dessinée (Gemini), qui luit doucement   // 18/12 : traces de Dale, lettre du père, raiponce et dodo : ils luisent comme les pages   // 17/12 : journal de Mélody
     for (const c of croix(S)) list.push({ z: c.y + .1, d: () => { const x = c.x * T, y = c.y * T; ctx.fillStyle = '#7a1e14'; for (let k = 0; k < 12; k++) { ctx.fillRect(x + 2 + k, y + 2 + k, 3, 2); ctx.fillRect(x + 13 - k, y + 2 + k, 3, 2); } } });
     for (const o of eclats(S)) list.push({ z: 0, d: () => drawEclat(ctx, o.x * T, o.y * T, now) });
     for (const p of prisonniers(S)) list.push({ z: p.y, d: () => { const B = (HORS_LA_LOI[p.id].bande || [0]).length; for (let k = B; k >= 1; k--) drawMob(ctx, { type: 'hl_' + p.id + (k > 1 ? k : ''), x: p.x + (B > 1 ? (k - 2.5) * .55 : 0), y: p.y }, now); } });   // les Balton : quatre dans la même cellule

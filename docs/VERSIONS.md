@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.186** — 2026-12-19 22:57 — Décors de la montagne d'après la planche Gemini
 - **0.6.185** — 2026-12-19 20:20 — Enclos du Maire au marteau, lettres de rachat
 - **0.6.184** — 2026-12-19 20:16 — Histoire de Manu, le Maire
 - **0.6.183** — 2026-12-19 20:04 — Luna déménage ; on marche dans la neige de la montagne

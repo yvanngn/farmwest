@@ -362,6 +362,9 @@ export function buildQuartier(season, lony = false) {   // 06/12 : lony = maison
 }
 
 // Montagne gelée et plage : sol par tuile (neige, sable, mer, lac gelé, sentier), sapins enneigés ou palmiers, grotte.
+// 19/12 : un décor de la montagne, centré en x et posé sur sa base (largeur d'affichage : DISPLAY_W de l'outil)
+const MT_W = { mt_sapin: 26, mt_sapin2: 26, mt_sapin_petit: 18, mt_buisson: 14, mt_rocher: 28, mt_caillou: 14, mt_pilier: 16, mt_eboulis: 32, mt_trou_peche: 16, mt_belvedere: 32, mt_panneau: 12, mt_achillee: 10 };
+export function mtImg(g, n, cx, by) { const im = decor(n); if (!im) return false; const w = MT_W[n], h = Math.round(im.naturalHeight * w / im.naturalWidth); g.drawImage(im, Math.round(cx - w / 2), Math.round(by - h), w, h); return true; }
 export function buildBiome(name, season) {
   const L = LAYOUTS[name], H = L.length, W = L[0].length;
   const c = document.createElement('canvas'); c.width = W * T; c.height = H * T;
@@ -436,6 +439,12 @@ export function buildBiome(name, season) {
     for (const [a, b, w] of [[0, 10, 8], [10, 12, 9], [20, 9, 10], [5, 16, 7], [16, 17, 8]]) { R(gx + a - 2, gy + b, w, 6, '#7a7480'); R(gx + a - 2, gy + b, w, 1, '#a8a2ae'); }
     for (let k = 0; k < 8; k++) R(gx - 4 + k * 5, gy - 8, 3, 3 + (k % 3) * 2, '#d8eef8');   // stalactites de glace
   }
+  if ((name === 'montagne' || MONT_Z.includes(name)) && decor('mt_caillou')) {   // 19/12 : petits détails sur la neige (sans gêner la marche)
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { if (L[y][x] !== 'n') continue; const h = (x * 2654435761 ^ y * 40503) >>> 0;
+      if (h % 97 === 0) mtImg(g, 'mt_buisson', x * T + 8, y * T + 14); else if (h % 131 === 1) mtImg(g, 'mt_caillou', x * T + 8, y * T + 14); else if (h % 389 === 2) mtImg(g, 'mt_rocher', x * T + 8, y * T + 15); }
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (L[y][x] === 'b') mtImg(g, 'mt_belvedere', x * T + 8, y * T + 15);   // bancs des belvédères
+    if (name === 'montagne') for (const [x, y] of [[12, 39], [19, 42], [24, 38]]) if (L[y] && L[y][x] === 'w') mtImg(g, 'mt_trou_peche', x * T + 8, y * T + 14);   // trous de pêche sur le lac gelé 💡
+  }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') {
     const px = x * T, py = y * T;
     if (zoneTreeAt(name, x, y)) continue;   // 25/11 : palmier coupable, dessiné en direct (renderer)
@@ -443,6 +452,9 @@ export function buildBiome(name, season) {
       R(px + 7, py - 14, 3, 28, '#8a5a32'); for (let k = 0; k < 28; k += 4) R(px + 7, py - 14 + k, 3, 1, '#6a4426');
       for (const [dx, dy, w] of [[-8, -18, 10], [7, -18, 10], [-6, -22, 9], [5, -22, 9], [0, -24, 4]]) R(px + 5 + dx, py + dy, w, 3, '#3f8a34');
       R(px + 6, py - 16, 2, 2, '#6a4426'); R(px + 9, py - 15, 2, 2, '#6a4426');
+    } else if (decor('mt_sapin')) {   // 19/12 : sapins de la planche de l'utilisateur (Gemini), trois formes
+      const h = (x * 73856093 ^ y * 19349663) >>> 0, n = ['mt_sapin', 'mt_sapin2', 'mt_sapin_petit'][h % 3];
+      mtImg(g, n, px + 8, py + 15);
     } else { // sapin enneigé
       R(px + 6, py + 8, 4, 8, '#5a3a22');
       for (let i = 0; i < 4; i++) { const w = 6 + i * 4; R(px + 8 - w / 2, py - 16 + i * 6, w, 6, '#2c5f4a'); R(px + 8 - w / 2, py - 16 + i * 6, w, 2, '#f4f8fc'); }
