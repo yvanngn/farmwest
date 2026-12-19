@@ -243,6 +243,28 @@ export function coup({ Z, info, fin, rnd, t, ov, abandon, coup: C, npcs = {}, sc
         c.fillStyle = N; c.fillRect(58, 8, 124, 10); c.fillStyle = '#6e4426'; c.fillRect(60, 10, 120, 6); c.fillStyle = '#7ad05a'; c.fillRect(60, 10, 120 * u, 6); if (gagne) dessin('❤️', 100, 66, 14); },
       pas(dt) { if (gagne) return; if (att > 0) { att -= dt; return; } u = Math.min(1, u + dt / p.s); if (u >= 1) gagner(); }, tape: re, action: re, bouge: re };
     },
+    lancer() {   // 19/12 : lancer de fer à cheval (Igor) : on fixe la direction, puis la force ; il faut faire plus de points que l'adversaire, sinon on rejoue
+      const PQ = { x: W / 2, y: 46 }, D0 = { x: W / 2, y: 122 }, L = []; let ph = 0, a = 0, f = 0, s = 1, tir = null, n = 0, moi = 0, lui = 0, att = 0;
+      const adv = () => { lui = 0; for (let i = 0; i < p.nb; i++) { let u = rnd(), k = 0; while (k < 3 && u >= p.adv[k]) { u -= p.adv[k]; k++; } lui += k; } };
+      const fer = (x, y, col = '#9aa0aa') => { c.lineWidth = 2.5; c.strokeStyle = N; c.beginPath(); c.arc(x, y, 4.5, Math.PI * .2, Math.PI * .8, true); c.stroke(); c.lineWidth = 1.5; c.strokeStyle = col; c.beginPath(); c.arc(x, y, 4.5, Math.PI * .2, Math.PI * .8, true); c.stroke(); };
+      const vise = () => ({ x: D0.x + Math.sin(a) * f * 112, y: D0.y - Math.cos(a) * f * 112 });
+      adv(); bouton(p.verbe || '🧲', () => r.action());
+      const r = { score: () => ({ moi, lui, n }),
+        dessin() { decorum(); points(n, p.nb); texte(p.lui.replace('{n}', lui), 48, 22, 10); texte(p.toi.replace('{n}', moi), 192, 22, 10, '#ffe27a');
+          ombre(PQ.x, PQ.y + 6, 6); c.fillStyle = N; c.fillRect(PQ.x - 2, PQ.y - 10, 4, 17); c.fillStyle = '#8a5a32'; c.fillRect(PQ.x - 1, PQ.y - 9, 2, 15);
+          for (const o of L) fer(o.x, o.y);
+          if (ph < 2) { const l = 26, ex = D0.x + Math.sin(a) * l, ey = D0.y - Math.cos(a) * l; c.strokeStyle = N; c.lineWidth = 4; c.beginPath(); c.moveTo(D0.x, D0.y); c.lineTo(ex, ey); c.stroke(); c.strokeStyle = '#ffe27a'; c.lineWidth = 2; c.beginPath(); c.moveTo(D0.x, D0.y); c.lineTo(ex, ey); c.stroke(); fer(D0.x, D0.y, '#c8ccd4'); }
+          if (ph === 1) { c.fillStyle = N; c.fillRect(58, 30, 124, 9); c.fillStyle = '#6e4426'; c.fillRect(60, 32, 120, 5); c.fillStyle = f > .62 && f < .74 ? '#7ad05a' : '#f2a03a'; c.fillRect(60, 32, 120 * f, 5); }
+          if (ph === 2) { const t1 = tir.t, x = D0.x + (tir.x - D0.x) * t1, y = D0.y + (tir.y - D0.y) * t1 - Math.sin(Math.PI * t1) * 24; ombre(D0.x + (tir.x - D0.x) * t1, D0.y + (tir.y - D0.y) * t1, 4); fer(x, y, '#c8ccd4'); } },
+        pas(dt) { if (gagne) return;
+          if (ph === 0) { a += s * 1.3 * dt; if (a > .6) { a = .6; s = -1; } if (a < -.6) { a = -.6; s = 1; } }
+          else if (ph === 1) { f += s * 1.1 * dt; if (f > 1) { f = 1; s = -1; } if (f < .15) { f = .15; s = 1; } }
+          else if (ph === 2) { tir.t = Math.min(1, tir.t + dt * 1.7); if (tir.t >= 1) { const d = Math.hypot(tir.x - PQ.x, tir.y - PQ.y), k = d < 5 ? 3 : d < 12 ? 2 : d < 22 ? 1 : 0; L.push({ x: tir.x, y: tir.y }); moi += k; n++; if (k) bon(tir.x, tir.y); else son('ui'); ph = 3; att = .7; } }
+          else if (ph === 3) { att -= dt; if (att <= 0) { if (n >= p.nb) { if (moi > lui) return gagner(); rate(p.battu); n = 0; moi = 0; L.length = 0; adv(); } ph = 0; a = 0; s = 1; } } },
+        tape() { r.action(); },
+        action() { if (gagne) return; if (ph === 0) { ph = 1; f = .15; s = 1; NOIR(''); } else if (ph === 1) { ph = 2; tir = { ...vise(), t: 0 }; } } };
+      return r;
+    },
     course() {
       const A = { x: 20, t: 9 }, B = { x: 20 }; let der = ''; const pied = k => { if (gagne || der === k) return; der = k; A.x += 8; A.t = 0; son('ui'); if (A.x >= 204) { eclat(204, 80, 14); gagner(); } };
       const bg = bouton('◀', () => pied('g'), false), bd = bouton('▶', () => pied('d'), false); bg.style.fontSize = bd.style.fontSize = '22px';

@@ -3,6 +3,7 @@
 // on choisit la recette (il faut en avoir le patron, vendu chez Igor) et avoir les composants. Logique pure.
 import { has, add } from './inventory.js';
 import { ITEMS } from '../data/items.js';
+import { IGOR_FORGE_RECETTES } from '../data/igor.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const FORGE_LEVEL = 7;
@@ -10,7 +11,8 @@ export const FOUR_COST = { stone: 60, wood: 30 };   // 💡 le gros four
 export const FOUR_POS = { x: 7, y: 4 };             // dans la forge (scène shop_forge)
 // Équipements de la forge : composants (le patron s'achète chez Igor).
 export const FORGE_RECIPES = {
-  pantalon_force: { in: { stone: 50, tissu: 10 } }   // pantalon +3 dégâts ; le tissu tombe rarement sur les monstres
+  pantalon_force: { in: { stone: 50, tissu: 10 } },   // pantalon +3 dégâts ; le tissu tombe rarement sur les monstres
+  ...IGOR_FORGE_RECETTES   // 19/12 : lingots et épée, appris auprès d'Igor (data/igor.js)
 };
 export const forgeQ = S => (S.forge ||= { asked: false, four: false, made: [] });
 export const IGOR_FORGE = [

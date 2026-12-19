@@ -1,4 +1,6 @@
 import { AIDE } from '../data/aide.js';
+import { ED_TXT } from '../data/ed.js';
+import { toggleMonture } from '../systems/ed.js';
 import { ouvrirPochette } from '../systems/fetes.js';
 import { gratter } from '../systems/grattage.js';   // 04/12 : ticket à gratter   // 04/12 (fêtes)
 // Sac en cases (remplace la roue des objets) : on range à la main en faisant glisser une case sur une autre,
@@ -55,7 +57,7 @@ export function createInventoryGrid(g, audio) {
     ov.querySelector('#invInfo').textContent = `${usedSlots(S)}/${slots(S)} cases · piles de ${stackSize(S)}`;
     const it = picked && ITEMS[picked];
     detail.innerHTML = it ? `<div><strong>${it.n}</strong><small>×${S.inv[picked] || 0} · ${it.p} $/u · ${SORT_CATS[catOf(picked)]}</small></div>
-      <div class="inv-acts"><button data-a="hand">✋ En main</button>${it.eat ? '<button data-a="eat">😋 Manger</button>' : ''}${it.pochette ? '<button data-a="ouvrir" class="primaire">🎁 Ouvrir</button>' : ''}${it.gratter ? '<button data-a="gratter" class="primaire">🪙 Gratter</button>' : ''}${it.tent ? '<button data-a="tent" class="primaire">⛺ Déployer</button>' : ''}${picked === 'chest' || picked === 'campfire' || picked === 'chaudron' ? '<button data-a="place" class="primaire">📍 Poser</button>' : ''}</div>`
+      <div class="inv-acts"><button data-a="hand">✋ En main</button>${it.eat ? '<button data-a="eat">😋 Manger</button>' : ''}${it.pochette ? '<button data-a="ouvrir" class="primaire">🎁 Ouvrir</button>' : ''}${it.gratter ? '<button data-a="gratter" class="primaire">🪙 Gratter</button>' : ''}${it.tent ? '<button data-a="tent" class="primaire">⛺ Déployer</button>' : ''}${it.monture ? `<button data-a="monter" class="primaire">${ED_TXT.monter}</button>` : ''}${picked === 'chest' || picked === 'campfire' || picked === 'chaudron' ? '<button data-a="place" class="primaire">📍 Poser</button>' : ''}</div>`
       : `<small>${AIDE.bagHint}</small>`;
   }
   ov.querySelector('#invSac').onclick = e => { if (e.target.closest('[data-sac]') && growSac(g)) render(); };
@@ -67,6 +69,7 @@ export function createInventoryGrid(g, audio) {
     else if (a === 'gratter') { const gain = gratter(g, g.rnd); if (gain != null) { g.bus.emit('inv'); g.bus.emit('minijeu', { jeu: 'grattage', titre: '🎟️ Ticket à gratter', gain, onFin: () => { if (gain) g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', gain ? `🎟️ Gagné : ${gain} $ !` : '🎟️ Perdu… la prochaine fois !'); } }); } if (!g.S.inv[picked]) picked = null; }
     else if (a === 'ouvrir') { const r = ouvrirPochette(g, g.rnd, picked); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.divers.pochette, { argent: r.argent, objets: r.objets.map(id => (ITEMS[id] && ITEMS[id].i) || '').join(' ') })); g.bus.emit('inv'); } if (!g.S.inv[picked]) picked = null; render(); }   // 04/12 : pochette surprise
     else if (a === 'tent') { if (deployTent(g)) close(); }
+    else if (a === 'monter') { if (toggleMonture(g)) close(); }   // 19/12 : le cheval d'Ed
     else if (a === 'place') { g.S.sel = picked; g.bus.emit('inv'); g.bus.emit('toast', MSG.inventoryGrid.toucheUneCase); close(); }
   };
   // glisser-déposer (souris et doigt)

@@ -1,6 +1,7 @@
 import { isSolid } from '../world/map.js';
 import { ADMIN, ADMIN_SPEED } from './admin.js';
 import { speedMult } from './equip.js';
+import { montureMult } from './ed.js';   // 19/12 : plus vite à cheval
 import { bodiesNear, bumps } from './bodies.js';
 import { farmView } from './farmview.js';
 import { setFarmLot } from '../world/map.js';
@@ -48,7 +49,7 @@ export function updatePlayer(g, dt, keys, onArrive) {
     } else { dx = (tx - S.x) / d; dy = (ty - S.y) / d; }
   }
   if (dx || dy) {
-    const l = Math.hypot(dx, dy), sp = SPEED * (ADMIN.on ? ADMIN_SPEED : 1) * speedMult(S) * (g.running || keys.run ? RUN_MULT : 1) * dt * (analog ? Math.min(1, l) : 1), bx = S.x, by = S.y;
+    const l = Math.hypot(dx, dy), sp = SPEED * (ADMIN.on ? ADMIN_SPEED : 1) * speedMult(S) * montureMult(S) * (g.running || keys.run ? RUN_MULT : 1) * dt * (analog ? Math.min(1, l) : 1), bx = S.x, by = S.y;
     const V = farmView(g), body = ADMIN.on || g.cutscene ? [] : bodiesNear(g);
     if (V) { setFarmLot(V.farmLot); tryMove(V, dx / l * sp, dy / l * sp, body); S.x = V.x; S.y = V.y; setFarmLot(S.farmLot); }   // 25/11 : chez un voisin, on se cogne à SA ferme
     else tryMove(S, dx / l * sp, dy / l * sp, body);

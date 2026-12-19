@@ -230,6 +230,7 @@ import { HORS_LA_LOI } from '../data/horslaloi.js';
 import { figurants } from '../systems/figurants.js';
 import { pagesIci, tracesIci, lettreIci } from '../systems/fil.js';
 import { remyIci } from '../systems/remy.js';
+import { harnaisIci, chevalEd, aCheval } from '../systems/ed.js';   // 19/12 : histoire d'Ed (harnais, vieux cheval, monture)
 import { LETTRE } from '../data/fil.js';
 import { croix } from '../systems/gazette.js';
 import { eclats } from '../systems/riviere.js';
@@ -920,7 +921,7 @@ let swing = null;
     for (const f of figurants(S, now)) list.push({ z: f.y, d: () => drawChar(ctx, Math.round(f.x * T - 6), Math.round(f.y * T - 19), f.look, f.dir, f.marche ? 1 + ((now / 105 | 0) % 8) : 0, now) });   // 17/12 : figurants
     if (cancan(S)) CANCAN.x.forEach((x, i) => list.push({ z: CANCAN.y, d: () => drawCancan(ctx, x * T, CANCAN.y * T, now, i) }));   // 17/12 : danseuses du saloon
     for (const p of pagesIci(S)) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });
-    for (const p of [...tracesIci(S), ...(lettreIci(S) ? [LETTRE] : []), ...remyIci(S)]) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 18/12 : traces de Dale, lettre du père, raiponce et dodo : ils luisent comme les pages   // 17/12 : journal de Mélody
+    for (const p of [...tracesIci(S), ...(lettreIci(S) ? [LETTRE] : []), ...remyIci(S), ...harnaisIci(S)]) list.push({ z: p.y + .3, d: () => drawPage(ctx, p.x * T, p.y * T, now) });   // 18/12 : traces de Dale, lettre du père, raiponce et dodo : ils luisent comme les pages   // 17/12 : journal de Mélody
     for (const c of croix(S)) list.push({ z: c.y + .1, d: () => { const x = c.x * T, y = c.y * T; ctx.fillStyle = '#7a1e14'; for (let k = 0; k < 12; k++) { ctx.fillRect(x + 2 + k, y + 2 + k, 3, 2); ctx.fillRect(x + 13 - k, y + 2 + k, 3, 2); } } });
     for (const o of eclats(S)) list.push({ z: 0, d: () => drawEclat(ctx, o.x * T, o.y * T, now) });
     for (const p of prisonniers(S)) list.push({ z: p.y, d: () => { const B = (HORS_LA_LOI[p.id].bande || [0]).length; for (let k = B; k >= 1; k--) drawMob(ctx, { type: 'hl_' + p.id + (k > 1 ? k : ''), x: p.x + (B > 1 ? (k - 2.5) * .55 : 0), y: p.y }, now); } });   // les Balton : quatre dans la même cellule
@@ -951,11 +952,13 @@ let swing = null;
       if (sp != null && P.dir === 1) drawSwing(ctx, P, o.swing.tool, sp);
       drawChar(ctx, ox, oy, o.look, o.dir, o.f, now + 777, sp != null);
       if (sp != null && P.dir !== 1) drawSwing(ctx, P, o.swing.tool, sp); } }); }
-    if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {   // pendant la diligence (et l'arrivée en train), le héros est dedans
+    { const c = chevalEd(S, g.now() / 1000); if (c && c.scene === scene) list.push({ z: c.y, d: () => drawAnimal(ctx, { type: 'horse', x: c.x, y: c.y, moving: c.moving, f: c.f }, now, null) }); }   // 19/12 : le vieux cheval d'Ed
+    if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {
+      const monte = aCheval(S); if (monte) drawAnimal(ctx, { type: 'horse', x: S.x, y: S.y + .2, moving: g.player.walkFrame > 0, f: S.dir === 2 }, now, null);   // 19/12 : à cheval   // pendant la diligence (et l'arrivée en train), le héros est dedans
       const pickArt = swing && (swing.tool === 'pick' || swing.tool === 'axe') && heroToolSheet(S.look, swing.tool);   // 19/11 : coup de pioche dessiné (planche fournie)
       if (pickArt) { if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawHeroPick(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19), S.look, S.dir, swing.p, swing.tool); } else {
       if (swing && S.dir === 1) drawSwing(ctx, S, swing.tool, swing.p);
-      if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - runBob(g.player.running, g.player.walkFrame), S.look, S.dir, g.player.walkFrame, now, !!swing); }
+      if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - (monte ? 16 : runBob(g.player.running, g.player.walkFrame)), S.look, S.dir, monte ? 0 : g.player.walkFrame, now, !!swing); }
       { // 20/11 : énergie et vie au-dessus du héros dès qu'elles passent à l'orange (≤ 50 %), à hauteur de la tête (selon la planche)
         const re = Math.max(0, S.energy / S.maxE), rh = Math.max(0, S.hp) / S.maxHp, showE = document.body.dataset.nrj === 'tete' || re <= .5, showH = rh <= .5;
         if (showE || showH) {

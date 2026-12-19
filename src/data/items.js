@@ -219,3 +219,11 @@ Object.assign(ITEMS, {
   soie_reine: { n: 'Soie de la Reine araignée', p: 0, i: '🕸️', keep: true, f: 1 },
   ecaille_dragon: { n: 'Écaille de dragon', p: 300, i: '🐉', f: 1 },
 });
+// 19/12 : histoires d'Igor et d'Ed (data/igor.js, data/ed.js). Valeurs 💡 ; icônes émoji en attendant Gemini.
+Object.assign(ITEMS, {
+  lingot_fer: { n: 'Lingot de fer', p: 230, i: '🔩' },   // 5 minerais de fer fondus au gros four
+  lingot_or: { n: 'Lingot d’or', p: 560, i: '🪙' },      // 5 minerais d'or fondus au gros four
+  epee_igor: { n: 'Épée d’Igor', p: 900, i: '⚔️', keep: true, equip: 'arme', atk: 16, f: 1 },
+  remede_cheval: { n: 'Remède pour cheval', p: 0, i: '🧪', keep: true },
+  cheval: { n: 'Cheval', p: 0, i: '🐴', keep: true, monture: true }
+});

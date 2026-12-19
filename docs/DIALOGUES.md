@@ -189,7 +189,7 @@
 
 163. *(histoire 0 ♥)* Bienvenue au saloon ! Moi c'est Ed.
 164. *(histoire 1 ♥)* Avant, j'étais sur la route toute la sainte journée. Maintenant je ne bouge plus.
-165. *(histoire 2 ♥)* J'en avais un peu marre d'être seul alors j'ai troqué le camion pour ce saloon.
+165. *(histoire 2 ♥)* J'en avais un peu marre d'être seul alors j'ai troqué la diligence pour ce saloon. 🆕
 166. *(sujet (joueur))* Tu as besoin d’aide ?
 167. *(sujet)* Ne t'inquiète pas, ma femme Suzie m'aide parfois.
 168. *(sujet)* Si jamais je me blesse un jour, oui avec plaisir.

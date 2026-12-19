@@ -40,6 +40,10 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 147. *(quête « Le premier étal »)* L'étal est à tout le monde : personne ne le tient, chacun y pose ce qu'il veut vendre. À gauche, ce que tu as dans ton sac ; à droite, les étalages. Tu choisis un objet, tu le poses et tu règles le prix.
 151. *(quête « Le premier étal »)* À toi : pose-le sur l'étal et choisis ton prix.
 
+## Ed
+
+165. *(histoire 2 ♥)* J'en avais un peu marre d'être seul alors j'ai troqué la diligence pour ce saloon.
+
 ## Suzie
 
 179. *(sujet (joueur))* Les pigeons ?

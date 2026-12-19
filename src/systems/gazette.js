@@ -1,4 +1,5 @@
 // 17/12 : les coupures de la gazette (data/gazette.js). S.gazette = { on, found: [numéros], tresors: [numéros déterrés] }. Logique pure.
+import { jessieOk } from './igor.js';
 import { GAZETTE, COUPURES, GAZETTE_CHANCE, GAZETTE_LINES, GAZETTE_X, AVIS_AU } from '../data/gazette.js';
 import { HAND_RECIPES } from '../data/recipes.js';
 import { ITEMS } from '../data/items.js';
@@ -18,7 +19,7 @@ export function startGazette(g) {
 // Une chance de trouver une coupure (tas creusé, chariot démonté). Renvoie son numéro, ou -1.
 export function rollCoupure(g, p = GAZETTE_CHANCE) {
   const S = g.S; if (!gazetteOn(S) || gazetteFinie(S) || g.rnd() >= p) return -1;
-  const have = new Set(coupures(S)), rang = have.size + 1, pret = n => ((HORS_LA_LOI[GAZETTE_X[n].id] || {}).apres || []).every(id => primes(S)[id] === 'livre');
+  const have = new Set(coupures(S)), rang = have.size + 1, pret = n => ((HORS_LA_LOI[GAZETTE_X[n].id] || {}).apres || []).every(id => primes(S)[id] === 'livre') && (GAZETTE_X[n].id !== 'vautour' || jessieOk(S));   // 19/12 : Jessie Jade attend la scène des 8 cœurs d'Igor
   // Les avis de recherche tombent à leur rang, dans l'ordre ; celui des Balton attend en plus que les trois autres soient en prison.
   const A = Object.entries(AVIS_AU).filter(([, n]) => !have.has(n)), du = A.find(([r, n]) => +r <= rang && pret(n)); let n = du && du[1];
   if (n == null) { const reserve = new Set(A.map(([, k]) => k)), left = GAZETTE.map((_, i) => i).filter(i => !have.has(i) && !reserve.has(i)); if (!left.length) return -1; n = left[g.rnd() * left.length | 0]; }

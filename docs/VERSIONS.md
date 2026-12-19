@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.170** — 2026-12-19 02:11 — Histoires d'Igor et d'Ed, lancer de fer à cheval, lingots, monture
 - **0.6.169** — 2026-12-18 23:55 — Habitants : plus de traversée des bâtiments
 - **0.6.168** — 2026-12-18 23:34 — Montagne en plusieurs zones
 - **0.6.167** — 2026-12-18 23:31 — Histoire de Remy
