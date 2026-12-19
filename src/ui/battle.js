@@ -82,6 +82,7 @@ export function createBattleUI(g, audio) {
     ctx.setTransform(2, 0, 0, 2, shake * 2, 0);   // personnages ×2 (l'écran tremble quand on est touché)
     const hb = B.over === 'lose' ? 4 : 0, lunge = hk != null ? Math.sin(Math.min(1, hk / .5) * Math.PI) * 22 : 0, recoil = fk != null ? -Math.sin(Math.min(1, fk / .4) * Math.PI) * 5 : 0;
     drawChar(ctx, 26 + lunge + recoil, 36 + hb, g.S.look, 3, B.turn ? 0 : ((now / 200) | 0) % 4, now);
+    { const fr = B.allies && B.allies.franck; if (fr && !fr.down && g.npcs.franck) drawChar(ctx, 8, 46, g.npcs.franck.look, 3, ((now / 230) | 0) % 4, now); }   // 19/12 : Franck, l'allié, avec sa planche, juste derrière le héros
     if (fk != null && fk < .35) { ctx.save(); ctx.globalAlpha = .35 * (1 - fk / .35); ctx.fillStyle = '#ff3a28'; ctx.beginPath(); ctx.ellipse(32, 44, 10, 14, 0, 0, 7); ctx.fill(); ctx.restore(); }   // halo rouge sur le héros
     const alive = B.foes; alive.forEach((f, i) => {
       if (f.hp <= 0) return;
