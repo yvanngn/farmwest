@@ -13,6 +13,7 @@ import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
 import { TASTES_PLUS } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
 import { remyTalk } from './remy.js';
+import { lunaTalk as lunaHistoire, franckTalk, telegrapheOk, telegrapheTalk } from './lunafranck.js';
 import { igorTalk } from './igor.js';   // 19/12
 import { edTalk, edSoinTalk } from './ed.js';   // 19/12
 import { add as addItem } from './inventory.js';
@@ -91,6 +92,8 @@ export function talk(g, id) {
   const say = (lines, extra) => g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, ...extra });
   { const sc = heartSceneDue(g.S, id); if (sc) { (r.scenes ||= []).push(sc.h); bump(g, 'heartScenes');   // 27/11 (nuit) : scène de cœurs, avant tout le reste
     say(sc.lines, { title: `💞 ${sc.title}`, onEnd: () => { if (sc.recette && !(g.S.recipes ||= []).includes(sc.recette)) { g.S.recipes.push(sc.recette); g.bus.emit('toast', fill(MSG.social.recette, { name: n.name })); } if (sc.gift && ITEMS[sc.gift]) { addItem(g, sc.gift, 1); g.bus.emit('toast', fill(MSG.social.offre, { name: n.name, gift: ITEMS[sc.gift].i || '', gift2: ITEMS[sc.gift].n })); } } }); if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; } }
+  if (id === 'luna' && lunaHistoire(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Luna
+  if (id === 'franck' && franckTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Franck
   if (id === 'cuistot' && remyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 18/12 : l'histoire de Remy
   if ((id === 'igor' && igorTalk(g, say, hearts(r))) || (id === 'ed' && edTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed
   if (edSoinTalk(g, id, say)) return true;   // 19/12 : Hailey ou Myst préparent le remède du vieux cheval
@@ -126,10 +129,10 @@ export function talk(g, id) {
   if (!r.talked) { r.points += 20; r.talked = true; r.talks++; }
   if (q) { say([q.q], { choices: q.a.map(a => a.t), onChoose: i => answer(g, id, q.id, i) }); return q.q; }
   // Comme dans Witch'rok : la réplique reste en tête, puis on choisit un sujet ou « Rien. »
-  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const l = sujetLony(g.S, id); if (l) topics.unshift(l); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); }   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
+  const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const l = sujetLony(g.S, id); if (l) topics.unshift(l); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); } if (id === 'luna' && telegrapheOk(g.S)) topics.unshift({ t: '📠 Le télégraphe', tele: true });   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
   const ask = { t: '🛠️ Une demande ?', craft: true };   // lot 9 : demande de fabrication de la semaine
   const all = [...topics];   // 19/12 (l'utilisateur : « tout le monde me demande du tissu, c'est bizarre ; laisser les demandes au panneau ») : plus de demande de fabrication en discutant
-  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.lony) rumeurLony(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
+  say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.tele) telegrapheTalk(g, say); else if (tp.craft) craftTalk(g, id, say); else if (tp.lony) rumeurLony(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
   return line;
 }
 

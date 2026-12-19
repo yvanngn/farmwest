@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.176** — 2026-12-19 14:33 — Luna, Franck, la banque
 - **0.6.175** — 2026-12-19 14:03 — Demandes au panneau seulement
 - **0.6.174** — 2026-12-19 13:56 — En selle : les jambes visibles
 - **0.6.173** — 2026-12-19 11:56 — En selle : héros recalé de profil

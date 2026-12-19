@@ -48,6 +48,7 @@ export function startBattle(g, first, others = []) {
   const list = bande ? (g.enemies || []).filter(e => e.hp > 0 && (MOBS[e.type] || {}).bande === bande) : [first, ...others.filter(e => e !== first)].slice(0, MAX_FOES);
   const foes = list.map(e => { const M = MOBS[e.type] || MOBS.slime_v; return { ref: e, type: e.type || 'slime_v', n: M.n, hp: e.hp ?? M.hp, max: M.hp, atb: g.rnd() * 0.4 }; });
   g.battle = { id: (g.uid || 'moi') + ':' + Math.round(g.now()), foes, hero: { atb: 0.5, defend: false }, turn: false, log: [], over: null, scene: g.S.scene, allies: {} };
+  if (g.S.franck && g.S.franck.fait && g.S.franck.fait.allie && !g.S.duel) { g.battle.allies.franck = { name: 'Franck', hp: 120, maxHp: 120, atb: .3, turn: false, defend: false, down: false, ai: true }; }   // 19/12 : Franck, allié après son histoire (joué par le jeu)
   say(g.battle, foes.length > 1 ? `${foes.length} ennemis approchent !` : `${foes[0].n} attaque !`);
   g.bus.emit('battle', 'start'); g.bus.emit('sfx', 'hurt');
   return g.battle;
@@ -57,7 +58,9 @@ export function startBattle(g, first, others = []) {
 export function tickBattle(g, dt) {
   const B = g.battle; if (!B || B.remote || B.over) return;
   if (B.duel && duelTick(g)) return;   // 25/11 : adversaire parti
-  for (const a of Object.values(B.allies || {})) if (!a.down && !a.turn) { a.atb = Math.min(1, a.atb + dt * ATB_RATE * HERO_SPD); if (a.atb >= 1) a.turn = true; }   // 30c : les alliés ne mettent pas le combat en pause
+  for (const a of Object.values(B.allies || {})) if (!a.down && !a.turn) { a.atb = Math.min(1, a.atb + dt * ATB_RATE * HERO_SPD); if (a.atb >= 1) a.turn = true; }
+  for (const [id, a] of Object.entries(B.allies || {})) if (a.ai && a.turn && !a.down) onAllyAct(g, { bid: B.id, id, atk: 14, a: { act: 'attack', target: 0 } });   // 19/12 : l'allié joué par le jeu tape dès que sa jauge est pleine
+  // 30c : les alliés ne mettent pas le combat en pause
   if (B.turn) return;
   if (B.duel) { B.hero.atb = Math.min(1, B.hero.atb + dt * ATB_RATE * HERO_SPD); if (B.hero.atb >= 1) { B.turn = true; g.bus.emit('battle', 'turn'); } return; }   // 25/11 : duel (l'adversaire joue chez lui)
   B.hero.atb = Math.min(1, B.hero.atb + dt * ATB_RATE * HERO_SPD);

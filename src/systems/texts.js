@@ -21,6 +21,7 @@ import { VETO_LINES } from './veto.js';
 import { EXAMINE } from '../data/examine.js';
 import { QUESTS } from './quests.js';
 import { REMY_ETAPES, REMY_TXT } from '../data/remy.js';
+import { LUNA_ETAPES, FRANCK_ETAPES, LF_TXT } from '../data/lunafranck.js';
 import { IGOR_ETAPES, IGOR_TXT } from '../data/igor.js';
 import { ED_ETAPES, ED_TXT } from '../data/ed.js';
 import { FIL, JOURNAL, JOURNAL_TXT, TRACES, LETTRE } from '../data/fil.js';
@@ -62,7 +63,8 @@ const AUTRES = {
   ...Object.fromEntries(Object.entries(MSG).map(([sys, o]) => ['Messages : ' + sys, { ['MSG_' + sys]: o }])),   // 04/12 (demande de l'utilisateur)
   'Fontaine': { WISHES }, 'Bâtiments fermés': { BAT_FERMES }, 'Heure partagée (multi)': { NETCLOCK_TXT }, 'Outils (sac et tuto)': { OUTILS_TXT }, 'Clavier (téléphone)': { CLAVIER_TXT }, 'Visite d’Igor (marteau)': { IGOR_VISIT }, 'Début au rythme du joueur': { DEBUT_TXT }, 'Objets perdus (chariots)': { PERDUS }, 'Troll des bois': { TROLL_LINES }, 'Bynou': { BYNOU_LINES }, 'Cabinet de Myst': { VETO_LINES },
   'Intro (train et Maire)': { INTRO_LINES: N.INTRO_LINES, INTRO_MYST: N.INTRO_MYST }, 'Fête d’accueil': { FETE: N.FETE }, 'Rêves': { DREAMS: N.DREAMS },
-  'Histoire de Remy (18/12)': { REMY_ETAPES, REMY_TXT }, 'Histoire d’Igor (19/12)': { IGOR_ETAPES, IGOR_TXT }, 'Histoire d’Ed (19/12)': { ED_ETAPES, ED_TXT },
+  'Histoire de Remy (18/12)': { REMY_ETAPES, REMY_TXT },
+  'Histoires de Luna et Franck (19/12)': { LUNA_ETAPES, FRANCK_ETAPES, LF_TXT }, 'Histoire d’Igor (19/12)': { IGOR_ETAPES, IGOR_TXT }, 'Histoire d’Ed (19/12)': { ED_ETAPES, ED_TXT },
   'Fil rouge (Mélody)': { FIL, JOURNAL, JOURNAL_TXT, TRACES, LETTRE }, 'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
   'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Quêtes proposées par les habitants': { OFFRES, OFFRE_TXT }, 'Coups de main': { COUPS: COUP_TEXTES, COUPS_TXT, COUP_LIEUX }, 'Gazette de Farmwest': { GAZETTE, GAZETTE_LINES }, 'Hors-la-loi et primes': { HORS_LA_LOI, PRIMES_TXT }, 'Caverne sombre (salles)': { CHEMIN, CAVERNE_TXT }, 'Rivière et virevoltants': { RIV_TXT }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
   'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 6': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },

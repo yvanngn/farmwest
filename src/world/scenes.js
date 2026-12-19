@@ -1201,7 +1201,7 @@ export const SHOP_PLANS = {
   bakery:     ['##########', '#WWWWWWWW#', '#v.....LL#', '#KK.....T#', '#........#', '#P.u..u.P#', '####DD####'],
   butcher:    ['##########', '#WWWWWWWW#', '#ZZ..v...#', '#..KKKKK.#', '#........#', '#P.X..X.P#', '####DD####'],
   fishmonger: ['##########', '#WWWWWWWW#', '#Z.....vZ#', '#Z..KKKKK#', '#........#', '#ZZ.....P#', '####DD####'],
-  bank:       ['##########', '#WWWWWWWW#', '#qq.v...q#', '#.KKKK...#', '#........#', '#AA....uP#', '####DD####'],
+  bank:       ['##########', '#WWWWWWWW#', '#&&..v.&&#', '#&&KKKK..#', '#........#', '#q.u..u.q#', '####DD####'],   // 19/12 (l'utilisateur : « la banque ne ressemble pas à une banque ») : coffres-forts au fond, guichet grillagé, bureaux et chaises d'attente
   post:       ['##########', '#WWWWWWWW#', '#XXX..v..#', '#....KKKK#', '#X.......#', '#XX...uuP#', '####DD####']
 };
 export const SHOP_V = {}, SHOP_K = {};   // place du vendeur (plan simple) et comptoir de chaque boutique : [x premier K, x dernier K, rangée du vendeur]

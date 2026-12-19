@@ -114,6 +114,10 @@ export function buildInterior(name, S = {}, old) {
       disc(g, x + w / 2, y + 9, 3, '#f4efe4'); R(x + w / 2 - 1, y + 8, 2, 2, '#e08a3a'); },
     B: ([x, y, w, h]) => { R(x + 1, y + 7, w - 2, 4, '#8a5a32'); R(x + 1, y + 7, w - 2, 1, '#b07a48'); R(x + 1, y + 3, w - 2, 3, '#6e4526'); R(x + 1, y + 3, w - 2, 1, '#8a5a32'); R(x + 2, y + 11, 2, 4, '#5a3a22'); R(x + w - 4, y + 11, 2, 4, '#5a3a22'); },   // 01/12 : banc
     P: ([x, y, w, h]) => { R(x + 4, y + 9, 8, 7, '#b0603a'); R(x + 4, y + 9, 8, 2, '#c97a4f'); disc(g, x + 8, y + 5, 5, '#3e8a34'); disc(g, x + 6, y + 4, 2, '#6bb33f'); },
+    // 19/12 : le coffre-fort de la banque (gros, en acier, roue et poignée)
+    '&': ([x, y, w, h]) => { R(x + 1, y + 1, w - 2, h - 2, '#4a4e58'); R(x + 2, y + 2, w - 4, h - 4, '#6a707c'); R(x + 3, y + 3, w - 6, 2, '#8a909c'); const cx = x + w / 2, cy = y + h / 2; R(cx - 5, cy - 5, 10, 10, '#3a3e48'); R(cx - 4, cy - 4, 8, 8, '#c8a040'); R(cx - 1, cy - 6, 2, 12, '#3a3e48'); R(cx - 6, cy - 1, 12, 2, '#3a3e48'); R(x + w - 6, cy - 2, 3, 6, '#2a2e38'); },
+    // et ses guichets grillagés (barreaux dorés posés sur le comptoir)
+    g: ([x, y, w, h]) => { R(x, y + h - 6, w, 6, '#6a4a2a'); R(x, y + h - 7, w, 1, '#8a6a3a'); for (let i = 1; i < w; i += 4) R(x + i, y, 1, h - 7, '#c8a040'); R(x, y, w, 1, '#c8a040'); },
     C: ([x, y, w, h]) => { R(x + 1, y + 4, w - 2, h - 5, '#8a5a32'); R(x + 1, y + 4, w - 2, 4, '#b07a48'); R(x + 1, y + 8, w - 2, 1, '#e8c26a'); R(x + 7, y + 7, 2, 3, '#e8c26a'); },
     H: ([x, y, w, h]) => { R(x, y + 4, w, h - 6, '#6b4226'); R(x + 1, y + 5, w - 2, 5, '#e3c45e'); for (let k = x + 2; k < x + w - 2; k += 3) R(k, y + 4, 1, 2, '#f2d77a'); R(x, y + h - 3, w, 1, '#4a2c18'); },
     E: ([x, y, w, h]) => { // établi : cassé (planche tombée) tant qu'il n'est pas réparé
@@ -160,7 +164,8 @@ export function buildInterior(name, S = {}, old) {
     E: S.workbench ? 'meuble_etabli' : 'meuble_etabli_casse', O: S.resto && S.resto.oven ? 'meuble_four' : 'meuble_four_casse',   // 07/12 : établi et four, cassés puis réparés
     A: 'meuble_canape', X: 'meuble_cartons', ...(base === 'pigsty' ? { G: 'meuble_bauge' } : {}),
     Z: 'meuble_tonneaux', L: 'meuble_rayonnages', M: 'meuble_vitrine', u: 'meuble_chaises', c: 'meuble_table_examen', j: 'meuble_banc_prison', Y: 'meuble_paille', H: base === 'pigsty' ? 'meuble_auge' : 'meuble_mangeoire', N: 'meuble_nid' };   // 07/12 : dans la porcherie, H est l'auge des cochons (G y est la bauge de boue)
-  if (base.startsWith('shop_') && base !== 'shop_gare') { SPR.K = 'meuble_vitrine'; SPR.q = 'meuble_bureau'; }   // 18/12 (l'utilisateur) : un comptoir de boutique, pas un plan de cuisine
+  if (base.startsWith('shop_') && base !== 'shop_gare') { SPR.K = 'meuble_vitrine'; SPR.q = 'meuble_bureau'; }
+  if (base === 'shop_bank') { delete SPR.K; draw.K = draw.g; }   // 19/12 : à la banque, un guichet grillagé   // 18/12 (l'utilisateur) : un comptoir de boutique, pas un plan de cuisine
   const spr = ch => !NO_SPR.has(base) && SPR[ch] && decor(SPR[ch]) ? SPR[ch] : null;
   const drawSpr = (n, [x, y, w, h]) => { const im = decor(n), k = Math.min(w / im.naturalWidth, (h + T * .5) / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k; g.imageSmoothingEnabled = true; if (base === 'myst') g.filter = 'brightness(.55) saturate(.6) hue-rotate(-25deg) contrast(1.15)'; g.drawImage(im, x + (w - dw) / 2, y + h - dh, dw, dh); g.filter = 'none'; };   // 07/12 (l'utilisateur) : chez Myst, des meubles sombres comme lui   // 07/12 : garde ses proportions, ne dépasse pas d'une demi-case vers le haut
   for (const ch of Object.keys(draw)) {
