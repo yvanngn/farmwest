@@ -11,6 +11,8 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 
 ## Luna
 
+8. *(histoire 1 ♥)* Avant d'arriver, j'étais télégraphiste. Toute la journée à taper des messages en morse.
+10. *(histoire 2 ♥)* Et puis le téléphone est arrivé. Mon poste a disparu du jour au lendemain.
 38. *(réaction)* Pareil ! On est {faits|faites} pour s'entendre.
 
 ## Manuel

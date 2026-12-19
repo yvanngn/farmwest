@@ -331,7 +331,8 @@ function drawHeroPlanche(c, ox, oy, L, d, f, t = 0) {
 }
 function drawNpcPlanche(c, ox, oy, L, d, f, t = 0) {
   const S = SHEETS[L.planche], img = S && sheetImage(L.planche); if (!img) return false;
-  const col = f ? Math.floor(t / HERO_SHEET_MS) % 4 : standCol(S), row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh;
+  // 19/12 (essai, l'utilisateur) : L.boite : il boite : pas inégal (on reste plus longtemps sur la bonne jambe) et le corps plonge d'un pixel sur la mauvaise
+  const BOITE = [0, 0, 1, 2, 3, 3], k = Math.floor(t / (L.boite ? HERO_SHEET_MS * .8 : HERO_SHEET_MS)), col = f ? (L.boite ? BOITE[k % 6] : k % 4) : standCol(S), row = d === 0 ? 0 : d === 1 ? 1 : 2, x = Math.round(ox + 6 - S.fw / 2), y = oy + 20 - S.fh + (L.boite && f && col === 2 ? 1 : 0);
   drawCell(c, L.planche, img, S, col, row, d, x, y);
   return true;
 }

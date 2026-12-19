@@ -6,8 +6,8 @@ export const LUNA = {
   look: { planche: 'luna_v3', folk: 'luna', body: 'f', bottom: 'pant', skin: '#f1c7a5', hair: 1, curly: true, hairC: '#7a4a2a', hat: 'cowboy', bandana: '#c0392b', shirt: '#a8432f', plaid: true, pants: '#d8cfc0', shoes: '#6a3a1e' },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'luna', outScene: 'quartier', day: { x: 9.5, y: 7.4 }, inside: { x: 5.5, y: 4.6 },
   walks: [{ scene: 'foret', from: 960, to: 1020, every: 2, at: { x: 10.5, y: 7.5 } }],   // balade en forêt, un jour sur deux, 16 h – 17 h (💡)
-  // Personnalité (💡 proposée par Claude, à valider) : ancienne informaticienne, rêve d'une ferme, budget serré, bricole sa maison.
-  traits: ['Ancienne informaticienne', 'Rêve de sa propre ferme', 'Budget serré', 'Retape sa petite maison'],
+  // Personnalité (💡 proposée par Claude, à valider) : ancienne télégraphiste (19/12, l'utilisateur), rêve d'une ferme, budget serré, bricole sa maison.
+  traits: ['Ancienne télégraphiste', 'Rêve de sa propre ferme', 'Budget serré', 'Retape sa petite maison'],
   // Goûts par degré (💡 à valider) — tirés de la personnalité, pas d'une idée toute faite.
   taste: {
     adore: ['carrot_seed', 'wheat_seed'],      // de quoi commencer son potager
@@ -34,9 +34,9 @@ export const LUNA = {
     { h: 0, t: "Oh, bonjour ! Je m'appelle Luna. Je viens d'emménager dans cette petite maison." },
     { h: 0, t: "Tout est encore dans les cartons. Je ne sais même plus où j'ai rangé la bouilloire." },
     { h: 0, t: "C'est toujours aussi calme, par ici ? Ça me change de la ville." },
-    { h: 1, t: "Avant d'arriver, je travaillais dans l'informatique. Toute la journée devant des écrans." },
+    { h: 1, t: "Avant d'arriver, j'étais télégraphiste. Toute la journée à taper des messages en morse." },
     { h: 1, t: "Je n'avais jamais vu un vrai champ de blé de près. C'est beau, en fait." },
-    { h: 2, t: "Mon poste a été remplacé par une Intelligence Artificielle (IA). Du jour au lendemain." },
+    { h: 2, t: "Et puis le téléphone est arrivé. Mon poste a disparu du jour au lendemain." },
     { h: 2, t: "Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement ..." },
     { h: 3, t: "Alors j'ai décidé de tout recommencer ici. Mon rêve, ce serait d'avoir ma propre ferme." },
     { h: 3, t: "Des poules, un potager… quelque chose de vrai, que je fais de mes mains." },

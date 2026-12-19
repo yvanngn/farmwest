@@ -792,7 +792,7 @@ let swing = null;
       if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
         ctx.save(); ctx.beginPath(); ctx.rect(bx - 12, by - 30, 40, 12); ctx.clip();   // (le haut de la tête seulement) drawChar(ctx, bx, by, n.look, 0, 0, now); ctx.restore();
         ctx.save(); ctx.font = '30px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('🌳', n.x * T, n.y * T + 6); ctx.restore(); } }); continue; }
-      list.push({ z: n.y, d: () => { drawChar(ctx, Math.round(n.x * T - 6), Math.round(n.y * T - 19), n.look, shownDir(g, id, n) || 0, npcPose(n, now, g.talking ? g.talkWith : null), now);   // lot 8 : plus de nom au-dessus des PNJ
+      list.push({ z: n.y, d: () => { drawChar(ctx, Math.round(n.x * T - 6), Math.round(n.y * T - 19), id === 'igor' && !(S.igor && S.igor.fait && S.igor.fait.cheville) ? (n._lookB ||= { ...n.look, boite: true }) : n.look, shownDir(g, id, n) || 0, npcPose(n, now, g.talking ? g.talkWith : null), now);   // lot 8 : plus de nom au-dessus des PNJ
         if (n.ukulele) { ctx.fillStyle = '#ffe08a'; ctx.font = 'bold 9px serif'; const k = (now / 400) % 1; ctx.globalAlpha = 1 - k; ctx.fillText(k < .5 ? '♪' : '♫', Math.round(n.x * T + 4 + k * 6), Math.round(n.y * T - 26 - k * 10)); ctx.globalAlpha = 1; }   // 27/11 : Michou joue du ukulélé devant sa boutique
       if (n.sleeping) { const t = now / 600; ctx.fillStyle = '#e8f0ff'; ctx.font = 'bold 7px Nunito, sans-serif'; ctx.fillText('z', n.x * T + 6 + (t % 1) * 3, n.y * T - 30 - (t % 1) * 6); ctx.font = 'bold 9px Nunito, sans-serif'; ctx.fillText('Z', n.x * T + 10 + ((t + .5) % 1) * 3, n.y * T - 34 - ((t + .5) % 1) * 7); } } }); }
     if (scene === 'golgolas') {   // lot 13 : le centre de Golgolas (en ruine puis réparé) et la météorite qui rétrécit
@@ -954,11 +954,13 @@ let swing = null;
       if (sp != null && P.dir !== 1) drawSwing(ctx, P, o.swing.tool, sp); } }); }
     { const c = chevalEd(S, g.now() / 1000); if (c && c.scene === scene) list.push({ z: c.y, d: () => drawAnimal(ctx, { type: 'horse', x: c.x, y: c.y, moving: c.moving, f: c.f }, now, null) }); }   // 19/12 : le vieux cheval d'Ed
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {
-      const monte = aCheval(S); if (monte) drawAnimal(ctx, { type: 'horse', x: S.x, y: S.y + .2, moving: g.player.walkFrame > 0, f: S.dir === 2, goal: { x: S.x + (S.dir === 3 ? 1 : S.dir === 2 ? -1 : 0), y: S.y + .2 + (S.dir === 0 ? 1 : S.dir === 1 ? -1 : 0) } }, now, null);   /* 19/12 : de face et de dos aussi (rangées de la planche) */   // 19/12 : à cheval   // pendant la diligence (et l'arrivée en train), le héros est dedans
+      const monte = aCheval(S), chev = () => drawAnimal(ctx, { type: 'horse', x: S.x, y: S.y + .2, moving: g.player.walkFrame > 0, f: S.dir === 2, goal: { x: S.x + (S.dir === 3 ? 1 : S.dir === 2 ? -1 : 0), y: S.y + .2 + (S.dir === 0 ? 1 : S.dir === 1 ? -1 : 0) } }, now, null); if (monte && S.dir !== 0) chev();   /* 19/12 : de face et de dos aussi ; de face, la tête du cheval passe devant le cavalier */   // 19/12 : à cheval   // pendant la diligence (et l'arrivée en train), le héros est dedans
       const pickArt = swing && (swing.tool === 'pick' || swing.tool === 'axe') && heroToolSheet(S.look, swing.tool);   // 19/11 : coup de pioche dessiné (planche fournie)
       if (pickArt) { if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawHeroPick(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19), S.look, S.dir, swing.p, swing.tool); } else {
       if (swing && S.dir === 1) drawSwing(ctx, S, swing.tool, swing.p);
-      if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - (monte ? 16 : runBob(g.player.running, g.player.walkFrame)), S.look, S.dir, monte ? 0 : g.player.walkFrame, now, !!swing); }
+      if (monte) { const py = Math.round(S.y * T); ctx.save(); ctx.beginPath(); ctx.rect(Math.round(S.x * T) - 24, py - 80, 48, 70); ctx.clip();   // 19/12 : assis en selle : les jambes cachées, la taille sur la selle
+        if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), py - 19 - (S.dir >= 2 ? 4 : 3), S.look, S.dir, 0, now, !!swing); ctx.restore(); if (S.dir === 0) chev(); }
+      else if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - runBob(g.player.running, g.player.walkFrame), S.look, S.dir, g.player.walkFrame, now, !!swing); }
       { // 20/11 : énergie et vie au-dessus du héros dès qu'elles passent à l'orange (≤ 50 %), à hauteur de la tête (selon la planche)
         const re = Math.max(0, S.energy / S.maxE), rh = Math.max(0, S.hp) / S.maxHp, showE = document.body.dataset.nrj === 'tete' || re <= .5, showH = rh <= .5;
         if (showE || showH) {

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.172** — 2026-12-19 11:46 — En selle, Igor boite, Luna télégraphiste, plus de personnalisation
 - **0.6.171** — 2026-12-19 11:40 — Cheval de face et de dos
 - **0.6.170** — 2026-12-19 02:11 — Histoires d'Igor et d'Ed, lancer de fer à cheval, lingots, monture
 - **0.6.169** — 2026-12-18 23:55 — Habitants : plus de traversée des bâtiments

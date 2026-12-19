@@ -14,9 +14,9 @@
 5. *(histoire 0 ♥)* Oh, bonjour ! Je m'appelle Luna. Je viens d'emménager dans cette petite maison.
 6. *(histoire 0 ♥)* Tout est encore dans les cartons. Je ne sais même plus où j'ai rangé la bouilloire.
 7. *(histoire 0 ♥)* C'est toujours aussi calme, par ici ? Ça me change de la ville.
-8. *(histoire 1 ♥)* Avant d'arriver, je travaillais dans l'informatique. Toute la journée devant des écrans.
+8. *(histoire 1 ♥)* Avant d'arriver, j'étais télégraphiste. Toute la journée à taper des messages en morse. 🆕
 9. *(histoire 1 ♥)* Je n'avais jamais vu un vrai champ de blé de près. C'est beau, en fait.
-10. *(histoire 2 ♥)* Mon poste a été remplacé par une Intelligence Artificielle (IA). Du jour au lendemain.
+10. *(histoire 2 ♥)* Et puis le téléphone est arrivé. Mon poste a disparu du jour au lendemain. 🆕
 11. *(histoire 2 ♥)* Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement ...
 12. *(histoire 3 ♥)* Alors j'ai décidé de tout recommencer ici. Mon rêve, ce serait d'avoir ma propre ferme.
 13. *(histoire 3 ♥)* Des poules, un potager… quelque chose de vrai, que je fais de mes mains.

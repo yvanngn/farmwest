@@ -60,7 +60,7 @@ export function createCustomizer({ getLook, getName, onStart, onContinue, onBack
           + ouiNon(PT.ceinture, 'ceinture') + (P.ceinture ? coul(PT.couleurCeinture, 'ceinture', 'ceintureC') : '') + ouiNon(PT.foulard, 'foulard') + (P.foulard ? coul(PT.couleurFoulard, 'foulard', 'foulardC') : ''),
         chapeau: M.chapeau ? coul(PT.couleurChapeau, 'chapeau') : choix(PT.chapeau, 'chapeau', PERSO_CHAPEAUX, PT.chapeauxAtelier) + (P.chapeau && P.chapeau !== 'paille' ? coul(PT.couleurChapeau, 'chapeau', 'chapeauC') : '') };
       const prets = `<div style="margin-top:4px"><b>${PT.toutPrets}</b><div class="row">` + Object.keys(PERSO_MODELES).map(k => btn(P.base === k, `data-pmod="${k}"`, PT.modelesAtelier[k])).join('') + '</div></div>';
-      $('#lookOpts').innerHTML = mode + `<p class="info">${PT.atelierInfo}</p>` + prets + `<div class="row ongletsPerso">` + ATELIER_ONGLETS.map(k => btn(tabA === k, `data-tab="${k}"`, PT.ongletsAtelier[k])).join('') + `<button data-prand="1">${PT.hasard}</button></div>` + C[tabA];
+      $('#lookOpts').innerHTML = prets;   // 19/12 (l'utilisateur : « on abandonne la personnalisation, trop de travail ; choisir parmi les 3 types, homme ou femme, suffit ») : seulement les personnages tout prêts
       return;
     }
     if (L.calques) {   // 05/12 : essai « calques v3 » (pièces Gemini, src/render/calques.js)
