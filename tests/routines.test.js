@@ -85,7 +85,7 @@ test('27/11 (nuit) : scène de cœurs à 3 cœurs, une seule fois, avec un cadea
   const says = []; g.bus.on('say', d => says.push(d));
   talk(g, 'hailey'); assert.match(says[0].title, /💞/); says[0].onEnd();
   assert.equal(g.S.inv.tisane, 1); assert.deepEqual(g.S.social.hailey.scenes, [3]);
-  g.S.social.hailey.talked = false; talk(g, 'hailey'); assert.ok(!/💞/.test(says[1].title || ''), 'pas deux fois');
+  g.S.social.hailey.talked = false; talk(g, 'hailey'); assert.deepEqual(g.S.social.hailey.scenes, [3], 'pas deux fois (19/12 : ensuite vient son histoire)'); assert.equal(g.S.inv.tisane, 1);
 });
 
 // 12/12 (l'utilisateur : « Igor va à la fête en saccade ; audite les routines pour que ce soit toujours fluide ») :
