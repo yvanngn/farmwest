@@ -29,7 +29,11 @@ test('lot 9 : une demande par habitant et par semaine ; livrée = argent, XP, am
   assert.ok(craftRequest(g, BOARD), 'le panneau aussi');
 });
 
-test('lot 9 : en discutant, « Une demande ? » donne la demande, puis la reprend quand on a l’objet', () => {
+test('19/12 : plus de « Une demande ? » en discutant (les demandes restent au panneau)', () => {
+  const { g } = makeGame({ state: { recipes: ['campfire'], pxp: 100 } }); registerNPC(g, NPCS.franck); const said = []; g.bus.on('say', d => said.push(d));
+  talk(g, 'franck'); assert.ok(!said.at(-1).choices.includes('🛠️ Une demande ?'));
+});
+test.skip('lot 9 (abandonné le 19/12) : en discutant, « Une demande ? »', () => {
   const { g, S } = makeGame({ state: { recipes: ['campfire'], pxp: 100 } });
   registerNPC(g, NPCS.franck); const said = []; g.bus.on('say', d => said.push(d));
   talk(g, 'franck'); const ch = said.at(-1).choices; const i = ch.indexOf('🛠️ Une demande ?'); assert.ok(i >= 0);

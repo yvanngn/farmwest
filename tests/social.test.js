@@ -67,7 +67,7 @@ test('Luna : une question une discussion sur trois ; la réponse change un peu l
 test('Luna : l’IA a remplacé son poste (2 cœurs), sa ferme et l’argent ensuite', () => {
   const tiers = LUNA.story.map(l => l.h);
   assert.deepEqual(tiers, [0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4]);
-  assert.match(LUNA.story[5].t, /IA/);
+  assert.match(LUNA.story[5].t, /téléphone/);   // 19/12 : télégraphiste remplacée par le téléphone
   assert.match(LUNA.story[7].t, /ferme/);
   assert.match(LUNA.story[9].t, /argent/);
 });
@@ -122,8 +122,7 @@ test('parler : la réplique du jour en tête, puis les sujets et « Rien. »', (
   talk(g, 'luna');
   assert.equal(all[0].choices.at(-1), 'Rien.');
   assert.equal(all[0].choices[0], LUNA.topics[0].t);
-  assert.equal(all[0].choices.length, 3, 'le sujet sur l’argent attend 3 cœurs ; lot 9 : « Une demande ? » avant « Rien. »');
-  assert.equal(all[0].choices[1], '🛠️ Une demande ?');
+  assert.equal(all[0].choices.length, 2, 'le sujet sur l’argent attend 3 cœurs ; 19/12 : plus de « Une demande ? »');
   all[0].onChoose(0);
   assert.deepEqual(all.at(-1).lines, LUNA.topics[0].lines);
   const n = all.length; all[0].onChoose(2); assert.equal(all.length, n, '« Rien. » ferme la discussion');

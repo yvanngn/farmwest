@@ -30,7 +30,7 @@ test('24/11 : chaque planche de marche a sa colonne « debout », utilisée à l
     assert.equal(standCol(S), 4);
   }
   const src = (await import('node:fs')).readFileSync(new URL('../src/render/sprites.js', import.meta.url), 'utf8');
-  assert.equal((src.match(/HERO_SHEET_MS\) % 4 : standCol\(S\)/g) || []).length, 2, 'héros et habitants prennent la case debout quand ils ne marchent pas');
+  assert.ok((src.match(/% 4\) : standCol\(S\)|% 4 : standCol\(S\)/g) || []).length >= 2, 'héros et habitants prennent la case debout quand ils ne marchent pas');   // 19/12 : Igor qui boite a sa propre suite d'images
 });
 
 test('26/11 : couleur des cheveux — conversion de couleurs fidèle (teinte gardée pour la gamme ombre → lumière)', async () => {

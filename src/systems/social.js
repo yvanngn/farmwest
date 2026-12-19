@@ -128,7 +128,7 @@ export function talk(g, id) {
   // Comme dans Witch'rok : la réplique reste en tête, puis on choisit un sujet ou « Rien. »
   const topics = (n.topics || []).filter(tp => (tp.h || 0) <= hearts(r)); { const l = sujetLony(g.S, id); if (l) topics.unshift(l); } { const p = sujetPoissons(g.S, id); if (p) topics.unshift(p); }   // 04/12 : la collection de Rouky   // 04/12 : rumeurs sur le fantôme
   const ask = { t: '🛠️ Une demande ?', craft: true };   // lot 9 : demande de fabrication de la semaine
-  const all = [...topics, ask];
+  const all = [...topics];   // 19/12 (l'utilisateur : « tout le monde me demande du tissu, c'est bizarre ; laisser les demandes au panneau ») : plus de demande de fabrication en discutant
   say([line], { choices: [...all.map(tp => tp.t), 'Rien.'], onChoose: i => { const tp = all[i]; if (!tp) return; if (tp.craft) craftTalk(g, id, say); else if (tp.lony) rumeurLony(g, id, say); else if (tp.poissons) donnerPoissons(g, say); else if (tp.open) g.bus.emit('open', tp.open); else say(tp.lines); } });
   return line;
 }
