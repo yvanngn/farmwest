@@ -12,7 +12,11 @@ export const LUNA_ETAPES = [
   { id: 'message', h: 8, titre: 'Le télégramme mystérieux',
     lignes: ['Cette nuit, j’ai capté un drôle de message. Pas pour moi. Écoute :', '« LE COUP SUR LA BANQUE. LE {jour}, APRÈS LA DERNIÈRE PARTIE. DERRIÈRE LA BANQUE. »', 'Quelqu’un prépare un mauvais coup. Je n’ose pas en parler au shérif sans preuve…'] },
   { id: 'terrain', h: 10, titre: 'Le terrain de Luna',
-    lignes: ['Ça y est ! J’ai assez économisé : le Maire m’a vendu un terrain vacant, dans le quartier.', 'Une petite maison, un potager… ma ferme à moi. Tu viendras me voir ?'] }
+    lignes: ['Ça y est ! J’ai assez économisé : le Maire m’a vendu un terrain vacant, dans le quartier.', 'Il y a déjà un potager… mais pas encore de maison. Tu m’aiderais à la construire ?'] },
+  // 19/12 (l'utilisateur) : quête secondaire : l'aider à bâtir sa maison sur son terrain (💡 quantités)
+  { id: 'maison', h: 10, titre: 'La maison de Luna', demande: { wood: 120, stone: 60, iron_ore: 10, tissu: 6 },
+    lignes: ['Pour ma maison, il me faudrait 120 bois, 60 pierres, 10 minerais de fer et 6 tissus pour les rideaux.', 'Prends ton temps, je ne bouge pas d’ici !'],
+    fin: ['Une vraie maison, à moi… Je n’arrive pas à y croire.', 'Merci. Sans toi, je serais encore derrière mon guichet à rêver.'] }
 ];
 // Ce qu'on peut commander par télégraphe (💡 prix), livré le lendemain
 export const TELEGRAPHE = [['ruby', 350], ['emerald', 350], ['gold_ore', 120], ['copper_ore', 30], ['corn_seed', 20]];

@@ -13,6 +13,7 @@ test('19/12 : Luna répare son télégraphe, commande livrée le lendemain ; le 
   telegrapheTalk(g, say); said.at(-1).o.onChoose(0); assert.equal(S.money, 650); S.day++; lunaFranckTick(g); assert.equal(S.inv.ruby, 1);
   assert.ok(lunaTalk(g, say, 8)); assert.ok(S.franck.indice, 'le télégramme sert d’indice');
   assert.ok(lunaTalk(g, say, 10)); assert.ok(S.luna.fait.terrain);
+  assert.ok(lunaTalk(g, say, 10), 'elle demande de l’aide pour sa maison'); Object.assign(S.inv, { wood: 120, stone: 60, iron_ore: 10, tissu: 6 }); assert.ok(lunaTalk(g, say, 10)); assert.ok(S.luna.fait.maison && !S.inv.wood);
 });
 
 test('19/12 : Franck — rendez-vous hebdomadaire derrière la banque, puis Manu, puis il devient allié', () => {
