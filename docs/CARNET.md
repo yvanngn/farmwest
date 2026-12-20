@@ -615,3 +615,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 20/12 (22 h 30) : **décors de Noël** (noel-1.jpg, 12 nl_*, NL_DECORS) : 18 par zone pendant la fête. Restent la plage et les fleurs.
 - 20/12 (22 h 30) : **décors de Noël** (noel-1.jpg, 12 nl_*, NL_DECORS) : 18 par zone pendant la fête. Restent la plage et les fleurs.
 - 20/12 (23 h 10) : **décors de la fête de la plage** (plage-1.jpg, 12 pl_*, PL_DECORS). Reste la fête des fleurs.
+- 20/12 (23 h 15) : **décors de la fête des fleurs** (fleurs-1.jpg, 12 fl_*, FL_DECORS). Les 4 fêtes ont leurs décors dessinés.

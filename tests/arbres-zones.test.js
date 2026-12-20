@@ -53,6 +53,6 @@ test('20/12 : décors de Noël dessinés (Gemini)', async () => {
   const { DECORS } = await import('../src/render/decors.js');
   const cases = []; for (let x = 0; x < 30; x++) for (let y = 0; y < 30; y++) cases.push([x, y]);
   const D = decors({ year: 1, season: 3, day: 25 }, 'noel', cases);
-  for (const d of decors({ year: 1, season: 1, day: 20 }, 'plage', cases)) assert.ok(DECORS.includes(d.sprite), d.sprite);
+  for (const d of [...decors({ year: 1, season: 1, day: 20 }, 'plage', cases), ...decors({ year: 1, season: 0, day: 28 }, 'fleurs', cases)]) assert.ok(DECORS.includes(d.sprite), d.sprite);
   assert.equal(D.length, 18); assert.ok(D.every(d => DECORS.includes(d.sprite)));
 });

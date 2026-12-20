@@ -88,7 +88,7 @@ export function plageResultat(g, concours, gagne) {
 export function decors(S, id, cases) {
   const rnd = hasard(graine(anneeDe(S), id + ':decor')), n = id === 'noel' ? 10 : id === 'halloween' ? 14 : 8;
   const motifs = { noel: ['🎁', '🎁', '⛄', '🕯️', '🎀'], halloween: ['🎃', '🎃', '🕸️', '🕯️', '🦇', '👻'], plage: ['🎶', '🏮', '🌴', '🎈'], fleurs: ['🌸', '🌼', '🌷'] }[id] || ['🎉'];
-  if (['halloween', 'noel', 'plage'].includes(id.split(':')[0])) { const L = { noel: NL_DECORS, plage: PL_DECORS }[id.split(':')[0]] || HW_DECORS; return piocher(cases, 18, rnd).map(([x, y], i) => { const [sp, w, e] = L[i % L.length];   // 20/12 : dessins Gemini
+  if (['halloween', 'noel', 'plage', 'fleurs'].includes(id.split(':')[0])) { const L = { noel: NL_DECORS, plage: PL_DECORS, fleurs: FL_DECORS }[id.split(':')[0]] || HW_DECORS; return piocher(cases, 18, rnd).map(([x, y], i) => { const [sp, w, e] = L[i % L.length];   // 20/12 : dessins Gemini
     return { x, y, e, sprite: sp, w: w / 16, sx: .5, flotte: sp === 'hw_fantome' || sp === 'hw_chauve_souris' }; }); }
   return piocher(cases, n, rnd).map(([x, y], i) => ({ x, y, e: motifs[i % motifs.length] }));
 }
@@ -99,6 +99,9 @@ export const NL_DECORS = [['nl_sapin', 32, '🎄'], ['nl_cadeaux', 20, '🎁'], 
 // 20/12 : décors de la fête de la plage (planche Gemini)
 export const PL_DECORS = [['pl_palmier', 24, '🌴'], ['pl_lanternes', 32, '🏮'], ['pl_ballons', 12, '🎈'], ['pl_torche', 8, '🔥'], ['pl_parasol', 24, '⛱️'], ['pl_guitare', 16, '🎶'],
   ['pl_transat', 16, '🪑'], ['pl_feu', 16, '🔥'], ['pl_scene', 32, '🎶'], ['pl_seau', 14, '🍋'], ['pl_chateau', 16, '🏰'], ['pl_ballon', 12, '🏐']];
+// 20/12 : décors de la fête des fleurs (planche Gemini)
+export const FL_DECORS = [['fl_charrette', 28, '🌸'], ['fl_tulipes', 12, '🌷'], ['fl_arche', 32, '🌸'], ['fl_marguerites', 12, '🌼'], ['fl_tonneau', 14, '🌸'], ['fl_fanions', 32, '🎏'],
+  ['fl_bouquet', 12, '💐'], ['fl_arrosoir', 12, '🌷'], ['fl_semis', 16, '🌱'], ['fl_couronne', 14, '🌼'], ['fl_banc', 28, '🌸'], ['fl_panneau', 12, '🌸']];
 export const HW_DECORS = [['hw_citrouille', 14, '🎃'], ['hw_citrouilles', 24, '🎃'], ['hw_toile', 16, '🕸️'], ['hw_bougies', 14, '🕯️'], ['hw_chauve_souris', 14, '🦇'], ['hw_fantome', 14, '👻'],
   ['hw_citrouille2', 14, '🎃'], ['hw_foin', 20, '🌾'], ['hw_lanterne', 12, '🏮'], ['hw_epouvantail', 16, '🧑‍🌾'], ['hw_fausse_tombe', 12, '🪦'], ['hw_chaudron', 16, '🍬']];
 

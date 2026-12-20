@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.204** — 2026-12-20 23:11 — Décors de la fête des fleurs dessinés
 - **0.6.203** — 2026-12-20 23:06 — Décors de la fête de la plage dessinés
 - **0.6.202** — 2026-12-20 22:26 — Décors de Noël dessinés
 - **0.6.201** — 2026-12-20 22:26 — Décors de Noël dessinés
