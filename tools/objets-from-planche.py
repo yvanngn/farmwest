@@ -29,8 +29,13 @@ LOTS = [dict(src='docs/sprites/objets-lot1.jpg', cells={
   dict(src='docs/sprites/musee-egypte.png', cells={n: (round(281.6 * (i % 5)) + 4, round(384.0 * (i // 5)) + 4, round(281.6 * (i % 5 + 1)) - 4, round(384.0 * (i // 5 + 1)) - 4) for i, n in enumerate(['eg_masque', 'eg_scarabee', 'eg_canope', 'eg_ankh', 'eg_papyrus', 'eg_chat', 'eg_sphinx', 'eg_momie', 'eg_obelisque', 'eg_oeil'])}),
   dict(src='docs/sprites/musee-sculptures.png', cells={n: (round(281.6 * (i % 5)) + 4, round(384.0 * (i // 5)) + 4, round(281.6 * (i % 5 + 1)) - 4, round(384.0 * (i // 5 + 1)) - 4) for i, n in enumerate(['st_penseur', 'st_venus', 'st_david', 'st_victoire', 'st_moai', 'st_liberte', 'st_sphinx', 'st_discobole', 'st_pieta', 'st_nefertiti'])}),   # 03/12 : plantes, Égypte, sculptures (grilles et légendes effacées)
   dict(src='docs/sprites/musee-metaux.png', cells={n: (round(281.6 * (i % 5)), [20, 380][i // 5], round(281.6 * (i % 5 + 1)), [258, 638][i // 5]) for i, n in enumerate(['mt_meteorite', 'mt_pepite', 'mt_argent', 'mt_cuivre', 'mt_bismuth', 'mt_lunargent', 'mt_braisium', 'mt_givrite', 'mt_verdacier', 'mt_orichalque'])})]   # 03/12 : métaux rares (légendes effacées)
+# 20/12 : poissons 2 (eau douce), grille 4 × 3 de 288 × 288
+LOTS.append(dict(src='docs/sprites/objets-poissons2.jpg', cells={n: (288 * (i % 4), 288 * (i // 4), 288 * (i % 4 + 1), 288 * (i // 4 + 1)) for i, n in enumerate(['tanche', 'perche', 'carpe_koi', 'goujon', 'truite', 'ablette', 'chevesne', 'saumon', 'esturgeon', 'coregone', 'ombre', 'cristivomer'])}))
 OUT = 64
+import sys
+SEUL = sys.argv[1:]   # 20/12 : ne refaire que les planches nommées (sinon toutes)
 for lot in LOTS:
+    if SEUL and not any(x in lot['src'] for x in SEUL): continue
     im = Image.open(os.path.join(ROOT, lot['src'])).convert('RGB'); A = np.array(im).astype(int)
     for nm, (x0, y0, x1, y1) in lot['cells'].items():
         a = A[y0:y1, x0:x1].copy()
