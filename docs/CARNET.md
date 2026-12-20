@@ -614,3 +614,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 20/12 (20 h 30) : **8 poissons de mer dessinés** (objets-poissons3.jpg) : les 32 poissons ont leur icône.
 - 20/12 (22 h 30) : **décors de Noël** (noel-1.jpg, 12 nl_*, NL_DECORS) : 18 par zone pendant la fête. Restent la plage et les fleurs.
 - 20/12 (22 h 30) : **décors de Noël** (noel-1.jpg, 12 nl_*, NL_DECORS) : 18 par zone pendant la fête. Restent la plage et les fleurs.
+- 20/12 (23 h 10) : **décors de la fête de la plage** (plage-1.jpg, 12 pl_*, PL_DECORS). Reste la fête des fleurs.
