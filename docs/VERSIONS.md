@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.196** — 2026-12-20 14:39 — Costumes de Halloween (3/3)
 - **0.6.195** — 2026-12-20 14:29 — Costumes de Halloween (2/3)
 - **0.6.194** — 2026-12-20 13:37 — Costumes de Halloween (1/3)
 - **0.6.193** — 2026-12-20 12:54 — Décors de Halloween d'après la planche Gemini

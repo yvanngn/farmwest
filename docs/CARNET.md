@@ -607,3 +607,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 20/12 (13 h) : **décors de Halloween** d'après la planche Gemini (halloween-1.jpg, 12 décors hw_*) : 18 décors par zone de la fête (au lieu de 14 émojis), fantômes et chauves-souris qui flottent (HW_DECORS, fetes.js). Reste pour Halloween : les 12 costumes (3 demandes de 4).
 - 20/12 (13 h 40) : **costumes de Halloween 1/3** dessinés (costumes-1.jpg : loup-garou, vampire, momie, méduse → cos_*, COS_W dans renderer.js, même hauteur ≈ 36 px). Les 8 autres restent dessinés par le code en attendant les demandes 2 et 3.
 - 20/12 (14 h 30) : **costumes de Halloween 2/3** (costumes-2.jpg : kraken, zombie, mort-vivant, squelette). Reste la demande 3 (diable, extraterrestre, insecte géant, gorille).
+- 20/12 (14 h 40) : **costumes de Halloween 3/3** (costumes-3.jpg : diable, extraterrestre, insecte géant, gorille). Les 12 costumes et les décors de Halloween sont dessinés.

@@ -32,3 +32,10 @@ test('20/12 : décors de Halloween dessinés (Gemini)', async () => {
   assert.equal(D.length, 18); assert.ok(D.every(d => d.sprite && DECORS.includes(d.sprite) && d.e));
   assert.equal(HW_DECORS.length, 12);
 });
+
+test('20/12 : les 12 costumes de Halloween sont dessinés', async () => {
+  const { MONSTRES } = await import('../src/systems/fetes.js');
+  const { DECORS } = await import('../src/render/decors.js');
+  const { existsSync } = await import('node:fs');
+  for (const k of Object.keys(MONSTRES)) { assert.ok(DECORS.includes('cos_' + k), k); assert.ok(existsSync('assets/decors/cos_' + k + '.webp'), k); }
+});
