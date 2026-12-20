@@ -72,7 +72,7 @@ export function ground(x, y) {
 
 import { stepOpen } from '../systems/stair.js';
 import { tileAt, SOLID_TILES, MONT_ZONES, FOREST_CHEST, syncForest, CACHE_CHEST_AT } from './scenes.js';
-import { abriSolide, mausoleeSolide, tombeSolide } from '../systems/fantome.js';
+import { abriSolide, mausoleeSolide, tombeSolide, caveauSolide } from '../systems/fantome.js';
 import { ecoleSolide } from '../systems/ecole.js';   // 04/12
 import { AXE_GROVE, BIG_TREE } from '../data/repairs.js';
 import { BUSHES } from '../data/recipes.js';
@@ -88,7 +88,7 @@ import { FURN } from '../data/furniture_data.js';
 const cellsOf = p => { const f = FURN[p.id], [w, h] = (p.r || 0) % 2 ? [f.h, f.w] : [f.w, f.h], out = []; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) out.push([p.x + i, p.y + j]); return out; };
 export const VIEW_FURNI = {};   // 27/11 (nuit) : meubles d'un voisin, par scène (« maison@N »…), remplis à la réception de sa ferme
 export function isSolid(S, x, y) {
-  if (abriSolide(S, x, y) || mausoleeSolide(S, x, y) || tombeSolide(S, x, y) || ecoleSolide(S, x, y)) return true;   // 06/12 : buisson de la clairière, maison de Lony   // 04/12 : abri de Rouky (quête du fantôme), mausolée
+  if (abriSolide(S, x, y) || mausoleeSolide(S, x, y) || tombeSolide(S, x, y) || caveauSolide(S, x, y) || ecoleSolide(S, x, y)) return true;   // 06/12 : buisson de la clairière, maison de Lony   // 04/12 : abri de Rouky (quête du fantôme), mausolée
   if (inForestBlock(S, x, y) || inGforetBlock(S, x, y)) return true;
   if (S.scene === 'gforet' && S.gforet && ((S.gforet.trees && S.gforet.trees[x + ',' + y]) || (S.gforet.troll && x === S.gforet.troll.x && y === S.gforet.troll.y))) return true;   // arbres et troll de la grande forêt
   if ((S.scene || 'farm') === 'farm' && (isHedge(x, y) || isFarmFence(x, y) || isCliff(x, y) || (x === MAILBOX_AT.x && y === MAILBOX_AT.y))) return true;   // 03/12 : la boîte aux lettres de la ferme n'est plus traversable

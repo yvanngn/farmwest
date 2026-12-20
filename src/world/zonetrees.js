@@ -2,7 +2,8 @@
 // à la hache et repoussent une fois par saison. (Les masses d'arbres des bords, qui ferment les zones, ne bougent pas.)
 // Ici : seulement OÙ ils sont (d'après le plan). L'état (coupés, coups) est dans src/systems/zonetrees.js.
 import { LAYOUTS } from './scenes.js';
-export const ZT_SCENES = ['town', 'ranch', 'plage'];
+export const ZT_SCENES = ['town', 'ranch', 'plage',
+  'quartier', 'place', 'rondpoint', 'route_est', 'sentier', 'cimetiere', 'montagne', 'mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];   // 20/12 : aussi les chemins, la zone résidentielle, la montagne et le cimetière
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], N8 = [...N4, [2, 0], [-2, 0], [0, 2], [0, -2]];
 const CACHE = {};
 export function zoneTrees(sc) {

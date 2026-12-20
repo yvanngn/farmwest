@@ -681,10 +681,11 @@ LAYOUTS.sentier = [
   'TssssssssTg...gggsssssTT',
   'TTTTTTTTTTT...TTTTTTTTTT',
 ];
-LAYOUTS.cimetiere = (() => {   // 30 × 19 : clôture, allée centrale vers l'ouest, quatre rangées de tombes
-  const W = 30, H = 19, m = Array.from({ length: H }, () => Array(W).fill('g'));
+LAYOUTS.cimetiere = (() => {   // 40 × 25 (20/12 : agrandi vers l'est et le sud, arbres coupables, caveau) ; avant 30 × 19 : clôture, allée centrale vers l'ouest, quatre rangées de tombes
+  const W = 40, H = 25, m = Array.from({ length: H }, () => Array(W).fill('g'));
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (x === 0 || y === 0 || x === W - 1 || y === H - 1) m[y][x] = 'T'; else if (x === 1 || y === 1 || x === W - 2 || y === H - 2) m[y][x] = 'f'; }
   for (let x = 0; x < W - 2; x++) for (const y of [8, 9, 10]) m[y][x] = '.';
+  for (const [x, y] of [[29, 13], [36, 15], [30, 19], [12, 20], [20, 21], [5, 19], [35, 20], [24, 18], [37, 7]].filter(([x, y]) => y < 8 || y > 10)) m[y][x] = 'T';   // 20/12 : quelques arbres isolés (coupables)
   for (const y of [8, 9, 10]) m[y][0] = 'D';
   return m.map(r => r.join(''));
 })();
@@ -700,6 +701,8 @@ LAYOUTS.clairiere = (() => {
 })();
 export const SENTIER_PANNEAU = [{ x: 10, y: 5 }];   // 07/12 (soir, l'utilisateur : caché par l'arbre) : plus haut, au-dessus de l'embranchement   // 05/12 : un seul panneau
 // 07/12 (soir, l'utilisateur) : moins de tombes (20 au lieu de 32), en pierre ou en bois, chacune avec son épitaphe (fantome.js)
+// 20/12 : le caveau du cimetière, fermé pour l'instant (peut-être un donjon plus tard 💡) ; sa porte en bas au milieu
+export const CAVEAU = { x: 30, y: 2, w: 5, h: 4 };
 export const TOMBES = [3, 5, 13, 15].flatMap((y, r) => Array.from({ length: 5 }, (_, i) => ({ x: 4 + i * 5 + (r % 2) * 2, y, k: (i + r) % 3 === 1 ? 'bois' : 'pierre' })));   // 04/12 : tombes (obstacles et dessin : fantome.js)
 export const GHOST_CIM = { x: 20, y: 9 };      // où erre le fantôme, au milieu du cimetière
 // ---------- Farmwest, lot 2 : nouvelles zones (d'après docs/carte-region-farmwest.jpg) ----------
@@ -1013,7 +1016,7 @@ export const SCENES = {
   dedale: { W: DEDALE_W, H: DEDALE_H, underground: true, doors: [{ x: DEDALE_LADDER.x, y: DEDALE_LADDER.y, to: 'carriere', spawn: { x: BIG_ROCK.x + 2, y: BIG_ROCK.y + BIG_ROCK.h + .9 } }] },   // lot 30b : l'échelle remonte près du trou
   clairiere: { W: 30, H: 19, outdoor: true, doors: [{ x: 15, y: 6, to: 'buisson', spawn: { x: 3.5, y: 4.4 } }, ...[8, 9, 10].map(y => ({ x: 0, y, to: 'lot', lot: 0, dir: 'W' })), ...[8, 9, 10].map(y => ({ x: 29, y, to: 'foret', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12 : la grande clairière
   sentier: { W: 24, H: 18, outdoor: true, doors: [...[11, 12, 13].map(x => ({ x, y: 17, to: 'lot', lot: 0, dir: 'S' })), ...[11, 12, 13].map(x => ({ x, y: 0, to: 'carriere_haut', spawn: { x: HAUT_DOOR_X + .5, y: HAUT_H - 2.6 } })), ...[7, 8, 9].map(y => ({ x: 23, y, to: 'cimetiere', spawn: { x: 1.6, y: 9.6 } }))] },   // 04/12
-  cimetiere: { W: 30, H: 19, outdoor: true, doors: [8, 9, 10].map(y => ({ x: 0, y, to: 'sentier', spawn: { x: 22, y: 8.6 } })) },   // 04/12 : le cimetière (quête du fantôme)
+  cimetiere: { W: 40, H: 25, outdoor: true, doors: [8, 9, 10].map(y => ({ x: 0, y, to: 'sentier', spawn: { x: 22, y: 8.6 } })) },   // 04/12 : le cimetière (quête du fantôme)
   carriere_haut: { W: HAUT_W, H: HAUT_H, outdoor: true, doors: [...[-1, 0, 1].map(d => ({ x: HAUT_DOOR_X + d, y: HAUT_H - 1, to: 'sentier', spawn: { x: 12.5, y: 1.8 } })),   // 04/12 : le sentier du nord (carrière ↑, cimetière →) entre la ferme et la carrière
     ...Array.from({ length: HAUT_HOLE.w * HAUT_HOLE.h }, (_, i) => ({ x: HAUT_HOLE.x + i % HAUT_HOLE.w, y: HAUT_HOLE.y + (i / HAUT_HOLE.w | 0), to: 'carriere', spawn: { x: QUARRY_DOOR_S + .5, y: QUARRY_H - 2.6 } }))] },   // 29/11 : la carrière du haut
   carriere: { W: QUARRY_W, H: QUARRY_H, outdoor: true, doors: [-1, 0, 1].map(d => ({ x: QUARRY_DOOR_S + d, y: QUARRY_H - 1, to: 'carriere_haut', spawn: { x: HAUT_SPAWN.x, y: HAUT_SPAWN.y } })) },   // 29/11 : premier sous-sol : l'escalier remonte au fond de la carrière du haut

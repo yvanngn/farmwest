@@ -317,6 +317,7 @@ export const MSG = {
     trouve: 'Tu as trouvé {valeur} ! {valeur2}',
   },
   divers: {   // 05/12 : derniers textes sortis du code
+    caveauFerme: 'Le caveau est fermé. Une grille rouillée, un gros cadenas… et un courant d’air froid qui passe dessous.',   // 20/12
     fermeDe: '🏡 {ferme} — la ferme de {nom}',
     fermeLibre: '🏡 {ferme} — personne n’y habite pour l’instant',
     gain: '+{n} {icone}',

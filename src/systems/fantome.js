@@ -7,7 +7,7 @@ import { levelOf } from './level.js';
 import { ghostQ } from './ghost.js';
 import { filTalk, filAct, trappeIci, ch3Fini, sceneFin } from './fil.js';
 import { CAVE, CAVE_COFFRE, FIL } from '../data/fil.js';
-import { GHOST_CIM, SENTIER_PANNEAU, TOMBES } from '../world/scenes.js';
+import { GHOST_CIM, SENTIER_PANNEAU, TOMBES, CAVEAU } from '../world/scenes.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const GHOSTBUSTER_NIVEAU = 6;
@@ -40,6 +40,7 @@ export function fantomeAct(g, tx, ty, enter) {
   { const f = filAct(g, tx, ty, enter); if (f) return f; }   // 17/12 : la trappe et la cave
   if (S.scene === 'sentier' && SENTIER_PANNEAU.some(p => p.x === tx && p.y === ty)) { g.bus.emit('toast', L.panneau); return 'panneau'; }
   const p = fantomeIci(S); if (p && Math.abs(p.x - tx) <= 1 && Math.abs(p.y - ty) <= 1) return parlerFantome(g);
+  if (caveauSolide(S, tx, ty)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.divers.caveauFerme); return 'locked'; }   // 20/12 : fermé pour l'instant
   { const i = S.scene === 'cimetiere' ? TOMBES.findIndex(t => t.x === tx && t.y === ty) : -1; if (i >= 0) { g.bus.emit('toast', epitaphe(i)); return 'tombe'; } }   // 07/12 (soir, l'utilisateur) : une épitaphe par tombe
   if (S.scene === 'plage' && dansAbri(tx, ty) && !q.abriCasse) return frapperAbri(g);
   if (S.scene === 'quartier' && q.veutRester && !q.mausolee && tx >= MAUSOLEE.x && tx < MAUSOLEE.x + MAUSOLEE.w && ty >= MAUSOLEE.y && ty < MAUSOLEE.y + MAUSOLEE.h) return batirMausolee(g);
@@ -51,6 +52,7 @@ export const dansAbri = (x, y) => x >= ABRI.x && x < ABRI.x + ABRI.w && y >= ABR
 const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 export const abriDebout = S => { const q = fantomeQ(S); return !q.abriCasse || (q.abriJour != null && dayNo(S) >= q.abriJour + 3); };
 export const abriSolide = (S, x, y) => S.scene === 'plage' && abriDebout(S) && dansAbri(x, y);
+export const caveauSolide = (S, x, y) => S.scene === 'cimetiere' && x >= CAVEAU.x && x < CAVEAU.x + CAVEAU.w && y >= CAVEAU.y && y < CAVEAU.y + CAVEAU.h;   // 20/12 : le caveau
 export const tombeSolide = (S, x, y) => S.scene === 'cimetiere' && TOMBES.some(t => t.x === x && t.y === y);
 export const mausoleeSolide = (S, x, y) => S.scene === 'quartier' && !!fantomeQ(S).mausolee && x >= MAUSOLEE.x && x < MAUSOLEE.x + MAUSOLEE.w && y >= MAUSOLEE.y && y < MAUSOLEE.y + MAUSOLEE.h;
 

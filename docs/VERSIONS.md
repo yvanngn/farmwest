@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.191** — 2026-12-20 02:27 — Arbres coupables partout, cimetière agrandi, caveau
 - **0.6.190** — 2026-12-20 02:11 — Buissons de la montagne : airelles, genièvre, églantier, sureau
 - **0.6.189** — 2026-12-20 02:07 — Buissons à fruits le long des chemins
 - **0.6.188** — 2026-12-20 01:56 — Bords du lac gelé et corniches de la montagne
