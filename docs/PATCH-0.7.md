@@ -68,7 +68,7 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
   - Niv. 3 : carotte, courgette, betterave, ail
   - Niv. 4 : laitue, concombre, poireau, navet
   - Niv. 5 : petits pois, épinard, tomate, poivron, citrouille, chou, panais, chou frisé + pommier
-- [ ] ⏳ Dessins des légumes et du pommier (Gemini).
+- [x] Dessins des légumes et du pommier (Gemini, 20/12 : legumes-1 et legumes-2, lg_* ; pomme dans le sac).
 
 ## Carte v4 (04/12)
 - [x] La carte de la région fournie par l'utilisateur (sentier, cimetière, clairière, forêt, mausolée, tente de Red Rhum) remplace la v3 dans le jeu ; repères du joueur replacés.

@@ -662,6 +662,8 @@ export function drawCrop(c, x, y, p, now) {
   const pr = cropProgress(p, now), px = x * T, py = y * T, R = (a, b, w, h, col) => { c.fillStyle = col; c.fillRect(px + a, py + b, w, h); };
   if (p.crop === 'pommier') {   // 04/12 : l'arbre fruitier (agriculture niveau 5) : jeune pousse, puis arbre ; pommes rouges quand c'est mûr (⏳ dessin Gemini)
     const grand = pr >= 1 || p.adulte;
+    { const n = !grand && pr < .5 ? 'lg_pommier_jeune' : pr >= 1 ? 'lg_pommier_fruits' : 'lg_pommier';   // 20/12 : dessins Gemini
+      if (decor(n) && drawDecor(c, n, px + 8, py + 15, n === 'lg_pommier_jeune' ? 12 : 32)) return; }
     if (!grand && pr < .5) { R(7, 4, 2, 9, '#6a4a2a'); R(4, 2, 8, 5, LEAF); R(5, 1, 6, 2, LEAF_L); return; }
     R(6, 4, 4, 10, '#6a4a2a'); R(0, -10, 16, 15, '#3a8a3a'); R(2, -12, 12, 4, '#4aa04a'); R(1, -8, 4, 3, LEAF_L);
     if (pr >= 1) for (const [a2, b2] of [[3, -6], [10, -8], [6, -2], [12, -2], [4, 0]]) { R(a2, b2, 2, 2, '#d8342a'); R(a2, b2, 1, 1, '#f07a6a'); }

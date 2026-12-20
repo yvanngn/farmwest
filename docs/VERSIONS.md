@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.198** — 2026-12-20 15:01 — Légumes du niveau 5 et pommier dessinés
 - **0.6.197** — 2026-12-20 14:54 — Légumes mûrs dessinés (1/2)
 - **0.6.196** — 2026-12-20 14:39 — Costumes de Halloween (3/3)
 - **0.6.195** — 2026-12-20 14:29 — Costumes de Halloween (2/3)

@@ -44,5 +44,6 @@ test('20/12 : légumes mûrs dessinés (1re planche), des légumes qui existent'
   const { VEGGIES } = await import('../src/data/veggies.js');
   const { DECORS } = await import('../src/render/decors.js');
   const ids = new Set(VEGGIES.map(v => v.id));
-  for (const n of DECORS.filter(d => d.startsWith('lg_'))) assert.ok(ids.has(n.slice(3)), n);
+  for (const n of DECORS.filter(d => d.startsWith('lg_') && !d.startsWith('lg_pommier'))) assert.ok(ids.has(n.slice(3)), n);
+  for (const v of VEGGIES) assert.ok(DECORS.includes('lg_' + v.id), 'dessin de ' + v.id);
 });
