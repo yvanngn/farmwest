@@ -236,6 +236,7 @@ import { remyIci } from '../systems/remy.js';
 import { rdvIci, rdvSpot } from '../systems/lunafranck.js';
 import { achilleeIci } from '../systems/hailey.js';
 import { mtImg } from './town.js';
+import { MONSTRES } from '../systems/fetes.js';
 const MONT_TREES = ['montagne', 'mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];
 import { LOTS } from '../data/lunafranck.js';
 import { harnaisIci, chevalEd, aCheval } from '../systems/ed.js';   // 19/12 : histoire d'Ed (harnais, vieux cheval, monture)
@@ -1269,7 +1270,9 @@ export const DESSINS = {
   },
 };
 // Costume d'Halloween : grande cape à capuche, couleur propre au monstre, yeux qui luisent, petit détail du monstre
+const COS_W = { loupgarou: 18, vampire: 22, momie: 18, meduse: 24 };   // 20/12 : costumes dessinés (Gemini), largeur en pixels du monde (≈ 36 de haut)
 export function drawCostume(ctx, x, y, nom, now) {
+  { const k = Object.keys(MONSTRES).find(m => MONSTRES[m] === nom); if (k && COS_W[k] && drawDecor(ctx, 'cos_' + k, x, y + 2, COS_W[k])) return; }
   let h = 0; for (const c of nom) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const COL = ['#3a5a2a', '#5a2a5a', '#2a3a6a', '#6a3a1a', '#4a4a4a', '#2a5a5a', '#6a1a2a', '#5a5a2a'], c = COL[h % COL.length];
   const R = px(ctx, x, y), b = Math.round(Math.sin(now / 300) * 1);
