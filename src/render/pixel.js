@@ -55,12 +55,14 @@ export function makeCache(max = 300) {
 // Ombre ovale au sol.
 // 7g : décalage des ombres selon l'heure (posé par le moteur de rendu à chaque image)
 export const SHADOW = { dx: 0, sx: 1 };
+const OMBRES = new Map();   // 20/12 (perfs) : chaque ovale d'ombre dessiné une fois dans une petite toile, puis recopié
 export function groundShadow(c, cx, cy, rx, ry, a = 0.28) {
-  c.fillStyle = `rgba(20,12,8,${a})`; cx += SHADOW.dx; rx = Math.round(rx * SHADOW.sx);
-  for (let dy = -ry; dy <= ry; dy++) {
-    const w = Math.round(rx * Math.sqrt(1 - (dy * dy) / (ry * ry)));
-    c.fillRect(cx - w, cy + dy, w * 2, 1);
-  }
+  cx += SHADOW.dx; rx = Math.round(rx * SHADOW.sx); ry = Math.round(ry);
+  const k = rx + ',' + ry + ',' + a; let o = OMBRES.get(k);
+  if (!o) { if (typeof document === 'undefined') return; o = document.createElement('canvas'); o.width = Math.max(1, rx * 2); o.height = ry * 2 + 1; const g = o.getContext('2d'); g.fillStyle = `rgba(20,12,8,${a})`;
+    for (let dy = -ry; dy <= ry; dy++) { const w = ry ? Math.round(rx * Math.sqrt(1 - (dy * dy) / (ry * ry))) : rx; g.fillRect(rx - w, dy + ry, w * 2, 1); }
+    if (OMBRES.size > 300) OMBRES.clear(); OMBRES.set(k, o); }
+  c.drawImage(o, Math.round(cx) - rx, Math.round(cy) - ry);
 }
 
 // ---------- Lot 11g : palette unique et contours colorés ----------

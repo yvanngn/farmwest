@@ -236,6 +236,7 @@ import { remyIci } from '../systems/remy.js';
 import { rdvIci, rdvSpot } from '../systems/lunafranck.js';
 import { achilleeIci } from '../systems/hailey.js';
 import { mtImg } from './town.js';
+import { newDecorFrame } from './decors.js';
 import { animauxIci, flashIci, enFlash, mystAnimaux } from '../systems/myst.js';
 import { clientsIci } from '../systems/ed2.js';
 import { familleIci } from '../systems/famille.js';
@@ -485,6 +486,7 @@ let swing = null;
   }
 
   function render(now) {
+    newDecorFrame();
     const S = g.S;
     if (S.scene && !SCENES[S.scene]) { S.scene = 'farm'; S.x = 16.5; S.y = 30; }   // 25/11 : scène inconnue (ancienne sauvegarde, essai) → retour à la ferme au lieu de figer le jeu
     const scene = S.scene || 'farm', outside = scene === 'farm', sky = outside || !!SCENES[scene].outdoor, SC = SCENES[scene];

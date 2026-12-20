@@ -1,10 +1,10 @@
 import { drawCalques, drawCalquesTool } from './calques.js';   // 05/12 : essai calques v3
-import { drawDecor, decor } from './decors.js';
+import { drawDecor, decor, drawDecorOmbre } from './decors.js';
 // Sprites pixel art procéduraux, ombrés et contourés, mis en cache.
 import { CFG } from '../config.js';
 import { CROPS } from '../data/crops.js';
 import { cropProgress } from '../systems/farming.js';
-import { shade, disc, canvas, outline, makeCache, groundShadow, hex6, harmonize } from './pixel.js';
+import { shade, disc, canvas, outline, makeCache, groundShadow, hex6, harmonize, SHADOW } from './pixel.js';
 import { rng } from '../world/map.js';
 import { SHEETS } from './sheets.gen.js';
 import { tenueSheet } from './tenue.js';
@@ -595,6 +595,7 @@ export function drawTree(c, x, y, o, season, t = 0) {
     c.drawImage(saplingSprite(kind, g, season), px - 2 + sh, py - 10);
     return;
   }
+  { const n = TREE_DECOR[kind]; if (n && drawDecorOmbre(c, n, px + 8 + sh, py + 15, TREE_W[n], px + 8 + sh, py + 14, Math.round(9 * SHADOW.sx), 3, .3, SHADOW.dx)) return; }   // 20/12 (perfs) : arbre et ombre en une copie
   groundShadow(c, px + 8, py + 14, 9, 3, .3);
   { const n = TREE_DECOR[kind]; if (n && drawDecor(c, n, px + 8 + sh, py + 15, TREE_W[n])) return; }   // lot 32 : sapin, cyprès, arbre en fleurs (planche fournie)
   c.drawImage((KIND_SPRITE[kind] || KIND_SPRITE.oak)(season, (x * 7 + y * 3) % 4), px - 9 + sh, py - (kind === 'oak' ? 28 : 30));

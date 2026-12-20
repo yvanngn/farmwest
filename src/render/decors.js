@@ -39,14 +39,30 @@ export function retryDecors(base = 'assets/decors/') {
 }
 export const decor = n => { const i = IM[n]; return i && i.complete && i.naturalWidth ? i : null; };
 // Image réduite à w × h pixels d'écran (réduction en plusieurs passes, nette).
+let SCALES = 0; export const newDecorFrame = () => { SCALES = 0; };
 function scaled(n, w, h) {
   const k = n + ':' + w + 'x' + h; let c = CACHE.get(k); if (c) return c;
+  if (++SCALES > 60) return null;   // 20/12 (perfs) : au plus 60 réductions par image ; le reste à l'image suivante
   const src = decor(n); if (!src) return null;
   let cur = src, cw = src.naturalWidth, ch = src.naturalHeight;
   while (cw / 2 > w) { const t = document.createElement('canvas'); t.width = Math.max(w, cw >> 1); t.height = Math.max(h, ch >> 1); const tg = t.getContext('2d'); tg.imageSmoothingEnabled = true; tg.imageSmoothingQuality = 'high'; tg.drawImage(cur, 0, 0, t.width, t.height); cur = t; cw = t.width; ch = t.height; }
   c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, w, h);
-  if (CACHE.size > 400) CACHE.clear();
+  if (CACHE.size > 1500) CACHE.delete(CACHE.keys().next().value);   // 20/12 (perfs) : on oublie le plus ancien, plus de tout vider (sinon tout est réduit de nouveau à chaque image)
   CACHE.set(k, c); return c;
+}
+// 20/12 (perfs) : un arbre et son ombre dans une seule petite toile (une copie par image au lieu de deux), refaite quand l'ombre tourne
+const ARBRES = new Map();
+export function drawDecorOmbre(c, n, cx, by, w, sx, sy, rx, ry, a, dx) {
+  const src = decor(n); if (!src) return false;
+  const s = Math.abs(c.getTransform().a) || 1, h = w * src.naturalHeight / src.naturalWidth, k = n + ':' + s + ':' + w + ':' + rx + ':' + ry + ':' + a + ':' + Math.round(dx);
+  let o = ARBRES.get(k);
+  if (!o) { const im = scaled(n, Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s))); if (!im) return false;
+    const L = Math.min(cx - w / 2, sx + dx - rx) - 1, R = Math.max(cx + w / 2, sx + dx + rx) + 1, Tp = by - h, B = Math.max(by, sy + ry + 1);
+    o = document.createElement('canvas'); o.width = Math.ceil((R - L) * s); o.height = Math.ceil((B - Tp) * s); const g = o.getContext('2d'); g.scale(s, s);
+    g.fillStyle = 'rgba(20,12,8,' + a + ')'; for (let d = -ry; d <= ry; d++) { const ww = Math.round(rx * Math.sqrt(1 - (d * d) / (ry * ry))); g.fillRect(Math.round(sx + dx) - ww - L, sy + d - Tp, ww * 2, 1); }
+    g.drawImage(im, cx - w / 2 - L, 0, w, h); o.L = L - cx; o.T = Tp - by; o.W = R - L; o.H = B - Tp;
+    if (ARBRES.size > 600) ARBRES.delete(ARBRES.keys().next().value); ARBRES.set(k, o); }
+  c.drawImage(o, cx + o.L, by + o.T, o.W, o.H); return true;
 }
 // Dessine le décor n, centré en cx, posé sur by (bas de l'image), large de w pixels du monde. Renvoie false si pas chargé.
 export function drawDecor(c, n, cx, by, w, flip = false) {
