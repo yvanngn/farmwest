@@ -19,7 +19,11 @@ NOMS3 = {(0, 0): ('mt_airelle', 17), (1, 0): ('mt_genevrier', 17), (2, 0): ('mt_
 # 20/12 : planche du cimetière (fond vert), grille 4 × 2
 NOMS4 = {(0, 0): ('cim_caveau', 80), (1, 0): ('cim_caveau_ouvert', 80), (2, 0): ('cim_tombe', 12), (3, 0): ('cim_croix', 10),
          (0, 1): ('cim_butte', 16), (1, 1): ('cim_ange', 16), (2, 1): ('cim_grille', 32), (3, 1): ('cim_arbre_mort', 28)}
-PLANCHES = [('docs/sprites/decors/cimetiere-1.jpg', NOMS4, 2), ('docs/sprites/decors/montagne-3.jpg', NOMS3, 2), ('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
+# 20/12 : planche de Halloween (fond vert), grille 4 × 3
+NOMS5 = {(0, 0): ('hw_citrouille', 14), (1, 0): ('hw_citrouille2', 14), (2, 0): ('hw_citrouilles', 24), (3, 0): ('hw_foin', 20),
+         (0, 1): ('hw_bougies', 14), (1, 1): ('hw_lanterne', 12), (2, 1): ('hw_toile', 16), (3, 1): ('hw_chauve_souris', 14),
+         (0, 2): ('hw_fantome', 14), (1, 2): ('hw_epouvantail', 16), (2, 2): ('hw_fausse_tombe', 12), (3, 2): ('hw_chaudron', 16)}
+PLANCHES = [('docs/sprites/decors/halloween-1.jpg', NOMS5, 3), ('docs/sprites/decors/cimetiere-1.jpg', NOMS4, 2), ('docs/sprites/decors/montagne-3.jpg', NOMS3, 2), ('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
 for src, noms, rangs in PLANCHES:
   im, fg, comps = dp.cut(src)
   W, H = im.size
@@ -31,7 +35,7 @@ for src, noms, rangs in PLANCHES:
     for y in range(a.height):
         for x in range(a.width):
             r, g_, b, al = px[x, y]
-            if n in ('mt_belvedere', 'mt_buisson', 'mt_panneau', 'cim_caveau', 'cim_caveau_ouvert', 'cim_grille', 'cim_arbre_mort', 'cim_croix', 'cim_ange') and al and ((r - 46) ** 2 + (g_ - 139) ** 2 + (b - 46) ** 2) ** .5 < 70: px[x, y] = (r, g_, b, 0)
+            if n in ('mt_belvedere', 'mt_buisson', 'mt_panneau', 'cim_caveau', 'cim_caveau_ouvert', 'cim_grille', 'cim_arbre_mort', 'cim_croix', 'cim_ange', 'hw_toile', 'hw_lanterne', 'hw_epouvantail', 'hw_chauve_souris') and al and ((r - 46) ** 2 + (g_ - 139) ** 2 + (b - 46) ** 2) ** .5 < 70: px[x, y] = (r, g_, b, 0)
             if n.startswith('mt_eglantier') and al and min(r, g_, b) > 244: px[x, y] = (r, g_, b, 0)   # 20/12 : le blanc du fond pris entre les branches
     w0 = w * 4
     if a.width > w0: a = a.resize((w0, max(1, round(a.height * w0 / a.width))), Image.LANCZOS)

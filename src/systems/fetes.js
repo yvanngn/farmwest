@@ -88,8 +88,13 @@ export function plageResultat(g, concours, gagne) {
 export function decors(S, id, cases) {
   const rnd = hasard(graine(anneeDe(S), id + ':decor')), n = id === 'noel' ? 10 : id === 'halloween' ? 14 : 8;
   const motifs = { noel: ['🎁', '🎁', '⛄', '🕯️', '🎀'], halloween: ['🎃', '🎃', '🕸️', '🕯️', '🦇', '👻'], plage: ['🎶', '🏮', '🌴', '🎈'], fleurs: ['🌸', '🌼', '🌷'] }[id] || ['🎉'];
+  if (id.split(':')[0] === 'halloween') return piocher(cases, 18, rnd).map(([x, y], i) => { const [sp, w, e] = HW_DECORS[i % HW_DECORS.length];   // 20/12 : dessins Gemini
+    return { x, y, e, sprite: sp, w: w / 16, sx: .5, flotte: sp === 'hw_fantome' || sp === 'hw_chauve_souris' }; });
   return piocher(cases, n, rnd).map(([x, y], i) => ({ x, y, e: motifs[i % motifs.length] }));
 }
+// 20/12 : décors de Halloween (planche Gemini de l'utilisateur) : [image, largeur en pixels du monde, émoji de secours]
+export const HW_DECORS = [['hw_citrouille', 14, '🎃'], ['hw_citrouilles', 24, '🎃'], ['hw_toile', 16, '🕸️'], ['hw_bougies', 14, '🕯️'], ['hw_chauve_souris', 14, '🦇'], ['hw_fantome', 14, '👻'],
+  ['hw_citrouille2', 14, '🎃'], ['hw_foin', 20, '🌾'], ['hw_lanterne', 12, '🏮'], ['hw_epouvantail', 16, '🧑‍🌾'], ['hw_fausse_tombe', 12, '🪦'], ['hw_chaudron', 16, '🍬']];
 
 // ---------- Branchement au jeu ----------
 import { LAYOUTS, SCENES, SOLID_TILES, tileAt } from '../world/scenes.js';

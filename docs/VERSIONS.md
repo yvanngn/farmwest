@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.193** — 2026-12-20 12:54 — Décors de Halloween d'après la planche Gemini
 - **0.6.192** — 2026-12-20 10:56 — Cimetière d'après la planche Gemini
 - **0.6.191** — 2026-12-20 02:27 — Arbres coupables partout, cimetière agrandi, caveau
 - **0.6.190** — 2026-12-20 02:11 — Buissons de la montagne : airelles, genièvre, églantier, sureau

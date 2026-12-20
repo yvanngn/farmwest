@@ -23,3 +23,12 @@ test('20/12 : décors du cimetière (Gemini) : tombes dessinées, anges solides,
   for (const b of CIM_BUTTES) assert.ok(!isSolid(S, b.x, b.y));
   for (const n of ['cim_caveau', 'cim_tombe', 'cim_croix', 'cim_ange', 'cim_butte', 'cim_arbre_mort']) assert.ok(DECORS.includes(n), n);
 });
+
+test('20/12 : décors de Halloween dessinés (Gemini)', async () => {
+  const { decors, HW_DECORS } = await import('../src/systems/fetes.js');
+  const { DECORS } = await import('../src/render/decors.js');
+  const cases = []; for (let x = 0; x < 30; x++) for (let y = 0; y < 30; y++) cases.push([x, y]);
+  const D = decors({ year: 1, season: 2, day: 30 }, 'halloween', cases);
+  assert.equal(D.length, 18); assert.ok(D.every(d => d.sprite && DECORS.includes(d.sprite) && d.e));
+  assert.equal(HW_DECORS.length, 12);
+});
