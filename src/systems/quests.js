@@ -238,8 +238,8 @@ export const QUESTS = {
   veto: {
     n: 'Le cabinet vétérinaire de Myst', i: '🐾', unlock: S => vetoUnlocked(S),
     steps: [
-      { id: 'coeurs', t: `Devenir ami avec Myst (${VETO_HEARTS} cœurs)`, done: S => vetoUnlocked(S) },
-      { id: 'parler', t: 'Écouter Myst : il rêve de soigner les animaux', done: S => !!S.veto?.asked },
+      { id: 'coeurs', t: `Devenir très ami avec Myst (${VETO_HEARTS} cœurs)`, done: S => vetoUnlocked(S) },
+      { id: 'parler', t: 'Écouter Myst : il veut devenir le vétérinaire de la ville', done: S => !!S.veto?.asked },
       { id: 'batir', t: `Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (${VETO_COST.wood} bois, ${VETO_COST.stone} pierres)`, done: S => !!S.veto?.built },
       { id: 'annoncer', t: 'Annoncer la nouvelle à Myst', done: S => !!S.veto?.told }
     ]

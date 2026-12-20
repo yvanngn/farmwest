@@ -1643,3 +1643,6 @@ SCENES.tour_merlin = { W: 16, H: 11, doors: [7, 8].map(x => ({ x, y: 10, to: 'mo
   SCENES.montagne.doors.push({ x: dx, y: T0.y + T0.h - 1, to: 'tour_merlin', spawn: { x: 7.5, y: 9.2 } }, { x: dx + 1, y: T0.y + T0.h - 1, to: 'tour_merlin', spawn: { x: 8.5, y: 9.2 } });
   for (let k = 0; k < P.w; k++) SCENES.montagne.doors.push({ x: P.x + k, y: P.y, to: 'mines', spawn: { x: 1.8, y: 18.1 } });
 }
+
+// 20/12 : les deux foyers du flash-back de Myst (8 cœurs), copies de l'intérieur de sa maison
+for (const k of ['foyer_a', 'foyer_b']) { SCENES[k] = { ...SCENES.myst, doors: SCENES.myst.doors.map(d => ({ ...d })) }; LAYOUTS[k] = LAYOUTS.myst.slice(); }

@@ -249,6 +249,8 @@ Corrige directement le texte, puis renvoie-le. Le numéro renvoie à docs/DIALOG
 509. *(« La maison qui grandit » : étape)* Continuer jusqu'au niveau 10 : une cave sous la maison
 511. *(« Un vrai lit » : étape)* Recevoir le plan du lit (cadeau du niveau 2)
 515. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3)
+518. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir très ami avec Myst (10 cœurs)
+519. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il veut devenir le vétérinaire de la ville
 522. *(principale « Chapitre 2 — La dame du cimetière » : titre)* Chapitre 2 — La dame du cimetière
 523. *(« Chapitre 2 — La dame du cimetière » : étape)* Suivre les pleurs, la nuit, jusqu’au vieux cimetière (au nord de la ferme, par le sentier)
 524. *(« Chapitre 2 — La dame du cimetière » : étape)* Essayer de parler au fantôme

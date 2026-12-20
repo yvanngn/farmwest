@@ -48,7 +48,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **La maison qui grandit** : Au marteau 🔨 devant la maison, l'agrandir jusqu'au niveau 5 : un étage ! · Continuer jusqu'au niveau 10 : une cave sous la maison
 - [ ] **Un vrai lit** : Recevoir le plan du lit (cadeau du niveau 2) · Fabriquer le lit · L'installer dans la cabane
 - [ ] **Un coffre pour ranger** : Recevoir le plan du coffre (cadeau du niveau 3) · Fabriquer un coffre
-- [ ] **Le cabinet vétérinaire de Myst** : Devenir ami avec Myst (5 cœurs) · Écouter Myst : il rêve de soigner les animaux · Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres) · Annoncer la nouvelle à Myst
+- [ ] **Le cabinet vétérinaire de Myst** : Devenir très ami avec Myst (10 cœurs) · Écouter Myst : il veut devenir le vétérinaire de la ville · Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres) · Annoncer la nouvelle à Myst
 - [ ] **Avis de recherche : Les frères Balton** : Trouver et battre Les frères Balton, presque au bout de la caverne, après le repaire de Jessie · Prévenir Jojo, le shérif : il paie la prime (500 $)
 - [ ] **Avis de recherche : Billy the Kick** : Trouver et battre Billy the Kick, non loin de l’entrée de la caverne sombre · Prévenir Jojo, le shérif : il paie la prime (150 $)
 - [ ] **Avis de recherche : Calamity Jade** : Trouver et battre Calamity Jade, au cœur de la caverne, après l’antre du Roi des slimes · Prévenir Jojo, le shérif : il paie la prime (250 $)

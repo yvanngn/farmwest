@@ -5,7 +5,7 @@ import { has, add } from './inventory.js';
 import { hearts } from './social.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
-export const VETO_HEARTS = 5;
+export const VETO_HEARTS = 10;   // 20/12 (décision de l'utilisateur) : le cabinet arrive en dernier, à 10 cœurs
 export const VETO_COST = { wood: 1200, stone: 600 };   // 25/11 : quantités fixées par l'utilisateur
 export const vetoQ = S => (S.veto ||= { asked: false, built: false, told: false });
 export const vetoUnlocked = S => !!(S.veto && S.veto.asked) || hearts((S.social && S.social.myst) || { points: 0 }) >= VETO_HEARTS;

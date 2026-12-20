@@ -734,8 +734,8 @@
 515. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3) 🆕
 516. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
 517. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
-518. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir ami avec Myst (5 cœurs)
-519. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il rêve de soigner les animaux
+518. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir très ami avec Myst (10 cœurs) 🆕
+519. *(« Le cabinet vétérinaire de Myst » : étape)* Écouter Myst : il veut devenir le vétérinaire de la ville 🆕
 520. *(« Le cabinet vétérinaire de Myst » : étape)* Bâtir le cabinet sur le terrain réservé du centre-ville, au marteau (1200 bois, 600 pierres)
 521. *(« Le cabinet vétérinaire de Myst » : étape)* Annoncer la nouvelle à Myst
 522. *(principale « Chapitre 2 — La dame du cimetière » : titre)* Chapitre 2 — La dame du cimetière 🆕

@@ -39,6 +39,8 @@ import { HOMES, placeF, pickF, furniAt } from './furniture.js';
 import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './cave.js';
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
 import { lunaPorte } from './lunafranck.js';
+import { flashPorte, setEnterScene } from './myst.js';
+import { FLASH_TXT } from '../data/myst.js';
 import { enclosAt, hammerEnclos } from './manu.js';
 import { LF_TXT } from '../data/lunafranck.js';
 import { doorAt, tileAt, UI_TILES, isHome, SHOP_OF, SHOP_SPAWN, SHOP_VENDOR, SCENES, behindCounter, agC } from '../world/scenes.js';
@@ -98,6 +100,7 @@ const TOOL_IDS = ['hand', 'axe', 'pick', 'sickle', 'shovel', 'sword', 'rod', 'ha
 const own = (S, t) => (hasTool(S, t) ? t : 'hand');
 // Choisit l'outil adapté à la cible. Un objet tenu (graine, foin…) est gardé, sauf devant un arbre/rocher/monstre.
 
+setEnterScene(enterScene);   // 20/12 : le souvenir de Myst change de pièce
 export function enterScene(g, to, spawn) {
   const S = g.S, from = S.scene;
   if (S.placingF && !/^maison|^house/.test(to)) S.placingF = null;   // 27/11 (soir) : on sort : plus de meuble en main
@@ -233,6 +236,7 @@ function act0(g, tx, ty) {
   if (sc === 'gforet' && gforetTree(S, tx, ty)) return chopG(g, tx, ty) ? 'hit' : 'none';
   if (sc === 'gforet' && trollAt(S, tx, ty)) return trollTalk(g) ? 'talk' : 'none';
   let d = lunaPorte(S, sc, tx, ty, doorAt(sc, tx, ty));   // 19/12 (soir) : Luna a déménagé
+  d = flashPorte(S, d); if (d === 'bloque') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', FLASH_TXT.porte); return 'locked'; }   // 20/12 : le souvenir de Myst
   if (d === 'vide') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', LF_TXT.vide); return 'locked'; }
   { const fd0 = d && farmDoor(S, d), dest = fd0 ? fd0.to : d && d.to; if (dest && !feteAllows(S, sc, dest)) return feteRefuse(g); }   // 22/11 : invité chez le Maire → seulement vers le ranch
   { const fd = d && farmDoor(S, d); if (fd) { if (!fd.to) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.passageEstFerme); return 'locked'; }   // 20/11 : zone bloquée → un message   // 19/11 : sorties des fermes (FARM_LINKS)

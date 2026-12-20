@@ -56,6 +56,7 @@ import { initFil, journalTick } from './systems/fil.js';
 import { remyTick } from './systems/remy.js';
 import { lunaFranckTick } from './systems/lunafranck.js';
 import { haileyTick } from './systems/hailey.js';
+import { mystTick, flashTick, enFlash } from './systems/myst.js';
 import { edTick } from './systems/ed.js';   // 19/12 : le vieux cheval d'Ed, le harnais, la monture
 import { bateeTick, vireTick } from './systems/riviere.js';
 import { initOffres } from './systems/offres.js';
@@ -234,6 +235,7 @@ let playerMarket = null;
 // Branchements bus → UI
 function wireBus() {
   g.bus.on('toast', t => toast(genre(t, g.S)));
+  g.bus.on('flashback', on => { const c = document.querySelector('canvas'); if (c) c.style.filter = on ? 'sepia(.75) contrast(.92) brightness(1.04)' : ''; });   // 20/12 : le souvenir de Myst, en sépia
 // 04/12 (chantier 4, U4) : vibrations aux moments utiles (activées par défaut, coupables dans ⚙ Paramètres → Confort)
 { g.bus.on('sfx', n => { if (VIB_SONS[n]) vibrer(VIB_SONS[n]); }); g.bus.on('fishEnd', ok => { if (ok) vibrer('poisson'); }); g.bus.on('levelUp', () => vibrer('niveau')); }   // 23/11 : accord au genre du héros
   g.bus.on('pop', p => g.fx.push({ ...p, life: 1 }));
@@ -626,7 +628,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {tirerCoup(g); igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); if (!dialog.isOpen && !g.battle) { journalTick(g); remyTick(g); lunaFranckTick(g); haileyTick(g); edTick(g); bateeTick(g); } ecoleTick(g); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); debutTick(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {tirerCoup(g); igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); mystTick(g); flashTick(g); if (!dialog.isOpen && !g.battle) { journalTick(g); remyTick(g); lunaFranckTick(g); haileyTick(g); edTick(g); bateeTick(g); } ecoleTick(g); axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); debutTick(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

@@ -236,6 +236,7 @@ import { remyIci } from '../systems/remy.js';
 import { rdvIci, rdvSpot } from '../systems/lunafranck.js';
 import { achilleeIci } from '../systems/hailey.js';
 import { mtImg } from './town.js';
+import { animauxIci, flashIci, enFlash, mystAnimaux } from '../systems/myst.js';
 import { MONSTRES } from '../systems/fetes.js';
 const MONT_TREES = ['montagne', 'mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];
 import { LOTS } from '../data/lunafranck.js';
@@ -797,6 +798,11 @@ let swing = null;
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
     if (scene === 'montagne') { const T0 = TOUR_MERLIN, P = PORTE_MINES; list.push({ z: T0.y + T0.h - .1, d: () => drawTourMerlin(ctx, T0.x * T, T0.y * T, now) }); list.push({ z: P.y + .9, d: () => drawPorteMines(ctx, P.x * T, P.y * T, !!(S.magie && S.magie.on), now) }); }   // 14/12
     if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
+    for (const P of flashIci(S)) list.push({ z: P.y + .5, d: () => { ctx.font = '13px serif'; ctx.textAlign = 'center'; ctx.fillText(P.e, P.x * T + 8, P.y * T + 14 - Math.abs(Math.sin(now / 300 + P.x)) * 1.5); } });   // 20/12 : corvées et gens du souvenir de Myst
+    if (mystAnimaux(S) && g.npcs && g.npcs.myst && g.npcs.myst.scene === scene) { const n = g.npcs.myst;   // 20/12 : l'écureuil et le lapin adoptés reviennent souvent auprès de Myst
+      [['🐿️', -1.1], ['🐇', 1.1]].forEach(([e, dx], k) => { if (((now / 60000 | 0) + k) % 3 === 2) return; const hop = Math.abs(Math.sin(now / 300 + k * 2)) * 2;
+        list.push({ z: n.y + .2, d: () => { ctx.font = '11px serif'; ctx.textAlign = 'center'; ctx.fillText(e, (n.x + dx) * T, n.y * T + 2 - hop); } }); }); }
+    for (const A of animauxIci(S)) list.push({ z: A.y + .5, d: () => { const b = Math.abs(Math.sin(now / 250 + A.x)) * 2; ctx.font = '12px serif'; ctx.textAlign = 'center'; ctx.fillText(A.e, A.x * T + 8, A.y * T + 14 - b); } });   // 20/12 : les bêtes perdues de Myst
     if (scene === 'cimetiere') list.push({ z: CAVEAU.y + CAVEAU.h - .1, d: () => {   // 20/12 : le caveau, fermé (grille et cadenas)
       if (drawDecor(ctx, 'cim_caveau', (CAVEAU.x + CAVEAU.w / 2) * T, (CAVEAU.y + CAVEAU.h) * T + 2, 76)) return;   // dessin Gemini
       const x = CAVEAU.x * T, y = CAVEAU.y * T, w = CAVEAU.w * T, h = CAVEAU.h * T, R2 = (a, b, ww, hh, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, ww, hh); };
@@ -1001,6 +1007,7 @@ let swing = null;
         if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(o, 18, 40, S.look, S.dir, 0, now, !!swing);
         ctx.drawImage(RIDE_C, 0, 0, 48, cl, X - 18, hy - 40, 48, cl); if (S.dir === 0) chev();
         ctx.drawImage(RIDE_C, 0, cl - 2, 48, 92 - cl, X - 18, py - 12, 48, Math.round((92 - cl) * .85)); }
+      else if (enFlash(S) && g.npcs && g.npcs.myst) { const MYST_LOOK = g.npcs.myst.look; const fx = Math.round(S.x * T), fy = Math.round(S.y * T); ctx.save(); ctx.translate(fx, fy + 6); ctx.scale(.78, .78); drawChar(ctx, -6, -25, MYST_LOOK, S.dir, g.player.walkFrame, now, false); ctx.restore(); }   // 20/12 : on joue Myst enfant
       else if (!(g.player.iframe > 0 && ((now / 80) | 0) % 2)) drawChar(ctx, Math.round(S.x * T - 6), Math.round(S.y * T - 19) - runBob(g.player.running, g.player.walkFrame), S.look, S.dir, g.player.walkFrame, now, !!swing); }
       { // 20/11 : énergie et vie au-dessus du héros dès qu'elles passent à l'orange (≤ 50 %), à hauteur de la tête (selon la planche)
         const re = Math.max(0, S.energy / S.maxE), rh = Math.max(0, S.hp) / S.maxHp, showE = document.body.dataset.nrj === 'tete' || re <= .5, showH = rh <= .5;

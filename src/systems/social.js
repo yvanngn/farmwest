@@ -31,6 +31,7 @@ import { craftRequest, craftReady, deliverCraft, craftLabel } from './craftquest
 import { CRAFT_LINES, FETE, FRANCK_JEU } from '../data/npcs.js';
 import { franckSaloonTalk } from './saloon.js';
 import { mystVetoTalk } from './veto.js';
+import { mystTalk } from './myst.js';
 import { jojoTalk } from './wild.js';
 import { primeTalk } from './primes.js';
 import { coupTalk } from './coupsdemain.js';   // 17/12
@@ -121,6 +122,7 @@ export function talk(g, id) {
   if (id === 'luna' && lunaTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // niveau 9 : l'alchimie
   if (id === 'jojo' && primeTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 17/12 : la prime
   if (id === 'jojo' && jojoTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : épée et clé de la caverne
+  if (id === 'myst' && mystTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 20/12 : l'histoire de Myst
   if (id === 'myst' && mystVetoTalk(g, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le cabinet vétérinaire
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)
   if (feteOn(g.S) && n.scene === 'ranch' && FETE.lines[id]) return feteTalk(g, id, n, r, say);
