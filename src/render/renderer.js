@@ -237,6 +237,7 @@ import { rdvIci, rdvSpot } from '../systems/lunafranck.js';
 import { achilleeIci } from '../systems/hailey.js';
 import { mtImg } from './town.js';
 import { animauxIci, flashIci, enFlash, mystAnimaux } from '../systems/myst.js';
+import { clientsIci } from '../systems/ed2.js';
 import { MONSTRES } from '../systems/fetes.js';
 const MONT_TREES = ['montagne', 'mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];
 import { LOTS } from '../data/lunafranck.js';
@@ -798,6 +799,7 @@ let swing = null;
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
     if (scene === 'montagne') { const T0 = TOUR_MERLIN, P = PORTE_MINES; list.push({ z: T0.y + T0.h - .1, d: () => drawTourMerlin(ctx, T0.x * T, T0.y * T, now) }); list.push({ z: P.y + .9, d: () => drawPorteMines(ctx, P.x * T, P.y * T, !!(S.magie && S.magie.on), now) }); }   // 14/12
     if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
+    for (const P of clientsIci(S)) list.push({ z: P.y + .5, d: () => { ctx.font = '12px serif'; ctx.textAlign = 'center'; ctx.fillText(P.e, P.x * T + 8, P.y * T + 14); ctx.fillText('🍺', P.x * T + 14, P.y * T + 2 - Math.abs(Math.sin(now / 250 + P.x)) * 2); } });   // 20/12 : clients du rush d'Ed
     for (const P of flashIci(S)) list.push({ z: P.y + .5, d: () => { ctx.font = '13px serif'; ctx.textAlign = 'center'; ctx.fillText(P.e, P.x * T + 8, P.y * T + 14 - Math.abs(Math.sin(now / 300 + P.x)) * 1.5); } });   // 20/12 : corvées et gens du souvenir de Myst
     if (mystAnimaux(S) && g.npcs && g.npcs.myst && g.npcs.myst.scene === scene) { const n = g.npcs.myst;   // 20/12 : l'écureuil et le lapin adoptés reviennent souvent auprès de Myst
       [['🐿️', -1.1], ['🐇', 1.1]].forEach(([e, dx], k) => { if (((now / 60000 | 0) + k) % 3 === 2) return; const hop = Math.abs(Math.sin(now / 300 + k * 2)) * 2;

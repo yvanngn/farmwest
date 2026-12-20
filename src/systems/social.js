@@ -17,7 +17,8 @@ import { haileyTalk } from './hailey.js';
 import { manuTalk, offreTalk } from './manu.js';
 import { lunaTalk as lunaHistoire, franckTalk, telegrapheOk, telegrapheTalk } from './lunafranck.js';
 import { igorTalk } from './igor.js';   // 19/12
-import { edTalk, edSoinTalk } from './ed.js';   // 19/12
+import { edTalk, edSoinTalk } from './ed.js';
+import { edBarTalk } from './ed2.js';   // 20/12 : Ed, ancien chasseur de primes   // 19/12
 import { add as addItem } from './inventory.js';
 import { ITEMS } from '../data/items.js';
 import { BIRTHDAYS } from '../data/birthdays.js';
@@ -101,7 +102,7 @@ export function talk(g, id) {
   if ((id === 'ed' || id === 'michou') && offreTalk(g, say, id)) return true;   // 19/12 : les offres de rachat du Maire
   if (id === 'hailey' && haileyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Hailey
   if (id === 'cuistot' && remyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 18/12 : l'histoire de Remy
-  if ((id === 'igor' && igorTalk(g, say, hearts(r))) || (id === 'ed' && edTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed
+  if ((id === 'igor' && igorTalk(g, say, hearts(r))) || (id === 'cocher' && edTalk(g, say, hearts(r))) || (id === 'ed' && edBarTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed
   if (edSoinTalk(g, id, say)) return true;   // 19/12 : Hailey ou Myst préparent le remède du vieux cheval
   if (perduTalk(g, id, say)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 18/12 : chariot spécial : on rend l'objet perdu
   if (!feteOn(g.S) && coupTalk(g, id, say)) return true;   // 17/12 : un coup de main (jamais avant une quête à proposer ; n'use pas la discussion du jour)

@@ -283,14 +283,14 @@ export const INTRO_LINES = [
   "J'ai toujours rêvé de construire ma propre maison. Alors, quand j'ai vu l'annonce qui disait que cette cabane abandonnée était offerte à la personne qui voulait s'en occuper…",
   "Il paraît que peu de gens sont venus essayer, à cause de la fameuse rumeur comme quoi la ferme serait hantée !",
 ];
-// Ed, le barman (décrit par l'utilisateur le 16/11 ; 19/12 : ancien cocher, plus routier) : ancien cocher, devenu barman parce qu'il aime le contact
+// Ed, le barman (décrit par l'utilisateur le 16/11 ; 19/12 : ancien cocher, plus routier) : 20/12 (l'utilisateur) : ancien cow-boy chasseur de primes, il a raccroché par amour pour Suzie ; devenu barman
 // des gens. Rêve d'ouvrir un jour un magasin en ville (future quête). Marié à Suzie, papa de Jade. Répliques à valider.
 export const ED = {
   id: 'ed', name: 'Ed', de: 'de lui', color: '#e0a84a', voice: 'voiceChef',
   look: { planche: 'ed_v3', folk: 'ed', body: 'h', bottom: 'pant', skin: '#e8b48c', hair: 0, hairC: '#5a3a22', hat: 'cap', beard: '#6a3a1e', shirt: '#9a9aa0', suspenders: '#6a4426', towel: true, pants: '#6a4a2a', shoes: '#5a3a22', stout: true, tall: true },   // 18/11 : poupée dessinée par le code (src/render/paperdoll.js), tenue d'après son sprite
   home: 'ed', inside: { x: 5.5, y: 4.6 },   // 04/12 (I9) : plus debout sur la table (3, 4)
   worker: { scene: 'bar', at: { x: 10.5, y: 4.4 }, from: 660, to: 1410 },   // 💡 au bar de 11 h à 23 h 30
-  traits: ['Barman du saloon', 'Ancien cocher', 'Aime le contact des gens', 'Rêve d’ouvrir un magasin en ville', 'Mari de Suzie, papa de Jade', 'Le chat de la famille s’appelle Bynou'],
+  traits: ['Barman du saloon', 'Ancien chasseur de primes', 'Aime le contact des gens', 'Rêve d’ouvrir un magasin en ville', 'Mari de Suzie, papa de Jade', 'Le chat de la famille s’appelle Bynou'],
   taste: { adore: [], aime: ['berry_cooked', 'confiture_baies'], naime: ['slime'], deteste: [] },   // 💡 en attendant les boissons
   story: [
     { h: 0, t: "Bienvenue au saloon ! Moi c'est Ed.", away: "Salut ! Moi c'est Ed, je tiens le saloon du centre-ville. Passe me voir un de ces soirs !" },   // 19/11 : hors du saloon
@@ -492,6 +492,18 @@ export const ROUKY = {
   chat: ["La mer est calme, aujourd'hui.", "Rox ronfle plus fort que moi. Ne le lui dis pas."],
   questions: []
 };
+// 20/12 (l'utilisateur) : le cocher de la diligence devient un habitant ; il reprend l'histoire du vieux cheval (data/ed.js). Il attend à la gare.
+export const COCHER = {
+  id: 'cocher', name: 'Eastwood', title: 'cocher',   // 20/12 : nommé par l'utilisateur
+  de: 'de lui', color: '#b08a5a', voice: 'voiceChef',
+  look: { planche: 'cocher_v3', folk: 'cocher', body: 'h' }, home: 'gare', stay: true, inside: { x: 15.5, y: 4.6 },
+  traits: ['Conduit la diligence de la gare', 'Ancien cocher des grandes pistes', 'Aime les chevaux'],
+  taste: { adore: [], aime: ['carrot', 'apple'], naime: [], deteste: [] },   // 💡
+  story: [{ h: 0, t: "La diligence part quand les voyageurs arrivent. En attendant, je soigne mes bêtes." }],
+  intro: ["Bonjour ! Tu te souviens de moi ? C'est moi qui t'ai conduit(e) jusqu'à ta ferme.", "Si tu as besoin de parler chevaux, je suis toujours à la gare."],
+  chat: ["Les pistes me manquent, parfois.", "Un bon cheval, ça vaut tous les trésors."],
+  questions: []
+};
 // Lot 13 (décrit par l'utilisateur le 18/11) : Golgolas, vieil elfe ermite, dans son centre caché au sud de la gare, écrasé par une
 // météorite. Il a entendu parler de nos talents de bâtisseur. Répliques (💡 Claude).
 export const GOLGOLAS = {
@@ -558,7 +570,7 @@ export const JOJO = {
   chat: ["La justice, c'est d'abord du bon sens.", "Rien à signaler. C'est comme ça que j'aime mes journées."],
   questions: []
 };
-NPCS.cuistot = CUISTOT; NPCS.harry = HARRY; NPCS.jojo = JOJO; NPCS.rouky = ROUKY; NPCS.golgolas = GOLGOLAS; NPCS.mineur = MINEUR;
+NPCS.cuistot = CUISTOT; NPCS.harry = HARRY; NPCS.jojo = JOJO; NPCS.rouky = ROUKY; NPCS.golgolas = GOLGOLAS; NPCS.cocher = COCHER; NPCS.mineur = MINEUR;
 
 // 22/11 (demande de l'utilisateur) : la fête d'accueil chez le Maire, le premier soir.
 export const FETE = {

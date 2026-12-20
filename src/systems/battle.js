@@ -48,6 +48,7 @@ export function startBattle(g, first, others = []) {
   const list = bande ? (g.enemies || []).filter(e => e.hp > 0 && (MOBS[e.type] || {}).bande === bande) : [first, ...others.filter(e => e !== first)].slice(0, MAX_FOES);
   const foes = list.map(e => { const M = MOBS[e.type] || MOBS.slime_v; return { ref: e, type: e.type || 'slime_v', n: M.n, hp: e.hp ?? M.hp, max: M.hp, atb: g.rnd() * 0.4 }; });
   g.battle = { id: (g.uid || 'moi') + ':' + Math.round(g.now()), foes, hero: { atb: 0.5, defend: false }, turn: false, log: [], over: null, scene: g.S.scene, allies: {} };
+  if (g.S.ed2 && g.S.ed2.combat === 'en cours') g.battle.allies.ed = { name: 'Ed', hp: 160, maxHp: 160, atb: .6, turn: false, defend: false, down: false, ai: true };   // 20/12 : Ed tire au revolver pendant la bagarre du saloon
   if (g.S.franck && g.S.franck.fait && g.S.franck.fait.allie && !g.S.duel) { g.battle.allies.franck = { name: 'Franck', hp: 120, maxHp: 120, atb: .3, turn: false, defend: false, down: false, ai: true }; }   // 19/12 : Franck, allié après son histoire (joué par le jeu)
   say(g.battle, foes.length > 1 ? `${foes.length} ennemis approchent !` : `${foes[0].n} attaque !`);
   g.bus.emit('battle', 'start'); g.bus.emit('sfx', 'hurt');

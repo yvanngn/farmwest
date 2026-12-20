@@ -40,6 +40,7 @@ import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
 import { lunaPorte } from './lunafranck.js';
 import { flashPorte, setEnterScene } from './myst.js';
+import { afficheAnnonce } from './ed2.js';
 import { setEnterSceneSimplet, notePassageDedale } from './simplet.js';
 import { FLASH_TXT } from '../data/myst.js';
 import { enclosAt, hammerEnclos } from './manu.js';
@@ -283,7 +284,8 @@ function act0(g, tx, ty) {
     : { choices: ['🕹️ Jouer (2 $)', 'Non merci.'], onChoose: i => { if (i === 0) g.bus.emit('arcade', 'solo'); } }) }); return 'arcade'; }   // 25/11 : borne d'arcade (26/11 : à deux en multi)
   if (sc === 'bar' && tileAt(sc, tx, ty) === 'Q') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.actions.cuisinePasPour); return 'locked'; }   // 23/11
   if (sc === 'bar' && tileAt(sc, tx, ty) === 'J') { const f = g.npcs.franck; if (f && f.scene === 'bar') { talk(g, 'franck'); return 'talk'; } g.bus.emit('toast', MSG.actions.tableJeuFranck); return 'look'; }   // 23/11
-  if (sc === 'place') { const t = tileAt(sc, tx, ty), ui = t === '$' ? 'stand' : t === '!' ? 'calendar' : t === '%' ? 'board' : null; if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } }   // 19/11 : la place du panneau
+  if (sc === 'place') { const t = tileAt(sc, tx, ty), ui = t === '$' ? 'stand' : t === '!' ? 'calendar' : t === '%' ? 'board' : null; if (ui === 'board' && afficheAnnonce(g)) return 'annonce';   // 20/12 : l'annonce d'Ed
+    if (ui) { g.bus.emit('sfx', 'ui'); g.bus.emit('open', ui); return ui; } }   // 19/11 : la place du panneau
   if (sc === 'gare' && tileAt(sc, tx, ty) === 'G') { enterScene(g, 'shop_gare', SHOP_SPAWN); g.bus.emit('sfx', 'door'); return 'door'; }   // 01/12 : on entre dans la gare
   if (sc === 'shop_gare' && (tileAt(sc, tx, ty) === 'K' || behindCounter(sc, tx, ty))) { g.bus.emit('sfx', 'ui'); return useStop(g, enterScene); }   // 01/12 : le cocher au guichet
   if (sc === 'town') { const t = tileAt(sc, tx, ty), shop = SHOP_OF[t];

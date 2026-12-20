@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.208** — 2026-12-20 23:41 — Ed chasseur de primes ; le cocher Eastwood reprend le vieux cheval
 - **0.6.207** — 2026-12-20 23:30 — Correctif : le jeu ne démarrait plus (import en double) ; arbres de zone hors écran ignorés
 - **0.6.206** — 2026-12-20 23:25 — Histoire de Simplet : rêverie façon Digger, rocher à 8 cœurs
 - **0.6.205** — 2026-12-20 23:20 — Histoire de Myst : animaux blessés, adoption, flash-back

@@ -7,7 +7,7 @@ import { NPCS } from '../src/data/npcs.js';
 import { ITEMS } from '../src/data/items.js';
 import { isSolid } from '../src/world/map.js';
 
-test('19/12 : Ed est un ancien cocher', () => { assert.ok(NPCS.ed.traits.includes('Ancien cocher')); assert.ok(!NPCS.ed.traits.some(t => /routier/.test(t))); });
+test('20/12 : Ed est un ancien chasseur de primes ; le cocher Eastwood reprend le vieux cheval', () => { assert.ok(NPCS.ed.traits.includes('Ancien chasseur de primes')); assert.ok(NPCS.cocher && NPCS.cocher.traits.some(t => /cocher/.test(t))); });
 
 test('19/12 : Ed, le vieux cheval jusqu’à la monture', () => {
   const said = [], ev = [], S = { inv: {}, money: 0, scene: 'ranch', x: 1, y: 1, day: 1, season: 0, year: 1, nature: {} };
