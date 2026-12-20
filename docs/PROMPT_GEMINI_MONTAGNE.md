@@ -22,3 +22,6 @@ R1C1 cave entrance in a grey cliff, blocked by fallen rocks, icicles above (48 �
 R2C1 frozen lake edge, straight top piece (32 × 16 px) · R2C2 frozen lake corner piece (16 × 16 px) · R2C3 snowy cliff ledge piece, straight (32 × 24 px) · R2C4 snowy cliff ledge corner (24 × 24 px)
 [même fin que la demande 1]
 ```
+
+## Demande 3 : buissons de la montagne (8 dessins, 20/12 ; fruits 💡)
+Voir le prompt donné le 20/12 : 4 buissons × (avec fruits / sans fruits) : airelles rouges, genévrier aux baies bleues, églantier aux fruits rouges, sureau aux grappes noires.
