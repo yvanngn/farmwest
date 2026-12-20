@@ -6,6 +6,7 @@ import { add, has, canAdd, scatter } from './inventory.js';
 import { gainJob } from './jobs.js';
 import { gainPxp, XP, recipeOpen } from './level.js';
 import { CFG } from '../config.js';
+import { LAYOUTS, SCENES } from '../world/scenes.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 const dayNo = S => (S.year - 1) * 120 + S.season * 30 + S.day;
@@ -60,16 +61,33 @@ export function cookTick(g) {
 export const cookProgress = g => g.cooking ? Math.min(1, (g.now() - g.cooking.t0) / COOK_MS) : 0;
 
 // Buissons à baies.
-export const bushAt = (S, x, y) => (S.scene || 'farm') === 'farm' && BUSHES.some(([a, b]) => a === x && b === y);
-const bushKind = (x, y) => (BUSHES.find(([a, b]) => a === x && b === y) || [])[2] === 'mure' ? 'mure' : 'berry';
-export const bushRipe = (S, x, y) => { const d = (S.bushes || {})[key(x, y)]; return d == null || dayNo(S) - d >= BERRY_DAYS; };
+// 20/12 : buissons à fruits le long des chemins de la zone résidentielle, du centre-ville, de la place et de la route de l'est
+// (posés d'office, sur l'herbe qui borde un chemin, loin des portes ; on passe à travers 💡)
+export const BUSH_ZONES = { town: ['g', '.'], quartier: ['g', '.'], place: ['g', '.'], route_est: ['.', 's'] };   // [herbe, chemin]
+const ZB = {};
+export function zoneBushes(sc) {
+  if (ZB[sc] || !BUSH_ZONES[sc]) return ZB[sc] || [];
+  const L = LAYOUTS[sc], [herbe, chemin] = BUSH_ZONES[sc], doors = (SCENES[sc].doors || []), out = [];
+  for (let y = 1; y < L.length - 1; y++) for (let x = 1; x < L[0].length - 1; x++) {
+    if (L[y][x] !== herbe || ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => L[y + b][x + a] === chemin)) continue;
+    if (((x * 73856093) ^ (y * 19349663)) >>> 0 & 15) continue;   // un sur seize environ
+    if (doors.some(d => Math.abs(d.x - x) + Math.abs(d.y - y) < 4) || out.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 6)) continue;
+    out.push([x, y, (x + y) % 3 ? 'berry' : 'mure']);
+  }
+  return (ZB[sc] = out);
+}
+const bushList = S => (S.scene || 'farm') === 'farm' ? BUSHES : zoneBushes(S.scene);
+const bkey = (S, x, y) => (S.scene || 'farm') === 'farm' ? key(x, y) : S.scene + ':' + key(x, y);
+export const bushAt = (S, x, y) => bushList(S).some(([a, b]) => a === x && b === y);
+const bushKindS = (S, x, y) => (bushList(S).find(([a, b]) => a === x && b === y) || [])[2] === 'mure' ? 'mure' : 'berry';
+export const bushRipe = (S, x, y) => { const d = (S.bushes || {})[bkey(S, x, y)]; return d == null || dayNo(S) - d >= BERRY_DAYS; };
 export function pickBush(g, x, y) {
   const S = g.S;
   if (!bushAt(S, x, y)) return null;
   if (!bushRipe(S, x, y)) { g.bus.emit('toast', MSG.cooking.plusBaiesElles); return 0; }
   const n = BERRY_PICK[0] + (g.rnd() * (BERRY_PICK[1] - BERRY_PICK[0] + 1) | 0);
-  const kind = bushKind(x, y);
-  scatter(g, kind, n, x, y); (S.bushes ||= {})[key(x, y)] = dayNo(S);
+  const kind = bushKindS(S, x, y);
+  scatter(g, kind, n, x, y); (S.bushes ||= {})[bkey(S, x, y)] = dayNo(S);
   g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: fill(MSG.divers.gain, { n, icone: kind === 'mure' ? '🍇' : '🫐' }), x, y });
 
   // 29/11 : plus de conseil sur les baies : le joueur devine seul

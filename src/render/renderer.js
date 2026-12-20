@@ -43,7 +43,7 @@ import { roxPos } from '../systems/rouky.js';
 import { isRepaired, fieldToolAt } from '../systems/repair.js';
 import { FIELD_TOOLS, BIG_TREE } from '../data/repairs.js';
 import { BUSHES } from '../data/recipes.js';
-import { bushRipe, cookProgress } from '../systems/cooking.js';
+import { bushRipe, cookProgress, zoneBushes, BUSH_ZONES } from '../systems/cooking.js';
 import { ghostVisible } from '../systems/ghost.js';
 import { SCATTER_MS } from '../systems/inventory.js';
 import { isForestTree, forestCut, forestGone, forestChestFull } from '../systems/foret.js';
@@ -684,6 +684,7 @@ let swing = null;
       ctx.fillStyle = 'rgba(255,240,170,' + (.25 + .2 * Math.sin(now / 300)) + ')'; ctx.fillRect(x + 1, y + 1 + b, 14, 12);
       ctx.save(); ctx.translate(x + 8, y + 11 + b); ctx.rotate(-.5); drawToolPix(ctx, t.tool); ctx.restore();
     } });
+    if (BUSH_ZONES[scene]) for (const [x, y, k] of zoneBushes(scene)) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) list.push({ z: y + .8, d: () => drawBush(ctx, x, y, bushRipe(S, x, y), k === 'mure') });   // 20/12 : buissons des chemins
     if (scene === 'farm') {
       for (const [x, y, k] of BUSHES) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) list.push({ z: y + .8, d: () => drawBush(ctx, x, y, bushRipe(S, x, y), k === 'mure') });
       for (const ch of S.chests || []) list.push({ z: ch.y + .8, d: () => { drawChest(ctx, ch.x, ch.y, ch);
