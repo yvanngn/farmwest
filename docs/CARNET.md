@@ -613,3 +613,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 20/12 (17 h) : **12 poissons d'eau douce dessinés** (objets-poissons2.jpg, icônes 64 × 64 par tools/objets-from-planche.py, qui accepte maintenant le nom d'une planche pour ne refaire qu'elle). Restent 8 poissons de mer (bar, sole, hippocampe, merlu, cabillaud, raie, homard, espadon).
 - 20/12 (20 h 30) : **8 poissons de mer dessinés** (objets-poissons3.jpg) : les 32 poissons ont leur icône.
 - 20/12 (22 h 30) : **décors de Noël** (noel-1.jpg, 12 nl_*, NL_DECORS) : 18 par zone pendant la fête. Restent la plage et les fleurs.
+- 20/12 (22 h 30) : **décors de Noël** (noel-1.jpg, 12 nl_*, NL_DECORS) : 18 par zone pendant la fête. Restent la plage et les fleurs.
