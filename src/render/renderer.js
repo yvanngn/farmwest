@@ -1270,7 +1270,7 @@ export const DESSINS = {
   },
 };
 // Costume d'Halloween : grande cape à capuche, couleur propre au monstre, yeux qui luisent, petit détail du monstre
-const COS_W = { loupgarou: 18, vampire: 22, momie: 18, meduse: 24 };   // 20/12 : costumes dessinés (Gemini), largeur en pixels du monde (≈ 36 de haut)
+const COS_W = { loupgarou: 18, vampire: 22, momie: 18, meduse: 24, kraken: 21, zombie: 19, mortvivant: 21, squelette: 18 };   // 20/12 : costumes dessinés (Gemini), largeur en pixels du monde (≈ 36 de haut)
 export function drawCostume(ctx, x, y, nom, now) {
   { const k = Object.keys(MONSTRES).find(m => MONSTRES[m] === nom); if (k && COS_W[k] && drawDecor(ctx, 'cos_' + k, x, y + 2, COS_W[k])) return; }
   let h = 0; for (const c of nom) h = (h * 31 + c.charCodeAt(0)) >>> 0;
