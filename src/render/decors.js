@@ -2,7 +2,7 @@
 // assets/decors/*.webp, outil tools/decors-from-planches.py puis tools/decors-webp.py). Qualité d'origine : l'image est réduite une seule fois à la
 // taille d'affichage réelle (pixels de l'écran), puis gardée en cache. Tant qu'une image n'est pas chargée, l'ancien
 // dessin par code sert de secours.
-export const DECORS = ['mt_sapin', 'mt_sapin2', 'mt_sapin_petit', 'mt_buisson', 'mt_rocher', 'mt_caillou', 'mt_pilier', 'mt_eboulis', 'mt_trou_peche', 'mt_belvedere', 'mt_panneau', 'mt_achillee',   // 19/12 : la montagne (Gemini)
+export const DECORS = ['mt_sapin', 'mt_sapin2', 'mt_sapin_petit', 'mt_buisson', 'mt_rocher', 'mt_caillou', 'mt_pilier', 'mt_eboulis', 'mt_trou_peche', 'mt_belvedere', 'mt_panneau', 'mt_achillee', 'mt_grotte_eboulis', 'mt_grotte_ouverte', 'mt_grotte_planches', 'mt_grotte_petite', 'mt_lac_bord', 'mt_lac_coin', 'mt_corniche', 'mt_corniche_coin',   // 19/12 : la montagne (Gemini)
   'haie_baies', 'haie_mures', 'coffre', 'chaudron', 'feu_camp', 'tente', 'boite_lettres', 'etal_stand', 'calendrier', 'tas_terre', 'trou', 'souche',   // 04/12 : objets de la ferme et de la place (Gemini)
   'cactus_grand', 'cactus_petit', 'broussaille', 'sapin', 'cypres', 'arbre_fleurs', 'rocher_grand', 'rocher_bas', 'cailloux', 'caillou', 'roche_plate', 'roche_pilier',
   'filon_cuivre', 'filon_etain', 'filon_argent', 'filon_fer', 'filon_or', 'filon_or2', 'filon_cobalt', 'filon_zinc', 'filon_nickel', 'saloon', 'fontaine',

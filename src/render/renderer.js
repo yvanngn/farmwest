@@ -859,7 +859,8 @@ let swing = null;
       const x = GROTTE_ROCHER.x * T, y = GROTTE_ROCHER.y * T, w = GROTTE_ROCHER.w * T, R2 = (a, b, ww, hh, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, ww, hh); };
       R2(-4, -14, w + 8, 30, '#3a3440'); R2(-2, -16, w + 4, 28, '#7a7484'); R2(0, -16, w, 6, '#9a94a4'); R2(4, -6, 8, 5, '#5a5464'); R2(w - 10, 2, 7, 5, '#5a5464'); R2(-4, 12, w + 8, 3, 'rgba(20,12,8,.3)');
     } });
-    if (scene === 'grotte_clairiere') list.push({ z: PLACE_GROTTE.y + PLACE_GROTTE.h - .5, d: () => {   // 05/12 : petite grotte fermée sous la montagne (07/12 : dans la clairière)
+    if (scene === 'grotte_clairiere' && decor('mt_grotte_ouverte')) list.push({ z: PLACE_GROTTE.y + PLACE_GROTTE.h - .5, d: () => mtImg(ctx, 'mt_grotte_ouverte', (PLACE_GROTTE.x + PLACE_GROTTE.w / 2) * T - 3, (PLACE_GROTTE.y + PLACE_GROTTE.h) * T) });   // 20/12 : la grotte dessinée (Gemini)
+    else if (scene === 'grotte_clairiere') list.push({ z: PLACE_GROTTE.y + PLACE_GROTTE.h - .5, d: () => {   // 05/12 : petite grotte fermée sous la montagne (07/12 : dans la clairière)
       const x = PLACE_GROTTE.x * T, y = PLACE_GROTTE.y * T, w = PLACE_GROTTE.w * T, h = PLACE_GROTTE.h * T, R2 = (a, b, ww, hh, k) => { ctx.fillStyle = k; ctx.fillRect(x + a, y + b, ww, hh); };
       R2(-6, -10, w + 6, h + 10, '#5a5664'); for (let k = 0; k < 9; k++) R2((k * 13) % (w - 6), (k * 23) % (h - 6), 8, 6, ['#6e6a7a', '#4a4654', '#7e7a8a'][k % 3]);
       R2(-6, -10, w + 6, 6, '#f4f8fc');                                                          // neige sur la roche

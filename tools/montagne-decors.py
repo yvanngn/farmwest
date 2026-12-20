@@ -10,12 +10,17 @@ sys.argv = ['x', '--lib']; spec.loader.exec_module(dp)
 NOMS = {(0, 0): ('mt_sapin', 26), (1, 0): ('mt_sapin_petit', 18), (2, 0): ('mt_sapin2', 26), (3, 0): ('mt_buisson', 14),
         (0, 1): ('mt_rocher', 28), (1, 1): ('mt_caillou', 14), (2, 1): ('mt_pilier', 16), (3, 1): ('mt_eboulis', 32),
         (0, 2): ('mt_achillee', 10), (1, 2): ('mt_trou_peche', 16), (2, 2): ('mt_belvedere', 32), (3, 2): ('mt_panneau', 12)}
-im, fg, comps = dp.cut('docs/sprites/decors/montagne-1.jpg')
-W, H = im.size
-for c in comps:
-    k = (int((c['x0'] + c['x1']) / 2 / (W / 4)), int((c['y0'] + c['y1']) / 2 / (H / 3)))
-    if k not in NOMS: continue
-    n, w = NOMS[k]; out = f'assets/decors/{n}.png'; dp.save(im, fg, c, out)
+# 20/12 : deuxième planche (grottes, bords du lac gelé, corniches), grille 4 × 2
+NOMS2 = {(0, 0): ('mt_grotte_eboulis', 128), (1, 0): ('mt_grotte_ouverte', 128), (2, 0): ('mt_grotte_planches', 64), (3, 0): ('mt_grotte_petite', 64),
+         (0, 1): ('mt_lac_bord', 32), (1, 1): ('mt_lac_coin', 32), (2, 1): ('mt_corniche', 32), (3, 1): ('mt_corniche_coin', 32)}
+PLANCHES = [('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
+for src, noms, rangs in PLANCHES:
+  im, fg, comps = dp.cut(src)
+  W, H = im.size
+  for c in comps:
+    k = (int((c['x0'] + c['x1']) / 2 / (W / 4)), int((c['y0'] + c['y1']) / 2 / (H / rangs)))
+    if k not in noms: continue
+    n, w = noms[k]; out = f'assets/decors/{n}.png'; dp.save(im, fg, c, out)
     a = Image.open(out).convert('RGBA'); px = a.load()   # trous intérieurs : le vert du fond retiré aussi
     for y in range(a.height):
         for x in range(a.width):

@@ -363,7 +363,8 @@ export function buildQuartier(season, lony = false) {   // 06/12 : lony = maison
 
 // Montagne gelée et plage : sol par tuile (neige, sable, mer, lac gelé, sentier), sapins enneigés ou palmiers, grotte.
 // 19/12 : un décor de la montagne, centré en x et posé sur sa base (largeur d'affichage : DISPLAY_W de l'outil)
-const MT_W = { mt_sapin: 26, mt_sapin2: 26, mt_sapin_petit: 18, mt_buisson: 14, mt_rocher: 28, mt_caillou: 14, mt_pilier: 16, mt_eboulis: 32, mt_trou_peche: 16, mt_belvedere: 32, mt_panneau: 12, mt_achillee: 10 };
+const MT_W = { mt_sapin: 26, mt_sapin2: 26, mt_sapin_petit: 18, mt_buisson: 14, mt_rocher: 28, mt_caillou: 14, mt_pilier: 16, mt_eboulis: 32, mt_trou_peche: 16, mt_belvedere: 32, mt_panneau: 12, mt_achillee: 10,
+  mt_grotte_eboulis: 104, mt_grotte_ouverte: 104, mt_grotte_planches: 64, mt_grotte_petite: 64, mt_lac_bord: 32, mt_lac_coin: 32, mt_corniche: 32, mt_corniche_coin: 32 };   // 20/12 : 2e planche
 export function mtImg(g, n, cx, by) { const im = decor(n); if (!im) return false; const w = MT_W[n], h = Math.round(im.naturalHeight * w / im.naturalWidth); g.drawImage(im, Math.round(cx - w / 2), Math.round(by - h), w, h); return true; }
 export function buildBiome(name, season) {
   const L = LAYOUTS[name], H = L.length, W = L[0].length;
@@ -443,6 +444,11 @@ export function buildBiome(name, season) {
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { if (L[y][x] !== 'n') continue; const h = (x * 2654435761 ^ y * 40503) >>> 0;
       if (h % 97 === 0) mtImg(g, 'mt_buisson', x * T + 8, y * T + 14); else if (h % 131 === 1) mtImg(g, 'mt_caillou', x * T + 8, y * T + 14); else if (h % 389 === 2) mtImg(g, 'mt_rocher', x * T + 8, y * T + 15); }
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (L[y][x] === 'b') mtImg(g, 'mt_belvedere', x * T + 8, y * T + 15);   // bancs des belvédères
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // 20/12 : les entrées de grotte (blocs de 'G') dessinées par la planche
+      if (L[y][x] !== 'G' || (x > 0 && L[y][x - 1] === 'G') || (y > 0 && L[y - 1][x] === 'G')) continue;
+      let w = 0, h = 0; while (L[y][x + w] === 'G') w++; while (L[y + h] && L[y + h][x] === 'G') h++;
+      mtImg(g, name === 'montagne' ? 'mt_grotte_eboulis' : 'mt_grotte_planches', (x + w / 2) * T, (y + h) * T + 2);
+    }
     if (name === 'montagne') for (const [x, y] of [[12, 39], [19, 42], [24, 38]]) if (L[y] && L[y][x] === 'w') mtImg(g, 'mt_trou_peche', x * T + 8, y * T + 14);   // trous de pêche sur le lac gelé 💡
   }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (L[y][x] === 'T') {
