@@ -703,6 +703,9 @@ export const SENTIER_PANNEAU = [{ x: 10, y: 5 }];   // 07/12 (soir, l'utilisateu
 // 07/12 (soir, l'utilisateur) : moins de tombes (20 au lieu de 32), en pierre ou en bois, chacune avec son épitaphe (fantome.js)
 // 20/12 : le caveau du cimetière, fermé pour l'instant (peut-être un donjon plus tard 💡) ; sa porte en bas au milieu
 export const CAVEAU = { x: 30, y: 2, w: 5, h: 4 };
+// 20/12 : statues d'ange (obstacles) et buttes de terre fraîche (on marche dessus), d'après la planche du cimetière 💡 places
+export const CIM_ANGES = [{ x: 19, y: 19 }, { x: 33, y: 13 }];
+export const CIM_BUTTES = [{ x: 9, y: 19 }, { x: 27, y: 20 }, { x: 15, y: 21 }];
 export const TOMBES = [3, 5, 13, 15].flatMap((y, r) => Array.from({ length: 5 }, (_, i) => ({ x: 4 + i * 5 + (r % 2) * 2, y, k: (i + r) % 3 === 1 ? 'bois' : 'pierre' })));   // 04/12 : tombes (obstacles et dessin : fantome.js)
 export const GHOST_CIM = { x: 20, y: 9 };      // où erre le fantôme, au milieu du cimetière
 // ---------- Farmwest, lot 2 : nouvelles zones (d'après docs/carte-region-farmwest.jpg) ----------

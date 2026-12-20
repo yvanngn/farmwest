@@ -7,7 +7,7 @@ import { levelOf } from './level.js';
 import { ghostQ } from './ghost.js';
 import { filTalk, filAct, trappeIci, ch3Fini, sceneFin } from './fil.js';
 import { CAVE, CAVE_COFFRE, FIL } from '../data/fil.js';
-import { GHOST_CIM, SENTIER_PANNEAU, TOMBES, CAVEAU } from '../world/scenes.js';
+import { GHOST_CIM, SENTIER_PANNEAU, TOMBES, CAVEAU, CIM_ANGES, CIM_BUTTES } from '../world/scenes.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const GHOSTBUSTER_NIVEAU = 6;
@@ -52,7 +52,7 @@ export const dansAbri = (x, y) => x >= ABRI.x && x < ABRI.x + ABRI.w && y >= ABR
 const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 export const abriDebout = S => { const q = fantomeQ(S); return !q.abriCasse || (q.abriJour != null && dayNo(S) >= q.abriJour + 3); };
 export const abriSolide = (S, x, y) => S.scene === 'plage' && abriDebout(S) && dansAbri(x, y);
-export const caveauSolide = (S, x, y) => S.scene === 'cimetiere' && x >= CAVEAU.x && x < CAVEAU.x + CAVEAU.w && y >= CAVEAU.y && y < CAVEAU.y + CAVEAU.h;   // 20/12 : le caveau
+export const caveauSolide = (S, x, y) => S.scene === 'cimetiere' && (CIM_ANGES.some(a => a.x === x && a.y === y) || x >= CAVEAU.x && x < CAVEAU.x + CAVEAU.w && y >= CAVEAU.y && y < CAVEAU.y + CAVEAU.h);   // 20/12 : le caveau (et les statues d'ange)
 export const tombeSolide = (S, x, y) => S.scene === 'cimetiere' && TOMBES.some(t => t.x === x && t.y === y);
 export const mausoleeSolide = (S, x, y) => S.scene === 'quartier' && !!fantomeQ(S).mausolee && x >= MAUSOLEE.x && x < MAUSOLEE.x + MAUSOLEE.w && y >= MAUSOLEE.y && y < MAUSOLEE.y + MAUSOLEE.h;
 
@@ -100,7 +100,8 @@ function batirMausolee(g) {
 export function decorsFantome(S, LAYOUT) {
   const q = fantomeQ(S), out = [];
   if (S.scene === 'sentier') for (const p of SENTIER_PANNEAU) out.push({ x: p.x, y: p.y, e: '🪧', panneau: true });   // 13/12 : dessiné en pixels (l'émoji clignotait)
-  if (S.scene === 'cimetiere') for (const t of TOMBES) out.push({ x: t.x, y: t.y, e: '🪦', tombe: t.k });   // 07/12 (soir) : dessinées en pixel (l'émoji clignotait)
+  if (S.scene === 'cimetiere') for (const t of TOMBES) out.push({ x: t.x, y: t.y, e: '🪦', tombe: t.k, sprite: t.k === 'bois' ? 'cim_croix' : 'cim_tombe', w: t.k === 'bois' ? .62 : .75, sx: .5 });   // 20/12 : dessins Gemini
+  if (S.scene === 'cimetiere') { for (const a of CIM_ANGES) out.push({ x: a.x, y: a.y, e: '🗿', sprite: 'cim_ange', w: 1, sx: .5 }); for (const b of CIM_BUTTES) out.push({ x: b.x, y: b.y, e: '', sprite: 'cim_butte', w: 1, sx: .5, sol: true }); }   // 07/12 (soir) : dessinées en pixel (l'émoji clignotait)
   const f = fantomeIci(S); if (f) out.push({ x: f.x, y: f.y, e: '👻', dessin: 'esprit' });   // 14/12 : dessins en pixels
   if (S.scene === 'plage' && abriDebout(S)) out.push({ x: ABRI.x + .5, y: ABRI.y + 1, e: '🛖', dessin: 'abri' });
   if (S.scene === 'quartier' && q.veutRester) out.push({ x: MAUSOLEE.x + 1, y: MAUSOLEE.y + 1, e: q.mausolee ? '🏛️' : '🚧', dessin: q.mausolee ? 'mausolee' : 'chantier' });

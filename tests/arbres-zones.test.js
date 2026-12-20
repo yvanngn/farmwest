@@ -14,3 +14,12 @@ test('20/12 : cimetière agrandi (40 × 25), caveau fermé et solide, tombes et 
   for (const t of TOMBES) assert.notEqual(L[t.y][t.x], 'T');
   for (let x = 1; x < 38; x++) assert.ok(!isSolid(S, x, 9), 'allée libre ' + x);
 });
+
+test('20/12 : décors du cimetière (Gemini) : tombes dessinées, anges solides, buttes où l’on passe', async () => {
+  const { CIM_ANGES, CIM_BUTTES } = await import('../src/world/scenes.js');
+  const { DECORS } = await import('../src/render/decors.js');
+  const S = { scene: 'cimetiere', objs: {} };
+  for (const a of CIM_ANGES) assert.ok(isSolid(S, a.x, a.y));
+  for (const b of CIM_BUTTES) assert.ok(!isSolid(S, b.x, b.y));
+  for (const n of ['cim_caveau', 'cim_tombe', 'cim_croix', 'cim_ange', 'cim_butte', 'cim_arbre_mort']) assert.ok(DECORS.includes(n), n);
+});
