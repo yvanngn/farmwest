@@ -45,6 +45,10 @@ export const ITEMS = {
   campfire: { n: 'Feu de camp', p: 0, i: '🔥', keep: true },           // à poser par terre ; on y cuit en tenant l'aliment 5 s
   berry: { n: 'Baies', p: 2, i: '🫐', eat: { e: 1 } },
   berry_cooked: { n: 'Baies grillées', p: 6, i: '🍒', eat: { e: 5 } },
+  airelle: { n: 'Airelles', p: 3, i: '🍒', eat: { e: 1 } },              // 20/12 : buissons de la montagne 💡 (fruits et prix)
+  genievre: { n: 'Baies de genièvre', p: 4, i: '🫐', eat: { e: 1 } },
+  cynorrhodon: { n: 'Cynorrhodons', p: 4, i: '🌹', eat: { e: 1 } },
+  sureau: { n: 'Baies de sureau', p: 3, i: '🍇', eat: { e: 1 } },
   mure: { n: 'Mûres', p: 3, i: '🫐', eat: { e: 2 } },                     // 💡 un peu plus nourrissantes que les baies
   mure_grillee: { n: 'Mûres grillées', p: 8, i: '🍇', eat: { e: 6 } },
   chaudron: { n: 'Chaudron', p: 0, i: '🍲', keep: true },        // à poser ; on y cuisine à la louche

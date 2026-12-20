@@ -13,7 +13,10 @@ NOMS = {(0, 0): ('mt_sapin', 26), (1, 0): ('mt_sapin_petit', 18), (2, 0): ('mt_s
 # 20/12 : deuxième planche (grottes, bords du lac gelé, corniches), grille 4 × 2
 NOMS2 = {(0, 0): ('mt_grotte_eboulis', 128), (1, 0): ('mt_grotte_ouverte', 128), (2, 0): ('mt_grotte_planches', 64), (3, 0): ('mt_grotte_petite', 64),
          (0, 1): ('mt_lac_bord', 32), (1, 1): ('mt_lac_coin', 32), (2, 1): ('mt_corniche', 32), (3, 1): ('mt_corniche_coin', 32)}
-PLANCHES = [('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
+# 20/12 : troisième planche (buissons de la montagne, fond blanc), grille 4 × 2 : avec fruits, puis sans
+NOMS3 = {(0, 0): ('mt_airelle', 17), (1, 0): ('mt_genevrier', 17), (2, 0): ('mt_eglantier', 17), (3, 0): ('mt_sureau', 17),
+         (0, 1): ('mt_airelle_vide', 17), (1, 1): ('mt_genevrier_vide', 17), (2, 1): ('mt_eglantier_vide', 17), (3, 1): ('mt_sureau_vide', 17)}
+PLANCHES = [('docs/sprites/decors/montagne-3.jpg', NOMS3, 2), ('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
 for src, noms, rangs in PLANCHES:
   im, fg, comps = dp.cut(src)
   W, H = im.size
@@ -26,6 +29,7 @@ for src, noms, rangs in PLANCHES:
         for x in range(a.width):
             r, g_, b, al = px[x, y]
             if n in ('mt_belvedere', 'mt_buisson', 'mt_panneau') and al and ((r - 46) ** 2 + (g_ - 139) ** 2 + (b - 46) ** 2) ** .5 < 70: px[x, y] = (r, g_, b, 0)
+            if n.startswith('mt_eglantier') and al and min(r, g_, b) > 244: px[x, y] = (r, g_, b, 0)   # 20/12 : le blanc du fond pris entre les branches
     w0 = w * 4
     if a.width > w0: a = a.resize((w0, max(1, round(a.height * w0 / a.width))), Image.LANCZOS)
     a.save(out); print(n, a.size)
