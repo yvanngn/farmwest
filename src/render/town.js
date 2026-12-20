@@ -440,6 +440,17 @@ export function buildBiome(name, season) {
     for (const [a, b, w] of [[0, 10, 8], [10, 12, 9], [20, 9, 10], [5, 16, 7], [16, 17, 8]]) { R(gx + a - 2, gy + b, w, 6, '#7a7480'); R(gx + a - 2, gy + b, w, 1, '#a8a2ae'); }
     for (let k = 0; k < 8; k++) R(gx - 4 + k * 5, gy - 8, 3, 3 + (k % 3) * 2, '#d8eef8');   // stalactites de glace
   }
+  if ((name === 'montagne' || MONT_Z.includes(name)) && decor('mt_lac_bord') && decor('mt_corniche')) {   // 20/12 : bords du lac gelé et corniches, d'après la 2e planche
+    const lb = decor('mt_lac_bord'), co = decor('mt_corniche'), at = (x, y) => (L[y] && L[y][x]) || '';
+    const glace = (x, y) => at(x, y) === 'w' && (name !== 'montagne' || x < 56);
+    const bande = (im, sy, sh, x, y, rot, dh) => { const k = im.naturalWidth / 128, sx = (8 + (x % 2) * 56) * k;
+      g.save(); g.translate(x * T + 8, y * T + 8); g.rotate(rot * Math.PI / 2); g.drawImage(im, sx, sy * k, 64 * k, sh * k, -8, -8, T, dh); g.restore(); };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (glace(x, y)) [[0, -1, 0], [1, 0, 1], [0, 1, 2], [-1, 0, 3]].forEach(([dx, dy, rot]) => { const v = at(x + dx, y + dy); if (v && !glace(x + dx, y + dy) && v !== 'D') bande(lb, 30, 32, x, y, rot, 8); });
+      if (at(x, y) === '^') { if (at(x, y + 1) && at(x, y + 1) !== '^') { const k = co.naturalWidth / 128; g.drawImage(co, (8 + (x % 2) * 56) * k, 40 * k, 64 * k, 60 * k, x * T, y * T + 4, T, 15); }   // paroi de roche au sud
+        if (at(x, y - 1) && at(x, y - 1) !== '^') bande(co, 6, 34, x, y, 0, 8); }   // neige sur le rebord du haut
+    }
+  }
   if ((name === 'montagne' || MONT_Z.includes(name)) && decor('mt_caillou')) {   // 19/12 : petits détails sur la neige (sans gêner la marche)
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { if (L[y][x] !== 'n') continue; const h = (x * 2654435761 ^ y * 40503) >>> 0;
       if (h % 97 === 0) mtImg(g, 'mt_buisson', x * T + 8, y * T + 14); else if (h % 131 === 1) mtImg(g, 'mt_caillou', x * T + 8, y * T + 14); else if (h % 389 === 2) mtImg(g, 'mt_rocher', x * T + 8, y * T + 15); }

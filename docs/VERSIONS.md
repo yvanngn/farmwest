@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.188** — 2026-12-20 01:56 — Bords du lac gelé et corniches de la montagne
 - **0.6.187** — 2026-12-20 01:42 — Grottes de la montagne d'après la 2e planche Gemini
 - **0.6.186** — 2026-12-19 22:57 — Décors de la montagne d'après la planche Gemini
 - **0.6.185** — 2026-12-19 20:20 — Enclos du Maire au marteau, lettres de rachat
