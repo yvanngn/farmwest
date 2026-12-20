@@ -47,3 +47,11 @@ test('20/12 : légumes mûrs dessinés (1re planche), des légumes qui existent'
   for (const n of DECORS.filter(d => d.startsWith('lg_') && !d.startsWith('lg_pommier'))) assert.ok(ids.has(n.slice(3)), n);
   for (const v of VEGGIES) assert.ok(DECORS.includes('lg_' + v.id), 'dessin de ' + v.id);
 });
+
+test('20/12 : décors de Noël dessinés (Gemini)', async () => {
+  const { decors } = await import('../src/systems/fetes.js');
+  const { DECORS } = await import('../src/render/decors.js');
+  const cases = []; for (let x = 0; x < 30; x++) for (let y = 0; y < 30; y++) cases.push([x, y]);
+  const D = decors({ year: 1, season: 3, day: 25 }, 'noel', cases);
+  assert.equal(D.length, 18); assert.ok(D.every(d => DECORS.includes(d.sprite)));
+});

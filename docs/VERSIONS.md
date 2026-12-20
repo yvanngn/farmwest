@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.201** — 2026-12-20 22:26 — Décors de Noël dessinés
 - **0.6.200** — 2026-12-20 20:29 — Poissons de mer dessinés
 - **0.6.199** — 2026-12-20 16:49 — Poissons d'eau douce dessinés
 - **0.6.198** — 2026-12-20 15:01 — Légumes du niveau 5 et pommier dessinés

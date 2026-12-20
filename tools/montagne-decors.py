@@ -30,7 +30,8 @@ NOMS8 = {(0, 0): ('cos_diable', 21), (1, 0): ('cos_extraterrestre', 17), (2, 0):
 # 20/12 : légumes mûrs dans le champ (fond blanc), grille 4 × 3
 NOMS9 = {(i % 4, i // 4): ('lg_' + n, 16) for i, n in enumerate(['radis', 'haricot', 'pomme_de_terre', 'oignon', 'carrot', 'courgette', 'betterave', 'ail', 'laitue', 'concombre', 'poireau', 'navet'])}
 NOMS10 = {(i % 4, i // 4): ('lg_' + n, w) for i, (n, w) in enumerate([('petits_pois', 16), ('epinard', 16), ('tomate', 16), ('poivron', 16), ('citrouille', 20), ('chou', 16), ('panais', 16), ('chou_frise', 16), ('pommier_jeune', 14), ('pommier', 34), ('pommier_fruits', 34)])}   # la 12e case (la pomme) → assets/items/pomme.png, faite une fois à la main
-PLANCHES = [('docs/sprites/decors/legumes-2.jpg', NOMS10, 3), ('docs/sprites/decors/legumes-1.jpg', NOMS9, 3), ('docs/sprites/decors/costumes-3.jpg', NOMS8, 1), ('docs/sprites/decors/costumes-2.jpg', NOMS7, 1), ('docs/sprites/decors/costumes-1.jpg', NOMS6, 1), ('docs/sprites/decors/halloween-1.jpg', NOMS5, 3), ('docs/sprites/decors/cimetiere-1.jpg', NOMS4, 2), ('docs/sprites/decors/montagne-3.jpg', NOMS3, 2), ('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
+NOMS11 = {(i % 4, i // 4): ('nl_' + n, w) for i, (n, w) in enumerate([('sapin', 32), ('sapin_petit', 16), ('cadeau', 12), ('cadeaux', 20), ('bonhomme', 16), ('bougies', 14), ('ruban', 12), ('luge', 24), ('couronne', 14), ('lanterne', 12), ('sucre_orge', 8), ('chocolat', 20)])}
+PLANCHES = [('docs/sprites/decors/noel-1.jpg', NOMS11, 3), ('docs/sprites/decors/legumes-2.jpg', NOMS10, 3), ('docs/sprites/decors/legumes-1.jpg', NOMS9, 3), ('docs/sprites/decors/costumes-3.jpg', NOMS8, 1), ('docs/sprites/decors/costumes-2.jpg', NOMS7, 1), ('docs/sprites/decors/costumes-1.jpg', NOMS6, 1), ('docs/sprites/decors/halloween-1.jpg', NOMS5, 3), ('docs/sprites/decors/cimetiere-1.jpg', NOMS4, 2), ('docs/sprites/decors/montagne-3.jpg', NOMS3, 2), ('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
 for src, noms, rangs in PLANCHES:
   im, fg, comps = dp.cut(src)
   W, H = im.size
@@ -44,7 +45,7 @@ for src, noms, rangs in PLANCHES:
     for y in range(a.height):
         for x in range(a.width):
             r, g_, b, al = px[x, y]
-            if n in ('mt_belvedere', 'mt_buisson', 'mt_panneau', 'cim_caveau', 'cim_caveau_ouvert', 'cim_grille', 'cim_arbre_mort', 'cim_croix', 'cim_ange', 'hw_toile', 'hw_lanterne', 'hw_epouvantail', 'hw_chauve_souris') and al and ((r - 46) ** 2 + (g_ - 139) ** 2 + (b - 46) ** 2) ** .5 < 70: px[x, y] = (r, g_, b, 0)
+            if n in ('mt_belvedere', 'mt_buisson', 'mt_panneau', 'cim_caveau', 'cim_caveau_ouvert', 'cim_grille', 'cim_arbre_mort', 'cim_croix', 'cim_ange', 'hw_toile', 'hw_lanterne', 'hw_epouvantail', 'hw_chauve_souris', 'nl_luge') and al and ((r - 46) ** 2 + (g_ - 139) ** 2 + (b - 46) ** 2) ** .5 < 70: px[x, y] = (r, g_, b, 0)
             if n.startswith('mt_eglantier') and al and min(r, g_, b) > 244: px[x, y] = (r, g_, b, 0)   # 20/12 : le blanc du fond pris entre les branches
     w0 = w * 4
     if a.width > w0: a = a.resize((w0, max(1, round(a.height * w0 / a.width))), Image.LANCZOS)
