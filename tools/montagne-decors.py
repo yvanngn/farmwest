@@ -27,7 +27,9 @@ NOMS5 = {(0, 0): ('hw_citrouille', 14), (1, 0): ('hw_citrouille2', 14), (2, 0): 
 NOMS6 = {(0, 0): ('cos_loupgarou', 18), (1, 0): ('cos_vampire', 22), (2, 0): ('cos_momie', 18), (3, 0): ('cos_meduse', 24)}
 NOMS7 = {(0, 0): ('cos_kraken', 21), (1, 0): ('cos_zombie', 19), (2, 0): ('cos_mortvivant', 21), (3, 0): ('cos_squelette', 18)}
 NOMS8 = {(0, 0): ('cos_diable', 21), (1, 0): ('cos_extraterrestre', 17), (2, 0): ('cos_insecte', 21), (3, 0): ('cos_gorille', 18)}
-PLANCHES = [('docs/sprites/decors/costumes-3.jpg', NOMS8, 1), ('docs/sprites/decors/costumes-2.jpg', NOMS7, 1), ('docs/sprites/decors/costumes-1.jpg', NOMS6, 1), ('docs/sprites/decors/halloween-1.jpg', NOMS5, 3), ('docs/sprites/decors/cimetiere-1.jpg', NOMS4, 2), ('docs/sprites/decors/montagne-3.jpg', NOMS3, 2), ('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
+# 20/12 : légumes mûrs dans le champ (fond blanc), grille 4 × 3
+NOMS9 = {(i % 4, i // 4): ('lg_' + n, 16) for i, n in enumerate(['radis', 'haricot', 'pomme_de_terre', 'oignon', 'carrot', 'courgette', 'betterave', 'ail', 'laitue', 'concombre', 'poireau', 'navet'])}
+PLANCHES = [('docs/sprites/decors/legumes-1.jpg', NOMS9, 3), ('docs/sprites/decors/costumes-3.jpg', NOMS8, 1), ('docs/sprites/decors/costumes-2.jpg', NOMS7, 1), ('docs/sprites/decors/costumes-1.jpg', NOMS6, 1), ('docs/sprites/decors/halloween-1.jpg', NOMS5, 3), ('docs/sprites/decors/cimetiere-1.jpg', NOMS4, 2), ('docs/sprites/decors/montagne-3.jpg', NOMS3, 2), ('docs/sprites/decors/montagne-1.jpg', NOMS, 3), ('docs/sprites/decors/montagne-2.jpg', NOMS2, 2)]
 for src, noms, rangs in PLANCHES:
   im, fg, comps = dp.cut(src)
   W, H = im.size

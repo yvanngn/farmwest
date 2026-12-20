@@ -670,6 +670,9 @@ export function drawCrop(c, x, y, p, now) {
   if (pr < .25) { R(5, 10, 6, 2, '#5e391e'); R(7, 9, 2, 1, '#94643a'); return; }
   if (pr < .6) { R(7, 7, 2, 5, STEM); R(4, 6, 3, 2, LEAF); R(9, 5, 3, 2, LEAF); R(4, 6, 1, 1, LEAF_L); return; }
   const ripe = pr >= 1, b = ripe && Math.sin(now / 220 + x * 1.7) > .8 ? -1 : 0;
+  if (ripe) { const im = decor('lg_' + p.crop); if (im) {   // 20/12 : légumes mûrs dessinés (Gemini), au plus 22 pixels de haut
+    const w = Math.min(16, 22 * im.naturalWidth / im.naturalHeight); drawDecor(c, 'lg_' + p.crop, px + 8, py + 15 + b, w);
+    if (((now / 260 | 0) + x) % 6 === 0) { R(12, 0, 1, 1, '#fff'); R(11, 1, 3, 1, '#fff9'); } return; } }
   if (p.crop === 'wheat') {
     const col = ripe ? '#d9a93a' : '#8fb84a', head = ripe ? '#f2d16b' : '#a9cc5c';
     for (const sx of [3, 6, 9, 12]) { R(sx, 3 + b, 1, 10, col); R(sx - 1, 1 + b, 2, 4, head); if (ripe) R(sx, 2 + b, 1, 1, '#a8781e'); }
