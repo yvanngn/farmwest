@@ -943,6 +943,7 @@ let swing = null;
     // 25/11 (demande de l'utilisateur) : plus de décharge (tout se vend à l'étal)
     // 25/11 : arbres coupables du centre-ville et du ranch, palmiers de la plage (souche quand ils sont coupés)
     for (const k of zoneTrees(scene)) { const [tx, ty] = k.split(',').map(Number), px = tx * T, py = ty * T;
+      if (tx < x0 - 2 || tx > x1 + 2 || ty < y0 - 1 || ty > y1 + 3) continue;   // 20/12 (perfs) : seulement les arbres à l'écran
       if (zoneTreeCut(S, scene, tx, ty)) { list.push({ z: ty + .5, d: () => { ctx.fillStyle = '#5a3a22'; ctx.fillRect(px + 4, py + 9, 8, 6); ctx.fillStyle = '#c99560'; ctx.fillRect(px + 5, py + 9, 6, 2); } }); continue; }
       list.push({ z: ty + .9, d: () => {
         if (scene === 'plage') { const R3 = (a, b, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(px + a, py + b, w, h); };
@@ -950,7 +951,7 @@ let swing = null;
           for (const [dx, dy, w] of [[-8, -18, 10], [7, -18, 10], [-6, -22, 9], [5, -22, 9], [0, -24, 4]]) R3(5 + dx, dy, w, 3, '#3f8a34');
           R3(6, -16, 2, 2, '#6a4426'); R3(9, -15, 2, 2, '#6a4426'); return; }
         if (scene === 'cimetiere' && drawDecor(ctx, 'cim_arbre_mort', px + 8, py + 15, 28)) return;   // 20/12 : arbres morts du cimetière
-        if (MONT_TREES.includes(scene) && mtImg(ctx, ['mt_sapin', 'mt_sapin2', 'mt_sapin_petit'][((tx * 73856093 ^ ty * 19349663) >>> 0) % 3], px + 8, py + 15)) return;   // 20/12 : sapins de la montagne
+        { const n = ['mt_sapin', 'mt_sapin2', 'mt_sapin_petit'][((tx * 73856093 ^ ty * 19349663) >>> 0) % 3]; if (MONT_TREES.includes(scene) && drawDecor(ctx, n, px + 8, py + 15, n === 'mt_sapin_petit' ? 18 : 26)) return; }   // 20/12 : sapins de la montagne
         const im = treeSprite(S.season, (tx + ty) % 4); blitTree(ctx, im, px - 9, py - 28); } }); }
     { const p = roxPos(g.npcs.rouky); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'dog', x: p.x, y: p.y, moving: false }, now, null) }); }   // lot 12 : Rox, le chien de Rouky
     { const p = bynouPos(S, g.now()); if (p && p.scene === scene) list.push({ z: p.y, d: () => drawAnimal(ctx, { type: 'cat', x: p.x, y: p.y, moving: p.moving, f: p.f }, now, null) }); if (p && p.scene === scene && bynouCoup(S) && g.coupAvec !== 'bynou') list.push({ z: 1e5, d: () => drawHandIcon(ctx, Math.round(p.x * T), Math.round(p.y * T - 26), now) }); }   // 23/11 : Bynou, le chat de la famille d'Ed
