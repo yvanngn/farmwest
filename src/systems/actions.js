@@ -40,6 +40,7 @@ import { newRoom, TYPE_NAMES, chestAt as caveChestAt, bigAt, caveTree } from './
 import { caveDoor, chopCave, hitBig, openCaveChest } from './wild.js';
 import { lunaPorte } from './lunafranck.js';
 import { flashPorte, setEnterScene } from './myst.js';
+import { setEnterSceneSimplet, notePassageDedale } from './simplet.js';
 import { FLASH_TXT } from '../data/myst.js';
 import { enclosAt, hammerEnclos } from './manu.js';
 import { LF_TXT } from '../data/lunafranck.js';
@@ -100,12 +101,12 @@ const TOOL_IDS = ['hand', 'axe', 'pick', 'sickle', 'shovel', 'sword', 'rod', 'ha
 const own = (S, t) => (hasTool(S, t) ? t : 'hand');
 // Choisit l'outil adapté à la cible. Un objet tenu (graine, foin…) est gardé, sauf devant un arbre/rocher/monstre.
 
-setEnterScene(enterScene);   // 20/12 : le souvenir de Myst change de pièce
+setEnterScene(enterScene); setEnterSceneSimplet(enterScene);   // 20/12 : les souvenirs de Myst et de Simplet changent de pièce
 export function enterScene(g, to, spawn) {
   const S = g.S, from = S.scene;
   if (S.placingF && !/^maison|^house/.test(to)) S.placingF = null;   // 27/11 (soir) : on sort : plus de meuble en main
   if (/^maison/.test(to)) applyHome(S);   // 27/11 (lot 8) : le plan de la maison suit ses niveaux
-  S.scene = to; S.x = spawn.x; S.y = spawn.y;
+  S.scene = to; notePassageDedale(S); S.x = spawn.x; S.y = spawn.y;
   if (S.vus) S.vus[String(to).split(/[:@]/)[0]] = 1;   // 04/12 : lieux découverts (l'onglet ❓ Aide s'ouvre au fur et à mesure)
   g.player.target = null;
   g.bus.emit('sfx', to === 'bar' || from === 'bar' ? 'saloon' : 'door');   // Farmwest : portes battantes du saloon

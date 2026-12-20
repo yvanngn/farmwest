@@ -13,6 +13,9 @@ import { VEINS } from '../data/nature.js';
 import { pickVein } from './nature.js';
 import { BIG_ROCK, DEDALE_LADDER } from '../world/scenes.js';
 import { stairTalk } from './stair.js';
+import { hearts } from './social.js';
+import { SIMPLET_TXT } from '../data/simplet.js';
+const rocherPermis = (S, c) => c >= 8 || rockDone(S);
 import { MSG } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export const ROCK_HITS = 10000, ROCK_EVERY = 10, ROCK_STONES = 2;
@@ -30,6 +33,7 @@ export function hitBigRock(g, enter) {
   const S = g.S, st = R(S);
   if (rockDone(S)) { if (ROCK_HOLE && enter) enter(ROCK_HOLE.scene, ROCK_HOLE.spawn); else g.bus.emit('toast', MSG.bigrock.trouNoirProfond); return 'hole'; }
   if (!hasTool(S, 'pick') || S.sel !== 'pick') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MSG.bigrock.rocherImmenseFaudrait); return 'nopick'; }
+  if (!rocherPermis(S, hearts((S.social && S.social.mineur) || { points: 0 }))) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', SIMPLET_TXT.rocherTot); return 'tot'; }   // 20/12 : pas avant les 8 cœurs de Simplet (l'histoire)
   if (!hitReady(g)) return 'wait';
   const tier = toolTier(S, 'pick');
   if (!useEnergy(g, energyCost(tier))) return 'tired';

@@ -19,11 +19,46 @@ export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = (
   const fin = gagne => { if (fini) return; fini = true; timers.forEach(clearInterval); timers = [];
     if (jeu !== 'grattage' && jeu !== 'batee' && jeu !== 'coup') info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, jeu === 'coup' ? 900 : 1300); };
   o.querySelector('#mjFermer').onclick = () => { if (!fini) { fini = true; timers.forEach(clearInterval); o.classList.remove('on'); onFin(false); } };
-  const J = { chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage, batee, coup }[jeu];
+  const J = { digger, chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage, batee, coup }[jeu];
   if (!J) { info.textContent = 'Ce jeu arrive bientôt.'; setTimeout(() => fin(false), 900); return; }
   J({ ...plus, ov: o, abandon: () => o.querySelector('#mjFermer').onclick(), Z, info, fin, rnd, contre, gain, t: f => timers.push(f) });
 }
 
+// 20/12 (histoire de Simplet, idée de l'utilisateur : « façon Digger ») : la rêverie en classe. On creuse la terre, on ramasse
+// les émeraudes, les monstres suivent les tunnels ; Espace / ● lance une boule de feu. Niveau 2 : un gros monstre (le boss, 5 coups).
+// Touché : on recommence le niveau. Les deux niveaux finis : fin(true).
+function digger({ Z, info, fin, t, txt = {} }) {
+  const W = 15, H = 10, C = 20, c = H2('canvas', { width: W * C, height: H * C, style: 'width:min(360px,92vw);image-rendering:pixelated;display:block;margin:0 auto;background:#3a2414;touch-action:none' }), x = c.getContext('2d');
+  let niv = 1, G, P, mons, gems, tir, fini = false, k = 0;
+  const lance = () => { G = Array.from({ length: H }, () => Array(W).fill(1)); for (let i = 0; i < W; i++) G[0][i] = 0; P = { x: 7, y: 0, d: [0, 1] }; G[0][7] = 0; tir = null;
+    gems = []; const r = (a, b) => a + ((k = (k * 9301 + 49297) % 233280) / 233280) * (b - a) | 0;
+    while (gems.length < 7 + niv * 3) { const g = [r(0, W), r(2, H)]; if (!gems.some(h => h[0] === g[0] && h[1] === g[1])) gems.push(g); }
+    mons = niv === 1 ? [{ x: 0, y: 0, v: 0, pv: 1 }, { x: 14, y: 0, v: 0, pv: 1 }] : [{ x: 0, y: 0, v: 0, pv: 1 }, { x: 14, y: 0, v: 0, pv: 1 }, { x: 7, y: 9, v: 0, pv: 5, boss: 1 }];
+    for (const m of mons) G[m.y][m.x] = 0; info.textContent = niv === 1 ? (txt.n1 || '') : (txt.n2 || ''); };
+  const bouge = (dx, dy) => { if (fini) return; P.d = [dx, dy]; const nx = P.x + dx, ny = P.y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) return; P.x = nx; P.y = ny; G[ny][nx] = 0;
+    const i = gems.findIndex(g => g[0] === nx && g[1] === ny); if (i >= 0) gems.splice(i, 1); verifie(); dessine(); };
+  const feu = () => { if (!tir && !fini) tir = { x: P.x, y: P.y, d: P.d.slice() }; };
+  const verifie = () => { if (mons.some(m => m.x === P.x && m.y === P.y)) { info.textContent = txt.touche || '…'; lance(); return; }
+    if (!gems.length && !mons.some(m => m.boss)) { if (niv === 1) { niv = 2; lance(); } else { fini = true; info.textContent = txt.gagne || ''; setTimeout(() => fin(true), 900); } } };
+  const pas = () => { if (fini) return;
+    if (tir) { tir.x += tir.d[0]; tir.y += tir.d[1]; if (tir.x < 0 || tir.y < 0 || tir.x >= W || tir.y >= H || G[tir.y][tir.x]) tir = null;
+      else { const m = mons.find(m => m.x === tir.x && m.y === tir.y); if (m) { m.pv--; tir = null; if (m.pv <= 0) mons.splice(mons.indexOf(m), 1); } } }
+    for (const m of mons) { if (++m.v % (m.boss ? 3 : 2)) continue;   // les monstres suivent les tunnels vers le héros (le boss creuse)
+      const opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [m.x + a, m.y + b]).filter(([a, b]) => a >= 0 && b >= 0 && a < W && b < H && (m.boss || !G[b][a]));
+      if (opts.length) { opts.sort((p, q) => Math.abs(p[0] - P.x) + Math.abs(p[1] - P.y) - Math.abs(q[0] - P.x) - Math.abs(q[1] - P.y)); [m.x, m.y] = opts[0]; if (m.boss) G[m.y][m.x] = 0; } }
+    verifie(); dessine(); };
+  const dessine = () => { for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { x.fillStyle = G[y][i] ? ((i + y) % 2 ? '#8a5a30' : '#7a4e28') : '#1e120a'; x.fillRect(i * C, y * C, C, C); }
+    x.font = (C - 4) + 'px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    for (const [a, b] of gems) x.fillText('💎', a * C + C / 2, b * C + C / 2 + 1);
+    for (const m of mons) { x.font = (m.boss ? C + 6 : C - 4) + 'px serif'; x.fillText(m.boss ? '👹' : '🐛', m.x * C + C / 2, m.y * C + C / 2 + 1); if (m.boss) { x.fillStyle = '#e33'; x.fillRect(m.x * C, m.y * C - 3, C * m.pv / 5, 2); } }
+    x.font = (C - 4) + 'px serif'; if (tir) x.fillText('🔥', tir.x * C + C / 2, tir.y * C + C / 2); x.fillText('⛏️', P.x * C + C / 2, P.y * C + C / 2 + 1); };
+  const pad = H2('div', { style: 'display:flex;gap:6px;justify-content:center;margin-top:6px;flex-wrap:wrap' });
+  for (const [l, f] of [['◀', () => bouge(-1, 0)], ['▲', () => bouge(0, -1)], ['▼', () => bouge(0, 1)], ['▶', () => bouge(1, 0)], ['●', feu]]) pad.append(H2('button', { textContent: l, className: 'btn', onclick: f, style: 'min-width:48px;min-height:44px;font-size:20px' }));
+  const clav = e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (m) { e.preventDefault(); bouge(...m); } else if (e.key === ' ') { e.preventDefault(); feu(); } };
+  document.addEventListener('keydown', clav); const fin0 = fin; fin = ok => { document.removeEventListener('keydown', clav); fin0(ok); };
+  Z.append(c, pad); lance(); dessine(); t(setInterval(pas, 260));
+}
+const H2 = (t, a = {}) => { const e = document.createElement(t); Object.assign(e, a); return e; };
 // 17/12 : la batée : on tourne doucement avec le doigt (ou le bouton, en rythme) ; trop vite, l'or s'en va.
 function batee({ Z, info, fin, t }) {
   const N = 240, c = H('canvas', { width: N, height: N, style: 'width:min(240px,58vh);height:min(240px,58vh);touch-action:none;display:block;margin:0 auto;cursor:grab' }), x = c.getContext('2d'), b = H('button', { textContent: RIV_TXT.tourner, style: 'min-height:48px;min-width:140px;margin:8px auto;display:block' });

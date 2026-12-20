@@ -38,7 +38,7 @@ test('lot 29 : les cailloux repoussent chaque jour sans jamais boucher le milieu
   assert.equal(freeSpot(S, 'carriere', ...[...QUARRY_ROUTE][5].split(',').map(Number)), false);
 });
 test('lot 29 : l’énorme rocher — 10 000 coups, 2 cailloux tous les 10, puis un trou', () => {
-  const { g, S } = makeGame({ state: { scene: 'carriere', sel: 'pick', energy: 1e9, tools: { pick: 1 }, inv: {} } });
+  const { g, S } = makeGame({ state: { scene: 'carriere', sel: 'pick', energy: 1e9, tools: { pick: 1 }, inv: {}, social: { mineur: { points: 8 * 250 } } } });   // 20/12 : 8 cœurs avec Simplet pour casser le rocher
   g.now = () => (g._t = (g._t || 0) + 10000);   // chaque coup prêt
   assert.ok(isBigRock('carriere', BIG_ROCK.x, BIG_ROCK.y));
   for (let i = 0; i < 10; i++) assert.equal(hitBigRock(g), 'hit');

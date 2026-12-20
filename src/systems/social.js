@@ -25,6 +25,7 @@ export const isBirthday = (id, S) => { const b = BIRTHDAYS[id]; return !!b && b[
 import { walkBetween, WALK_MIN, trajetMin } from './npcwalk.js';
 const MICHOU_DOOR = { x: TOWN_B.U.x + TOWN_B.U.w / 2, y: TOWN_B.U.y + TOWN_B.U.h + .9 };   // 27/11 : devant le magasin général
 import { minerTalk } from './bigrock.js';
+import { simpletTalk } from './simplet.js';
 import { roukyTalk } from './rouky.js';
 import { golgolasTalk } from './golgolas.js';
 import { craftRequest, craftReady, deliverCraft, craftLabel } from './craftquests.js';
@@ -115,6 +116,7 @@ export function talk(g, id) {
   if (id === 'harry' && coopTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le poulailler
   if (id === 'harry' && harryTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // le coffre (lot 6)
   if (id === 'golgolas' && golgolasTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 13
+  if (id === 'mineur' && simpletTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 20/12 : l'histoire de Simplet
   if (id === 'mineur' && minerTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 29
   if (id === 'rouky' && roukyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // lot 12 : la canne de Rouky
   if (id === 'igor' && igorGhostbuster(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 04/12 : le Ghostbuster (quête du fantôme, niveau 6)
