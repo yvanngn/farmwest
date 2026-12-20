@@ -83,7 +83,7 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 - [x] Façon World of Warcraft : on lance, on attend **4 à 13 s** ; le bouchon frémit parfois (**fausse touche** : ne pas ferrer), puis il **plonge** : toucher dans la seconde. Plus on est rapide, plus le poisson est gros ; trop tôt ou trop tard, il est perdu. (L'ancien combat à la jauge est retiré.)
 - [x] **32 poissons** : étang, rivière de la ville, lac gelé (eau douce) ; plage et port (mer). Chaque eau et chaque saison ont les leurs, avec un **poisson cher et très rare** par coin (carpe koï dorée, esturgeon, cristivomer, hippocampe doré, espadon…). Tous se mangent crus (énergie et vie) et se cuisent. 💡 espèces, prix et chances.
 - [x] Quête secondaire **« Mon premier poisson »** dès la canne ; longue quête **« La collection de Rouky »** : un poisson de chaque sorte, une **petite pochette surprise (30 $ + un petit objet)** par nouvelle sorte. Les poissons portent une **série** (1) : une prochaine série aura sa propre quête.
-- [ ] ⏳ Dessins des nouveaux poissons (les icônes se font en code en attendant).
+- [x] Dessins des nouveaux poissons (Gemini, 20/12 : objets-poissons2 et 3 ; les 32 poissons sont dessinés).
 
 ## Lot 0.7.11 — Météo vivante (04/12)
 - [x] Nouveau temps : **sécheresse** (été), plus d'**orages** l'été, tempêtes l'hiver.

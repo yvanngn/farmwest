@@ -31,6 +31,8 @@ LOTS = [dict(src='docs/sprites/objets-lot1.jpg', cells={
   dict(src='docs/sprites/musee-metaux.png', cells={n: (round(281.6 * (i % 5)), [20, 380][i // 5], round(281.6 * (i % 5 + 1)), [258, 638][i // 5]) for i, n in enumerate(['mt_meteorite', 'mt_pepite', 'mt_argent', 'mt_cuivre', 'mt_bismuth', 'mt_lunargent', 'mt_braisium', 'mt_givrite', 'mt_verdacier', 'mt_orichalque'])})]   # 03/12 : métaux rares (légendes effacées)
 # 20/12 : poissons 2 (eau douce), grille 4 × 3 de 288 × 288
 LOTS.append(dict(src='docs/sprites/objets-poissons2.jpg', cells={n: (288 * (i % 4), 288 * (i // 4), 288 * (i % 4 + 1), 288 * (i // 4 + 1)) for i, n in enumerate(['tanche', 'perche', 'carpe_koi', 'goujon', 'truite', 'ablette', 'chevesne', 'saumon', 'esturgeon', 'coregone', 'ombre', 'cristivomer'])}))
+# 20/12 : poissons 3 (mer), grille 4 × 2 de 336 × 378
+LOTS.append(dict(src='docs/sprites/objets-poissons3.jpg', cells={n: (336 * (i % 4), 378 * (i // 4), 336 * (i % 4 + 1), 378 * (i // 4 + 1)) for i, n in enumerate(['bar', 'sole', 'hippocampe', 'merlu', 'cabillaud', 'raie', 'homard', 'espadon'])}))
 OUT = 64
 import sys
 SEUL = sys.argv[1:]   # 20/12 : ne refaire que les planches nommées (sinon toutes)
