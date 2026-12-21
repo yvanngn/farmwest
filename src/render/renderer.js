@@ -995,13 +995,15 @@ let swing = null;
         ctx.fillStyle = '#2a1a0a'; ctx.fillText(b.t, bx + 4, by + 8, 112); } }); };
       for (const id in g.others) { const o = g.others[id]; if ((o.scene || 'farm') === scene) bub(o.bubble, o.x * T, o.y * T - 46); }
       bub(g.selfBubble, S.x * T, S.y * T - 46); }
+    // 21/12 : un joueur arrêté (arrivé, plus de message depuis 0,35 s) se tient debout, même si le message « arrêt » s'est perdu
+    const otherFrame = (o, t) => o.f && o.tx != null && Math.hypot(o.x - o.tx, o.y - o.ty) < .03 && t - (o.ts || 0) > 350 ? 0 : (o.f || 0);
     // 27/11 (lot 5, [1]) : les autres joueurs comme soi : plus de nom au-dessus de la tête ; course (rebond) ; leurs gestes
     for (const id in g.others) { const o = g.others[id]; if (!o.look || (o.scene || 'farm') !== scene) continue; list.push({ z: o.y, d: () => {
-      const P = { x: o.x, y: o.y, dir: o.dir || 0, look: o.look }, sp = swingP(o, Date.now()), ox = Math.round(o.x * T - 6), oy = Math.round(o.y * T - 19) - runBob(o.run, o.f);
+      const P = { x: o.x, y: o.y, dir: o.dir || 0, look: o.look }, sp = swingP(o, Date.now()), ox = Math.round(o.x * T - 6), oy = Math.round(o.y * T - 19) - runBob(o.run, otherFrame(o, Date.now()));
       const art = sp != null && (o.swing.tool === 'pick' || o.swing.tool === 'axe') && heroToolSheet(o.look, o.swing.tool);
       if (art) { drawHeroPick(ctx, ox, oy, o.look, P.dir, sp, o.swing.tool); return; }
       if (sp != null && P.dir === 1) drawSwing(ctx, P, o.swing.tool, sp);
-      drawChar(ctx, ox, oy, o.look, o.dir, o.f, now + 777, sp != null);
+      drawChar(ctx, ox, oy, o.look, o.dir, otherFrame(o, Date.now()), now + 777, sp != null);   // 21/12 : debout à l'arrêt
       if (sp != null && P.dir !== 1) drawSwing(ctx, P, o.swing.tool, sp); } }); }
     { const c = chevalEd(S, g.now() / 1000); if (c && c.scene === scene) list.push({ z: c.y, d: () => drawAnimal(ctx, { type: 'horse', x: c.x, y: c.y, moving: c.moving, f: c.f }, now, null) }); }   // 19/12 : le vieux cheval d'Ed
     if (!g.ride && !g.introHidden) list.push({ z: S.y, d: () => {
