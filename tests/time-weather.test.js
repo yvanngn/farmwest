@@ -17,7 +17,7 @@ test('pas couché à 1h : nouvelle journée à l’infirmerie, tarif de nuit (20
   assert.equal(S.day, 2);
   assert.equal(S.money, 80);
   assert.equal(S.scene, 'clinique');
-  assert.match(toasts()[0], /aucune énergie/);
+  assert.ok(!toasts().some(t => /aucune énergie/.test(t)), '21/12 : le fondu explique à la place');
 });
 
 test('dormir à toute heure (01/12), énergie pleine', () => {
