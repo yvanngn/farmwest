@@ -16,3 +16,13 @@ test('20/12 : histoire d’Ed de 3 à 10 cœurs', () => {
   S.day = 4; assert.ok(edBarTalk(g, say, 10)); assert.ok(edMiTemps(S));
   assert.equal(NPCS.cocher.name, 'Eastwood');
 });
+test('21/12 : Ed à mi-temps : aux mines le matin, au bar l’après-midi ; l’apprenti le matin', async () => {
+  const { placeNPC } = await import('../src/systems/social.js');
+  const S = { year: 1, season: 0, day: 3, minute: 600, weather: 'sun', ed2: { fait: { equilibre: 1 }, vu: {}, servis: [] }, social: {}, quests: {} };
+  const ed = { ...NPCS.ed }, ap = { ...NPCS.apprenti }, at = m => { S.minute = m; placeNPC(ed, S); placeNPC(ap, S); return [ed.scene, ap.scene]; };
+  assert.deepEqual(at(600), ['none', 'none']);   // 10 h : Ed aux mines, le bar n'ouvre qu'à 11 h
+  assert.deepEqual(at(700), ['none', 'bar']);    // 11 h 40 : l'apprenti au bar
+  assert.deepEqual(at(900), ['bar', 'none']);    // 15 h : Ed au bar
+  assert.deepEqual(at(1300), ['bar', 'none']);
+  S.ed2.fait.equilibre = 0; assert.deepEqual(at(700), ['bar', 'none'], 'avant le mi-temps : Ed toute la journée, pas d’apprenti');
+});

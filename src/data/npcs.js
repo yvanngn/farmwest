@@ -718,7 +718,19 @@ export const LONY = {
 NPCS.lilly = LILLY; NPCS.lony = LONY;
 import { MERLIN } from './magie.js';
 export { MERLIN };
-NPCS.merlin = MERLIN;   // 14/12 : Merlin le magicien, dans sa tour au pied de la montagne
+NPCS.merlin = MERLIN;
+// 21/12 (l'utilisateur) : Ed à mi-temps (10 cœurs, systems/ed2.js) : le matin il est aux mines (introuvable), l'après-midi et le soir au bar.
+// Le matin, le bar est tenu par l'apprenti, qui a répondu à l'annonce d'Ed. N'existe qu'une fois Ed à mi-temps. Répliques 🆕.
+export const APPRENTI = {
+  id: 'apprenti', name: "L'apprenti", title: 'apprenti barman', de: 'de lui', color: '#8aa86a', voice: 'voiceFranck',
+  look: { folk: 'apprenti', body: 'h' }, worker: { scene: 'bar', at: { x: 10.5, y: 4.4 }, from: 660, to: 780 },
+  traits: ['Apprenti barman du saloon', 'A répondu à l’annonce d’Ed', 'Tient le bar le matin'],
+  taste: { adore: [], aime: ['berry_cooked', 'bread'], naime: ['slime'], deteste: [] },   // 💡
+  story: [{ h: 0, t: "Salut ! C'est moi qui tiens le bar le matin. Ed revient après midi." }],
+  chat: ["Ed m'apprend le métier. Il dit que je sers trop doucement.", "Le matin, c'est calme. Ed est aux mines, je crois.", "Qu'est-ce que je te sers ?"],
+  questions: []
+};
+NPCS.apprenti = APPRENTI;   // 14/12 : Merlin le magicien, dans sa tour au pied de la montagne
 export const LONY_TXT = {
   rencontre: ["Je m'appelle Lony. Et lui, c'est mon lapin, Mister Bunny.", "D'où je viens ? … Je préfère ne pas en parler."],
   sujet: '🐰 Le nouvel enfant de l’école ?',

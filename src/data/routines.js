@@ -13,6 +13,7 @@ export const ROUTINES = {
   ed: { travail: [[360, 'maison'], [660, 'travail'], [1410, 'maison']],
     repos: [[360, 'maison'], [540, 'travail'], [1320, 'maison']],   // 07/12 (l'utilisateur) : le week-end, Ed tient le saloon de 9 h à 22 h
     lundi: [[360, 'maison'], [600, 'place'], [1080, 'maison']] },   // 07/12 (l'utilisateur) : son jour de repos, le lundi
+  apprenti: { travail: [[660, 'travail'], [780, 'absent']], repos: [[540, 'travail'], [780, 'absent']], lundi: [[1439, 'absent']] },   // 21/12 : l'apprenti d'Ed, le matin au bar (seulement quand Ed est à mi-temps)
   franck: { travail: [[360, 'maison'], [840, 'travail'], [1020, 'saloon?'], [1200, 'absent']],
     repos: [[360, 'maison'], [900, 'place'], [1080, 'saloon'], [1260, 'maison']] },
   harry: { travail: [[420, 'travail'], [720, 'saloon?'], [780, 'travail'], [1080, 'absent']],
@@ -36,6 +37,10 @@ export const ROUTINES = {
     repos: [[540, 'dimanche'], [960, 'place?'], [1140, 'absent']] }
 };
 // 07/12 : ceux dont le « travail » hors comptoir est dehors (ils rentrent chez eux sous la pluie)
+// 21/12 (l'utilisateur) : Ed à mi-temps : le matin aux mines (« absent »), l'après-midi et le soir au bar ; l'apprenti le remplace le matin
+export const ROUTINE_ED_MI = { travail: [[360, 'maison'], [420, 'absent'], [780, 'travail'], [1410, 'maison']],
+  repos: [[360, 'maison'], [420, 'absent'], [780, 'travail'], [1320, 'maison']],
+  lundi: [[360, 'maison'], [600, 'place'], [1080, 'maison']] };
 export const TRAVAIL_DEHORS = ['chef', 'franck', 'igor', 'harry', 'jojo', 'luna'];
 // Places au saloon (scène « bar ») : une par habitant qui a une routine (dans l'ordre de ROUTINES), jamais deux sur la même.
-export const SALOON_SEATS = [{ x: 4.2, y: 12.2 }, { x: 8.8, y: 12.2 }, { x: 12.2, y: 12.2 }, { x: 16.8, y: 12.2 }, { x: 28.2, y: 12.2 }, { x: 32.8, y: 12.2 }, { x: 36.2, y: 12.2 }, { x: 40.8, y: 12.2 }, { x: 8.2, y: 17.2 }, { x: 12.8, y: 17.2 }, { x: 32.2, y: 17.2 }, { x: 5.2, y: 22.2 }, { x: 9.8, y: 22.2 }];
+export const SALOON_SEATS = [{ x: 4.2, y: 12.2 }, { x: 8.8, y: 12.2 }, { x: 12.2, y: 12.2 }, { x: 16.8, y: 12.2 }, { x: 28.2, y: 12.2 }, { x: 32.8, y: 12.2 }, { x: 36.2, y: 12.2 }, { x: 40.8, y: 12.2 }, { x: 8.2, y: 17.2 }, { x: 12.8, y: 17.2 }, { x: 32.2, y: 17.2 }, { x: 5.2, y: 22.2 }, { x: 9.8, y: 22.2 }, { x: 28.8, y: 17.2 }];   // 21/12 : une place de plus (l'apprenti d'Ed)

@@ -9,7 +9,7 @@ import { coopTalk } from './coopjob.js';
 import { cuistotTalk, harryTalk } from './resto.js';
 import '../world/agrandir-npcs.js';   // 08/12 : places des habitants dans leurs maisons agrandies
 import { TOWN_SX, TOWN_SY, TOWN_B, TOWN_BENCHES, tileAt, SOLID_TILES, agC, townFx, townFy } from '../world/scenes.js';
-import { ROUTINES, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
+import { ROUTINES, ROUTINE_ED_MI, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/routines.js';
 import { TASTES_PLUS } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
 import { remyTalk } from './remy.js';
@@ -18,7 +18,7 @@ import { manuTalk, offreTalk } from './manu.js';
 import { lunaTalk as lunaHistoire, franckTalk, telegrapheOk, telegrapheTalk } from './lunafranck.js';
 import { igorTalk } from './igor.js';   // 19/12
 import { edTalk, edSoinTalk } from './ed.js';
-import { edBarTalk } from './ed2.js';   // 20/12 : Ed, ancien chasseur de primes   // 19/12
+import { edBarTalk, edMiTemps } from './ed2.js';   // 20/12 : Ed, ancien chasseur de primes   // 19/12
 import { add as addItem } from './inventory.js';
 import { ITEMS } from '../data/items.js';
 import { BIRTHDAYS } from '../data/birthdays.js';
@@ -209,7 +209,7 @@ const nameHash = id => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 const rainy = S => S.weather === 'rain' || S.weather === 'storm' || S.weather === 'snow';   // 04/12 : la neige aussi garde les habitants au chaud
 // Les étapes du jour (variantes et « ? » résolues), avec la pluie : [{ from, k }].
 export function routineSteps(id, S) {
-  const R = ROUTINES[id]; if (!R) return null;
+  const R = id === 'ed' && edMiTemps(S) ? ROUTINE_ED_MI : ROUTINES[id]; if (!R) return null;   // 21/12 : Ed à mi-temps
   const d = routineDay(S), pick = (v, k) => Array.isArray(v) ? v[(d * 7 + k * 3) % v.length] : v, out = [];
   ((d - 1) % 7 >= 5 ? R.repos : (d - 1) % 7 === 0 && R.lundi ? R.lundi : R.travail).forEach(([h, p], k) => {
     const from = pick(h, k); let place = pick(p, k + 1);
@@ -276,9 +276,10 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (placeAtCounter(n, S, MICHOU_DOOR, () => routineSpot(n, routineKey(n.id, S) || 'maison'))) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
+  if (n.id === 'apprenti' && !edMiTemps(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; return; }   // 21/12 : l'apprenti n'arrive qu'avec Ed à mi-temps
   if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0];
     const R = routineNow(n.id, S), k = R.k, p = routineSpot(n, k); n.where = k; n.sleeping = false;
-    const p0 = R.prev && R.prev !== k ? routineSpot(n, R.prev) : null, w = p0 ? walkBetween(p0, p, (S.minute - R.from) / Math.min(ROUTINE_MAX_MIN, trajetMin(p0, p))) : null;   // 27/11 (nuit) : il marche jusque-là (07/12 : au pas, par le chemin le plus court)
+    const p0 = R.prev && R.prev !== k ? routineSpot(n, R.prev) : null, w = p0 && p0.scene !== 'none' ? walkBetween(p0, p, (S.minute - R.from) / Math.min(ROUTINE_MAX_MIN, trajetMin(p0, p))) : null;   // 27/11 (nuit) : il marche jusque-là (07/12 : au pas, par le chemin le plus court)
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; return; }
     n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); return; }
   if (n.id === 'lony') { const p = placeLony(n, S); if (p) { n.scene = p.scene; n.walking = false; n.sleeping = false; return; } }   // 06/12 (niveau 9) : Lony n'est là qu'après le niveau 9
