@@ -227,6 +227,14 @@ Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devan
 - Au **niveau 5**, une lettre (boîte aux lettres de la ferme) ouvre le passage au **sud de la gare**.
 - Casser la **météorite** (5 000 coups, 1 pierre tous les 10 coups), puis apporter 500 bois, 500 pierres, 200 champignons pour le **centre niveau 1** : **piles de 15 objets**.
 
+## 33 bis. Ackbar et le pistage (année 2)
+- Au début de l'**année 2**, **Ackbar**, un vieux trappeur perdu descendu de la montagne, attend sur la **plage**, à côté de la cabane du pêcheur. Aide-le à bâtir sa cabane : touche son terrain avec le **marteau**, 3 étapes de **80 bois + 40 pierres**.
+- Sa cabane finie, il t'apprend le **pistage** : chaque jour, **3 pistes** 🐾 dans la nature (grande forêt, montagne, routes, plage…). Suis-les jusqu'au ✨ : une trouvaille (bois de cerf, plume d'aigle, mue de serpent…). Parfois la bête est encore là : **approche en marchant**, sans courir, et elle te laisse une trouvaille rare. Aucun animal n'est blessé.
+
+## 33 ter. Fossiles et bouteilles à la mer
+- **Fossiles** : chaque jour, **2 sites de fouille** 🦴 (carrière, montagne, routes, sentier). Touche-les, puis brosse **doucement** : trop vite, l'os se fend. On y trouve des petits fossiles à vendre, et les pièces du **squelette de T-rex** du musée.
+- **Le Golden Richard** : certains jours, la mer rejette une **bouteille** 🍾 sur le sable du **port** ou de la **plage**. Dedans, une lettre de l'équipage de ce navire anglais échoué sur les rochers. Rapporte-les au musée : elles sont encadrées au **mur**, où l'on peut les relire.
+
 ## 34. Le musée (niveau 8)
 Le **musée** existe dès le début, à l’est du ranch ; la fête foraine est maintenant à droite du musée, et une route monte au nord vers la montagne. Des voleurs ont tout emporté : à partir du niveau 8, chaque petit tas creusé a **1 % de chance** de cacher un objet volé, unique (jamais deux fois). Rapporte-le au comptoir du musée. Quatre vitrines : squelette de T-rex, tableaux « un peu différents », statues, plantes rares (4 pièces chacune). Récompenses : à venir.
 

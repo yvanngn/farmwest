@@ -26,4 +26,7 @@ COLLECTIONS.push({ id: 'metaux', n: 'Les métaux rares', i: '⚙️', items: [  
   ['mt_meteorite', 'Météorite d’étoile filante', '☄️'], ['mt_pepite', 'Pépite d’or géante', '🪙'], ['mt_argent', 'Arbre d’argent natif', '🥈'], ['mt_cuivre', 'Fougère de cuivre natif', '🟠'],
   ['mt_bismuth', 'Cristal de bismuth', '🌈'], ['mt_lunargent', 'Lunargent', '🌙'], ['mt_braisium', 'Braisium', '🔥'], ['mt_givrite', 'Givrite', '❄️'],
   ['mt_verdacier', 'Verdacier', '🟢'], ['mt_orichalque', 'Orichalque des sables', '🟤']] });
+// 22/12 (l'utilisateur) : les lettres du Golden Richard, rejetées par la mer dans des bouteilles (data/golden.js), au mur du musée
+import { LETTRES } from './golden.js';
+COLLECTIONS.push({ id: 'golden', n: 'Les lettres du Golden Richard', i: '⚓', mur: true, items: LETTRES.map(L => [L.id, L.n, '📜']) });
 export const RELICS = Object.fromEntries(COLLECTIONS.flatMap(c => c.items.map(([id, n, i]) => [id, { n, i, col: c.id }])));

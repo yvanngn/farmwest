@@ -124,6 +124,8 @@ export const ITEMS = {
   mue_serpent: { n: 'Mue de serpent', p: 30, i: '🐍' }, sonnette: { n: 'Sonnette de crotale', p: 120, i: '🐍' },
   laine_bison: { n: 'Laine de bison', p: 40, i: '🦬' }, corne_bison: { n: 'Corne de bison perdue', p: 170, i: '🦬' },
   nid_vide: { n: 'Nid abandonné', p: 20, i: '🪺' }, perle: { n: 'Perle', p: 220, i: '🫧' },
+  // 22/12 : petits fossiles (fouilles) 💡 prix
+  ammonite: { n: 'Ammonite', p: 60, i: '🐚' }, trilobite: { n: 'Trilobite', p: 70, i: '🪲' }, dent_requin: { n: 'Dent de requin fossile', p: 80, i: '🦷' }, feuille_fossile: { n: 'Feuille fossile', p: 45, i: '🍂' }, oeuf_fossile: { n: 'Œuf de dinosaure fossile', p: 150, i: '🥚' },
   tissu: { n: 'Tissu', p: 15, i: '🧵', buy: 40 },   // 27/11 (lot 9) : vendu par le troll 💡   // 25/11 : butin rare des monstres (forge d'Igor)
   pantalon_force: { n: 'Pantalon de forgeron', p: 120, i: '👖', keep: true, equip: 'jambes', atk: 3 },   // 25/11 : forgé chez Igor, +3 dégâts          // lot 30b : composant rare (fabrications à venir) 💡 prix
   viande_marmotte: { n: 'Viande de marmotte', p: 12, i: '🥩' },          // lot 30b : pour la cuisine (recettes à venir) 💡 prix

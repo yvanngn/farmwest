@@ -197,6 +197,8 @@ export function buildInterior(name, S = {}, old) {
 function drawMuseum(R, g, S) {
   const t = T, given = (S.museum && S.museum.given) || [];
   COLLECTIONS.forEach((C, k) => {
+    if (C.mur) { C.items.forEach(([id], i) => { const fx = (3 + i * 1.6) * t, ok = given.includes(id); R(fx, t + 1, 10, 12, '#6a4426'); R(fx + 2, t + 3, 6, 8, ok ? '#f0e4c0' : 'rgba(60,50,40,.35)'); }); return; }   // 22/12 : lettres encadrées au mur
+    if (!CASE_X[k]) return;
     const x = CASE_X[k][0] * t, y = 2 * t, w = 2 * t;
     R(x + 1, y + 10, w - 2, 6, '#6a4a32'); R(x + 1, y + 10, w - 2, 2, '#8a6a4a'); R(x + 2, y - 4, w - 4, 15, 'rgba(190,225,240,.45)'); R(x + 2, y - 4, w - 4, 1, '#ffffff');
     C.items.forEach(([id], i) => { const ok = given.includes(id), cx = x + 4 + (i % 5) * 6, cy = y + (i < 5 ? 1 : 7);   // 03/12 : jusqu'à 10 pièces par vitrine

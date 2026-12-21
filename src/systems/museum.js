@@ -2,6 +2,7 @@ import { counterClosed } from './counters.js';
 import { isPath, isSolid, key } from '../world/map.js';
 // 25/11 (demande de l'utilisateur) — niveau 8 : le musée, à l'est du ranch. On rapporte les objets volés trouvés
 // dans les petits tas ; chaque vitrine montre sa collection. Logique pure.
+import { LETTRES, GOLDEN_TXT } from '../data/golden.js';   // 22/12
 import { COLLECTIONS, RELICS } from '../data/relics.js';
 import { level } from './level.js';
 import { add, has, museumDone, MUSEUM_PILES } from './inventory.js';
@@ -24,7 +25,7 @@ export function recompensesVitrines(g) {
 // Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
 export function rollRelic(g) {
   const S = g.S; if (level(S) < MUSEUM_LEVEL || g.rnd() >= RELIC_CHANCE) return null;
-  const M = museum(S), left = Object.keys(RELICS).filter(id => !M.found.includes(id));
+  const M = museum(S), left = Object.keys(RELICS).filter(id => !M.found.includes(id) && RELICS[id].col !== 'trex' && RELICS[id].col !== 'golden');   // 22/12 : le T-rex vient des fouilles, le Golden Richard des bouteilles
   if (!left.length) return null;
   const id = left[g.rnd() * left.length | 0];
   M.found.push(id); add(g, id, 1);
@@ -56,9 +57,16 @@ export function showCase(g, tx) {
   g.bus.emit('say', { name: `${C.i} ${C.n}`, color: '#c9b28a', lines: [`${n} / ${C.items.length} pièces.`, C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').slice(0, 4).join(' · '), C.items.map(([id, nm]) => M.given.includes(id) ? `✅ ${nm}` : '❔ ???').slice(4).join(' · ')] });
   return 'case';
 }
+// 22/12 : le mur des lettres du Golden Richard (relire celles rapportées)
+export function murGolden(g) {
+  const M = museum(g.S), L = LETTRES.filter(l => M.given.includes(l.id));
+  g.bus.emit('say', { name: '⚓ Le Golden Richard', color: '#c9b28a', lines: [GOLDEN_TXT.musee, fill(GOLDEN_TXT.mur, { n: L.length, total: LETTRES.length })], choices: L.length ? [...L.map(l => '📜 ' + l.n), 'Rien.'] : undefined, onChoose: i => L[i] && g.bus.emit('say', { name: L[i].de, color: '#e8d8a8', lines: L[i].t }) });
+  return 'mur';
+}
 export function museumAct(g, tx, ty) {
   if (g.S.scene !== 'musee_int') return null;
   const oy = ty < 2 ? ty : Math.floor((ty - 2) / 2) + 2, ux = ox(tx);
+  if (oy === 1) return murGolden(g);   // 22/12 : le mur du Golden Richard
   if (oy === 2) return showCase(g, tx);
   if (oy === 5 && ux >= 9 && ux <= 12) { const shut = counterClosed(g.S, 'museum', g.npcs); if (shut) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', shut); return 'closed'; } return giveRelics(g); }   // 27/11 : Ivan, 9 h – 18 h
   return null;

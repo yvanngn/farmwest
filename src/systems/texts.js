@@ -12,6 +12,8 @@ import { BAT_FERMES } from '../data/batiments.js';
 // Le registre liste chaque texte (une phrase ou une liste de phrases) avec une clé stable (chemin dans les données) ; une
 // modification = { clé : valeur } ; on la recopie dans les données vivantes (en place, les autres modules les lisent).
 // Logique pure : pas de DOM, pas de réseau (main.js branche le serveur).
+import { LETTRES as LETTRES_GOLDEN, GOLDEN_TXT } from '../data/golden.js';   // 22/12
+import { FOUILLE_TXT } from '../data/fossiles.js';   // 22/12
 import { PISTE_TXT, ANIMAUX as ANIMAUX_PISTE } from '../data/pistage.js';   // 22/12
 import * as N from '../data/npcs.js';
 import { BIOS } from '../data/bios.js';
@@ -74,7 +76,7 @@ const AUTRES = {
   'Histoires de Luna et Franck (19/12)': { LUNA_ETAPES, FRANCK_ETAPES, LF_TXT },
   'Histoire de Hailey (19/12)': { HAILEY_ETAPES, HAILEY_TXT }, 'Histoire de Manu (19/12)': { MANU_ETAPES, MANU_TXT }, 'Histoire de Myst (20/12)': { MYST_ETAPES, MYST_TXT, FLASH_TXT }, 'Histoire de Simplet (20/12)': { SIMPLET_ETAPES, SIMPLET_TXT }, 'Histoire d’Ed, chasseur de primes (20/12)': { ED2_ETAPES, ED2_TXT }, 'Histoires de Suzie et de Jade (20/12)': { SUZIE_ETAPES, JADE_ETAPES, SUZIE_INDICES, FAMILLE_TXT }, 'Histoire d’Igor (19/12)': { IGOR_ETAPES, IGOR_TXT }, 'Histoire d’Ed (19/12)': { ED_ETAPES, ED_TXT },
   'Fil rouge (Mélody)': { FIL, JOURNAL, JOURNAL_TXT, TRACES, LETTRE }, 'Fantôme': { GHOST_LINES: N.GHOST_LINES }, 'Demandes de fabrication': { CRAFT_LINES: N.CRAFT_LINES }, 'Black jack (Franck)': { FRANCK_JEU: N.FRANCK_JEU },
-  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Ackbar (année 2)': { ACKBAR_TXT: N.ACKBAR_TXT }, 'Pistage': { PISTE_TXT, ANIMAUX_PISTE }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Quêtes proposées par les habitants': { OFFRES, OFFRE_TXT }, 'Coups de main': { COUPS: COUP_TEXTES, COUPS_TXT, COUP_LIEUX }, 'Gazette de Farmwest': { GAZETTE, GAZETTE_LINES }, 'Hors-la-loi et primes': { HORS_LA_LOI, PRIMES_TXT }, 'Caverne sombre (salles)': { CHEMIN, CAVERNE_TXT }, 'Rivière et virevoltants': { RIV_TXT }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
+  'Jade et Bynou': { JADE_BYNOU: N.JADE_BYNOU }, 'Lony (niveau 9)': { LONY_TXT: N.LONY_TXT }, 'Ackbar (année 2)': { ACKBAR_TXT: N.ACKBAR_TXT }, 'Pistage': { PISTE_TXT, ANIMAUX_PISTE }, 'Fossiles': { FOUILLE_TXT }, 'Golden Richard': { LETTRES_GOLDEN, GOLDEN_TXT }, 'Décor (examiner)': { EXAMINE }, 'Quêtes': { QUESTS }, 'Quêtes proposées par les habitants': { OFFRES, OFFRE_TXT }, 'Coups de main': { COUPS: COUP_TEXTES, COUPS_TXT, COUP_LIEUX }, 'Gazette de Farmwest': { GAZETTE, GAZETTE_LINES }, 'Hors-la-loi et primes': { HORS_LA_LOI, PRIMES_TXT }, 'Caverne sombre (salles)': { CHEMIN, CAVERNE_TXT }, 'Rivière et virevoltants': { RIV_TXT }, 'Courriers': { ...Object.fromEntries(Object.entries(MAIL).filter(([, v]) => Array.isArray(v))), LETTER },
   'Semaine du Maire (lettres)': { WEEK1 }, 'Cadeaux des niveaux 2 à 6': { LEVEL_GIFTS: MAIL.LEVEL_GIFTS }, 'Forge d’Igor': { IGOR_FORGE, IGOR_FOUR }, 'Épée de Jojo': { JOJO_KEY },
   'Scènes de cœurs (💡 à valider)': { HEART_SCENES }, 'Anniversaires': { BIRTHDAY }, 'Étal vivant (Suzie et ses pigeons)': { ETAL_TEXTS }, 'Collection (carnet)': { COLLECTION_TEXTS }, 'Mairie': { MAIRIE_TEXTS }, 'Astuces du jeu': { TIPS }, 'Tutoriel et explications': { AIDE, NIGHT_TIP }, 'Échange entre joueurs': { TRADE_TEXTS }, 'Farm Ball': { ARC_PICK }, 'Farm Ball (personnages)': { CHARS }   // 27/11 (nuit)
 };

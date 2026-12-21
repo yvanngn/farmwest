@@ -2,6 +2,7 @@
 // (⏳ pong, picross) ; plage : réflexe, plus gros mangeur (⏳ pêche, beauté, course, lancer de coquillage). Au doigt et à la souris.
 // ouvrirMiniJeu({ jeu, titre, contre, onFin(gagne) }) ; fermer le panneau = abandonner (perdu).
 import { RIV_TXT } from '../data/riviere.js';
+import { FOUILLE_TXT } from '../data/fossiles.js';   // 22/12
 import { coup } from './coupjeux.js';   // 17/12 : coups de main
 const MOTS = ['DILIGENCE', 'SALOON', 'SHERIF', 'CACTUS', 'RANCH', 'LASSO', 'CHAPEAU', 'HARMONICA', 'DESERT', 'BISON', 'COWBOY', 'POULAILLER', 'CITROUILLE', 'SAPIN', 'TRAINEAU', 'BOTTES', 'MOULIN', 'FORGE', 'LANTERNE', 'COQUILLAGE'];
 let ov = null;
@@ -19,7 +20,7 @@ export function ouvrirMiniJeu({ jeu, titre, contre = 'ton adversaire', onFin = (
   const fin = gagne => { if (fini) return; fini = true; timers.forEach(clearInterval); timers = [];
     if (jeu !== 'grattage' && jeu !== 'batee' && jeu !== 'coup') info.textContent = gagne ? `🎉 Gagné contre ${contre} !` : `Perdu contre ${contre}…`; setTimeout(() => { o.classList.remove('on'); onFin(gagne); }, jeu === 'coup' ? 900 : 1300); };
   o.querySelector('#mjFermer').onclick = () => { if (!fini) { fini = true; timers.forEach(clearInterval); o.classList.remove('on'); onFin(false); } };
-  const J = { digger, chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage, batee, coup }[jeu];
+  const J = { digger, chifoumi, morpion, puissance4, pendu, reflexe, mangeur, pong, picross, peche, beaute, course, coquillage, flechettes, grattage, batee, coup, fouille }[jeu];
   if (!J) { info.textContent = 'Ce jeu arrive bientôt.'; setTimeout(() => fin(false), 900); return; }
   J({ ...plus, ov: o, abandon: () => o.querySelector('#mjFermer').onclick(), Z, info, fin, rnd, contre, gain, t: f => timers.push(f) });
 }
@@ -60,6 +61,25 @@ function digger({ Z, info, fin, t, txt = {} }) {
 }
 const H2 = (t, a = {}) => { const e = document.createElement(t); Object.assign(e, a); return e; };
 // 17/12 : la batée : on tourne doucement avec le doigt (ou le bouton, en rythme) ; trop vite, l'or s'en va.
+// 22/12 (fossiles) : la fouille. On brosse la terre (bouton ou toucher la zone) ; brosser trop vite fend l'os (3 fentes = brisé).
+// 14 coups de brosse posés (pas plus d'un toutes les 0,32 s) dégagent l'os.
+function fouille({ Z, info, fin }) {
+  const N = 240, c = H('canvas', { width: N, height: N / 2, style: 'width:min(260px,70vw);display:block;margin:0 auto;touch-action:none;cursor:pointer;image-rendering:pixelated' }), x = c.getContext('2d');
+  const b = H('button', { textContent: FOUILLE_TXT.brosse, style: 'min-height:44px;display:block;margin:8px auto 0;padding:0 18px' });
+  info.textContent = FOUILLE_TXT.aide; Z.append(c, b);
+  let terre = 14, fentes = 0, der = 0;
+  const dessin = () => {
+    x.fillStyle = '#5a3e26'; x.fillRect(0, 0, N, N / 2);
+    x.fillStyle = '#efe6d0'; x.fillRect(40, 52, 160, 16); x.beginPath(); x.arc(40, 52, 14, 0, 7); x.arc(40, 68, 14, 0, 7); x.arc(200, 52, 14, 0, 7); x.arc(200, 68, 14, 0, 7); x.fill();   // l'os
+    x.strokeStyle = '#7a2a20'; x.lineWidth = 3; for (let k = 0; k < fentes; k++) { x.beginPath(); x.moveTo(80 + k * 40, 50); x.lineTo(90 + k * 40, 62); x.lineTo(82 + k * 40, 72); x.stroke(); }
+    for (let k = 0; k < terre * 12; k++) { x.fillStyle = k % 3 ? '#8a6a44' : '#a8845a'; x.fillRect((k * 53) % N, ((k * 29) % (N / 2)), 14, 10); }   // terre qui reste
+  };
+  const brosse = () => {
+    const t0 = performance.now(); if (t0 - der < 320) { fentes++; info.textContent = FOUILLE_TXT.vite; } else { terre--; info.textContent = FOUILLE_TXT.bien; }
+    der = t0; dessin(); if (fentes >= 3) return fin(false); if (terre <= 0) return fin(true);
+  };
+  c.onpointerdown = brosse; b.onclick = brosse; dessin();
+}
 function batee({ Z, info, fin, t }) {
   const N = 240, c = H('canvas', { width: N, height: N, style: 'width:min(240px,58vh);height:min(240px,58vh);touch-action:none;display:block;margin:0 auto;cursor:grab' }), x = c.getContext('2d'), b = H('button', { textContent: RIV_TXT.tourner, style: 'min-height:48px;min-width:140px;margin:8px auto;display:block' });
   info.textContent = RIV_TXT.aide; Z.append(c, b);
