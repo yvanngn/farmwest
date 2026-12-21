@@ -14,7 +14,7 @@ HEADFIX = {}   # 27/11 (nuit) : plus de tête reprise (le corps restait tourné 
 HS = {'hero_hv': 44, 'hero_fm': 40, 'hero_hr': 44, 'hero_fa': 42}   # 03/12 : le ranchero (chapeau compris) et l'aventurière   # 💡 vagabond un peu plus grand que le héros (42, grand et mince) ; mécano plus petite (décrite petite)
 SHEETS = [   # nom, image, cases de profil dessinées vers la droite (→ retournées)
     ('hero_hv_n', 'docs/sprites/heros-vagabond-v3.png', ()),   # 21/12 : v3 = profil refait par Gemini (heros-vagabond-profil-gemini.jpg, tourné à gauche, torse de profil partout) ;   # 02/12 : v2 = corps des cases 1 et 3 retourné (torse dans le sens de la tête) ;   # profil : cases 2 et 4 dessinées entièrement vers la droite → retournées (27/11 nuit, demande de l'utilisateur)
-    ('hero_fm_n', 'docs/sprites/heroine-mecano-v2.png', ()),
+    ('hero_fm_n', 'docs/sprites/heroine-mecano-v3.png', ()),   # 21/12 : v3 = profil refait par Gemini (heroine-mecano-profil-gemini.jpg)
     ('hero_hr_n', 'docs/sprites/heros-ranchero.jpg', ()),   # 03/12 : nouveau héros, le ranchero
     ('hero_fa_n', 'docs/sprites/heroine-aventuriere.jpg', ()),   # 03/12 : nouvelle héroïne, l'aventurière   # 01/12 : heroine-mecano-v2.png = l'original dont la tête des cases 2 et 4 (tournée à droite, corps à gauche) est retournée : tout regarde à gauche   # 27/11 (soir) : cases 1 et 3 tournées vers la gauche, 2 et 4 vers la droite → on ne retourne que 2 et 4 (avant : tout, d'où une tête à l'envers une image sur deux)
 ]
