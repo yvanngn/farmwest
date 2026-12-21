@@ -116,6 +116,14 @@ export const ITEMS = {
   slime: { n: 'Gelée', p: 5, i: '🟢' },
   oak_wood: { n: 'Bois de chêne', p: 8, i: '🪵' },                       // lot 30b : bois plus robuste (dédale profond) 💡 prix
   griffe_marmotte: { n: 'Griffe de marmotte', p: 30, i: '🦴' },
+  // 22/12 : trouvailles du pistage (💡 prix)
+  bois_cerf: { n: 'Bois de cerf tombé', p: 40, i: '🦌' }, bois_cerf_royal: { n: 'Bois de cerf royal', p: 160, i: '🦌' },
+  poils_ours: { n: 'Touffe de poils d’ours', p: 35, i: '🐻' }, griffe_ours: { n: 'Griffe d’ours perdue', p: 150, i: '🐾' },
+  poils_coyote: { n: 'Poils de coyote', p: 25, i: '🐺' }, croc_coyote: { n: 'Croc de coyote perdu', p: 110, i: '🦷' },
+  plume_aigle: { n: 'Plume d’aigle', p: 45, i: '🪶' }, plume_doree: { n: 'Plume dorée', p: 200, i: '🪶' },
+  mue_serpent: { n: 'Mue de serpent', p: 30, i: '🐍' }, sonnette: { n: 'Sonnette de crotale', p: 120, i: '🐍' },
+  laine_bison: { n: 'Laine de bison', p: 40, i: '🦬' }, corne_bison: { n: 'Corne de bison perdue', p: 170, i: '🦬' },
+  nid_vide: { n: 'Nid abandonné', p: 20, i: '🪺' }, perle: { n: 'Perle', p: 220, i: '🫧' },
   tissu: { n: 'Tissu', p: 15, i: '🧵', buy: 40 },   // 27/11 (lot 9) : vendu par le troll 💡   // 25/11 : butin rare des monstres (forge d'Igor)
   pantalon_force: { n: 'Pantalon de forgeron', p: 120, i: '👖', keep: true, equip: 'jambes', atk: 3 },   // 25/11 : forgé chez Igor, +3 dégâts          // lot 30b : composant rare (fabrications à venir) 💡 prix
   viande_marmotte: { n: 'Viande de marmotte', p: 12, i: '🥩' },          // lot 30b : pour la cuisine (recettes à venir) 💡 prix
