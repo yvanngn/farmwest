@@ -55,7 +55,7 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 - [x] Au nord de la ferme, un **sentier** (panneau : ↑ la carrière, → le cimetière) ; le **cimetière** à l'est (tombes, allée). Les hululements des premières nuits mènent vers lui ; il n'apparaît plus sur la ferme.
 - [x] **Le voir** (la nuit) lance la quête secondaire. On ne peut pas lui parler… avant le **Ghostbuster** d'Igor (**niveau 6**, le creux du milieu de partie : 5 minerais de fer — il n'y a pas de lingot dans le jeu —, 30 pierres, 3 rubis, 2 émeraudes).
 - [x] Il veut trouver la paix : son corps est enterré quelque part. Les habitants ont tous **une rumeur** (nouveau sujet « 👻 Le fantôme du cimetière ? ») ; **Rouky** donne le bon indice : son **abri**, à côté de sa cabane, a été bâti là où il y a eu un crime. **1 000 $** pour qu'il le rebâtisse, **500 coups de pioche** (bois et pierres), le **squelette** apparaît → au fantôme : **400 XP** (fin de la première partie). Il reste, veut vivre au village : un **mausolée** à bâtir dans la zone résidentielle (200 bois, 300 pierres, au marteau) → il devient un **habitant**, visible de tous, devant son mausolée.
-- [ ] ⏳ Dessins (fantôme, tombes, abri, mausolée) : émojis en attendant Gemini ; l'abri est **rebâti par Rouky 3 jours après** (04/12). Le fantôme **luit dans la nuit** (son propre halo), et on le voit bien.
+- [x] Dessins faits (20/12 : cimetière d après la planche Gemini cimetiere-1.jpg ; fantôme : planche esprit2) ; l'abri est **rebâti par Rouky 3 jours après** (04/12). Le fantôme **luit dans la nuit** (son propre halo), et on le voit bien.
 
 ## Corrections du 04/12
 - [x] L'outil `textes-vers-registre` aplatissait les listes de textes : corrigé (les règles des fêtes sont restaurées).
