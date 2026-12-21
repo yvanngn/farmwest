@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.213** — 2026-12-21 12:14 — Parasol de l'apprenti sous la pluie
 - **0.6.212** — 2026-12-21 10:37 — L'apprenti d'Ed : transat au port, barque vers le sud
 - **0.6.211** — 2026-12-21 02:04 — audit de nuit
 - **0.6.210** — 2026-12-21 00:06 — Perfs : ombres en cache, arbres et ombre en une copie, cache des décors sans vidage

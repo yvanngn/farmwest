@@ -216,7 +216,7 @@ export function routineSteps(id, S) {
     const from = pick(h, k); let place = pick(p, k + 1);
     if (place.endsWith('?')) { if ((d + k) % 2) return; place = place.slice(0, -1); }
     if (place === 'balade') { const N = NPC_WALKS[id]; if (N && N.every && S.day % N.every) place = 'travail'; }   // une promenade « tous les N jours »
-    if (rainy(S) && place !== 'mairie' && place !== 'absent' && !(place === 'travail' && !TRAVAIL_DEHORS.includes(id))) place = 'maison';   // 07/12 (l'utilisateur) : jour de pluie, chacun reste chez soi (sauf au travail sous un toit)
+    if (rainy(S) && place !== 'mairie' && place !== 'absent' && !(id === 'apprenti' && (place === 'transat' || place === 'quai')) && !(place === 'travail' && !TRAVAIL_DEHORS.includes(id))) place = 'maison';   // 07/12 (l'utilisateur) : jour de pluie, chacun reste chez soi (sauf au travail sous un toit ; 21/12 : l'apprenti reste sur son transat, parasol ouvert)
     if (S.weather === 'storm' && place === 'saloon' && from >= 1080) place = 'maison';   // 04/12 : l'orage gronde, chacun rentre chez soi le soir
     if (S.weather === 'drought' && (place === 'balade' || place === 'place') && from >= 720 && from < 1020) place = 'saloon';   // 04/12 : en pleine chaleur, à l'ombre du saloon
     if (out.length && out[out.length - 1].k === place) return;

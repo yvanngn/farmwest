@@ -13,3 +13,4 @@ export function apprentiBarque(S) {
   const t = (m - DEPART) / NAVIGUE; if (t >= 1) return null;
   return { x: BARQUE.x + t * 1.5, y: BARQUE.y + t * 6, avec: true };
 }
+export const parasolOuvert = S => S.weather === 'rain' || S.weather === 'storm' || S.weather === 'snow';   // 21/12 (l'utilisateur) : sous la pluie, il reste, parasol ouvert

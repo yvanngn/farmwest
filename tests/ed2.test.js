@@ -36,3 +36,8 @@ test('21/12 : l’apprenti : transat au port l’après-midi, barque vers le sud
   assert.equal(apprentiBarque({ ...S, minute: 1200 }), null, 'partie au sud'); assert.equal(at(1200).scene, 'none');
   assert.equal(apprentiBarque({ ...S, day: 1 }), null, 'pas le lundi');
 });
+test('21/12 : sous la pluie, l’apprenti reste sur son transat, parasol ouvert', async () => {
+  const { placeNPC } = await import('../src/systems/social.js'), { parasolOuvert } = await import('../src/systems/apprenti.js');
+  const S = { year: 1, season: 0, day: 3, minute: 960, weather: 'rain', ed2: { fait: { equilibre: 1 }, vu: {}, servis: [] }, social: {}, quests: {} };
+  const ap = { ...NPCS.apprenti }; placeNPC(ap, S); assert.equal(ap.scene, 'port'); assert.ok(parasolOuvert(S)); assert.ok(!parasolOuvert({ weather: 'sun' }));
+});
