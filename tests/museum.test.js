@@ -11,7 +11,7 @@ test('musée : existe dès le début, relié au ranch, à la fête et à la mont
 test('musée : objets volés uniques, 1 %, pas avant le niveau 8, rapportés au comptoir', () => {
   const lo = mk(0, [0]); assert.equal(rollRelic(lo), null);
   const g = mk(1e6, [0.5]); assert.equal(rollRelic(g), null);   // 50 % ≥ 1 %
-  const h = mk(1e6, [0.001]); const n = Object.keys(RELICS).length, seen = new Set();
+  const h = mk(1e6, [0.001]); const n = Object.keys(RELICS).filter(id => RELICS[id].col !== 'trex' && RELICS[id].col !== 'golden').length, seen = new Set();   // 22/12 : T-rex (fouilles) et Golden Richard (bouteilles) hors des petits tas
   for (let k = 0; k < n + 3; k++) { const id = rollRelic(h); if (id) { assert.ok(!seen.has(id)); seen.add(id); assert.equal(museumAct(h, 18, 8), 'give'); } }
   assert.equal(seen.size, n); assert.equal(museum(h.S).given.length, n);
   assert.equal(museumAct(h, 2, 2), 'case');
