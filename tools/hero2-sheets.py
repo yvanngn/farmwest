@@ -22,7 +22,7 @@ TOOLS = [   # outils (3 × 3 : lever, frapper, après) : nom, image, cases de pr
     ('hero_hv_axe', 'docs/sprites/heros-vagabond-hache.jpg', ()),
     ('hero_hv_pick', 'docs/sprites/heros-vagabond-pioche.jpg', (0, 1, 2)),
     ('hero_fm_axe', 'docs/sprites/heroine-mecano-hache.jpg', (), (4, [[0, 1, 2], [0, 1, 2], [0, 1, 3]])),   # 27/11 : planche 3 × 4 (une case « debout » en trop par rangée) → on garde lever, frapper, après
-    ('hero_fa_axe', 'docs/sprites/heroine-aventuriere-hache-v2.png', (0, 1, 2)),   # 21/12 : profil refait par Gemini (heroine-aventuriere-hache-profil-gemini.jpg, coup devant elle) ; 03/12 : Gemini, fond blanc, profil tourné à droite → retourné
+    ('hero_fa_axe', 'docs/sprites/heroine-aventuriere-hache-v3.png', (0, 1, 2)),   # 21/12 : dos (heroine-aventuriere-hache-dos-gemini.jpg) et profil refaits par Gemini (heroine-aventuriere-hache-profil-gemini.jpg, coup devant elle) ; 03/12 : Gemini, fond blanc, profil tourné à droite → retourné
     ('hero_fa_pick', 'docs/sprites/heroine-aventuriere-pioche.png', ()),   # 03/12 : Gemini (…-gemini.jpg), têtes de pioche de face et de dos refaites par Claude (vues de bout)
     ('hero_hr_axe', 'docs/sprites/heros-ranchero-hache.jpg', ()),   # 03/12 : Gemini, fond blanc, profil déjà vers la gauche
     ('hero_hr_pick', 'docs/sprites/heros-ranchero-pioche.jpg', (0, 1, 2)),   # 03/12 : Gemini, profil tourné à droite → retourné

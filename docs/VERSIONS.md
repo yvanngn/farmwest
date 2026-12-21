@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.221** — 2026-12-21 21:18 — Hache de l'aventurière : dos refait
 - **0.6.220** — 2026-12-21 20:49 — Hache de l'aventurière : profil refait
 - **0.6.219** — 2026-12-21 18:24 — Marche de profil de la mécano refaite
 - **0.6.218** — 2026-12-21 15:49 — Marche de profil du vagabond refaite
