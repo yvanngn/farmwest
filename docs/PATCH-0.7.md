@@ -21,7 +21,7 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 ## Lot 0.7.3 — Halloween au centre-ville ✅ (v0.6.39)
 - [x] Le soir (18 h → minuit), **5 monstres tirés parmi 12** (loup-garou, vampire, momie, méduse, kraken, zombie, mort-vivant, squelette, diable, extraterrestre, insecte géant, gorille), chacun porté par un habitant tiré au hasard (ça change chaque année).
 - [x] On parle à un monstre → **tous les noms des habitants** sont proposés → le bon : des **bonbons** ; les 5 démasqués : la **pochette surprise**.
-- [ ] ⏳ Costumes dessinés (Gemini) à la place de l'émoji du monstre.
+- [x] Costumes dessinés (Gemini) à la place de l'émoji du monstre (les 12, 20/12).
 - [x] **Un seul essai par monstre** (décision du 04/12).
 
 ## Lot 0.7.4 — Fête de la plage ✅ en partie (v0.6.39)

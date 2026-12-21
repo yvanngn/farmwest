@@ -34,7 +34,7 @@ import { CRAFT_LINES, FETE, FRANCK_JEU } from '../data/npcs.js';
 import { franckSaloonTalk } from './saloon.js';
 import { mystVetoTalk } from './veto.js';
 import { mystTalk } from './myst.js';
-import { suzieTalk, jadeTalk, edInviteTalk } from './famille.js';
+import { suzieTalk, jadeTalk, edInviteTalk, jadeFuguee } from './famille.js';
 import { jojoTalk } from './wild.js';
 import { primeTalk } from './primes.js';
 import { coupTalk } from './coupsdemain.js';   // 17/12
@@ -255,6 +255,7 @@ const placesFin = () => (FIN ||= (() => { const L = [], cx = MAUSOLEE.x + 1, cy 
   return L.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy)); })());
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (finEnCours(S)) { const p = placeFin(S, n.id, placesFin()); if (p) { n.scene = 'quartier'; n.x = p.x; n.y = p.y; n.walking = false; n.sleeping = false; n.dir = n.x < MAUSOLEE.x ? 3 : 2; return; } }
+  if (n.id === 'jade' && jadeFuguee(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; n._virt = null; return; }   // 21/12 : pendant la fugue, Jade n'est plus à sa place (elle est au fond de la forêt)
   if (n.id === 'redrhum') { const p = rrPlace(S); n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.sleeping = false; return; }   // 04/12 : Red Rhum (année 2)
   { const p = placeFete(S, n.id); if (p) { n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; n.sleeping = false; n.dir = 0; return; } }   // 04/12 (patch 0.7) : tout le monde à la fête
   // 02/12 (l'utilisateur) : personne ne tient l'étal. Tant que Hailey ne nous l'a pas présenté, elle l'attend devant (elle y va à

@@ -18,3 +18,10 @@ test('20/12 : Suzie et Jade, de 3 à 10 cœurs', () => {
   assert.ok(jadeTalk(g, say, 10)); S.scene = 'foret'; try { va(); } catch (e) { /* combat : vrai jeu */ } assert.ok(S.jade2.trouvee);
   h.battle('win'); assert.ok(suzieTalk(g, say, 10)); assert.ok(S.jade2.fait.fugue);
 });
+test('21/12 : pendant la fugue, Jade n\'est plus à sa place', async () => {
+  const { placeNPC } = await import('../src/systems/social.js');
+  const S = { inv: {}, scene: 'quartier', x: 1, y: 1, day: 3, season: 0, year: 1, minute: 600 }, n = { id: 'jade', scene: 'quartier', x: 5, y: 5, home: 'quartier', inside: { x: 5, y: 5 } };
+  placeNPC(n, S); const avant = n.scene, x0 = n.x;
+  S.jade2 = { fait: {}, vu: { fugue: 1 } }; n.scene = 'quartier'; placeNPC(n, S); assert.equal(n.scene, 'none', 'cachée pendant la fugue');
+  S.jade2.fait.fugue = 1; placeNPC(n, S); assert.equal(n.scene, avant); assert.equal(n.x, x0);
+});

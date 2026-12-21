@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.211** — 2026-12-21 02:04 — audit de nuit
 - **0.6.210** — 2026-12-21 00:06 — Perfs : ombres en cache, arbres et ombre en une copie, cache des décors sans vidage
 - **0.6.209** — 2026-12-20 23:46 — Histoires de Suzie et de Jade
 - **0.6.208** — 2026-12-20 23:41 — Ed chasseur de primes ; le cocher Eastwood reprend le vieux cheval

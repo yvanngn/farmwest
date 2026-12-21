@@ -1,33 +1,37 @@
-# Audit automatique du code — 19/12/2026 02:11:04 (v0.6.169)
+# Audit automatique du code — 21/12/2026 02:00:47 (v0.6.210)
 
 Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé). Ce sont des **pistes** : chaque ligne se vérifie avant de supprimer ou corriger (noms construits à la volée, chargements dynamiques).
 
 | Contrôle | Nombre |
 |---|---|
 | Fichiers de src/ jamais chargés par le jeu | 1 |
-| Exports jamais utilisés | 21 |
-| Images / sons jamais cités (sûr / probable) | 0 / 19 (0 Mo) |
+| Exports jamais utilisés | 25 |
+| Images / sons jamais cités (sûr / probable) | 24 / 19 (0.2 Mo) |
 | Images > 300 Ko | 14 |
 | Fichiers de code > 600 lignes ou 60 Ko | 8 |
-| Champs de S créés à la volée (hors defaultState()) | 2 |
+| Champs de S créés à la volée (hors defaultState()) | 11 |
 | Entorses aux règles dans src/systems | 0 |
 | Textes écrits en dur (toast / bulle) | 0 |
-| Commentaires « plus tard / provisoire / TODO » | 95 |
-| Fichiers systems/net/core sans test direct | 6 / 134 |
+| Commentaires « plus tard / provisoire / TODO » | 98 |
+| Fichiers systems/net/core sans test direct | 6 / 141 |
 
 ## Fichiers de src/ jamais chargés par le jeu (1)
 - `src/render/sheets.js` (utilisé par des tests)
 
-## Exports jamais utilisés ailleurs (21)
+## Exports jamais utilisés ailleurs (25)
 - `src/data/aide-deblocage.js` → `RUBRIQUES_AIDE` (seulement dans les tests)
 - `src/data/fish.js` → `EAU_DOUCE` (seulement dans les tests)
 - `src/net/server.js` → `savedName` (seulement dans les tests)
 - `src/render/tenue.js` → `MANNEQUINS` (seulement dans les tests)
 - `src/render/tenue.js` → `GESTE_OUTIL` (seulement dans les tests)
 - `src/render/tenue.js` → `rangeeGeste` (seulement dans les tests)
+- `src/systems/ed2.js` → `edMiTemps` (seulement dans les tests)
+- `src/systems/famille.js` → `jadeFuguee`
 - `src/systems/farms.js` → `neighborLot` (seulement dans les tests)
 - `src/systems/fil.js` → `filFini`
+- `src/systems/lunafranck.js` → `franckAllie` (seulement dans les tests)
 - `src/systems/mail.js` → `tisaneMail` (seulement dans les tests)
+- `src/systems/manu.js` → `dettesFranckEffacees` (seulement dans les tests)
 - `src/systems/primes.js` → `nbPrises` (seulement dans les tests)
 - `src/systems/stand.js` → `demandsOn` (seulement dans les tests)
 - `src/systems/stand.js` → `PRICE_STEPS`
@@ -41,9 +45,18 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 - `src/world/map.js` → `isPlatform` (seulement dans les tests)
 - `src/world/scenes.js` → `estMont`
 
-## Champs de sauvegarde créés à la volée (absents de defaultState() : à vérifier à la migration et au chargement d'une vieille partie) (2)
+## Champs de sauvegarde créés à la volée (absents de defaultState() : à vérifier à la migration et au chargement d'une vieille partie) (11)
 - `S.debut` (src/systems/debut.js)
+- `S.ed2` (src/systems/ed2.js)
+- `S.franck` (src/systems/lunafranck.js, src/systems/manu.js)
+- `S.hailey` (src/systems/hailey.js)
+- `S.jade2` (src/systems/famille.js)
+- `S.luna` (src/systems/lunafranck.js)
+- `S.manu` (src/systems/manu.js)
+- `S.myst` (src/systems/myst.js)
 - `S.perdus` (src/systems/chariots.js)
+- `S.simplet` (src/systems/simplet.js)
+- `S.suzie` (src/systems/famille.js)
 
 ## Entorses aux règles d'architecture (src/systems : pas de hasard, d'heure ni de DOM directs) (0)
 Rien à signaler.
@@ -51,8 +64,31 @@ Rien à signaler.
 ## Textes écrits en dur dans le code (à passer dans le registre des textes) (0)
 Rien à signaler.
 
-## Images et sons jamais cités — sûrs (0)
-Rien à signaler.
+## Images et sons jamais cités — sûrs (24)
+- `assets/decors/lg_ail.webp` (10 Ko)
+- `assets/decors/lg_citrouille.webp` (10 Ko)
+- `assets/decors/lg_concombre.webp` (10 Ko)
+- `assets/decors/lg_haricot.webp` (10 Ko)
+- `assets/decors/lg_oignon.webp` (10 Ko)
+- `assets/decors/lg_petits_pois.webp` (10 Ko)
+- `assets/decors/lg_tomate.webp` (10 Ko)
+- `assets/decors/mt_eglantier_vide.webp` (10 Ko)
+- `assets/decors/mt_genevrier_vide.webp` (10 Ko)
+- `assets/decors/lg_carrot.webp` (9 Ko)
+- `assets/decors/lg_poivron.webp` (9 Ko)
+- `assets/decors/mt_airelle_vide.webp` (9 Ko)
+- `assets/decors/mt_sureau_vide.webp` (9 Ko)
+- `assets/decors/lg_betterave.webp` (8 Ko)
+- `assets/decors/lg_chou.webp` (8 Ko)
+- `assets/decors/lg_courgette.webp` (8 Ko)
+- `assets/decors/lg_navet.webp` (8 Ko)
+- `assets/decors/lg_panais.webp` (8 Ko)
+- `assets/decors/lg_pomme_de_terre.webp` (8 Ko)
+- `assets/decors/lg_radis.webp` (8 Ko)
+- `assets/decors/lg_chou_frise.webp` (7 Ko)
+- `assets/decors/lg_laitue.webp` (7 Ko)
+- `assets/decors/lg_poireau.webp` (7 Ko)
+- `assets/decors/lg_epinard.webp` (6 Ko)
 
 ## Images et sons peut-être inutilisés (nom cité seul, chargement construit ?) (19)
 - `assets/sheets/hero_f_axe.zones.webp` (2 Ko)
@@ -94,11 +130,11 @@ Rien à signaler.
 ## Fichiers de code longs (8)
 - `src/render/sheets.js` (61 lignes, 3107 Ko)
 - `src/render/mapimage.js` (3 lignes, 458 Ko)
-- `src/render/renderer.js` (1292 lignes, 139 Ko)
-- `src/world/scenes.js` (1626 lignes, 133 Ko)
-- `src/render/sprites.js` (859 lignes, 75 Ko)
-- `src/data/npcs.js` (727 lignes, 62 Ko)
-- `src/main.js` (679 lignes, 57 Ko)
+- `src/render/renderer.js` (1351 lignes, 149 Ko)
+- `src/world/scenes.js` (1649 lignes, 140 Ko)
+- `src/render/sprites.js` (866 lignes, 76 Ko)
+- `src/data/npcs.js` (739 lignes, 63 Ko)
+- `src/main.js` (686 lignes, 57 Ko)
 - `src/vendor/common.js` (671 lignes, 33 Ko)
 
 ## Fichiers de docs de plus de 1,5 Mo (dépôt alourdi) (3)
@@ -107,11 +143,11 @@ Rien à signaler.
 - `docs/sprites/carriere_haut-v3.png` (2.6 Mo)
 
 ## Systèmes sans test direct (du plus long au plus court) (6)
-- `src/systems/placement.js` (34 lignes, touché indirectement par 110 tests)
-- `src/systems/quarry.js` (26 lignes, touché indirectement par 110 tests)
+- `src/systems/placement.js` (34 lignes, touché indirectement par 119 tests)
+- `src/systems/quarry.js` (26 lignes, touché indirectement par 119 tests)
 - `src/core/events.js` (10 lignes, touché indirectement par 82 tests)
-- `src/systems/histoire.js` (9 lignes, touché indirectement par 110 tests)
-- `src/systems/rythme.js` (6 lignes, touché indirectement par 110 tests)
+- `src/systems/histoire.js` (9 lignes, touché indirectement par 119 tests)
+- `src/systems/rythme.js` (6 lignes, touché indirectement par 119 tests)
 - `src/core/hash.js` (3 lignes, touché indirectement par 6 tests)
 
 ## Systèmes qui parlent au réseau (à vérifier en solo ET en multi) (12)
@@ -128,9 +164,9 @@ Rien à signaler.
 - `src/systems/time.js`
 - `src/systems/trade.js`
 
-## Commentaires « plus tard / provisoire / TODO » par fichier (30)
+## Commentaires « plus tard / provisoire / TODO » par fichier (32)
 - `src/render/sheets.js` : 51
-- `src/world/scenes.js` : 6
+- `src/world/scenes.js` : 7
 - `src/data/npcs.js` : 5
 - `src/render/sprites.js` : 3
 - `src/data/items.js` : 2
@@ -139,6 +175,8 @@ Rien à signaler.
 - `src/systems/rouky.js` : 2
 - `src/data/aide.js` : 1
 - `src/data/chariots.js` : 1
+- `src/data/manu.js` : 1
+- `src/data/myst.js` : 1
 - `src/data/relics.js` : 1
 - `src/main.js` : 1
 - `src/render/decors.js` : 1
@@ -157,5 +195,4 @@ Rien à signaler.
 - `src/systems/level.js` : 1
 - `src/systems/saloon.js` : 1
 - `src/systems/zoo.js` : 1
-- `src/ui/coupjeux.js` : 1
-- `src/ui/minijeux.js` : 1
+- … et 2 de plus (voir docs/audit-auto.json)

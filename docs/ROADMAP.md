@@ -114,7 +114,7 @@ Réponses de l'utilisateur : un **cocher** conduit la diligence (peut-être un P
 - [x] Au **rond-point**, Myst fait **choisir une des 4 fermes** (en multijoueur, une ferme prise par un autre joueur est indiquée et refusée).
 - [x] Conseils de fin (tente, liste des tâches, plan, où habite Myst), puis le héros est **déposé devant sa ferme** et le plan s'ouvre.
 - Les parties déjà commencées ne rejouent pas ce début.
-- [ ] Plus tard : le **cocher** en PNJ ; la **diligence débloquée au niveau 10**, avec **un arrêt à chaque carrefour** (décision du 18/11).
+- [ ] Plus tard : ~~le **cocher** en PNJ~~ (fait le 20/12 : Eastwood, à la gare) ; la **diligence débloquée au niveau 10**, avec **un arrêt à chaque carrefour** (décision du 18/11).
 
 ## Lot 4 — Nouvelles quêtes du début ✅ (17/11/2026, v0.1.11)
 Réponses de l'utilisateur : la **pelle** est dans la grange une fois réparée ; la **pioche** reste contre la grange ; chaque ferme a un **grand arbre incassable** au pied duquel on trouve la **hache** ; on ne peut **jamais avoir deux fois le même outil** (multijoueur) ; la **quête du bijou d'Igor est supprimée** (dialogues nettoyés) ; le **coffre devient une quête principale**.
