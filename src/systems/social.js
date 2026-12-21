@@ -18,7 +18,8 @@ import { manuTalk, offreTalk } from './manu.js';
 import { lunaTalk as lunaHistoire, franckTalk, telegrapheOk, telegrapheTalk } from './lunafranck.js';
 import { igorTalk } from './igor.js';   // 19/12
 import { edTalk, edSoinTalk } from './ed.js';
-import { edBarTalk, edMiTemps } from './ed2.js';   // 20/12 : Ed, ancien chasseur de primes   // 19/12
+import { edBarTalk, edMiTemps } from './ed2.js';
+import { apprentiBarque } from './apprenti.js';   // 21/12   // 20/12 : Ed, ancien chasseur de primes   // 19/12
 import { add as addItem } from './inventory.js';
 import { ITEMS } from '../data/items.js';
 import { BIRTHDAYS } from '../data/birthdays.js';
@@ -236,6 +237,7 @@ export function routineSpot(n, k) {
   const h = nameHash(n.id);
   if (k === 'maison') return n.home ? { scene: n.home, ...(n.inside || { x: 3.5, y: 4.6 }) } : { scene: 'none' };
   if (k === 'travail') return n.worker ? { scene: n.worker.scene, ...n.worker.at } : n.day ? { scene: n.outScene || n.dayScene || 'town', ...n.day } : vendorSpot(n) || { scene: 'none' };   // 04/12 : un vendeur « au travail » est dans sa boutique
+  if (n.spots && n.spots[k]) return n.spots[k];   // 21/12 : lieux propres à un habitant (l'apprenti : transat, quai)
   if (k === 'balade') { const w = (n.walks || [])[0]; return w ? { scene: w.scene, ...w.at } : routineSpot(n, 'place'); }
   // 04/12 (I9, tools/routines.mjs) : deux habitants tiraient parfois le même point de balade (l'un dans l'autre) : petit décalage selon le nom
   const i0 = Object.keys(ROUTINES).indexOf(n.id), ix = i0 >= 0 ? i0 : Object.keys(ROUTINES).length + h % 7;   // (un rang par habitant : jamais le même décalage ; 07/12 : aussi pour Mme Lilly, Jade, Lony)
@@ -277,11 +279,12 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.mystic) return placeMyst(n, S);
   if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
   if (n.id === 'apprenti' && !edMiTemps(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; return; }   // 21/12 : l'apprenti n'arrive qu'avec Ed à mi-temps
+  if (n.id === 'apprenti') { const b = apprentiBarque(S); if (b && b.avec) { n.scene = 'port'; n.x = b.x + .7; n.y = b.y + .3; n.walking = false; n.sleeping = false; n.dir = 0; return; } }   // 21/12 : dans sa barque, vers le sud
   if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0];
     const R = routineNow(n.id, S), k = R.k, p = routineSpot(n, k); n.where = k; n.sleeping = false;
     const p0 = R.prev && R.prev !== k ? routineSpot(n, R.prev) : null, w = p0 && p0.scene !== 'none' ? walkBetween(p0, p, (S.minute - R.from) / Math.min(ROUTINE_MAX_MIN, trajetMin(p0, p))) : null;   // 27/11 (nuit) : il marche jusque-là (07/12 : au pas, par le chemin le plus court)
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; return; }
-    n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); return; }
+    n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); if (k === 'transat') { n.sleeping = true; n.dir = 0; } return; }   // 21/12 : l'apprenti somnole sur son transat
   if (n.id === 'lony') { const p = placeLony(n, S); if (p) { n.scene = p.scene; n.walking = false; n.sleeping = false; return; } }   // 06/12 (niveau 9) : Lony n'est là qu'après le niveau 9
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable

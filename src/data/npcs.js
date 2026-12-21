@@ -723,11 +723,12 @@ NPCS.merlin = MERLIN;
 // Le matin, le bar est tenu par l'apprenti, qui a répondu à l'annonce d'Ed. N'existe qu'une fois Ed à mi-temps. Répliques 🆕.
 export const APPRENTI = {
   id: 'apprenti', name: "L'apprenti", title: 'apprenti barman', de: 'de lui', color: '#8aa86a', voice: 'voiceFranck',
-  look: { folk: 'apprenti', body: 'h' }, worker: { scene: 'bar', at: { x: 10.5, y: 4.4 }, from: 660, to: 780 },
-  traits: ['Apprenti barman du saloon', 'A répondu à l’annonce d’Ed', 'Tient le bar le matin'],
+  look: { folk: 'apprenti', body: 'h' }, spots: { transat: { scene: 'port', x: 30.5, y: 7.4 }, quai: { scene: 'port', x: 19.5, y: 16.6 } }, worker: { scene: 'bar', at: { x: 10.5, y: 4.4 }, from: 660, to: 780 },
+  traits: ['Apprenti barman du saloon', 'A répondu à l’annonce d’Ed', 'Tient le bar le matin', 'L’après-midi sur son transat au port', 'Rentre chez lui en barque, vers le sud'],
   taste: { adore: [], aime: ['berry_cooked', 'bread'], naime: ['slime'], deteste: [] },   // 💡
   story: [{ h: 0, t: "Salut ! C'est moi qui tiens le bar le matin. Ed revient après midi." }],
   chat: ["Ed m'apprend le métier. Il dit que je sers trop doucement.", "Le matin, c'est calme. Ed est aux mines, je crois.", "Qu'est-ce que je te sers ?"],
+  chatAway: ["Rien de mieux qu'un transat après le service.", "Ma barque ? Désolé, personne n'y monte à part moi.", "Le soir, je rentre par la mer, vers le sud."],
   questions: []
 };
 NPCS.apprenti = APPRENTI;   // 14/12 : Merlin le magicien, dans sa tour au pied de la montagne

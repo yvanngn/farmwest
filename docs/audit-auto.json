@@ -1,6 +1,6 @@
 {
- "date": "21/12/2026 02:00:47",
- "version": "0.6.210",
+ "date": "21/12/2026 10:37:22",
+ "version": "0.6.211",
  "deadFiles": [
   {
    "file": "src/render/sheets.js",
@@ -40,13 +40,8 @@
    "tests": true
   },
   {
-   "file": "src/systems/ed2.js",
-   "name": "edMiTemps",
-   "tests": true
-  },
-  {
-   "file": "src/systems/famille.js",
-   "name": "jadeFuguee",
+   "file": "src/systems/apprenti.js",
+   "name": "QUAI",
    "tests": false
   },
   {
@@ -423,8 +418,8 @@
   },
   {
    "file": "src/render/renderer.js",
-   "lines": 1351,
-   "kb": 149
+   "lines": 1368,
+   "kb": 150
   },
   {
    "file": "src/world/scenes.js",
@@ -438,8 +433,8 @@
   },
   {
    "file": "src/data/npcs.js",
-   "lines": 739,
-   "kb": 63
+   "lines": 752,
+   "kb": 65
   },
   {
    "file": "src/main.js",
@@ -754,6 +749,14 @@
     "world-animals-market.test.js"
    ],
    "indirect": 49
+  },
+  {
+   "file": "src/systems/apprenti.js",
+   "lines": 17,
+   "direct": [
+    "ed2.test.js"
+   ],
+   "indirect": 118
   },
   {
    "file": "src/systems/battle.js",
@@ -1798,7 +1801,7 @@
   },
   {
    "file": "src/systems/social.js",
-   "lines": 415,
+   "lines": 420,
    "direct": [
     "cachette.test.js",
     "carriere.test.js",
@@ -1807,6 +1810,8 @@
     "coupsdemain.test.js",
     "craftquests.test.js",
     "debut.test.js",
+    "ed2.test.js",
+    "famille.test.js",
     "fete.test.js",
     "ghost.test.js",
     "patch07b.test.js",
@@ -1819,7 +1824,7 @@
     "week.test.js",
     "world-animals-market.test.js"
    ],
-   "indirect": 101
+   "indirect": 99
   },
   {
    "file": "src/systems/stair.js",

@@ -239,6 +239,7 @@ import { mtImg } from './town.js';
 import { newDecorFrame } from './decors.js';
 import { animauxIci, flashIci, enFlash, mystAnimaux } from '../systems/myst.js';
 import { clientsIci } from '../systems/ed2.js';
+import { apprentiBarque, TRANSAT } from '../systems/apprenti.js';   // 21/12
 import { familleIci } from '../systems/famille.js';
 import { MONSTRES } from '../systems/fetes.js';
 const MONT_TREES = ['montagne', 'mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];
@@ -801,6 +802,7 @@ let swing = null;
     }
     // 04/12 (patch 0.7) : décors de la fête en cours (tirés chaque année) et costumes d'Halloween (un monstre par-dessus l'habitant)
     if (scene === 'montagne') { const T0 = TOUR_MERLIN, P = PORTE_MINES; list.push({ z: T0.y + T0.h - .1, d: () => drawTourMerlin(ctx, T0.x * T, T0.y * T, now) }); list.push({ z: P.y + .9, d: () => drawPorteMines(ctx, P.x * T, P.y * T, !!(S.magie && S.magie.on), now) }); }   // 14/12
+    if (scene === 'port') { list.push({ z: TRANSAT.y + .5, d: () => drawTransat(ctx, TRANSAT.x * T, TRANSAT.y * T) }); const b = apprentiBarque(S); if (b) list.push({ z: b.y + .2, d: () => drawBarque(ctx, Math.round(b.x * T), Math.round(b.y * T), now) }); }   // 21/12 : le transat et la barque de l'apprenti
     if (scene === 'carriere') for (const p of QUARRY_TORCHES) list.push({ z: p.y + 1.05, d: () => drawTorche(ctx, p.x * T, p.y * T, now) });   // 13/12 : torches aux parois
     for (const P of familleIci(S)) list.push({ z: P.y + .5, d: () => { ctx.font = '12px serif'; ctx.textAlign = 'center'; ctx.fillText(P.e, P.x * T + 8, P.y * T + 14 - Math.abs(Math.sin(now / 280 + P.x)) * 2); } });   // 20/12 : Suzie et Jade
     for (const P of clientsIci(S)) list.push({ z: P.y + .5, d: () => { ctx.font = '12px serif'; ctx.textAlign = 'center'; ctx.fillText(P.e, P.x * T + 8, P.y * T + 14); ctx.fillText('🍺', P.x * T + 14, P.y * T + 2 - Math.abs(Math.sin(now / 250 + P.x)) * 2); } });   // 20/12 : clients du rush d'Ed
@@ -1217,6 +1219,21 @@ function drawTourMerlin(ctx, x, y, now) {
   R(22, 58, 20, 22, '#4a2e14'); R(22, 58, 20, 2, '#2a1a10'); R(30, 58, 1, 22, '#2a1a10'); R(37, 69, 2, 2, '#eea23a');   // porte
   for (let k = 0; k < 14; k++) { const w = 70 - k * 5; R(32 - w / 2, -2 - k * 4, w, 4, k % 2 ? '#5a3a9a' : '#6a4aaa'); }   // toit conique
   R(30, -62, 4, 6, '#f2c832'); R(31, -66, 2, 4, '#f2c832');   // étoile
+}
+// 21/12 : le transat de l'apprenti (toile rayée) et sa barque (qui tangue un peu)
+function drawTransat(ctx, x, y) {
+  const R = px(ctx, x, y);
+  R(1, 15, 30, 3, 'rgba(0,0,0,.18)');   // ombre
+  R(2, 6, 2, 10, '#6a4426'); R(28, 10, 2, 6, '#6a4426'); R(14, 11, 2, 5, '#5a3620');   // pieds
+  for (let k = 0; k < 7; k++) R(3 + k * 4, 4 + Math.round(k * .9), 4, 6, k % 2 ? '#f4ecd8' : '#3a7ab0');   // toile rayée, dossier relevé à gauche
+  R(2, 3, 2, 8, '#8a5a32'); R(30, 9, 1, 2, '#8a5a32');
+}
+function drawBarque(ctx, x, y, now) {
+  const R = px(ctx, x, y + Math.round(Math.sin(now / 700)));
+  R(-1, 12, 34, 3, 'rgba(10,30,50,.35)');   // reflet sombre dans l'eau
+  R(0, 3, 32, 2, '#2a1a10'); R(1, 5, 30, 6, '#8a5a32'); R(3, 11, 26, 2, '#6e4426'); R(2, 5, 28, 1, '#b8875a');   // coque
+  R(4, 6, 24, 3, '#5a3620'); R(9, 6, 2, 4, '#b8875a'); R(21, 6, 2, 4, '#b8875a');   // intérieur et bancs
+  R(26, 1, 1, 6, '#c8b48a'); R(27, 2, 6, 1, '#c8b48a');   // rame
 }
 function drawPorteMines(ctx, x, y, ouverte, now) {
   const R = px(ctx, x, y);

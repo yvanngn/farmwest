@@ -1,11 +1,11 @@
-# Audit automatique du code — 21/12/2026 02:00:47 (v0.6.210)
+# Audit automatique du code — 21/12/2026 10:37:22 (v0.6.211)
 
 Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé). Ce sont des **pistes** : chaque ligne se vérifie avant de supprimer ou corriger (noms construits à la volée, chargements dynamiques).
 
 | Contrôle | Nombre |
 |---|---|
 | Fichiers de src/ jamais chargés par le jeu | 1 |
-| Exports jamais utilisés | 25 |
+| Exports jamais utilisés | 24 |
 | Images / sons jamais cités (sûr / probable) | 24 / 19 (0.2 Mo) |
 | Images > 300 Ko | 14 |
 | Fichiers de code > 600 lignes ou 60 Ko | 8 |
@@ -13,20 +13,19 @@ Généré par `node tools/audit-code.mjs` (analyse statique, rien n'est lancé).
 | Entorses aux règles dans src/systems | 0 |
 | Textes écrits en dur (toast / bulle) | 0 |
 | Commentaires « plus tard / provisoire / TODO » | 98 |
-| Fichiers systems/net/core sans test direct | 6 / 141 |
+| Fichiers systems/net/core sans test direct | 6 / 142 |
 
 ## Fichiers de src/ jamais chargés par le jeu (1)
 - `src/render/sheets.js` (utilisé par des tests)
 
-## Exports jamais utilisés ailleurs (25)
+## Exports jamais utilisés ailleurs (24)
 - `src/data/aide-deblocage.js` → `RUBRIQUES_AIDE` (seulement dans les tests)
 - `src/data/fish.js` → `EAU_DOUCE` (seulement dans les tests)
 - `src/net/server.js` → `savedName` (seulement dans les tests)
 - `src/render/tenue.js` → `MANNEQUINS` (seulement dans les tests)
 - `src/render/tenue.js` → `GESTE_OUTIL` (seulement dans les tests)
 - `src/render/tenue.js` → `rangeeGeste` (seulement dans les tests)
-- `src/systems/ed2.js` → `edMiTemps` (seulement dans les tests)
-- `src/systems/famille.js` → `jadeFuguee`
+- `src/systems/apprenti.js` → `QUAI`
 - `src/systems/farms.js` → `neighborLot` (seulement dans les tests)
 - `src/systems/fil.js` → `filFini`
 - `src/systems/lunafranck.js` → `franckAllie` (seulement dans les tests)
@@ -130,10 +129,10 @@ Rien à signaler.
 ## Fichiers de code longs (8)
 - `src/render/sheets.js` (61 lignes, 3107 Ko)
 - `src/render/mapimage.js` (3 lignes, 458 Ko)
-- `src/render/renderer.js` (1351 lignes, 149 Ko)
+- `src/render/renderer.js` (1368 lignes, 150 Ko)
 - `src/world/scenes.js` (1649 lignes, 140 Ko)
 - `src/render/sprites.js` (866 lignes, 76 Ko)
-- `src/data/npcs.js` (739 lignes, 63 Ko)
+- `src/data/npcs.js` (752 lignes, 65 Ko)
 - `src/main.js` (686 lignes, 57 Ko)
 - `src/vendor/common.js` (671 lignes, 33 Ko)
 

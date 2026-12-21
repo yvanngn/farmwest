@@ -22,7 +22,17 @@ test('21/12 : Ed à mi-temps : aux mines le matin, au bar l’après-midi ; l’
   const ed = { ...NPCS.ed }, ap = { ...NPCS.apprenti }, at = m => { S.minute = m; placeNPC(ed, S); placeNPC(ap, S); return [ed.scene, ap.scene]; };
   assert.deepEqual(at(600), ['none', 'none']);   // 10 h : Ed aux mines, le bar n'ouvre qu'à 11 h
   assert.deepEqual(at(700), ['none', 'bar']);    // 11 h 40 : l'apprenti au bar
-  assert.deepEqual(at(900), ['bar', 'none']);    // 15 h : Ed au bar
-  assert.deepEqual(at(1300), ['bar', 'none']);
+  assert.deepEqual(at(900), ['bar', 'port']);    // 15 h : Ed au bar, l'apprenti au port
+  assert.deepEqual(at(1300), ['bar', 'none']);   // l'apprenti est parti en barque
   S.ed2.fait.equilibre = 0; assert.deepEqual(at(700), ['bar', 'none'], 'avant le mi-temps : Ed toute la journée, pas d’apprenti');
+});
+test('21/12 : l’apprenti : transat au port l’après-midi, barque vers le sud à 18 h', async () => {
+  const { placeNPC } = await import('../src/systems/social.js'), { apprentiBarque } = await import('../src/systems/apprenti.js');
+  const S = { year: 1, season: 0, day: 3, minute: 600, weather: 'sun', ed2: { fait: { equilibre: 1 }, vu: {}, servis: [] }, social: {}, quests: {} };
+  const ap = { ...NPCS.apprenti }, at = m => { S.minute = m; placeNPC(ap, S); return ap; };
+  assert.equal(at(960).scene, 'port'); assert.ok(ap.sleeping, 'sur son transat');
+  assert.equal(apprentiBarque(S).avec, false, 'barque amarrée');
+  S.minute = 1110; const b = apprentiBarque(S); assert.ok(b.avec && b.y > 15.2); assert.equal(at(1110).scene, 'port');
+  assert.equal(apprentiBarque({ ...S, minute: 1200 }), null, 'partie au sud'); assert.equal(at(1200).scene, 'none');
+  assert.equal(apprentiBarque({ ...S, day: 1 }), null, 'pas le lundi');
 });
