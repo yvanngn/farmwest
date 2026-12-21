@@ -6,7 +6,7 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 `src/ui/minijeux.js` ; textes dans le registre (`MSG.fetes`, 🆕 à valider) ; tests : `tests/fetes.test.js`.
 
 ## Lot 0.7.1 — Le socle des fêtes ✅ (v0.6.39)
-- [x] Calendrier (affiché sur le panneau) : 🎶 fête de la plage le 28 de l'été, 🎃 Halloween le 30 de l'automne, 🎄 Noël le 25 de l'hiver, 🌸 fête des fleurs le 28 du printemps (⏳ attend sa description). Annonce le matin.
+- [x] Calendrier (affiché sur le panneau) : 🎶 fête de la plage le 28 de l'été, 🎃 Halloween le 30 de l'automne, 🎄 Noël le 25 de l'hiver, 🌸 fête des fleurs le 28 du printemps. Annonce le matin.
 - [x] Pendant la fête, les habitants sont **tous sur place** (places tirées chaque année parmi les cases libres) ; le Maire près de l'entrée.
 - [x] **Pochette surprise** 🎁 (dans le sac : « Ouvrir » → 100 $ et 4 objets) et **bonbons d'Halloween** 🍬 (+100 énergie et +100 vie).
 - [x] Décors tirés chaque année (cadeaux, bonhomme de neige, bougies / citrouilles, toiles, chauves-souris, fantômes / lanternes, ballons) ; ⏳ dessins Gemini à la place des émojis.
@@ -36,7 +36,7 @@ joueurs d'une partie. Le **Maire explique la règle** à chaque fois, en arrivan
 
 ## (ancien) Fête des fleurs et grande clairière
 - [x] **La grande clairière** : faite (voir 0.7.5).
-- [ ] La fête elle-même : ❓ description à venir de l'utilisateur.
+- [x] La fête elle-même : faite (voir 0.7.5, 04/12).
 
 ## Lot 0.7.6 — Red Rhum, l'année 2 ✅ trois premières étapes (v0.6.40)
 - [x] Dessiné par le code : jeune, blond, cheveux longs, yeux clairs, foulard rouge. Au début de l'année 2, il attend **sur notre ferme** ; on lui indique la zone résidentielle (sa tente, en haut à droite). Puis : il nous **parle mal** (7 jours), il répand des **rumeurs** (un habitant sur trois les répète, l'amitié baisse un peu), puis le **sabotage** (21 jours) : le **train reste à quai**, en panne, et la diligence ne part plus de la gare ; le soir, il rôde à la gare.
