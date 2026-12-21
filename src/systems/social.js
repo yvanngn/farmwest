@@ -47,6 +47,7 @@ import { MSG, fill } from '../data/messages.js';
 import { placeFete, fetesTalk } from './fetes.js';
 import { igorGhostbuster, filHabitant, MAUSOLEE } from './fantome.js';
 import { placeFin, finEnCours } from './fil.js';
+import { placeAckbar, ackbarTalk } from './ackbar.js';   // 22/12 : le vieux trappeur (année 2)
 import { placeLony, lonyTalk, sujetLony, rumeurLony } from './ecole.js';   // 06/12 (niveau 9)
 import { sujetPoissons, donnerPoissons } from './rouky.js';   // 04/12   // 04/12
 import { rrPlace, rrTalk, rumeurRed } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
@@ -108,6 +109,7 @@ export function talk(g, id) {
   if (edSoinTalk(g, id, say)) return true;   // 19/12 : Hailey ou Myst préparent le remède du vieux cheval
   if (perduTalk(g, id, say)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 18/12 : chariot spécial : on rend l'objet perdu
   if (!feteOn(g.S) && coupTalk(g, id, say)) return true;   // 17/12 : un coup de main (jamais avant une quête à proposer ; n'use pas la discussion du jour)
+  if (id === 'ackbar' && ackbarTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 22/12
   if (id === 'lony' && lonyTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 06/12 (niveau 9)
   if (id === 'merlin' && merlinTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 14/12 : la quête de la magie
   if (id === 'redrhum' && rrTalk(g, n)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 04/12
@@ -285,6 +287,7 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
     const p0 = R.prev && R.prev !== k ? routineSpot(n, R.prev) : null, w = p0 && p0.scene !== 'none' ? walkBetween(p0, p, (S.minute - R.from) / Math.min(ROUTINE_MAX_MIN, trajetMin(p0, p))) : null;   // 27/11 (nuit) : il marche jusque-là (07/12 : au pas, par le chemin le plus court)
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; return; }
     n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.dir = k === 'travail' && n.worker ? 0 : restDir(n); if (k === 'transat') { n.sleeping = true; n.dir = 0; } return; }   // 21/12 : l'apprenti somnole sur son transat
+  if (n.id === 'ackbar') { const p = placeAckbar(S); n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.sleeping = false; n.dir = 0; return; }   // 22/12 : Ackbar (année 2)
   if (n.id === 'lony') { const p = placeLony(n, S); if (p) { n.scene = p.scene; n.walking = false; n.sleeping = false; return; } }   // 06/12 (niveau 9) : Lony n'est là qu'après le niveau 9
   if (n.stay) { n.scene = n.home; Object.assign(n, n.inside); n.walking = false; faceP(n, S); return; }   // reste chez lui (Suzie, Jade)
   if (n.worker) { // au travail de longues heures, sinon introuvable

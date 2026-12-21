@@ -749,3 +749,27 @@ export const LONY_TXT = {
     "Merci. Maintenant, Mister Bunny et moi, on a une vraie maison."
   ]
 };   // 04/12 : Red Rhum (année 2)
+// 22/12 (l'utilisateur) : ACKBAR, le vieux trappeur. Il arrive de la montagne au début de l'année 2 : il était perdu et veut
+// s'installer sur la plage, à côté du pêcheur. On l'aide à construire sa cabane ; ensuite il nous apprend le pistage.
+// Barbu, cheveux marron, très longue barbe, chapeau, chemise canadienne. Répliques 🆕 (à valider), étapes et coûts 💡.
+export const ACKBAR = {
+  id: 'ackbar', name: 'Ackbar', title: 'le vieux trappeur', de: "d'Ackbar", color: '#a8743a', voice: 'voiceRouky',
+  look: { folk: 'ackbar', body: 'h' },
+  traits: ['Vieux trappeur', 'Arrivé de la montagne, il s’était perdu', 'S’installe sur la plage, à côté du pêcheur', 'Connaît les pistes des animaux'],
+  taste: { adore: [], aime: ['fish_cooked', 'berry_cooked'], naime: ['slime'], deteste: [] },   // 💡
+  story: [{ h: 0, t: 'Les bêtes laissent toujours une trace. Il suffit de savoir regarder.' }],
+  chat: ['Là-haut, dans la montagne, la neige efface tout. Ici, au moins, le sable garde les traces.', 'Je ne chasse plus. J’ai posé mes pièges il y a longtemps.', 'Le pêcheur, à côté, il ne parle pas beaucoup. Ça me va.'],
+  questions: []
+};
+NPCS.ackbar = ACKBAR;
+export const ACKBAR_TXT = {
+  rencontre: ['Hé… Toi, là. Tu es d’ici ?', 'Je suis Ackbar. Je descends de la montagne. Je me suis perdu, là-haut, des jours et des jours…', 'Je ne veux plus repartir. Cette plage, à côté du pêcheur, ça me plairait bien pour poser ma cabane.', 'Tu m’aiderais à la construire ?'],
+  queteLancee: '🪵 Nouvelle quête : la cabane d’Ackbar',
+  terrain: 'Le terrain d’Ackbar, à côté de la cabane du pêcheur. Il faut un marteau pour bâtir.',
+  manque: '🪵 Étape {n}/{total} : il faut {wood} bois et {stone} pierres dans le sac.',
+  etape: '🔨 Cabane d’Ackbar : étape {n}/{total}',
+  etapes: ['Les fondations ! On dirait que ça va tenir.', 'Les murs montent. Comme au bon vieux temps, dans les bois.', 'Un toit sur ma tête. Je n’en demandais pas plus. Merci, l’ami(e).'],
+  fini: ['Ma cabane… Je n’arrive pas à y croire.', 'Pour te remercier, je vais t’apprendre ce que je sais faire de mieux : suivre les pistes des animaux.', 'Sans leur faire de mal, hein. Je ne chasse plus. Les bêtes laissent toujours quelque chose derrière elles.'],
+  pistageAppris: '🐾 Ackbar t’a appris le pistage',
+  attente: ['Alors, ma cabane ? Le bois et les pierres, c’est toi qui les as !']
+};
