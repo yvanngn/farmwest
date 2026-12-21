@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.215** — 2026-12-21 12:56 — Endormi dehors : fondu, alertes 23 h et 0 h 30, lit de la clinique ; Junior le matin
 - **0.6.214** — 2026-12-21 12:48 — L'apprenti s'appelle Junior
 - **0.6.213** — 2026-12-21 12:14 — Parasol de l'apprenti sous la pluie
 - **0.6.212** — 2026-12-21 10:37 — L'apprenti d'Ed : transat au port, barque vers le sud

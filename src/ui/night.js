@@ -10,7 +10,7 @@ export function createNight({ audio, save }) {
   ov.innerHTML = '<div class="nuit-ciel"></div><div class="nuit-box"><div class="nuit-lune">🌙</div><p class="nuit-reve"></p>'
     + '<div class="nuit-nrj"><span>⚡</span><div class="nuit-barre"><i></i></div><b></b></div><div class="nuit-ventes" hidden></div><small class="nuit-save"></small></div>';
   document.body.appendChild(ov);
-  const reve = ov.querySelector('.nuit-reve'), bar = ov.querySelector('.nuit-barre i'), val = ov.querySelector('.nuit-nrj b'), sv = ov.querySelector('.nuit-save'), ventes = ov.querySelector('.nuit-ventes');
+  const lune = ov.querySelector('.nuit-lune'), reve = ov.querySelector('.nuit-reve'), bar = ov.querySelector('.nuit-barre i'), val = ov.querySelector('.nuit-nrj b'), sv = ov.querySelector('.nuit-save'), ventes = ov.querySelector('.nuit-ventes');
   let timers = [], raf = 0, busy = false;
   const later = (ms, f) => timers.push(setTimeout(f, ms));
   function close() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); ov.classList.remove('on'); busy = false; }
@@ -18,7 +18,7 @@ export function createNight({ audio, save }) {
   let finish = () => {};
   function show(n) {
     close(); busy = true; delete ov.dataset.ready;
-    reve.textContent = ''; sv.textContent = ''; ov.classList.add('on');
+    reve.textContent = ''; sv.textContent = ''; ov.classList.add('on'); ov.classList.toggle('dehors', !!n.dehors); lune.textContent = n.dehors ? '😴' : '🌙';   // 21/12 : endormi dehors
     // 22/11 : le coursier de nuit apporte l'argent de l'étal — total et détail des ventes
     const P = n.paid; ventes.hidden = !P;
     if (P) { const rows = P.sales.map(x => `<li><span>${esc(x.who)} : ${x.n} × ${esc(itemName(x.id))}</span><b>+${x.v} $</b></li>`).join('');
@@ -30,7 +30,7 @@ export function createNight({ audio, save }) {
       if (k < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    let i = 0; const txt = '« ' + n.dream + ' »';
+    let i = 0; const txt = n.dehors ? n.dream : '« ' + n.dream + ' »';
     later(500, function type() { reve.textContent = txt.slice(0, ++i); if (i < txt.length) timers.push(setTimeout(type, 28)); });
     later(1200, () => { ov.dataset.ready = 1; });
     finish = async () => {

@@ -13,7 +13,7 @@ export const ROUTINES = {
   ed: { travail: [[360, 'maison'], [660, 'travail'], [1410, 'maison']],
     repos: [[360, 'maison'], [540, 'travail'], [1320, 'maison']],   // 07/12 (l'utilisateur) : le week-end, Ed tient le saloon de 9 h à 22 h
     lundi: [[360, 'maison'], [600, 'place'], [1080, 'maison']] },   // 07/12 (l'utilisateur) : son jour de repos, le lundi
-  apprenti: { travail: [[660, 'travail'], [780, 'transat'], [1080, 'quai'], [1095, 'absent']], repos: [[540, 'travail'], [780, 'transat'], [1080, 'quai'], [1095, 'absent']], lundi: [[1439, 'absent']] },   // 21/12 : l'apprenti d'Ed, le matin au bar (seulement quand Ed est à mi-temps), l'après-midi sur son transat au port, à 18 h sa barque
+  apprenti: { travail: [[620, 'quai'], [625, 'travail'], [780, 'transat'], [1080, 'quai'], [1095, 'absent']], repos: [[500, 'quai'], [505, 'travail'], [780, 'transat'], [1080, 'quai'], [1095, 'absent']], lundi: [[1439, 'absent']] },   // 21/12 : Junior, l'apprenti d'Ed (marin du port, il vit sur une île au sud) : le matin il part du port à pied vers le bar ; le matin au bar (seulement quand Ed est à mi-temps), l'après-midi sur son transat au port, à 18 h sa barque
   franck: { travail: [[360, 'maison'], [840, 'travail'], [1020, 'saloon?'], [1200, 'absent']],
     repos: [[360, 'maison'], [900, 'place'], [1080, 'saloon'], [1260, 'maison']] },
   harry: { travail: [[420, 'travail'], [720, 'saloon?'], [780, 'travail'], [1080, 'absent']],

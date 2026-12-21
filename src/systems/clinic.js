@@ -5,7 +5,7 @@ import { HAILEY } from '../data/npcs.js';
 import { routinePlace, routineDay } from './social.js';
 
 export const CLINIC_FEE = 0.1, CLINIC_ENERGY = 0.5;   // 💡 énergie rendue après les soins
-export const CLINIC_BED = agC('clinique', { x: 8.5, y: 4.4 });   // 12/12 : sur le plan doublé
+export const CLINIC_BED = agC('clinique', { x: 9.5, y: 4.4 });   // 21/12 : à côté du lit (on se réveillait DANS le lit, bloqué)   // 12/12 : sur le plan doublé
 //   // 23/11 : dans le bureau de Hailey, à côté des lits
 
 // Hailey travaille-t-elle en ce moment ? Sinon (jour de repos, nuit), elle vient quand même mais le tarif est doublé.
@@ -24,7 +24,7 @@ export function toClinic(g, why = 'fatigue') {
   if (g.enemies) g.enemies.length = 0;
   g.bus.emit('scene', 'clinique');
   g.bus.emit('sfx', 'sleep');
-  g.bus.emit('toast', (why === 'nuit' ? `🏥 Pas couché(e) à 1h : on t’a retrouvé(e) endormi(e) dehors… réveil à l’infirmerie.` : why === 'combat' ? `🏥 Vaincu(e) au combat… Hailey t’a soigné(e) à la clinique.` : `🏥 Effondré(e) de fatigue… réveil à la clinique.`) + ` Frais de soins : ${fee} $ (${off ? '20 %, tarif doublé' : '10 %'})`);
-  g.bus.emit('clinic', { fee, off });
+  g.bus.emit('toast', (why === 'nuit' ? `🏥 Réveil à la clinique, à 8 h.` : why === 'combat' ? `🏥 Vaincu(e) au combat… Hailey t’a soigné(e) à la clinique.` : `🏥 Effondré(e) de fatigue… réveil à la clinique.`) + ` Frais de soins : ${fee} $ (${off ? '20 %, tarif doublé' : '10 %'})`);
+  g.bus.emit('clinic', { fee, off, why });
   return fee;
 }

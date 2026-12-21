@@ -34,12 +34,18 @@ export function tickTime(g, dtMs) {
     g.S.minute++;
     manaTick(g.S);   // 14/12 : le mana remonte doucement
     if (g.S.minute === CFG.SLEEP_FROM) remind18(g);
+    if (g.S.minute === CFG.BED_LIMIT - 120 || g.S.minute === CFG.BED_LIMIT - 30) { g.bus.emit('toast', g.S.minute === CFG.BED_LIMIT - 30 ? MSG.time.alerte0h30 : MSG.time.alerte23h); g.bus.emit('sfx', 'denied'); }   // 21/12 (l'utilisateur) : alertes à 23 h et 0 h 30
     if (g.netClock && g.S.minute >= CFG.BED_LIMIT - 1) { g.S.minute = CFG.BED_LIMIT - 1; g.timeAcc = 0; return; }   // 03/12 (lot 2) : à plusieurs, le serveur change le jour
-    if (g.S.minute >= CFG.BED_LIMIT) { newDay(g, false); toClinic(g, 'nuit'); return; }
+    if (g.S.minute >= CFG.BED_LIMIT) { endormiDehors(g); return; }
   }
 }
 
-export function newDay(g, slept) {
+// 21/12 (l'utilisateur) : pas couché à 1 h : le héros s'endort sur place, fondu au noir qui explique, réveil à la clinique.
+export function endormiDehors(g) {
+  const S = g.S, from = S.energy; newDay(g, false, true); toClinic(g, 'nuit');
+  g.bus.emit('night', { from: Math.max(0, Math.round(from)), to: Math.round(S.energy), max: S.maxE, dream: genre(MSG.time.endormiDehors, S), name: S.name, paid: (S.stand && S.stand.paid) || null, dehors: true });
+}
+export function newDay(g, slept, tard) {
   const S = g.S;
   S.day++;
   let newSeason = false;
@@ -48,7 +54,7 @@ export function newDay(g, slept) {
   g.timeAcc = 0;
   syncForest(S); syncZones(S);   // 04/12 (I8, choix de l'utilisateur) : forêt et dédale profond chaque semaine, carrière chaque saison (avant la repousse)
   if (slept) { S.energy = S.maxE; S.hp = S.maxHp; bump(g, 'nights'); }   // (statistiques : nuits dormies, lit ou tente)   // 27/11 (lot 1, [21]) : une nuit de sommeil rend toute la vie et toute l'énergie
-  else g.bus.emit('toast', MSG.time.nuitPasseeDehors);   // l'énergie reste comme elle était
+  else if (!tard) g.bus.emit('toast', MSG.time.nuitPasseeDehors);   // 21/12 : pas ce message si on s'est endormi dehors (le fondu explique)   // l'énergie reste comme elle était
   S.weather = rollWeather(S.season, g.rnd()); forecastNewDay(g);   // 19/11 : la météo prévue sur le panneau de la place
   rollRainbow(g); chariotNewDay(g); if (slept) ghostNuit(S);   // 17/12
   animalsNewDay(S);

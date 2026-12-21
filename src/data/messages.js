@@ -373,6 +373,9 @@ export const MSG = {
     franckCoursierNuit: '🌙 Franck, le coursier de nuit, t\'a apporté {total} $ pour tes ventes à l\'étal.',
     bonneNuit: 'Bonne nuit… 🌙',
     n18hPenseAller: '🌙 18h : pense à aller dormir bientôt. Pas couché(e) à 1h → infirmerie (10 % de frais) !',
+    alerte23h: '⏰ Déjà 23 h ! Va te coucher (lit ou tente) avant 1 h, sinon tu t’endormiras là où tu es.',
+    alerte0h30: '⏰ 0 h 30 ! Plus qu’une demi-heure avant de t’écrouler de sommeil. Vite, au lit !',
+    endormiDehors: 'Il est 1 h passée… Épuisé(e), tu t’es endormi(e) là où tu étais. Hailey t’a retrouvé(e) et ramené(e) à la clinique pour la nuit.',
     nuitPasseeDehors: '🌙 Nuit passée dehors sans dormir : aucune énergie récupérée. Dors sous ta tente !',
   },
   veto: {

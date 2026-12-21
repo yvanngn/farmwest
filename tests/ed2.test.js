@@ -41,3 +41,20 @@ test('21/12 : sous la pluie, l’apprenti reste sur son transat, parasol ouvert'
   const S = { year: 1, season: 0, day: 3, minute: 960, weather: 'rain', ed2: { fait: { equilibre: 1 }, vu: {}, servis: [] }, social: {}, quests: {} };
   const ap = { ...NPCS.apprenti }; placeNPC(ap, S); assert.equal(ap.scene, 'port'); assert.ok(parasolOuvert(S)); assert.ok(!parasolOuvert({ weather: 'sun' }));
 });
+test('21/12 : Junior part du port à pied le matin', async () => {
+  const { placeNPC } = await import('../src/systems/social.js');
+  const S = { year: 1, season: 0, day: 3, minute: 621, weather: 'sun', ed2: { fait: { equilibre: 1 }, vu: {}, servis: [] }, social: {}, quests: {} };
+  const ap = { ...NPCS.apprenti }; placeNPC(ap, S); assert.equal(ap.scene, 'port');
+  S.minute = 640; placeNPC(ap, S); assert.ok(ap.walking, 'en route vers le bar');
+  S.minute = 600; placeNPC(ap, S); assert.equal(ap.scene, 'none', 'avant : sur son île');
+});
+test('21/12 : réveil à la clinique à côté du lit, pas dedans', async () => {
+  const { CLINIC_BED } = await import('../src/systems/clinic.js'), { tileAt, SOLID_TILES } = await import('../src/world/scenes.js');
+  const t = tileAt('clinique', Math.floor(CLINIC_BED.x), Math.floor(CLINIC_BED.y)); assert.ok(t && !SOLID_TILES.includes(t), t);
+});
+test('21/12 : endormi dehors à 1 h : fondu qui explique, pas de « nuit passée dehors »', async () => {
+  const { tickTime } = await import('../src/systems/time.js'), { makeGame } = await import('./helpers.js');
+  const { g } = makeGame({ state: { minute: 1499 } }), ev = [], nights = []; g.bus.on('toast', t => ev.push(t)); g.bus.on('night', n => nights.push(n));
+  tickTime(g, 1e4); assert.equal(g.S.scene, 'clinique'); assert.equal(nights.length, 1); assert.ok(nights[0].dehors);
+  assert.ok(!ev.some(t => /aucune énergie/.test(t)));
+});
