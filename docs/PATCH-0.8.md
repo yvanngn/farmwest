@@ -1,4 +1,8 @@
-# Patch 0.8 — La quête du train et la zone des Indiens (plan du 21/12, demande de l'utilisateur)
+# Patch 0.8 — La quête du train (plan du 21/12, demande de l'utilisateur)
+
+**Versions (décision du 22/12)** : la **v1.0** = le jeu des niveaux 1 à 10 qui marche parfaitement, toutes les histoires finies, sans bug ;
+la quête du train en est la grande quête de fin. La **zone des Indiens et les niveaux 11 à 20 = v1.1**, dont on ne parlera qu'une fois
+la v1.0 finalisée.
 
 Idée de l'utilisateur : au **niveau 10**, Red Rhum arrive et finit par saboter le train. **Réparer le train** est la grande quête de fin
 de la première partie : longue, chère, avec deux boss. Une fois le train réparé, il mène à une **nouvelle zone, la zone des Indiens**,
@@ -7,22 +11,27 @@ rythme que de 1 à 10, **un poil plus longue**. Les niveaux 11 (vitesse) et 12 (
 
 ## Lot 0.8.1 — Red Rhum au niveau 10
 - [x] Red Rhum arrive quand on atteint le niveau 10 (plus au début de l'année 2) ; mépris 7 jours, rumeurs, sabotage au 21e jour (21/12).
-- [ ] ❓ **Un autre événement spécial pour le début de l'année 2** (à décrire par l'utilisateur).
+- [ ] ❓ **Un autre événement spécial pour le début de l'année 2**, indépendant des niveaux et des liens (22/12) : 💡 une zone souterraine sous notre ferme avec un habitant spécial, ou une nouvelle façon de récolter.
 
 ## Lot 0.8.2 — Nouveaux lingots
 - [ ] Lingots de **cobalt**, de **nickel** et d'**argent**, fondus chez Igor comme le fer (5 minerais chacun 💡).
 
 ## Lot 0.8.3 — La quête du train
-- [ ] Après le sabotage : on apprend ce qu'il faut pour réparer. ❓ Qui la donne (💡 Igor ou Harry, ou le cocher).
+- [ ] Après le sabotage, c'est **Igor** qui donne la quête (22/12).
 - [ ] Coût 💡 : beaucoup d'argent, de bois et de pierres, des lingots rares (cobalt, nickel, argent), plus des **pièces** :
-  certaines **dans la montagne**, d'autres **dans la caverne**, chacune gardée par un boss.
+  certaines **dans la montagne**, d'autres **dans la caverne**, chacune gardée par un boss, et d'autres **dans les dédales** (22/12).
 - [ ] Train réparé : la diligence repart de la gare et le train mène à la zone des Indiens.
 
-## Lot 0.8.4 — Boss de la montagne (💡 à valider)
-## Lot 0.8.5 — Boss de la caverne (💡 à valider)
+## Lot 0.8.4 — Boss de la montagne (validé le 22/12)
+- [ ] **Le Vieux Grizzly des cimes** : ours énorme, fourrure grise, cicatrices, près du sommet ; il garde l'épave d'un vieux wagon tombé dans un ravin : **la chaudière** et **le sifflet à vapeur**.
+## Lot 0.8.5 — Boss de la caverne (validé le 22/12)
+- [ ] **Le Mille-pattes de cristal** : bête géante couverte de cristaux, au fond de la caverne (plus profond que la Reine araignée) : **le piston** et **les bielles**.
+## Lot 0.8.5 bis — Pièces dans les dédales
+- [ ] D'autres pièces à trouver dans les dédales (carrière et dédale profond) 💡 : ❓ lesquelles.
+- [ ] Coût 💡 de départ : 20 000 $, 1 000 bois, 1 000 pierres, lingots (10 fer, 10 cobalt, 10 nickel, 5 argent), réglé par la simulation.
 
-## Lot 0.8.6 — La zone des Indiens
-- [ ] ❓ Description par l'utilisateur : lieux, habitants, activités, quêtes.
+## v1.1 — La zone des Indiens (plus tard)
+- [ ] Description par l'utilisateur à la v1.1 : lieux, habitants, activités, quêtes. Le train réparé y mène (en v1.0 : « bientôt »).
 
-## Lot 0.8.7 — Niveaux 11 à 20
+## v1.1 — Niveaux 11 à 20
 - [ ] Plafond de niveau à 20, courbe d'XP de 10 à 20 un peu plus longue que de 1 à 10 (≈ 100 jours pour 1 → 10) : réglée avec la simulation (`tools/simulate.mjs`, joueur moyen) une fois la zone et ses activités connues.
