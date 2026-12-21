@@ -1,31 +1,28 @@
-# Patch 0.8 — « Personnages et combats » (plan préparé le 06/12, pas commencé)
+# Patch 0.8 — La quête du train et la zone des Indiens (plan du 21/12, demande de l'utilisateur)
 
-Un lot par séance, dans l'ordre. Les ❓ se tranchent **avant** le lot. Les valeurs proposées par Claude sont marquées 💡.
-Base : `docs/ROADMAP.md` (section « Patch 0.8 »), moteur des tenues `src/render/tenue.js` (déjà en place, voir CLAUDE.md « Tenues »).
+Idée de l'utilisateur : au **niveau 10**, Red Rhum arrive et finit par saboter le train. **Réparer le train** est la grande quête de fin
+de la première partie : longue, chère, avec deux boss. Une fois le train réparé, il mène à une **nouvelle zone, la zone des Indiens**,
+accessible à partir du niveau 10, qui ouvre le jeu du **niveau 10 au niveau 20**. La montée de 10 à 20 se fait à peu près au même
+rythme que de 1 à 10, **un poil plus longue**. Les niveaux 11 (vitesse) et 12 (zoo) sont gardés.
 
-## 0.8.1 Tenues pour tous
-- [ ] Mannequins Gemini de l'**héroïne** et du **héros** (même prompt que le vagabond : `docs/PROMPT_GEMINI_MANNEQUIN.md`), au plus 4 dessins par demande.
-- [ ] Carte des zones et accroches (`tools/persos/zones.py`), comme `mq_hv_n`.
-- [ ] Choix de la tenue (couleurs des 7 zones) à la création du personnage, puis modifiable 💡 au miroir de la maison.
-- ❓ Combien de couleurs par zone (palette fixe ou nuancier libre) ? Faut-il garder les héros actuels (`hero_*`) comme « tenue d'origine » ?
+## Lot 0.8.1 — Red Rhum au niveau 10
+- [x] Red Rhum arrive quand on atteint le niveau 10 (plus au début de l'année 2) ; mépris 7 jours, rumeurs, sabotage au 21e jour (21/12).
+- [ ] ❓ **Un autre événement spécial pour le début de l'année 2** (à décrire par l'utilisateur).
 
-## 0.8.2 Accessoires dessinés
-- [ ] Chapeaux, casques, armure, épée en petites planches Gemini (à la place des dessins en code), accrochés par `tenue.js`.
-- [ ] Gestes de pioche et de hache en tenue (avec les éclats de Gemini).
-- [ ] Hache et pioche du Ranchero et de l'Aventurière (prompts déjà donnés).
-- ❓ Les vêtements du tisseur deviennent-ils portables (bonnet, chapeau, foulard, gilet) ?
+## Lot 0.8.2 — Nouveaux lingots
+- [ ] Lingots de **cobalt**, de **nickel** et d'**argent**, fondus chez Igor comme le fer (5 minerais chacun 💡).
 
-## 0.8.3 Refonte des combats (chantier 3)
-- Constat : 2 défaites sur 3 à la caverne aujourd'hui.
-- [ ] Force des monstres revue avec les simulations (`tools/simu-massive.mjs`), sans changer une valeur sans ton accord.
-- [ ] Épée : coups, portée, recul ; 💡 une parade ou une roulade.
-- [ ] Butin des monstres.
-- ❓ Combat plus simple, ou plus riche (magie, équipement, techniques) ? Quelle part de défaites vise-t-on à la caverne (💡 1 sur 5) ?
+## Lot 0.8.3 — La quête du train
+- [ ] Après le sabotage : on apprend ce qu'il faut pour réparer. ❓ Qui la donne (💡 Igor ou Harry, ou le cocher).
+- [ ] Coût 💡 : beaucoup d'argent, de bois et de pierres, des lingots rares (cobalt, nickel, argent), plus des **pièces** :
+  certaines **dans la montagne**, d'autres **dans la caverne**, chacune gardée par un boss.
+- [ ] Train réparé : la diligence repart de la gare et le train mène à la zone des Indiens.
 
-## 0.8.4 Marchands
-- Constat : rachat à 20 % aujourd'hui, presque inutile.
-- ❓ 30 % ? 40 % ? Seulement certains objets ?
-- [ ] Mettre à jour `tools/simulate.mjs` et le manuel.
+## Lot 0.8.4 — Boss de la montagne (💡 à valider)
+## Lot 0.8.5 — Boss de la caverne (💡 à valider)
 
-## En fin de patch
-- Résumé joueurs dans `docs/PATCHS.md`, manuel (`node tools/manuel-jeu.mjs`), complétion (`node tools/completion.mjs`), carnet.
+## Lot 0.8.6 — La zone des Indiens
+- [ ] ❓ Description par l'utilisateur : lieux, habitants, activités, quêtes.
+
+## Lot 0.8.7 — Niveaux 11 à 20
+- [ ] Plafond de niveau à 20, courbe d'XP de 10 à 20 un peu plus longue que de 1 à 10 (≈ 100 jours pour 1 → 10) : réglée avec la simulation (`tools/simulate.mjs`, joueur moyen) une fois la zone et ses activités connues.

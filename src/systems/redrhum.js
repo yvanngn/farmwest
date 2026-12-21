@@ -1,17 +1,19 @@
 // 04/12 (demande de l'utilisateur) : la quête de l'année 2 : RED RHUM, jeune homme plein de vie qui cherche une vie rustique,
-// arrive au début de l'année 2 et veut s'installer… sur NOTRE ferme. On lui indique la place libre de la zone résidentielle.
+// arrive au niveau 10 (21/12 ; avant : au début de l'année 2) et veut s'installer… sur NOTRE ferme. On lui indique la place libre de la zone résidentielle.
 // Vexé, il nous parle mal, puis répand des rumeurs sur nous (les habitants les répètent, l'amitié baisse un peu), puis passe au
 // sabotage : le train finit inutilisable, à quai (la diligence ne part plus de la gare). Il reste ensuite notre RIVAL (décision
 // du 04/12 : pas de réconciliation pour l'instant).
 // Logique pure.
 import { MSG, fill } from '../data/messages.js';
+import { levelOf } from './level.js';   // 21/12
 
 export const RR_TENTE = { x: 34, y: 6 };              // sa tente, dans le coin libre en haut à droite de la zone résidentielle
 export const RR_FERME = { x: 12.5, y: 8.6 };          // le jour de son arrivée, il attend sur notre ferme
 export const PHASES = { rumeurs: 7, sabotage: 21 };    // 💡 jours après qu'on l'a envoyé dans la zone résidentielle
 const dayNo = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 export const rrQ = S => ((S.quests ||= {}).redrhum ||= {});
-export const rrArrive = S => (S.year || 1) >= 2;
+export const RR_NIVEAU = 10;   // 21/12 (l'utilisateur) : il arrive au niveau 10 (plus au début de l'année 2) ; son sabotage du train lance la grande quête de fin (réparer le train → zone des Indiens)
+export const rrArrive = S => levelOf(S.pxp || 0) >= RR_NIVEAU || !!rrQ(S).vu;   // une fois arrivé, il reste
 export function rrPhase(S) {
   const q = rrQ(S); if (!rrArrive(S)) return 'absent'; if (!q.envoye) return 'ferme';
   const d = dayNo(S) - q.envoye; return d >= PHASES.sabotage ? 'sabotage' : d >= PHASES.rumeurs ? 'rumeurs' : 'mepris';
