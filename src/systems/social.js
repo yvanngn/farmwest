@@ -47,10 +47,11 @@ import { MSG, fill } from '../data/messages.js';
 import { placeFete, fetesTalk } from './fetes.js';
 import { igorGhostbuster, filHabitant, MAUSOLEE } from './fantome.js';
 import { placeFin, finEnCours } from './fil.js';
+import { trainTalk } from './train.js';   // 22/12 : la quête du train (Igor)
 import { placeAckbar, ackbarTalk } from './ackbar.js';   // 22/12 : le vieux trappeur (année 2)
 import { placeLony, lonyTalk, sujetLony, rumeurLony } from './ecole.js';   // 06/12 (niveau 9)
 import { sujetPoissons, donnerPoissons } from './rouky.js';   // 04/12   // 04/12
-import { rrPlace, rrTalk, rumeurRed } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
+import { rrPlace, rrTalk, rumeurRed, trainSabote } from './redrhum.js';   // 04/12 (patch 0.7)   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Liens sociaux avec les PNJ. Les répliques d'histoire se débloquent avec l'amitié, une par jour.
 // 250 points = 1 cœur. L'amitié monte peu à peu, comme l'XP : une discussion par jour, et les quêtes (data/amitie.js).
 // 17/12 (l'utilisateur) : plus de cadeaux à offrir ; les goûts ne servent plus qu'à l'étal et aux demandes. Elle ne baisse pas si on oublie quelqu'un.
@@ -105,7 +106,7 @@ export function talk(g, id) {
   if ((id === 'ed' || id === 'michou') && offreTalk(g, say, id)) return true;   // 19/12 : les offres de rachat du Maire
   if (id === 'hailey' && haileyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Hailey
   if (id === 'cuistot' && remyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 18/12 : l'histoire de Remy
-  if ((id === 'igor' && igorTalk(g, say, hearts(r))) || (id === 'cocher' && edTalk(g, say, hearts(r))) || (id === 'ed' && edBarTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed
+  if ((id === 'igor' && (trainTalk(g, say, trainSabote(g.S)) || igorTalk(g, say, hearts(r)))) || (id === 'cocher' && edTalk(g, say, hearts(r))) || (id === 'ed' && edBarTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed
   if (edSoinTalk(g, id, say)) return true;   // 19/12 : Hailey ou Myst préparent le remède du vieux cheval
   if (perduTalk(g, id, say)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 18/12 : chariot spécial : on rend l'objet perdu
   if (!feteOn(g.S) && coupTalk(g, id, say)) return true;   // 17/12 : un coup de main (jamais avant une quête à proposer ; n'use pas la discussion du jour)

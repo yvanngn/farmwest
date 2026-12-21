@@ -10,7 +10,8 @@ export const CHEMIN = [
   { id: 'rocs', n: 'La galerie des rocs', type: 'monstres_pierre', seed: 33029, prof: 8 },
   { id: 'vautour', n: 'Le repaire de Jessie', type: 'monstres', seed: 41017, prof: 10, repaire: 'vautour', lieu: true },
   { id: 'balton', n: 'Le campement des Balton', type: 'monstres', seed: 2718, prof: 11, repaire: 'balton', lieu: true },
-  { id: 'reine', n: 'L’antre de la Reine araignée', type: 'monstres_boss', seed: 48271, prof: 12, boss: 'reine_araignee', lieu: true }
+  { id: 'reine', n: 'L’antre de la Reine araignée', type: 'monstres_boss', seed: 48271, prof: 12, boss: 'reine_araignee', lieu: true },
+  { id: 'cristal', n: 'Le gouffre de cristal', type: 'monstres_boss', seed: 55109, prof: 14, boss: 'millepattes', lieu: true }   // 22/12 : quête du train
 ];
 export const CAVERNE_TXT = {
   entre: '🗡️ {n} ({i} / {total})', cote: '🕯️ Une galerie inconnue… ({n})', fond: 'Le fond de la caverne. On ne va pas plus loin.', raccourci: '🛗 Le monte-charge s’arrête maintenant ici !',

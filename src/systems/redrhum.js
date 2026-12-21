@@ -26,7 +26,7 @@ export function rrPlace(S) {
   return { scene: 'quartier', x: RR_TENTE.x + .5, y: RR_TENTE.y + 1.6 };
 }
 // Le sabotage a eu lieu (le train reste à quai)
-export function trainSabote(S) { const q = rrQ(S); if (rrPhase(S) === 'sabotage' && !q.sabotage) q.sabotage = dayNo(S); return !!q.sabotage; }
+export function trainSabote(S) { const q = rrQ(S); if (rrPhase(S) === 'sabotage' && !q.sabotage) q.sabotage = dayNo(S); return !!q.sabotage && !(S.quests.train && S.quests.train.fini); }   // 22/12 : jusqu'à la réparation (quête du train, Igor)
 // Lui parler
 export function rrTalk(g, n) {
   const S = g.S, q = rrQ(S), p = rrPhase(S), say = (lines, extra) => g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines, ...extra });

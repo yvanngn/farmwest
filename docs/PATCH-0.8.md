@@ -20,20 +20,20 @@ rythme que de 1 à 10, **un poil plus longue**. Les niveaux 11 (vitesse) et 12 (
 - [ ] **Nouvelle collection du musée (22/12) : les bouteilles à la mer.** Au port et à la plage, la mer rapporte des bouteilles : lettres et objets anciens d'un navire disparu (💡), à exposer (remplace les objets volés des petits tas). ❓ Histoire du navire.
 
 ## Lot 0.8.2 — Nouveaux lingots
-- [ ] Lingots de **cobalt**, de **nickel** et d'**argent**, fondus chez Igor comme le fer (5 minerais chacun 💡).
+- [x] Lingots de **cobalt**, de **nickel** et d'**argent**, fondus chez Igor comme le fer (5 minerais chacun 💡).
 
 ## Lot 0.8.3 — La quête du train
-- [ ] Après le sabotage, c'est **Igor** qui donne la quête (22/12).
+- [x] Après le sabotage, c'est **Igor** qui donne la quête (22/12) ; dépôts petit à petit (argent compris), train réparé → la diligence repart de la gare.
 - [ ] Coût 💡 : beaucoup d'argent, de bois et de pierres, des lingots rares (cobalt, nickel, argent), plus des **pièces** :
   certaines **dans la montagne**, d'autres **dans la caverne**, chacune gardée par un boss, et d'autres **dans les dédales** (22/12).
 - [ ] Train réparé : la diligence repart de la gare et le train mène à la zone des Indiens.
 
 ## Lot 0.8.4 — Boss de la montagne (validé le 22/12)
-- [ ] **Le Vieux Grizzly des cimes** : ours énorme, fourrure grise, cicatrices, près du sommet ; il garde l'épave d'un vieux wagon tombé dans un ravin : **la chaudière** et **le sifflet à vapeur**.
+- [x] (22/12, dessiné par le code) **Le Vieux Grizzly des cimes** : ours énorme, fourrure grise, cicatrices, près du sommet ; il garde l'épave d'un vieux wagon tombé dans un ravin : **la chaudière** et **le sifflet à vapeur**.
 ## Lot 0.8.5 — Boss de la caverne (validé le 22/12)
-- [ ] **Le Mille-pattes de cristal** : bête géante couverte de cristaux, au fond de la caverne (plus profond que la Reine araignée) : **le piston** et **les bielles**.
+- [x] (22/12, dessiné par le code ; nouvelle dernière salle du chemin, « Le gouffre de cristal ») **Le Mille-pattes de cristal** : bête géante couverte de cristaux, au fond de la caverne (plus profond que la Reine araignée) : **le piston** et **les bielles**.
 ## Lot 0.8.5 bis — Pièces dans les dédales
-- [ ] D'autres pièces à trouver dans les dédales (carrière et dédale profond) 💡 : ❓ lesquelles.
+- [x] Roue motrice (carrière) et manomètre (dédale profond) : 2 % par caillou cassé, une fois la quête lancée 💡.
 - [ ] Coût 💡 de départ : 20 000 $, 1 000 bois, 1 000 pierres, lingots (10 fer, 10 cobalt, 10 nickel, 5 argent), réglé par la simulation.
 
 ## v1.1 — La zone des Indiens (plus tard)

@@ -234,6 +234,16 @@ const NOUVEAUX = {
     for (let i = 0; i < 4; i++) { const yy = -14 + i * 4; R(-22 - (i + l) % 2 * 2, yy, 10, 2, '#2a1a2a'); R(12 + (i + l) % 2 * 2, yy, 10, 2, '#2a1a2a'); }
     R(-12, -20, 24, 16, f); R(-8, -28, 16, 10, f); R(-6, -18, 12, 8, '#8a1020'); R(-5, -25, 2, 2, '#ff4040'); R(-1, -26, 2, 2, '#ff4040'); R(3, -25, 2, 2, '#ff4040');
     R(-6, -32, 12, 3, '#f2c832'); R(-6, -35, 2, 3, '#f2c832'); R(-1, -35, 2, 3, '#f2c832'); R(4, -35, 2, 3, '#f2c832'); },   // couronne
+  // 22/12 : boss de la quête du train (dessinés par le code en attendant Gemini)
+  grizzly(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ffffff' : '#6a5a4a', d = '#4a3e32', l = '#8a7a68', b = Math.round(Math.sin(now / 500) * 2);
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 22, py + 2, 44, 4);
+    R(-20, -30 + b, 40, 28, f); R(-16, -34 + b, 32, 6, l); R(-12, -46 + b, 24, 18, f); R(-14, -50 + b, 7, 7, d); R(7, -50 + b, 7, 7, d);   // corps, tête, oreilles
+    R(-6, -38 + b, 12, 7, '#c8b8a0'); R(-2, -38 + b, 4, 3, '#2a1e18'); R(-8, -43 + b, 3, 3, '#1a1410'); R(5, -43 + b, 3, 3, '#1a1410');   // museau, nez, yeux
+    R(-6, -46 + b, 2, 8, '#9a3a2a'); R(-20, -6, 10, 8, d); R(10, -6, 10, 8, d); R(-22, -2, 3, 3, '#e8e0d0'); R(19, -2, 3, 3, '#e8e0d0'); },   // cicatrice, pattes, griffes
+  millepattes(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ffffff' : '#5a7a9a', l = Math.floor(now / 120) % 2;
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - 30, py + 2, 60, 3);
+    for (let i = 0; i < 7; i++) { const x0 = -30 + i * 9, y0 = -12 - Math.round(Math.sin(now / 300 + i) * 3); R(x0, y0, 9, 9, f); R(x0 + 2, y0 - 5, 3, 5, '#a8e8ff'); R(x0 + 1, y0 + 9, 2, 4 + (i + l) % 2 * 2, '#2a3a4a'); R(x0 + 6, y0 + 9, 2, 4 + (i + l + 1) % 2 * 2, '#2a3a4a'); }
+    R(30, -18, 12, 12, f); R(34, -15, 2, 2, '#ff60a0'); R(38, -15, 2, 2, '#ff60a0'); R(40, -22, 2, 5, '#a8e8ff'); R(34, -23, 2, 5, '#a8e8ff'); },
   chauve_souris(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ffffff' : '#3a3040', a = Math.floor(now / 90) % 2, h = -14 + Math.round(Math.sin(now / 200 + e.x) * 3);
     R(-3, h, 6, 6, f); R(-9, h + (a ? -2 : 2), 6, 3, f); R(3, h + (a ? -2 : 2), 6, 3, f); R(-2, h + 2, 1, 1, '#ff6060'); R(1, h + 2, 1, 1, '#ff6060'); c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(px - 4, py + 2, 8, 2); },
   squelette(R, c, px, py, e, now) { const f = e.hit > 0 ? '#ff8080' : '#e8e0c8', d = '#a8a090', s = Math.floor(now / 200) % 2;

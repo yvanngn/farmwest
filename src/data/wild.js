@@ -19,6 +19,9 @@ export const MOBS = {
   chauve_souris: { n: 'Chauve-souris', hp: 110, speed: 2.2, atk: 16, spd: 1.3, xp: 10, loot: [['tissu', .15, 1]] },
   squelette: { n: 'Squelette mineur', hp: 200, speed: 1.1, atk: 22, spd: 1.0, xp: 16, money: [10, 30], loot: [['dague_cuivre', .05, 1], ['jambieres_cuir', .06, 1], ['armure_cuir', .04, 1]] },
   golem_mine: { n: 'Golem des mines', hp: 320, speed: .8, atk: 28, spd: .8, xp: 22, loot: [['stone', 1, 4], ['iron_ore', .4, 1], ['jambieres_fer', .05, 1]] },
+  // 22/12 : boss de la quête du train 💡
+  grizzly: { n: 'Vieux Grizzly des cimes', boss: true, hp: 1600, speed: 1.0, atk: 32, spd: .9, xp: 160, money: [250, 400], loot: [['chaudiere', 1, 1], ['sifflet_vapeur', 1, 1], ['poils_ours', 1, 3]] },
+  millepattes: { n: 'Mille-pattes de cristal', boss: true, hp: 2000, speed: 1.3, atk: 36, spd: 1.15, xp: 200, money: [300, 500], loot: [['piston', 1, 1], ['bielles', 1, 1], ['ruby', .5, 1]] },
   dragon: { n: 'Dragon des mines', boss: true, hp: 3000, speed: 1.0, atk: 45, spd: 1.0, xp: 400, money: [800, 1200], loot: [['ecaille_dragon', 1, 3], ['epee_dragon', 1, 1], ['armure_ecailles', 1, 1]] },
   marmotte: { n: 'Marmotte à grandes griffes', hp: 140, speed: 1.3, atk: 13, spd: 1.05, xp: 9, loot: [['griffe_marmotte', 0.35, 1], ['viande_marmotte', 0.8, 1], ['tissu', 0.12, 1]] }   // 25/11 : tissu rare (forge)
 };

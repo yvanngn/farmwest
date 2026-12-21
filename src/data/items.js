@@ -124,6 +124,10 @@ export const ITEMS = {
   mue_serpent: { n: 'Mue de serpent', p: 30, i: '🐍' }, sonnette: { n: 'Sonnette de crotale', p: 120, i: '🐍' },
   laine_bison: { n: 'Laine de bison', p: 40, i: '🦬' }, corne_bison: { n: 'Corne de bison perdue', p: 170, i: '🦬' },
   nid_vide: { n: 'Nid abandonné', p: 20, i: '🪺' }, perle: { n: 'Perle', p: 220, i: '🫧' },
+  // 22/12 : quête du train : lingots rares (gros four, appris auprès d'Igor) et pièces du train (non vendables 💡)
+  lingot_cobalt: { n: 'Lingot de cobalt', p: 330, i: '🔷' }, lingot_nickel: { n: 'Lingot de nickel', p: 400, i: '⬜' }, lingot_argent: { n: 'Lingot d’argent', p: 500, i: '🥈' },
+  chaudiere: { n: 'Chaudière de locomotive', p: 0, i: '🛢️' }, sifflet_vapeur: { n: 'Sifflet à vapeur', p: 0, i: '📯' }, piston: { n: 'Piston', p: 0, i: '🔩' },
+  bielles: { n: 'Bielles', p: 0, i: '⚙️' }, roue_motrice: { n: 'Roue motrice', p: 0, i: '☸️' }, manometre: { n: 'Manomètre', p: 0, i: '⏱️' },
   // 22/12 : petits fossiles (fouilles) 💡 prix
   ammonite: { n: 'Ammonite', p: 60, i: '🐚' }, trilobite: { n: 'Trilobite', p: 70, i: '🪲' }, dent_requin: { n: 'Dent de requin fossile', p: 80, i: '🦷' }, feuille_fossile: { n: 'Feuille fossile', p: 45, i: '🍂' }, oeuf_fossile: { n: 'Œuf de dinosaure fossile', p: 150, i: '🥚' },
   tissu: { n: 'Tissu', p: 15, i: '🧵', buy: 40 },   // 27/11 (lot 9) : vendu par le troll 💡   // 25/11 : butin rare des monstres (forge d'Igor)
