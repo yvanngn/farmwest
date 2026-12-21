@@ -48,7 +48,7 @@ export const SHEETS = {
   hero_fa_n: { fw: 25, fh: 42, sw: 29, sh: 49, n: 4, stand: 4, url: 'assets/sheets/hero_fa_n.webp?h=17a160bc', mask: 'assets/sheets/hero_fa_n.mask.webp?h=b2dc27bf' },
   hero_hv_axe: { fw: 35, fh: 48, sw: 49, sh: 66, n: 3, url: 'assets/sheets/hero_hv_axe.webp?h=450e60b0', mask: 'assets/sheets/hero_hv_axe.mask.webp?h=f587992f' },
   hero_hv_pick: { fw: 42, fh: 56, sw: 49, sh: 65, n: 3, url: 'assets/sheets/hero_hv_pick.webp?h=63ca6227', mask: 'assets/sheets/hero_hv_pick.mask.webp?h=c4f8c0f3' },
-  hero_fa_axe: { fw: 33, fh: 46, sw: 38, sh: 53, n: 3, url: 'assets/sheets/hero_fa_axe.webp?h=40608c3a', mask: 'assets/sheets/hero_fa_axe.mask.webp?h=8ff01af7' },
+  hero_fa_axe: { fw: 32, fh: 52, sw: 37, sh: 60, n: 3, url: 'assets/sheets/hero_fa_axe.webp?h=172b5e4b', mask: 'assets/sheets/hero_fa_axe.mask.webp?h=dcf43291' },
   hero_fa_pick: { fw: 45, fh: 53, sw: 48, sh: 57, n: 3, url: 'assets/sheets/hero_fa_pick.webp?h=15baaad3', mask: 'assets/sheets/hero_fa_pick.mask.webp?h=491de2b0' },
   hero_hr_axe: { fw: 41, fh: 56, sw: 49, sh: 66, n: 3, url: 'assets/sheets/hero_hr_axe.webp?h=35bfddf2', mask: 'assets/sheets/hero_hr_axe.mask.webp?h=1ab38638' },
   hero_hr_pick: { fw: 37, fh: 53, sw: 40, sh: 58, n: 3, url: 'assets/sheets/hero_hr_pick.webp?h=c0b0273e', mask: 'assets/sheets/hero_hr_pick.mask.webp?h=939ae9e3' },
