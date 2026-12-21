@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.218** — 2026-12-21 15:49 — Marche de profil du vagabond refaite
 - **0.6.217** — 2026-12-21 12:59 — Sortir d'un meuble si on y est coincé
 - **0.6.216** — 2026-12-21 12:58 — Autres joueurs debout à l'arrêt, couleurs de Junior
 - **0.6.215** — 2026-12-21 12:56 — Endormi dehors : fondu, alertes 23 h et 0 h 30, lit de la clinique ; Junior le matin
