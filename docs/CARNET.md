@@ -634,3 +634,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 21/12 : marche de profil de la mécano refaite par Gemini (heroine-mecano-profil-gemini.jpg → heroine-mecano-v3.png), même méthode que le vagabond. Les deux défauts de profil sont réglés.
 - 21/12 : hache de l'aventurière, profil refait par Gemini (heroine-aventuriere-hache-profil-gemini.jpg → heroine-aventuriere-hache-v2.png, 120 px ajoutés en bas pour que la hache levée ne touche pas la rangée du dos) : le coup tombe devant elle. ⏳ Vue de dos (images 2 et 3), puis face (image 2).
 - 21/12 : hache de l'aventurière, vue de dos refaite par Gemini (heroine-aventuriere-hache-dos-gemini.jpg → heroine-aventuriere-hache-v3.png) : hache au-dessus du chapeau puis cachée devant elle. ⏳ Face (image 2).
+- 21/12 : hache de l'aventurière, vue de face refaite par Gemini (heroine-aventuriere-hache-face-gemini.jpg → heroine-aventuriere-hache-v4.png). Hache de l'aventurière entièrement refaite.
