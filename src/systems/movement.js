@@ -18,8 +18,9 @@ export function blocked(S, x, y) {
 // Déplacement avec glissement le long des obstacles (axe par axe).
 // 24/11 : bodies = habitants et animaux de la zone (bodies.js) : on ne leur passe plus au travers.
 export function tryMove(S, dx, dy, bodies = []) {
-  if (!blocked(S, S.x + dx, S.y) && !bumps(bodies, S.x, S.y, S.x + dx, S.y)) S.x += dx;
-  if (!blocked(S, S.x, S.y + dy) && !bumps(bodies, S.x, S.y, S.x, S.y + dy)) S.y += dy;
+  const coince = blocked(S, S.x, S.y);   // 21/12 : déjà dans un mur ou un meuble (réveil dans le lit de la clinique) : on peut toujours en sortir
+  if ((coince || !blocked(S, S.x + dx, S.y)) && !bumps(bodies, S.x, S.y, S.x + dx, S.y)) S.x += dx;
+  if ((coince || !blocked(S, S.x, S.y + dy)) && !bumps(bodies, S.x, S.y, S.x, S.y + dy)) S.y += dy;
 }
 
 // 0 bas, 1 haut, 2 gauche, 3 droite
