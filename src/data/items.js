@@ -177,10 +177,12 @@ export const FLOWERS = [
   [{ id: 'bruyere', n: 'Bruyère', p: 5, c: '#d070b0' }, { id: 'souci', n: 'Souci', p: 9, c: '#f0a020' }, { id: 'colchique', n: 'Colchique', p: 24, c: '#c890e8' }],
   [{ id: 'perce_neige', n: 'Perce-neige', p: 8, c: '#ffffff' }, { id: 'hellebore', n: 'Hellébore', p: 14, c: '#e8b8c8' }, { id: 'edelweiss', n: 'Edelweiss', p: 35, c: '#e8e8d8' }]
 ];
-import { RELICS, COLLECTIONS } from './relics.js';
+import { RELICS, COLLECTIONS, TREX_COL } from './relics.js';
 import { RAOUL_GOODS, RAOUL_UNIQUES } from './raoul.js';
 for (const [id, r] of Object.entries({ ...RAOUL_GOODS, ...RAOUL_UNIQUES })) ITEMS[id] = { n: r.n, p: r.p, i: r.i, ...(r.eat ? { eat: r.eat } : {}), ...(r.unique ? { keep: true } : {}) };   // 25/11 : Raoul le voyageur
 for (const [id, r] of Object.entries(RELICS)) ITEMS[id] = { n: r.n, p: 0, i: r.i, relic: true };
+for (const [id, n, i] of TREX_COL.items) ITEMS[id] = { n, p: 0, i, relic: true };   // 22/12 : pièces du T-rex (fouilles)
+ITEMS.deco_trex = { n: TREX_COL.n, p: 0, i: TREX_COL.i, deco: true };
 for (const C of COLLECTIONS) ITEMS['deco_' + C.id] = { n: C.n, p: 0, i: C.i, deco: true };   // 06/12 (niveau 8) : copie de la vitrine complète, décor pour la ferme   // 25/11 : objets volés du musée (niveau 8)
 for (const season of FLOWERS) for (const f of season) ITEMS[f.id] = { n: f.n, p: f.p, i: '🌸', flower: true };
 // 27/11 (lot 4, [6]) : légumes de saison et leurs graines (magasin général de Michou) ; bois, pierre et fleurs communes en vente

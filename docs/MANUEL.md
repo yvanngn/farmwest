@@ -164,7 +164,7 @@ Au niveau 9, Luna écrit. Parle-lui au quartier : elle t’apprend la **potion d
 ## 25. Niveaux 11 et 12
 Les niveaux 11 et 12 sont prêts (7 380 et 9 980 XP) mais **bloqués** : pour l'instant on ne dépasse pas le niveau 10. Au **niveau 11**, le Maire t’offre ses bottes de course par courrier : **+5 % de vitesse** de marche, pour toujours. Le niveau 12 (zoo) arrive bientôt.
 
-Le musée compte **6 collections de 10 pièces** (60 objets), chacune dans sa vitrine : T-rex, tableaux, sculptures, plantes rares, Égypte ancienne et **métaux rares**.
+Le musée compte **5 collections de 10 pièces** (tableaux, sculptures, plantes rares, Égypte ancienne et **métaux rares**) et **les 10 lettres du Golden Richard**, au mur. Le squelette de T-rex se reconstitue avec les fossiles.
 
 ## 26. Habitants et amitié
 - **Liens** (menu → 📓 Carnet) : les portraits des habitants, triés par amitié ; toucher un portrait ouvre sa fiche (cœurs, ce qu'on sait de sa vie, bio).
@@ -232,7 +232,7 @@ Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devan
 - Sa cabane finie, il t'apprend le **pistage** : chaque jour, **3 pistes** 🐾 dans la nature (grande forêt, montagne, routes, plage…). Suis-les jusqu'au ✨ : une trouvaille (bois de cerf, plume d'aigle, mue de serpent…). Parfois la bête est encore là : **approche en marchant**, sans courir, et elle te laisse une trouvaille rare. Aucun animal n'est blessé.
 
 ## 33 ter. Fossiles et bouteilles à la mer
-- **Fossiles** : chaque jour, **2 sites de fouille** 🦴 (carrière, montagne, routes, sentier). Touche-les, puis brosse **doucement** : trop vite, l'os se fend. On y trouve des petits fossiles à vendre, et les pièces du **squelette de T-rex** du musée.
+- **Fossiles** : chaque jour, **2 sites de fouille** 🦴 (carrière, montagne, routes, sentier). Touche-les, puis brosse **doucement** : trop vite, l'os se fend. On y trouve des petits fossiles à vendre, et les 10 pièces du **squelette de T-rex** (il ne fait plus partie du musée) : complet, une copie se pose sur ta ferme.
 - **Le Golden Richard** : dans les **petits tas** (comme les autres objets du musée, à partir du niveau 8), on trouve parfois une **bouteille** 🍾. Dedans, une lettre de l'équipage de ce navire anglais échoué sur les rochers. Rapporte-les au musée : elles sont encadrées au **mur**, où l'on peut les relire.
 
 ## 34. Le musée (niveau 8)

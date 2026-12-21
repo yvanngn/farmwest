@@ -83,7 +83,7 @@ test('01/12 : des baies devant soi passent avant l’arbre derrière (outil auto
 test('05/12 (0.7.4) : le carnet du musée apparaît au niveau 8 ou dès une pièce trouvée', async () => {
   const { tabShown } = await import('../src/ui/menu.js');
   assert.equal(tabShown({ pxp: 0, museum: { found: [], given: [] } }, 'musee'), false);
-  assert.equal(tabShown({ pxp: 0, museum: { found: ['rx_dent'], given: [] } }, 'musee'), true);
+  assert.equal(tabShown({ pxp: 0, museum: { found: ['tb_joconde'], given: [] } }, 'musee'), true);
   assert.equal(tabShown({ pxp: 1e9, museum: { found: [], given: [] } }, 'musee'), true);
 });
 

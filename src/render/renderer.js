@@ -119,7 +119,7 @@ const FLOWER_COL = Object.fromEntries(FLOWERS.flat().map(f => [f.id, f.c]));
 // Petite fleur : tige, feuilles et corolle qui se balance un peu.
 // 19/11 : souche (cernes, racines) ; un petit rejet vert apparaît quand elle va repousser.
 // 06/12 : décor du musée (copie d'une vitrine) : socle de pierre et l'emblème de la collection (dessin de secours en attendant Gemini)
-const DECO_I = Object.fromEntries(COLLECTIONS.map(C => [C.id, C.i]));
+const DECO_I = { ...Object.fromEntries(COLLECTIONS.map(C => [C.id, C.i])), trex: '🦖' };   // 22/12 : le T-rex vient des fouilles
 function drawDeco(c, x, y, o) {
   const px = x * T, py = y * T, R = (a, b, w, h, k) => { c.fillStyle = k; c.fillRect(px + a, py + b, w, h); };
   R(2, 13, 12, 2, 'rgba(20,12,8,.3)'); R(3, 10, 10, 4, '#8f8577'); R(3, 10, 10, 1, '#b8ad9c'); R(3, 13, 10, 1, '#5e564c');

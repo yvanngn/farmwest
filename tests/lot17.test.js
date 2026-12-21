@@ -44,8 +44,8 @@ test('17/12 : caverne — chemin fixe de 10 salles, galeries au hasard sur le c�
   for (const c of CHEMIN) { const L = caveLayout(c.seed, c.type, true).rows; assert.equal(L[0][COTE_X], 'D'); for (let y = 1; y < 18; y++) assert.equal(L[y][COTE_X], '.'); }
   for (let i = 1; i < CHEMIN.length; i++) { assert.equal(caveDoor(g, 'next'), 'room'); assert.equal(S.wild.n, i); if (CHEMIN[i].boss) assert.equal(bossDe(S.wild), CHEMIN[i].boss); }
   assert.equal(caveDoor(g, 'next'), 'fin'); assert.deepEqual(S.caveVu, CHEMIN.filter(c => c.lieu).map(c => c.id));
-  S.caveBoss = { reine_araignee: (S.year - 1) * 120 + S.season * 30 + S.day }; assert.ok(!caveMobs(g).some(m => m.type === 'reine_araignee')); S.day++; assert.ok(caveMobs(g).some(m => m.type === 'reine_araignee'));
-  assert.equal(caveDoor(g, 'cote'), 'room'); assert.equal(S.wild.cote, 1); assert.ok(!coteIci(S)); caveDoor(g, 'next'); assert.equal(S.wild.cote, 2); caveDoor(g, 'prev'); caveDoor(g, 'prev'); assert.ok(!S.wild.cote); assert.equal(S.wild.n, 9); assert.ok(S.y < 4, 'on ressort par le nord');
+  S.caveBoss = { millepattes: (S.year - 1) * 120 + S.season * 30 + S.day }; assert.ok(!caveMobs(g).some(m => m.type === 'millepattes')); S.day++; assert.ok(caveMobs(g).some(m => m.type === 'millepattes'));
+  assert.equal(caveDoor(g, 'cote'), 'room'); assert.equal(S.wild.cote, 1); assert.ok(!coteIci(S)); caveDoor(g, 'next'); assert.equal(S.wild.cote, 2); caveDoor(g, 'prev'); caveDoor(g, 'prev'); assert.ok(!S.wild.cote); assert.equal(S.wild.n, CHEMIN.length - 1); assert.ok(S.y < 4, 'on ressort par le nord');
   let d; g.bus.on('say', x => { d = x; }); assert.ok(ascenseur(g)); assert.equal(d.choices.length, 1 + S.caveVu.length); d.onChoose(2); assert.equal(CHEMIN[S.wild.n].id, 'roi');
 });
 test('17/12 : hors-la-loi — avis, repaire, reddition, prime chez Jojo, cellule ; la plus ancienne part quand la prison est pleine', () => {

@@ -8,7 +8,14 @@ import { level } from './level.js';
 import { add, has, museumDone, MUSEUM_PILES } from './inventory.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 export const MUSEUM_LEVEL = 8, RELIC_CHANCE = .01;   // 1 % par tas (validé le 25/11)
-export const museum = S => (S.museum ||= { found: [], given: [] });
+export function museum(S) {
+  const M = (S.museum ||= { found: [], given: [] });
+  if (!M.trex22 && (M.found.some(id => id.startsWith('rx_')) || M.given.some(id => id.startsWith('rx_')))) {   // 22/12 : le T-rex quitte le musée → ses pièces passent aux fossiles
+    const F = ((S.fossiles ||= { trex: [] }).trex ||= []); for (const id of [...M.found, ...M.given]) if (id.startsWith('rx_') && !F.includes(id)) F.push(id);
+    M.found = M.found.filter(id => !id.startsWith('rx_')); M.given = M.given.filter(id => !id.startsWith('rx_'));
+  }
+  M.trex22 = 1; return M;
+}
 // 06/12 (niveau 8, l'utilisateur) : vitrine complète → sa copie en décor pour la ferme, un succès (succes.js), et au hasard 100 $ ou une pochette surprise.
 export const PRIME_VITRINE = 100;
 export function recompensesVitrines(g) {
@@ -25,7 +32,7 @@ export function recompensesVitrines(g) {
 // Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
 export function rollRelic(g) {
   const S = g.S; if (level(S) < MUSEUM_LEVEL || g.rnd() >= RELIC_CHANCE) return null;
-  const M = museum(S), left = Object.keys(RELICS).filter(id => !M.found.includes(id) && RELICS[id].col !== 'trex');   // 22/12 : le T-rex vient des fouilles
+  const M = museum(S), left = Object.keys(RELICS).filter(id => !M.found.includes(id));
   if (!left.length) return null;
   const id = left[g.rnd() * left.length | 0];
   M.found.push(id); add(g, id, 1);

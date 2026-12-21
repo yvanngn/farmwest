@@ -11,7 +11,7 @@ test('musée : existe dès le début, relié au ranch, à la fête et à la mont
 test('musée : objets volés uniques, 1 %, pas avant le niveau 8, rapportés au comptoir', () => {
   const lo = mk(0, [0]); assert.equal(rollRelic(lo), null);
   const g = mk(1e6, [0.5]); assert.equal(rollRelic(g), null);   // 50 % ≥ 1 %
-  const h = mk(1e6, [0.001]); const n = Object.keys(RELICS).filter(id => RELICS[id].col !== 'trex').length, seen = new Set();   // 22/12 : le T-rex vient des fouilles
+  const h = mk(1e6, [0.001]); const n = Object.keys(RELICS).length, seen = new Set();
   for (let k = 0; k < n + 3; k++) { const id = rollRelic(h); if (id) { assert.ok(!seen.has(id)); seen.add(id); assert.equal(museumAct(h, 18, 8), 'give'); } }
   assert.equal(seen.size, n); assert.equal(museum(h.S).given.length, n);
   assert.equal(museumAct(h, 2, 2), 'case');
@@ -20,8 +20,8 @@ import { sellable, sellPlace, sellItems } from '../src/systems/economy.js';
 test('25/11 : les objets du musée ne se vendent pas (marchands, étal, vente directe)', () => {
   for (const id of Object.keys(RELICS)) { assert.equal(sellable(id), false, id); assert.equal(sellPlace('shop:market').accepts(id), false); }
   assert.ok(sellable('wood'));
-  const g = { S: { inv: { rx_crane: 1 }, money: 0 }, bus: { emit() {} } };
-  sellItems(g, { rx_crane: 1 }); assert.equal(g.S.inv.rx_crane, 1); assert.equal(g.S.money, 0);
+  const g = { S: { inv: { tb_joconde: 1 }, money: 0 }, bus: { emit() {} } };
+  sellItems(g, { tb_joconde: 1 }); assert.equal(g.S.inv.tb_joconde, 1); assert.equal(g.S.money, 0);
 });
 import { stackSize } from '../src/systems/inventory.js';
 import { COLLECTIONS } from '../src/data/relics.js';
