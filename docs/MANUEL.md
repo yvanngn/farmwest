@@ -233,7 +233,7 @@ Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devan
 
 ## 33 ter. Fossiles et bouteilles à la mer
 - **Fossiles** : chaque jour, **2 sites de fouille** 🦴 (carrière, montagne, routes, sentier). Touche-les, puis brosse **doucement** : trop vite, l'os se fend. On y trouve des petits fossiles à vendre, et les pièces du **squelette de T-rex** du musée.
-- **Le Golden Richard** : certains jours, la mer rejette une **bouteille** 🍾 sur le sable du **port** ou de la **plage**. Dedans, une lettre de l'équipage de ce navire anglais échoué sur les rochers. Rapporte-les au musée : elles sont encadrées au **mur**, où l'on peut les relire.
+- **Le Golden Richard** : dans les **petits tas** (comme les autres objets du musée, à partir du niveau 8), on trouve parfois une **bouteille** 🍾. Dedans, une lettre de l'équipage de ce navire anglais échoué sur les rochers. Rapporte-les au musée : elles sont encadrées au **mur**, où l'on peut les relire.
 
 ## 34. Le musée (niveau 8)
 Le **musée** existe dès le début, à l’est du ranch ; la fête foraine est maintenant à droite du musée, et une route monte au nord vers la montagne. Des voleurs ont tout emporté : à partir du niveau 8, chaque petit tas creusé a **1 % de chance** de cacher un objet volé, unique (jamais deux fois). Rapporte-le au comptoir du musée. Quatre vitrines : squelette de T-rex, tableaux « un peu différents », statues, plantes rares (4 pièces chacune). Récompenses : à venir.

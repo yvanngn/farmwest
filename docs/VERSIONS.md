@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.228** — 2026-12-22 00:40 — Bouteilles du Golden Richard dans les petits tas
 - **0.6.227** — 2026-12-22 00:37 — La quête du train
 - **0.6.226** — 2026-12-22 00:33 — Fossiles et bouteilles du Golden Richard
 - **0.6.225** — 2026-12-22 00:28 — Le pistage d'Ackbar

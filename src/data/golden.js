@@ -1,8 +1,7 @@
-// 22/12 (l'utilisateur) : le GOLDEN RICHARD, navire anglais échoué sur les rochers il y a quelques années. Ses lettres arrivent
-// dans des bouteilles, au port et à la plage : l'équipage les a écrites avant le naufrage, perdu en mer, le bateau prenant déjà
+// 22/12 (l'utilisateur) : le GOLDEN RICHARD, navire anglais échoué sur les rochers il y a quelques années. Ses lettres, dans des
+// bouteilles, se trouvent dans les petits tas comme les autres objets du musée (décision du 22/12, 0 h 40) : l'équipage les a écrites avant le naufrage, perdu en mer, le bateau prenant déjà
 // l'eau, chacun se sachant condamné. On dit que certains ont survécu (suite : niveaux 20 à 30, le monde des pirates).
 // Auteurs et textes des lettres : propositions de Claude (🆕, à valider). Chances : 💡.
-export const BOUTEILLE_CHANCE = .4, BOUTEILLE_ZONES = ['plage', 'port'];   // 💡 une bouteille certains jours, à l'un des deux endroits
 export const LETTRES = [
   { id: 'gr_capitaine', n: 'Lettre du capitaine', de: 'Capitaine Edward Hale', t: ['À qui trouvera ceci : je suis le capitaine Edward Hale, du Golden Richard, parti de Bristol.', 'Le brouillard nous a pris il y a onze jours. Nos cartes ne valent plus rien. La coque prend l’eau et les pompes ne suffisent plus.', 'Si nous sombrons, sachez que mes hommes ont été braves jusqu’au bout.'] },
   { id: 'gr_second', n: 'Lettre du second', de: 'Thomas Wren, second', t: ['Le capitaine refuse de le dire, alors je l’écris : nous n’arriverons pas.', 'Nous avons vu des rochers au loin, peut-être une côte. Le vent nous y pousse, et la nuit tombe.', 'Ma chère Margaret, pardonne-moi d’être parti.'] },
@@ -16,7 +15,7 @@ export const LETTRES = [
   { id: 'gr_derniere', n: 'La dernière lettre', de: 'Sans signature', t: ['Les rochers. Nous les voyons maintenant, tout près.', 'Certains veulent sauter et nager vers la côte. Le capitaine reste à la barre.', 'Que Dieu garde ceux qui atteindront le rivage. Qu’ils racontent l’histoire du Golden Richard.'] }
 ];
 export const GOLDEN_TXT = {
-  bouteille: '🍾 Une bouteille rejetée par la mer ! Il y a un papier roulé dedans…',
+  bouteille: '🍾 Une vieille bouteille enterrée ! Il y a un papier roulé dedans…',
   lettre: '📜 {n} — {de}',
   toutes: '🍾 Tu as retrouvé toutes les lettres du Golden Richard.',
   mur: '⚓ Le mur du Golden Richard : {n} / {total} lettres. Rapporte au comptoir celles que tu trouves.',

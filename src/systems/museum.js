@@ -25,11 +25,14 @@ export function recompensesVitrines(g) {
 // Un tas peut cacher un objet volé (après le niveau 8, jamais deux fois le même).
 export function rollRelic(g) {
   const S = g.S; if (level(S) < MUSEUM_LEVEL || g.rnd() >= RELIC_CHANCE) return null;
-  const M = museum(S), left = Object.keys(RELICS).filter(id => !M.found.includes(id) && RELICS[id].col !== 'trex' && RELICS[id].col !== 'golden');   // 22/12 : le T-rex vient des fouilles, le Golden Richard des bouteilles
+  const M = museum(S), left = Object.keys(RELICS).filter(id => !M.found.includes(id) && RELICS[id].col !== 'trex');   // 22/12 : le T-rex vient des fouilles
   if (!left.length) return null;
   const id = left[g.rnd() * left.length | 0];
   M.found.push(id); add(g, id, 1);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.museum.objetVoleMusee, { id: RELICS[id].i, id2: RELICS[id].n }));
+  g.bus.emit('sfx', 'levelup');
+  const L = LETTRES.find(l => l.id === id);   // 22/12 (l'utilisateur) : les bouteilles du Golden Richard se trouvent aussi dans les petits tas
+  if (L) { g.bus.emit('toast', GOLDEN_TXT.bouteille); g.bus.emit('say', { name: L.de, color: '#e8d8a8', lines: [fill(GOLDEN_TXT.lettre, L), ...L.t] }); return id; }
+  g.bus.emit('toast', fill(MSG.museum.objetVoleMusee, { id: RELICS[id].i, id2: RELICS[id].n }));
   return id;
 }
 export const CURATOR = [

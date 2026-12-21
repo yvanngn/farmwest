@@ -16,7 +16,7 @@ rythme que de 1 à 10, **un poil plus longue**. Les niveaux 11 (vitesse) et 12 (
 - [x] Ackbar : arrive au début de l'année 2, cabane en 3 étapes au marteau (80 bois + 40 pierres chacune 💡), puis il apprend le pistage (22/12, dessin par le code en attendant Gemini).
 - [x] Fossiles codés (22/12) : 2 sites par jour, mini-jeu « fouille » (brosser doucement), petits fossiles à vendre, pièces du T-rex (plus dans les petits tas).
 - [ ] **Les fossiles (22/12)** : activité de tous les jours (💡 sites marqués, fouille au pinceau sans casser l'os), squelettes à reconstituer au musée. Le squelette de T-rex de la vitrine passe aux fossiles.
-- [x] Bouteilles codées (22/12) : 40 % des jours 💡, au port ou à la plage, 10 lettres 🆕, mur du musée pour les relire. Les 5 autres vitrines (tableaux, sculptures, plantes, Égypte, métaux) restent dans les petits tas (❓ à garder ?).
+- [x] Bouteilles (22/12) : dans les petits tas comme les autres objets du musée (décision de 0 h 40), 10 lettres 🆕, mur du musée pour les relire. Les 5 autres vitrines (tableaux, sculptures, plantes, Égypte, métaux) restent dans les petits tas (❓ à garder ?).
 - [ ] **Nouvelle collection du musée (22/12) : les bouteilles à la mer.** Au port et à la plage, la mer rapporte des bouteilles : lettres et objets anciens d'un navire disparu (💡), à exposer (remplace les objets volés des petits tas). ❓ Histoire du navire.
 
 ## Lot 0.8.2 — Nouveaux lingots
