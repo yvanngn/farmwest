@@ -11,7 +11,9 @@ rythme que de 1 à 10, **un poil plus longue**. Les niveaux 11 (vitesse) et 12 (
 
 ## Lot 0.8.1 — Red Rhum au niveau 10
 - [x] Red Rhum arrive quand on atteint le niveau 10 (plus au début de l'année 2) ; mépris 7 jours, rumeurs, sabotage au 21e jour (21/12).
-- [ ] ❓ **Un autre événement spécial pour le début de l'année 2**, indépendant des niveaux et des liens (22/12) : 💡 une zone souterraine sous notre ferme avec un habitant spécial, ou une nouvelle façon de récolter.
+- [ ] **Année 2 (décision du 22/12) : le pistage**, indépendant des niveaux et des liens. Traces au sol chaque matin (cerf, ours, coyote, puma, bison… 💡), à suivre sur plusieurs écrans ; au bout, une trouvaille laissée par l'animal (bois de cerf tombés, plumes, mue de serpent, laine de bison, griffes, nid 💡) ; parfois l'animal est encore là : approche discrète (petit jeu) → trouvaille rare. Vente, fabrication (Tisseur, Joaillier), **carnet du pisteur**. Jamais d'animal tué. ❓ Un habitant (💡 vieux trappeur repenti) qui nous l'apprend ?
+- [ ] **Les fossiles (22/12)** : activité de tous les jours (💡 sites marqués, fouille au pinceau sans casser l'os), squelettes à reconstituer au musée. Le squelette de T-rex de la vitrine passe aux fossiles.
+- [ ] **Collection du musée à remplacer (22/12)** par une autre d'importance égale : ❓ laquelle (💡 les objets volés repris aux hors-la-loi de la caverne, au lieu du 1 % des petits tas).
 
 ## Lot 0.8.2 — Nouveaux lingots
 - [ ] Lingots de **cobalt**, de **nickel** et d'**argent**, fondus chez Igor comme le fer (5 minerais chacun 💡).
