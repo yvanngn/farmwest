@@ -382,7 +382,7 @@ const CAST_LIST = [
   { id: 'ivan', n: 'Ivan', hair: 'short', thin: 1, tall: 1, eye: '#5a6a8a', garments: ['vest'], mats: { skin: '#f0d0b0', hair: '#4a3a2a', top: '#5a6a8a', vest: '#3a3a4a', pant: '#3a3a44', shoe: '#2a2220' } },
   { id: 'mary', n: 'Mary', f: 1, dress: 1, hair: 'long', eye: '#6a4a2a', blush: 1, garments: [], mats: { skin: '#f4d0b8', hair: '#4a2e1e', top: '#b88aa8', dress: '#b88aa8', shoe: '#4a3020' } },
   { id: 'merlin', n: 'Merlin', hat: 'pointy', beard: 'big', thin: 1, tall: 1, serious: 1, eye: '#6a8ad0', garments: ['coat'], mats: { skin: '#f0d0b8', hair: '#e8e8f0', beard: '#eeeef4', top: '#4a3a8a', coat: '#3a2a7a', pant: '#2a2050', shoe: '#2a2030', hat: '#3a2a7a', hatBand: '#e0c040' } },   // 14/12 : Merlin (dessiné par le code en attendant sa planche)
-  { id: 'apprenti', n: "L'apprenti", hair: 'messy', thin: 1, eye: '#4a5a3a', blush: 1, garments: ['towel', 'vest'], mats: { skin: '#f0c8a0', hair: '#a86a32', top: '#f4ecd8', vest: '#4a5a3a', pant: '#5a4a34', shoe: '#3a2a1e' } },   // 21/12 : l'apprenti barman d'Ed 💡 apparence en attendant une planche
+  { id: 'apprenti', n: 'Junior', hair: 'messy', thin: 1, eye: '#4a5a3a', blush: 1, garments: ['towel', 'vest'], mats: { skin: '#f0c8a0', hair: '#a86a32', top: '#f4ecd8', vest: '#4a5a3a', pant: '#5a4a34', shoe: '#3a2a1e' } },   // 21/12 : l'apprenti barman d'Ed 💡 apparence en attendant une planche
   { id: 'cocher', n: 'Le cocher', hat: 'bowler', beard: 'short', stout: 1, serious: 1, eye: '#3a2a20', garments: ['coat', 'fur', 'pipe'], mats: { skin: '#e2a888', top: '#5a3a2a', coat: '#7a5232', fur: '#d8c4a0', pant: '#3a3036', shoe: '#2a2020', hat: '#2a2428', hatBand: '#4a3a30', beard: '#8a8680' } }
 ];
 
