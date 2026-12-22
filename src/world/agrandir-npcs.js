@@ -20,3 +20,4 @@ function recale(o, home) {
   }
 }
 for (const n of Object.values(NPCS)) recale(n, n.home);
+if (NPCS.franck && NPCS.franck.home === 'franck') NPCS.franck.inside = { x: 11.5, y: 21.6 };   /* 23/12 (bug signalé) : Franck était recalé dans sa salle d'eau ; il se tient devant son fauteuil, au salon */

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.240** — 2026-12-23 00:56 — Tapis, Franck, porte de Myst, chats immobiles, virevoltants
 - **0.6.239** — 2026-12-23 00:08 — Le Vieux Grizzly d'après Gemini
 - **0.6.238** — 2026-12-22 21:25 — Joystick qui ne se fige plus, baies d'un appui, décors de Junior
 - **0.6.237** — 2026-12-22 21:20 — Junior dessiné d'après Gemini

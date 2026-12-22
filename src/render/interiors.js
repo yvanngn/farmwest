@@ -187,9 +187,7 @@ export function buildInterior(name, S = {}, old) {
     draw[ch](bb);
     }
   }
-  if (name === 'sara') for (const [cx, cy, col, dk] of [[14.2, 16.4, '#f0a040', '#c07020'], [22.6, 18.2, '#3a3a3a', '#1a1a1a'], [17.6, 21.3, '#f4f0e8', '#b8b0a0'], [26.4, 15.1, '#8a8a90', '#5a5a60']]) {   // 19/12 : dans le salon de la nouvelle maison   // 25/11 : les 4 chats de Sara
-    const x = cx * T, y = cy * T; R(x, y + 4, 10, 6, col); R(x + 7, y + 1, 6, 6, col); R(x + 7, y, 2, 2, dk); R(x + 11, y, 2, 2, dk); R(x - 3, y + 3, 4, 2, col); R(x + 8, y + 3, 1, 1, '#2a5a2a'); R(x + 11, y + 3, 1, 1, '#2a5a2a'); R(x, y + 9, 10, 1, 'rgba(0,0,0,.2)');
-  }
+  // 23/12 (demande de l'utilisateur) : plus de chats dessinés immobiles chez Sara
   return c;
 }
 

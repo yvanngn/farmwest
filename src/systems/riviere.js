@@ -44,8 +44,12 @@ export function bateeTick(g) { const S = g.S; if (!aBatee(S) || (S.tips && S.tip
 export const vireZone = S => { const Z = SCENES[(S.scene || 'farm') === 'farm' ? 'farm' : S.scene]; return (S.scene || 'farm') === 'farm' || !!(Z && Z.outdoor && S.scene !== 'voyage'); };
 const prochain = g => VIRE.tous[0] + g.rnd() * (VIRE.tous[1] - VIRE.tous[0]);
 export function vireTick(g, dt) {
-  const S = g.S; if (g.vire && g.vire.scene !== S.scene) g.vire = null;
-  if (!vireZone(S) || isWet(S.weather) || S.season === 3) { g.vire = null; return null; }
+  const S = g.S;
+  /* 23/12 (demande de l'utilisateur) : un virevoltant reste dans sa zone quand on en sort ; on le retrouve en revenant (même écart avec le héros) */
+  if (g.vire && g.vire.scene !== S.scene) { (g.vireMem ||= {})[g.vire.scene] = { ...g.vire, dx: g.vire.x - (g.vireX ?? S.x), dy: g.vire.y - (g.vireY ?? S.y) }; g.vire = null; }
+  if (!g.vire && g.vireMem && g.vireMem[S.scene]) { const M = g.vireMem[S.scene]; delete g.vireMem[S.scene]; g.vire = { scene: S.scene, x: S.x + M.dx, y: S.y + M.dy, vx: M.vx, t: M.t }; }
+  g.vireX = S.x; g.vireY = S.y;
+  if (!vireZone(S) || isWet(S.weather) || S.season === 3) { g.vire = null; if (g.vireMem && isWet(S.weather)) g.vireMem = {}; return null; }
   const V = g.vire;
   if (!V) { g.vireT = (g.vireT ?? prochain(g)) - dt; if (g.vireT > 0) return null; g.vireT = prochain(g); const sens = g.rnd() < .5 ? 1 : -1;
     g.vire = { scene: S.scene, x: S.x - sens * 16, y: S.y + (g.rnd() - .5) * 8, vx: sens * VIRE.vitesse, t: 0 }; return 'arrive'; }

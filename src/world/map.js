@@ -71,7 +71,7 @@ export function ground(x, y) {
 }
 
 import { stepOpen } from '../systems/stair.js';
-import { tileAt, SOLID_TILES, MONT_ZONES, FOREST_CHEST, syncForest, CACHE_CHEST_AT } from './scenes.js';
+import { SCENES, tileAt, SOLID_TILES, MONT_ZONES, FOREST_CHEST, syncForest, CACHE_CHEST_AT } from './scenes.js';
 import { abriSolide, mausoleeSolide, tombeSolide, caveauSolide } from '../systems/fantome.js';
 import { ecoleSolide } from '../systems/ecole.js';   // 04/12
 import { ackbarSolide } from '../systems/ackbar.js';   // 22/12
@@ -113,7 +113,8 @@ export function isSolid(S, x, y) {
   if (S.scene && S.scene !== 'farm') { const t = tileAt(S.scene, x, y);
     if (S.scene === 'grange' && (t === 'p' || t === 'r') && S.grange && isBroken(S, x, y)) return false;
     if (S.scene === 'ranch' && clotureManu(S, x, y)) return true;   // 19/12 : l'enclos du Maire, une fois bâti
-    if (t === 'n' && MONT_ZONES.includes(S.scene)) return false;   // 19/12 (soir) : dans le sentier, la prairie, les grottes et le vallon, on marche dans la neige
+    if (t === 'n' && MONT_ZONES.includes(S.scene)) return false;
+    if (t === 'R' && !(SCENES[S.scene] || {}).outdoor) return false;   /* 23/12 (bug signalé chez Franck) : on marche sur les tapis des maisons (R = attractions dehors) */   // 19/12 (soir) : dans le sentier, la prairie, les grottes et le vallon, on marche dans la neige
     return SOLID_TILES.includes(t); }
   if (x < 0 || y < 0 || x >= CFG.W || y >= CFG.H) return true;
   return isPond(x, y) || isHouse(x, y) || isGrange(x, y) || isCliff(x, y) || isMystHouse(x, y) || isFranckHouse(x, y) || isLunaHouse(x, y) || !!buildingAt(S.built, x, y) || isFence(x, y, S.built) || isBin(x, y) || !!(S.objs && S.objs[key(x, y)]);

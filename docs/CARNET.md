@@ -673,3 +673,6 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 
 ## 23/12 — Vieux Grizzly d'après Gemini
 - `boss_grizzly` (décor 4 × 3 : face, dos, profil gauche ; miroir à droite), découpé des bandes docs/sprites/grizzly/ ; dessiné par drawMob (wild.js), l'ancien dessin du code reste en secours.
+
+## 23/12 — maisons du quartier
+- Tapis des maisons praticables (R solide seulement dehors : attractions) ; Franck chez lui devant son fauteuil (était recalé dans la salle d'eau) ; porte de Myst ajoutée en x 7 (porte dessinée à droite) ; chats dessinés immobiles de Sara retirés ; virevoltants gardés par zone (g.vireMem). Test `maisons-quartier`.
