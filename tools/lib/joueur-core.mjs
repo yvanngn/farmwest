@@ -174,10 +174,10 @@ const foodStock = () => Object.keys(g.S.inv).reduce((a, id) => a + (ITEMS[id] &&
 const canCook = id => { const r = POT_RECIPES[id]; return r && safe('', () => recipeOpen(g.S, r)) && Object.entries(r.in).every(([k, n]) => inv(k) >= n); };
 const nextRecipe = fresh => Object.keys(POT_RECIPES).filter(id => canCook(id) && (!fresh || !(g.S.recipes || []).includes(id))).sort((a, b) => ((ITEMS[b] && ITEMS[b].eat && ITEMS[b].eat.e) || 0) - ((ITEMS[a] && ITEMS[a].eat && ITEMS[a].eat.e) || 0))[0];
 const potToMake = () => (g.S.recipes || []).includes('chaudron') && !(g.S.pots || []).length && !inv('chaudron');
-const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5 + (gq().veutRester && !gq().mausolee ? 50 : 0);
+const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5 + (gq().veutRester && !gq().mausolee ? 50 : 0) + besoinHist('wood');
 const fourToBuild = () => !!(g.S.mail && g.S.mail.forgeRead) && !(g.S.forge && g.S.forge.four);
 const coopLeft = k => isRepaired(g.S, 'grange') && g.S.coopJob && !g.S.coopJob.done ? Math.max(0, COOP_NEED[k] - (g.S.coopJob[k] || 0)) : 0;
-const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + (chap('fil4') && !inv('ghostbuster') ? 30 : 0) + (gq().veutRester && !gq().mausolee ? 75 : 0) + 5;   // 22/12 : pierres du Ghostbuster et du mausolée
+const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + (chap('fil4') && !inv('ghostbuster') ? 30 : 0) + (gq().veutRester && !gq().mausolee ? 75 : 0) + besoinHist('stone') + 5;   // 22/12 : pierres du Ghostbuster et du mausolée
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 /* première graine du sac (le blé ne se trouve plus gratuitement) */
@@ -483,9 +483,13 @@ const STRATS = [
   // 22/12 : acheter ce que les histoires demandent et qui se vend (fer à la forge, tissu chez le Troll), en gardant une réserve
   { n: 'acheter pour les histoires', serves: [], want: () => g.achatDay !== day() && g.S.money > 600 && demandesHistoires().some(d => Object.entries(d).some(([k, n]) => ITEMS[k] && ITEMS[k].buy && inv(k) < n)), run: () => {
     g.achatDay = day(); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) { const it = ITEMS[k]; if (!it || !it.buy) continue; const q = Math.min(n - inv(k), Math.floor((g.S.money - 500) / it.buy)); if (q > 0) safe('acheter ' + k, () => buy(g, k, q)); } } },
+  // 22/12 : la tisane (Suzie) : patron du magasin général, puis à la main (2 baies + 2 pâquerettes)
+  { n: 'tisane pour les histoires', serves: [], want: () => g.tisaneDay !== day() && demandesHistoires().some(d => d.tisane && inv('tisane') < d.tisane), run: () => {
+    g.tisaneDay = day(); if (!(g.S.recipes || []).includes('tisane') && g.S.money > PATTERNS.p_tisane.price + 50) { go('town'); safe('patron tisane', () => buyPattern(g, 'p_tisane')); }
+    if (safe('', () => canCraftHandR(g.S, 'tisane'))) safe('tisane', () => craftHand(g, 'tisane')); else return 'il manque baies ou pâquerettes'; } },
   // 22/12 (demande de l'utilisateur) : les liens : parler chaque jour à tous les habitants (histoires, scènes de cœurs, demandes)
   { n: 'liens : parler à tous', serves: [], want: () => g.liensDay !== day(), run: () => {
-    g.liensDay = day(); for (const id of Object.keys(g.npcs)) { safe('lien ' + id, () => talk(g, id)); pass(); } } },
+    g.liensDay = day(); for (const id of Object.keys(g.npcs)) { g.choix = ['igor', 'hailey', 'simplet', 'jade', 'myst', 'suzie', 'remy'].includes(id) ? 0 : null; safe('lien ' + id, () => talk(g, id)); g.choix = null; pass(); } } },   // 22/12 : on accepte la proposition (défi, balade…)
 ];
 // 22/12 : libérer n cases du sac sur place (on vend le moins cher au marchand le plus proche n'est pas possible ici : on jette le moins utile)
 // 22/12 : au moins n cases libres (sinon on jette le moins utile)
@@ -493,9 +497,10 @@ function libre(n) { const used = Object.keys(g.S.inv).filter(id => g.S.inv[id] >
 function makeRoom(n) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && !questKeep(id) && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].keep).sort((a, b) => (ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b]); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }
 // 22/12 : demandes d'objets des étapes d'histoire en cours (l'étape suivante de chaque habitant, à son nombre de cœurs)
 function demandesHistoires() { const out = []; for (const [k, E] of HISTOIRES) { const st = g.S[k], c = coeursDe({ ed: 'cocher', ed2: 'ed', jade2: 'jade' }[k] || k), e = E.find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); if (e && e.demande) out.push(e.demande); } return out; }
+function besoinHist(k) { let n = 0; for (const d of demandesHistoires()) n = Math.max(n, d[k] || 0); return n; }   // 22/12 : bois/pierres des histoires
 function coeursDe(id) { const r = (g.S.social || {})[id]; return r ? Math.min(10, Math.floor((r.points || 0) / 250)) : 0; }
 // 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
-function questKeep(id) { if (demandesHistoires().some(d => d[id])) return true; if (id === 'carrot' && g.S.ed && g.S.ed.vu && g.S.ed.vu.cheval && !(g.S.ed.ok && g.S.ed.ok.cheval)) return true; if (['raiponce', 'viande_dodo', 'achillee', 'remede_cheval'].includes(id)) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
+function questKeep(id) { if (demandesHistoires().some(d => d[id])) return true; if (id === 'carrot' && g.S.ed && g.S.ed.vu && g.S.ed.vu.cheval && !(g.S.ed.ok && g.S.ed.ok.cheval)) return true; if (['raiponce', 'viande_dodo', 'achillee', 'remede_cheval'].includes(id)) return true; if ((id === 'paquerette' || id === 'berry') && demandesHistoires().some(d => d.tisane)) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
 // 22/12 : minerais manquants pour les quêtes en cours
 function oreWanted() { const out = []; if (chap('fil4') && !inv('ghostbuster') && inv('iron_ore') < 5) out.push('iron_ore'); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) if (/_ore$/.test(k) && inv(k) < n && !out.includes(k)) out.push(k); return out; }   // 22/12 : + minerais demandés par les histoires
 
