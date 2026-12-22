@@ -10,12 +10,13 @@ const sem = S => (jour(S) - 1) % 7;
 const st = (S, k) => (S[k] ||= { fait: {}, vu: {} });
 const jourRdv = () => CFG.WEEKDAYS[RDV.jour].toLowerCase();
 const fl = l => l.map(t => t.replace('{jour}', jourRdv()));
+import { livre } from './histoire.js';   // 22/12 : livraisons en plusieurs fois
 const prend = (S, d) => { for (const [k, n] of Object.entries(d)) { S.inv[k] -= n; if (S.inv[k] <= 0) delete S.inv[k]; } };
 // Une étape de cœurs : demande puis fin (s'il faut un objet), ou une scène simple
 function etape(g, say, coeurs, E, L, extraOk = () => true) {
   const S = g.S, e = L.find(x => coeurs >= x.h && !E.fait[x.id]); if (!e || !extraOk(e)) return null;
-  const ok = !e.demande || Object.entries(e.demande).every(([k, n]) => (S.inv[k] || 0) >= n);
-  if (ok && (E.vu[e.id] || !e.demande)) { if (e.demande) prend(S, e.demande); E.fait[e.id] = 1; say(fl(e.demande ? e.fin : e.lignes), { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return e.id; }
+  const ok = !e.demande || (E.vu[e.id] && livre(g, E, e));   // 22/12 : en plusieurs fois
+  if (ok && (E.vu[e.id] || !e.demande)) { E.fait[e.id] = 1; say(fl(e.demande ? e.fin : e.lignes), { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return e.id; }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(fl(e.lignes), { title: '💞 ' + e.titre }); return e.id; }
   return null;
 }

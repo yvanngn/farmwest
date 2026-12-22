@@ -470,6 +470,7 @@ export const MSG = {
     plageDeja: 'Tu as déjà gagné tous les concours de cette année !',
     annonce: '{i} C’est le jour de la {n} ! Rendez-vous {ou}.',
   },
+  histoire: { depot: '📦 Déposé : {mis}. Il manque encore : {reste}.' },   // 22/12 : livraisons en plusieurs fois
   fantome: {
     n3: ['Encore ces pleurs… On dirait une femme.', 'Ça vient du nord, du vieux cimetière. Et pourtant, j’ai l’impression de les entendre juste sous mes pieds.'],
     nom: '👻 Le fantôme', nomVrai: '👻 Mélody',

@@ -5,6 +5,7 @@ import { levelOf } from './level.js';
 import { CFG } from '../config.js';
 const jour = S => ((S.year || 1) - 1) * 4 * CFG.MONTH_DAYS + (S.season || 0) * CFG.MONTH_DAYS + (S.day || 1);
 const st = S => (S.hailey ||= { fait: {}, vu: {} });
+import { livre } from './histoire.js';   // 22/12 : livraisons en plusieurs fois
 const prend = (S, d) => { for (const [k, n] of Object.entries(d)) { S.inv[k] -= n; if (S.inv[k] <= 0) delete S.inv[k]; } };
 let ecoute = false;
 export function haileyTalk(g, say, coeurs) {
@@ -14,8 +15,8 @@ export function haileyTalk(g, say, coeurs) {
     if (E.vu.balade) return false;
     E.vu.balade = 1; say(e.lignes, { title: '💞 ' + e.titre, onEnd: () => balade(g) }); return true;
   }
-  const ok = !e.demande || Object.entries(e.demande).every(([k, n]) => (S.inv[k] || 0) >= n);
-  if (ok && (E.vu[e.id] || !e.demande)) { if (e.demande) prend(S, e.demande); E.fait[e.id] = 1; if (e.cadeau) S.inv[e.cadeau[0]] = (S.inv[e.cadeau[0]] || 0) + e.cadeau[1];
+  const ok = !e.demande || (E.vu[e.id] && livre(g, E, e));   // 22/12 : en plusieurs fois
+  if (ok && (E.vu[e.id] || !e.demande)) { E.fait[e.id] = 1; if (e.cadeau) S.inv[e.cadeau[0]] = (S.inv[e.cadeau[0]] || 0) + e.cadeau[1];
     say(e.demande ? e.fin : e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true; }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre }); return true; }
   return false;

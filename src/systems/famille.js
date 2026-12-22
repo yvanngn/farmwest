@@ -5,6 +5,7 @@ import { startBattle } from './battle.js';
 const st = (S, k) => (S[k] ||= { fait: {}, vu: {} });
 const jour = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
 const a = (S, d) => Object.entries(d).every(([k, n]) => (S.inv[k] || 0) >= n);
+import { livre } from './histoire.js';   // 22/12 : livraisons en plusieurs fois
 const prend = (S, d) => { for (const [k, n] of Object.entries(d)) { S.inv[k] -= n; if (S.inv[k] <= 0) delete S.inv[k]; } };
 const libre = {}; function spot(p) { const k = p.sc + p.x + ',' + p.y; if (libre[k]) return libre[k]; const S0 = { scene: p.sc, objs: {} };
   for (let r = 0; r < 12; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (!isSolid(S0, p.x + dx, p.y + dy)) return (libre[k] = { x: p.x + dx, y: p.y + dy });
@@ -31,7 +32,7 @@ export function familleTick(g) {
 }
 const etape = (E, L, c) => L.find(x => c >= x.h && !E.fait[x.id]);
 // Suzie
-const suziePret = (S, E, e) => e.id === 'filature' ? (E.indices || []).length >= 3 : e.demande ? a(S, e.demande) : true;
+const suziePret = (g, E, e) => e.id === 'filature' ? (E.indices || []).length >= 3 : e.demande ? livre(g, E, e) : true;   // 22/12 : en plusieurs fois
 export function suzieTalk(g, say, coeurs) {
   const S = g.S, J = S.jade2;
   if (J && J.bynou >= 3 && !J.defendue) { J.defendue = 1; say(T.suzieDefend, { title: '🐈 Les moustaches de Bynou' }); return true; }
@@ -40,8 +41,8 @@ export function suzieTalk(g, say, coeurs) {
   if (J && J.combat === 'gagne' && !J.fait.fugue) { J.fait.fugue = 1; say(JADE_ETAPES[3].fin, { title: '💞 ' + JADE_ETAPES[3].titre }); g.bus.emit('sfx', 'levelup'); return true; }
   const E = st(S, 'suzie'), e = etape(E, SUZIE_ETAPES, coeurs); if (!e) return false;
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre }); if (!e.fin) { E.fait[e.id] = 1; if (e.id === 'separation') E.separee = jour(S); } return true; }
-  if (!suziePret(S, E, e)) return false;
-  if (e.demande) prend(S, e.demande); E.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+  if (!suziePret(g, E, e)) return false;
+  E.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
 }
 // Ed, pour l'invitation au spectacle de Jade
 export function edInviteTalk(g, say) {

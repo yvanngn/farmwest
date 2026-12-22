@@ -2,7 +2,7 @@
 import { IGOR_ETAPES, IGOR_TXT as T, IGOR_LANCER } from '../data/igor.js';
 import { genre } from '../core/genre.js';
 import { primes } from './primes.js';
-import { aTout, prend, etapeDe, apprend } from './histoire.js';
+import { aTout, prend, etapeDe, apprend, livre } from './histoire.js';
 const etat = S => (S.igor ||= { fait: {}, vu: {} });
 export const etapeIgor = (S, coeurs) => etapeDe(etat(S), IGOR_ETAPES, coeurs);
 // L'avis de recherche de Jessie Jade (« vautour ») n'est publié dans la Gazette qu'après la scène des 8 cœurs.
@@ -24,7 +24,8 @@ export function igorTalk(g, say, coeurs) {
   const titre = { title: '💞 ' + e.titre };
   if (e.jeu) { defi(g, say, e, !E.vu[e.id]); E.vu[e.id] = 1; return true; }
   if (!e.demande) { E.vu[e.id] = E.fait[e.id] = 1; say(e.id === 'jessie' && primes(S).vautour === 'livre' ? [...e.lignes.slice(0, 2), ...e.dejaPrise] : e.lignes, titre); g.bus.emit('sfx', 'levelup'); return true; }
-  if (E.vu[e.id] && aTout(S, e.demande)) { prend(S, e.demande); E.fait[e.id] = 1; say(e.fin, titre); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return true; }
+  if (E.vu[e.id] && livre(g, E, e)) { E.fait[e.id] = 1;   // 22/12 : en plusieurs fois
+    say(e.fin, titre); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return true; }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; apprend(S, e.recettes); say(e.lignes, titre); return true; }
   return false;
 }

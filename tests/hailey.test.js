@@ -27,3 +27,9 @@ test('19/12 (soir) : dans les zones de la montagne, on marche dans la neige (plu
   const L = LAYOUTS.montagne, y = L.findIndex(r => r.includes('n'));
   assert.equal(isSolid({ scene: 'montagne', objs: {} }, L[y].indexOf('n'), y), true, 'la grande montagne garde sa neige épaisse');
 });
+test('22/12 : une grosse demande se livre en plusieurs fois', async () => {
+  const { livre } = await import('../src/systems/histoire.js');
+  const { g, S } = (await import('./helpers.js')).makeGame({ state: {} }); const E = { fait: {}, vu: {} }, e = { id: 'x', demande: { wood: 150, stone: 80 } };
+  S.inv = { wood: 100 }; assert.equal(livre(g, E, e), false); assert.equal(S.inv.wood, undefined); assert.equal(E.depot.x.wood, 100);
+  S.inv = { wood: 60, stone: 80 }; assert.equal(livre(g, E, e), true); assert.equal(S.inv.wood, 10); assert.ok(!E.depot.x);
+});

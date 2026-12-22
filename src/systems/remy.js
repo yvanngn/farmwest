@@ -2,6 +2,7 @@
 import { REMY_ETAPES, REMY_TXT, RAIPONCE, DODO } from '../data/remy.js';
 const etat = S => (S.remy ||= { fait: {}, vu: {} });
 const jour = S => ((S.year || 1) - 1) * 120 + (S.season || 0) * 30 + (S.day || 1);
+import { livre } from './histoire.js';   // 22/12 : livraisons en plusieurs fois
 const prend = (S, d) => { for (const [k, n] of Object.entries(d)) S.inv[k] -= n; for (const k of Object.keys(d)) if (S.inv[k] <= 0) delete S.inv[k]; };
 const donne = (S, [id, n]) => { S.inv[id] = (S.inv[id] || 0) + n; };
 export const etapeRemy = (S, coeurs) => REMY_ETAPES.find(e => coeurs >= e.h && !etat(S).fait[e.id]) || null;
@@ -9,9 +10,9 @@ export const etapeRemy = (S, coeurs) => REMY_ETAPES.find(e => coeurs >= e.h && !
 export function remyTalk(g, say, coeurs) {
   const S = g.S, E = etat(S), e = etapeRemy(S, coeurs);
   if (!e) { if (E.fait.dodo && (S.inv.viande_dodo || 0) > 0) { prend(S, { viande_dodo: 1 }); donne(S, ['plat_dodo', 1]); say([REMY_TXT.refaire]); return true; } return false; }
-  const ok = !e.demande || Object.entries(e.demande).every(([k, n]) => (S.inv[k] || 0) >= n);
+  const ok = !e.demande || (E.vu[e.id] && livre(g, E, e));   // 22/12 : en plusieurs fois
   if (ok && (E.vu[e.id] || !e.demande)) {
-    if (e.demande) prend(S, e.demande); E.fait[e.id] = 1; if (e.cadeau) donne(S, e.cadeau);
+    E.fait[e.id] = 1; if (e.cadeau) donne(S, e.cadeau);
     say(e.demande ? e.fin : e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
   }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre }); return true; }
