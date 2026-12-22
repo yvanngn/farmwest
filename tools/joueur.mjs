@@ -31,7 +31,7 @@ const L = [`# Robot joueur — ${new Date().toLocaleString('fr-FR', { timeZone: 
   `\`node tools/joueur.mjs ${DAYS} ${SEED}\` : partie neuve, ${DAYS} journées jouées par le robot avec les vrais systèmes du jeu.`, '',
   `**Quêtes principales bloquées : ${blocked}.** Plantages : ${crashes.length}. Fin : jour ${day()}, ${g.S.money} $, ${inv('wood')} bois, ${inv('stone')} pierres, XP ${g.S.pxp || 0}.`,
   '', '« Bloquée » = le robot sait jouer l\'étape qui coince et rien n\'avance depuis 3 jours : à regarder. « En cours » = ça avance (lentement parfois). « Pas jouée » = le robot ne sait pas encore la jouer (stratégie à ajouter dans tools/joueur.mjs).', '',
-  '| Quête | État | Étapes (jour où le robot l\'a faite) |', '|---|---|---|', ...rows, '', '## Journées', ...log.map(l => `- j${l.day} : ${l.did.join(', ') || '—'} → ${l.wood} bois, ${l.stone} pierres, ${l.money} $, énergie ${l.energy}`)];
+  '| Quête | État | Étapes (jour où le robot l\'a faite) |', '|---|---|---|', ...rows, '', '## Journées', ...log.map(l => `- j${l.day}${l.focus ? ' [🎯 ' + l.focus + ']' : ''} : ${l.did.join(', ') || '—'} → ${l.wood} bois, ${l.stone} pierres, ${l.money} $, énergie ${l.energy}`)];
 // 22/12 : histoires des habitants (étapes faites, première étape qui manque et ce qu'elle demande)
 { const H = HISTOIRES.map(([k, E]) => { const st = g.S[k] || {}, f = st.fait || {}, faites = E.filter(e => f[e.id]).length, e = E.find(e => !f[e.id]);
     return `| ${k} | ${faites} / ${E.length} | ${e ? `${e.titre || e.id} (${e.h} ❤️)${e.demande ? ' — demande ' + Object.entries(e.demande).map(([i, n]) => n + ' ' + i).join(', ') : ''}${e.jeu ? ' — petit jeu' : ''}` : '✅ finie'} |`; });

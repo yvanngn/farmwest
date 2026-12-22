@@ -279,7 +279,7 @@ const STRATS = [
   { n: 'mines et dragon', serves: ['magie.porte', 'magie.dragon'], want: () => aMagie(g.S) && !(g.S.quests.magie || {}).dragon && g.mineDay !== day() && g.S.hp > 0.9 * (g.S.maxHp || 100) && !tired() && foodStock() >= 5 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {
     g.mineDay = day(); go('montagne'); if (!safe('porte', () => porteMines(g))) return 'porte fermée'; safe('mines', () => enterMines(g)); go('wild');
     return combatBoss(() => newRoom(g, 5, 'W', true), 'dragon'); } },
-  { n: 'caverne (combats)', serves: ['monstres.caverne'], want: () => g.S.wildOpen && (g.S.tools || {}).sword && g.caveDay !== day() && g.S.hp > 0.6 * (g.S.maxHp || 100) && !tired() && foodStock() >= 2 && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {   // comme un joueur : avec de quoi manger, et pas le lendemain d'une défaite
+  { n: 'caverne (combats)', serves: ['monstres.caverne'], want: () => g.S.wildOpen && (g.S.tools || {}).sword && g.caveDay !== day() && g.S.hp > 0.6 * (g.S.maxHp || 100) && !tired() && (foodStock() >= 2 || (g.focus === 'monstres.caverne' && g.S.hp >= 0.95 * (g.S.maxHp || 100))) && !(g.lostDay != null && day() - g.lostDay < 3), run: () => {   // comme un joueur : avec de quoi manger, et pas le lendemain d'une défaite
     g.caveDay = day(); enterWild(g.S); go('wild'); /* comme la grille du jeu */ safe('caverne', () => updateWild(g, 0.1)); let won = 0;
     for (let fight = 0; fight < 4 && g.S.hp > 0.4 * (g.S.maxHp || 100) && !tired(); fight++) {
       let e = (g.enemies || []).find(e => e.hp > 0);
@@ -438,17 +438,17 @@ const STRATS = [
     while (canGrowSac(g.S)) if (!safe('agrandir le sac', () => growSac(g))) break;
     go('farm'); } },
   // 22/12 : piles plus grandes (magasin d'amélioration) dès qu'on a l'argent, sinon le sac déborde (piles de 10)
-  { n: 'piles plus grandes', serves: [], want: () => stackCost(g.S) != null && g.S.money >= stackCost(g.S) + 150, run: () => { go('town'); safe('piles', () => buyStack(g)); go('farm'); } },
+  { n: 'piles plus grandes', serves: [], want: () => stackCost(g.S) != null && libreArgent() >= stackCost(g.S) + 150, run: () => { go('town'); safe('piles', () => buyStack(g)); go('farm'); } },
   // 22/12 (demande de l'utilisateur) : s'équiper pour gagner les combats : acheter au Troll, forger l'épée d'Igor, porter le meilleur
   { n: 'équipement', serves: ['monstres.caverne', 'magie.gelee', 'fil4.gb'], want: () => g.equipDay !== day() && g.S.wildOpen, run: () => {
     g.equipDay = day();
-    if (!inv('potion_force') && g.S.money >= (ITEMS.potion_force.buy || 1e9) + 1500) safe('potion de force', () => buy(g, 'potion_force'));
-    for (const id of ['armure_cuir', 'casque_cuir', 'jambieres_cuir', 'brassieres_cuir', 'massue_troll', 'manteau_fourrure', 'chapeau_fourrure']) if (!inv(id) && !Object.values(g.S.equip || {}).includes(id) && g.S.money >= (ITEMS[id].buy || 1e9) + 1200) safe('acheter ' + id, () => buy(g, id));
+    if (!inv('potion_force') && libreArgent() >= (ITEMS.potion_force.buy || 1e9) + 500) safe('potion de force', () => buy(g, 'potion_force'));
+    for (const id of ['armure_cuir', 'casque_cuir', 'jambieres_cuir', 'brassieres_cuir', 'massue_troll', 'manteau_fourrure', 'chapeau_fourrure']) if (!inv(id) && !Object.values(g.S.equip || {}).includes(id) && libreArgent() >= (ITEMS[id].buy || 1e9) + 200) safe('acheter ' + id, () => buy(g, id));
     if ((g.S.recipes || []).includes('epee_igor') && !inv('epee_igor') && !Object.values(g.S.equip || {}).includes('epee_igor') && inv('lingot_fer') >= 4 && inv('wood') >= 5) { go('shop_forge'); safe('forger épée', () => forgeItem(g, 'epee_igor')); }
     if ((g.S.recipes || []).includes('lingot_fer') && inv('iron_ore') >= 10 && !(chap('fil4') && !inv('ghostbuster'))) { go('shop_forge'); safe('lingot', () => forgeItem(g, 'lingot_fer')); }
     // 22/12 : les 3 armes de la forge : patron dès qu'on peut, lingots, puis l'arme
     if (g.S.forge && g.S.forge.four) {
-      for (const pid of ['p_sabre', 'p_epee_cobalt', 'p_hache_guerre']) if (!(g.S.recipes || []).includes(PATTERNS[pid].recipe) && g.S.money >= PATTERNS[pid].price + 800) safe('patron arme', () => buyPattern(g, pid));
+      for (const pid of ['p_sabre', 'p_epee_cobalt', 'p_hache_guerre']) if (!(g.S.recipes || []).includes(PATTERNS[pid].recipe) && libreArgent() >= PATTERNS[pid].price + 300) safe('patron arme', () => buyPattern(g, pid));
       go('shop_forge');
       for (const [l, ore] of [['lingot_fer', 'iron_ore'], ['lingot_cobalt', 'cobalt_ore'], ['lingot_nickel', 'nickel_ore'], ['lingot_argent', 'silver_ore'], ['lingot_or', 'gold_ore']]) for (let k = 0; k < 6 && (g.S.recipes || []).includes(l) && inv(ore) >= 5 && !questKeep(ore); k++) safe('lingot', () => forgeItem(g, l));
       for (const w of ['hache_guerre', 'epee_cobalt', 'sabre_cuivre']) if ((g.S.recipes || []).includes(w) && !inv(w) && !Object.values(g.S.equip || {}).includes(w)) safe('forger ' + w, () => forgeItem(g, w));
@@ -462,7 +462,7 @@ const STRATS = [
   // 22/12 (demande de l'utilisateur) : vendre régulièrement à l'étal pour avoir des sous (le surplus des récoltes, œufs, minerais…)
   { n: 'vendre le surplus à l’étal', serves: ['etal.vendre', 'etal.vendu'], want: () => g.surplusDay !== day(), run: () => {
     g.surplusDay = day(); go('place'); const garde = id => questKeep(id) || ['wood', 'stone', 'tent', 'berry', 'mure'].includes(id) || /_seed$/.test(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].keep || ITEMS[id].equip || ITEMS[id].relic));
-    for (const id of Object.keys(g.S.inv)) { const n = (g.S.inv[id] || 0) - (ITEMS[id] && ITEMS[id].eat ? 6 : 0); if (n > 0 && !garde(id) && ITEMS[id] && ITEMS[id].p > 0) safe('étal ' + id, () => listItem(g, id, n, 1)); }
+    for (const id of Object.keys(g.S.inv)) { const n = (g.S.inv[id] || 0) - (ITEMS[id] && ITEMS[id].eat ? 20 : 0); /* 22/12 : on garde de quoi manger (la caverne en demande) */ if (n > 0 && !garde(id) && ITEMS[id] && ITEMS[id].p > 0) safe('étal ' + id, () => listItem(g, id, n, 1)); }
     go('farm'); } },
   // 22/12 : payer Rouky (1 000 $) quand on a l'argent (le robot ne répondait jamais au choix)
   { n: 'payer Rouky', serves: ['fil6.aveu', 'fil6.abri'], want: () => aDire(g.S, 'rouky') === 'aveu' && g.S.money >= 1000, run: () => { g.choix = 0; safe('payer Rouky', () => talk(g, 'rouky')); g.choix = null; pass(); } },
@@ -484,7 +484,7 @@ const STRATS = [
     if (safe('', () => afficheAnnonce(g))) fait++;
     g.S.minute = m0; go('farm'); if (!fait) return 'rien trouvé'; } },
   // 22/12 : acheter ce que les histoires demandent et qui se vend (fer à la forge, tissu chez le Troll), en gardant une réserve
-  { n: 'acheter pour les histoires', serves: [], want: () => g.achatDay !== day() && g.S.money > 600 && demandesHistoires().some(d => Object.entries(d).some(([k, n]) => ITEMS[k] && ITEMS[k].buy && inv(k) < n)), run: () => {
+  { n: 'acheter pour les histoires', serves: [], want: () => g.achatDay !== day() && g.S.money > 300 && demandesHistoires().some(d => Object.entries(d).some(([k, n]) => ITEMS[k] && ITEMS[k].buy && inv(k) < n)), run: () => {
     g.achatDay = day(); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) { const it = ITEMS[k]; if (!it || !it.buy) continue; const q = Math.min(n - inv(k), Math.floor((g.S.money - 500) / it.buy)); if (q > 0) safe('acheter ' + k, () => buy(g, k, q)); } } },
   // 22/12 : la tisane (Suzie) : patron du magasin général, puis à la main (2 baies + 2 pâquerettes)
   { n: 'tisane pour les histoires', serves: [], want: () => g.tisaneDay !== day() && demandesHistoires().some(d => d.tisane && inv('tisane') < d.tisane), run: () => {
@@ -495,6 +495,20 @@ const STRATS = [
     g.liensDay = day(); for (const id of Object.keys(g.npcs)) { g.choix = ['igor', 'hailey', 'simplet', 'jade', 'myst', 'suzie', 'remy'].includes(id) ? 0 : null; safe('lien ' + id, () => talk(g, id)); g.choix = null; if (g.battle) combatEnCours(); pass(); } } },   // 22/12 : on accepte la proposition (défi, balade…)
 ];
 // 22/12 : libérer n cases du sac sur place (on vend le moins cher au marchand le plus proche n'est pas possible ici : on jette le moins utile)
+// 22/12 (cerveau du robot) : l'argent à garder pour l'objectif du moment (Rouky 1 000 $, achats de l'histoire suivie…)
+function reserve() { let r = 0; if (chap('fil6') && !gq().abriPaye) r += 1000; const f = g.focus; if (f && f.startsWith('hist:')) { const d = demandeDe(f.slice(5)); if (d) for (const [k, n] of Object.entries(d)) if (ITEMS[k] && ITEMS[k].buy) r += Math.max(0, n - inv(k)) * ITEMS[k].buy; } return r; }
+function histProgres() { return HISTOIRES.map(([k]) => Object.keys((g.S[k] && g.S[k].fait) || {}).length).join(','); }
+function libreArgent() { return (g.S.money || 0) - reserve(); }
+function demandeDe(k) { const H = HISTOIRES.find(h => h[0] === k); if (!H) return null; const st = g.S[k], c = coeursDe({ ed: 'cocher', ed2: 'ed', jade2: 'jade' }[k] || k), e = H[1].find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); return e ? (e.demande || {}) : null; }
+// L'objectif du jour : la première étape de l'histoire principale que le robot sait jouer, sinon une histoire d'habitant (tour à tour)
+function choisirFocus() {
+  for (const id of Object.keys(QUESTS)) { const q = QUESTS[id]; if (!q.main || !questVisible(g.S, id)) continue; const { done } = questProgress(g.S, id); const i = q.steps.findIndex((s, k) => !done[k]); if (i < 0) continue; const k = id + '.' + q.steps[i].id; if (STRATS.some(s => s.serves.includes(k)) && !((g.skip || {})[k] > day())) return k; }
+  const ouvertes = HISTOIRES.map(h => h[0]).filter(k => demandeDe(k) && !((g.skip || {})['hist:' + k] > day())); if (!ouvertes.length) return null;
+  const cur = g.focus && g.focus.startsWith('hist:') && ouvertes.includes(g.focus.slice(5)) && (g.focusDays || 0) < 12 ? g.focus.slice(5) : ouvertes[(g.focusN = ((g.focusN || 0) + 1)) % ouvertes.length];
+  return 'hist:' + cur;
+}
+const POUR_HISTOIRES = new Set(['histoires : gestes dans le monde', 'liens : parler à tous', 'acheter pour les histoires', 'minerais pour les quêtes', 'bois', 'pierres (carrière)', 'tisane pour les histoires', 'vendre le surplus à l’étal']);
+const sertFocus = s => g.focus && (g.focus.startsWith('hist:') ? POUR_HISTOIRES.has(s.n) : s.serves.includes(g.focus));
 // 22/12 : jouer le combat ouvert par une histoire (bagarre du saloon…)
 function combatEnCours() {
   for (let t = 0; t < 3000 && g.battle && !g.battle.over; t++) { clock.t += 100; safe('combat', () => tickBattle(g, 0.1)); const B = g.battle; if (!B || !B.turn) continue;
@@ -524,6 +538,9 @@ const seenSet = () => new Set([...Object.keys(g.S.tools || {}).map(k => 'outil:'
 let known = seenSet();
 for (let d = 0; d < DAYS; d++) {
   const today = day(), did = [], st0 = { ...statsOf(g.S) }, m0 = g.S.money, xp0 = g.S.pxp || 0, actMin = {};
+  { const avance = Object.values(qDone).some(d => d >= today - 1) || histProgres() !== g.histP; g.histP = histProgres();
+    if (g.focus && !avance && (g.focusDays || 0) >= 6) { (g.skip ||= {})[g.focus] = today + 10; g.focusDays = 0; }   // 22/12 : objectif sans progrès depuis 6 jours → mis de côté 10 jours
+    const f = safe('focus', () => choisirFocus()); g.focusDays = f === g.focus && !avance ? (g.focusDays || 0) + 1 : 0; g.focus = f; }   // 22/12 : objectif du jour
   let outAt = null; g.eatE = 0;
   // une stratégie qui ne fait rien avancer deux fois de suite est laissée de côté jusqu'au lendemain
   const key = () => JSON.stringify([g.S.inv, g.S.tools, g.S.tent, g.S.repair, g.S.resto, g.S.quests, g.S.week1, g.S.stand && g.S.stand.lots, g.S.golgo, g.S.forge, g.S.fishLog, g.S.mail, g.S.plots, g.S.scene === 'farm' ? 0 : 1]);   // (tout ce qu'une action peut faire avancer)
@@ -531,7 +548,8 @@ for (let d = 0; d < DAYS; d++) {
   for (let step = 0; step < 120 && g.S.minute < Math.min(P.bed, CFG.BED_LIMIT - 30); step++) {
     // bois ou pierres d'abord ? celle dont il manque proportionnellement le plus (l'énergie ne suffit pas pour tout)
     const order = inv('stone') / Math.max(1, wantStone()) <= inv('wood') / Math.max(1, wantWood()) ? [...STRATS].sort((a, b) => (b.n.startsWith('pierres') ? 1 : 0) - (a.n.startsWith('pierres') ? 1 : 0)) : STRATS;   // bois ou pierres d'abord ? celle dont il manque le plus (pierres si égalité)
-    const s = order.find(s => (stuck[s.n] || 0) < 2 && safe('choix ' + s.n, () => s.want()));
+    const prio = [...order.filter(s => s.n === 'manger'), ...order.filter(s => s.n !== 'manger' && sertFocus(s)), ...order.filter(s => s.n !== 'manger' && !sertFocus(s))];   // 22/12 : cerveau : l'objectif d'abord
+    const s = prio.find(s => (stuck[s.n] || 0) < 2 && safe('choix ' + s.n, () => s.want()));
     if (!s) break;
     const k0 = key(), t0 = g.S.minute, st0 = inv('stone'), w0 = inv('wood'), m0r = g.S.money, e0r = g.S.energy, v0r = invValue(), r = safe(s.n, () => s.run());
     { const E = (econ[s.n] ||= { money: 0, energy: 0, min: 0 }); E.money += g.S.money - m0r; E.value = (E.value || 0) + invValue() - v0r; E.energy += Math.max(0, e0r - g.S.energy); E.min += Math.max(0, g.S.minute - t0); }   // (lot E4 : rentabilité de chaque activité)
@@ -553,7 +571,7 @@ for (let d = 0; d < DAYS; d++) {
   snapQuests();
   const now = seenSet(), news = [...now].filter(k => !known.has(k)), steps = Object.entries(qDone).filter(([, d]) => d === today).map(([k]) => 'quête:' + k); known = now;
   const st1 = statsOf(g.S);
-  log.push({ day: today, did: [...new Set(did)], wood: inv('wood'), stone: inv('stone'), money: g.S.money, energy: Math.round(g.S.energy), level: g.S.pxp,
+  log.push({ day: today, focus: g.focus, did: [...new Set(did)], wood: inv('wood'), stone: inv('stone'), money: g.S.money, energy: Math.round(g.S.energy), level: g.S.pxp,
     lvl: levelOf(g.S.pxp || 0), xp: (g.S.pxp || 0) - xp0, earned: (st1.earned || 0) - (st0.earned || 0), spent: (st1.spent || 0) - (st0.spent || 0), dMoney: g.S.money - m0,
     outAt, eatE: Math.round(g.eatE || 0), food: foodStock(), news: [...news, ...steps], actMin });
   if (chaqueJour) safe('chaqueJour', () => chaqueJour(g, today));
