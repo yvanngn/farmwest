@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.234** — 2026-12-22 13:25 — Rubis et émeraudes plus fréquents
 - **0.6.233** — 2026-12-22 11:31 — Fer plus courant (filons, cailloux, forge)
 - **0.6.232** — 2026-12-22 10:28 — Mausolée en 4 étapes, armure de cuir chez le Troll
 - **0.6.231** — 2026-12-22 09:29 — Trois armes à forger chez Igor, boss du train réglés

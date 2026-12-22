@@ -15,12 +15,12 @@ Histoire principale entièrement finie : **0 %** des parties. Plantages : 0.
 | Des monstres à la caverne | 100 % |
 | Chapitre 2 — La dame du cimetière | 100 % |
 | Chapitre 3 — Ce que le village raconte | 100 % |
-| Chapitre 4 — Le Ghostbuster | 17 % |
-| Chapitre 5 — L’enquête | 17 % |
-| Chapitre 6 — Sur les traces de Dale | 17 % |
-| Chapitre 7 — Le secret de Rouky | 17 % |
-| Chapitre 8 — La preuve | 17 % |
-| Chapitre 9 — Le père | 17 % |
+| Chapitre 4 — Le Ghostbuster | 83 % |
+| Chapitre 5 — L’enquête | 83 % |
+| Chapitre 6 — Sur les traces de Dale | 83 % |
+| Chapitre 7 — Le secret de Rouky | 50 % |
+| Chapitre 8 — La preuve | 50 % |
+| Chapitre 9 — Le père | 50 % |
 | Chapitre 10 — La cave | 0 % |
 | Les lettres du Maire — n° 1 | 100 % |
 | Les lettres du Maire — n° 2 | 100 % |
@@ -32,15 +32,15 @@ Histoire principale entièrement finie : **0 %** des parties. Plantages : 0.
 
 | Habitant | Étapes faites, partie par partie |
 |---|---|
-| igor | 0 / 4 · 3 / 4 · 3 / 4 · 3 / 4 · 0 / 4 · 3 / 4 |
-| hailey | 0 / 4 · 0 / 4 · 0 / 4 · 1 / 4 · 0 / 4 · 0 / 4 |
-| suzie | 1 / 4 · 1 / 4 · 2 / 4 · 1 / 4 · 1 / 4 · 1 / 4 |
-| jade2 | 0 / 4 · 0 / 4 · 2 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
+| igor | 3 / 4 · 3 / 4 · 3 / 4 · 3 / 4 · 3 / 4 · 3 / 4 |
+| hailey | 0 / 4 · 0 / 4 · 4 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
+| suzie | 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 |
+| jade2 | 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 |
 | ed | 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
-| ed2 | 0 / 4 · 0 / 4 · 1 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
+| ed2 | 1 / 4 · 1 / 4 · 1 / 4 · 1 / 4 · 1 / 4 · 1 / 4 |
 | remy | 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
 | manu | 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
-| myst | 0 / 3 · 0 / 3 · 2 / 3 · 0 / 3 · 0 / 3 · 0 / 3 |
-| luna | 1 / 5 · 4 / 5 · 1 / 5 · 1 / 5 · 1 / 5 · 1 / 5 |
-| franck | 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 |
+| myst | 2 / 3 · 2 / 3 · 2 / 3 · 2 / 3 · 2 / 3 · 2 / 3 |
+| luna | 1 / 5 · 1 / 5 · 4 / 5 · 1 / 5 · 1 / 5 · 1 / 5 |
+| franck | 4 / 4 · 4 / 4 · 4 / 4 · 4 / 4 · 4 / 4 · 4 / 4 |
 | simplet | 0 / 3 · 0 / 3 · 0 / 3 · 0 / 3 · 0 / 3 · 0 / 3 |

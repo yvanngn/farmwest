@@ -6,5 +6,5 @@ import { gemmeRare, GEMME_CHANCE } from '../src/systems/gemmes.js';
 test('seulement à la carrière et dans les dédales, à un taux très faible', () => {
   const { g, S } = makeGame({ state: { scene: 'farm' } }); g.rnd = () => 0; assert.equal(gemmeRare(g), null);
   S.scene = 'carriere'; assert.equal(gemmeRare(g), 'ruby'); assert.equal(S.inv.ruby, 1);
-  g.rnd = () => GEMME_CHANCE; assert.equal(gemmeRare(g), 'iron_ore'); g.rnd = () => .5; assert.equal(gemmeRare(g), null); assert.ok(GEMME_CHANCE <= .01);
+  g.rnd = () => GEMME_CHANCE; assert.equal(gemmeRare(g), 'iron_ore'); g.rnd = () => .5; assert.equal(gemmeRare(g), null); assert.ok(GEMME_CHANCE <= .03);
 });

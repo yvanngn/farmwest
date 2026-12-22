@@ -166,7 +166,7 @@ const tired = () => g.S.energy < Math.max(6, P.stopE * (g.S.maxE || 100));
 function collect() {   // ramasser ce qui est tombé dans la zone
   clock.t += 2000;
   const sc = g.S.scene || 'farm', seen = new Set();   // seulement ce qui tient dans le sac (un joueur ne repasse pas sur ce qu'il ne peut pas prendre)
-  for (const d of [...(g.S.drops || [])]) { const k = d.x + ',' + d.y; if ((d.scene || 'farm') !== sc || seen.has(k) || room(g.S, d.id) <= 0) continue; seen.add(k); g.S.x = d.x + .5; g.S.y = d.y + .5; safe('ramasser', () => pickDrops(g, d.x, d.y)); }
+  for (const d of [...(g.S.drops || [])]) { const k = d.x + ',' + d.y; if ((d.scene || 'farm') !== sc || seen.has(k)) continue; if (room(g.S, d.id) <= 0 && questKeep(d.id)) makeRoom(1); if (room(g.S, d.id) <= 0) continue; /* 22/12 : objet de quête au sol : place faite */ seen.add(k); g.S.x = d.x + .5; g.S.y = d.y + .5; safe('ramasser', () => pickDrops(g, d.x, d.y)); }
 }
 const need = id => { if (isRepaired(g.S, id)) return { wood: 0, stone: 0 }; const n = needOf(g.S, id) || {}, r = repairState(g.S, id); return { wood: Math.max(0, (n.wood || 0) - (r.wood || 0)), stone: Math.max(0, (n.stone || 0) - (r.stone || 0)) }; };
 const inv = id => g.S.inv[id] || 0;
