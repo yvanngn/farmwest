@@ -58,6 +58,7 @@ export const SHEETS = {
   lony_v3: { fw: 21, fh: 34, sw: 30, sh: 49, n: 4, stand: 4, url: 'assets/sheets/lony_v3.webp?h=b3866d41' },
   merlin_v3: { fw: 24, fh: 48, sw: 67, sh: 134, n: 4, stand: 4, url: 'assets/sheets/merlin_v3.webp?h=1c5e94f8' },
   ackbar_v3: { fw: 25, fh: 46, sw: 57, sh: 104, n: 4, stand: 4, url: 'assets/sheets/ackbar_v3.webp?h=1b078475' },
+  junior_v3: { fw: 20, fh: 44, sw: 57, sh: 128, n: 4, stand: 4, url: 'assets/sheets/junior_v3.webp?h=b33419ad' },
   redrhum_v3: { fw: 23, fh: 44, sw: 63, sh: 120, n: 4, stand: 4, url: 'assets/sheets/redrhum_v3.webp?h=a3f40239' },
   billy_v3: { fw: 19, fh: 42, sw: 59, sh: 130, n: 4, stand: 4, url: 'assets/sheets/billy_v3.webp?h=010df0cf' }
 };

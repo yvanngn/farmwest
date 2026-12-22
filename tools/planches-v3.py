@@ -14,6 +14,7 @@ PL = [
   dict(name='hailey_v3', path='docs/sprites/hailey-v3.jpg', H=44, flip=False, backfix={}, pflip=(1, 2, 3)),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées
   dict(name='merlin_v3', path='docs/sprites/merlin-v3.jpg', H=48, flip=False, backfix={}),   # 18/12 : Merlin le magicien (trois bandes Gemini assemblées : docs/sprites/merlin/) ; profil déjà vers la gauche ; grand avec son chapeau
   dict(name='ackbar_v3', path='docs/sprites/ackbar-v3.jpg', H=46, flip=False, backfix={}),   # 22/12 : Ackbar, le vieux trappeur (trois bandes Gemini assemblées : docs/sprites/ackbar/) ; profil déjà vers la gauche
+  dict(name='junior_v3', path='docs/sprites/junior-v3.jpg', H=44, flip=False, backfix={}, keep=228),   # 22/12 : Junior, l'apprenti d'Ed (trois bandes Gemini : docs/sprites/junior/) ; keep : marinière et torchon blancs
   dict(name='redrhum_v3', path='docs/sprites/redrhum-v3.jpg', H=44, flip=False, backfix={}),   # 18/12 : Red Rhum (trois bandes Gemini assemblées : docs/sprites/redrhum/) ; profil déjà vers la gauche
   dict(name='billy_v3', path='docs/sprites/billy-v3.jpg', H=42, flip=False, backfix={}),   # 18/12 : Billy the Kick, hors-la-loi (trois bandes Gemini : docs/sprites/billy/) ; profil déjà vers la gauche
   dict(name='harry_v3', path='docs/sprites/harry-v3.jpg', H=46, flip=False, backfix={}, pflip=(1, 2, 3), speck=21),   # 22/11 : profil : cases 2, 3 et 4 tournées vers la droite → retournées

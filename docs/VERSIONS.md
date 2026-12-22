@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.237** — 2026-12-22 21:20 — Junior dessiné d'après Gemini
 - **0.6.236** — 2026-12-22 20:11 — Ackbar dessiné d'après Gemini
 - **0.6.235** — 2026-12-22 17:11 — Grosses demandes des habitants livrables en plusieurs fois
 - **0.6.234** — 2026-12-22 13:25 — Rubis et émeraudes plus fréquents

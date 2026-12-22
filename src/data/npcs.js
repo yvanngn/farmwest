@@ -723,7 +723,7 @@ NPCS.merlin = MERLIN;
 // Le matin, le bar est tenu par l'apprenti, qui a répondu à l'annonce d'Ed. N'existe qu'une fois Ed à mi-temps. Répliques 🆕.
 export const APPRENTI = {
   id: 'apprenti', name: 'Junior', title: 'apprenti barman', de: 'de lui', color: '#8aa86a', voice: 'voiceFranck',
-  look: { folk: 'apprenti', body: 'h' }, spots: { transat: { scene: 'port', x: 30.5, y: 7.4 }, quai: { scene: 'port', x: 19.5, y: 16.6 } }, worker: { scene: 'bar', at: { x: 10.5, y: 4.4 }, from: 660, to: 780 },
+  look: { planche: 'junior_v3', folk: 'apprenti', body: 'h' }, spots: { transat: { scene: 'port', x: 30.5, y: 7.4 }, quai: { scene: 'port', x: 19.5, y: 16.6 } }, worker: { scene: 'bar', at: { x: 10.5, y: 4.4 }, from: 660, to: 780 },
   traits: ['Apprenti barman du saloon', 'Marin du port', 'Vit sur une île au sud', 'A répondu à l’annonce d’Ed', 'Tient le bar le matin', 'L’après-midi sur son transat au port', 'Rentre chez lui en barque, vers le sud'],
   taste: { adore: [], aime: ['berry_cooked', 'bread'], naime: ['slime'], deteste: [] },   // 💡
   story: [{ h: 0, t: "Salut ! Moi c'est Junior. C'est moi qui tiens le bar le matin, Ed revient après midi." }],
