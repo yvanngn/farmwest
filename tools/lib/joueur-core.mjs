@@ -28,7 +28,7 @@ import { enterScene } from '../../src/systems/actions.js';
 import { spawnIn } from '../../src/systems/admin.js';
 import { repairOven, cuistotTalk } from '../../src/systems/resto.js';
 import { PICKUPS, grangeAction, BREAK_TOOL } from '../../src/systems/grange.js';
-import { tileAt } from '../../src/world/scenes.js';
+import { tileAt, SCENES } from '../../src/world/scenes.js';
 import { dailyQuest, deliverDaily } from '../../src/systems/daily.js';
 import { add } from '../../src/systems/inventory.js';
 import { craftHand, pickBush, canCraftHand as canCraftHandR } from '../../src/systems/cooking.js';
@@ -56,7 +56,6 @@ import { buyPattern } from '../../src/systems/pots.js';
 import { PATTERNS } from '../../src/data/patterns.js';
 import { lacks } from '../../src/systems/skills.js';
 import { NEED } from '../../src/data/tools.js';
-import { SCENES } from '../../src/world/scenes.js';
 import { jojoTalk, updateWild, caveDoor, enterWild, enterMines } from '../../src/systems/wild.js';
 import { JOURNAL } from '../../src/data/fil.js';
 import { pageLue, journalTick } from '../../src/systems/fil.js';
@@ -85,7 +84,9 @@ import { MOBS } from '../../src/data/wild.js';
 import { IGOR_ETAPES } from '../../src/data/igor.js'; import { HAILEY_ETAPES } from '../../src/data/hailey.js'; import { SUZIE_ETAPES, JADE_ETAPES } from '../../src/data/famille.js';
 import { ED_ETAPES } from '../../src/data/ed.js'; import { ED2_ETAPES } from '../../src/data/ed2.js'; import { REMY_ETAPES } from '../../src/data/remy.js'; import { MANU_ETAPES } from '../../src/data/manu.js';
 import { MYST_ETAPES } from '../../src/data/myst.js'; import { LUNA_ETAPES, FRANCK_ETAPES } from '../../src/data/lunafranck.js'; import { SIMPLET_ETAPES } from '../../src/data/simplet.js';
-export const HISTOIRES = [['igor', IGOR_ETAPES], ['hailey', HAILEY_ETAPES], ['suzie', SUZIE_ETAPES], ['jade', JADE_ETAPES], ['ed', ED_ETAPES], ['ed2', ED2_ETAPES], ['remy', REMY_ETAPES], ['manu', MANU_ETAPES], ['myst', MYST_ETAPES], ['luna', LUNA_ETAPES], ['franck', FRANCK_ETAPES], ['simplet', SIMPLET_ETAPES]];   // 22/12 : histoires des habitants
+import { familleIci, familleTick } from '../../src/systems/famille.js'; import { remyIci, remyTick } from '../../src/systems/remy.js'; import { achilleeIci, haileyTick } from '../../src/systems/hailey.js';
+import { animauxIci, mystTick } from '../../src/systems/myst.js'; import { harnaisIci, chevalEd, edTick } from '../../src/systems/ed.js'; import { rdvIci, rdvSpot, lunaFranckTick } from '../../src/systems/lunafranck.js';
+export const HISTOIRES = [['igor', IGOR_ETAPES], ['hailey', HAILEY_ETAPES], ['suzie', SUZIE_ETAPES], ['jade2', JADE_ETAPES], ['ed', ED_ETAPES], ['ed2', ED2_ETAPES], ['remy', REMY_ETAPES], ['manu', MANU_ETAPES], ['myst', MYST_ETAPES], ['luna', LUNA_ETAPES], ['franck', FRANCK_ETAPES], ['simplet', SIMPLET_ETAPES]];   // 22/12 : histoires des habitants
 import { BERRY_PICK } from '../../src/data/recipes.js';
 import { LEVELS } from '../../src/systems/level.js';
 
@@ -181,7 +182,8 @@ const wantStone = () => coopLeft('stone') + need('house').stone + need('grange')
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 /* première graine du sac (le blé ne se trouve plus gratuitement) */
 const semable = id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].seed && agriOk(g.S, ITEMS[id]) && (ITEMS[id].season == null || ITEMS[id].season === (g.S.season || 0));
-const graine = () => (semable('wheat_seed') ? 'wheat_seed' : null) || Object.keys(g.S.inv).find(semable);
+const veutGraine = () => g.S.ed && g.S.ed.vu && g.S.ed.vu.cheval && !(g.S.ed.ok && g.S.ed.ok.cheval) && inv('carrot') < 5 ? 'carrot_seed' : 'wheat_seed';
+const graine = () => (semable(veutGraine()) ? veutGraine() : null) || (semable('wheat_seed') ? 'wheat_seed' : null) || Object.keys(g.S.inv).find(semable);
 /* 14/12 : cherche la salle du boss (tirée au hasard) et le combat, sorts compris */
 function combatBoss(salle, boss) {
   let e = null;
@@ -333,7 +335,7 @@ const STRATS = [
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) if ((g.S.inv[id] || 0) > 10 && ITEMS[id] && !ITEMS[id].tool && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - 10; if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     pass(); go('farm'); } },
   { n: 'acheter des graines', serves: ['champ.semer', 'agri.semer'], want: () => (g.S.tools || {}).shovel && !graine() && g.S.money > 80 && g.seedDay !== day(), run: () => {
-    g.seedDay = day(); go('town'); const ids = Object.keys(ITEMS).filter(id => ITEMS[id].seed && ITEMS[id].buy && agriOk(g.S, ITEMS[id])).sort((a, b) => (b === 'wheat_seed') - (a === 'wheat_seed') || ITEMS[a].buy - ITEMS[b].buy);
+    g.seedDay = day(); go('town'); const ids = Object.keys(ITEMS).filter(id => ITEMS[id].seed && ITEMS[id].buy && agriOk(g.S, ITEMS[id])).sort((a, b) => (b === veutGraine()) - (a === veutGraine()) || (b === 'wheat_seed') - (a === 'wheat_seed') || ITEMS[a].buy - ITEMS[b].buy);   // 22/12 : carottes pour le cheval d'Ed
     let n = 0; for (const id of ids) { const k = Math.min(20, Math.floor((g.S.money * 0.3) / ITEMS[id].buy)); if (k > 0 && safe('acheter', () => buy(g, id, k))) { n += k; break; } }
     go('farm'); if (!n) return 'rien à acheter (sac : ' + Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length + ')'; } },
   { n: 'faire de la place', serves: [], want: () => (g.roomDay !== day() || (g.roomN || 0) < 3) && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
@@ -463,6 +465,21 @@ const STRATS = [
     go('farm'); } },
   // 22/12 : payer Rouky (1 000 $) quand on a l'argent (le robot ne répondait jamais au choix)
   { n: 'payer Rouky', serves: ['fil6.aveu', 'fil6.abri'], want: () => aDire(g.S, 'rouky') === 'aveu' && g.S.money >= 1000, run: () => { g.choix = 0; safe('payer Rouky', () => talk(g, 'rouky')); g.choix = null; pass(); } },
+  // 22/12 (demande de l'utilisateur) : les gestes des histoires dans le monde : aller sur chaque endroit signalé (indices de Suzie,
+  // chat de Jade, raiponce et dodo de Remy, achillée de Hailey, bêtes de Myst, harnais et cheval d'Ed, rendez-vous de Franck) et laisser le jeu réagir
+  { n: 'histoires : gestes dans le monde', serves: [], want: () => g.histDay !== day() && !tired(), run: () => {
+    g.histDay = day(); const m0 = g.S.minute, sc0 = g.S.scene; let fait = 0;
+    const spots = () => [...familleIci(g.S), ...remyIci(g.S), ...achilleeIci(g.S), ...animauxIci(g.S), ...harnaisIci(g.S)];
+    const ticks = () => { for (const f of [familleTick, remyTick, haileyTick, mystTick, edTick, lunaFranckTick]) { const r = safe('geste', () => f(g)); if (r) fait++; } };
+    for (const sc of Object.keys(SCENES)) {
+      g.S.scene = sc; let L = spots(); const c = safe('', () => chevalEd(g.S, g.now() / 1000)); if (!L.length && !(c && c.scene === sc)) continue;
+      g.S.scene = sc0; go(sc);
+      for (const o of spots()) { g.S.x = o.x + .5; g.S.y = o.y + .6; ticks(); pass(); }
+      const ch = safe('', () => chevalEd(g.S, g.now() / 1000)); if (ch && ch.scene === sc) { g.S.x = ch.x + 5; g.S.y = ch.y; ticks(); g.S.x = ch.x; g.S.y = ch.y; ticks(); pass(); }
+    }
+    // le rendez-vous de Franck : le soir du jour dit, derrière la banque
+    for (let k = 0; k < 7; k++) { g.S.minute = 1260; if (safe('', () => rdvIci({ ...g.S, scene: 'town' }))) { go('town'); const p = safe('', () => rdvSpot()); if (p) { g.S.x = p.x + .5; g.S.y = p.y + .6; ticks(); } break; } }
+    g.S.minute = m0; go('farm'); if (!fait) return 'rien trouvé'; } },
   // 22/12 (demande de l'utilisateur) : les liens : parler chaque jour à tous les habitants (histoires, scènes de cœurs, demandes)
   { n: 'liens : parler à tous', serves: [], want: () => g.liensDay !== day(), run: () => {
     g.liensDay = day(); for (const id of Object.keys(g.npcs)) { safe('lien ' + id, () => talk(g, id)); pass(); } } },
@@ -472,10 +489,10 @@ const STRATS = [
 function libre(n) { const used = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length, free = (g.S.invSlots || 12) - used; if (free < n) makeRoom(n - free); }
 function makeRoom(n) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && !questKeep(id) && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].keep).sort((a, b) => (ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b]); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }
 // 22/12 : demandes d'objets des étapes d'histoire en cours (l'étape suivante de chaque habitant, à son nombre de cœurs)
-function demandesHistoires() { const out = []; for (const [k, E] of HISTOIRES) { const st = g.S[k], c = coeursDe(k === 'ed2' ? 'ed' : k), e = E.find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); if (e && e.demande) out.push(e.demande); } return out; }
+function demandesHistoires() { const out = []; for (const [k, E] of HISTOIRES) { const st = g.S[k], c = coeursDe({ ed: 'cocher', ed2: 'ed', jade2: 'jade' }[k] || k), e = E.find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); if (e && e.demande) out.push(e.demande); } return out; }
 function coeursDe(id) { const r = (g.S.social || {})[id]; return r ? Math.min(10, Math.floor((r.points || 0) / 250)) : 0; }
 // 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
-function questKeep(id) { if (demandesHistoires().some(d => d[id])) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
+function questKeep(id) { if (demandesHistoires().some(d => d[id])) return true; if (id === 'carrot' && g.S.ed && g.S.ed.vu && g.S.ed.vu.cheval && !(g.S.ed.ok && g.S.ed.ok.cheval)) return true; if (['raiponce', 'viande_dodo', 'achillee', 'remede_cheval'].includes(id)) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
 // 22/12 : minerais manquants pour les quêtes en cours
 function oreWanted() { const out = []; if (chap('fil4') && !inv('ghostbuster') && inv('iron_ore') < 5) out.push('iron_ore'); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) if (/_ore$/.test(k) && inv(k) < n && !out.includes(k)) out.push(k); return out; }   // 22/12 : + minerais demandés par les histoires
 
