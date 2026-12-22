@@ -480,6 +480,9 @@ const STRATS = [
     // le rendez-vous de Franck : le soir du jour dit, derrière la banque
     for (let k = 0; k < 7; k++) { g.S.minute = 1260; if (safe('', () => rdvIci({ ...g.S, scene: 'town' }))) { go('town'); const p = safe('', () => rdvSpot()); if (p) { g.S.x = p.x + .5; g.S.y = p.y + .6; ticks(); } break; } }
     g.S.minute = m0; go('farm'); if (!fait) return 'rien trouvé'; } },
+  // 22/12 : acheter ce que les histoires demandent et qui se vend (fer à la forge, tissu chez le Troll), en gardant une réserve
+  { n: 'acheter pour les histoires', serves: [], want: () => g.achatDay !== day() && g.S.money > 600 && demandesHistoires().some(d => Object.entries(d).some(([k, n]) => ITEMS[k] && ITEMS[k].buy && inv(k) < n)), run: () => {
+    g.achatDay = day(); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) { const it = ITEMS[k]; if (!it || !it.buy) continue; const q = Math.min(n - inv(k), Math.floor((g.S.money - 500) / it.buy)); if (q > 0) safe('acheter ' + k, () => buy(g, k, q)); } } },
   // 22/12 (demande de l'utilisateur) : les liens : parler chaque jour à tous les habitants (histoires, scènes de cœurs, demandes)
   { n: 'liens : parler à tous', serves: [], want: () => g.liensDay !== day(), run: () => {
     g.liensDay = day(); for (const id of Object.keys(g.npcs)) { safe('lien ' + id, () => talk(g, id)); pass(); } } },

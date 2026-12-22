@@ -203,7 +203,7 @@ Object.assign(ITEMS, {
   cobalt_ore: { n: 'Minerai de cobalt', p: 55, i: '🔵' },
   nickel_ore: { n: 'Minerai de nickel', p: 70, i: '⚪' },
   silver_ore: { n: "Minerai d'argent", p: 90, i: '⚪' },
-  iron_ore: { n: 'Minerai de fer', p: 40, i: '⚫' },
+  iron_ore: { n: 'Minerai de fer', p: 40, i: '⚫', buy: 45 },   // 22/12 (l'utilisateur) : en vente à la forge 💡 (plus cher que le rachat, 30 $)
   gold_ore: { n: "Minerai d'or", p: 100, i: '🟡' }
 });
 

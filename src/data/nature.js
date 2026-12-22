@@ -5,7 +5,8 @@ export const VEINS = {
   // niveau de minage requis : NEED.vein (src/data/tools.js). w = chance relative d'apparition 💡
   copper: { n: 'Filon de cuivre', ore: 'copper_ore', w: 40, c: '#d07a3a' },
   zinc: { n: 'Filon de zinc', ore: 'zinc_ore', w: 30, c: '#a8b4bc' },
-  iron: { n: 'Filon de fer', ore: 'iron_ore', w: 14, c: '#6a5048' },
+  iron: { n: 'Filon de fer', ore: 'iron_ore', w: 28,   // 22/12 (l'utilisateur) : fer plus courant (14 → 28)
+    c: '#6a5048' },
   cobalt: { n: 'Filon de cobalt', ore: 'cobalt_ore', w: 7, c: '#3a5ac8' },
   nickel: { n: 'Filon de nickel', ore: 'nickel_ore', w: 5, c: '#b8b090' },
   silver: { n: "Filon d'argent", ore: 'silver_ore', w: 3, c: '#e8eef4' },

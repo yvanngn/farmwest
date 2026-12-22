@@ -6,7 +6,7 @@ export const SHOPS = {
   fishmonger: { n: 'Poissonnerie', i: '🐟', sells: ['fish', 'shrimp', 'salmon'] },
   stall: { n: 'Magasin général de Michou',   // 27/11 (lot 4, [6]) : tenu par Michou ; bois, pierres, fleurs communes, graines de blé et de maïs, légumes de saison
     i: '🌱', sells: ['wood', 'stone', 'paquerette', 'coquelicot', 'bleuet', 'wheat_seed', 'corn_seed', 'hay_seed', 'manteau', 'ticket_gratter', 'pommier_jeune'], seasonal: true },
-  forge: { n: 'Forge d’Igor', i: '⚒️', sells: [] },   // 20/11 : plus besoin de louche
+  forge: { n: 'Forge d’Igor', i: '⚒️', sells: ['iron_ore'] },   // 22/12 : minerai de fer en vente   // 20/11 : plus besoin de louche
   feed: { n: 'Marchand d\'animaux', i: '🐾', sells: ['hay'] },
   saloon: { n: 'Saloon Baloon', i: '🍹', sells: ['limonade', 'jus', 'coca'] },
   troll: { n: 'Troll des bois', i: '🧌', sells: ['cuir_sanglier', 'defense_sanglier', 'tissu', 'chapeau_fourrure', 'manteau_fourrure', 'massue_troll', 'casque_cuir', 'armure_cuir', 'brassieres_cuir', 'jambieres_cuir', 'potion_force', 'coca'] }   // 27/11 (lot 9) : composants, vêtements, une arme, potion de force, coca   // 25/11 : les boissons d'Ed
