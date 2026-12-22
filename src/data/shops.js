@@ -9,7 +9,7 @@ export const SHOPS = {
   forge: { n: 'Forge d’Igor', i: '⚒️', sells: [] },   // 20/11 : plus besoin de louche
   feed: { n: 'Marchand d\'animaux', i: '🐾', sells: ['hay'] },
   saloon: { n: 'Saloon Baloon', i: '🍹', sells: ['limonade', 'jus', 'coca'] },
-  troll: { n: 'Troll des bois', i: '🧌', sells: ['cuir_sanglier', 'defense_sanglier', 'tissu', 'chapeau_fourrure', 'manteau_fourrure', 'massue_troll', 'potion_force', 'coca'] }   // 27/11 (lot 9) : composants, vêtements, une arme, potion de force, coca   // 25/11 : les boissons d'Ed
+  troll: { n: 'Troll des bois', i: '🧌', sells: ['cuir_sanglier', 'defense_sanglier', 'tissu', 'chapeau_fourrure', 'manteau_fourrure', 'massue_troll', 'casque_cuir', 'armure_cuir', 'brassieres_cuir', 'jambieres_cuir', 'potion_force', 'coca'] }   // 27/11 (lot 9) : composants, vêtements, une arme, potion de force, coca   // 25/11 : les boissons d'Ed
 };
 
 // 20/11 (demande de l'utilisateur) : se débarrasser de ses objets.

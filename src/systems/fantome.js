@@ -13,7 +13,7 @@ import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre
 export const GHOSTBUSTER_NIVEAU = 6;
 export const GHOSTBUSTER_COUT = { iron_ore: 5, stone: 30, ruby: 1, emerald: 1 };   // 17/12 (l'utilisateur) : 1 et 1 (avant 3 et 2), c'est sur le chemin de l'histoire 💡 « quelques lingots de fer » : minerai de fer (pas de lingot dans le jeu)
 export const ABRI = { x: 15, y: 2, w: 2, h: 2, coups: 500, prix: 1000 };          // près de la cabane de Rouky (plage)
-export const MAUSOLEE = { x: 34, y: 26, w: 3, h: 2, cout: { wood: 200, stone: 300 } };   // 💡 zone résidentielle, en bas à droite
+export const MAUSOLEE = { x: 34, y: 26, w: 3, h: 2, cout: { wood: 200, stone: 300 }, etapes: 4 };   // 22/12 (l'utilisateur) : bâti en 4 étapes (50 bois + 75 pierres chacune) : 500 objets d'un coup ne tenaient pas dans le sac   // 💡 zone résidentielle, en bas à droite
 export const XP_FANTOME = 400;   // 💡 la fin de la première partie
 export const NUIT = 1200;        // le fantôme erre au cimetière de 20 h à 6 h (toujours, une fois qu'on lui a parlé)
 const L = MSG.fantome;   // 04/12 : registre des textes (🆕 à valider)
@@ -91,9 +91,11 @@ function frapperAbri(g) {
 function batirMausolee(g) {
   const S = g.S, q = fantomeQ(S);
   if (!(S.tools && S.tools.hammer)) { g.bus.emit('toast', MSG.fantome.fautMarteau); return 'mausolee'; }
-  const manque = Object.entries(MAUSOLEE.cout).filter(([k, v]) => ((S.inv && S.inv[k]) || 0) < v);
-  if (manque.length) { g.bus.emit('toast', fill(MSG.fantome.mausoleeFantomeBois, { wood: MAUSOLEE.cout.wood, stone: MAUSOLEE.cout.stone })); return 'mausolee'; }
-  for (const [k, v] of Object.entries(MAUSOLEE.cout)) add(g, k, -v);
+  const N = MAUSOLEE.etapes, part = Object.fromEntries(Object.entries(MAUSOLEE.cout).map(([k, v]) => [k, Math.ceil(v / N)])), n = (q.mausoleeEtapes || 0) + 1;
+  const manque = Object.entries(part).filter(([k, v]) => ((S.inv && S.inv[k]) || 0) < v);
+  if (manque.length) { g.bus.emit('toast', fill(MSG.fantome.mausoleeFantomeBois, { wood: part.wood, stone: part.stone, n, total: N })); return 'mausolee'; }
+  for (const [k, v] of Object.entries(part)) add(g, k, -v);
+  q.mausoleeEtapes = n; if (n < N) { g.bus.emit('sfx', 'hammer'); g.bus.emit('toast', fill(MSG.fantome.mausoleeEtape, { n, total: N })); return 'mausoleeEtape'; }
   q.mausolee = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.fantome.mausoleeEstBati); sceneFin(g, g.npcs); return 'mausoleeBati';
 }
 // Dessin (émojis, en attendant des dessins) : panneau, tombes, fantôme, abri, chantier et mausolée

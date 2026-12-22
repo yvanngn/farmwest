@@ -233,6 +233,7 @@ Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devan
 
 ## 33 ter. Fossiles et bouteilles à la mer
 - **Gemmes** : en cassant les cailloux de la carrière et des dédales, on trouve très rarement un **rubis** ou une **émeraude**.
+- **Mausolée de Mélody** : il se bâtit en **4 étapes** de 50 bois et 75 pierres.
 - **Fossiles** : chaque jour, **2 sites de fouille** 🦴 (carrière, montagne, routes, sentier). Touche-les, puis brosse **doucement** : trop vite, l'os se fend. On y trouve des petits fossiles à vendre, et les 10 pièces du **squelette de T-rex** (il ne fait plus partie du musée) : complet, une copie se pose sur ta ferme.
 - **Le Golden Richard** : dans les **petits tas** (comme les autres objets du musée, à partir du niveau 8), on trouve parfois une **bouteille** 🍾. Dedans, une lettre de l'équipage de ce navire anglais échoué sur les rochers. Rapporte-les au musée : elles sont encadrées au **mur**, où l'on peut les relire.
 

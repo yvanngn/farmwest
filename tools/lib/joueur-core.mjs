@@ -168,10 +168,10 @@ const foodStock = () => Object.keys(g.S.inv).reduce((a, id) => a + (ITEMS[id] &&
 const canCook = id => { const r = POT_RECIPES[id]; return r && safe('', () => recipeOpen(g.S, r)) && Object.entries(r.in).every(([k, n]) => inv(k) >= n); };
 const nextRecipe = fresh => Object.keys(POT_RECIPES).filter(id => canCook(id) && (!fresh || !(g.S.recipes || []).includes(id))).sort((a, b) => ((ITEMS[b] && ITEMS[b].eat && ITEMS[b].eat.e) || 0) - ((ITEMS[a] && ITEMS[a].eat && ITEMS[a].eat.e) || 0))[0];
 const potToMake = () => (g.S.recipes || []).includes('chaudron') && !(g.S.pots || []).length && !inv('chaudron');
-const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5 + (gq().veutRester && !gq().mausolee ? 200 : 0);
+const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5 + (gq().veutRester && !gq().mausolee ? 50 : 0);
 const fourToBuild = () => !!(g.S.mail && g.S.mail.forgeRead) && !(g.S.forge && g.S.forge.four);
 const coopLeft = k => isRepaired(g.S, 'grange') && g.S.coopJob && !g.S.coopJob.done ? Math.max(0, COOP_NEED[k] - (g.S.coopJob[k] || 0)) : 0;
-const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + (chap('fil4') && !inv('ghostbuster') ? 30 : 0) + (gq().veutRester && !gq().mausolee ? 300 : 0) + 5;   // 22/12 : pierres du Ghostbuster et du mausolée
+const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + (chap('fil4') && !inv('ghostbuster') ? 30 : 0) + (gq().veutRester && !gq().mausolee ? 75 : 0) + 5;   // 22/12 : pierres du Ghostbuster et du mausolée
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 /* première graine du sac (le blé ne se trouve plus gratuitement) */
@@ -205,7 +205,7 @@ const STRATS = [
   { n: 'fil : Ghostbuster', serves: ['fil4.gb'], want: () => chap('fil4') && !inv('ghostbuster') && inv('iron_ore') >= 5 && inv('stone') >= 30 && inv('ruby') >= 1 && inv('emerald') >= 1, run: () => { safe('Ghostbuster', () => igorGhostbuster(g, g.npcs.igor)); pass(); } },
   { n: 'fil : abri', serves: ['fil6.abri', 'fil6.malle'], want: () => gq().abriPaye && !gq().abriCasse && (g.S.tools || {}).pick && !tired(), run: () => { go('plage'); for (let i = 0; i < 500 && !tired() && !gq().abriCasse; i++) { safe('abri', () => fantomeAct(g, ABRI.x, ABRI.y)); if (i % 5 === 0) pass(400); } go('farm'); } },
   { n: 'fil : cave', serves: ['fil7.cave', 'fil7.reste'], want: () => chap('fil7') && !gq().reste, run: () => { go('house'); safe('trappe', () => fantomeAct(g, TRAPPES.house.x, TRAPPES.house.y, enterScene)); g.S.scene = CAVE; makeRoom(2); safe('cave', () => fantomeAct(g, CAVE_COFFRE.x, CAVE_COFFRE.y)); pass(); collect(); go('farm'); } },   // 22/12 : de la place pour le squelette
-  { n: 'fil : mausolée', serves: ['fil7.mausolee'], want: () => gq().veutRester && !gq().mausolee && inv('wood') >= 200 && inv('stone') >= 300, run: () => { go('quartier'); safe('mausolée', () => fantomeAct(g, MAUSOLEE.x, MAUSOLEE.y)); pass(); go('farm'); } },
+  { n: 'fil : mausolée', serves: ['fil7.mausolee'], want: () => gq().veutRester && !gq().mausolee && inv('wood') >= 50 && inv('stone') >= 75, run: () => { go('quartier'); safe('mausolée', () => fantomeAct(g, MAUSOLEE.x, MAUSOLEE.y)); pass(); go('farm'); } },   // 22/12 : une étape à la fois
   // 18/12 : chapitres 6 (traces de Dale) et 9 (lettre du père) : on marche sur l'endroit
   { n: 'fil : traces et lettre', serves: [...TRACES.map(t => 'dale.' + t.id), 'pere.lettre'], want: () => (chap('dale') && TRACES.some(t => !(gq().traces || {})[t.id])) || (chap('pere') && !gq().pere), run: () => {
     for (const o of [...TRACES.filter(t => chap('dale') && !(gq().traces || {})[t.id]), ...(chap('pere') && !gq().pere ? [LETTRE] : [])]) { go(o.scene); g.S.x = o.x + .5; g.S.y = o.y + .6; safe('trace', () => journalTick(g)); pass(); } go('farm'); } },
@@ -238,7 +238,7 @@ const STRATS = [
     }
     collect(); if (!cut) return 'rien à couper'; } },
   { n: 'pierres (carrière)', serves: ['cabane.cabane', 'debut.grange', 'semaine2.g1', 'debut.four', 'semaine4.g1'], want: () => (g.S.tools || {}).pick && inv('stone') < wantStone() && !tired(), run: () => {
-    go('carriere'); safe('carrière', () => ensureNature(g, 'carriere')); g.S.sel = 'pick'; let broke = 0;
+    libre(3); go('carriere'); safe('carrière', () => ensureNature(g, 'carriere')); g.S.sel = 'pick'; let broke = 0;   // 22/12 : de la place dans le sac avant de miner
     const N = (g.S.nature || {}).carriere;
     for (const [k, o] of Object.entries((N && N.rocks) || {})) {   // on enchaîne les cailloux ; un caillou trop dur (niveau de minage) est sauté
       if (inv('stone') >= wantStone() || tired() || broke >= 8) break;
@@ -367,7 +367,7 @@ const STRATS = [
   { n: 'Golgolas', serves: ['golgolas.lettre', 'golgolas.meteorite', 'golgolas.materiaux'], want: () => g.S.golgo && g.S.golgo.letter && g.golgoDay !== day() && !tired(), run: () => {
     g.golgoDay = day(); go('farm'); safe('lettre de Golgolas', () => readLetter(g)); go('golgolas'); g.S.sel = 'pick';
     for (let i = 0; i < 150 && !tired(); i++) { const r = safe('météorite', () => hitMeteor(g)); if (r === 'done' || r === 'nopick' || r === 'tired') break; pass(); }
-    safe('dons au centre', () => contributeCenter(g)); collect(); go('farm'); } },
+    if (!(gq().veutRester && !gq().mausolee)) safe('dons au centre', () => contributeCenter(g)); collect(); go('farm'); } },   // 22/12 : on garde bois et pierres pour le mausolée
   { n: 'poulailler', serves: ['poulailler.acheter', 'poulailler.poule'], want: () => lvlOf(g.S.pxp || 0) >= 3 && !(g.S.built && g.S.built.coop) && g.S.money >= 1500 + 100 && g.coopDay !== day(), run: () => {
     g.coopDay = day(); go('town'); if (!g.S.coopJob) safe('Harry', () => coopTalk(g, g.npcs.harry));   // 04/12 : le poulailler s'achète chez Harry (1 500 $, niveau 3)
     if (!safe('acheter le poulailler', () => build(g, 'coop'))) { go('farm'); return 'pas pu l’acheter'; }
@@ -435,7 +435,7 @@ const STRATS = [
   { n: 'équipement', serves: ['monstres.caverne', 'magie.gelee', 'fil4.gb'], want: () => g.equipDay !== day() && g.S.wildOpen, run: () => {
     g.equipDay = day();
     if (!inv('potion_force') && g.S.money >= (ITEMS.potion_force.buy || 1e9) + 1500) safe('potion de force', () => buy(g, 'potion_force'));
-    for (const id of ['massue_troll', 'manteau_fourrure', 'chapeau_fourrure']) if (!inv(id) && !Object.values(g.S.equip || {}).includes(id) && g.S.money >= (ITEMS[id].buy || 1e9) + 1200) safe('acheter ' + id, () => buy(g, id));
+    for (const id of ['armure_cuir', 'casque_cuir', 'jambieres_cuir', 'brassieres_cuir', 'massue_troll', 'manteau_fourrure', 'chapeau_fourrure']) if (!inv(id) && !Object.values(g.S.equip || {}).includes(id) && g.S.money >= (ITEMS[id].buy || 1e9) + 1200) safe('acheter ' + id, () => buy(g, id));
     if ((g.S.recipes || []).includes('epee_igor') && !inv('epee_igor') && !Object.values(g.S.equip || {}).includes('epee_igor') && inv('lingot_fer') >= 4 && inv('wood') >= 5) { go('shop_forge'); safe('forger épée', () => forgeItem(g, 'epee_igor')); }
     if ((g.S.recipes || []).includes('lingot_fer') && inv('iron_ore') >= 10 && !(chap('fil4') && !inv('ghostbuster'))) { go('shop_forge'); safe('lingot', () => forgeItem(g, 'lingot_fer')); }
     // 22/12 : les 3 armes de la forge : patron dès qu'on peut, lingots, puis l'arme
@@ -463,6 +463,8 @@ const STRATS = [
     g.liensDay = day(); for (const id of Object.keys(g.npcs)) { safe('lien ' + id, () => talk(g, id)); pass(); } } },
 ];
 // 22/12 : libérer n cases du sac sur place (on vend le moins cher au marchand le plus proche n'est pas possible ici : on jette le moins utile)
+// 22/12 : au moins n cases libres (sinon on jette le moins utile)
+function libre(n) { const used = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length, free = (g.S.invSlots || 12) - used; if (free < n) makeRoom(n - free); }
 function makeRoom(n) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && !questKeep(id) && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].keep).sort((a, b) => (ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b]); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }
 // 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
 function questKeep(id) { return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }

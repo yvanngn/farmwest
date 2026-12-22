@@ -47,7 +47,8 @@ test('18/12 : Mélody — les 10 chapitres se suivent, un seul ouvert à la fois
   att('fil7', 7); S.scene = 'house';
   assert.equal(act(g, TRAPPES.house.x, TRAPPES.house.y), 'cave'); assert.equal(S.scene, CAVE); assert.equal(act(g, CAVE_COFFRE.x, CAVE_COFFRE.y), 'reste'); assert.equal(S.inv.squelette, 1); lire('fil7'); assert.equal(act(g, CAVE_COFFRE.x, CAVE_COFFRE.y), 'caveVide');
   S.scene = 'cimetiere'; const xp = S.pxp; assert.equal(F.parlerFantome(g), 'rendu'); assert.ok(S.pxp > xp); assert.equal(F.parlerFantome(g), 'rester');
-  S.scene = 'quartier'; S.inv = { wood: 200, stone: 300 }; assert.equal(F.fantomeAct(g, F.MAUSOLEE.x, F.MAUSOLEE.y), 'mausoleeBati');
+  S.scene = 'quartier'; S.inv = { wood: 200, stone: 300 }; for (let k = 1; k < F.MAUSOLEE.etapes; k++) assert.equal(F.fantomeAct(g, F.MAUSOLEE.x, F.MAUSOLEE.y), 'mausoleeEtape');   // 22/12 : en 4 étapes
+  assert.equal(F.fantomeAct(g, F.MAUSOLEE.x, F.MAUSOLEE.y), 'mausoleeBati');
   assert.deepEqual(dits.slice(-4).map(d => d.name), [N.CHEF.name, N.ROUKY.name, '👻 Mélody', N.MYST.name], 'la scène de fin');
   for (const id in g.npcs) placeNPC(g.npcs[id], S, 480, 1140); const la = Object.values(g.npcs); assert.ok(la.every(n => n.scene === 'quartier'), 'tout le village est là'); assert.ok(new Set(la.map(n => n.x + ',' + n.y)).size > la.length * .6);
   assert.equal(filEtat(S).fait, 10); S.day++; placeNPC(g.npcs.ed, S, 480, 1140); assert.ok(F.fantomeIci(S), 'elle vit devant son mausolée');

@@ -516,7 +516,8 @@ export const MSG = {
     tropFatigue: '⚡ Trop fatigué(e).',
     abriTientBon: '🛖 L’abri tient bon… {coups} / {coups2}',
     fautMarteau: '🔨 Il faut le marteau.',
-    mausoleeFantomeBois: '🏛️ Le mausolée de Mélody : {wood} bois et {stone} pierres.',
+    mausoleeFantomeBois: '🏛️ Le mausolée de Mélody, étape {n}/{total} : {wood} bois et {stone} pierres.',
+    mausoleeEtape: '🔨 Mausolée de Mélody : étape {n}/{total}',
     mausoleeEstBati: '🏛️ Le mausolée est bâti ! Mélody est maintenant une habitante de Farmwest.',
   },
   // 17/12 : chariots cassés (🆕 écrits par Claude, à valider)
