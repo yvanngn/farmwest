@@ -245,6 +245,9 @@ Object.assign(ITEMS, {
 Object.assign(ITEMS, {
   lingot_fer: { n: 'Lingot de fer', p: 230, i: '🔩' },   // 5 minerais de fer fondus au gros four
   lingot_or: { n: 'Lingot d’or', p: 560, i: '🪙' },      // 5 minerais d'or fondus au gros four
+  sabre_cuivre: { n: 'Sabre de cuivre', p: 300, i: '🗡️', keep: true, equip: 'arme', atk: 9 },   // 22/12 : armes de la forge 💡
+  epee_cobalt: { n: 'Épée de cobalt', p: 1200, i: '⚔️', keep: true, equip: 'arme', atk: 20, f: 1 },
+  hache_guerre: { n: 'Hache de guerre', p: 3500, i: '🪓', keep: true, equip: 'arme', atk: 32, f: 1 },
   epee_igor: { n: 'Épée d’Igor', p: 900, i: '⚔️', keep: true, equip: 'arme', atk: 16, f: 1 },
   remede_cheval: { n: 'Remède pour cheval', p: 0, i: '🧪', keep: true },
   cheval: { n: 'Cheval', p: 0, i: '🐴', keep: true, monture: true }

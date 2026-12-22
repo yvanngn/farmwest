@@ -15,7 +15,7 @@ export function buyPattern(g, id) {
   const S = g.S, p = PATTERNS[id];
   if (!p || p.soon || hasPattern(S, id) || S.money < p.price || (p.lvl && level(S) < p.lvl)) { g.bus.emit('sfx', 'denied'); return false; }
   S.money -= p.price; if (p.recipe === 'chaudron') { /* les confitures de baies et de mûres viennent avec */ }
-  S.recipes = [...new Set([...(S.recipes || []), p.recipe])];
+  S.recipes = [...new Set([...(S.recipes || []), p.recipe, ...(p.aussi || [])])];   // 22/12 : un patron peut apprendre aussi des lingots
   g.bus.emit('sfx', 'buy'); g.bus.emit('toast', fill(MSG.pots.nouvelleRecette, { replace: ITEMS[p.recipe] ? ITEMS[p.recipe].n : p.n.replace('Patron : ', ''), pot: p.pot ? ' — à préparer au chaudron 🍲' : ' — onglet 📜 Recettes' }));
   g.bus.emit('inv');
   return true;

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.231** — 2026-12-22 09:29 — Trois armes à forger chez Igor, boss du train réglés
 - **0.6.230** — 2026-12-22 09:02 — Rubis et émeraudes très rares à la carrière
 - **0.6.229** — 2026-12-22 00:49 — Le T-rex quitte le musée, il vient des fossiles
 - **0.6.228** — 2026-12-22 00:40 — Bouteilles du Golden Richard dans les petits tas

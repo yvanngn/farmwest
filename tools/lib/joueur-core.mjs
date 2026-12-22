@@ -137,7 +137,7 @@ seedQuestXp(g.S, QUESTS);
 // Dialogues : lus jusqu'au bout tout de suite (onEnd), sans boucle infinie
 const toasts = [], crashes = [];
 let sayDepth = 0;
-g.bus.on('say', d => { if (sayDepth > 5) return; sayDepth++; try { d && d.onEnd && d.onEnd(); } finally { sayDepth--; } });
+g.bus.on('say', d => { if (sayDepth > 5) return; sayDepth++; try { if (d && d.onChoose && g.choix != null) { const c = g.choix; g.choix = null; d.onChoose(c); } d && d.onEnd && d.onEnd(); } finally { sayDepth--; } });   // 22/12 : g.choix = réponse à donner au prochain choix
 g.bus.on('toast', t => toasts.push({ day: day(), t: String(t) }));
 if (ecoute) ecoute(g);
 g.enterScene = (to, sp) => enterScene(g, to, sp || spawnIn(g.S, to));
@@ -168,10 +168,10 @@ const foodStock = () => Object.keys(g.S.inv).reduce((a, id) => a + (ITEMS[id] &&
 const canCook = id => { const r = POT_RECIPES[id]; return r && safe('', () => recipeOpen(g.S, r)) && Object.entries(r.in).every(([k, n]) => inv(k) >= n); };
 const nextRecipe = fresh => Object.keys(POT_RECIPES).filter(id => canCook(id) && (!fresh || !(g.S.recipes || []).includes(id))).sort((a, b) => ((ITEMS[b] && ITEMS[b].eat && ITEMS[b].eat.e) || 0) - ((ITEMS[a] && ITEMS[a].eat && ITEMS[a].eat.e) || 0))[0];
 const potToMake = () => (g.S.recipes || []).includes('chaudron') && !(g.S.pots || []).length && !inv('chaudron');
-const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5;
+const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5 + (gq().veutRester && !gq().mausolee ? 200 : 0);
 const fourToBuild = () => !!(g.S.mail && g.S.mail.forgeRead) && !(g.S.forge && g.S.forge.four);
 const coopLeft = k => isRepaired(g.S, 'grange') && g.S.coopJob && !g.S.coopJob.done ? Math.max(0, COOP_NEED[k] - (g.S.coopJob[k] || 0)) : 0;
-const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + (chap('fil4') && !inv('ghostbuster') ? 30 : 0) + 5;   // 22/12 : pierres du Ghostbuster
+const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + (chap('fil4') && !inv('ghostbuster') ? 30 : 0) + (gq().veutRester && !gq().mausolee ? 300 : 0) + 5;   // 22/12 : pierres du Ghostbuster et du mausolée
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 /* première graine du sac (le blé ne se trouve plus gratuitement) */
@@ -204,7 +204,7 @@ const STRATS = [
     for (const id of Object.keys(g.npcs)) if (aDire(g.S, id)) { safe('écouter ' + id, () => talk(g, id)); pass(); } } },
   { n: 'fil : Ghostbuster', serves: ['fil4.gb'], want: () => chap('fil4') && !inv('ghostbuster') && inv('iron_ore') >= 5 && inv('stone') >= 30 && inv('ruby') >= 1 && inv('emerald') >= 1, run: () => { safe('Ghostbuster', () => igorGhostbuster(g, g.npcs.igor)); pass(); } },
   { n: 'fil : abri', serves: ['fil6.abri', 'fil6.malle'], want: () => gq().abriPaye && !gq().abriCasse && (g.S.tools || {}).pick && !tired(), run: () => { go('plage'); for (let i = 0; i < 500 && !tired() && !gq().abriCasse; i++) { safe('abri', () => fantomeAct(g, ABRI.x, ABRI.y)); if (i % 5 === 0) pass(400); } go('farm'); } },
-  { n: 'fil : cave', serves: ['fil7.cave', 'fil7.reste'], want: () => chap('fil7') && !gq().reste, run: () => { go('house'); safe('trappe', () => fantomeAct(g, TRAPPES.house.x, TRAPPES.house.y, enterScene)); g.S.scene = CAVE; safe('cave', () => fantomeAct(g, CAVE_COFFRE.x, CAVE_COFFRE.y)); pass(); go('farm'); } },
+  { n: 'fil : cave', serves: ['fil7.cave', 'fil7.reste'], want: () => chap('fil7') && !gq().reste, run: () => { go('house'); safe('trappe', () => fantomeAct(g, TRAPPES.house.x, TRAPPES.house.y, enterScene)); g.S.scene = CAVE; makeRoom(2); safe('cave', () => fantomeAct(g, CAVE_COFFRE.x, CAVE_COFFRE.y)); pass(); collect(); go('farm'); } },   // 22/12 : de la place pour le squelette
   { n: 'fil : mausolée', serves: ['fil7.mausolee'], want: () => gq().veutRester && !gq().mausolee && inv('wood') >= 200 && inv('stone') >= 300, run: () => { go('quartier'); safe('mausolée', () => fantomeAct(g, MAUSOLEE.x, MAUSOLEE.y)); pass(); go('farm'); } },
   // 18/12 : chapitres 6 (traces de Dale) et 9 (lettre du père) : on marche sur l'endroit
   { n: 'fil : traces et lettre', serves: [...TRACES.map(t => 'dale.' + t.id), 'pere.lettre'], want: () => (chap('dale') && TRACES.some(t => !(gq().traces || {})[t.id])) || (chap('pere') && !gq().pere), run: () => {
@@ -438,18 +438,34 @@ const STRATS = [
     for (const id of ['massue_troll', 'manteau_fourrure', 'chapeau_fourrure']) if (!inv(id) && !Object.values(g.S.equip || {}).includes(id) && g.S.money >= (ITEMS[id].buy || 1e9) + 1200) safe('acheter ' + id, () => buy(g, id));
     if ((g.S.recipes || []).includes('epee_igor') && !inv('epee_igor') && !Object.values(g.S.equip || {}).includes('epee_igor') && inv('lingot_fer') >= 4 && inv('wood') >= 5) { go('shop_forge'); safe('forger épée', () => forgeItem(g, 'epee_igor')); }
     if ((g.S.recipes || []).includes('lingot_fer') && inv('iron_ore') >= 10 && !(chap('fil4') && !inv('ghostbuster'))) { go('shop_forge'); safe('lingot', () => forgeItem(g, 'lingot_fer')); }
+    // 22/12 : les 3 armes de la forge : patron dès qu'on peut, lingots, puis l'arme
+    if (g.S.forge && g.S.forge.four) {
+      for (const pid of ['p_sabre', 'p_epee_cobalt', 'p_hache_guerre']) if (!(g.S.recipes || []).includes(PATTERNS[pid].recipe) && g.S.money >= PATTERNS[pid].price + 800) safe('patron arme', () => buyPattern(g, pid));
+      go('shop_forge');
+      for (const [l, ore] of [['lingot_fer', 'iron_ore'], ['lingot_cobalt', 'cobalt_ore'], ['lingot_nickel', 'nickel_ore'], ['lingot_argent', 'silver_ore'], ['lingot_or', 'gold_ore']]) for (let k = 0; k < 6 && (g.S.recipes || []).includes(l) && inv(ore) >= 5 && !questKeep(ore); k++) safe('lingot', () => forgeItem(g, l));
+      for (const w of ['hache_guerre', 'epee_cobalt', 'sabre_cuivre']) if ((g.S.recipes || []).includes(w) && !inv(w) && !Object.values(g.S.equip || {}).includes(w)) safe('forger ' + w, () => forgeItem(g, w));
+    }
     const val = id => id ? ((ITEMS[id].atk || 0) * 2 + (ITEMS[id].def || 0) * 3) : -1;
     for (const id of equippable(g.S)) { const sl = ITEMS[id].equip; if (val(id) > val((g.S.equip || {})[sl])) safe('équiper', () => equip(g, id)); }
     go('farm'); } },
   // 22/12 : rubis et émeraude du Ghostbuster au télégraphe si on a de quoi
   { n: 'pierres précieuses', serves: ['fil4.gb'], want: () => telegrapheOk(g.S) && g.teleDay !== day() && chap('fil4') && !inv('ghostbuster') && ((!inv('ruby') && g.S.money >= 500) || (!inv('emerald') && g.S.money >= 500)), run: () => {
     g.teleDay = day(); for (const [id, prix] of TELEGRAPHE) if ((id === 'ruby' || id === 'emerald') && !inv(id) && g.S.money >= prix + 150) safe('télégraphe ' + id, () => telegrapheAchat(g, id)); } },
+  // 22/12 (demande de l'utilisateur) : vendre régulièrement à l'étal pour avoir des sous (le surplus des récoltes, œufs, minerais…)
+  { n: 'vendre le surplus à l’étal', serves: ['etal.vendre', 'etal.vendu'], want: () => g.surplusDay !== day(), run: () => {
+    g.surplusDay = day(); go('place'); const garde = id => questKeep(id) || ['wood', 'stone', 'tent', 'berry', 'mure'].includes(id) || /_seed$/.test(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].keep || ITEMS[id].equip || ITEMS[id].relic));
+    for (const id of Object.keys(g.S.inv)) { const n = (g.S.inv[id] || 0) - (ITEMS[id] && ITEMS[id].eat ? 6 : 0); if (n > 0 && !garde(id) && ITEMS[id] && ITEMS[id].p > 0) safe('étal ' + id, () => listItem(g, id, n, 1)); }
+    go('farm'); } },
+  // 22/12 : payer Rouky (1 000 $) quand on a l'argent (le robot ne répondait jamais au choix)
+  { n: 'payer Rouky', serves: ['fil6.aveu', 'fil6.abri'], want: () => aDire(g.S, 'rouky') === 'aveu' && g.S.money >= 1000, run: () => { g.choix = 0; safe('payer Rouky', () => talk(g, 'rouky')); g.choix = null; pass(); } },
   // 22/12 (demande de l'utilisateur) : les liens : parler chaque jour à tous les habitants (histoires, scènes de cœurs, demandes)
   { n: 'liens : parler à tous', serves: [], want: () => g.liensDay !== day(), run: () => {
     g.liensDay = day(); for (const id of Object.keys(g.npcs)) { safe('lien ' + id, () => talk(g, id)); pass(); } } },
 ];
+// 22/12 : libérer n cases du sac sur place (on vend le moins cher au marchand le plus proche n'est pas possible ici : on jette le moins utile)
+function makeRoom(n) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && !questKeep(id) && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].keep).sort((a, b) => (ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b]); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }
 // 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
-function questKeep(id) { return chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id); }
+function questKeep(id) { return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
 // 22/12 : minerais manquants pour les quêtes en cours
 function oreWanted() { const out = []; if (chap('fil4') && !inv('ghostbuster') && inv('iron_ore') < 5) out.push('iron_ore'); return out; }
 
