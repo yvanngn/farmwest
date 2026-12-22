@@ -670,3 +670,6 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Bug joystick figé après un arbre : la capture du doigt (controls.js) était avalée par un commentaire ; corrigé + suivi global du doigt. Test `commandes-maintenues`.
 - Baies : un seul appui suffit (buisson devant ou collé au héros, même avec un objet à manger en main) : `bushNear`.
 - Transat, parasol (fermé/ouvert) et barque de Junior d'après Gemini (`jr_*`, docs/sprites/decors/junior-port.jpg).
+
+## 23/12 — Vieux Grizzly d'après Gemini
+- `boss_grizzly` (décor 4 × 3 : face, dos, profil gauche ; miroir à droite), découpé des bandes docs/sprites/grizzly/ ; dessiné par drawMob (wild.js), l'ancien dessin du code reste en secours.
