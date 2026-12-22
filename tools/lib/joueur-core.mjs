@@ -86,6 +86,7 @@ import { ED_ETAPES } from '../../src/data/ed.js'; import { ED2_ETAPES } from '..
 import { MYST_ETAPES } from '../../src/data/myst.js'; import { LUNA_ETAPES, FRANCK_ETAPES } from '../../src/data/lunafranck.js'; import { SIMPLET_ETAPES } from '../../src/data/simplet.js';
 import { familleIci, familleTick } from '../../src/systems/famille.js'; import { remyIci, remyTick } from '../../src/systems/remy.js'; import { achilleeIci, haileyTick } from '../../src/systems/hailey.js';
 import { animauxIci, mystTick } from '../../src/systems/myst.js'; import { harnaisIci, chevalEd, edTick } from '../../src/systems/ed.js'; import { rdvIci, rdvSpot, lunaFranckTick } from '../../src/systems/lunafranck.js';
+import { clientsIci, ed2Tick, afficheAnnonce } from '../../src/systems/ed2.js'; import { enclosOuvert, hammerEnclos } from '../../src/systems/manu.js'; import { ENCLOS_MANU } from '../../src/data/manu.js';
 export const HISTOIRES = [['igor', IGOR_ETAPES], ['hailey', HAILEY_ETAPES], ['suzie', SUZIE_ETAPES], ['jade2', JADE_ETAPES], ['ed', ED_ETAPES], ['ed2', ED2_ETAPES], ['remy', REMY_ETAPES], ['manu', MANU_ETAPES], ['myst', MYST_ETAPES], ['luna', LUNA_ETAPES], ['franck', FRANCK_ETAPES], ['simplet', SIMPLET_ETAPES]];   // 22/12 : histoires des habitants
 import { BERRY_PICK } from '../../src/data/recipes.js';
 import { LEVELS } from '../../src/systems/level.js';
@@ -469,8 +470,8 @@ const STRATS = [
   // chat de Jade, raiponce et dodo de Remy, achillée de Hailey, bêtes de Myst, harnais et cheval d'Ed, rendez-vous de Franck) et laisser le jeu réagir
   { n: 'histoires : gestes dans le monde', serves: [], want: () => g.histDay !== day() && !tired(), run: () => {
     g.histDay = day(); const m0 = g.S.minute, sc0 = g.S.scene; let fait = 0;
-    const spots = () => [...familleIci(g.S), ...remyIci(g.S), ...achilleeIci(g.S), ...animauxIci(g.S), ...harnaisIci(g.S)];
-    const ticks = () => { for (const f of [familleTick, remyTick, haileyTick, mystTick, edTick, lunaFranckTick]) { const r = safe('geste', () => f(g)); if (r) fait++; } };
+    const spots = () => [...familleIci(g.S), ...remyIci(g.S), ...achilleeIci(g.S), ...animauxIci(g.S), ...harnaisIci(g.S), ...clientsIci(g.S)];
+    const ticks = () => { for (const f of [familleTick, remyTick, haileyTick, mystTick, edTick, lunaFranckTick, ed2Tick]) { const r = safe('geste', () => f(g)); if (r) fait++; } };
     for (const sc of Object.keys(SCENES)) {
       g.S.scene = sc; let L = spots(); const c = safe('', () => chevalEd(g.S, g.now() / 1000)); if (!L.length && !(c && c.scene === sc)) continue;
       g.S.scene = sc0; go(sc);
@@ -479,6 +480,8 @@ const STRATS = [
     }
     // le rendez-vous de Franck : le soir du jour dit, derrière la banque
     for (let k = 0; k < 7; k++) { g.S.minute = 1260; if (safe('', () => rdvIci({ ...g.S, scene: 'town' }))) { go('town'); const p = safe('', () => rdvSpot()); if (p) { g.S.x = p.x + .5; g.S.y = p.y + .6; ticks(); } break; } }
+    if (safe('', () => enclosOuvert(g.S)) && inv('wood') >= ENCLOS_MANU.besoin.wood && inv('stone') >= ENCLOS_MANU.besoin.stone && (g.S.tools || {}).hammer) { go('ranch'); g.S.sel = 'hammer'; for (let i = 0; i < ENCLOS_MANU.coups + 2 && enclosOuvert(g.S); i++) { safe('enclos', () => hammerEnclos(g)); pass(); } fait++; }
+    if (safe('', () => afficheAnnonce(g))) fait++;
     g.S.minute = m0; go('farm'); if (!fait) return 'rien trouvé'; } },
   // 22/12 : acheter ce que les histoires demandent et qui se vend (fer à la forge, tissu chez le Troll), en gardant une réserve
   { n: 'acheter pour les histoires', serves: [], want: () => g.achatDay !== day() && g.S.money > 600 && demandesHistoires().some(d => Object.entries(d).some(([k, n]) => ITEMS[k] && ITEMS[k].buy && inv(k) < n)), run: () => {
@@ -489,15 +492,21 @@ const STRATS = [
     if (safe('', () => canCraftHandR(g.S, 'tisane'))) safe('tisane', () => craftHand(g, 'tisane')); else return 'il manque baies ou pâquerettes'; } },
   // 22/12 (demande de l'utilisateur) : les liens : parler chaque jour à tous les habitants (histoires, scènes de cœurs, demandes)
   { n: 'liens : parler à tous', serves: [], want: () => g.liensDay !== day(), run: () => {
-    g.liensDay = day(); for (const id of Object.keys(g.npcs)) { g.choix = ['igor', 'hailey', 'simplet', 'jade', 'myst', 'suzie', 'remy'].includes(id) ? 0 : null; safe('lien ' + id, () => talk(g, id)); g.choix = null; pass(); } } },   // 22/12 : on accepte la proposition (défi, balade…)
+    g.liensDay = day(); for (const id of Object.keys(g.npcs)) { g.choix = ['igor', 'hailey', 'simplet', 'jade', 'myst', 'suzie', 'remy'].includes(id) ? 0 : null; safe('lien ' + id, () => talk(g, id)); g.choix = null; if (g.battle) combatEnCours(); pass(); } } },   // 22/12 : on accepte la proposition (défi, balade…)
 ];
 // 22/12 : libérer n cases du sac sur place (on vend le moins cher au marchand le plus proche n'est pas possible ici : on jette le moins utile)
+// 22/12 : jouer le combat ouvert par une histoire (bagarre du saloon…)
+function combatEnCours() {
+  for (let t = 0; t < 3000 && g.battle && !g.battle.over; t++) { clock.t += 100; safe('combat', () => tickBattle(g, 0.1)); const B = g.battle; if (!B || !B.turn) continue;
+    const food = Object.keys(g.S.inv).find(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.h), hp = g.S.hp / (g.S.maxHp || 100);
+    if (!safe('agir', () => heroAct(g, hp < .45 && food ? { act: 'item', item: food } : { act: 'attack', target: 0 }))) safe('agir', () => heroAct(g, { act: 'attack', target: 0 })); }
+  const how = g.battle && g.battle.over; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', histoire: true }); }
 // 22/12 : au moins n cases libres (sinon on jette le moins utile)
 function libre(n) { const used = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length, free = (g.S.invSlots || 12) - used; if (free < n) makeRoom(n - free); }
 function makeRoom(n) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && !questKeep(id) && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].keep).sort((a, b) => (ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b]); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }
 // 22/12 : demandes d'objets des étapes d'histoire en cours (l'étape suivante de chaque habitant, à son nombre de cœurs)
 function demandesHistoires() { const out = []; for (const [k, E] of HISTOIRES) { const st = g.S[k], c = coeursDe({ ed: 'cocher', ed2: 'ed', jade2: 'jade' }[k] || k), e = E.find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); if (e && e.demande) out.push(e.demande); } return out; }
-function besoinHist(k) { let n = 0; for (const d of demandesHistoires()) n = Math.max(n, d[k] || 0); return n; }   // 22/12 : bois/pierres des histoires
+function besoinHist(k) { let n = 0; for (const d of demandesHistoires()) n = Math.max(n, d[k] || 0); if (g.S.manu && g.S.manu.vu && g.S.manu.vu.ranch && !g.S.manu.enclos) n = Math.max(n, ENCLOS_MANU.besoin[k] || 0); return n; }   // 22/12 : bois/pierres des histoires
 function coeursDe(id) { const r = (g.S.social || {})[id]; return r ? Math.min(10, Math.floor((r.points || 0) / 250)) : 0; }
 // 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
 function questKeep(id) { if (demandesHistoires().some(d => d[id])) return true; if (id === 'carrot' && g.S.ed && g.S.ed.vu && g.S.ed.vu.cheval && !(g.S.ed.ok && g.S.ed.ok.cheval)) return true; if (['raiponce', 'viande_dodo', 'achillee', 'remede_cheval'].includes(id)) return true; if ((id === 'paquerette' || id === 'berry') && demandesHistoires().some(d => d.tisane)) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
