@@ -6,7 +6,7 @@
 // Lancer : node tools/joueur.mjs [jours=10] [graine=1] [profil=moyen]   → docs/JOUEUR.md (+ code de sortie 1 si une quête est bloquée ou si le jeu plante)
 import { writeFileSync } from 'node:fs';
 import { QUESTS, questProgress, questVisible } from '../src/systems/quests.js';
-import { playGame } from './lib/joueur-core.mjs';
+import { playGame, HISTOIRES } from './lib/joueur-core.mjs';
 
 const DAYS = +(process.argv[2] || 10), SEED = +(process.argv[3] || 1);
 const PROFIL = process.argv[4] || 'moyen';   // tranquille | moyen | acharne | decouvreur (tools/lib/joueur-core.mjs)
@@ -32,6 +32,10 @@ const L = [`# Robot joueur — ${new Date().toLocaleString('fr-FR', { timeZone: 
   `**Quêtes principales bloquées : ${blocked}.** Plantages : ${crashes.length}. Fin : jour ${day()}, ${g.S.money} $, ${inv('wood')} bois, ${inv('stone')} pierres, XP ${g.S.pxp || 0}.`,
   '', '« Bloquée » = le robot sait jouer l\'étape qui coince et rien n\'avance depuis 3 jours : à regarder. « En cours » = ça avance (lentement parfois). « Pas jouée » = le robot ne sait pas encore la jouer (stratégie à ajouter dans tools/joueur.mjs).', '',
   '| Quête | État | Étapes (jour où le robot l\'a faite) |', '|---|---|---|', ...rows, '', '## Journées', ...log.map(l => `- j${l.day} : ${l.did.join(', ') || '—'} → ${l.wood} bois, ${l.stone} pierres, ${l.money} $, énergie ${l.energy}`)];
+// 22/12 : histoires des habitants (étapes faites, première étape qui manque et ce qu'elle demande)
+{ const H = HISTOIRES.map(([k, E]) => { const st = g.S[k] || {}, f = st.fait || {}, faites = E.filter(e => f[e.id]).length, e = E.find(e => !f[e.id]);
+    return `| ${k} | ${faites} / ${E.length} | ${e ? `${e.titre || e.id} (${e.h} ❤️)${e.demande ? ' — demande ' + Object.entries(e.demande).map(([i, n]) => n + ' ' + i).join(', ') : ''}${e.jeu ? ' — petit jeu' : ''}` : '✅ finie'} |`; });
+  L.splice(L.indexOf('## Journées'), 0, '## Histoires des habitants', '', '| Habitant | Étapes | Ce qui manque |', '|---|---|---|', ...H, ''); }
 // 22/12 : les liens (cœurs de chaque habitant, scènes vues)
 { const R = Object.entries(g.S.social || {}).map(([id, r]) => [g.npcs[id] ? g.npcs[id].name : id, Math.floor((r.points || 0) / 250), r.talks || 0]).sort((a, b) => b[1] - a[1]);
   L.splice(L.indexOf('## Journées'), 0, '## Liens (cœurs à la fin)', '', '| Habitant | ❤️ | Discussions |', '|---|---|---|', ...R.map(([n, h, t]) => `| ${n} | ${h} | ${t} |`), ''); }

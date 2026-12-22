@@ -82,6 +82,10 @@ import { TELEGRAPHE } from '../../src/data/lunafranck.js';
 import { telegrapheOk } from '../../src/systems/lunafranck.js';
 const telegrapheAchat = (g, id) => { const c = TELEGRAPHE.find(t => t[0] === id); g.S.money -= c[1]; ((g.S.luna ||= {}).cmd ||= []).push([id, (((g.S.year || 1) - 1) * 120 + (g.S.season || 0) * 30 + (g.S.day || 1)) + 1]); };
 import { MOBS } from '../../src/data/wild.js';
+import { IGOR_ETAPES } from '../../src/data/igor.js'; import { HAILEY_ETAPES } from '../../src/data/hailey.js'; import { SUZIE_ETAPES, JADE_ETAPES } from '../../src/data/famille.js';
+import { ED_ETAPES } from '../../src/data/ed.js'; import { ED2_ETAPES } from '../../src/data/ed2.js'; import { REMY_ETAPES } from '../../src/data/remy.js'; import { MANU_ETAPES } from '../../src/data/manu.js';
+import { MYST_ETAPES } from '../../src/data/myst.js'; import { LUNA_ETAPES, FRANCK_ETAPES } from '../../src/data/lunafranck.js'; import { SIMPLET_ETAPES } from '../../src/data/simplet.js';
+export const HISTOIRES = [['igor', IGOR_ETAPES], ['hailey', HAILEY_ETAPES], ['suzie', SUZIE_ETAPES], ['jade', JADE_ETAPES], ['ed', ED_ETAPES], ['ed2', ED2_ETAPES], ['remy', REMY_ETAPES], ['manu', MANU_ETAPES], ['myst', MYST_ETAPES], ['luna', LUNA_ETAPES], ['franck', FRANCK_ETAPES], ['simplet', SIMPLET_ETAPES]];   // 22/12 : histoires des habitants
 import { BERRY_PICK } from '../../src/data/recipes.js';
 import { LEVELS } from '../../src/systems/level.js';
 
@@ -137,6 +141,7 @@ seedQuestXp(g.S, QUESTS);
 // Dialogues : lus jusqu'au bout tout de suite (onEnd), sans boucle infinie
 const toasts = [], crashes = [];
 let sayDepth = 0;
+g.bus.on('minijeu', m => { if (m && m.onFin) { (g.miniJeux ||= []).push(m.jeu); safe('mini-jeu ' + m.jeu, () => m.onFin(true)); } });   // 22/12 : le robot réussit les petits jeux (on teste l'enchaînement des histoires)
 g.bus.on('say', d => { if (sayDepth > 5) return; sayDepth++; try { if (d && d.onChoose && g.choix != null) { const c = g.choix; g.choix = null; d.onChoose(c); } d && d.onEnd && d.onEnd(); } finally { sayDepth--; } });   // 22/12 : g.choix = réponse à donner au prochain choix
 g.bus.on('toast', t => toasts.push({ day: day(), t: String(t) }));
 if (ecoute) ecoute(g);
@@ -466,10 +471,13 @@ const STRATS = [
 // 22/12 : au moins n cases libres (sinon on jette le moins utile)
 function libre(n) { const used = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length, free = (g.S.invSlots || 12) - used; if (free < n) makeRoom(n - free); }
 function makeRoom(n) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && !questKeep(id) && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].keep).sort((a, b) => (ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b]); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }
+// 22/12 : demandes d'objets des étapes d'histoire en cours (l'étape suivante de chaque habitant, à son nombre de cœurs)
+function demandesHistoires() { const out = []; for (const [k, E] of HISTOIRES) { const st = g.S[k], c = coeursDe(k === 'ed2' ? 'ed' : k), e = E.find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); if (e && e.demande) out.push(e.demande); } return out; }
+function coeursDe(id) { const r = (g.S.social || {})[id]; return r ? Math.min(10, Math.floor((r.points || 0) / 250)) : 0; }
 // 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
-function questKeep(id) { return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
+function questKeep(id) { if (demandesHistoires().some(d => d[id])) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
 // 22/12 : minerais manquants pour les quêtes en cours
-function oreWanted() { const out = []; if (chap('fil4') && !inv('ghostbuster') && inv('iron_ore') < 5) out.push('iron_ore'); return out; }
+function oreWanted() { const out = []; if (chap('fil4') && !inv('ghostbuster') && inv('iron_ore') < 5) out.push('iron_ore'); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) if (/_ore$/.test(k) && inv(k) < n && !out.includes(k)) out.push(k); return out; }   // 22/12 : + minerais demandés par les histoires
 
 // le découvreur ne suit pas les quêtes : seulement les gestes de base (dormir, manger, ramasser, explorer, cueillir, vendre)
   const QUEST_ONLY = new Set(['fête du Maire', 'four de Remy', 'demande du panneau', 'cadeau', 'chaudron', 'reprendre au chaudron', 'réparer cabane et grange', 'outils de la grange']);
