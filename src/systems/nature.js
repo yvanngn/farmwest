@@ -1,6 +1,7 @@
 // Nature : fleurs à cueillir, cailloux et filons à piocher (ferme, forêt, Caverne sombre ; jamais en ville),
 // et arc-en-ciel les jours de pluie avec un trésor à son pied. Logique pure.
 import { pieceDedale } from './train.js';   // 22/12
+import { gemmeRare } from './gemmes.js';   // 22/12
 import { sparkAfterHit } from './parfait.js';   // 18/12 : coup parfait
 import { HAUT_ROUTE, HAUT_STAIRS, HAUT_FLOOR, syncForest, FOREST_ROUTE, LAYOUTS, QUARRY_ROUTE, QUARRY_RICH, DEDALE_ROUTE } from '../world/scenes.js';
 import { key, freeForObj, isSolid } from '../world/map.js';
@@ -137,7 +138,7 @@ export function hitNature(g, x, y) {
   if (bonus) { g.parfaitFait = true; g.bus.emit('toast', fill(MSG.parfait.coupParfait, { objet: '🪨' })); }
   gainXp(g, 'mining', MINING_GAIN.hit);
   if (o.hp <= 0) {
-    delete N.rocks[k]; pieceDedale(g);   // 22/12 : pièces du train dans les dédales
+    delete N.rocks[k]; pieceDedale(g); gemmeRare(g);   // 22/12 : pièces du train dans les dédales ; rubis et émeraudes très rares
     gainPxp(g, XP.small, 'rock');   // lot 8
     const nS = (o.border ? BORDER_STONES[0] + (g.rnd() * (BORDER_STONES[1] - BORDER_STONES[0] + 1) | 0) : 1) + bonus;   // 19/11 : gros caillou de bordure
     if (o.border) (N.broken ||= {})[k] = dayNum(S);
