@@ -73,7 +73,10 @@ import { feedAll, interactAnimal } from '../../src/systems/animals.js';
 import { giveRelics } from '../../src/systems/museum.js';
 import { RELICS } from '../../src/data/relics.js';
 import { forge as forgeItem } from '../../src/systems/forge.js';
-import { NATURE } from '../../src/data/nature.js';
+import { NATURE, VEINS } from '../../src/data/nature.js';
+import { hitChariot, canGrowSac, growSac, sacCost } from '../../src/systems/chariots.js';   // 22/12
+import { PARTS as CHARIOT_PARTS } from '../../src/data/chariots.js';
+import { stackCost, buyStack } from '../../src/systems/economy.js';   // 22/12
 import { MOBS } from '../../src/data/wild.js';
 import { BERRY_PICK } from '../../src/data/recipes.js';
 import { LEVELS } from '../../src/systems/level.js';
@@ -164,7 +167,7 @@ const potToMake = () => (g.S.recipes || []).includes('chaudron') && !(g.S.pots |
 const wantWood = () => coopLeft('wood') + need('house').wood + need('grange').wood + (g.S.resto && g.S.resto.oven ? 0 : 15) + (potToMake() ? 5 : 0) + (g.S.mail && g.S.mail.forgeRead && !(g.S.forge && g.S.forge.four) ? 30 : 0) + 5;
 const fourToBuild = () => !!(g.S.mail && g.S.mail.forgeRead) && !(g.S.forge && g.S.forge.four);
 const coopLeft = k => isRepaired(g.S, 'grange') && g.S.coopJob && !g.S.coopJob.done ? Math.max(0, COOP_NEED[k] - (g.S.coopJob[k] || 0)) : 0;
-const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + 5;
+const wantStone = () => coopLeft('stone') + need('house').stone + need('grange').stone + (g.S.resto && g.S.resto.oven ? 0 : 30) + (potToMake() ? 10 : 0) + (fourToBuild() ? 60 : 0) + (chap('fil4') && !inv('ghostbuster') ? 30 : 0) + 5;   // 22/12 : pierres du Ghostbuster
 
 // ── Stratégies : chacune dit si elle a quelque chose à faire, puis le fait (une petite étape) ──
 /* première graine du sac (le blé ne se trouve plus gratuitement) */
@@ -322,9 +325,9 @@ const STRATS = [
     g.seedDay = day(); go('town'); const ids = Object.keys(ITEMS).filter(id => ITEMS[id].seed && ITEMS[id].buy && agriOk(g.S, ITEMS[id])).sort((a, b) => (b === 'wheat_seed') - (a === 'wheat_seed') || ITEMS[a].buy - ITEMS[b].buy);
     let n = 0; for (const id of ids) { const k = Math.min(20, Math.floor((g.S.money * 0.3) / ITEMS[id].buy)); if (k > 0 && safe('acheter', () => buy(g, id, k))) { n += k; break; } }
     go('farm'); if (!n) return 'rien à acheter (sac : ' + Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length + ')'; } },
-  { n: 'faire de la place', serves: [], want: () => g.roomDay !== day() && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
-    g.roomDay = day();   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
-    const keepN = id => RELICS[id] || (id === 'bone' && !(g.S.tools || {}).rod) || /_seed$/.test(id) ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille') ? 40 : ['berry', 'mure'].includes(id) ? 10 : ['wood', 'stone', 'tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
+  { n: 'faire de la place', serves: [], want: () => (g.roomDay !== day() || (g.roomN || 0) < 3) && Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length >= (g.S.invSlots || 12) - 3, run: () => {
+    if (g.roomDay !== day()) g.roomN = 0; g.roomN = (g.roomN || 0) + 1; g.roomDay = day();   // 22/12 : jusqu'à 3 fois par jour   // on garde : bois, pierres, graines, baies et mûres, sa nourriture (une pile), 2 fleurs pour les cadeaux ; tout le reste se vend
+    const keepN = id => questKeep(id) ? Infinity : CHARIOT_PARTS.includes(id) ? (sacCost(g.S) ? 99 : 0) : RELICS[id] || (id === 'bone' && !(g.S.tools || {}).rod) || /_seed$/.test(id) ? Infinity : id === 'straw' && (g.S.recipes || []).some(r => r === 'chapeau_paille') ? 40 : ['berry', 'mure'].includes(id) ? 10 : id === 'wood' ? Math.max(80, wantWood ? wantWood() : 80) : id === 'stone' ? Math.max(80, wantStone()) : ['tent'].includes(id) || (ITEMS[id] && (ITEMS[id].tool || ITEMS[id].seed)) ? Infinity : (ITEMS[id] && ITEMS[id].eat && ITEMS[id].eat.e >= 20) ? 10 : ITEMS[id] && /fleur|flower|paquerette|coquelicot|bleuet/.test(id + (ITEMS[id].n || '')) ? 2 : 0;
     go('town');
     for (const shop of Object.keys(SHOP_BUYS)) { const picks = {}; for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && SHOP_BUYS[shop](id, ITEMS[id])) picks[id] = g.S.inv[id] - k; } if (Object.keys(picks).length) safe('vendre', () => sellItems(g, picks, 'shop:' + shop)); }
     go('place'); for (const id of Object.keys(g.S.inv)) { const k = keepN(id); if ((g.S.inv[id] || 0) > k && ITEMS[id] && ITEMS[id].p) safe('étal', () => listItem(g, id, g.S.inv[id] - k, 1)); }
@@ -399,7 +402,37 @@ const STRATS = [
   { n: 'vendre à l’étal', serves: ['etal.vendre', 'etal.vendu', 'agri.vendre', 'chezsoi.etal'], want: () => !g.soldDay || day() - g.soldDay >= 2, run: () => {
     go('place'); pass(); const id = ['flower', 'wood', 'stone'].find(i => inv(i) > 0); if (!id) return 'rien à vendre';
     g.soldDay = day(); safe('mettre en vente', () => listItem(g, id, 1, 1)); pass(); go('farm'); } },
+  // 22/12 (demande de l'utilisateur) : minerais pour les quêtes (fer du Ghostbuster) : on mine beaucoup (le niveau de minage monte) et on vise les filons voulus
+  { n: 'minerais pour les quêtes', serves: ['fil4.gb'], want: () => (g.S.tools || {}).pick && g.oreDay !== day() && !tired() && oreWanted().length > 0, run: () => {
+    g.oreDay = day(); const W = oreWanted();
+    for (const sc of ['carriere', 'dedale']) { if (sc === 'dedale' && !(g.S.bigrock && g.S.bigrock.broken)) continue;
+      go(sc); safe('zone', () => ensureNature(g, sc)); g.S.sel = 'pick'; const N = (g.S.nature || {})[sc]; let broke = 0;
+      const R = Object.entries((N && N.rocks) || {}).sort(([, a], [, b]) => (b.t === 'vein' && W.includes(VEINS[b.v]?.ore) ? 1 : 0) - (a.t === 'vein' && W.includes(VEINS[a.v]?.ore) ? 1 : 0));
+      for (const [k, o] of R) { if (tired() || broke >= 25) break; if (o.border) continue;
+        if (o.t === 'vein' && safe('', () => lacks(g.S, ['mining', NEED.vein[o.v] || 1]))) continue;
+        const [x, y] = k.split(',').map(Number); at(x, y);
+        for (let i = 0; i < 20 && N.rocks[k] && !tired(); i++) { if (safe('miner', () => hitNature(g, x, y)) === false) break; pass(); }
+        if (!N.rocks[k]) broke++; }
+      collect(); }
+    go('farm'); } },
+  // 22/12 : chariots cassés (au marteau) : les pièces servent à agrandir le sac ; on l'agrandit dès qu'on peut
+  { n: 'chariots et sac', serves: [], want: () => (g.S.tools || {}).hammer && !tired() && (canGrowSac(g.S) || (sacCost(g.S) && g.chariotDay !== day() && (g.S.chariots || []).length > 0)), run: () => {
+    g.chariotDay = day();
+    for (const C of [...(g.S.chariots || [])]) { if (tired()) break; go(C.scene); g.S.sel = 'hammer'; at(C.x, C.y);
+      for (let i = 0; i < 30 && (g.S.chariots || []).includes(C) && !tired(); i++) { if (!safe('chariot', () => hitChariot(g, C.x, C.y))) break; pass(); }
+      collect(); }
+    while (canGrowSac(g.S)) if (!safe('agrandir le sac', () => growSac(g))) break;
+    go('farm'); } },
+  // 22/12 : piles plus grandes (magasin d'amélioration) dès qu'on a l'argent, sinon le sac déborde (piles de 10)
+  { n: 'piles plus grandes', serves: [], want: () => stackCost(g.S) != null && g.S.money >= stackCost(g.S) + 150, run: () => { go('town'); safe('piles', () => buyStack(g)); go('farm'); } },
+  // 22/12 (demande de l'utilisateur) : les liens : parler chaque jour à tous les habitants (histoires, scènes de cœurs, demandes)
+  { n: 'liens : parler à tous', serves: [], want: () => g.liensDay !== day(), run: () => {
+    g.liensDay = day(); for (const id of Object.keys(g.npcs)) { safe('lien ' + id, () => talk(g, id)); pass(); } } },
 ];
+// 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
+function questKeep(id) { return chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id); }
+// 22/12 : minerais manquants pour les quêtes en cours
+function oreWanted() { const out = []; if (chap('fil4') && !inv('ghostbuster') && inv('iron_ore') < 5) out.push('iron_ore'); return out; }
 
 // le découvreur ne suit pas les quêtes : seulement les gestes de base (dormir, manger, ramasser, explorer, cueillir, vendre)
   const QUEST_ONLY = new Set(['fête du Maire', 'four de Remy', 'demande du panneau', 'cadeau', 'chaudron', 'reprendre au chaudron', 'réparer cabane et grange', 'outils de la grange']);

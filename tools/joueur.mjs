@@ -32,6 +32,9 @@ const L = [`# Robot joueur — ${new Date().toLocaleString('fr-FR', { timeZone: 
   `**Quêtes principales bloquées : ${blocked}.** Plantages : ${crashes.length}. Fin : jour ${day()}, ${g.S.money} $, ${inv('wood')} bois, ${inv('stone')} pierres, XP ${g.S.pxp || 0}.`,
   '', '« Bloquée » = le robot sait jouer l\'étape qui coince et rien n\'avance depuis 3 jours : à regarder. « En cours » = ça avance (lentement parfois). « Pas jouée » = le robot ne sait pas encore la jouer (stratégie à ajouter dans tools/joueur.mjs).', '',
   '| Quête | État | Étapes (jour où le robot l\'a faite) |', '|---|---|---|', ...rows, '', '## Journées', ...log.map(l => `- j${l.day} : ${l.did.join(', ') || '—'} → ${l.wood} bois, ${l.stone} pierres, ${l.money} $, énergie ${l.energy}`)];
+// 22/12 : les liens (cœurs de chaque habitant, scènes vues)
+{ const R = Object.entries(g.S.social || {}).map(([id, r]) => [g.npcs[id] ? g.npcs[id].name : id, Math.floor((r.points || 0) / 250), r.talks || 0]).sort((a, b) => b[1] - a[1]);
+  L.splice(L.indexOf('## Journées'), 0, '## Liens (cœurs à la fin)', '', '| Habitant | ❤️ | Discussions |', '|---|---|---|', ...R.map(([n, h, t]) => `| ${n} | ${h} | ${t} |`), ''); }
 if (crashes.length) L.push('', '## Plantages', ...crashes.slice(0, 15).map(c => `- j${c.day}, ${c.what} : \`${c.err}\``));
 if (Object.keys(refus).length) L.push('', '## Refus du jeu (messages)', ...Object.entries(refus).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([t, n]) => `- ${n} × « ${t} »`));
 writeFileSync(new URL('../docs/JOUEUR.md', import.meta.url), L.join('\n') + '\n');
