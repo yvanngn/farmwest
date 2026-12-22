@@ -166,7 +166,7 @@ const tired = () => g.S.energy < Math.max(6, P.stopE * (g.S.maxE || 100));
 function collect() {   // ramasser ce qui est tombé dans la zone
   clock.t += 2000;
   const sc = g.S.scene || 'farm', seen = new Set();   // seulement ce qui tient dans le sac (un joueur ne repasse pas sur ce qu'il ne peut pas prendre)
-  for (const d of [...(g.S.drops || [])]) { const k = d.x + ',' + d.y; if ((d.scene || 'farm') !== sc || seen.has(k)) continue; if (room(g.S, d.id) <= 0 && questKeep(d.id)) makeRoom(1); if (room(g.S, d.id) <= 0) continue; /* 22/12 : objet de quête au sol : place faite */ seen.add(k); g.S.x = d.x + .5; g.S.y = d.y + .5; safe('ramasser', () => pickDrops(g, d.x, d.y)); }
+  for (const d of [...(g.S.drops || [])]) { const k = d.x + ',' + d.y; if ((d.scene || 'farm') !== sc || seen.has(k)) continue; if (room(g.S, d.id) <= 0 && (questKeep(d.id) || (ITEMS[d.id] && ITEMS[d.id].unique))) makeRoom(1, d.id); if (room(g.S, d.id) <= 0) continue; /* 22/12 : objet de quête au sol : place faite */ seen.add(k); g.S.x = d.x + .5; g.S.y = d.y + .5; safe('ramasser', () => pickDrops(g, d.x, d.y)); }
 }
 const need = id => { if (isRepaired(g.S, id)) return { wood: 0, stone: 0 }; const n = needOf(g.S, id) || {}, r = repairState(g.S, id); return { wood: Math.max(0, (n.wood || 0) - (r.wood || 0)), stone: Math.max(0, (n.stone || 0) - (r.stone || 0)) }; };
 const inv = id => g.S.inv[id] || 0;
@@ -484,8 +484,8 @@ const STRATS = [
     if (safe('', () => afficheAnnonce(g))) fait++;
     g.S.minute = m0; go('farm'); if (!fait) return 'rien trouvé'; } },
   // 22/12 : acheter ce que les histoires demandent et qui se vend (fer à la forge, tissu chez le Troll), en gardant une réserve
-  { n: 'acheter pour les histoires', serves: [], want: () => g.achatDay !== day() && g.S.money > 300 && demandesHistoires().some(d => Object.entries(d).some(([k, n]) => ITEMS[k] && ITEMS[k].buy && inv(k) < n)), run: () => {
-    g.achatDay = day(); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) { const it = ITEMS[k]; if (!it || !it.buy) continue; const q = Math.min(n - inv(k), Math.floor((g.S.money - 500) / it.buy)); if (q > 0) safe('acheter ' + k, () => buy(g, k, q)); } } },
+  { n: 'acheter pour les histoires', serves: [], want: () => g.achatDay !== day() && g.S.money - reserveQuete() > 300 && demandesHistoires().some(d => Object.entries(d).some(([k, n]) => ITEMS[k] && ITEMS[k].buy && inv(k) < n)), run: () => {
+    g.achatDay = day(); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) { const it = ITEMS[k]; if (!it || !it.buy) continue; const q = Math.min(n - inv(k), Math.floor((g.S.money - reserveQuete() - 300) / it.buy)); if (q > 0) safe('acheter ' + k, () => buy(g, k, q)); } } },
   // 22/12 : la tisane (Suzie) : patron du magasin général, puis à la main (2 baies + 2 pâquerettes)
   { n: 'tisane pour les histoires', serves: [], want: () => g.tisaneDay !== day() && demandesHistoires().some(d => d.tisane && inv('tisane') < d.tisane), run: () => {
     g.tisaneDay = day(); if (!(g.S.recipes || []).includes('tisane') && g.S.money > PATTERNS.p_tisane.price + 50) { go('town'); safe('patron tisane', () => buyPattern(g, 'p_tisane')); }
@@ -498,6 +498,7 @@ const STRATS = [
 // 22/12 (cerveau du robot) : l'argent à garder pour l'objectif du moment (Rouky 1 000 $, achats de l'histoire suivie…)
 function reserve() { let r = 0; if (chap('fil6') && !gq().abriPaye) r += 1000; const f = g.focus; if (f && f.startsWith('hist:')) { const d = demandeDe(f.slice(5)); if (d) for (const [k, n] of Object.entries(d)) if (ITEMS[k] && ITEMS[k].buy) r += Math.max(0, n - inv(k)) * ITEMS[k].buy; } return r; }
 function histProgres() { return HISTOIRES.map(([k]) => Object.keys((g.S[k] && g.S[k].fait) || {}).length).join(','); }
+function reserveQuete() { return chap('fil6') && !gq().abriPaye ? 1000 : 0; }   // 22/12 : l'argent de Rouky passe avant les achats des histoires
 function libreArgent() { return (g.S.money || 0) - reserve(); }
 function demandeDe(k) { const H = HISTOIRES.find(h => h[0] === k); if (!H) return null; const st = g.S[k], c = coeursDe({ ed: 'cocher', ed2: 'ed', jade2: 'jade' }[k] || k), e = H[1].find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); return e ? (e.demande || {}) : null; }
 // L'objectif du jour : la première étape de l'histoire principale que le robot sait jouer, sinon une histoire d'habitant (tour à tour)
@@ -518,7 +519,7 @@ function combatEnCours() {
   const how = g.battle && g.battle.over; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', histoire: true }); }
 // 22/12 : au moins n cases libres (sinon on jette le moins utile)
 function libre(n) { const used = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0).length, free = (g.S.invSlots || 12) - used; if (free < n) makeRoom(n - free); }
-function makeRoom(n) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && !questKeep(id) && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].keep).sort((a, b) => (ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b]); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }
+function makeRoom(n, garder = null) { const ids = Object.keys(g.S.inv).filter(id => g.S.inv[id] > 0 && id !== garder && ITEMS[id] && !ITEMS[id].tool && !ITEMS[id].unique).sort((a, b) => (questKeep(a) - questKeep(b)) || ((ITEMS[a].p || 0) * g.S.inv[a] - (ITEMS[b].p || 0) * g.S.inv[b])); for (const id of ids.slice(0, n)) delete g.S.inv[id]; }   // 22/12 : en dernier recours, même un objet de quête (sauf les uniques)
 // 22/12 : demandes d'objets des étapes d'histoire en cours (l'étape suivante de chaque habitant, à son nombre de cœurs)
 function demandesHistoires() { const out = []; for (const [k, E] of HISTOIRES) { const st = g.S[k], c = coeursDe({ ed: 'cocher', ed2: 'ed', jade2: 'jade' }[k] || k), e = E.find(e => c >= e.h && !(st && st.fait && st.fait[e.id])); if (e && e.demande) out.push(e.demande); } return out; }
 function besoinHist(k) { let n = 0; for (const d of demandesHistoires()) n = Math.max(n, d[k] || 0); if (g.S.manu && g.S.manu.vu && g.S.manu.vu.ranch && !g.S.manu.enclos) n = Math.max(n, ENCLOS_MANU.besoin[k] || 0); return n; }   // 22/12 : bois/pierres des histoires

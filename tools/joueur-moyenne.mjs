@@ -9,7 +9,7 @@ let principaleFinie = 0;
 for (let k = 1; k <= N; k++) {
   const { g, crashes } = playGame({ days: DAYS, seed: k, profil: PROFIL }); plant.push(crashes.length);
   let toutes = true;
-  for (const id of mains) { const ok = questVisible(g.S, id) && questProgress(g.S, id).cur >= QUESTS[id].steps.length; if (ok) finies[id] = (finies[id] || 0) + 1; else toutes = false; }
+  for (const id of mains) { const ok = questProgress(g.S, id).cur >= QUESTS[id].steps.length; /* une quête finie peut ne plus être affichée */ if (ok) finies[id] = (finies[id] || 0) + 1; else toutes = false; }
   if (toutes) principaleFinie++;
   for (const [h, E] of HISTOIRES) { const f = (g.S[h] && g.S[h].fait) || {}; (hist[h] ||= []).push(E.filter(e => f[e.id]).length + ' / ' + E.length); }
   process.stdout.write(`partie ${k}/${N}\r`);
