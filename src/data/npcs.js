@@ -754,7 +754,7 @@ export const LONY_TXT = {
 // Barbu, cheveux marron, très longue barbe, chapeau, chemise canadienne. Répliques 🆕 (à valider), étapes et coûts 💡.
 export const ACKBAR = {
   id: 'ackbar', name: 'Ackbar', title: 'le vieux trappeur', de: "d'Ackbar", color: '#a8743a', voice: 'voiceRouky',
-  look: { folk: 'ackbar', body: 'h' },
+  look: { planche: 'ackbar_v3', folk: 'ackbar', body: 'h' },   // 22/12 : planche Gemini
   traits: ['Vieux trappeur', 'Arrivé de la montagne, il s’était perdu', 'S’installe sur la plage, à côté du pêcheur', 'Connaît les pistes des animaux'],
   taste: { adore: [], aime: ['fish_cooked', 'berry_cooked'], naime: ['slime'], deteste: [] },   // 💡
   story: [{ h: 0, t: 'Les bêtes laissent toujours une trace. Il suffit de savoir regarder.' }],
