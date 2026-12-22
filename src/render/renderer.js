@@ -1227,7 +1227,16 @@ function drawTourMerlin(ctx, x, y, now) {
   R(30, -62, 4, 6, '#f2c832'); R(31, -66, 2, 4, '#f2c832');   // étoile
 }
 // 21/12 : le transat de l'apprenti (toile rayée) et sa barque (qui tangue un peu)
+/* 22/12 : dessins Gemini (jr_*), le code ne sert plus que de secours */
+function jrImg(ctx, n, x, y, w) { const im = decor(n); if (!im) return false; const h = Math.round(im.height * w / im.width); ctx.drawImage(im, Math.round(x), Math.round(y - h), w, h); return true; }
 function drawTransat(ctx, x, y, ouvert) {
+  if (decor('jr_transat')) {
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(x + 4, y + 13, 22, 3);
+    if (!ouvert) jrImg(ctx, 'jr_parasol', x + 25, y + 15, 8);
+    jrImg(ctx, 'jr_transat', x + 5, y + 16, 20);
+    if (ouvert) { ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.fillRect(x - 2, y + 10, 34, 4); jrImg(ctx, 'jr_parasol_ouvert', x - 3, y + 8, 36); }
+    return;
+  }
   const R = px(ctx, x, y);
   R(1, 15, 30, 3, 'rgba(0,0,0,.18)');   // ombre
   R(2, 6, 2, 10, '#6a4426'); R(28, 10, 2, 6, '#6a4426'); R(14, 11, 2, 5, '#5a3620');   // pieds
@@ -1240,6 +1249,7 @@ function drawTransat(ctx, x, y, ouvert) {
   }
 }
 function drawBarque(ctx, x, y, now) {
+  if (decor('jr_barque')) { const b = Math.round(Math.sin(now / 700)); ctx.fillStyle = 'rgba(10,30,50,.35)'; ctx.fillRect(x + 4, y + 10, 26, 4); jrImg(ctx, 'jr_barque', x + 5, y + 12 + b, 22); return; }
   const R = px(ctx, x, y + Math.round(Math.sin(now / 700)));
   R(-1, 12, 34, 3, 'rgba(10,30,50,.35)');   // reflet sombre dans l'eau
   R(0, 3, 32, 2, '#2a1a10'); R(1, 5, 30, 6, '#8a5a32'); R(3, 11, 26, 2, '#6e4426'); R(2, 5, 28, 1, '#b8875a');   // coque

@@ -665,3 +665,8 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 22/12 (17 h 30) : **livraisons en plusieurs fois** pour les demandes des histoires (histoire.js livre : dépôt E.depot, message « Déposé… il manque encore… ») : Hailey, Remy, Luna/Franck, Igor, Suzie. La clinique de Hailey (150 bois + 80 pierres + 15 fer) ne tenait pas dans le sac du début. Robot (6 parties, moyen) : Hailey 2/4 partout, Suzie 4/4 dans 5 parties, Luna 5/5 dans 3, Remy 4/4 dans 1, histoire principale finie 17 %.
 - 22/12 (20 h) : **Ackbar** d'après ses 3 bandes Gemini (docs/sprites/ackbar/, assemblées en ackbar-v3.jpg, planche ackbar_v3, H 46). Petits points blancs au bord des cheveux (dos) et derrière la tête (profil) : à nettoyer si gênant (option speck).
 - 22/12 (21 h) : **Junior** d'après ses 3 bandes Gemini (docs/sprites/junior/, planche junior_v3, H 44, keep 228) ; fentes blanches du fond entre les jambes et les bras retirées (pixels ≥ 245 rendus transparents dans la planche).
+
+## 22/12 soir — joystick figé, baies, décors de Junior
+- Bug joystick figé après un arbre : la capture du doigt (controls.js) était avalée par un commentaire ; corrigé + suivi global du doigt. Test `commandes-maintenues`.
+- Baies : un seul appui suffit (buisson devant ou collé au héros, même avec un objet à manger en main) : `bushNear`.
+- Transat, parasol (fermé/ouvert) et barque de Junior d'après Gemini (`jr_*`, docs/sprites/decors/junior-port.jpg).

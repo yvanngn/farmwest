@@ -111,7 +111,7 @@ import { ensureOrders } from './systems/market.js';
 import { ITEMS } from './data/items.js';
 import { updatePlayer } from './systems/movement.js';
 import { act, enterScene, autoTool } from './systems/actions.js';
-import { bushAt } from './systems/cooking.js';   // 01/12 : un buisson de baies devant soi passe avant l'arbre qui est derrière
+import { bushAt, bushNear } from './systems/cooking.js';   // 01/12 : un buisson de baies devant soi passe avant l'arbre qui est derrière
 import { genre } from './core/genre.js';
 import { feteTick, fetePlace, manuAtRanch, timePaused } from './systems/fete.js';
 import { franckAtSaloon } from './systems/saloon.js';
@@ -448,6 +448,7 @@ function doAction0(first = true) {
   if (findNPCAt(g, ft.tx, ft.ty)) { act(g, ft.tx, ft.ty); return; } // parler / offrir avant de manger
   if (S.toPlace && (S.scene || 'farm') === 'farm') { act(g, ft.tx, ft.ty); return; }   // 27/11 (lot 7) : poser le bâtiment devant soi
   if (S.placingF) { act(g, ft.tx, ft.ty); return; }   // 27/11 (soir) : poser le meuble devant soi
+  { const bz = bushNear(S, ft); if (bz && (bz !== ft || !autoTool(g, ft.tx, ft.ty))) { act(g, bz.tx, bz.ty); return; } }   /* 22/12 : les baies d'un seul appui (avant : objet à manger en main ou buisson de biais = rien) */
   { // 01/12 (demande de l'utilisateur) : un coup de hache / pioche pendant que le geste précédent n'est pas fini était ignoré en silence → on garde l'appui et on frappe dès que c'est prêt
     const a0 = g.autoTools !== false && !bushAt(S, ft.tx, ft.ty) ? frontTarget(S, ft, (x, y) => !!autoTool(g, x, y)) : null, t0 = a0 ? autoTool(g, a0.tx, a0.ty) : null;
     const busy0 = g.lastHit != null ? CFG.HIT_MS * hitFactor(S) - (g.now() - g.lastHit) : 0;

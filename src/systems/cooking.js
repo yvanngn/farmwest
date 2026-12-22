@@ -84,6 +84,13 @@ const bkey = (S, x, y) => (S.scene || 'farm') === 'farm' ? key(x, y) : S.scene +
 export const bushAt = (S, x, y) => bushList(S).some(([a, b]) => a === x && b === y);
 const bushKindS = (S, x, y) => (bushList(S).find(([a, b]) => a === x && b === y) || [])[2] || 'berry';
 export const bushRipe = (S, x, y) => { const d = (S.bushes || {})[bkey(S, x, y)]; return d == null || dayNo(S) - d >= BERRY_DAYS; };
+/* 22/12 : buisson visé par le bouton d'action : celui devant soi, sinon un buisson mûr collé au héros */
+export function bushNear(S, ft) {
+  if (bushAt(S, ft.tx, ft.ty)) return ft;
+  let best = null, bd = 1.6;
+  for (const [x, y] of bushList(S)) { const d = Math.hypot(x + .5 - S.x, y + .5 - S.y); if (d < bd && bushRipe(S, x, y)) { bd = d; best = { tx: x, ty: y }; } }
+  return best;
+}
 export function pickBush(g, x, y) {
   const S = g.S;
   if (!bushAt(S, x, y)) return null;

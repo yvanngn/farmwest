@@ -1,0 +1,24 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { defaultState } from '../src/core/state.js';
+import { bushNear } from '../src/systems/cooking.js';
+import { BUSHES } from '../src/data/recipes.js';
+
+test('22/12 : le joystick capture bien le doigt (la ligne ne doit plus être dans un commentaire)', () => {
+  const src = readFileSync(new URL('../src/ui/controls.js', import.meta.url), 'utf8');
+  const ligne = src.split('\n').find(l => l.includes('setPointerCapture(id)') && l.includes('e.target'));
+  assert.ok(ligne && !ligne.slice(0, ligne.indexOf('setPointerCapture')).includes('//'), 'capture du joystick active');
+  assert.match(src, /addEventListener\('pointermove', e => \{ if \(id !== null && id !== TOUCH/);
+});
+
+test('22/12 : bouton d\'action devant ou à côté d\'un buisson : les baies tombent du premier coup', () => {
+  const S = defaultState(); S.scene = 'farm'; const [bx, by] = BUSHES[0];
+  S.x = bx + .5; S.y = by + 1.5;
+  assert.deepEqual(bushNear(S, { tx: bx, ty: by }), { tx: bx, ty: by });   // devant
+  const r = bushNear(S, { tx: bx + 1, ty: by + 1 });                       // regard de biais
+  assert.ok(r && Math.hypot(r.tx + .5 - S.x, r.ty + .5 - S.y) < 1.6);
+  S.x = bx + 8; S.y = by + 8;
+  const loin = bushNear(S, { tx: bx + 8, ty: by + 7 });
+  assert.ok(!loin || Math.hypot(loin.tx + .5 - S.x, loin.ty + .5 - S.y) < 1.6);
+});

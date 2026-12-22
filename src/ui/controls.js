@@ -28,7 +28,9 @@ export function createControls(g, input, { onAct, onRun, onRelease, frontTool, o
     // 02/12 (bug signalé : en changeant de plan, le joystick se recentrait sous le doigt et le héros s'arrêtait) : si le même doigt
     // « revient » (le navigateur a annulé puis relancé le toucher), on le reprend sans recentrer ni couper la direction.
     if (id !== null && stick.classList.contains('actif') && Math.hypot(e.clientX - lastX, e.clientY - lastY) < (R || 60) * 1.5) { e.preventDefault(); id = e.pointerId; try { e.target.setPointerCapture(id); } catch (_) {} move(e); return; }
-    e.preventDefault(); id = e.pointerId;   // 01/12 : un nouveau doigt reprend toujours le joystick (avant, un doigt « perdu » bloquait le suivant : il fallait réappuyer) try { e.target.setPointerCapture(id); } catch (_) {} g.joyMode = true;   // (une capture refusée ne doit pas bloquer le joystick)
+    e.preventDefault(); id = e.pointerId;   /* 01/12 : un nouveau doigt reprend toujours le joystick */
+    try { e.target.setPointerCapture(id); } catch (_) {}   /* 22/12 (bug signalé : joystick figé après un arbre) : cette ligne était avalée par un commentaire, le doigt n'était pas capturé */
+    g.joyMode = true;
     R = stick.getBoundingClientRect().width / 2 || 60; cx = e.clientX; cy = e.clientY; sx = cx; sy = cy; t0 = performance.now(); moved = false;
     place(cx, cy); stick.classList.add('actif'); knob.style.transform = ''; input.keys.ax = input.keys.ay = 0;
   };
@@ -50,6 +52,8 @@ export function createControls(g, input, { onAct, onRun, onRelease, frontTool, o
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
 
+  addEventListener('pointermove', e => { if (id !== null && id !== TOUCH && e.pointerId === id && e.target !== zone && e.target !== stick) move(e); });   /* 22/12 : un message ou un objet passé sous le pouce ne fige plus le joystick */
+  addEventListener('pointerup', e => { if (id !== null && e.pointerId === id && e.target !== zone && e.target !== stick) { id = null; input.keys.ax = input.keys.ay = 0; rest(); } });
   // suivi par les événements tactiles après un pointercancel ; et on empêche le navigateur de prendre le geste pour un défilement
   // 01/12 : le doigt du joystick est suivi par son identifiant (avant : « un doigt dans la moitié gauche de l'écran » → le joystick revenait au centre dès que le pouce dérivait au-delà du milieu, ou qu'un autre doigt, ex. ✋, se levait)
   let joyTouch = null;
