@@ -77,6 +77,10 @@ import { NATURE, VEINS } from '../../src/data/nature.js';
 import { hitChariot, canGrowSac, growSac, sacCost } from '../../src/systems/chariots.js';   // 22/12
 import { PARTS as CHARIOT_PARTS } from '../../src/data/chariots.js';
 import { stackCost, buyStack } from '../../src/systems/economy.js';   // 22/12
+import { equippable, equip } from '../../src/systems/equip.js';
+import { TELEGRAPHE } from '../../src/data/lunafranck.js';
+import { telegrapheOk } from '../../src/systems/lunafranck.js';
+const telegrapheAchat = (g, id) => { const c = TELEGRAPHE.find(t => t[0] === id); g.S.money -= c[1]; ((g.S.luna ||= {}).cmd ||= []).push([id, (((g.S.year || 1) - 1) * 120 + (g.S.season || 0) * 30 + (g.S.day || 1)) + 1]); };
 import { MOBS } from '../../src/data/wild.js';
 import { BERRY_PICK } from '../../src/data/recipes.js';
 import { LEVELS } from '../../src/systems/level.js';
@@ -278,7 +282,9 @@ const STRATS = [
         clock.t += 100; safe('combat', () => tickBattle(g, 0.1));
         const B = g.battle; if (!B || !B.turn) continue;
         const hp = g.S.hp / (g.S.maxHp || 100), food = Object.keys(g.S.inv).find(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && (ITEMS[id].eat.h || ITEMS[id].eat.e >= 20));
-        const a = hp < 0.35 && food ? { act: 'item', item: food } : hp < 0.2 ? { act: 'flee' } : { act: 'attack', target: 0 };
+        const vivants = B.foes.filter(f => f.hp > 0).length, cd = B.hero.cd || {};
+        const boss = B.foes.some(f => f.hp > 0 && MOBS[f.type] && MOBS[f.type].boss), force = boss && inv('potion_force') && !(g.S.force && g.S.force.left > 0);
+        const a = force ? { act: 'item', item: 'potion_force' } : hp < 0.45 && food ? { act: 'item', item: food } : hp < 0.2 ? { act: 'flee' } : vivants >= 2 && !(cd.balayage > 0) && g.S.energy > 12 ? { act: 'tech', tech: 'balayage' } : !(cd.fort > 0) && g.S.energy > 10 ? { act: 'tech', tech: 'fort' } : { act: 'attack', target: 0 };   // 22/12 : manger plus tôt, techniques
         if (!safe('agir', () => heroAct(g, a))) safe('agir', () => heroAct(g, { act: 'attack', target: 0 }));
       }
       const how = g.battle && g.battle.over, foes = g.battle ? g.battle.foes.length : 0; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes, hp: Math.round(g.S.hp) }); if (how === 'win') won++; if (how === 'lose') { g.lostDay = day(); break; }
@@ -425,6 +431,19 @@ const STRATS = [
     go('farm'); } },
   // 22/12 : piles plus grandes (magasin d'amélioration) dès qu'on a l'argent, sinon le sac déborde (piles de 10)
   { n: 'piles plus grandes', serves: [], want: () => stackCost(g.S) != null && g.S.money >= stackCost(g.S) + 150, run: () => { go('town'); safe('piles', () => buyStack(g)); go('farm'); } },
+  // 22/12 (demande de l'utilisateur) : s'équiper pour gagner les combats : acheter au Troll, forger l'épée d'Igor, porter le meilleur
+  { n: 'équipement', serves: ['monstres.caverne', 'magie.gelee', 'fil4.gb'], want: () => g.equipDay !== day() && g.S.wildOpen, run: () => {
+    g.equipDay = day();
+    if (!inv('potion_force') && g.S.money >= (ITEMS.potion_force.buy || 1e9) + 1500) safe('potion de force', () => buy(g, 'potion_force'));
+    for (const id of ['massue_troll', 'manteau_fourrure', 'chapeau_fourrure']) if (!inv(id) && !Object.values(g.S.equip || {}).includes(id) && g.S.money >= (ITEMS[id].buy || 1e9) + 1200) safe('acheter ' + id, () => buy(g, id));
+    if ((g.S.recipes || []).includes('epee_igor') && !inv('epee_igor') && !Object.values(g.S.equip || {}).includes('epee_igor') && inv('lingot_fer') >= 4 && inv('wood') >= 5) { go('shop_forge'); safe('forger épée', () => forgeItem(g, 'epee_igor')); }
+    if ((g.S.recipes || []).includes('lingot_fer') && inv('iron_ore') >= 10 && !(chap('fil4') && !inv('ghostbuster'))) { go('shop_forge'); safe('lingot', () => forgeItem(g, 'lingot_fer')); }
+    const val = id => id ? ((ITEMS[id].atk || 0) * 2 + (ITEMS[id].def || 0) * 3) : -1;
+    for (const id of equippable(g.S)) { const sl = ITEMS[id].equip; if (val(id) > val((g.S.equip || {})[sl])) safe('équiper', () => equip(g, id)); }
+    go('farm'); } },
+  // 22/12 : rubis et émeraude du Ghostbuster au télégraphe si on a de quoi
+  { n: 'pierres précieuses', serves: ['fil4.gb'], want: () => telegrapheOk(g.S) && g.teleDay !== day() && chap('fil4') && !inv('ghostbuster') && ((!inv('ruby') && g.S.money >= 500) || (!inv('emerald') && g.S.money >= 500)), run: () => {
+    g.teleDay = day(); for (const [id, prix] of TELEGRAPHE) if ((id === 'ruby' || id === 'emerald') && !inv(id) && g.S.money >= prix + 150) safe('télégraphe ' + id, () => telegrapheAchat(g, id)); } },
   // 22/12 (demande de l'utilisateur) : les liens : parler chaque jour à tous les habitants (histoires, scènes de cœurs, demandes)
   { n: 'liens : parler à tous', serves: [], want: () => g.liensDay !== day(), run: () => {
     g.liensDay = day(); for (const id of Object.keys(g.npcs)) { safe('lien ' + id, () => talk(g, id)); pass(); } } },
