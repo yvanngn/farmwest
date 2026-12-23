@@ -9,7 +9,7 @@ export function createXpFeed(g) {
   const file = []; let occupe = false;
   // 18/12 (l'utilisateur : « on est bombardé d'informations ») : une seule chose à la fois à l'écran : l'XP attend que le dialogue
   // et la bulle d'info soient partis ; les gains d'XP qui attendent se regroupent en un seul « +n XP ».
-  const autreChose = () => { const d = document.getElementById('dlg'), t = document.getElementById('toast'); return (d && d.classList.contains('on')) || (t && t.style.display === 'block'); };
+  const autreChose = () => { const d = document.getElementById('dlg'), t = document.getElementById('toast'); return (d && d.classList.contains('on')) || (t && t.style.display === 'block') || !!document.querySelector('.overlay.on:not(#ovTitle):not(#ovWheel), #ovNight.on'); };   // 23/12 : ni pendant une fenêtre ouverte
   const suivant = () => {
     if (file.length && autreChose()) { occupe = true; setTimeout(suivant, 400); return; }
     const e = file.shift(); if (!e) { occupe = false; return; } occupe = true;

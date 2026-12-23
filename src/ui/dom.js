@@ -28,11 +28,13 @@ const croise = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) >
 const couvrants = () => { const L = [], d = document.getElementById('dlg'); if (d && d.classList.contains('on') && !d.classList.contains('attend')) L.push(d);
   for (const o of document.querySelectorAll('.overlay.on')) if (o.id !== 'ovTitle' && o.id !== 'ovWheel') L.push(o.firstElementChild || o);
   const n = document.getElementById('ovNight'); if (n && n.classList.contains('on')) L.push(n); return L.map(e => e.getBoundingClientRect()); };
-if (typeof document !== 'undefined') setInterval(() => {
+const range = () => {
   const el = document.getElementById('toast'), C = couvrants();
   if (el && el.style.display === 'block' && C.some(r => croise(r, el.getBoundingClientRect()))) { el.style.display = 'none'; clearTimeout(toastT); if (affiche && attente[0] !== affiche) attente.unshift(affiche); affiche = ''; afficheT = 0; attendre(); }
+  const h = document.getElementById('hearts'); if (h) { const c = !h.hidden && C.some(r => croise(r, h.getBoundingClientRect())); if (c || !C.length) h.classList.toggle('attend', c); }   /* 23/12 : les cœurs d'amitié non plus (robot de l'Action) */
   const x = document.getElementById('xpFeed'); if (x) { const cache = !!x.textContent.trim() && C.some(r => croise(r, x.getBoundingClientRect())); if (x.classList.contains('attend') !== cache && (cache || !C.length)) x.classList.toggle('attend', cache); }
-}, 150);
+};
+if (typeof document !== 'undefined') { setInterval(range, 150); if (typeof MutationObserver !== 'undefined') new MutationObserver(range).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] }); }   // tout de suite à l'ouverture d'une fenêtre
 function attendre() {
   if (attenteT) return;
   attenteT = setInterval(() => {

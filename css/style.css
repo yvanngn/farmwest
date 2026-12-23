@@ -915,4 +915,4 @@ input.masque { -webkit-text-security: disc; text-security: disc; }
 #lookOpts .modePerso { margin-bottom: 6px; }
 #lookOpts .ongletsPerso { position: sticky; top: 0; z-index: 1; background: inherit; padding: 4px 0; }
 
-#xpFeed.attend { visibility: hidden }   /* 23/12 : jamais par-dessus une bulle ou une fenêtre (dom.js) */
+#xpFeed.attend, #hearts.attend { visibility: hidden }   /* 23/12 : jamais par-dessus une bulle ou une fenêtre (dom.js) */
