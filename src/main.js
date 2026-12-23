@@ -236,6 +236,7 @@ const dialog = createDialog(g, audio);
 try { initKbBar(); } catch (e) { console.warn(e); }   // 03/12 : barre au-dessus du clavier
 const night = createNight({ audio, save: () => doSave(false) });
 let playerMarket = null;
+if (typeof location !== 'undefined' && location.search.includes('debug')) window.__market = () => playerMarket;   // 23/12 : test à deux (marché entre joueurs)
 
 // Branchements bus → UI
 function wireBus() {

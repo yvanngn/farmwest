@@ -106,6 +106,7 @@ export function talk(g, id) {
   if ((id === 'ed' || id === 'michou') && offreTalk(g, say, id)) return true;   // 19/12 : les offres de rachat du Maire
   if (id === 'hailey' && haileyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Hailey
   if (id === 'cuistot' && remyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 18/12 : l'histoire de Remy
+  if (id === 'ed' && edInviteTalk(g, say)) return true;   // 20/12 : le spectacle de Jade (23/12 : avant l'histoire d'Ed, sinon une étape en cours empêchait de l'inviter)
   if ((id === 'igor' && (trainTalk(g, say, trainSabote(g.S)) || igorTalk(g, say, hearts(r)))) || (id === 'cocher' && edTalk(g, say, hearts(r))) || (id === 'ed' && edBarTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed
   if (edSoinTalk(g, id, say)) return true;   // 19/12 : Hailey ou Myst préparent le remède du vieux cheval
   if (perduTalk(g, id, say)) { if (!r.talked) { r.talked = true; r.talks++; } return true; }   // 18/12 : chariot spécial : on rend l'objet perdu
@@ -132,7 +133,6 @@ export function talk(g, id) {
   if (id === 'jojo' && jojoTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : épée et clé de la caverne
   if (id === 'suzie' && suzieTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 20/12 : Suzie
   if (id === 'jade' && jadeTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 20/12 : Jade
-  if (id === 'ed' && edInviteTalk(g, say)) return true;   // 20/12 : le spectacle de Jade
   if (id === 'myst' && mystTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 20/12 : l'histoire de Myst
   if (id === 'myst' && mystVetoTalk(g, n, say)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 25/11 : le cabinet vétérinaire
   if (id === 'cuistot' && cuistotTalk(g, n)) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // quête du four (lot 5)

@@ -18,9 +18,9 @@ Histoire principale entièrement finie : **17 %** des parties. Plantages : 0.
 | Chapitre 4 — Le Ghostbuster | 100 % |
 | Chapitre 5 — L’enquête | 100 % |
 | Chapitre 6 — Sur les traces de Dale | 100 % |
-| Chapitre 7 — Le secret de Rouky | 83 % |
-| Chapitre 8 — La preuve | 83 % |
-| Chapitre 9 — Le père | 83 % |
+| Chapitre 7 — Le secret de Rouky | 50 % |
+| Chapitre 8 — La preuve | 50 % |
+| Chapitre 9 — Le père | 50 % |
 | Chapitre 10 — La cave | 17 % |
 | Les lettres du Maire — n° 1 | 100 % |
 | Les lettres du Maire — n° 2 | 100 % |
@@ -33,14 +33,14 @@ Histoire principale entièrement finie : **17 %** des parties. Plantages : 0.
 | Habitant | Étapes faites, partie par partie |
 |---|---|
 | igor | 3 / 4 · 3 / 4 · 3 / 4 · 3 / 4 · 3 / 4 · 3 / 4 |
-| hailey | 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 |
-| suzie | 4 / 4 · 2 / 4 · 4 / 4 · 4 / 4 · 4 / 4 · 4 / 4 |
-| jade2 | 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 |
+| hailey | 2 / 4 · 2 / 4 · 1 / 4 · 2 / 4 · 2 / 4 · 2 / 4 |
+| suzie | 4 / 4 · 4 / 4 · 2 / 4 · 4 / 4 · 4 / 4 · 4 / 4 |
+| jade2 | 3 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 · 2 / 4 |
 | ed | 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
 | ed2 | 1 / 4 · 1 / 4 · 1 / 4 · 1 / 4 · 1 / 4 · 1 / 4 |
 | remy | 4 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
 | manu | 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 · 0 / 4 |
-| myst | 2 / 3 · 2 / 3 · 2 / 3 · 2 / 3 · 2 / 3 · 2 / 3 |
-| luna | 5 / 5 · 4 / 5 · 5 / 5 · 4 / 5 · 4 / 5 · 5 / 5 |
-| franck | 4 / 4 · 4 / 4 · 4 / 4 · 4 / 4 · 4 / 4 · 4 / 4 |
-| simplet | 0 / 3 · 0 / 3 · 0 / 3 · 0 / 3 · 0 / 3 · 0 / 3 |
+| myst | 3 / 3 · 3 / 3 · 3 / 3 · 3 / 3 · 3 / 3 · 3 / 3 |
+| luna | 5 / 5 · 4 / 5 · 4 / 5 · 4 / 5 · 4 / 5 · 4 / 5 |
+| franck | 4 / 4 · 2 / 4 · 2 / 4 · 4 / 4 · 4 / 4 · 2 / 4 |
+| simplet | 1 / 3 · 1 / 3 · 1 / 3 · 1 / 3 · 1 / 3 · 1 / 3 |

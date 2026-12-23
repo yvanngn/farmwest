@@ -94,6 +94,22 @@ try {
   check(woodA1 === woodA0, 'A ne récupère pas le bois ramassé par B', `A : ${woodA0} → ${woodA1}`);
   await mod(B, 'systems/actions.js', `M.enterScene(g, 'farm', { x: 16.5, y: 30 });`);
 
+  // ── 23/12 : marché entre joueurs : A met 5 pierres en vente, B les achète, A encaisse ──
+  try {
+    await A.ev(`(()=>{const S=window.__g.S; S.inv.stone=(S.inv.stone||0)+5})()`);
+    const mA0 = await S(A, `S.money||0`), stB0 = await S(B, `S.inv.stone||0`), mB0 = await S(B, `S.money||0`);
+    if (mB0 < 40) await B.ev(`window.__g.S.money=100`);
+    const sold = await A.ev(`(async()=>{const m=window.__market&&window.__market(); return !!(m && await m.sell('stone',5,7));})()`);
+    check(sold, 'marché : A met 5 pierres en vente');
+    await sleep(1500);
+    const bought = await B.ev(`(async()=>{const m=window.__market&&window.__market(); if(!m) return 'pas de marché'; const L=await m.list(); const l=L.find(x=>x.item==='stone'&&x.qty===5&&x.price===7&&x.seller_name===${JSON.stringify(pa.name)}) || L.find(x=>x.item==='stone'&&x.qty===5&&x.price===7); return l ? await m.buy(l) : 'annonce introuvable ('+L.length+')';})()`);
+    const stB1 = await S(B, `S.inv.stone||0`);
+    check(bought === true && stB1 === stB0 + 5, 'marché : B achète les pierres de A', `réponse ${bought}, pierres de B ${stB0} → ${stB1}`);
+    await sleep(1000);
+    const n = await A.ev(`(async()=>{const m=window.__market(); return await m.claim();})()`), mA1 = await S(A, `S.money||0`);
+    check(n === 35 && mA1 === mA0 + 35, 'marché : A encaisse 35 $', `encaissé ${n}, argent de A ${mA0} → ${mA1}`);
+  } catch (e) { check(false, 'marché entre joueurs', e.message); }
+
   // ── Heure partagée pendant MINUTES minutes de jeu ──
   const t0 = Date.now(), dur = MINUTES * 780;
   let worst = 0, dayGap = 0;

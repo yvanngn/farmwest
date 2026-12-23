@@ -679,3 +679,9 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 
 ## 23/12 — Mille-pattes de cristal d'après Gemini
 - `boss_millepattes` (même principe que le grizzly ; rangée de profil agrandie ×1,75, Gemini l'avait dessinée plus petite).
+
+## 23/12 — robot : histoires restantes, test à deux
+- Robot : ids des PNJ corrigés (Manu = chef, Simplet = mineur : leurs histoires n'avançaient jamais), flash-back de Myst joué (3/3 dans les 6 parties), carottes gardées (ni mangées ni cuisinées), enclos du Maire compté dans les besoins.
+- Jeu : invitation d'Ed au spectacle de Jade avant son histoire (une étape en cours d'Ed empêchait l'invitation).
+- ❓ Piège trouvé : graines de carotte débloquées seulement par la caravane, or le panneau est fermé (CFG.BOARD_OPEN false) → 5 carottes du cheval d'Ed impossibles (seule 1 graine offerte par Luna). À trancher avec l'utilisateur.
+- Test à deux (`tools/duo.mjs`, Action) : + marché entre joueurs (A vend 5 pierres, B achète, A encaisse 35 $) ; `window.__market` en mode debug.
