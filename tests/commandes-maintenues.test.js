@@ -22,3 +22,10 @@ test('22/12 : bouton d\'action devant ou à côté d\'un buisson : les baies tom
   const loin = bushNear(S, { tx: bx + 8, ty: by + 7 });
   assert.ok(!loin || Math.hypot(loin.tx + .5 - S.x, loin.ty + .5 - S.y) < 1.6);
 });
+
+test('23/12 : graines de carotte au magasin au printemps sans la caravane (cheval d\'Ed)', async () => {
+  const { isUnlocked } = await import('../src/systems/market.js');
+  const { seasonSeeds } = await import('../src/data/veggies.js');
+  assert.ok(isUnlocked({ caravan: { tokens: 0, unlocked: [] } }, 'carrot_seed'));
+  assert.ok(seasonSeeds(0).includes('carrot_seed'));
+});

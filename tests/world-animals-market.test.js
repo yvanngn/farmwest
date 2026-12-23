@@ -173,13 +173,13 @@ test('habitant : livrer donne de l’amitié ; caravane : des jetons qui débloq
   registerNPC(g, LUNA); village(S);
   S.market = { slots: [
     { order: { id: 'h', kind: 'habitant', npc: 'luna', item: 'bread', qty: 1, price: 1, bot: 'Luna' }, next: 0 },
-    { order: { id: 'c', kind: 'caravane', item: 'wool', qty: 2, price: 1, tokens: 2, bot: 'x' }, next: 0 }] };
+    { order: { id: 'c', kind: 'caravane', item: 'wool', qty: 2, price: 1, tokens: 4, bot: 'x' }, next: 0 }] };
   fulfillOrder(g, 'h'); fulfillOrder(g, 'c');
   assert.equal(S.social.luna.points, 40);
-  assert.equal(S.caravan.tokens, 2);
-  assert.equal(isUnlocked(S, 'carrot_seed'), false);
-  assert.equal(unlock(g, 'carrot_seed'), true);
-  assert.equal(isUnlocked(S, 'carrot_seed'), true);
+  assert.equal(S.caravan.tokens, 4);
+  assert.equal(isUnlocked(S, 'corn_seed'), false);
+  assert.equal(unlock(g, 'corn_seed'), true);
+  assert.equal(isUnlocked(S, 'corn_seed'), true);
   assert.equal(S.caravan.tokens, 0);
 });
 
@@ -193,7 +193,7 @@ test('caravane : sans déblocage, pas de lapin, pas de graines de maïs, pas de 
 
 test('demandes : jamais un objet qu’on ne peut pas encore produire', () => {
   let k = 3; const { g } = makeGame({ state: { ...freshState(), built: { coop: false, pigsty: false, barn: false } }, rnd: () => ((k = (k * 9301 + 49297) % 233280) / 233280) });
-  for (let i = 0; i < 100; i++) assert.ok(!['wool', 'rabbit_wool', 'truffle', 'egg', 'corn', 'carrot'].includes(newOrder(g, 0).item));
+  for (let i = 0; i < 100; i++) assert.ok(!['wool', 'rabbit_wool', 'truffle', 'egg', 'corn'].includes(newOrder(g, 0).item));
 });
 
 test('lot 2e : centre-ville entouré par la rivière, route de l’est montagne ↔ port, port ↔ plage', async () => {

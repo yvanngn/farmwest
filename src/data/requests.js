@@ -21,7 +21,7 @@ export const FESTIVALS = ['Fête des semailles', "Fête de l'été", 'Fête des 
 
 // Caravane : chaque livraison donne des jetons, qui débloquent graines, animaux et outils.
 export const UNLOCKS = [
-  { id: 'carrot_seed', kind: 'graine', n: 'Graines de carotte', i: '🥕', cost: 2 },
+  // 23/12 (décision de l'utilisateur) : les graines de carotte se vendent au magasin au printemps, sans la caravane (le cheval d'Ed)
   { id: 'corn_seed', kind: 'graine', n: 'Graines de maïs', i: '🌽', cost: 4 },
   { id: 'rabbit', kind: 'animal', n: 'Lapins', i: '🐰', cost: 5 },
   { id: 'pig', kind: 'animal', n: 'Cochons', i: '🐷', cost: 6 },

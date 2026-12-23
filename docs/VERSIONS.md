@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.243** — 2026-12-23 12:38 — Graines de carotte au magasin au printemps
 - **0.6.242** — 2026-12-23 12:10 — Robot : histoires de Manu, Simplet, Myst ; test à deux avec le marché
 - **0.6.241** — 2026-12-23 10:34 — Le Mille-pattes de cristal d'après Gemini
 - **0.6.240** — 2026-12-23 00:56 — Tapis, Franck, porte de Myst, chats immobiles, virevoltants

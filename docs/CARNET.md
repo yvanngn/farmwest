@@ -685,3 +685,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Jeu : invitation d'Ed au spectacle de Jade avant son histoire (une étape en cours d'Ed empêchait l'invitation).
 - ❓ Piège trouvé : graines de carotte débloquées seulement par la caravane, or le panneau est fermé (CFG.BOARD_OPEN false) → 5 carottes du cheval d'Ed impossibles (seule 1 graine offerte par Luna). À trancher avec l'utilisateur.
 - Test à deux (`tools/duo.mjs`, Action) : + marché entre joueurs (A vend 5 pierres, B achète, A encaisse 35 $) ; `window.__market` en mode debug.
+- 23/12 : décision de l'utilisateur : graines de carotte au magasin au printemps (retirées des déblocages de la caravane).
