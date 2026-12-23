@@ -22,6 +22,17 @@ export function toast(t) {
   el.style.display = 'block'; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   clearTimeout(toastT); toastT = setTimeout(() => { el.style.display = 'none'; if (attente.length) attendre(); }, 2200);
 }
+/* 23/12 (garde-fou demandé par l'utilisateur : rien ne se superpose) : si une bulle ou une fenêtre s'ouvre pendant qu'un message
+   est affiché et le recouvre, le message se range et reprendra sa place dans la file. Même chose pour le fil d'XP (#xpFeed). */
+const croise = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 4 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4;
+const couvrants = () => { const L = [], d = document.getElementById('dlg'); if (d && d.classList.contains('on') && !d.classList.contains('attend')) L.push(d);
+  for (const o of document.querySelectorAll('.overlay.on')) if (o.id !== 'ovTitle' && o.id !== 'ovWheel') L.push(o.firstElementChild || o);
+  const n = document.getElementById('ovNight'); if (n && n.classList.contains('on')) L.push(n); return L.map(e => e.getBoundingClientRect()); };
+if (typeof document !== 'undefined') setInterval(() => {
+  const el = document.getElementById('toast'), C = couvrants();
+  if (el && el.style.display === 'block' && C.some(r => croise(r, el.getBoundingClientRect()))) { el.style.display = 'none'; clearTimeout(toastT); if (affiche && attente[0] !== affiche) attente.unshift(affiche); affiche = ''; afficheT = 0; attendre(); }
+  const x = document.getElementById('xpFeed'); if (x) { const cache = !!x.textContent.trim() && C.some(r => croise(r, x.getBoundingClientRect())); if (x.classList.contains('attend') !== cache && (cache || !C.length)) x.classList.toggle('attend', cache); }
+}, 150);
 function attendre() {
   if (attenteT) return;
   attenteT = setInterval(() => {

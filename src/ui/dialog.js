@@ -10,6 +10,12 @@ const TUTO = ['Conseil', 'Menu principal', 'Sac plein 🎒'];   // bulles de tut
 export function createDialog(g, audio) {
   const box = $('#dlg'), nameEl = $('#dlgName'), textEl = $('#dlgText'), choicesEl = $('#dlgChoices');
   let queue = [], cur = null, ends = [], swallowUntil = 0, shownAt = 0;
+  /* 23/12 (garde-fou demandé par l'utilisateur) : une bulle (habitant, conseil, quête) ne passe jamais par-dessus une fenêtre ouverte
+     (sac, carte, réglages, nuit…) : elle se cache et attend qu'on ferme la fenêtre, puis revient telle quelle. */
+  const fenetreOuverte = () => !!document.querySelector('.overlay.on:not(#ovTitle), #ovNight.on, #homePanel:not([hidden]), #repairPanel:not([hidden])');
+  const verifie = () => { const f = !!cur && fenetreOuverte(); if (box.classList.contains('attend') !== f) box.classList.toggle('attend', f); };
+  setInterval(verifie, 150);
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(verifie).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });   // tout de suite à l'ouverture d'une fenêtre
   function show() {
     if (!queue.length) { box.classList.remove('on'); cur = null; g.talking = false; g.talkWith = null; const e = ends; ends = []; e.forEach(f => f()); return; }
     g.talking = true;
@@ -49,7 +55,7 @@ export function createDialog(g, audio) {
   });
   addEventListener('click', e => { if (performance.now() < swallowUntil && !box.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   addEventListener('keydown', e => {
-    if (!cur) return;
+    if (!cur || box.classList.contains('attend')) return;   // 23/12 : bulle en attente derrière une fenêtre : les touches vont à la fenêtre
     if (cur.choices) { const i = +e.key - 1; if (i >= 0 && i < cur.choices.length) { e.preventDefault(); e.stopImmediatePropagation(); pick(i); } else if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); } return; }
     if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); }
     else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); ADMIN.on ? close() : next(); }
@@ -57,7 +63,7 @@ export function createDialog(g, audio) {
   return {
     get isOpen() { return !!cur; },
     // 24/11 : le bouton d'action fait avancer la bulle (comme un toucher) ; une question attend toujours sa réponse
-    advance() { if (!cur || cur.choices || performance.now() - shownAt < 250) return false; swallowUntil = performance.now() + 450; ADMIN.on ? close() : next(); return true; },
+    advance() { if (!cur || box.classList.contains('attend') || cur.choices || performance.now() - shownAt < 250) return false; swallowUntil = performance.now() + 450; ADMIN.on ? close() : next(); return true; },
     // accélérer (intro) : une réplique sans choix passe toute seule après un court instant
     fastTick() { if (cur && !cur.choices && performance.now() - shownAt > 220) show(); },
     // passer l'intro : on vide la bulle sans déclencher les suites prévues

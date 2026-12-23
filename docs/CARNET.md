@@ -686,3 +686,6 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - ❓ Piège trouvé : graines de carotte débloquées seulement par la caravane, or le panneau est fermé (CFG.BOARD_OPEN false) → 5 carottes du cheval d'Ed impossibles (seule 1 graine offerte par Luna). À trancher avec l'utilisateur.
 - Test à deux (`tools/duo.mjs`, Action) : + marché entre joueurs (A vend 5 pierres, B achète, A encaisse 35 $) ; `window.__market` en mode debug.
 - 23/12 : décision de l'utilisateur : graines de carotte au magasin au printemps (retirées des déblocages de la caravane).
+
+## 23/12 — textes qui se superposent
+- Garde-fou : bulle cachée derrière une fenêtre (dialog.js, MutationObserver), message et fil d'XP rangés s'ils sont recouverts (dom.js) ; robot en échec si recouvrement ; audit `tools/superpositions.mjs` (16 rafales, 0 recouvrement). Trouvé : la bulle « Tu as un nouvel outil » restait par-dessus sac, carte, réglages, quêtes et nuit ; la lettre du Maire par-dessus une bulle.

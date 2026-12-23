@@ -107,6 +107,7 @@
 - Audits hors jeu : `node tools/ecrans.mjs [tailles] [--texte grand|tres]` (écrans, paysage, contrastes, daltonisme → `docs/ECRANS.md`), `node tools/zones.mjs` (zones et chemins → `docs/ZONES.md`), `node tools/tuto.mjs` (premières fois → `docs/TUTORIEL.md`). Captures dans `sorties/` (hors dépôt).
 - **Manuel** : après toute modification de `docs/MANUEL.md`, lancer `node tools/manuel-jeu.mjs` (onglet ❓ Aide du jeu) ; après un changement de quêtes, outils, bâtiments, animaux, poissons ou métiers, lancer `node tools/completion.mjs`. Les tests refusent un fichier en retard.
 - Un conseil qui dit « appuie sur ✋ » ou « glisse le doigt » dit aussi quoi faire au clavier (Espace) et à la souris (clic maintenu) : `tools/tuto.mjs` les compte.
+- **Rien ne se superpose (23/12, règle de l'utilisateur)** : une bulle (`#dlg`) se cache derrière une fenêtre ouverte et revient à sa fermeture (dialog.js) ; un message (`#toast`) ou le fil d'XP recouvert par une bulle ou une fenêtre se range et reprend son tour (dom.js). Garde-fou : le robot (Action) échoue si deux messages ou fenêtres se recouvrent ; audit complet en rafales : `node tools/superpositions.mjs` → `docs/SUPERPOSITIONS.md` (~3 min). Tout nouvel élément de texte à l'écran s'ajoute à `SEL` de `tools/lib/superpositions.mjs`.
 - Réglages de confort : `src/ui/confort.js` (taille du texte, vibrations activées par défaut, animations réduites).
 
 ## Rapports des joueurs (chantier 5, 04/12)
