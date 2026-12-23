@@ -676,3 +676,6 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 
 ## 23/12 — maisons du quartier
 - Tapis des maisons praticables (R solide seulement dehors : attractions) ; Franck chez lui devant son fauteuil (était recalé dans la salle d'eau) ; porte de Myst ajoutée en x 7 (porte dessinée à droite) ; chats dessinés immobiles de Sara retirés ; virevoltants gardés par zone (g.vireMem). Test `maisons-quartier`.
+
+## 23/12 — Mille-pattes de cristal d'après Gemini
+- `boss_millepattes` (même principe que le grizzly ; rangée de profil agrandie ×1,75, Gemini l'avait dessinée plus petite).

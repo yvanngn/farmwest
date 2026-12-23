@@ -101,8 +101,8 @@ const MOB_IMG = { pig: ['mob_pig', 16], sanglier: ['mob_sanglier', 22], grand_sa
 export function drawMob(c, e, now) {
   if (HL_PLANCHE[e.type]) { const mv = Math.abs(e.vx || 0) + Math.abs(e.vy || 0) > .01, d = (e.vx || 0) > 0 || e.dir === 'right' ? 3 : (e.vx || 0) < 0 || e.dir === 'left' ? 2 : 0;
     if (e.hit > 0) c.filter = 'brightness(3)'; drawChar(c, Math.round(e.x * T - 6), Math.round(e.y * T - 19), { planche: HL_PLANCHE[e.type] }, d, mv ? 1 + Math.floor(now / 130) % 4 : 0); c.filter = 'none'; return; }
-  if (e.type === 'grizzly' && decor('boss_grizzly')) {   /* 23/12 : le Vieux Grizzly d'après Gemini (face, dos, profil gauche ; profil droit en miroir) */
-    const im = decor('boss_grizzly'), fw = im.naturalWidth / 4, fh = im.naturalHeight / 3, h = 56, w = h * fw / fh, vx = e.vx || 0, vy = e.vy || 0;
+  if ((e.type === 'grizzly' || e.type === 'millepattes') && decor('boss_' + e.type)) {   /* 23/12 : le Mille-pattes de cristal aussi */   /* 23/12 : le Vieux Grizzly d'après Gemini (face, dos, profil gauche ; profil droit en miroir) */
+    const im = decor('boss_' + e.type), fw = im.naturalWidth / 4, fh = im.naturalHeight / 3, h = 56, w = h * fw / fh, vx = e.vx || 0, vy = e.vy || 0;
     const side = Math.abs(vx) > Math.abs(vy) || ((e.dir === 'left' || e.dir === 'right') && !vy), row = side ? 2 : vy < 0 || e.dir === 'up' ? 1 : 0;
     const mv = Math.abs(vx) + Math.abs(vy) > .01, f = mv ? Math.floor(now / 160) % 4 : 0, px = Math.round(e.x * T), py = Math.round(e.y * T);
     c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(px - w / 3, py + 1, w * 2 / 3, 4);
