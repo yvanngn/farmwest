@@ -6,7 +6,8 @@
 // Sous la pluie (ou la neige, l'orage), chacun reste chez soi (07/12, l'utilisateur) ; les comptoirs ouverts passent avant.
 // Une liste « lundi » remplace la journée de travail le lundi (jour de repos d'Ed).
 export const ROUTINES = {
-  chef: { travail: [[360, 'maison'], [480, 'travail'], [780, 'balade'], [840, 'travail'], [1080, 'place?'], [1140, 'maison']],
+  // 25/12 (l'utilisateur : « varier un peu les routines ») : des étapes qui changent selon le jour (liste = un choix par jour)
+  chef: { travail: [[360, 'maison'], [480, 'travail'], [780, ['balade', 'place', 'saloon']], [840, 'travail'], [1080, ['place', 'saloon?', 'balade']], [1140, 'maison']],
     repos: [[360, 'maison'], [600, 'place'], [780, 'dimanche?'], [1020, 'saloon?'], [1140, 'maison']] },
   cuistot: { travail: [[360, 'maison'], [420, 'travail'], [1320, 'maison']],
     repos: [[360, 'maison'], [660, 'dimanche'], [900, 'place'], [1080, 'maison']] },
@@ -16,18 +17,18 @@ export const ROUTINES = {
   apprenti: { travail: [[620, 'quai'], [625, 'travail'], [780, 'transat'], [1080, 'quai'], [1095, 'absent']], repos: [[500, 'quai'], [505, 'travail'], [780, 'transat'], [1080, 'quai'], [1095, 'absent']], lundi: [[1439, 'absent']] },   // 21/12 : Junior, l'apprenti d'Ed (marin du port, il vit sur une île au sud) : le matin il part du port à pied vers le bar ; le matin au bar (seulement quand Ed est à mi-temps), l'après-midi sur son transat au port, à 18 h sa barque
   franck: { travail: [[360, 'maison'], [840, 'travail'], [1020, 'saloon?'], [1200, 'absent']],
     repos: [[360, 'maison'], [900, 'place'], [1080, 'saloon'], [1260, 'maison']] },
-  harry: { travail: [[420, 'travail'], [720, 'saloon?'], [780, 'travail'], [1080, 'absent']],
+  harry: { travail: [[420, 'travail'], [720, ['saloon', 'place', 'travail']], [780, 'travail'], [[1080, 1140], ['absent', 'saloon?']], [1260, 'absent']],
     repos: [[600, 'dimanche'], [1020, 'absent']] },
-  igor: { travail: [[420, 'travail'], [1140, 'saloon?'], [1260, 'absent']],
+  igor: { travail: [[420, 'travail'], [1140, ['saloon', 'place', 'saloon?']], [1260, 'absent']],
     repos: [[660, 'place'], [1020, 'saloon'], [1200, 'absent']] },
-  jojo: { travail: [[480, 'travail'], [720, 'place'], [780, 'travail'], [1200, 'saloon?'], [1290, 'absent']],
+  jojo: { travail: [[480, 'travail'], [720, ['place', 'dimanche', 'place']], [780, 'travail'], [1200, ['saloon?', 'place', 'saloon']], [1290, 'absent']],
     repos: [[540, 'travail'], [900, 'dimanche'], [1140, 'absent']] },
   luna: { travail: [[360, 'maison'], [576, 'mairie'], [960, 'balade'], [1020, 'travail'], [1140, 'maison']],   // 02/12 : au guichet de la mairie de 10 h à 16 h (counters.js)
-    repos: [[360, 'maison'], [600, 'dimanche'], [960, 'balade'], [1080, 'maison']] },
+    repos: [[360, 'maison'], [600, ['dimanche', 'place']], [960, ['balade', 'saloon?']], [1080, 'maison']] },
   // 27/11 (nuit, lot 3) : les commerçants, en dehors des heures de leur comptoir (le comptoir passe avant : counters.js)
-  gerald: { travail: [[1080, 'saloon?'], [1230, 'absent']],
+  gerald: { travail: [[1080, ['saloon?', 'place?']], [1230, 'absent']],
     repos: [[600, 'dimanche'], [900, 'place?'], [1080, 'saloon?'], [1230, 'absent']] },
-  mary: { travail: [[540, 'place?'], [700, 'absent']],
+  mary: { travail: [[540, ['place?', 'dimanche?']], [700, 'absent']],
     repos: [[600, 'dimanche'], [1020, 'place'], [1200, 'absent']] },
   mikou: { travail: [[1080, 'place?'], [1200, 'absent']],
     repos: [[660, 'dimanche'], [1080, 'saloon?'], [1260, 'absent']] },

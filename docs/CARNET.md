@@ -733,3 +733,7 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - `systems/defis.js` : 3 défis par semaine d'après les stats (💡 objectifs et récompenses `DEFIS`).
 - Sons tir/verre branchés dans le jeu des bouteilles (mini-jeux reçoivent `sfx`). Robot : Jojo, Harry, Sara (gestes et étapes).
 - Pas fait : ramassage automatique (risque de gêne, à décider), réduction des grosses images (taille d'affichage à mesurer).
+
+## 25/12 — Décors et routines
+- Décors : mesure de la largeur dans le monde de 77 décors (`tools/decors-taille.mjs` → `sorties/decors-taille.json`) ; au zoom « Proche » (échelle 8), les grandes images (maisons 80-112 px du monde → 640-900 px) sont déjà à la bonne résolution : **aucune réduction possible sans perte** (`tools/decors-reduire.py` ne touche rien). Les décors se chargent en parallèle sans bloquer le démarrage, puis restent en cache.
+- Routines variées : lieux de loisir (place, dimanche) qui changent chaque jour (`JOUR.d`), étapes au choix selon le jour pour Manuel, Harry, Igor, Jojo, Luna, Mary, Gérald ; 29 places autour d'un même coin. `routines.mjs` : 0 problème (murs, chemins, superpositions, sauts).

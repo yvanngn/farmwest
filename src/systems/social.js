@@ -246,6 +246,7 @@ export function routineNow(id, S) {
 export function routineKey(id, S) { const r = routineNow(id, S); return r && r.k; }
 export const ROUTINE_MAX_MIN = 45;   // 07/12 : un trajet de routine dure au plus 45 min de jeu (il presse le pas sur les longs trajets, sinon il arriverait après la fin de l'étape)
 export const NPC_WALKS = {};   // id → sa promenade (rempli par routineSpot / placeNPC)
+export const JOUR = { d: 0 };   // 25/12 : jour de la routine en cours (posé par placeNPC) : les lieux de loisir changent d'un jour à l'autre
 export function routineSpot(n, k) {
   const h = nameHash(n.id);
   if (k === 'maison') return n.home ? { scene: n.home, ...(n.inside || { x: 3.5, y: 4.6 }) } : { scene: 'none' };
@@ -254,13 +255,13 @@ export function routineSpot(n, k) {
   if (k === 'balade') { const w = (n.walks || [])[0]; return w ? { scene: w.scene, ...w.at } : routineSpot(n, 'place'); }
   // 04/12 (I9, tools/routines.mjs) : deux habitants tiraient parfois le même point de balade (l'un dans l'autre) : petit décalage selon le nom
   const i0 = Object.keys(ROUTINES).indexOf(n.id), ix = i0 >= 0 ? i0 : Object.keys(ROUTINES).length + h % 7;   // (un rang par habitant : jamais le même décalage ; 07/12 : aussi pour Mme Lilly, Jade, Lony)
-  const ecart = p => { const C = [[0, 0], [1, 0], [-1, 0], [0, 1], [2, 0], [-2, 0], [1, 1], [-1, 1], [0, -1], [2, 1], [-2, 1], [1, -1], [-1, -1]];
+  const ecart = p => { const C = [[0, 0], [1, 0], [-1, 0], [0, 1], [2, 0], [-2, 0], [1, 1], [-1, 1], [0, -1], [2, 1], [-2, 1], [1, -1], [-1, -1], [3, 0], [-3, 0], [0, 2], [2, -1], [-2, -1], [3, 1], [-3, 1], [1, 2], [-1, 2], [2, 2], [-2, 2], [0, -2], [3, -1], [-3, -1], [1, -2], [-1, -2]];   /* 25/12 : plus de places autour d'un même coin (routines variées) */
     const ok = ([a, b]) => { const t = tileAt(p.scene, Math.floor(p.x + a), Math.floor(p.y + b)); return t != null && !SOLID_TILES.includes(t); };
     const libres = C.filter(ok); const [a, b] = libres.length ? libres[ix % libres.length] : [0, 0]; return { ...p, x: p.x + a, y: p.y + b }; };
   if (k === 'place' && n.id === 'ivan') { const c = routineSpot({ id: 'chef' }, 'place'), libre = dx => { const t = tileAt(c.scene, Math.floor(c.x + dx), Math.floor(c.y)); return t != null && !SOLID_TILES.includes(t); };   // 24/12 (l'utilisateur) : le dimanche matin, Ivan se tient à côté de Manuel (plus l'un dans l'autre)
     return { ...c, x: c.x + (libre(1) ? 1 : -1) }; }
-  if (k === 'place') return ecart(LEISURE_SAT[h % LEISURE_SAT.length]);
-  if (k === 'dimanche') return ecart(LEISURE_SUN[h % LEISURE_SUN.length]);
+  if (k === 'place') return ecart(LEISURE_SAT[(h + JOUR.d) % LEISURE_SAT.length]);   // 25/12 (l'utilisateur) : un coin différent selon le jour
+  if (k === 'dimanche') return ecart(LEISURE_SUN[(h + JOUR.d) % LEISURE_SUN.length]);
   if (k === 'mairie') return { scene: 'town', x: TOWN_B.W.x + TOWN_B.W.w / 2, y: TOWN_B.W.y + TOWN_B.W.h + .7 };   // 02/12 : devant la porte de la mairie
   if (k === 'saloon') { const i = Object.keys(ROUTINES).indexOf(n.id); return { scene: 'bar', ...agC('bar', SALOON_SEATS[(i < 0 ? h : i) % SALOON_SEATS.length]) }; }
   return { scene: 'none' };
@@ -271,6 +272,7 @@ const placesFin = () => (FIN ||= (() => { const L = [], cx = MAUSOLEE.x + 1, cy 
   for (let y = MAUSOLEE.y - 4; y <= MAUSOLEE.y + 3; y++) for (let x = MAUSOLEE.x - 12; x <= MAUSOLEE.x + 4; x++) if ((x + y) % 2 === 0 && !(x >= MAUSOLEE.x - 1 && x <= MAUSOLEE.x + MAUSOLEE.w && y <= MAUSOLEE.y + 2 && y >= MAUSOLEE.y - 1) && !SOLID_TILES.includes(tileAt('quartier', x, y))) L.push({ x: x + .5, y: y + .8 });
   return L.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy)); })());
 export function placeNPC(n, S, OUT_FROM, OUT_TO) {
+  JOUR.d = routineDay(S) || 0;
   if (finEnCours(S)) { const p = placeFin(S, n.id, placesFin()); if (p) { n.scene = 'quartier'; n.x = p.x; n.y = p.y; n.walking = false; n.sleeping = false; n.dir = n.x < MAUSOLEE.x ? 3 : 2; return; } }
   if (n.id === 'jade' && jadeFuguee(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; n._virt = null; return; }   // 21/12 : pendant la fugue, Jade n'est plus à sa place (elle est au fond de la forêt)
   if (n.id === 'redrhum') { const p = rrPlace(S); n.scene = p.scene; if (p.x != null) { n.x = p.x; n.y = p.y; } n.walking = false; n.sleeping = false; return; }   // 04/12 : Red Rhum (année 2)
