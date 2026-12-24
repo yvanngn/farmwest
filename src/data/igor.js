@@ -37,7 +37,11 @@ export const IGOR_FORGE_RECETTES = {
   epee_cobalt: { in: { lingot_cobalt: 6, lingot_fer: 6, wood: 30 } },
   hache_guerre: { in: { lingot_argent: 6, lingot_nickel: 6, lingot_or: 4, wood: 50 } },
   lingot_cobalt: { in: { cobalt_ore: 5 } }, lingot_nickel: { in: { nickel_ore: 5 } }, lingot_argent: { in: { silver_ore: 5 } },   // 22/12 : quête du train 💡
-  epee_igor: { in: { lingot_fer: 4, wood: 5 } }
+  epee_igor: { in: { lingot_fer: 4, wood: 5 } },
+  // 24/12 (demande de l'utilisateur) : armures forgées, plus elles protègent, plus les composants sont rares 💡
+  armure_fer: { in: { lingot_fer: 6, cuir_sanglier: 4 } },
+  armure_nickel: { in: { lingot_nickel: 8, lingot_fer: 4, cuir_sanglier: 4 } },
+  armure_cobalt: { in: { lingot_cobalt: 10, lingot_argent: 3, cuir_sanglier: 6 } }
 };
 // Igor au lancer de fer à cheval : chance de chaque résultat par lancer (0, 1, 2 ou 3 points) 💡
 export const IGOR_LANCER = [.2, .35, .3, .15];

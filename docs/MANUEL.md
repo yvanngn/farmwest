@@ -102,6 +102,9 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **Jojo**, le shérif, paie la prime (un **!** au-dessus de lui) et l'enferme. On peut lui parler à la **prison** (4 cellules) ; quand elle est pleine, le plus ancien part par le train.
 
 ## 16. Combat
+
+- **Niveau de combat** (à part du niveau de la ferme, de 1 à 10) : il monte avec l'XP gagnée en combattant. Chaque niveau donne **+8 PV, +3 MP, +1 force et +1 défense**. L'arme ajoute sa force, l'armure sa défense. Le menu Équipement affiche le niveau de combat et les stats.
+- **Armures à forger** (patrons chez Igor) : fer (1 500 $, niveau 7), nickel (4 000 $, niveau 8), cobalt (7 000 $, niveau 9) ; plus elles protègent, plus leurs lingots sont rares.
 - On voit les monstres ; les **toucher** ouvre le combat (3 monstres au plus).
 - **Tour par tour avec jauge** : chacun agit quand sa jauge est pleine ; le temps s'arrête pendant ton choix.
 - Actions : **⚔️ Attaquer**, **💥 Techniques** (Coup puissant 4 ⚡, Balayage 6 ⚡), **🍞 Objets**, **🛡️ Se défendre**, **💨 Fuir**.

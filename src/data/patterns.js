@@ -8,6 +8,9 @@ export const PATTERNS = {
   // 22/12 (demande de l'utilisateur) : 3 armes chères, à forger au gros four avec beaucoup de minerais (💡 prix, niveaux, dégâts)
   p_sabre: { n: 'Patron : sabre de cuivre', recipe: 'sabre_cuivre', price: 800, shop: 'forge', job: 'forgeron', lvl: 7, forge: true },
   p_epee_cobalt: { n: 'Patron : épée de cobalt', recipe: 'epee_cobalt', price: 3000, shop: 'forge', job: 'forgeron', lvl: 8, forge: true, aussi: ['lingot_fer', 'lingot_cobalt'] },
+  p_armure_fer: { n: 'Patron : armure de fer', recipe: 'armure_fer', price: 1500, shop: 'forge', job: 'forgeron', lvl: 7, forge: true, aussi: ['lingot_fer'] },   // 24/12 💡
+  p_armure_nickel: { n: 'Patron : armure de nickel', recipe: 'armure_nickel', price: 4000, shop: 'forge', job: 'forgeron', lvl: 8, forge: true, aussi: ['lingot_fer', 'lingot_nickel'] },
+  p_armure_cobalt: { n: 'Patron : armure de cobalt', recipe: 'armure_cobalt', price: 7000, shop: 'forge', job: 'forgeron', lvl: 9, forge: true, aussi: ['lingot_cobalt', 'lingot_argent'] },
   p_hache_guerre: { n: 'Patron : hache de guerre', recipe: 'hache_guerre', price: 9000, shop: 'forge', job: 'forgeron', lvl: 9, forge: true, aussi: ['lingot_or', 'lingot_nickel', 'lingot_argent'] },
   p_chaudron: { n: 'Patron du chaudron', recipe: 'chaudron', price: 50, shop: 'forge', job: 'forgeron', soon: true },   // 20/11 : c'est Remy qui le donne (quête « La cuisine du chef »)
   p_bague: { n: 'Patron : bague de cuivre', recipe: 'bague_cuivre', price: 120, shop: 'forge', job: 'joaillier', soon: true },

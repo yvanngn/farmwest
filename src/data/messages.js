@@ -3,6 +3,7 @@
 // {nom} = valeur glissée par le jeu (fill). Généré au départ par tools/textes-vers-registre.mjs ; on peut ensuite le modifier à la main.
 export { fill } from './etaltexts.js';
 export const MSG = {
+  combat: { niveau: '⚔️ Niveau de combat {n} ! +{hp} PV, +{mp} MP, +{force} force, +{def} défense' },   // 24/12 🆕
   marche: {   // 13/12 : marché entre joueurs (src/net/market.js)
     invalide: 'Quantité et prix invalides',
     pasAssez: "Tu n'en as pas assez",

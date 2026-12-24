@@ -696,3 +696,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 24/12 : Jade et Lony ne demandent plus d'objets (marché, fabrication) ; demandes de fabrication seulement après les 7 lettres du Maire ; tests sociaux : tout dit → phrase au hasard.
 - 24/12 (l'utilisateur) : la recette du tissu s'apprend aussi dès que Remy demande ses 5 tissus ; le rocher de Simplet reste à 10 000 coups (objectif à long terme voulu).
 - 24/12 : enclos de Manu : bois et pierres déposés en plusieurs fois (livre), puis 30 coups de marteau ; robot : garde bois et pierres pour l'enclos → Manu 3/4 (graine 1).
+- 24/12 (demande de l'utilisateur) : niveau de combat à part (1-10, src/systems/combatlvl.js, S.combat.xp) : +8 PV, +3 MP, +1 force, +1 défense par niveau ; armures de fer (enfin forgeable), nickel et cobalt (patrons à la forge). Simu : fugue de Jade (3 sangliers) 0 % au niveau 1 en cuir → 100 % au niveau 6.

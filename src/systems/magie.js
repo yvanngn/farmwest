@@ -1,3 +1,4 @@
+import { bonusMp } from './combatlvl.js';
 // 14/12 (demande de l'utilisateur) : la magie. Merlin (sa tour au pied de la montagne) écrit au niveau 8 ; il demande les composants
 // de trois boss de la Caverne sombre ; il en fait une potion qui donne la magie : barre de mana (qui remonte doucement) et 4 sorts
 // en combat (battle.js). La magie ouvre aussi la porte scellée de la montagne, vers les mines et leur dragon. Logique pure.
@@ -28,7 +29,7 @@ export function merlinTalk(g, n) {
   const reste = composManquants(S);
   if (reste.length) { say([fill(MERLIN_ATTENTE, { reste: reste.map(id => ITEMS[id].n).join(', ') })]); return 'attente'; }
   for (const id of Object.keys(COMPOS)) add(g, id, -1);
-  S.magie = { on: true, mana: MANA.max, max: MANA.max, acc: 0 }; q.potion = true;
+  S.magie = { on: true, mana: MANA.max + bonusMp(S), max: MANA.max + bonusMp(S), acc: 0 };   /* 24/12 : + niveau de combat */ q.potion = true;
   g.bus.emit('sfx', 'levelup'); say(MERLIN_POTION); g.bus.emit('inv');
   return 'potion';
 }
