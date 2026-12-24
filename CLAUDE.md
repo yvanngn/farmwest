@@ -5,6 +5,7 @@
 - **Documents** (dans `docs/`) : `CARNET.md` (mémoire, questions ❓, idées 💡), `ROADMAP.md`, `PATCH-*.md` / `PATCHS.md`, `MANUEL.md`, `COMPLETION.md`, `DIALOGUES.md`, `VERSIONS.md`, `PARCOURS.md`, `AUDIT.md`, `SIMULATION.md`, `TECHNIQUE.md`, `PROMPTS_GEMINI.md`. Hébergement : `deploy/README.md`.
 
 ## Règles de l'utilisateur sur le contenu
+- **Histoires des habitants : un seul endroit, `docs/HISTOIRES.md` (25/12)**. Avant de proposer ou d'écrire une histoire, le lire : il dit pour chaque habitant ses scènes de cœurs, son histoire en étapes, ses discussions spéciales, ses quêtes, et qui n'a encore rien. Généré par `node tools/histoires.mjs` (à relancer après tout changement d'histoire ; un test refuse un fichier en retard). Une histoire en étapes complète les scènes de cœurs sans les contredire.
 - Pas d'histoire ni de PNJ inventés : seulement ce que l'utilisateur décrit ; les idées de Claude sont marquées 💡.
 - Jeu uniquement responsive (téléphone, tablette) ; pixel art niveau Stardew ou mieux.
 - Zip seulement sur demande. SQL : seulement la partie nouvelle.

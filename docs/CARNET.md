@@ -723,3 +723,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 
 ## 25/12 — Histoire de Harry, quêtes (🆕)
 - Complète ses scènes de cœurs du 18/12 (3 chantier + beau lit, 5 dettes, 8 malaise, 10 mal des Fordson). Quêtes : 2 carnet de son père (atelier, fond), 4 trois tisanes (mauvais jours), 6 dettes (60 bois + 10 chêne), 9 figurine pour Mme Lilly (il aime la maîtresse, choix de l'utilisateur), 10 rabot des Fordson. Maladie sans remède, l'affaiblit sans le condamner (remèdes plus tard). Code : `data/harry.js`, `systems/harry.js`.
+- 25/12 : erreur de Claude (Harry avait déjà ses scènes de cœurs du 18/12, non vues). Correctif : `docs/HISTOIRES.md`, seul endroit à vérifier, généré par `tools/histoires.mjs` (test `tests/histoires.test.js`), règle ajoutée à CLAUDE.md. Sans histoire : Sara, Gérald, Mikou, Michou, Ivan, Mary, Junior. Jojo : ses scènes (ronde, Mary, étoile) ne contredisent pas « L'étoile de Rose ».
