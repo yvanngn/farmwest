@@ -1,3 +1,4 @@
+import { createGuide } from './ui/guide.js';   // 25/12
 import { defisTick } from './systems/defis.js';   // 25/12
 import { agenda, releve, completion } from './systems/agenda.js';
 import { AGENDA_TXT } from './data/agenda.js';
@@ -676,6 +677,7 @@ function frame(now) {
   custom.status(net.status);
   setInterval(() => doSave(false), CFG.AUTOSAVE_MS);
   watchUpdates({ save: () => doSave(false) });
+  createGuide(g);   // 25/12 : tutoriel guidé au doigt
   const emotes = createEmotes({ g, send: (ev, p) => mp && mp.send(ev, p) }); setInterval(() => started && emotes.update(), 400);
   document.addEventListener('visibilitychange', () => { if (document.hidden) doSave(false); });
   const local = store ? readIndex(store) : [];
