@@ -13,7 +13,7 @@ export const EXAMINE = {
     coop: 'Le poulailler. On entend glousser là-dedans.',
     pigsty: 'La porcherie. Ça sent… la porcherie.',
     barn: 'La bergerie. Une bêle bergerie !',
-    houseRuin: "Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.",
+    houseRuin: "Ma future maison… enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler.",
     grangeRuin: "La grange tient à peine debout. Impossible d'entrer pour l'instant.",
     hailey: 'Une petite maison rose, avec des fleurs aux fenêtres.',
     remy: 'La maison de Remy. Ça sent les herbes fraîches et le bouillon.',

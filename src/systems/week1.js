@@ -32,8 +32,9 @@ export const WEEK1 = [
     goals: [{ t: 'Trouver la pioche contre la grange', done: S => !!(S.tools && S.tools.pick) }, { t: 'Ramasser 10 pierres', done: S => tot(S, 'stone') >= 10 }],
     reward: { money: 40, items: { stone: 5 } } },
   // 03/12 (l'utilisateur) : semaine allégée, une chose à la fois ; un objectif déjà fait avant la lettre est coché d'office.
-  { lines: ['« Sur la place, le panneau d’affichage : les habitants y laissent leurs demandes.', 'Réponds à l’une d’elles, c’est la meilleure façon de te faire connaître. — Manu »'],
-    goals: [{ t: 'Répondre à une demande du panneau d’affichage', done: S => tot(S, 'demandes') >= 1 }],
+  // 24/12 (accord de l'utilisateur) : le panneau d'affichage est fermé pour l'instant → les baies de la ferme 💡
+  { lines: ['« Sur ta ferme poussent des buissons de baies : elles repoussent tous les deux jours.', 'Cueilles-en, ça nourrit et ça se vend bien au début. — Manu »'],
+    goals: [{ t: 'Cueillir 5 baies sur la ferme', done: S => tot(S, 'baies') >= 5 }],
     reward: { money: 50, items: { stone: 10 } } },
   { lines: ['« Tu commences à connaître du monde ! Va donc saluer ceux que tu n’as pas encore croisés, chacun a son histoire. — Manu »'],
     goals: [{ t: 'Faire connaissance avec 6 habitants', done: S => Object.values(S.social || {}).filter(r => r.talks > 0).length >= 6 }],

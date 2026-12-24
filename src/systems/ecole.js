@@ -68,6 +68,7 @@ export function batirEtape(g) {
 // Parler à Lony.
 export function lonyTalk(g, n) {
   const S = g.S, q = lonyQ(S);
+  if (!lonyLa(S)) return false;   // 24/12 : pas avant son arrivée (niveau 9)
   if (!q.parle) { q.parle = true; g.bus.emit('say', { name: n.name, color: n.color, lines: LONY_TXT.rencontre }); g.bus.emit('toast', MSG.ecole.queteLancee); return true; }
   return false;
 }

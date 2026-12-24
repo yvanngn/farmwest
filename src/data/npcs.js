@@ -37,7 +37,7 @@ export const LUNA = {
     { h: 1, t: "Avant d'arriver, j'étais télégraphiste. Toute la journée à taper des messages en morse." },
     { h: 1, t: "Je n'avais jamais vu un vrai champ de blé de près. C'est beau, en fait." },
     { h: 2, t: "Et puis le téléphone est arrivé. Mon poste a disparu du jour au lendemain." },
-    { h: 2, t: "Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement ..." },
+    { h: 2, t: "Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement…" },
     { h: 3, t: "Alors j'ai décidé de tout recommencer ici. Mon rêve, ce serait d'avoir ma propre ferme." },
     { h: 3, t: "Des poules, un potager… quelque chose de vrai, que je fais de mes mains." },
     { h: 4, t: "Mais pour l'instant, je n'ai presque rien de côté. Il faut d'abord que je gagne un peu d'argent." },
@@ -417,7 +417,7 @@ export const CUISTOT = {
     { h: 1, t: "Mon père est un cuisinier très connu, Linguini Gusto, tu as sûrement entendu parler de lui." },
     { h: 2, t: "Comme mon pèren j'ai essayé de percer. Mais pour tout le monde, je n'étais que « le fils de ». Alors j'ai travaillé, encore et encore." },
     { h: 3, t: "J'ai perdu beaucoup de concours à cause de mon nom. Alors je suis venu à Farmwest, loin de tout, pour cuisiner en paix." },
-    { h: 4, t: "Je me demande si je ne devrais pas tout simplement changer de nom..." }
+    { h: 4, t: "Je me demande si je ne devrais pas tout simplement changer de nom…" }
   ],
   topics: [{ t: 'Pourquoi être venu ici, à Farmwest ?', h: 1, lines: ["Je fais juste à manger pour rendre les gens heureux, je veux refaire ma réputation de zéro."] }],
   ask: [
@@ -427,7 +427,7 @@ export const CUISTOT = {
   ],
   reminder: "Le four, c'est au fond de la cuisine. 30 pierres et 15 bois, et un bon coup de marteau !",
   thanks: [
-    "Il chauffe !!! Merci beaucoup!",
+    "Il chauffe !!! Merci beaucoup !",
     "Comme promis, je t'offre mon couteau. Pour les fleurs et les champignons, rien de mieux : une coupe nette, ça repousse mieux."
   ],
   chat: ["Le four chauffe comme au premier jour.", "Un jour, je ferai une carte avec les légumes de ta ferme."],

@@ -242,8 +242,8 @@ export const MSG = {
   market: {
     chantierTermine: '🔨 Chantier terminé : {valeur} ! +{reward} $',
     prete: '🎉 {season} prête ! +{FESTIVAL_REWARD} $',
-    caravaneVousConfie: '🐪 La caravane vous confie : {u} !',
-    vousPaie: '{bot} vous paie {price} $',
+    caravaneVousConfie: '🐪 La caravane te confie : {u} !',
+    vousPaie: '{bot} te paie {price} $',
     demandeRetireePanneau: 'Demande retirée du panneau',
   },
   mounds: {

@@ -36,3 +36,13 @@ test('24/12 : le tissu s\'apprend au niveau 5, plus au premier virevoltant', asy
   const src = readFileSync(new URL('../src/systems/riviere.js', import.meta.url), 'utf8');
   assert.ok(!/recipes[^\n]*'tissu_fibre'\]/.test(src));
 });
+
+test('24/12 : lettre 3 du Maire = cueillir 5 baies (le panneau est fermé) ; Lony pas avant son arrivée', async () => {
+  const { makeGame } = await import('./helpers.js');
+  const { pickBush } = await import('../src/systems/cooking.js');
+  const { lonyTalk } = await import('../src/systems/ecole.js');
+  const { g, S } = makeGame({ state: { scene: 'farm' } }); const [bx, by] = BUSHES[0];
+  pickBush(g, bx, by); assert.ok(S.stats.baies >= 3);
+  assert.equal(lonyTalk(g, { name: 'Lony' }), false);
+  const src = readFileSync(new URL('../src/systems/week1.js', import.meta.url), 'utf8'); assert.ok(!src.includes("tot(S, 'demandes')"));
+});
