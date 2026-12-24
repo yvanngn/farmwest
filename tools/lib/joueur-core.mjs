@@ -191,15 +191,21 @@ function combatBoss(salle, boss) {
   for (let i = 0; i < 40 && !e; i++) { safe('salle', salle); g.enemies = []; safe('caverne', () => updateWild(g, 0.1)); e = (g.enemies || []).find(o => o.type === boss && o.hp > 0); }
   if (!e) { go('farm'); return 'pas de ' + boss; }
   safe('combat', () => startBattle(g, e));
+  const how = finirCombat(boss);
+  if (how === 'lose') g.lostDay = day(); collect(); go('farm'); return how === 'win' ? undefined : boss + ' : ' + (how || 'trop long');
+}
+/* 24/12 : mener jusqu'au bout un combat en cours (boss, ou combat lancé par une histoire : Hailey, Ed, Jade) */
+function finirCombat(boss = 'histoire') {
+  const hp0 = Math.round(g.S.hp), mets0 = Object.keys(g.S.inv).filter(id => ITEMS[id] && ITEMS[id].eat).reduce((n, id) => n + g.S.inv[id], 0), foes0 = g.battle ? g.battle.foes.map(f => f.type + f.hp).join(',') : '';
   for (let t = 0; t < 4000 && g.battle && !g.battle.over; t++) {
     clock.t += 100; safe('combat', () => tickBattle(g, 0.1)); const B = g.battle; if (!B || !B.turn) continue;
     const hp = g.S.hp / (g.S.maxHp || 100), food = Object.keys(g.S.inv).find(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && (ITEMS[id].eat.h || ITEMS[id].eat.e >= 20));
     const mana = g.S.magie && g.S.magie.on ? g.S.magie.mana : 0;
-    const a = hp < 0.35 && food ? { act: 'item', item: food } : hp < 0.15 ? { act: 'flee' } : mana >= 30 ? { act: 'sort', sort: 'feu', target: 0 } : { act: 'attack', target: 0 };
+    const a = hp < (boss === 'histoire' ? 0.5 : 0.35) && food ? { act: 'item', item: food } : hp < 0.15 && boss !== 'histoire' ? { act: 'flee' } : mana >= 30 ? { act: 'sort', sort: 'feu', target: 0 } : { act: 'attack', target: 0 };
     if (!safe('agir', () => heroAct(g, a))) safe('agir', () => heroAct(g, { act: 'attack', target: 0 }));
   }
-  const how = g.battle && g.battle.over; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes: 1, hp: Math.round(g.S.hp), boss });
-  if (how === 'lose') g.lostDay = day(); collect(); go('farm'); return how === 'win' ? undefined : boss + ' : ' + (how || 'trop long');
+  const how = g.battle && g.battle.over; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes: 1, hp: Math.round(g.S.hp), boss, hp0, mets0, foes0 });
+  return how;
 }
 const gq = () => (g.S.quests && g.S.quests.ghost) || {}, chap = id => questVisible(g.S, id) && questProgress(g.S, id).cur < QUESTS[id].steps.length;
 const pageADire = p => !pageLue(g.S, p.id) && (p.ch === 'cabane' ? isRepaired(g.S, 'house') : chap(p.ch) && (p.ch !== 'fil7' || gq().cave));
@@ -559,7 +565,7 @@ for (let d = 0; d < DAYS; d++) {
     const prio = process.env.SANS_CERVEAU ? order : [...order.filter(s => s.n === 'manger'), ...order.filter(s => s.n !== 'manger' && sertFocus(s)).sort((a, b) => (b.n === 'minerais pour les quêtes') - (a.n === 'minerais pour les quêtes')), ...order.filter(s => s.n !== 'manger' && !sertFocus(s))];   // 22/12 : cerveau : l'objectif d'abord
     const s = prio.find(s => (stuck[s.n] || 0) < 2 && safe('choix ' + s.n, () => s.want()));
     if (!s) break;
-    const k0 = key(), t0 = g.S.minute, st0 = inv('stone'), w0 = inv('wood'), m0r = g.S.money, e0r = g.S.energy, v0r = invValue(), r = safe(s.n, () => s.run());
+    const k0 = key(), t0 = g.S.minute, st0 = inv('stone'), w0 = inv('wood'), m0r = g.S.money, e0r = g.S.energy, v0r = invValue(), r = safe(s.n, () => s.run()); if (g.battle && !g.battle.over) finirCombat();   /* 24/12 : combat lancé par une histoire */
     { const E = (econ[s.n] ||= { money: 0, energy: 0, min: 0 }); E.money += g.S.money - m0r; E.value = (E.value || 0) + invValue() - v0r; E.energy += Math.max(0, e0r - g.S.energy); E.min += Math.max(0, g.S.minute - t0); }   // (lot E4 : rentabilité de chaque activité)
     if (process.env.FLUX) { (g.flux ||= {})[s.n] ||= { stone: 0, wood: 0 }; g.flux[s.n].stone += inv('stone') - st0; g.flux[s.n].wood += inv('wood') - w0; }
     actMin[s.n] = (actMin[s.n] || 0) + Math.max(0, g.S.minute - t0);
