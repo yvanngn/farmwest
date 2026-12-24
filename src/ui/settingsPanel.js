@@ -35,7 +35,7 @@ function setEco(v) { try { localStorage.setItem(ECO_KEY, v ? '1' : '0'); } catch
 function setZoom(v) { try { localStorage.setItem(ZOOM_KEY, v); } catch {} window.dispatchEvent(new Event('ferme-zoom')); }
 import { versionLabel } from '../version.js';
 import { getStatsAnon, setStatsAnon } from '../net/rapports.js';   // 04/12 (chantier 5)
-import { TAILLES_TEXTE, getTexte, setTexte, getVib, setVib, getAnimReduites, setAnimReduites } from './confort.js';   // 04/12 (chantier 4, U4)
+import { TAILLES_TEXTE, getTexte, setTexte, getVib, setVib, getAnimReduites, setAnimReduites, getGaucher, setGaucher, getVoix, setVoix, getContraste, setContraste } from './confort.js';   // 04/12 (chantier 4, U4)
 import { localKey } from '../net/save.js';
 export function createSettingsPanel(audio, g) {
   const body = $('#setBody');
@@ -61,6 +61,10 @@ export function createSettingsPanel(audio, g) {
         <div class="row"><span>🔠 Taille du texte</span>${Object.entries(TAILLES_TEXTE).map(([k, v]) => `<button data-texte="${k}" class="${getTexte() === k ? 'on' : ''}">${v}</button>`).join('')}</div>
         <div class="row"><span>📳 Vibrations</span><button data-vib="1" class="${getVib() ? 'on' : ''}">Oui</button><button data-vib="0" class="${getVib() ? '' : 'on'}">Non</button></div>
         <div class="row"><span>🎞️ Animations réduites</span><button data-anim="1" class="${getAnimReduites() ? 'on' : ''}">Oui</button><button data-anim="0" class="${getAnimReduites() ? '' : 'on'}">Non</button></div>
+        <div class="row"><span>🫲 Gaucher (joystick à droite)</span><button data-gaucher="1" class="${getGaucher() ? 'on' : ''}">Oui</button><button data-gaucher="0" class="${getGaucher() ? '' : 'on'}">Non</button></div>
+        <div class="row"><span>🔊 Lire les bulles à voix haute</span><button data-voix="1" class="${getVoix() ? 'on' : ''}">Oui</button><button data-voix="0" class="${getVoix() ? '' : 'on'}">Non</button></div>
+        <div class="row"><span>👁️ Repères renforcés</span><button data-contraste="1" class="${getContraste() ? 'on' : ''}">Oui</button><button data-contraste="0" class="${getContraste() ? '' : 'on'}">Non</button></div>${g.S && !(g.S.game && g.S.game.mode === 'multi') ? `
+        <div class="row"><span>🍃 Sans pression (pas de fatigue, pas de nuit forcée)</span><button data-zen="1" class="${g.S.zen ? 'on' : ''}">Oui</button><button data-zen="0" class="${g.S.zen ? '' : 'on'}">Non</button></div>` : ''}
         <div class="row"><span>📊 Statistiques anonymes (pour équilibrer le jeu)</span><button data-stan="1" class="${getStatsAnon() ? 'on' : ''}">Oui</button><button data-stan="0" class="${getStatsAnon() ? '' : 'on'}">Non</button></div></div>
       ${g.inGame ? `<div class="ecran"><b>💾 Sauvegardes</b><small>Le serveur garde les 5 dernières journées de ta partie : tu peux revenir à l’une d’elles (la version actuelle est mise de côté). Tu peux aussi exporter ta partie dans un fichier.</small>
         <div class="row"><button data-hist="1">🕘 Anciennes versions</button><button data-export="1">📤 Exporter ma partie</button>${g.S.game && g.S.game.mode === 'multi' ? '' : '<label class="bouton" style="cursor:pointer">📥 Importer<input type="file" accept=".json,application/json" data-import="1" hidden></label>'}</div><div id="histList"></div></div>` : ''}
@@ -97,6 +101,10 @@ export function createSettingsPanel(audio, g) {
     if (d.texte) { setTexte(d.texte); audio.play('ui'); render(); return; }
     if (d.vib != null) { setVib(d.vib === '1'); audio.play('ui'); render(); return; }
     if (d.anim != null) { setAnimReduites(d.anim === '1'); audio.play('ui'); render(); return; }
+    if (d.gaucher != null) { setGaucher(d.gaucher === '1'); audio.play('ui'); render(); return; }   // 25/12 : accessibilité
+    if (d.voix != null) { setVoix(d.voix === '1'); audio.play('ui'); render(); return; }
+    if (d.contraste != null) { setContraste(d.contraste === '1'); audio.play('ui'); render(); return; }
+    if (d.zen != null && g.S) { g.S.zen = d.zen === '1'; audio.play('ui'); render(); return; }
     if (d.hist) { const api = g.getApi && g.getApi(), L = body.querySelector('#histList'); if (!api || !g.S.game) { L.innerHTML = '<p class="info">Hors ligne : l’historique est sur le serveur.</p>'; return; }
       L.innerHTML = '<p class="info">…</p>'; api.req('save_hist', { game: g.S.game.id }).then(H => { L.innerHTML = H.length ? H.map(h => `<div class="row"><span>Jour ${h.jour} · ${new Date(h.saved_at).toLocaleString('fr-FR')}</span><button data-histid="${h.id}">↩️ Revenir</button></div>`).join('') : '<p class="info">Pas encore d’historique.</p>'; }).catch(e => { L.innerHTML = '<p class="info">' + (e.message || 'erreur') + '</p>'; }); return; }
     if (d.histid) { if (!confirm('Revenir à cette version ? La version actuelle sera mise de côté (⚙ → Version de secours).')) return;

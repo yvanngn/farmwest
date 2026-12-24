@@ -35,9 +35,9 @@ export function tickTime(g, dtMs) {
     g.S.minute++;
     manaTick(g.S);   // 14/12 : le mana remonte doucement
     if (g.S.minute === CFG.SLEEP_FROM) remind18(g);
-    if (g.S.minute === CFG.BED_LIMIT - 120 || g.S.minute === CFG.BED_LIMIT - 30) { g.bus.emit('toast', g.S.minute === CFG.BED_LIMIT - 30 ? MSG.time.alerte0h30 : MSG.time.alerte23h); g.bus.emit('sfx', 'denied'); }   // 21/12 (l'utilisateur) : alertes à 23 h et 0 h 30
+    if (!g.S.zen && (g.S.minute === CFG.BED_LIMIT - 120 || g.S.minute === CFG.BED_LIMIT - 30)) { g.bus.emit('toast', g.S.minute === CFG.BED_LIMIT - 30 ? MSG.time.alerte0h30 : MSG.time.alerte23h); g.bus.emit('sfx', 'denied'); }   // 21/12 (l'utilisateur) : alertes à 23 h et 0 h 30
     if (g.netClock && g.S.minute >= CFG.BED_LIMIT - 1) { g.S.minute = CFG.BED_LIMIT - 1; g.timeAcc = 0; return; }   // 03/12 (lot 2) : à plusieurs, le serveur change le jour
-    if (g.S.minute >= CFG.BED_LIMIT) { endormiDehors(g); return; }
+    if (g.S.minute >= CFG.BED_LIMIT) { if (g.S.zen && !g.netClock) { const from = g.S.energy; newDay(g, true); nightTransition(g, from); return; } endormiDehors(g); return; }   // 25/12 : mode sans pression (solo) : on s'endort tranquillement, sans clinique
   }
 }
 

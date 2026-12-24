@@ -43,6 +43,7 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **Android** : sur https://zedtk.com/farmwest/ dans Chrome, « 📲 Installer Farmwest » sur l'écran titre ; le jeu s'ouvre en plein écran et marche sans réseau. Il se met à jour tout seul à chaque ouverture ; si une nouvelle version sort pendant que tu joues, un bandeau « 🆕 Nouvelle version » propose de sauvegarder et de recharger.
 
 ## 8. Une journée
+- **Réglages de confort** (⚙, 25/12) : 🫲 gaucher (joystick à droite, boutons à gauche), 🔊 lecture des bulles à voix haute, 👁️ repères renforcés (contours et contrastes), et en solo 🍃 **sans pression** : pas de fatigue, et à 1 h on s'endort tranquillement au lieu de finir à la clinique.
 - Une journée dure **environ 15 minutes** (6 h → 1 h du matin). La nuit tombe à 18 h.
 - Un mois (une saison) dure **30 jours** ; la semaine va du **lundi au dimanche**. Le week-end, les habitants se promènent en ville ou à la plage.
 - **Énergie** : chaque coup d'outil en coûte. Plus ton niveau monte, moins chaque effort coûte (−3 % par niveau, jusqu'à −30 %) et plus tu casses vite (−2 % de temps entre deux coups par niveau, jusqu'à −20 %). On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi de la vie. **Énergie maximale : 100, puis 120 au niveau 5** (cadeau par courrier).

@@ -1024,3 +1024,12 @@ body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) :is(#hearts, #xpFeed, #toast),
 #hud .ligne:first-child { font-size: 1.25em }
 body:has(#dlg.on:not(.attend)) #hud, body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) #hud, body:has(#ovNight.on) #hud { visibility: hidden }   /* 24/12 : la bulle passait par-dessus le cadre du haut : il s'efface le temps de la bulle */
 .emo-roue button[hidden] { display: none !important }   /* 24/12 : défis retirés en solo */
+/* 25/12 (accessibilité) : gaucher : joystick à droite, boutons d'action à gauche */
+body.gaucher #stick { left: auto; right: calc(var(--sa-r) + var(--pad) * 2) }
+body.gaucher #joyZone { left: auto; right: 0 }
+body.gaucher #droite { right: auto; left: calc(var(--sa-l) + var(--pad) * 2); transform: scaleX(-1) }
+body.gaucher #droite button { transform: scaleX(-1) }
+/* 25/12 (accessibilité) : repères renforcés : contours épais et textes plus contrastés (daltonisme, soleil) */
+body.contraste .panel, body.contraste .box, body.contraste #dlg { outline: 2px solid #fff6dc; outline-offset: -4px }
+body.contraste #hud, body.contraste #vitals { text-shadow: 0 0 2px #000, 0 0 4px #000; filter: contrast(1.25) saturate(1.2) }
+body.contraste button.on, body.contraste button:focus-visible { outline: 3px dashed #fff !important }

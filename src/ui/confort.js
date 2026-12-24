@@ -2,7 +2,7 @@
 //  - taille du texte des panneaux et dialogues (normal, grand, très grand) ;
 //  - vibrations aux moments utiles, ACTIVÉES par défaut (choix de l'utilisateur, pour voir), qu'on peut couper ;
 //  - animations réduites (suit aussi le réglage du téléphone « réduire les animations »).
-const K = { texte: 'ferme_texte', vib: 'ferme_vibrations', anim: 'ferme_anim_reduites' };
+const K = { texte: 'ferme_texte', vib: 'ferme_vibrations', anim: 'ferme_anim_reduites', gaucher: 'ferme_gaucher', voix: 'ferme_voix', contraste: 'ferme_contraste' };   // 25/12 : gaucher, lecture à voix haute, repères renforcés
 export const TAILLES_TEXTE = { normal: 'Normal', grand: 'Grand', tres: 'Très grand' };
 const lire = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch { /* stockage refusé : réglage pour cette fois */ } };
@@ -10,6 +10,18 @@ const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch { /* stocka
 export const getTexte = () => { const v = lire(K.texte, 'normal'); return TAILLES_TEXTE[v] ? v : 'normal'; };
 export const getVib = () => lire(K.vib, '1') !== '0';
 export const getAnimReduites = () => lire(K.anim, '0') === '1';
+export const getGaucher = () => lire(K.gaucher, '0') === '1';
+export const getVoix = () => lire(K.voix, '0') === '1';
+export const getContraste = () => lire(K.contraste, '0') === '1';
+export function setGaucher(v) { ecrire(K.gaucher, v ? '1' : '0'); appliquerConfort(); }
+export function setVoix(v) { ecrire(K.voix, v ? '1' : '0'); if (!v) taire(); }
+export function setContraste(v) { ecrire(K.contraste, v ? '1' : '0'); appliquerConfort(); }
+// 25/12 : lecture à voix haute des bulles (voix française du téléphone, si elle existe)
+export function lire_haut(texte) {
+  if (!getVoix() || typeof speechSynthesis === 'undefined' || !texte) return false;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(texte).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '')); u.lang = 'fr-FR'; u.rate = 1.05; speechSynthesis.speak(u); return true; } catch { return false; }
+}
+export function taire() { try { typeof speechSynthesis !== 'undefined' && speechSynthesis.cancel(); } catch { /* rien */ } }
 export function setTexte(v) { ecrire(K.texte, v); appliquerConfort(); }
 export function setVib(v) { ecrire(K.vib, v ? '1' : '0'); if (v) vibrer('ok'); }
 export function setAnimReduites(v) { ecrire(K.anim, v ? '1' : '0'); appliquerConfort(); }
@@ -20,6 +32,7 @@ export function appliquerConfort() {
   b.classList.toggle('texte-grand', getTexte() === 'grand');
   b.classList.toggle('texte-tres', getTexte() === 'tres');
   b.classList.toggle('anim-reduites', getAnimReduites());
+  b.classList.toggle('gaucher', getGaucher()); b.classList.toggle('contraste', getContraste());
 }
 
 // Motifs courts (en millisecondes) : on sent l'événement sans que ce soit pénible.

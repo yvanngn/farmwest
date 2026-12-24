@@ -8,7 +8,8 @@ import { energyFactor } from './level.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 export function useEnergy(g, n) {
-  n *= energyFactor(g.S);   // 25/11 : moins d'énergie par effort quand le niveau monte
+  n *= energyFactor(g.S);
+  if (g.S.zen && !(g.S.game && g.S.game.mode === 'multi')) n = 0;   // 25/12 : mode sans pression (solo) : les efforts ne fatiguent pas   // 25/11 : moins d'énergie par effort quand le niveau monte
   if (g.S.energy < n) {
     if (g.S.energy <= 0) { toClinic(g); return false; }
     g.bus.emit('toast', MSG.player.tropFatigueDormir); g.bus.emit('sfx', 'denied'); return false;
