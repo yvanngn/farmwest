@@ -837,7 +837,8 @@ let swing = null;
       R2(w / 2 - 12, 38, 24, 2, '#5a4a3a'); R2(w / 2 - 2, 42, 5, 5, '#c8a040'); R2(w / 2 - 1, 39, 3, 3, '#8a7030');   // cadenas
       R2(4, h - 2, w - 8, 2, '#5a5664'); } });
     for (const D of [...decorsIci(S), ...decorsFantome(S, LAYOUTS[scene]), ...decorsEcole(S), ...decorsAckbar(S), ...decorsPistage(S), ...decorsFossiles(S), ...decorsTrain(S), ...decorsRed(S), ...fleursClairiere(S)]) list.push({ z: D.sol ? 0 : D.y + .9, d: () => { if (D.sprite && drawDecor(ctx, D.sprite, (D.x + (D.sx || 0)) * T, (D.y + 1) * T - (D.flotte ? 6 + Math.sin(now / 500 + D.x) * 3 : 0), D.w * T)) return; if (D.tombe) { drawTombe(ctx, D.x * T, D.y * T, D.tombe); return; } if (D.panneau) { drawPanneauBois(ctx, Math.round(D.x * T), Math.round(D.y * T)); return; } if (D.dessin) { DESSINS[D.dessin](ctx, Math.round(D.x * T), Math.round((D.y + 1) * T), now); return; } ctx.save(); ctx.font = (D.grand ? 64 : D.moyen ? 24 : D.petit ? 11 : 16) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(D.e, D.x * T + 8, (D.y + 1) * T + (D.flotte ? Math.sin(now / 500) * 3 : 0)); if (D.flotte) ctx.globalAlpha = 1; ctx.restore(); } });
-    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; if ((wantsTalk(S, id) || histoirePrete(S, id)) && !g.ride) list.push({ z: 1e5, d: () => drawAskIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) }); else if (petiteMain(g, id) && !g.ride) list.push({ z: 1e5, d: () => drawHandIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) });   // 17/12 : il a une quête à proposer ; ou besoin d'un coup de main
+    for (const id in g.npcs) { const n = g.npcs[id]; if ((n.scene || 'farm') !== scene) continue; if ((wantsTalk(S, id) || histoirePrete(S, id)) && !g.ride) list.push({ z: 1e5, d: () => drawAskIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) }); else if (petiteMain(g, id) && !g.ride) list.push({ z: 1e5, d: () => drawHandIcon(ctx, Math.round(n.x * T), Math.round(n.y * T - 58), now) });
+      else if (!n.walking && !g.ride) { const e = activite(n, S, now); if (e) list.push({ z: 1e5 - 1, d: () => drawActivite(ctx, e, Math.round(n.x * T), Math.round(n.y * T - 50), now) }); }   // 25/12 : petite bulle d'activité   // 17/12 : il a une quête à proposer ; ou besoin d'un coup de main
       const cos = costumeDe(S, id); if (cos) { list.push({ z: n.y, d: () => drawCostume(ctx, Math.round(n.x * T), Math.round(n.y * T), cos, now) }); continue; }   // 14/12 : costume dessiné (l'émoji clignotait)
       if (jadeCachee(S, id)) { list.push({ z: n.y, d: () => { const bx = Math.round(n.x * T - 6), by = Math.round(n.y * T - 19);   // 04/12 : cache-cache, elle dépasse de quelques pixels
         ctx.save(); ctx.beginPath(); ctx.rect(bx - 12, by - 30, 40, 12); ctx.clip();   // (le haut de la tête seulement) drawChar(ctx, bx, by, n.look, 0, 0, now); ctx.restore();
@@ -1395,4 +1396,23 @@ function drawMailIcon1(ctx, cx, top, now) {
   for (let i = 0; i < 6; i++) { R(3 + i, 3 + i * .6 | 0, 1, 1, '#8a6a3a'); R(14 - i, 3 + i * .6 | 0, 1, 1, '#8a6a3a'); }   // rabat
   R(8, 6, 2, 2, '#d8402e');                                              // cachet rouge
   R(8, 13, 2, 2, 'rgba(20,12,8,.85)'); R(8, 13, 2, 1, '#fff7e2');        // pointe de la bulle
+}
+
+// 25/12 (habitants plus vivants, sans nouveaux dessins) : de temps en temps, une petite bulle dit ce que fait l'habitant arrêté
+// (au saloon il boit, chez lui la nuit il dort, au travail il s'affaire, en ville il bavarde ou fredonne). Quelques secondes sur douze.
+const ACT_TRAVAIL = { harry: '🔨', igor: '⚒️', cuistot: '🍳', jojo: '⭐', sara: '🐾', hailey: '🩺', mary: '📖', luna: '📜', ed: '🍺', suzie: '🥖', michou: '🎸', ivan: '🏛️', gerald: '🥩', mikou: '🐟' };
+function activite(n, S, now) {
+  let h = 0; for (const c of n.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const t = (now / 1000 + h % 12) % 12; if (t > 2.4) return null;
+  const sc = String(n.scene || ''), m = S.minute || 600;
+  if (n.sleeping || ((m >= 1320 || m < 360) && sc === n.home)) return '💤';
+  if (sc === 'bar') return h % 2 ? '🍺' : '🎵';
+  if (n.where === 'travail' || /^shop_/.test(sc)) return ACT_TRAVAIL[n.id] || '💼';
+  if (n.where === 'balade') return '🌿';
+  return ['💬', '🎵', '☁️', '😊'][(h + (now / 12000 | 0)) % 4];
+}
+function drawActivite(c, e, x, y, now) {
+  const b = Math.round(Math.sin(now / 300) * 1.5); c.save(); c.globalAlpha = .92; c.fillStyle = '#fff6e0'; c.strokeStyle = '#5a3a1e'; c.lineWidth = 1;
+  c.beginPath(); c.ellipse(x, y + b, 8, 7, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x - 2, y + 6 + b); c.lineTo(x + 1, y + 10 + b); c.lineTo(x + 3, y + 6 + b); c.fill();
+  c.globalAlpha = 1; c.font = '9px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, x, y + b + .5); c.restore();
 }

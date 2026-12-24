@@ -739,3 +739,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Routines variées : lieux de loisir (place, dimanche) qui changent chaque jour (`JOUR.d`), étapes au choix selon le jour pour Manuel, Harry, Igor, Jojo, Luna, Mary, Gérald ; 29 places autour d'un même coin. `routines.mjs` : 0 problème (murs, chemins, superpositions, sauts).
 - 25/12 : accessibilité (confort.js : gaucher, voix, contraste ; S.zen sans pression en solo) ; tutoriel guidé au doigt (ui/guide.js, S.guide, #guideMain ajouté à SEL).
 - 25/12 : ambiance : flaques pendant la pluie et le matin suivant (S.pluieHier, renderer), petits bruits rares (oiseaux le jour, hibou la nuit, vagues au port et à la plage ; audio.js).
+- 25/12 : habitants plus vivants sans nouveaux dessins : petite bulle d'activité au-dessus d'un habitant arrêté (💤, 🍺, outil du métier, 💬…), quelques secondes sur douze (renderer : activite, drawActivite).
