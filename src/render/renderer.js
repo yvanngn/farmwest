@@ -533,7 +533,7 @@ let swing = null;
     const camX = Math.round(cam.x * scale) / scale, camY = Math.round(cam.y * scale) / scale;
     { const k = scale / dpr; g.heroScreen = { x: (S.x * T - camX) * k, y: (S.y * T - camY) * k, top: (S.y * T - 34 - camY) * k, w: 12 * k }; }   // 21/11 : où est le héros à l'écran (cadres du haut translucides)
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#16121f'; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.setTransform(scale, 0, 0, scale, -camX * scale, -camY * scale);
+    ctx.setTransform(scale, 0, 0, scale, -camX * scale, -camY * scale);   if (window.__mesureDecors) window.__echelle = scale;   /* 25/12 : outil decors-taille */
     if (sky && (camX < 0 || camY < 0 || camX + vw > MW || camY + vh > MH)) {   // 20/11 : au-delà du bord, des arbres (ou des rochers) plutôt que du noir
       const pat = edgePattern(scene === 'carriere' || scene === 'carriere_haut' || scene === 'dedale' || scene === 'montagne' || scene.startsWith('mont_') ? 'roche' : 'bois', S.season);
       if (pat) { ctx.fillStyle = pat; const x0 = Math.floor(camX) - T, y0 = Math.floor(camY) - T, x1 = camX + vw + T, y1 = camY + vh + T;

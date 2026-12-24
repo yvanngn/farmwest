@@ -41,6 +41,7 @@ export const decor = n => { const i = IM[n]; return i && i.complete && i.natural
 // Image réduite à w × h pixels d'écran (réduction en plusieurs passes, nette).
 let SCALES = 0; export const newDecorFrame = () => { SCALES = 0; };
 function scaled(n, w, h) {
+  if (typeof window !== 'undefined' && window.__mesureDecors) { const M = window.__mesureDecors; M[n] = Math.max(M[n] || 0, w / (window.__echelle || 1)); }   // 25/12 : outil tools/decors-taille.mjs (taille d'affichage la plus grande)
   const k = n + ':' + w + 'x' + h; let c = CACHE.get(k); if (c) return c;
   if (++SCALES > 60) return null;   // 20/12 (perfs) : au plus 60 réductions par image ; le reste à l'image suivante
   const src = decor(n); if (!src) return null;
