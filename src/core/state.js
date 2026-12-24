@@ -16,7 +16,7 @@ export function defaultState() {
     look: { doll: true, body: 'h', skin: '#f4c8a0', eye: '', hair: 'messy', hairC: '#8a4f28', beard: '', hat: '', hatC: '#8a4a26', top: 'plaid', shirt: '#c0342e', extra: 'overalls', extraC: '#3f62a8', scarf: '', bottom: 'pant', pants: '#4a6aaa', shoes: '#6a3e22', backpack: 0 },   // héros en poupée de sprites (src/render/heroDoll.js)   // hero : dessiné depuis la planche de sprites, recolorée selon la personnalisation   // planche docs/personnages-reference.jpg : salopette bleue, chemise à carreaux, sac à dos
     vus: { farm: 1 },   // 04/12 : lieux découverts (Aide progressive) ; une vieille partie reçoit { '*': 1 } (tout découvert)
     money: 200, energy: 100, maxE: 100, hp: 100, maxHp: 100, combat: { xp: 0 },   /* 24/12 : niveau de combat */
-    debut: null, ed2: null, fossiles: null, fouille: null, franck: null, hailey: null, jade2: null, jojo: null, harry: null, luna: null, manu: null, myst: null, perdus: null, piste: null, simplet: null, suzie: null,   /* 24/12 (audit) : états des histoires, créés à leur début */
+    debut: null, ed2: null, fossiles: null, fouille: null, franck: null, hailey: null, jade2: null, jojo: null, harry: null, sara: null, luna: null, manu: null, myst: null, perdus: null, piste: null, simplet: null, suzie: null,   /* 24/12 (audit) : états des histoires, créés à leur début */
     stats: { playMs: 0, dist: 0, harvest: {}, wood: 0, stone: 0, crafted: {}, monsters: 0, earned: 0, spent: 0, ballWin: 0, ballLose: 0, nights: 0 },   // 27/11 (lot 3) : statistiques (src/systems/stats.js)
     day: 1, season: 0, year: 1, minute: CFG.DAY_START, weather: 'sun',
     inv: { tent: 1 },   // 17/11 : seulement la tente au départ (plus de graines, de foin ni de sac à dos)

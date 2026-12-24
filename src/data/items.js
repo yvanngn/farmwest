@@ -231,6 +231,8 @@ Object.assign(ITEMS, {
   casque_fer: { n: 'Casque de fer', p: 250, i: '🪖', keep: true, equip: 'tete', def: 3 },
   armure_cuir: { n: 'Armure de cuir', p: 120, buy: 300, i: '🦺', keep: true, equip: 'corps', def: 2, f: 1 },
   armure_fer: { n: 'Armure de fer', p: 500, i: '🛡️', keep: true, equip: 'corps', def: 5, f: 1 },
+  lapin_sauvage: { n: 'Lapin sauvage', p: 0, i: '🐇', keep: true },   // 25/12 : histoire de Sara 🆕
+  cobaye: { n: 'Monstre en cage', p: 0, i: '🪤', keep: true },
   carnet_fordson: { n: 'Carnet des Fordson', p: 0, i: '📒', keep: true, unique: true },   // 25/12 : histoire de Harry 🆕
   figurine_lilly: { n: 'Figurine sculptée', p: 0, i: '🪆', keep: true, unique: true },
   rabot_fordson: { n: 'Rabot des Fordson', p: 0, i: '🪚', keep: true, unique: true },   // 💡 souvenir

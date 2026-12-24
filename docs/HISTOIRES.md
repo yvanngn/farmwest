@@ -15,7 +15,7 @@ Une histoire peut prendre trois formes : **scènes de cœurs** (`src/data/hearts
 | Ed (`ed`) | — | ed2.js : 3 Le coup de feu du soir · 5 La bagarre du saloon · 8 Un verre avec Ed · 10 Moitié barman, moitié cow-boy | edInviteTalk, edBarTalk, edMiTemps | — |  |
 | Suzie (`suzie`) | — | famille.js : 3 Les moustaches de Bynou · 5 Jade est triste · 8 Le spectacle de l’école · 10 La fugue de Jade | suzieTalk | etal |  |
 | Jade (`jade`) | — | famille.js : 3 Les moustaches de Bynou · 5 Jade est triste · 8 Le spectacle de l’école · 10 La fugue de Jade | jadeTalk, jadeFuguee | — |  |
-| Sara (`sara`) | — | — | — | — | ✅ libre |
+| Sara (`sara`) | — | sara.js : 2 Amy · 4 Les leçons de Hailey · 6 L’essai · 8 Les cobayes · 10 La soigneuse de Farmwest | saraStory | — |  |
 | Remy Gusto (`cuistot`) | — | remy.js : 3 Une vraie tenue de chef · 5 La raiponce · 8 Le dodo du Far West · 10 La lettre | remyTalk, cuistotTalk | — |  |
 | Harry Fordson (`harry`) | 3 Le chantier · 5 Les enveloppes · 8 Le malaise · 10 Le mal des Fordson | harry.js : 2 Le carnet de mon père · 4 Les mauvais jours · 6 Les dettes · 9 Pour la maîtresse · 10 Le rabot de mon père | harryStory, coopTalk, harryTalk | lit, coffre, cabane2, maison, poulailler |  |
 | Rouky (`rouky`) | — | — | roukyTalk | premierpoisson, collectionrouky, rouky |  |
@@ -34,6 +34,6 @@ Une histoire peut prendre trois formes : **scènes de cœurs** (`src/data/hearts
 | Junior (`apprenti`) | — | — | — | — | ✅ libre |
 | Ackbar (`ackbar`) | — | — | ackbarTalk | — |  |
 
-**Sans aucune histoire (7)** : Sara, Gérald, Mikou, Michou, Ivan, Mary, Junior.
+**Sans aucune histoire (6)** : Gérald, Mikou, Michou, Ivan, Mary, Junior.
 
 Une histoire « en étapes » d’un habitant qui a aussi des scènes de cœurs doit les compléter sans les contredire : relire les deux.

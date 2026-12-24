@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.269** — 2026-12-25 00:22 — Histoire de Sara
 - **0.6.268** — 2026-12-25 00:07 — Histoire de Harry : quêtes (carnet, tisanes, dettes, figurine pour Mme Lilly, rabot)
 - **0.6.267** — 2026-12-25 00:00 — Routines : Ivan à côté de Manuel, Suzie rentre à pied le dimanche
 - **0.6.266** — 2026-12-24 23:53 — Perfs, marche des habitants, nettoyage
