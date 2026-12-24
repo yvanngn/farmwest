@@ -472,7 +472,7 @@ const STRATS = [
   { n: 'payer Rouky', serves: ['fil6.aveu', 'fil6.abri'], want: () => aDire(g.S, 'rouky') === 'aveu' && g.S.money >= 1000, run: () => { g.choix = 0; safe('payer Rouky', () => talk(g, 'rouky')); g.choix = null; pass(); } },
   // 22/12 (demande de l'utilisateur) : les gestes des histoires dans le monde : aller sur chaque endroit signalé (indices de Suzie,
   // chat de Jade, raiponce et dodo de Remy, achillée de Hailey, bêtes de Myst, harnais et cheval d'Ed, rendez-vous de Franck) et laisser le jeu réagir
-  { n: 'histoires : gestes dans le monde', serves: [], want: () => g.histDay !== day() && !tired(), run: () => {
+  { n: 'histoires : gestes dans le monde', serves: [], want: () => g.histDay !== day(), run: () => {   /* 24/12 : même fatigué (ce ne sont que des pas) */
     g.histDay = day(); const m0 = g.S.minute, sc0 = g.S.scene; let fait = 0;
     const spots = () => [...familleIci(g.S), ...remyIci(g.S), ...achilleeIci(g.S), ...animauxIci(g.S), ...harnaisIci(g.S), ...clientsIci(g.S)];
     const ticks = () => { for (const f of [familleTick, remyTick, haileyTick, mystTick, edTick, lunaFranckTick, ed2Tick]) { const r = safe('geste', () => f(g)); if (r) fait++; } };
