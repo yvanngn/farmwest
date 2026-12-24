@@ -69,14 +69,3 @@ test('04/12 : ticket à gratter (10 $ chez Michou) et fléchettes au tirage de N
   assert.equal(v, 500); assert.equal(g.S.money, 500); assert.equal(gratter(g), null, 'plus de ticket');
   assert.ok(JEUX_PRETS.includes('flechettes'));
 });
-
-test('24/12 : en solo, pas de défis de Noël contre les habitants (à plusieurs, oui)', async () => {
-  const { fetesTalk, scenesDe } = await import('../src/systems/fetes.js');
-  const { makeGame } = await import('./helpers.js');
-  for (const mode of ['solo', 'multi']) {
-    const { g, S } = makeGame({ state: { season: 3, day: 25, minute: 19 * 60, scene: 'town', game: { mode } } });
-    const id = participants(g.npcs, S)[0], n = { ...g.npcs[id], scene: scenesDe('noel')[0] }; let dit = null;
-    const r = fetesTalk(g, id, n, (l, o) => { dit = o; });
-    if (mode === 'solo') assert.ok(!r || !(dit && dit.choices), 'pas de choix de jeu en solo'); else assert.ok(r && dit && dit.choices);
-  }
-});

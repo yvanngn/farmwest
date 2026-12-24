@@ -2,7 +2,6 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
-- **0.6.263** — 2026-12-24 20:40 — Noël sans défis en solo
 - **0.6.262** — 2026-12-24 20:37 — Cadre du haut plus lisible
 - **0.6.261** — 2026-12-24 19:19 — Main gravée sur le bouton d'action
 - **0.6.260** — 2026-12-24 19:17 — Fenêtres en cuir, icônes gravées

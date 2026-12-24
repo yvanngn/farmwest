@@ -280,7 +280,7 @@ Combat : les techniques se rechargent pendant 3 tours ; 10 % de coups critiques 
 Chaque année, une fête à la fin de chaque saison (le Maire explique la règle en arrivant ; jeux, concours et monstres changent d'une année à l'autre) :
 - **Fête de la plage** (28 de l'été, à la plage) : inscris-toi auprès du Maire aux concours de l'année ; chaque concours gagné rapporte une **pochette surprise** 🎁.
 - **Halloween** (30 de l'automne, le soir au centre-ville) : cinq monstres se promènent. Parle à un monstre et devine quel habitant se cache dessous : des **bonbons** 🍬 à chaque bonne réponse (+100 énergie et vie), la pochette surprise pour les cinq.
-- **Noël** (25 de l'hiver, au ranch) : **à plusieurs**, défie chaque habitant à l'un des deux jeux de l'année ; un petit cadeau par victoire, et la pochette surprise avec 100 $ si tu bats tout le monde. En solo, pas de défis : c'est la fête, simplement.
+- **Noël** (25 de l'hiver, au ranch) : défie chaque habitant à l'un des deux jeux de l'année ; un petit cadeau par victoire, et la pochette surprise avec 100 $ si tu bats tout le monde.
 - **Pochette surprise** : dans le sac, « 🎁 Ouvrir » : 100 $ et quatre objets.
 - **Fête des fleurs** (28 du printemps, au centre-ville, au ranch et dans la zone résidentielle) : concert au ranch ; une centaine de trous à fouiller (✋ dessus) : la plupart sont vides, certains cachent un petit lot, un seul le gros lot (300 $, deux pochettes, une potion de vie) ; et Jade joue à cache-cache : elle dépasse un peu de sa cachette, trouve-la (parle-lui) pour une pochette surprise.
 - **Halloween** : un seul essai par monstre.
