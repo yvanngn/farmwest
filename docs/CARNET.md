@@ -720,3 +720,6 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Audit zones : sortie est de la ferme = gros arbre (attendu) ; saloon noir = capture pendant un fondu.
 - Nettoyage : `filFini`, `estMont` retirés ; 15 états d'histoires ajoutés à `defaultState()` (null).
 - 24/12 nuit : Ivan à côté de Manuel le dimanche matin ; vendeurs : horaires du dimanche pour la marche (Suzie rentre à pied à midi). routines.mjs : 0 problème.
+
+## 25/12 — Histoire de Harry, quêtes (🆕)
+- Complète ses scènes de cœurs du 18/12 (3 chantier + beau lit, 5 dettes, 8 malaise, 10 mal des Fordson). Quêtes : 2 carnet de son père (atelier, fond), 4 trois tisanes (mauvais jours), 6 dettes (60 bois + 10 chêne), 9 figurine pour Mme Lilly (il aime la maîtresse, choix de l'utilisateur), 10 rabot des Fordson. Maladie sans remède, l'affaiblit sans le condamner (remèdes plus tard). Code : `data/harry.js`, `systems/harry.js`.

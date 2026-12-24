@@ -231,6 +231,9 @@ Object.assign(ITEMS, {
   casque_fer: { n: 'Casque de fer', p: 250, i: '🪖', keep: true, equip: 'tete', def: 3 },
   armure_cuir: { n: 'Armure de cuir', p: 120, buy: 300, i: '🦺', keep: true, equip: 'corps', def: 2, f: 1 },
   armure_fer: { n: 'Armure de fer', p: 500, i: '🛡️', keep: true, equip: 'corps', def: 5, f: 1 },
+  carnet_fordson: { n: 'Carnet des Fordson', p: 0, i: '📒', keep: true, unique: true },   // 25/12 : histoire de Harry 🆕
+  figurine_lilly: { n: 'Figurine sculptée', p: 0, i: '🪆', keep: true, unique: true },
+  rabot_fordson: { n: 'Rabot des Fordson', p: 0, i: '🪚', keep: true, unique: true },   // 💡 souvenir
   medaillon_rose: { n: 'Médaillon de Rose', p: 0, i: '📿', keep: true, unique: true },   // 24/12 : histoire de Jojo 🆕
   etoile_adjoint: { n: 'Étoile d’adjoint', p: 0, i: '⭐', keep: true, unique: true, equip: 'tete', def: 1, atk: 2 },   // 💡 se porte (slot tête)
   armure_nickel: { n: 'Armure de nickel', p: 1300, i: '🛡️', keep: true, equip: 'corps', def: 7, f: 1 },   // 24/12 (demande de l'utilisateur) : 2 armures entre le fer et les écailles 💡
