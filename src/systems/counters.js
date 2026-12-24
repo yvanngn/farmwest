@@ -34,6 +34,8 @@ export function vendorSpot(n) {
   const shop = shopOfVendor(n.id); if (!shop) return null;
   return { scene: sceneOfShop(shop), ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || vSpot(shop) || VENDOR_POS) };
 }
+// 24/12 (perf) : ouvert à telle minute, sans recopier toute la sauvegarde ({ ...S } à chaque image et pour chaque vendeur)
+const openAt = (S, m, shop) => { const m0 = S.minute; S.minute = m; try { return counterOpen(S, shop); } finally { S.minute = m0; } };
 export function placeAtCounter(n, S, door, awayOf = null) {
   const shop = shopOfVendor(n.id);
   const put = (scene, p, dir = 0) => { n.scene = scene; n.x = p.x; n.y = p.y; n.dir = dir; n.walking = false; n.sleeping = false; return true; };
@@ -43,8 +45,8 @@ export function placeAtCounter(n, S, door, awayOf = null) {
   // 01/12 (demande de l'utilisateur) : un vendeur n'apparaît pas d'un coup à l'ouverture (ni ne disparaît à la fermeture) : il entre par la porte de sa boutique et marche jusqu'à son comptoir (et inversement)
   if (shop && !(n.id === 'harry' && S.coopJob && !S.coopJob.done) && !(n.id === 'michou' && michouOutside(S, door))) {
     const [a, b] = hoursOf(shop), sc = sceneOfShop(shop), spot = { scene: sc, ...(shop === 'library' ? MARY_SPOT : SPOT[shop] || vSpot(shop) || VENDOR_POS) }, away0 = awayOf && awayOf(), away = away0 && away0.scene !== 'none' ? away0 : { scene: 'none', x: 0, y: 0 };   // 04/12 : il part vers sa prochaine étape (ou en vient), pas vers nulle part
-    const w = counterOpen({ ...S, minute: a }, shop) && S.minute >= a && S.minute < a + WALK_MIN ? walkBetween(away, spot, (S.minute - a) / WALK_MIN)
-      : counterOpen({ ...S, minute: b - 1 }, shop) && S.minute >= b && S.minute < b + WALK_MIN ? walkBetween(spot, away, (S.minute - b) / WALK_MIN) : null;
+    const w = openAt(S, a, shop) && S.minute >= a && S.minute < a + WALK_MIN ? walkBetween(away, spot, (S.minute - a) / WALK_MIN)
+      : openAt(S, b - 1, shop) && S.minute >= b && S.minute < b + WALK_MIN ? walkBetween(spot, away, (S.minute - b) / WALK_MIN) : null;
     if (w) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return true; }
   }
   if (!shop || !counterOpen(S, shop)) return n.offDuty === 'none' && !ROUTINES[n.id] ? put('none', { x: 0, y: 0 }) : false;   // 27/11 (nuit) : avec une routine, il vit sa vie hors des heures d'ouverture

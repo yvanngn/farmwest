@@ -285,7 +285,11 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
   if (n.id === 'michou') michouSees(S, MICHOU_DOOR);   // il rentre dans sa boutique dès qu'il nous voit
   if (placeAtCounter(n, S, MICHOU_DOOR, () => routineSpot(n, routineKey(n.id, S) || 'maison'))) return;   // 27/11 (lot 4, [4] [6]) : aux heures d'ouverture derrière son comptoir, sauf le dimanche
   if (n.mystic) return placeMyst(n, S);
-  if (n.routine) { const p = n.places[routinePlace(n, S)]; n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
+  if (n.routine) { const p = n.places[routinePlace(n, S)];
+    { const m0 = S.minute; let p0 = null; S.minute = m0 - WALK_MIN; try { p0 = n.places[routinePlace(n, S)]; } finally { S.minute = m0; }   // 24/12 : il marche d'un lieu à l'autre au lieu d'apparaître (Jade, Mme Lilly…)
+      if (p0 && p0 !== p && p0.scene !== 'none' && p.scene !== 'none') { let k = 1; while (k < WALK_MIN) { S.minute = m0 - k; let q; try { q = n.places[routinePlace(n, S)]; } finally { S.minute = m0; } if (q === p0) break; k++; }
+        const w = walkBetween(p0, p, Math.min(1, (k - 1) / WALK_MIN)); if (w && k < WALK_MIN) { n.scene = w.scene; n.x = w.x; n.y = w.y; n.dir = w.dir; n.walking = w.scene !== 'none'; n.sleeping = false; return; } } }
+    n.scene = p.scene; n.x = p.x; n.y = p.y; n.walking = false; faceP(n, S); return; }
   if (n.id === 'apprenti' && !edMiTemps(S)) { n.scene = 'none'; n.walking = false; n.sleeping = false; return; }   // 21/12 : l'apprenti n'arrive qu'avec Ed à mi-temps
   if (n.id === 'apprenti') { const b = apprentiBarque(S); if (b && b.avec) { n.scene = 'port'; n.x = b.x + .7; n.y = b.y + .3; n.walking = false; n.sleeping = false; n.dir = 0; return; } }   // 21/12 : dans sa barque, vers le sud
   if (ROUTINES[n.id]) { if (n.walks && n.walks[0]) NPC_WALKS[n.id] = n.walks[0];
@@ -301,6 +305,9 @@ export function placeNPC(n, S, OUT_FROM, OUT_TO) {
     if (off) {   // 19/11 : le week-end, pas de travail : on se promène sur la place du centre-ville (ou au parc le dimanche)
       const sun = (routineDay(S) - 1) % 7 === 6, p = routineSpot(n, sun ? 'dimanche' : 'place');   // 07/12 : avec le petit décalage (Mme Lilly et Lony étaient l'un dans l'autre le samedi)
       const outNow = !rainy(S) && S.minute >= 600 && S.minute < 1140;   // 07/12 : jour de pluie, on reste chez soi
+      if (!rainy(S)) { const home = { scene: n.home || 'none', ...(n.inside || w.at) }, dehors = { scene: p.scene, x: p.x, y: p.y };   // 24/12 : il marche jusqu'à la place (et rentre) au lieu d'y apparaître
+        const wk = home.scene !== 'none' && (S.minute >= 600 && S.minute < 600 + WALK_MIN ? walkBetween(home, dehors, (S.minute - 600) / WALK_MIN) : S.minute >= 1140 && S.minute < 1140 + WALK_MIN ? walkBetween(dehors, home, (S.minute - 1140) / WALK_MIN) : null);
+        if (wk) { n.scene = wk.scene; n.x = wk.x; n.y = wk.y; n.dir = wk.dir; n.walking = wk.scene !== 'none'; n.sleeping = false; return; } }
       n.scene = outNow ? p.scene : (n.home || 'none'); Object.assign(n, outNow ? { x: p.x, y: p.y } : (n.inside || w.at)); n.walking = false; faceP(n, S); n.sleeping = false; return;
     }
     { const home = { scene: n.home || 'none', ...(n.inside || w.at) }, job = { scene: w.scene, ...w.at };   // 01/12 : il marche jusqu'à son poste le matin (et rentre le soir) au lieu d'y apparaître d'un coup

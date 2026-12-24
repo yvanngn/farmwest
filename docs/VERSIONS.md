@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.266** — 2026-12-24 23:53 — Perfs, marche des habitants, nettoyage
 - **0.6.265** — 2026-12-24 23:35 — Passe sur le son : musiques combat, montagne, cimetière ; sons manquants ; anti-rafale
 - **0.6.264** — 2026-12-24 23:32 — Histoire de Jojo : l'étoile de Rose
 - **0.6.263** — 2026-12-24 21:38 — Roue des émojis sans défis en solo

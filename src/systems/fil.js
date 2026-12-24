@@ -68,7 +68,6 @@ export function filAct(g, tx, ty, enter) {
 }
 // ---------- La fin : tout le village autour du mausolée, jusqu'à minuit ----------
 export const finEnCours = S => lu(S).finJour === dayNo(S);
-export const filFini = S => !!lu(S).mausolee;
 export function placeFin(S, id, places) {
   if (!finEnCours(S) || id === 'redrhum' || !places.length) return null;
   const tete = ['chef', 'rouky', 'myst'].indexOf(id); let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;

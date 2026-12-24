@@ -1150,7 +1150,6 @@ openDoors('musee', [[15, 23], [16, 23]], 'zoo', { x: 16.9, y: 1.8 }, line(15, 13
 // mont_sentier (promenade, belvédères) → mont_prairie (cueillette, à l'est) · mont_grottes (au nord, entrées de grottes fermées pour l'instant)
 // · mont_cache (le vallon caché, au sud, par une trouée entre deux rochers). Mêmes cases que la montagne (n neige, ^ roche, T sapin, w lac).
 export const MONT_ZONES = ['mont_sentier', 'mont_prairie', 'mont_grottes', 'mont_cache'];
-export const estMont = sc => sc === 'montagne' || MONT_ZONES.includes(sc);
 function montZone(W, H, seed, blobs, paths, extra) {
   const m = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (x === 0 || y === 0 || x === W - 1 || y === H - 1 ? 'T' : 'n')));
   for (const [cx, cy, rx, ry] of blobs) for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (Math.hypot((x - cx) / rx, (y - cy) / ry) + .18 * Math.sin(x * 1.7 + y * .9 + seed) < 1) m[y][x] = '^';

@@ -713,3 +713,9 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Sons appelés mais muets ajoutés : pickup, hammer, place (et « coins » → coin). Nouveaux : etape (carillon des étapes d'histoire/quêtes, à la place de la fanfare levelup gardée pour les vrais niveaux), tir, verre.
 - Anti-rafale central dans `play()` (denied 0,8 s, levelup 1,5 s…) : plus de sons parasites en gardant le bouton appuyé.
 - Musiques ajoutées : combat, montagne (montagne, mont_*), cimetière ; grottes → mine, route de la plage → mer, place/quartier/gare → ville. Test `tests/sons-passe.test.js` (tout son demandé existe).
+
+## 24/12 nuit — Audit, perfs, routines, nettoyage
+- Perf : `placeAtCounter` recopiait toute la sauvegarde ({ ...S }) 2× par vendeur et par image → `openAt` (2,6 % → 0,2 % du processeur). `range()` (anti-superposition) : une fois par image au plus, rien si aucune fenêtre. Outil `tools/profil.mjs <zone>`.
+- Routines : marche ajoutée pour les habitants à `routine` (Jade, Mme Lilly…) et pour les sorties du week-end des travailleurs. Restent : Ivan/Manuel même case le dimanche matin, Suzie boulangerie → Ed le dimanche midi.
+- Audit zones : sortie est de la ferme = gros arbre (attendu) ; saloon noir = capture pendant un fondu.
+- Nettoyage : `filFini`, `estMont` retirés ; 15 états d'histoires ajoutés à `defaultState()` (null).

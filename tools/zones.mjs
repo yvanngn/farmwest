@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { launchChrome, serveGame, newSoloGame, phone, teleport, sleep, ROOT } from './lib/chrome.mjs';
 
 // Passages fermés EXPRÈS (un obstacle à casser, une étape du jeu) : notés « attendu », pas comme un problème
-const ATTENDU = { 'foret→gforet': 'gros arbre à abattre (grande forêt)', grange: 'planches (hache) et éboulis (pioche) à casser : la suite des tunnels' };
+const ATTENDU = { 'farm→edge:E': 'gros arbre à abattre (vers la forêt, flags.foretTree)', 'foret→gforet': 'gros arbre à abattre (grande forêt)', grange: 'planches (hache) et éboulis (pioche) à casser : la suite des tunnels' };
 const HEURES = [[480, '08h'], [780, '13h'], [1140, '19h'], [1380, '23h']];
 const W = 915, H = 412;
 

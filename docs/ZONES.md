@@ -7,10 +7,10 @@ Chemins calculés avec la grille de collisions du jeu (celle du joueur), depuis 
 
 | Gravité | Zone | Problème |
 |---|---|---|
-| ●●● | farm | sortie inatteignable à pied : → edge:E |
-| ● | bar | nuit très sombre à 23 h (luminosité 5 / 255) |
 
 ## Fermés exprès (attendu)
+
+- **farm** → edge:E : gros arbre à abattre (vers la forêt)
 
 - **foret** → gforet : gros arbre à abattre (grande forêt)
 - **grange** 128 cases sur 296 : planches (hache) et éboulis (pioche) à casser : la suite des tunnels
