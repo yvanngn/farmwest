@@ -974,3 +974,32 @@ body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) :is(#hearts, #xpFeed, #toast),
 }
 .battle.pisteur .bt-tabs button[data-tab=fight]:not(.on) { display: inline-flex } .battle.pisteur .bt-tabs button[data-tab=fight].on { display: none }   /* seul « Journal » se voit pendant le combat */
 @media (orientation: portrait) { .battle.pisteur canvas { width: 100vw; top: 38% } }
+
+/* ═══ 24/12 (choix de l'utilisateur parmi 3 maquettes) : interface « cuir et laiton » ═══
+   cadres en cuir brun à couture dorée, boutons ronds en laiton, police western pour les titres. Tout le jeu (HUD, bulles, messages, barre d'objets). */
+:root { --cuir: #4a2a16; --cuir-clair: #5e3820; --cuir-fonce: #2a160a; --couture: rgba(232, 194, 106, .55); --laiton: radial-gradient(circle at 35% 30%, #f2d488, #c99a44 45%, #8a5e22 80%, #6a4416);
+  --f-ancien: "IM Fell English", Georgia, serif }
+#hud, #vitals, #toast, #dlg, #hotbar button {
+  background: linear-gradient(180deg, var(--cuir-clair), var(--cuir)) !important; color: #f3e6c8; border: 2px dashed var(--couture) !important; border-radius: 7px;
+  box-shadow: 0 0 0 3px var(--cuir-fonce), 0 5px 12px rgba(0, 0, 0, .5), inset 0 0 18px rgba(0, 0, 0, .45) !important; backdrop-filter: none !important }
+#hud { font-family: var(--f-ancien); text-shadow: 0 1px 2px #000 }
+#hud .ligne:first-child, #hud b { font-family: "Rye", var(--f-titre); color: #f0d080; letter-spacing: .02em }
+#vitals .v-row { color: #f3e6c8; font-weight: 700 }
+#toast { font-family: var(--f-ancien); font-size: 16px; padding: 8px 16px }
+#dlg #dlgText, #dlg { color: #f3e6c8 } #dlg #dlgText { font-family: var(--f-ancien); font-size: 1.08em; line-height: 1.35 }
+#dlg #dlgName { background: none !important; border: 0 !important; color: #e8c26a !important; font-family: "Rye", var(--f-titre); text-shadow: 0 2px 0 var(--cuir-fonce); padding: 0 !important }
+#dlg #dlgChoices button { background: rgba(0, 0, 0, .28); color: #f3e6c8; border: 1px solid var(--couture); font-family: var(--f-ancien); font-size: 1.02em; box-shadow: none; text-shadow: none }
+#dlg #dlgChoices button:hover, #dlg #dlgChoices button:focus-visible { background: rgba(232, 194, 106, .2); border-color: #e8c26a }
+/* barre d'objets : cases de cuir, l'objet choisi cerclé d'or */
+#hotbar button { border-width: 1px !important; border-style: solid !important; border-color: #8a6a3a !important; border-radius: 4px }
+#hotbar button.on { border: 2px solid #e8c26a !important; box-shadow: 0 0 0 3px var(--cuir-fonce), 0 0 10px rgba(232, 194, 106, .55), inset 0 0 12px rgba(0, 0, 0, .4) !important }
+#hotbar button small { color: #e8c26a; opacity: .9 }
+/* boutons ronds en laiton */
+#topbtns button, .rond { background: var(--laiton) !important; color: #2a160a !important; border: 0 !important; box-shadow: 0 0 0 3px var(--cuir-fonce), 0 4px 8px rgba(0, 0, 0, .5), inset 0 -2px 3px rgba(0, 0, 0, .3), inset 0 2px 2px rgba(255, 240, 200, .6) !important; text-shadow: 0 1px 0 rgba(255, 240, 200, .5); filter: saturate(.95) }
+#topbtns button:active, .rond:active { transform: translateY(1px) }
+/* le gros bouton d'action : cuir cerclé de cuivre */
+#bAct { background: radial-gradient(circle at 40% 30%, #6a3c1e, #3a1e0c 70%) !important; color: #f3e6c8 !important; border: 2px dashed var(--couture) !important;
+  box-shadow: 0 0 0 4px #c9955a, 0 0 0 7px var(--cuir-fonce), 0 6px 14px rgba(0, 0, 0, .55) !important }
+/* joystick : anneau de cuir discret */
+#stick { background: radial-gradient(circle, rgba(42, 22, 10, .35), rgba(42, 22, 10, .1) 70%) !important; border: 2px dashed var(--couture) !important; box-shadow: 0 0 0 3px rgba(42, 22, 10, .55) !important }
+#knob { background: var(--laiton) !important; box-shadow: 0 0 0 3px var(--cuir-fonce), 0 3px 6px rgba(0, 0, 0, .5) !important; border: 0 !important }

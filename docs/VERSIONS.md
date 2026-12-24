@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.259** — 2026-12-24 19:14 — Interface cuir et laiton
 - **0.6.258** — 2026-12-24 18:50 — Combats façon carnet du pisteur
 - **0.6.257** — 2026-12-24 18:34 — Combat western plus lisible
 - **0.6.256** — 2026-12-24 18:30 — Combats façon Final Fantasy VII
