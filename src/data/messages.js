@@ -456,6 +456,7 @@ export const MSG = {
     trouGros: '🎉 LE GROS LOT ! 300 $, deux pochettes surprises et une potion de vie !',
     trouPetit: '🌸 Un petit quelque chose au fond du trou : {i}',
     trouRien: '🕳️ Rien dans ce trou…',
+    regleNoelSolo: ['Joyeux Noël à toi ! Regarde ce sapin, toutes ces guirlandes…', 'Profite de la fête et passe saluer tout le monde.'],   // 24/12 : en solo, sans défis 🆕
     noelDefi: 'On fait une partie ? À quoi veux-tu jouer ?',
     noelDejaBattu: 'Tu m’as déjà battu cette année ! Va défier les autres.',
     noelGagne: '🎁 Bravo ! Un petit cadeau pour toi.',

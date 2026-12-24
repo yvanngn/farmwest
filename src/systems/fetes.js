@@ -153,18 +153,19 @@ export function creuserTrou(g, tx, ty) {
   g.bus.emit('toast', MSG.fetes.trouRien); return 'rien';
 }
 export const jadeCachee = (S, id) => id === 'jade' && feteEnCours(S) === 'fleurs' && !etat(S, 'fleurs').jade;
+export const aPlusieurs = S => !!(S.game && S.game.mode === 'multi');
 // Ce que dit le Maire en arrivant à la fête (une fois par fête et par an)
 export function regleDuMaire(g) {
   const S = g.S, f = feteEnCours(S); if (!f || !dansFete(S, f)) return null; const E = etat(S, f); if (E.regle) return null; E.regle = true;   // (crée aussi S.fetes : la rubrique d'aide des fêtes s'ouvre)
   const T = tirage(S, f, participants(g.npcs, S));
-  const lignes = { noel: MSG.fetes.regleNoel, halloween: MSG.fetes.regleHalloween, plage: MSG.fetes.reglePlage, fleurs: MSG.fetes.regleFleurs }[f] || [];
+  const lignes = { noel: aPlusieurs(S) ? MSG.fetes.regleNoel : MSG.fetes.regleNoelSolo, halloween: MSG.fetes.regleHalloween, plage: MSG.fetes.reglePlage, fleurs: MSG.fetes.regleFleurs }[f] || [];
   return lignes.map(l => fill(l, { jeux: (T.jeux || []).map(j => JEUX_NOEL[j]).join(' et '), concours: (T.concours || []).map(c => CONCOURS[c]).join(' et ') }));
 }
 // Parler à quelqu'un pendant une fête. Renvoie vrai si la fête a pris la main sur la discussion.
 export function fetesTalk(g, id, n, say) {
   const S = g.S, f = feteEnCours(S); if (!f || !scenesDe(f).includes(n.scene)) return false;
   const P = participants(g.npcs, S), T = tirage(S, f, P), E = etat(S, f);
-  if (f === 'noel' && P.includes(id)) {
+  if (f === 'noel' && P.includes(id) && aPlusieurs(S)) {   // 24/12 (l'utilisateur) : en solo, pas de défis contre les habitants
     if (E.gagnes.includes(id)) { say([MSG.fetes.noelDejaBattu]); return true; }
     say([MSG.fetes.noelDefi], { choices: [...T.jeux.map(j => JEUX_NOEL[j]), 'Plus tard.'], onChoose: i => { const jeu = T.jeux[i]; if (!jeu) return;
       g.bus.emit('minijeu', { jeu, titre: JEUX_NOEL[jeu], contre: n.name, onFin: gagne => { const r = noelResultat(g, id, gagne, P); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', r.pochette ? MSG.fetes.noelTous : MSG.fetes.noelGagne); g.bus.emit('inv'); } } }); } });
