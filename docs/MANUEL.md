@@ -75,7 +75,7 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - Sur **ta ferme, en forêt, à la carrière et dans le dédale profond** ; ils reviennent chaque jour à de nouvelles places. Il faut la pelle (1 ⚡).
 - On y trouve : rien (10 %), des pierres (30 %), du bois (25 %), un champignon de saison (20 %), un **os** (15 %).
 - **La Gazette de Farmwest** (17/12) : regarde la pile de journaux sur la table de ta cabane. Ses **30 coupures** se trouvent dans les petits tas et les chariots cassés : petites annonces, ragots, patrons de couture, cartes au trésor (une croix à déterrer à la pelle), avis de recherche. C'est facultatif. Pour les relire : ☰ → 📓 Carnet → 📰.
-- **Virevoltants** (17/12) : par temps sec (pas en hiver), des boules d'herbe roulent au vent. Cours dessus pour les attraper : elles donnent des **fibres** (à vendre au début ; au **niveau 5**, on apprend à en tisser du tissu : 6 fibres = 1 tissu), rarement un objet perdu. Jamais de graines, et ça ne coûte pas d'énergie.
+- **Virevoltants** (17/12) : par temps sec (pas en hiver), des boules d'herbe roulent au vent. Cours dessus pour les attraper : elles donnent des **fibres** (à vendre au début ; au **niveau 5** (ou dès que Remy t’en demande), on apprend à en tisser du tissu : 6 fibres = 1 tissu), rarement un objet perdu. Jamais de graines, et ça ne coûte pas d'énergie.
 
 ## 12. La carrière
 - Au nord de la ferme : un grand **dédale** aux allées larges. **6 cailloux** repoussent chaque jour ; les **grandes salles** en ont plus, et plus de filons (5 filons au plus).

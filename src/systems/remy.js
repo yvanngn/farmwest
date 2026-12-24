@@ -1,3 +1,4 @@
+import { RIV_TXT } from '../data/riviere.js';   // 24/12
 // 18/12 : l'histoire de Remy (data/remy.js). État dans S.remy = { fait: { id: 1 }, vu: { id: 1 }, raiponce: jour, dodo: jour }.
 import { REMY_ETAPES, REMY_TXT, RAIPONCE, DODO } from '../data/remy.js';
 const etat = S => (S.remy ||= { fait: {}, vu: {} });
@@ -15,7 +16,8 @@ export function remyTalk(g, say, coeurs) {
     E.fait[e.id] = 1; if (e.cadeau) donne(S, e.cadeau);
     say(e.demande ? e.fin : e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
   }
-  if (!E.vu[e.id]) { E.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre }); return true; }
+  if (!E.vu[e.id]) { E.vu[e.id] = 1; if (e.demande && e.demande.tissu && !(S.recipes || []).includes('tissu_fibre')) { S.recipes = [...(S.recipes || []), 'tissu_fibre']; g.bus.emit('toast', RIV_TXT.tresse); }   /* 24/12 (l'utilisateur) : la recette du tissu dès que Remy en demande */
+    say(e.lignes, { title: '💞 ' + e.titre }); return true; }
   return false;
 }
 // La raiponce et le dodo, dans la montagne, une fois l'étape demandée

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.251** — 2026-12-24 16:26 — Recette du tissu quand Remy en demande
 - **0.6.250** — 2026-12-24 11:04 — Enfants sans demandes ; fabrication après les lettres du Maire
 - **0.6.249** — 2026-12-24 10:55 — Phrases au hasard quand un habitant a tout dit ; rien par-dessus une fenêtre
 - **0.6.248** — 2026-12-24 10:42 — Textes corrigés, lettre du Maire aux baies

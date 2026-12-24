@@ -63,3 +63,11 @@ test('24/12 : Jade et Lony ne demandent pas d\'objets ; pas de demande de fabric
   S.week1.done = WEEK1.map((_, i) => i);
   assert.ok(craftRequest(g, BOARD) !== undefined);
 });
+
+test('24/12 : Remy demande du tissu → la recette du tissu est apprise', async () => {
+  const { makeGame } = await import('./helpers.js');
+  const R = await import('../src/systems/remy.js');
+  const { g, S } = makeGame(); S.recipes = [];
+  R.remyTalk(g, () => {}, 3);
+  assert.ok(S.recipes.includes('tissu_fibre'));
+});
