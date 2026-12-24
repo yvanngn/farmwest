@@ -1,0 +1,20 @@
+# 24/12 (demande de l'utilisateur) : récupère les textes de la base du jeu (validations et corrections faites en jeu)
+# et relit l'ensemble (tools/textes-base.mjs). Claude le lance avec `gh workflow run textes.yml -R yvanngn/farmwest`,
+# puis récupère le rapport avec `gh run download <id> -R yvanngn/farmwest -n textes`. Ne déploie rien.
+name: Textes de la base
+on: { workflow_dispatch: {} }
+jobs:
+  textes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/textes-base.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: textes
+          path: |
+            docs/TEXTES-BASE.json
+            docs/TEXTES-RELECTURE.md
