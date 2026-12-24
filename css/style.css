@@ -1016,3 +1016,7 @@ body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) :is(#hearts, #xpFeed, #toast),
 .panel:not(.battle) button.on, .panel:not(.battle) button.primaire { background: linear-gradient(180deg, #f2d488, #c99a44 60%, #a8782e) !important; color: #2a160a !important; border-color: #6a4416 !important; text-shadow: 0 1px 0 rgba(255, 240, 200, .6) }
 #bActIcon .ico { width: 58%; height: 58%; display: block; margin: auto; color: #f3e6c8; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)) }
 #bActIcon img.pix { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .55)) }
+/* 24/12 (demande de l'utilisateur : « c'est écrit tout petit ») : le cadre en haut à gauche plus grand et plus lisible */
+#hud { max-width: clamp(170px, 46vmin, 260px); font-size: clamp(13px, 3.4vmin, 16px); line-height: 1.3; padding: calc(var(--pad) * .7) calc(var(--pad) * 1.2) }
+#hud .ligne:first-child { font-size: 1.25em }
+body:has(#dlg.on:not(.attend)) #hud, body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) #hud, body:has(#ovNight.on) #hud { visibility: hidden }   /* 24/12 : la bulle passait par-dessus le cadre du haut : il s'efface le temps de la bulle */
