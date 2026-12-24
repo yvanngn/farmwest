@@ -51,3 +51,15 @@ test('24/12 : plus de texte provisoire ✏️ renvoyé quand un habitant a tout 
   const src = readFileSync(new URL('../src/systems/social.js', import.meta.url), 'utf8');
   assert.match(src, /neutres\.length\) return neutres/);
 });
+
+test('24/12 : Jade et Lony ne demandent pas d\'objets ; pas de demande de fabrication avant la fin des lettres du Maire', async () => {
+  const { makeGame } = await import('./helpers.js');
+  const { craftRequest, BOARD } = await import('../src/systems/craftquests.js');
+  const { WEEK1 } = await import('../src/systems/week1.js');
+  const { g, S } = makeGame({ state: { recipes: ['tissu_fibre'], pxp: 9999 } });
+  assert.equal(craftRequest(g, 'jade'), null); assert.equal(craftRequest(g, 'lony'), null);
+  S.week1 = { v: 2, start: 1, got: 1, read: 1, base: {}, done: [], doneDay: {}, readDay: {} };
+  assert.equal(craftRequest(g, BOARD), null);
+  S.week1.done = WEEK1.map((_, i) => i);
+  assert.ok(craftRequest(g, BOARD) !== undefined);
+});

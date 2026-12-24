@@ -32,7 +32,7 @@ export function newOrder(g, slot = 0, kind = pickKind(g)) {
   const K = KINDS[kind];
   let items = K.items, bot = K.n, npc = null;
   if (kind === 'habitant') {
-    const ids = Object.keys(g.npcs); npc = ids[g.rnd() * ids.length | 0];
+    const ids = Object.keys(g.npcs).filter(id => !['jade', 'lony'].includes(id)); npc = ids[g.rnd() * ids.length | 0];   // 24/12 : pas les enfants
     const n = g.npcs[npc]; bot = n.name;
     items = Object.keys(ITEMS).filter(k => ['adore', 'aime'].includes(tasteOf(n, k)));
     if (!items.length) items = MARKET_ITEMS;

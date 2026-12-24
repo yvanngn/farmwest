@@ -46,7 +46,7 @@ test('Luna : sa vie se dévoile une réplique par jour, et seulement avec assez 
   for (let d = 0; d < 5; d++) { socialNewDay(S); talk(g, 'luna'); }
   assert.deepEqual(S.social.luna.seen, [0, 1, 2], 'sans cœur, seulement les 3 premières');
   assert.ok(LUNA.chat.every(t => said.includes(t)), 'ses conversations, chacune une fois');
-  assert.equal(said.at(-1), (LUNA.attente || ATTENTE).replace('{nom}', LUNA.name), '27/11 : plus rien à dire → phrase d’attente');
+  assert.ok([...(LUNA.jours || []), ...(LUNA.chat || []), ...(LUNA.chatAway || [])].includes(said.at(-1)), '24/12 : plus rien à dire → une de ses phrases au hasard');
   S.social.luna.points = 2 * POINTS_PER_HEART; socialNewDay(S); talk(g, 'luna');
   assert.equal(said.at(-1), LUNA.story[3].t, 'au premier cœur : son ancien métier');
 });
@@ -264,6 +264,7 @@ test('27/11 (soir) : chacun commence par sa présentation, chaque réplique une 
   const { g, S, said } = withLuna(); S.social.luna.asked = LUNA.questions.map(q => q.id);
   talk(g, 'luna'); assert.equal(said[0], LUNA.presentation);
   const seen = new Set([said[0]]);
-  for (let d = 0; d < 30; d++) { socialNewDay(S); talk(g, 'luna'); const t = said.at(-1); if (t !== LUNA.attente.replace('{nom}', LUNA.name)) { assert.ok(!seen.has(t), 'jamais deux fois : ' + t); seen.add(t); } }
-  assert.equal(said.at(-1), LUNA.attente.replace('{nom}', LUNA.name));
+  const neutres = new Set([...(LUNA.jours || []), ...(LUNA.chat || []), ...(LUNA.chatAway || [])]); let fini = false;   // 24/12 (l'utilisateur) : tout dit → une de ses phrases au hasard
+  for (let d = 0; d < 60; d++) { socialNewDay(S); talk(g, 'luna'); const t = said.at(-1); assert.ok(!String(t).includes('✏️')); if (seen.has(t)) fini = true; if (!fini) seen.add(t); }
+  assert.ok(fini);
 });

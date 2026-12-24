@@ -4,6 +4,7 @@ import { bump } from './stats.js';
 // Rythme (demande de l'utilisateur) : une demande par habitant et par semaine ; le panneau aussi, une par semaine.
 // Récompense : de l'argent, l'XP d'une quête secondaire et, pour un habitant, des points d'amitié. Logique pure (pas de DOM).
 import { HAND_RECIPES, RECIPES, COOK } from '../data/recipes.js';
+import { week1Fini } from './week1.js';
 import { POT_RECIPES } from '../data/patterns.js';
 import { ITEMS } from '../data/items.js';
 import { knows } from './cooking.js';
@@ -30,8 +31,11 @@ export function craftables(S) {
 }
 
 // La demande de la semaine pour un habitant (id) ou le panneau ; null si on ne sait encore rien fabriquer.
+export const ENFANTS = ['jade', 'lony'];   // 24/12 (l'utilisateur) : des enfants, ils ne demandent pas d'objets
 export function craftRequest(g, who) {
   const S = g.S, w = weekNo(S), all = (S.craftQ ||= {});
+  if (ENFANTS.includes(who)) return null;
+  if (S.week1 && !week1Fini(S) && !all[who]) return null;   // 24/12 (l'utilisateur) : pas au début du jeu ; après les lettres du Maire, dans le creux qui suit
   const cur = all[who];
   if (cur && cur.week === w) return cur;
   const pool = craftables(S);
