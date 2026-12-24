@@ -1,28 +1,20 @@
 # Relecture des textes (base du jeu + code)
 
-Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
+Généré par `node tools/textes-base.mjs` le 24/12/2026 10:55:44.
 
-- 3323 lignes en tout, 0 corrigées dans le jeu, **2829 encore à valider (🆕)**.
-- 48 doublons, 20 fautes ou incohérences probables, 23 habitants avec peu de répliques, 0 champs vides.
+- 3323 lignes en tout, 3 corrigées dans le jeu, **2833 encore à valider (🆕)**.
+- 48 doublons, 12 fautes ou incohérences probables, 23 habitants avec peu de répliques, 0 champs vides.
 
 ## Fautes et incohérences probables
 
-- **deux points de suite (« .. » au lieu de « … » ou « . »)** — Remy Gusto · `npc.cuistot.story.4.t` : « Je me demande si je ne devrais pas tout simplement changer de nom... »
-- **pas d'espace avant ! ? ; :** — Remy Gusto · `npc.cuistot.thanks[0]` : « Il chauffe !!! Merci beaucoup! »
 - **accord au masculin seul pour le héros (écrire « fatigué(e) » ou {masculin|féminin})** — Ed · `npc.ed.topics.1.t` : « Tu vis seul ? »
 - **vouvoiement (tout le monde se tutoie)** — Hailey · `npc.hailey.jours[16]` : « J’ai soigné trois ampoules aux mains ce matin. Les fermiers, je vous jure… »
-- **espace avant une virgule ou un point** — Luna · `npc.luna.story.6.t` : « Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement ... »
-- **deux points de suite (« .. » au lieu de « … » ou « . »)** — Luna · `npc.luna.story.6.t` : « Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement ... »
 - **mot répété** — Michou · `npc.michou.presentation` : « Salut salut ! Michou, du magasin général. Il te manque un truc ? J’ai sûrement ça quelque part. »
 - **mot répété** — Messages : actions · `txt.MSG_actions.tocTocPersonne` : « 🚪 Toc toc… Personne ne répond. {name} n'est pas chez {de}. »
 - **mot répété** — Messages : actions · `txt.MSG_actions.tocTocEntrouvre` : « 🚪 Toc toc… {name} entrouvre la porte. (Pour entrer : {ENTER_HEARTS} ❤️) »
-- **vouvoiement (tout le monde se tutoie)** — Messages : market · `txt.MSG_market.caravaneVousConfie` : « 🐪 La caravane vous confie : {u} ! »
-- **vouvoiement (tout le monde se tutoie)** — Messages : market · `txt.MSG_market.vousPaie` : « {bot} vous paie {price} $ »
 - **vouvoiement (tout le monde se tutoie)** — Messages : fantome · `txt.MSG_fantome.rendu[3]` : « Peut-être que ma place est ici, finalement, parmi vous. »
 - **espace en double** — Messages : fantome · `txt.MSG_fantome.panneau` : « 🪧 ↑ La carrière  ·  → Le cimetière »
 - **vouvoiement (tout le monde se tutoie)** — Messages : fantome · `txt.MSG_fantome.epitaphes[5]` : « 🪦 Je vous avais bien dit que j’étais malade. »
-- **espace avant une virgule ou un point** — Décor (examiner) · `txt.EXAMINE.farm.houseRuin` : « Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler. »
-- **deux points de suite (« .. » au lieu de « … » ou « . »)** — Décor (examiner) · `txt.EXAMINE.farm.houseRuin` : « Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler. »
 - **vouvoiement (tout le monde se tutoie)** — Coups de main · `txt.COUPS.chef5.p.tours.2.q` : « « Je vous dis à tous… » »
 - **vouvoiement (tout le monde se tutoie)** — Coups de main · `txt.COUPS.jojo5.p.tours.1.c[0]` : « Et si vous en riiez ensemble ? »
 - **vouvoiement (tout le monde se tutoie)** — Gazette de Farmwest · `txt.GAZETTE[29]` : « Dernière page : « La Gazette s’arrête, faute de nouvelles. Merci à vous, gens de Farmwest. Il se passera bien quelque chose un jour. » »
@@ -67,7 +59,7 @@ Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
 - « Faire une première vente à l’étal » : `txt.QUESTS.semaine2.steps.2.t`, `txt.WEEK1.1.goals.2.t`
 - « Trouver la pioche contre la grange » : `txt.QUESTS.semaine3.steps.0.t`, `txt.WEEK1.2.goals.0.t`
 - « Ramasser 10 pierres » : `txt.QUESTS.semaine3.steps.1.t`, `txt.WEEK1.2.goals.1.t`
-- « Répondre à une demande du panneau d’affichage » : `txt.QUESTS.semaine4.steps.0.t`, `txt.WEEK1.3.goals.0.t`
+- « Cueillir 5 baies sur la ferme » : `txt.QUESTS.semaine4.steps.0.t`, `txt.WEEK1.3.goals.0.t`
 - « Faire connaissance avec 6 habitants » : `txt.QUESTS.semaine5.steps.0.t`, `txt.WEEK1.4.goals.0.t`
 - « Réunir 40 bois et 15 pierres : Igor t’apporte le marteau » : `txt.QUESTS.semaine6.steps.0.t`, `txt.WEEK1.5.goals.0.t`
 - « Retaper la cabane » : `txt.QUESTS.semaine6.steps.1.t`, `txt.WEEK1.5.goals.1.t`
@@ -131,6 +123,7 @@ Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
 - Simplet : 28
 - Michou : 27
 - Histoire de Remy (18/12) : 27
+- Luna : 26
 - Mikou : 26
 - Sara : 26
 - Magie de Merlin (14/12) : 26
@@ -138,9 +131,9 @@ Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
 - Ivan : 25
 - Mme Lilly Mytooth : 25
 - Lony : 25
-- Luna : 25
 - Mary : 25
 - Farm Ball (personnages) : 25
+- Remy Gusto : 24
 - Ed : 24
 - Merlin : 24
 - Red Rhum : 24
@@ -150,7 +143,6 @@ Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
 - Début au rythme du joueur : 23
 - Histoire de Hailey (19/12) : 23
 - Semaine du Maire (lettres) : 23
-- Remy Gusto : 22
 - Golgolas : 22
 - Igor : 22
 - Jade : 22
@@ -207,6 +199,7 @@ Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
 - Messages : parc : 4
 - Messages : stair : 4
 - Clavier (téléphone) : 4
+- Décor (examiner) : 4
 - Forge d’Igor : 4
 - Messages : alchemy : 3
 - Messages : coach : 3
@@ -220,7 +213,6 @@ Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
 - Messages : stand : 3
 - Messages : zoo : 3
 - Bâtiments fermés : 3
-- Décor (examiner) : 3
 - Épée de Jojo : 3
 - Messages : blockers : 2
 - Messages : coopjob : 2
