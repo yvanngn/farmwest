@@ -690,3 +690,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 ## 23/12 — textes qui se superposent
 - Garde-fou : bulle cachée derrière une fenêtre (dialog.js, MutationObserver), message et fil d'XP rangés s'ils sont recouverts (dom.js) ; robot en échec si recouvrement ; audit `tools/superpositions.mjs` (16 rafales, 0 recouvrement). Trouvé : la bulle « Tu as un nouvel outil » restait par-dessus sac, carte, réglages, quêtes et nuit ; la lettre du Maire par-dessus une bulle.
 - 24/12 (décision de l'utilisateur) : recette du tissu au niveau 5 (PLANS_OFFERTS), plus au premier virevoltant ; les fibres se vendent en attendant.
+- 24/12 : outil de relecture des textes (tools/textes-base.mjs) ; Ackbar ne lance plus sa quête avant l'année 2 (le robot la lançait au jour 1).

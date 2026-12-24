@@ -17,3 +17,11 @@ test('Ackbar : rencontre, cabane en 3 étapes au marteau, puis pistage', () => {
   ackbarTalk(g, n); assert.ok(pistageAppris(S));
   S.minute = 1300; assert.equal(placeAckbar(S).scene, 'none', 'la nuit dans sa cabane');
 });
+
+test('24/12 : avant l\'année 2, parler à Ackbar ne lance pas sa quête', async () => {
+  const { makeGame } = await import('./helpers.js');
+  const { ackbarTalk } = await import('../src/systems/ackbar.js');
+  const { g, S } = makeGame({ state: { year: 1 } });
+  assert.equal(ackbarTalk(g, { name: 'Ackbar' }), false);
+  assert.ok(!(S.ackbar && S.ackbar.parle));
+});

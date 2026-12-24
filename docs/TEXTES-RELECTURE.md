@@ -1,0 +1,266 @@
+# Relecture des textes (base du jeu + code)
+
+Généré par `node tools/textes-base.mjs` le 24/12/2026 10:24:58.
+
+- 3323 lignes en tout, 0 corrigées dans le jeu, **2829 encore à valider (🆕)**.
+- 48 doublons, 20 fautes ou incohérences probables, 23 habitants avec peu de répliques, 0 champs vides.
+
+## Fautes et incohérences probables
+
+- **deux points de suite (« .. » au lieu de « … » ou « . »)** — Remy Gusto · `npc.cuistot.story.4.t` : « Je me demande si je ne devrais pas tout simplement changer de nom... »
+- **pas d'espace avant ! ? ; :** — Remy Gusto · `npc.cuistot.thanks[0]` : « Il chauffe !!! Merci beaucoup! »
+- **accord au masculin seul pour le héros (écrire « fatigué(e) » ou {masculin|féminin})** — Ed · `npc.ed.topics.1.t` : « Tu vis seul ? »
+- **vouvoiement (tout le monde se tutoie)** — Hailey · `npc.hailey.jours[16]` : « J’ai soigné trois ampoules aux mains ce matin. Les fermiers, je vous jure… »
+- **espace avant une virgule ou un point** — Luna · `npc.luna.story.6.t` : « Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement ... »
+- **deux points de suite (« .. » au lieu de « … » ou « . »)** — Luna · `npc.luna.story.6.t` : « Le pire, c'est que l'intelligence artificielle fait mon ancien travail mieux que moi et beaucoup plus rapidement ... »
+- **mot répété** — Michou · `npc.michou.presentation` : « Salut salut ! Michou, du magasin général. Il te manque un truc ? J’ai sûrement ça quelque part. »
+- **mot répété** — Messages : actions · `txt.MSG_actions.tocTocPersonne` : « 🚪 Toc toc… Personne ne répond. {name} n'est pas chez {de}. »
+- **mot répété** — Messages : actions · `txt.MSG_actions.tocTocEntrouvre` : « 🚪 Toc toc… {name} entrouvre la porte. (Pour entrer : {ENTER_HEARTS} ❤️) »
+- **vouvoiement (tout le monde se tutoie)** — Messages : market · `txt.MSG_market.caravaneVousConfie` : « 🐪 La caravane vous confie : {u} ! »
+- **vouvoiement (tout le monde se tutoie)** — Messages : market · `txt.MSG_market.vousPaie` : « {bot} vous paie {price} $ »
+- **vouvoiement (tout le monde se tutoie)** — Messages : fantome · `txt.MSG_fantome.rendu[3]` : « Peut-être que ma place est ici, finalement, parmi vous. »
+- **espace en double** — Messages : fantome · `txt.MSG_fantome.panneau` : « 🪧 ↑ La carrière  ·  → Le cimetière »
+- **vouvoiement (tout le monde se tutoie)** — Messages : fantome · `txt.MSG_fantome.epitaphes[5]` : « 🪦 Je vous avais bien dit que j’étais malade. »
+- **espace avant une virgule ou un point** — Décor (examiner) · `txt.EXAMINE.farm.houseRuin` : « Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler. »
+- **deux points de suite (« .. » au lieu de « … » ou « . »)** — Décor (examiner) · `txt.EXAMINE.farm.houseRuin` : « Ma future maison ... enfin cabane pour le moment… Avec du bois et des pierres, je peux la rafistoler. »
+- **vouvoiement (tout le monde se tutoie)** — Coups de main · `txt.COUPS.chef5.p.tours.2.q` : « « Je vous dis à tous… » »
+- **vouvoiement (tout le monde se tutoie)** — Coups de main · `txt.COUPS.jojo5.p.tours.1.c[0]` : « Et si vous en riiez ensemble ? »
+- **vouvoiement (tout le monde se tutoie)** — Gazette de Farmwest · `txt.GAZETTE[29]` : « Dernière page : « La Gazette s’arrête, faute de nouvelles. Merci à vous, gens de Farmwest. Il se passera bien quelque chose un jour. » »
+- **vouvoiement (tout le monde se tutoie)** — Échange entre joueurs · `txt.TRADE_TEXTS.aide` : « Si l’un de vous change son offre, il faut valider à nouveau. »
+
+## Doublons
+
+- « Les bêtes laissent toujours une trace. Il suffit de savoir regarder. » : `npc.ackbar.story.0.t`, `npc.ackbar.presentation`
+- « ✏️ [Texte à écrire pour {nom}] » : `npc.ackbar.attente`, `npc.apprenti.attente`, `npc.chef.attente`, `npc.cocher.attente`, `npc.cuistot.attente`, `npc.ed.attente`, `npc.franck.attente`, `npc.gerald.attente`, `npc.golgolas.attente`, `npc.hailey.attente`, `npc.harry.attente`, `npc.igor.attente`, `npc.ivan.attente`, `npc.jade.attente`, `npc.jojo.attente`, `npc.lilly.attente`, `npc.lony.attente`, `npc.luna.attente`, `npc.mary.attente`, `npc.merlin.attente`, `npc.michou.attente`, `npc.mikou.attente`, `npc.mineur.attente`, `npc.myst.attente`, `npc.redrhum.attente`, `npc.rouky.attente`, `npc.sara.attente`, `npc.suzie.attente`
+- « Salut ! Moi c'est Junior. C'est moi qui tiens le bar le matin, Ed revient après midi. » : `npc.apprenti.story.0.t`, `npc.apprenti.presentation`
+- « Qu'est-ce que je te sers ? » : `npc.apprenti.chat[2]`, `npc.ed.chat[0]`
+- « La diligence part quand les voyageurs arrivent. En attendant, je soigne mes bêtes. » : `npc.cocher.story.0.t`, `npc.cocher.presentation`
+- « 🎲 Au hasard » : `txt.PERSO_TEXTS.hasardCalques`, `txt.PERSO_TEXTS.hasard`
+- « Sac plein 🎒 » : `txt.MSG_marche.sacPlein`, `txt.MSG_economy.sacPlein`
+- « 📬 Du courrier t’attend dans la boîte aux lettres de la ferme ! » : `txt.MSG_bigrock.courrierAttendDans`, `txt.MSG_golgolas.courrierAttendDans`, `txt.MSG_mail.courrierAttendDans`
+- « 🕹️ Une partie coûte {ARCADE_PRICE} $. » : `txt.MSG_brawl.unePartieCoute`, `txt.MSG_arcade.unePartieCoute`
+- « 🌳 Un chêne, dur comme la pierre…  » : `txt.MSG_dedale.cheneDurComme`, `txt.MSG_gforet.cheneDurComme`, `txt.MSG_wild.cheneDurComme`
+- « +{valeur} chêne +1🪵 » : `txt.MSG_dedale.chene`, `txt.MSG_gforet.chene`
+- « Tu as trouvé {valeur} ! {valeur2} » : `txt.MSG_grange.trouve`, `txt.MSG_repair.trouve`
+- « Pas assez d’argent. » : `txt.MSG_raoul.pasAssezArgent`, `txt.MSG_stand.pasAssezArgent`
+- « 🕹️ Farm Ball contre {peerName} ! (−{ARCADE_PRICE} $) » : `txt.MSG_arcade.farmBallContre`, `txt.MSG_arcade.farmBallContre2`
+- « Lettre de Hailey » : `txt.DEBUT_TXT.haileyTitre`, `txt.ETAL_TEXTS.courrierDemandesTitre`
+- « Le vieux cheval » : `txt.ED_ETAPES.0.titre`, `txt.ED_TXT.titreApproche`
+- « Fouiller la cabane retapée : une page dépasse du plancher » : `txt.JOURNAL.0.ou`, `txt.QUESTS.cabane.steps.3.t`
+- « Ramasser la page au fond du cimetière » : `txt.JOURNAL.1.ou`, `txt.QUESTS.fil2.steps.2.t`
+- « Chercher une autre page à l’entrée de la carrière, au nord de la ferme » : `txt.JOURNAL.2.ou`, `txt.QUESTS.fil3.steps.2.t`
+- « Chercher une page au ranch du Maire » : `txt.JOURNAL.3.ou`, `txt.QUESTS.fil4.steps.2.t`
+- « Chercher une page à la montagne, au bout du chemin, vers la rivière » : `txt.JOURNAL.4.ou`, `txt.QUESTS.fil5.steps.1.t`
+- « Chercher une page sur la route de l’est, après la place » : `txt.JOURNAL.5.ou`, `txt.QUESTS.dale.steps.2.t`
+- « Chercher une page au centre-ville, sur la grande avenue » : `txt.JOURNAL.6.ou`, `txt.QUESTS.fil6.steps.3.t`
+- « Chercher une page dans la zone résidentielle » : `txt.JOURNAL.7.ou`, `txt.QUESTS.preuve.steps.1.t`
+- « Chercher une page près de la cabane du pêcheur » : `txt.JOURNAL.8.ou`, `txt.QUESTS.pere.steps.1.t`
+- « Lire la dernière page, dans la cave » : `txt.JOURNAL.9.ou`, `txt.QUESTS.fil7.steps.1.t`
+- « Chercher la vieille concession de Dale, à l’entrée de la carrière » : `txt.TRACES.0.ou`, `txt.QUESTS.dale.steps.0.t`
+- « Suivre ses traces jusqu’à la montagne, vers la rivière » : `txt.TRACES.1.ou`, `txt.QUESTS.dale.steps.1.t`
+- « Fouiller encore la cabane : quelque chose est glissé sous le plancher » : `txt.LETTRE.ou`, `txt.QUESTS.pere.steps.0.t`
+- « Trouver la hache » : `txt.QUESTS.debut.steps.3.t`, `txt.QUESTS.semaine1.steps.1.t`, `txt.WEEK1.0.goals.1.t`
+- « Déployer la tente à côté de la cabane » : `txt.QUESTS.semaine1.steps.0.t`, `txt.WEEK1.0.goals.0.t`
+- « Aller à la fête du Maire, ce soir au ranch » : `txt.QUESTS.semaine1.steps.2.t`, `txt.WEEK1.0.goals.2.t`
+- « Ramasser 20 bois » : `txt.QUESTS.semaine2.steps.0.t`, `txt.WEEK1.1.goals.0.t`
+- « Discuter avec 3 habitants » : `txt.QUESTS.semaine2.steps.1.t`, `txt.WEEK1.1.goals.1.t`
+- « Faire une première vente à l’étal » : `txt.QUESTS.semaine2.steps.2.t`, `txt.WEEK1.1.goals.2.t`
+- « Trouver la pioche contre la grange » : `txt.QUESTS.semaine3.steps.0.t`, `txt.WEEK1.2.goals.0.t`
+- « Ramasser 10 pierres » : `txt.QUESTS.semaine3.steps.1.t`, `txt.WEEK1.2.goals.1.t`
+- « Répondre à une demande du panneau d’affichage » : `txt.QUESTS.semaine4.steps.0.t`, `txt.WEEK1.3.goals.0.t`
+- « Faire connaissance avec 6 habitants » : `txt.QUESTS.semaine5.steps.0.t`, `txt.WEEK1.4.goals.0.t`
+- « Réunir 40 bois et 15 pierres : Igor t’apporte le marteau » : `txt.QUESTS.semaine6.steps.0.t`, `txt.WEEK1.5.goals.0.t`
+- « Retaper la cabane » : `txt.QUESTS.semaine6.steps.1.t`, `txt.WEEK1.5.goals.1.t`
+- « Rafistoler la grange (la pelle est dedans) » : `txt.QUESTS.semaine7.steps.0.t`, `txt.WEEK1.6.goals.0.t`
+- « Pas maintenant. » : `txt.OFFRE_TXT.non`, `txt.COUPS_TXT.non`
+- « Choisis le mot qui manque. » : `txt.COUPS.chef5.aide`, `txt.COUPS.merlin5.aide`
+- « Touche la poule chaque fois qu’elle passe. » : `txt.COUPS.cuistot5.aide`, `txt.COUPS.luna3.aide`
+- « Tape quand le cercle touche l’anneau. » : `txt.COUPS.harry4.aide`, `txt.COUPS.michou2.aide`
+- « 🗃️ Collection » : `txt.COLLECTION_TEXTS.titre`, `txt.COLLECTION_TEXTS.carnetCollection`
+- « Corps à corps » : `txt.CHARS.cuistot.role`, `txt.CHARS.jade.role`
+
+## Manques
+
+- Ackbar : 3 conversations, 1 étapes d'histoire
+- Junior : 3 conversations, 1 étapes d'histoire
+- Eastwood : 2 conversations, 1 étapes d'histoire
+- Remy Gusto : 2 conversations, 5 étapes d'histoire
+- Ed : 3 conversations, 3 étapes d'histoire
+- Gérald : 3 conversations, 0 étapes d'histoire
+- Golgolas : 1 conversations, 1 étapes d'histoire
+- Harry Fordson : 2 conversations, 5 étapes d'histoire
+- Igor : 2 conversations, 5 étapes d'histoire
+- Ivan : 3 conversations, 0 étapes d'histoire
+- Jade : 3 conversations, 0 étapes d'histoire
+- Jojo : 2 conversations, 5 étapes d'histoire
+- Mme Lilly Mytooth : 3 conversations, 0 étapes d'histoire
+- Lony : 3 conversations, 0 étapes d'histoire
+- Mary : 3 conversations, 0 étapes d'histoire
+- Merlin : 2 conversations, 0 étapes d'histoire
+- Michou : 4 conversations, 0 étapes d'histoire
+- Mikou : 4 conversations, 0 étapes d'histoire
+- Simplet : 2 conversations, 3 étapes d'histoire
+- Red Rhum : 2 conversations, 0 étapes d'histoire
+- Rouky : 2 conversations, 3 étapes d'histoire
+- Sara : 4 conversations, 0 étapes d'histoire
+- Suzie : 2 conversations, 0 étapes d'histoire
+
+## Encore à valider (🆕), par groupe
+
+- Coups de main : 632
+- Quêtes : 133
+- Fil rouge (Mélody) : 93
+- Histoires de Suzie et de Jade (20/12) : 68
+- Messages : fantome : 60
+- Histoire d’Ed (19/12) : 47
+- Golden Richard : 45
+- Histoires de Luna et Franck (19/12) : 41
+- Gazette de Farmwest : 40
+- Mairie : 39
+- Scènes de cœurs (💡 à valider) : 36
+- Histoire de Myst (20/12) : 35
+- Histoire d’Igor (19/12) : 35
+- Hailey : 34
+- Manuel : 33
+- Histoire d’Ed, chasseur de primes (20/12) : 31
+- Messages : fetes : 30
+- Histoire de Manu (19/12) : 30
+- Étal vivant (Suzie et ses pigeons) : 30
+- Suzie : 29
+- Hors-la-loi et primes : 29
+- Simplet : 28
+- Michou : 27
+- Histoire de Remy (18/12) : 27
+- Mikou : 26
+- Sara : 26
+- Magie de Merlin (14/12) : 26
+- Gérald : 25
+- Ivan : 25
+- Mme Lilly Mytooth : 25
+- Lony : 25
+- Luna : 25
+- Mary : 25
+- Farm Ball (personnages) : 25
+- Ed : 24
+- Merlin : 24
+- Red Rhum : 24
+- Histoire de Simplet (20/12) : 24
+- Franck : 23
+- Harry Fordson : 23
+- Début au rythme du joueur : 23
+- Histoire de Hailey (19/12) : 23
+- Semaine du Maire (lettres) : 23
+- Remy Gusto : 22
+- Golgolas : 22
+- Igor : 22
+- Jade : 22
+- Jojo : 22
+- Myst : 22
+- Rouky : 22
+- Personnalisation avancée : 22
+- Quêtes proposées par les habitants : 20
+- Lony (niveau 9) : 19
+- Caverne sombre (salles) : 19
+- Quête du train : 18
+- Messages : redrhum : 17
+- Échange entre joueurs : 17
+- Ackbar (année 2) : 16
+- Pistage : 15
+- Courriers : 15
+- Messages : marche : 14
+- Collection (carnet) : 14
+- Astuces du jeu : 14
+- Outils (sac et tuto) : 13
+- Rivière et virevoltants : 13
+- Messages : time : 10
+- Fontaine : 10
+- Cadeaux des niveaux 2 à 6 : 10
+- Messages : museum : 9
+- Messages : arcade : 9
+- Fossiles : 9
+- Junior : 8
+- Messages : debut : 8
+- Cabinet de Myst : 8
+- Eastwood : 7
+- Messages : actions : 7
+- Messages : cooking : 7
+- Messages : cuisine : 7
+- Messages : fishing : 7
+- Messages : forge : 7
+- Messages : chariots : 7
+- Tutoriel et explications : 7
+- Ackbar : 6
+- Messages : economy : 6
+- Messages : level : 6
+- Messages : mail : 6
+- Messages : ecole : 6
+- Visite d’Igor (marteau) : 6
+- Messages : divers : 5
+- Messages : rouky : 5
+- Messages : wild : 5
+- Objets perdus (chariots) : 5
+- Intro (train et Maire) : 5
+- Messages : brawl : 4
+- Messages : chests : 4
+- Messages : furniture : 4
+- Messages : market : 4
+- Messages : parc : 4
+- Messages : stair : 4
+- Clavier (téléphone) : 4
+- Forge d’Igor : 4
+- Messages : alchemy : 3
+- Messages : coach : 3
+- Messages : farming : 3
+- Messages : grange : 3
+- Messages : player : 3
+- Messages : pots : 3
+- Messages : raoul : 3
+- Messages : repair : 3
+- Messages : social : 3
+- Messages : stand : 3
+- Messages : zoo : 3
+- Bâtiments fermés : 3
+- Décor (examiner) : 3
+- Épée de Jojo : 3
+- Messages : blockers : 2
+- Messages : coopjob : 2
+- Messages : dedale : 2
+- Messages : duel : 2
+- Messages : succes : 2
+- Messages : fete : 2
+- Messages : gforet : 2
+- Messages : mounds : 2
+- Messages : nature : 2
+- Messages : placement : 2
+- Messages : resto : 2
+- Messages : skills : 2
+- Messages : veto : 2
+- Messages : week1 : 2
+- Messages : perdu : 2
+- Heure partagée (multi) : 2
+- Troll des bois : 2
+- Gemmes : 2
+- Farm Ball : 2
+- Messages : reseau : 1
+- Messages : animals : 1
+- Messages : camp : 1
+- Messages : craftquests : 1
+- Messages : daily : 1
+- Messages : equip : 1
+- Messages : etal : 1
+- Messages : foret : 1
+- Messages : golgolas : 1
+- Messages : intro : 1
+- Messages : inventory : 1
+- Messages : jobs : 1
+- Messages : resources : 1
+- Messages : parfait : 1
+- Messages : wishes : 1
+- Messages : calendarPanel : 1
+- Messages : homePanel : 1
+- Messages : inventoryGrid : 1
+- Messages : histoire : 1
+- Rêves : 1
+- Fantôme : 1
+- Black jack (Franck) : 1
+- Anniversaires : 1
