@@ -23,7 +23,11 @@ export function createEmotes({ g, send }) {
   const form = ov.querySelector('form'), input = form.querySelector('input');
   const close = () => { ov.classList.remove('on'); form.hidden = true; input.blur(); };
   const post = (kind, t) => { setBubble(g.selfBubbleHolder ||= {}, t); g.selfBubble = g.selfBubbleHolder.bubble; send(kind, { id: g.uid, [kind === 'chat' ? 't' : 'e']: t }); };
-  btn.addEventListener('pointerup', e => { e.stopPropagation(); ov.classList.add('on'); });
+  /* 24/12 (l'utilisateur) : en solo, pas de défis (⚔️ duel, 🕹️ Farm Ball) : on les retire de la roue et on répartit les autres */
+  const roue = () => { const solo = !(g.S.game && g.S.game.mode === 'multi'), L = [...ov.querySelectorAll('.emo-roue > [data-e]')];
+    for (const b of L) b.hidden = solo && (b.dataset.e === '⚔️' || b.dataset.e === '🕹️');
+    const vis = L.filter(b => !b.hidden); vis.forEach((b, i) => b.style.setProperty('--a', (i / vis.length) * 360 + 'deg')); };
+  btn.addEventListener('pointerup', e => { e.stopPropagation(); roue(); ov.classList.add('on'); });
   ov.addEventListener('pointerup', e => {
     const b = e.target.closest('[data-e]');
     if (b) { if (b.dataset.e === '⚔️') { askDuel(g); close(); } else if (b.dataset.e === '🤝') { askTrade(g); close(); } else if (b.dataset.e === '🕹️') { const p = nearestPlayer(g); if (p) g.bus.emit('ballDuel', p); close(); } else if (b.dataset.e === '💬') { form.hidden = false; setTimeout(() => input.focus(), 30); } else { post('emote', b.dataset.e); close(); } e.stopPropagation(); return; }

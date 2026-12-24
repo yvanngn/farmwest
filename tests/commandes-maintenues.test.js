@@ -82,3 +82,8 @@ test('24/12 : l\'enclos de Manu se remplit en plusieurs fois (bois et pierres d�
   for (let i = 0; i < ENCLOS_MANU.coups; i++) hammerEnclos(g);
   assert.equal(S.manu.enclos, 1);
 });
+
+test('24/12 : en solo, la roue des émojis n\'a plus les défis ⚔️ et 🕹️', () => {
+  const src = readFileSync(new URL('../src/ui/emotes.js', import.meta.url), 'utf8');
+  assert.match(src, /b\.hidden = solo && \(b\.dataset\.e === '⚔️' \|\| b\.dataset\.e === '🕹️'\)/);
+});

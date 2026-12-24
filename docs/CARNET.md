@@ -704,3 +704,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 24/12 : cuir et laiton, suite : grandes fenêtres (.panel, .box) en cuir à couture dorée et triple liseré laiton, boutons des fenêtres en cuir (choisi en laiton) ; icônes gravées en SVG sur carte, menu, sac, recettes, quêtes (play.html).
 - 24/12 : main gravée (SVG) sur le bouton d'action quand rien n'est en main ; les outils et objets gardent leurs icônes pixel art.
 - 24/12 : cadre du haut à gauche (#hud) plus grand (13-16 px) ; caché pendant une bulle ou une fenêtre (il passait dessous) ; #hud ajouté au garde-fou des superpositions.
+- 24/12 : (annulé : Noël en solo sans défis — malentendu) ; en solo, la roue des émojis n'a plus ⚔️ (duel) ni 🕹️ (Farm Ball) (emotes.js, roue()).
