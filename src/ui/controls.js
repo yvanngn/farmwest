@@ -1,3 +1,4 @@
+const MAIN_GRAVEE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-3 7-6.5 7S5 17 5 14v-2.5a1.5 1.5 0 0 1 3 0V13"/></svg>';   // 24/12
 // Commandes tactiles : joystick analogique (gauche), bouton d'action + accès aux roues (droite).
 import { $ } from './dom.js';
 import { heldAct } from '../systems/movement.js';
@@ -85,7 +86,8 @@ export function createControls(g, input, { onAct, onRun, onRelease, frontTool, o
   $('#bItems').onclick = onItems;   // les outils sont dans la barre du bas (hotbar.js)
 
   return {
-    setAction(html) { const el = $('#bActIcon'); if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } },
+    setAction(html) { if (html === '❔' || html === '✋' || !html) html = MAIN_GRAVEE;   /* 24/12 (cuir et laiton) : la main gravée quand rien n'est en main */
+      const el = $('#bActIcon'); if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } },
     show() { $('#controls').style.display = ''; }
   };
 }

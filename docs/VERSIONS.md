@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.261** — 2026-12-24 19:19 — Main gravée sur le bouton d'action
 - **0.6.260** — 2026-12-24 19:17 — Fenêtres en cuir, icônes gravées
 - **0.6.259** — 2026-12-24 19:14 — Interface cuir et laiton
 - **0.6.258** — 2026-12-24 18:50 — Combats façon carnet du pisteur

@@ -1014,3 +1014,5 @@ body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) :is(#hearts, #xpFeed, #toast),
 .panel:not(.battle) button:not(.rond):not(.card) { background: linear-gradient(180deg, #6a4024, #4a2a16); border: 1px solid #8a6a3a; box-shadow: 0 2px 0 var(--cuir-fonce), inset 0 1px 0 rgba(255, 220, 160, .18); color: #f3e6c8 }
 .panel:not(.battle) button:not(.rond):not(.card):hover { background: linear-gradient(180deg, #7a4c2c, #55301a); border-color: #e8c26a }
 .panel:not(.battle) button.on, .panel:not(.battle) button.primaire { background: linear-gradient(180deg, #f2d488, #c99a44 60%, #a8782e) !important; color: #2a160a !important; border-color: #6a4416 !important; text-shadow: 0 1px 0 rgba(255, 240, 200, .6) }
+#bActIcon .ico { width: 58%; height: 58%; display: block; margin: auto; color: #f3e6c8; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)) }
+#bActIcon img.pix { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .55)) }
