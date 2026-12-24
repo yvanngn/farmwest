@@ -1,3 +1,15 @@
+import { defisTick } from './systems/defis.js';   // 25/12
+import { agenda, releve, completion } from './systems/agenda.js';
+import { AGENDA_TXT } from './data/agenda.js';
+import { fill as fillTxt } from './data/messages.js';
+// 25/12 : en arrivant dans la partie, le carnet du jour ; après plus d'un jour d'absence (temps réel), l'accueil du retour et un petit cadeau (💡 100 $)
+function accueil(g) {
+  const S = g.S; if (!S || introActive(S)) return; const maintenant = Date.now(), vu = S.vuLe || 0; S.vuLe = maintenant; g.releve ||= releve(S);
+  if (!vu) return;
+  const jours = Math.floor((maintenant - vu) / 864e5), L = [...agenda(S, g.now()), fillTxt(AGENDA_TXT.complet, completion(S))];
+  if (jours >= 1) { S.money = (S.money || 0) + 100; g.bus.emit('say', { name: AGENDA_TXT.titreRetour, color: '#ffdf8a', lines: [fillTxt(AGENDA_TXT.absence, { n: jours }), L.join('\n'), fillTxt(AGENDA_TXT.cadeau, { quoi: '100 $' })] }); g.bus.emit('inv'); }
+  else g.bus.emit('say', { name: AGENDA_TXT.titre, color: '#ffdf8a', lines: [L.join('\n')] });
+}
 import { saraTick } from './systems/sara.js';   // 25/12
 import { harryTick } from './systems/harry.js';   // 25/12
 import { jojoTick } from './systems/jojo.js';   // 24/12
@@ -378,7 +390,7 @@ g.bus.on('restoreConflit', async () => {
 // 04/12 (chantier 5, I5) : revenir à une ancienne version (historique du serveur) ou charger une partie exportée.
 // La version actuelle va dans la copie de secours (« Version de secours » dans ⚙) : rien n'est perdu.
 // 04/12 (patch 0.7) : fêtes de l'année : mini-jeux, règle expliquée par le Maire en arrivant, annonce le matin
-g.bus.on('minijeu', o => ouvrirMiniJeu({ ...o, rnd: Math.random }));
+g.bus.on('minijeu', o => ouvrirMiniJeu({ ...o, rnd: Math.random, sfx: n => g.bus.emit('sfx', n) }));   // 25/12 : les mini-jeux ont leurs sons
 g.bus.on('newDay', () => { const a = annonceFete(g.S); if (a) setTimeout(() => g.bus.emit('toast', a), 1500); });
 setInterval(() => { if (!started || !g.S) return; const L = regleDuMaire(g); if (L) { const m = g.npcs.chef; g.bus.emit('say', { name: (m && m.name) || 'Le Maire', color: m && m.color, voice: m && m.voice, lines: L }); } }, 1000);
 g.bus.on('miseDeCote', () => { if (store && game) try { store.setItem(localKey(game.id) + ':conflit', JSON.stringify({ from: 'avant la partie rapide', at: Date.now(), S: JSON.parse(JSON.stringify(g.S)) })); } catch { /* rien */ } });   // 04/12 (I10)
@@ -546,6 +558,7 @@ async function begin() {
   initOffres(g.S); initFil(g.S);   // 17/12
   if (!g.S.xpQuests) seedQuestXp(g.S, QUESTS);   // lot 8 : ce qui est déjà fait ne rapporte pas d'XP d'un coup
   syncForest(g.S); syncZones(g.S);   // 04/12 (I8) : tracés de la semaine et de la saison dès le chargement
+  setTimeout(() => accueil(g), 2500);   // 25/12 : carnet du jour (et accueil du retour)
   started = true; g.inGame = true; custom.close(); hud.show(); hotbar.show(); renderer.initWeather(); ensureOrders(g); levelMails(g, levelOf(g.S.pxp || 0));   /* 25/11 : parties déjà au niveau 3 */
   if (net.sb && net.uid) { playerMarket = createPlayerMarket(net.sb, net.uid, g); await upsertProfile(net.sb, net.uid, g.S); if (game && game.mode === 'multi') { g.uid = net.uid; const gid = game.id, api = net.sb; g.lotApi = { list: () => api.req('game_lots', { game: gid }), claim: lot => api.req('claim_lot', { game: gid, lot }) }; mp = createMultiplayer({ sb: net.sb, uid: net.uid, g, world: game.id }); mp.join(); } }
   doSave(false);
@@ -638,7 +651,7 @@ function frame(now) {
     renderer.updateParticles(dt);
     { const V = farmView(g); if (V) { const real = g.S, ro = g.others; g.S = V; g.others = othersInView(ro, V.farmLot, real.farmLot); try { renderer.render(now); } finally { g.S = real; g.others = ro; setFarmLot(real.farmLot); } } else renderer.render(now); }   // 25/11 : chez un voisin, on voit SA ferme
     // 20/11 : le cadre en haut à gauche reste affiché tout le temps (la caméra suit le héros jusqu'aux bords)
-    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {tirerCoup(g); jojoTick(g); harryTick(g); saraTick(g); igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); mystAnimauxTick(g); flashTick(g); ed2Tick(g); familleTick(g); if (!dialog.isOpen && !g.battle) { journalTick(g); remyTick(g); lunaFranckTick(g); haileyTick(g); edTick(g); bateeTick(g); } ecoleTick(g); if (!dialog.isOpen) { pisteTick(g); grizzlyTick(g); } axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); debutTick(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
+    if ((hudT += dt) > 0.25) { hudT = 0; if (started && !introActive(g.S)) {tirerCoup(g); jojoTick(g); harryTick(g); saraTick(g); defisTick(g); igorTick(g, dialog.isOpen || invGrid.isOpen()); fantomeTick(g); mystAnimauxTick(g); flashTick(g); ed2Tick(g); familleTick(g); if (!dialog.isOpen && !g.battle) { journalTick(g); remyTick(g); lunaFranckTick(g); haileyTick(g); edTick(g); bateeTick(g); } ecoleTick(g); if (!dialog.isOpen) { pisteTick(g); grizzlyTick(g); } axeHint(g, dialog.isOpen || invGrid.isOpen()); if (!dialog.isOpen && !g.cutscene && !invGrid.isOpen()) { const tid = nextToolTuto(g.S); if (tid) g.bus.emit('say', { name: 'Conseil', color: '#ffdf8a', lines: toolTutoLines(g.S, tid), onEnd: () => invGrid.open('outils', tid) }); }   /* 03/12 (lot 6) : tuto de chaque nouvel outil */ if (week1Tick(g)) g.bus.emit('toast', '📬 Une lettre du Maire t’attend dans la boîte aux lettres !'); week1Rewards(g); debutTick(g); questXpTick(g, QUESTS); letterTick(g); rockLetterTick(g); standTick(g); if (!dialog.isOpen) { etalTick(g); feteTick(g); } yvanGift(g); } g.previewTool = previewTool(); hud.update(); { const v = $('#vitals'); if (v) v.style.visibility = introActive(g.S) ? 'hidden' : ''; } repairPanel.update(started && !dialog.isOpen && !document.querySelector('.overlay.on')); if (started) homePanel.update(); }
   }
   if (custom.isOpen()) custom.draw(now);
   if (title.isOpen()) title.draw(now);

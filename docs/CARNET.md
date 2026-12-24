@@ -727,3 +727,9 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 
 ## 25/12 — Histoire de Sara (trame de l'utilisateur, 🆕)
 - 2 Amy (3 bleuets, posés sur la tombe d'Amy, cimetière x9 y14 💡) · 4 leçons de Hailey (10 baies + 2 tisanes) · 6 l'essai (lapin sauvage, prairie de la montagne x30 y20 💡 ; finit mal, plus d'essais sur les animaux) · 8 cobayes (hésite pour les prisonniers ; cage : chaque combat gagné = 1 cobaye ; 5 à rapporter) · 10 fin (2 potions de vie, 3 potions), puis chaque semaine 3 cobayes contre une récompense tournante (argent, potions, foin, laine de lapin, tisanes 💡). Code : `data/sara.js`, `systems/sara.js`.
+
+## 25/12 — « Savoir quoi faire, envie de revenir » (demande de l'utilisateur : « fais tout »)
+- `systems/agenda.js` + `data/agenda.js` (🆕) : carnet du jour (bulle à l'arrivée, `accueil` dans main.js), accueil du retour après 1 jour réel (💡 +100 $, `S.vuLe`), complétion en % (succès), résumé de la journée et carnet de demain dans la nuit (`n.bilan`, `n.demain`, time.js), ❗ au-dessus d'un habitant dont l'histoire a une étape prête (`histoirePrete`, renderer), « Son histoire » dans la fiche des Liens (`suiviHistoire`).
+- `systems/defis.js` : 3 défis par semaine d'après les stats (💡 objectifs et récompenses `DEFIS`).
+- Sons tir/verre branchés dans le jeu des bouteilles (mini-jeux reçoivent `sfx`). Robot : Jojo, Harry, Sara (gestes et étapes).
+- Pas fait : ramassage automatique (risque de gêne, à décider), réduction des grosses images (taille d'affichage à mesurer).

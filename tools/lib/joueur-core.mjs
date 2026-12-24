@@ -87,7 +87,9 @@ import { MYST_ETAPES } from '../../src/data/myst.js'; import { LUNA_ETAPES, FRAN
 import { familleIci, familleTick } from '../../src/systems/famille.js'; import { remyIci, remyTick } from '../../src/systems/remy.js'; import { achilleeIci, haileyTick } from '../../src/systems/hailey.js';
 import { animauxIci, mystTick, enFlash, flashIci, flashTick } from '../../src/systems/myst.js'; import { harnaisIci, chevalEd, edTick } from '../../src/systems/ed.js'; import { rdvIci, rdvSpot, lunaFranckTick } from '../../src/systems/lunafranck.js';
 import { clientsIci, ed2Tick, afficheAnnonce } from '../../src/systems/ed2.js'; import { enclosOuvert, hammerEnclos } from '../../src/systems/manu.js'; import { ENCLOS_MANU } from '../../src/data/manu.js';
-export const HISTOIRES = [['igor', IGOR_ETAPES], ['hailey', HAILEY_ETAPES], ['suzie', SUZIE_ETAPES], ['jade2', JADE_ETAPES], ['ed', ED_ETAPES], ['ed2', ED2_ETAPES], ['remy', REMY_ETAPES], ['manu', MANU_ETAPES], ['myst', MYST_ETAPES], ['luna', LUNA_ETAPES], ['franck', FRANCK_ETAPES], ['simplet', SIMPLET_ETAPES]];   // 22/12 : histoires des habitants
+export const HISTOIRES = [['igor', IGOR_ETAPES], ['hailey', HAILEY_ETAPES], ['suzie', SUZIE_ETAPES], ['jade2', JADE_ETAPES], ['ed', ED_ETAPES], ['ed2', ED2_ETAPES], ['remy', REMY_ETAPES], ['manu', MANU_ETAPES], ['myst', MYST_ETAPES], ['luna', LUNA_ETAPES], ['franck', FRANCK_ETAPES], ['simplet', SIMPLET_ETAPES], ['jojo', JOJO_ETAPES], ['harry', HARRY_ETAPES], ['sara', SARA_ETAPES]];   // 25/12 : Jojo, Harry, Sara
+import { JOJO_ETAPES } from '../../src/data/jojo.js'; import { HARRY_ETAPES } from '../../src/data/harry.js'; import { SARA_ETAPES } from '../../src/data/sara.js';
+import { jojoIci, jojoTick } from '../../src/systems/jojo.js'; import { harryIci, harryTick } from '../../src/systems/harry.js'; import { saraIci, saraTick } from '../../src/systems/sara.js';   // 22/12 : histoires des habitants
 import { BERRY_PICK } from '../../src/data/recipes.js';
 import { LEVELS } from '../../src/systems/level.js';
 
@@ -480,8 +482,8 @@ const STRATS = [
   // chat de Jade, raiponce et dodo de Remy, achillée de Hailey, bêtes de Myst, harnais et cheval d'Ed, rendez-vous de Franck) et laisser le jeu réagir
   { n: 'histoires : gestes dans le monde', serves: [], want: () => g.histDay !== day(), run: () => {   /* 24/12 : même fatigué (ce ne sont que des pas) */
     g.histDay = day(); const m0 = g.S.minute, sc0 = g.S.scene; let fait = 0;
-    const spots = () => [...familleIci(g.S), ...remyIci(g.S), ...achilleeIci(g.S), ...animauxIci(g.S), ...harnaisIci(g.S), ...clientsIci(g.S)];
-    const ticks = () => { for (const f of [familleTick, remyTick, haileyTick, mystTick, edTick, lunaFranckTick, ed2Tick]) { const r = safe('geste', () => f(g)); if (r) fait++; } };
+    const spots = () => [...familleIci(g.S), ...remyIci(g.S), ...achilleeIci(g.S), ...animauxIci(g.S), ...harnaisIci(g.S), ...clientsIci(g.S), ...jojoIci(g.S), ...harryIci(g.S), ...saraIci(g.S)];
+    const ticks = () => { for (const f of [familleTick, remyTick, haileyTick, mystTick, edTick, lunaFranckTick, ed2Tick, jojoTick, harryTick, saraTick]) { const r = safe('geste', () => f(g)); if (r) fait++; } };
     for (const sc of Object.keys(SCENES)) {
       g.S.scene = sc; let L = spots(); const c = safe('', () => chevalEd(g.S, g.now() / 1000)); if (!L.length && !(c && c.scene === sc)) continue;
       g.S.scene = sc0; go(sc);

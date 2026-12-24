@@ -1,3 +1,5 @@
+import { suiviHistoire } from '../systems/agenda.js';   // 25/12 : journal des histoires
+import { AGENDA_TXT as AGT } from '../data/agenda.js';
 import { combatLvl, bonusDef } from '../systems/combatlvl.js';   // 24/12
 import '../systems/quests.js';   // en premier : quests.js et fil.js s'importent l'un l'autre
 import { JOURNAL, JOURNAL_TXT } from '../data/fil.js';
@@ -292,6 +294,7 @@ export function createMenu(g, opts) {
           <div>${'❤️'.repeat(h) + '🤍'.repeat(Math.max(0, 10 - h))}</div>
           <small>${pts % POINTS_PER_HEART}/${POINTS_PER_HEART} vers le prochain cœur · aujourd'hui : ${r.talked ? '💬 ✔' : '💬 —'}</small>
           ${life ? `<h4>Ce que je sais ${n.de || 'de lui'}</h4><ul class="vie">${life}</ul>` : ''}
+          ${(H => !H ? '' : `<h4>${esc(AGT.histTitre)}</h4><ul class="vie">${H.faites.map(t => `<li>${esc(mfill(AGT.histFaite, { titre: t }))}</li>`).join('')}<li>${esc(!H.suite ? AGT.histFin : H.suite.enCours ? mfill(AGT.histEnCours, { titre: H.suite.titre }) : mfill(AGT.histSuite, { h: H.suite.h }))}</li></ul>`)(suiviHistoire(S, id))}
           ${(b => b.length ? `<h4>📖 Sa bio</h4><ul class="vie">${b.map(t => `<li>${esc(genre(t, S))}</li>`).join('')}</ul>` : '')(bioParts(id, h))}</div>`);   // 27/11 (lot 3, [27]) : un morceau de bio par cœur
       };
       // 27/11 (soir, demande de l'utilisateur) : une grille de portraits (bien visible sur téléphone) ; toucher un portrait ouvre sa fiche

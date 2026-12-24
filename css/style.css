@@ -239,7 +239,7 @@ img.pix { width: 1.15em; height: 1.15em; image-rendering: pixelated; vertical-al
 #dlg.on { display: block; animation: monteC .2s ease-out }
 #dlg.on.attend { display: none }   /* 23/12 : jamais par-dessus une fenêtre (dialog.js) */
 #dlgName { font: 400 clamp(20px, 5.4vmin, 28px) var(--f-logo); letter-spacing: .03em; text-shadow: 0 0 10px currentColor, 0 2px 0 #1b1226; margin-bottom: 4px }
-#dlgText { font: 600 clamp(16px, 4.2vmin, 20px)/1.4 var(--f-texte); color: #fdf6e8; text-shadow: 0 2px 2px rgba(0,0,0,.6); padding-right: 1.4em }
+#dlgText { font: 600 clamp(16px, 4.2vmin, 20px)/1.4 var(--f-texte); color: #fdf6e8; text-shadow: 0 2px 2px rgba(0,0,0,.6); padding-right: 1.4em; white-space: pre-line }   /* 25/12 : retours à la ligne (carnet du jour) */
 #dlgNext { position: absolute; right: 16px; bottom: 10px; color: var(--or-vif); font-size: 20px; animation: clignote 1s ease-in-out infinite }
 #dlgChoices { display: flex; flex-direction: column; gap: 6px; margin-top: 8px }
 #dlgChoices:empty { display: none }
@@ -579,6 +579,9 @@ body.bande[data-nrj="vert"] #nrjVert { bottom: calc(var(--bande) + var(--pad) * 
 /* 22/11 : récapitulatif des ventes de l'étal, la nuit */
 #ovNight .nuit-ventes { margin: 4px auto 14px; padding: 10px 14px; max-width: 360px; text-align: left; background: rgba(255,223,138,.08); border: 1px solid rgba(255,223,138,.35); border-radius: 10px }
 #ovNight .nuit-ventes h3 { margin: 0 0 4px; font-size: 15px; color: #ffdf8a }
+#ovNight .nuit-carnet { margin: 4px auto 14px; padding: 10px 14px; max-width: 360px; text-align: left; background: rgba(255,223,138,.08); border: 1px dashed rgba(255,223,138,.45); border-radius: 10px; font-size: 14px }
+#ovNight .nuit-carnet h3 { margin: 6px 0 4px; font-size: 15px; color: #ffdf8a }
+#ovNight .nuit-carnet ul { margin: 0; padding-left: 18px }   /* 25/12 : résumé de la journée et carnet de demain */
 #ovNight .nuit-ventes p { margin: 0 0 6px }
 #ovNight .nuit-total { color: #9ae070; font-size: 17px }
 #ovNight .nuit-ventes ul { list-style: none; margin: 0; padding: 0; max-height: 9.5em; overflow-y: auto; font-size: 13px }

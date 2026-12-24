@@ -46,8 +46,10 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - Une journée dure **environ 15 minutes** (6 h → 1 h du matin). La nuit tombe à 18 h.
 - Un mois (une saison) dure **30 jours** ; la semaine va du **lundi au dimanche**. Le week-end, les habitants se promènent en ville ou à la plage.
 - **Énergie** : chaque coup d'outil en coûte. Plus ton niveau monte, moins chaque effort coûte (−3 % par niveau, jusqu'à −30 %) et plus tu casses vite (−2 % de temps entre deux coups par niveau, jusqu'à −20 %). On la regagne en dormant (tente ou lit) et en mangeant ou en buvant. Manger rend aussi de la vie. **Énergie maximale : 100, puis 120 au niveau 5** (cadeau par courrier).
+- **Carnet du jour** (25/12) : en arrivant dans la partie, une bulle « 📋 Aujourd’hui » dit les choses utiles du jour (cultures prêtes, habitants qui ont une histoire à raconter, fête, anniversaire, Raoul, quête du panneau, défi de la semaine) et où en est la complétion (succès). Après plus d’un jour d’absence, un petit cadeau de retour (100 $).
+- **Défis de la semaine** : trois défis chaque lundi (récolter, vaincre des monstres, fabriquer, cueillir, coups de main…), payés dès qu’ils sont réussis.
 - **Pas couché à 1 h** : réveil à la clinique, et Hailey se fait payer.
-- **La nuit** : les objets laissés au sol disparaissent (les outils, eux, sont gardés) ; rêve ou prémonition, énergie qui remonte, sauvegarde automatique ; **Franck, le coursier de nuit**, apporte l'argent des ventes de l'étal.
+- **La nuit** : les objets laissés au sol disparaissent (les outils, eux, sont gardés) ; rêve ou prémonition, énergie qui remonte, sauvegarde automatique ; le résumé de ta journée (argent, cœurs, récoltes, monstres) et le carnet de demain ; **Franck, le coursier de nuit**, apporte l'argent des ventes de l'étal.
 
 ## 9. Outils
 | Outil | Où on l'obtient | Sert à |
@@ -174,6 +176,7 @@ Les niveaux 11 et 12 sont prêts (7 380 et 9 980 XP) mais **bloqués** : pour l'
 Le musée compte **5 collections de 10 pièces** (tableaux, sculptures, plantes rares, Égypte ancienne et **métaux rares**) et **les 10 lettres du Golden Richard**, au mur. Le squelette de T-rex se reconstitue avec les fossiles.
 
 ## 26. Habitants et amitié
+- **❗ au-dessus d’un habitant** : il a quelque chose à te dire (une étape de son histoire ou une scène de cœurs). Sa fiche (📓 Carnet → 💞 Liens) montre **son histoire** : étapes vécues, celle en cours, et à combien de cœurs arrive la suite.
 - **Liens** (menu → 📓 Carnet) : les portraits des habitants, triés par amitié ; toucher un portrait ouvre sa fiche (cœurs, ce qu'on sait de sa vie, bio).
 - L'amitié monte peu à peu : en **parlant** (une discussion par jour), en livrant les **demandes** et en finissant les **quêtes** d'un habitant. 10 cœurs ; chaque palier dévoile un peu de sa vie. Elle ne baisse jamais si on oublie quelqu'un. Il n'y a plus de cadeaux à offrir (17/12).
 - **Myst** : grand, long manteau noir, renfermé et timide, peu sûr de lui ; on l'entend dire qu'il a été abandonné petit. Il cherche du travail mais son allure effraie les patrons. Il aime les animaux. Son histoire (voir plus bas) finit **à 10 cœurs** par son rêve : la quête « Le cabinet vétérinaire de Myst » demande de bâtir le **cabinet vétérinaire** sur le terrain réservé du centre-ville.

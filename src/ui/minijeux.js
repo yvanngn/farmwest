@@ -282,7 +282,7 @@ function flechettes({ Z, info, fin, rnd, t, contre }) {
 }
 
 // 24/12 : les leçons de tir de Jojo : 5 bouteilles sur la barrière, un viseur qui glisse ; 7 balles pour les toucher toutes
-function bouteilles({ Z, info, fin, t }) {
+function bouteilles({ Z, info, fin, t, sfx = () => {} }) {
   const W = 300, Hh = 120, cv = H('canvas', { width: W, height: Hh, style: 'touch-action:none;max-width:100%;image-rendering:pixelated' }), c = cv.getContext('2d');
   const B = [0, 1, 2, 3, 4].map(i => ({ x: 34 + i * 58, ok: true, chute: 0 })); let vx = 0, dir = 1, balles = 7, touches = 0, fini = false;
   const aff = H('p', { style: 'font-size:18px' }), go = H('button', { textContent: JOJO_TXT.jeuTirer, className: 'primaire', style: 'min-width:140px;min-height:52px;font-size:20px' });
@@ -293,7 +293,7 @@ function bouteilles({ Z, info, fin, t }) {
     for (const b of B) { if (!b.ok && b.chute > 6) continue; const y = 46 + b.chute * 4; c.save(); c.translate(b.x, y); c.rotate(b.chute * .25); c.fillStyle = b.ok ? '#3a8a5a' : '#6ac08a'; c.fillRect(-6, 0, 12, 28); c.fillRect(-3, -10, 6, 10); c.fillStyle = '#e8e0c8'; c.fillRect(-5, 10, 10, 8); c.restore(); }
     c.strokeStyle = '#7a1a14'; c.lineWidth = 2; c.beginPath(); c.arc(vx, 58, 11, 0, 7); c.moveTo(vx - 16, 58); c.lineTo(vx + 16, 58); c.moveTo(vx, 42); c.lineTo(vx, 74); c.stroke(); };
   t(setInterval(() => { if (fini) return; vx += dir * 3.2; if (vx > W - 10 || vx < 10) dir = -dir; for (const b of B) if (!b.ok && b.chute <= 6) b.chute += .5; dessin(); }, 30));
-  go.onclick = () => { if (fini || balles <= 0) return; balles--; const b = B.find(b => b.ok && Math.abs(b.x - vx) < 9);
+  go.onclick = () => { if (fini || balles <= 0) return; balles--; sfx('tir'); const b = B.find(b => b.ok && Math.abs(b.x - vx) < 9); if (b) setTimeout(() => sfx('verre'), 60);
     if (b) { b.ok = false; touches++; maj(JOJO_TXT.jeuTouche); } else maj(JOJO_TXT.jeuRate);
     if (touches >= 5) { fini = true; setTimeout(() => fin(true), 500); } else if (balles <= 0) { fini = true; setTimeout(() => fin(false), 500); } };
   maj(); Z.append(cv, aff, go); dessin();

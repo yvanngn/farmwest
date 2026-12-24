@@ -1,3 +1,4 @@
+import { agenda, bilan, releve } from './agenda.js';   // 25/12
 import { chariotNewDay } from './chariots.js';
 import { ghostNuit } from './ghost.js';
 import { manaTick } from './magie.js';
@@ -89,6 +90,7 @@ export function pickDream(g) {
 }
 export function nightTransition(g, from) {
   const S = g.S, n = { from: Math.max(0, Math.round(from)), to: Math.round(S.energy), max: S.maxE, dream: genre(pickDream(g), S), name: S.name, paid: (S.stand && S.stand.paid) || null };   // 22/11 : récapitulatif des ventes de l'étal
+  n.bilan = bilan(S, g.releve); n.demain = agenda(S, g.now()); g.releve = releve(S);   // 25/12 : le résumé de la journée et le carnet de demain
   g.bus.emit('night', n); return n;
 }
 
