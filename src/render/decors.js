@@ -40,8 +40,9 @@ export function retryDecors(base = 'assets/decors/') {
 export const decor = n => { const i = IM[n]; return i && i.complete && i.naturalWidth ? i : null; };
 // Image réduite à w × h pixels d'écran (réduction en plusieurs passes, nette).
 let SCALES = 0; export const newDecorFrame = () => { SCALES = 0; };
+// 25/12 : outil tools/decors-taille.mjs : largeur dans le monde la plus grande de chaque décor
+const mesure = (n, w) => { if (typeof window !== 'undefined' && window.__mesureDecors) window.__mesureDecors[n] = Math.max(window.__mesureDecors[n] || 0, w); };
 function scaled(n, w, h) {
-  if (typeof window !== 'undefined' && window.__mesureDecors) { const M = window.__mesureDecors; M[n] = Math.max(M[n] || 0, w / (window.__echelle || 1)); }   // 25/12 : outil tools/decors-taille.mjs (taille d'affichage la plus grande)
   const k = n + ':' + w + 'x' + h; let c = CACHE.get(k); if (c) return c;
   if (++SCALES > 60) return null;   // 20/12 (perfs) : au plus 60 réductions par image ; le reste à l'image suivante
   const src = decor(n); if (!src) return null;
@@ -53,7 +54,7 @@ function scaled(n, w, h) {
 }
 // 20/12 (perfs) : un arbre et son ombre dans une seule petite toile (une copie par image au lieu de deux), refaite quand l'ombre tourne
 const ARBRES = new Map();
-export function drawDecorOmbre(c, n, cx, by, w, sx, sy, rx, ry, a, dx) {
+export function drawDecorOmbre(c, n, cx, by, w, sx, sy, rx, ry, a, dx) { mesure(n, w);
   const src = decor(n); if (!src) return false;
   const s = Math.abs(c.getTransform().a) || 1, h = w * src.naturalHeight / src.naturalWidth, k = n + ':' + s + ':' + w + ':' + rx + ':' + ry + ':' + a + ':' + Math.round(dx);
   let o = ARBRES.get(k);
@@ -66,7 +67,7 @@ export function drawDecorOmbre(c, n, cx, by, w, sx, sy, rx, ry, a, dx) {
   c.drawImage(o, cx + o.L, by + o.T, o.W, o.H); return true;
 }
 // Dessine le décor n, centré en cx, posé sur by (bas de l'image), large de w pixels du monde. Renvoie false si pas chargé.
-export function drawDecor(c, n, cx, by, w, flip = false) {
+export function drawDecor(c, n, cx, by, w, flip = false) { mesure(n, w);
   const src = decor(n); if (!src) return false;
   const s = Math.abs(c.getTransform().a) || 1, h = w * src.naturalHeight / src.naturalWidth;
   const im = scaled(n, Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s))); if (!im) return false;
@@ -79,7 +80,7 @@ export const decorH = (n, w) => { const i = decor(n); return i ? w * i.naturalHe
 // Décor tourné d'un angle (radians) autour de son centre (cx, cy), large de w pixels du monde.
 // 28/11 : une tranche [f0, f1] (fractions de la longueur) du décor n, centrée en (cx, cy) et tournée de ang ; w = longueur du décor entier.
 // o.vert : décor dessiné de haut en bas (le train vu du dessus), tranche prise en hauteur ; o.dlen : longueur de la tranche à l'écran.
-export function drawDecorPart(c, n, f0, f1, cx, cy, w, ang, o = {}) {
+export function drawDecorPart(c, n, f0, f1, cx, cy, w, ang, o = {}) { mesure(n, w);
   const src = decor(n); if (!src) return false;
   const s = Math.abs(c.getTransform().a) || 1, vert = !!o.vert;
   const th = vert ? w * src.naturalWidth / src.naturalHeight : w * src.naturalHeight / src.naturalWidth, dl = o.dlen != null ? o.dlen : (f1 - f0) * w;
@@ -89,7 +90,7 @@ export function drawDecorPart(c, n, f0, f1, cx, cy, w, ang, o = {}) {
   else { const sx = Math.round(f0 * im.width), sw = Math.max(1, Math.round(f1 * im.width) - sx); c.drawImage(im, sx, 0, sw, im.height, -dl / 2, -th / 2, dl, th); }
   c.restore(); return true;
 }
-export function drawDecorRot(c, n, cx, cy, w, ang) {
+export function drawDecorRot(c, n, cx, cy, w, ang) { mesure(n, w);
   const src = decor(n); if (!src) return false;
   const s = Math.abs(c.getTransform().a) || 1, im = scaled(n, Math.max(1, Math.round(w * s)), Math.max(1, Math.round(w * s))); if (!im) return false;
   c.save(); c.translate(cx, cy); c.rotate(ang); c.drawImage(im, -w / 2, -w / 2, w, w); c.restore(); return true;

@@ -8,9 +8,16 @@ from PIL import Image
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 M = json.load(open(os.path.join(R, 'sorties/decors-taille.json')))['max']
 essai = '--essai' in sys.argv; gain = 0
+# images aussi dessinées directement (bandes découpées, meubles des intérieurs, légumes, chevaux…) : jamais réduites
+import re, glob
+BRUT = set(); PREF = ('meuble_', 'lg_', 'mt_', 'jr_', 'cheval', 'pigeon', 'diligence', 'train', 'boss_', 'ani_', 'mob_')
+for f in glob.glob(os.path.join(R, 'src/render/*.js')):
+    if f.endswith('decors.js'): continue
+    for l in open(f, encoding='utf8'):
+        if 'drawImage' in l or 'naturalWidth' in l or 'naturalHeight' in l: BRUT.update(re.findall(r"decor\('([a-z0-9_]+)'\)", l))
 for n, w in sorted(M.items()):
     p = os.path.join(R, 'assets/decors', n + '.webp')
-    if not os.path.exists(p): continue
+    if not os.path.exists(p) or n in BRUT or n.startswith(PREF): continue
     im = Image.open(p); W, H = im.size; besoin = w * 8; k = 0
     while W / (2 ** (k + 1)) >= 2 * besoin and W / (2 ** (k + 1)) >= 32: k += 1
     if not k: continue
