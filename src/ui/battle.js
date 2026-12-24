@@ -13,7 +13,7 @@ export function createBattleUI(g, audio) {
   const ov = document.createElement('div'); ov.id = 'ovBattle'; ov.className = 'overlay';
   // 26/11 (demande de l'utilisateur) : sur téléphone, tout tient dans l'écran sans défiler ; le journal passe dans un onglet
   // (la dernière ligne reste visible dans l'onglet Combat). En paysage : la scène à gauche, le combat à droite.
-  ov.innerHTML = `<div class="panel box battle"><canvas id="btCv" width="320" height="150"></canvas>
+  ov.innerHTML = `<div class="panel box battle ff7"><canvas id="btCv" width="320" height="150"></canvas>
     <div class="bt-side"><div class="bt-tabs"><button data-tab="fight" class="on">⚔️ Combat</button><button data-tab="log">📜 Journal</button></div>
     <div class="bt-pane" data-pane="fight"><div id="btFoes" class="bt-foes"></div><div id="btAllies" class="bt-allies"></div><div id="btLast" class="bt-last"></div>
     <div class="bt-hero"><b id="btName"></b><div class="bt-bar vie"><i id="btHp"></i><span id="btHpT"></span></div><div class="bt-bar nrj"><i id="btEn"></i><span id="btEnT"></span></div><div class="bt-bar atb"><i id="btAtb"></i></div></div>

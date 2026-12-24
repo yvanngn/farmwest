@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.256** — 2026-12-24 18:30 — Combats façon Final Fantasy VII
 - **0.6.255** — 2026-12-24 18:15 — Ennemis tournés du bon côté
 - **0.6.254** — 2026-12-24 18:05 — Combats : coups spéciaux annoncés, effets, faiblesses, boss enragés
 - **0.6.253** — 2026-12-24 17:11 — Niveau de combat et armures forgées
