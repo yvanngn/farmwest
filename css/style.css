@@ -1003,3 +1003,14 @@ body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) :is(#hearts, #xpFeed, #toast),
 /* joystick : anneau de cuir discret */
 #stick { background: radial-gradient(circle, rgba(42, 22, 10, .35), rgba(42, 22, 10, .1) 70%) !important; border: 2px dashed var(--couture) !important; box-shadow: 0 0 0 3px rgba(42, 22, 10, .55) !important }
 #knob { background: var(--laiton) !important; box-shadow: 0 0 0 3px var(--cuir-fonce), 0 3px 6px rgba(0, 0, 0, .5) !important; border: 0 !important }
+/* 24/12 (cuir et laiton, suite) : icônes gravées au trait sur les boutons de laiton */
+#topbtns button .ico, .rond .ico { width: 56%; height: 56%; display: block; margin: auto; pointer-events: none; filter: drop-shadow(0 1px 0 rgba(255, 240, 200, .5)) }
+/* les grandes fenêtres : cuir sombre à couture dorée */
+.box:not(#hud), .panel:not(.battle) { background: radial-gradient(ellipse at 30% 0%, rgba(255, 220, 160, .07), transparent 60%), linear-gradient(180deg, #4e2c17, #3a2010) !important;
+  border: 2px dashed var(--couture) !important; border-radius: 9px; box-shadow: 0 0 0 4px var(--cuir-fonce), 0 0 0 6px #8a5e22, 0 0 0 8px var(--cuir-fonce), 0 10px 26px rgba(0, 0, 0, .6), inset 0 0 30px rgba(0, 0, 0, .5) !important }
+.panel:not(.battle) h2, .panel:not(.battle) h3 { color: #f0d080 }
+.panel:not(.battle) p, .panel:not(.battle) li, .panel:not(.battle) .info { font-family: var(--f-ancien); font-size: 1.04em }
+/* onglets et boutons des fenêtres : cuir, et laiton pour le bouton choisi */
+.panel:not(.battle) button:not(.rond):not(.card) { background: linear-gradient(180deg, #6a4024, #4a2a16); border: 1px solid #8a6a3a; box-shadow: 0 2px 0 var(--cuir-fonce), inset 0 1px 0 rgba(255, 220, 160, .18); color: #f3e6c8 }
+.panel:not(.battle) button:not(.rond):not(.card):hover { background: linear-gradient(180deg, #7a4c2c, #55301a); border-color: #e8c26a }
+.panel:not(.battle) button.on, .panel:not(.battle) button.primaire { background: linear-gradient(180deg, #f2d488, #c99a44 60%, #a8782e) !important; color: #2a160a !important; border-color: #6a4416 !important; text-shadow: 0 1px 0 rgba(255, 240, 200, .6) }
