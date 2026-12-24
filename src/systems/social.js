@@ -252,6 +252,8 @@ export function routineSpot(n, k) {
   const ecart = p => { const C = [[0, 0], [1, 0], [-1, 0], [0, 1], [2, 0], [-2, 0], [1, 1], [-1, 1], [0, -1], [2, 1], [-2, 1], [1, -1], [-1, -1]];
     const ok = ([a, b]) => { const t = tileAt(p.scene, Math.floor(p.x + a), Math.floor(p.y + b)); return t != null && !SOLID_TILES.includes(t); };
     const libres = C.filter(ok); const [a, b] = libres.length ? libres[ix % libres.length] : [0, 0]; return { ...p, x: p.x + a, y: p.y + b }; };
+  if (k === 'place' && n.id === 'ivan') { const c = routineSpot({ id: 'chef' }, 'place'), libre = dx => { const t = tileAt(c.scene, Math.floor(c.x + dx), Math.floor(c.y)); return t != null && !SOLID_TILES.includes(t); };   // 24/12 (l'utilisateur) : le dimanche matin, Ivan se tient à côté de Manuel (plus l'un dans l'autre)
+    return { ...c, x: c.x + (libre(1) ? 1 : -1) }; }
   if (k === 'place') return ecart(LEISURE_SAT[h % LEISURE_SAT.length]);
   if (k === 'dimanche') return ecart(LEISURE_SUN[h % LEISURE_SUN.length]);
   if (k === 'mairie') return { scene: 'town', x: TOWN_B.W.x + TOWN_B.W.w / 2, y: TOWN_B.W.y + TOWN_B.W.h + .7 };   // 02/12 : devant la porte de la mairie

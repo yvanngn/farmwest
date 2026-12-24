@@ -719,3 +719,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - Routines : marche ajoutée pour les habitants à `routine` (Jade, Mme Lilly…) et pour les sorties du week-end des travailleurs. Restent : Ivan/Manuel même case le dimanche matin, Suzie boulangerie → Ed le dimanche midi.
 - Audit zones : sortie est de la ferme = gros arbre (attendu) ; saloon noir = capture pendant un fondu.
 - Nettoyage : `filFini`, `estMont` retirés ; 15 états d'histoires ajoutés à `defaultState()` (null).
+- 24/12 nuit : Ivan à côté de Manuel le dimanche matin ; vendeurs : horaires du dimanche pour la marche (Suzie rentre à pied à midi). routines.mjs : 0 problème.
