@@ -16,7 +16,7 @@ export function toast(t) {
   if ($('#toast').style.display === 'block' && Date.now() - afficheT < 2200) { if (attente[attente.length - 1] !== t) attente.push(t); if (attente.length > 5) attente.shift(); attendre(); return; }
   affiche = t; afficheT = Date.now();
   const el = $('#toast'), f = fenetre(), r = f ? f.getBoundingClientRect() : null;
-  if (dlgOuvert() || (r && r.height && r.bottom + 44 > innerHeight)) { attente.push(t); if (attente.length > 4) attente.shift(); attendre(); return; }   // 18/12 (l'utilisateur) : jamais par-dessus un dialogue : il attend qu'il soit fermé
+  if (dlgOuvert() || (r && r.height)   /* 24/12 : fenêtre ouverte → le message attend sa fermeture (plus de placement sous la fenêtre : elle s'agrandit en s'ouvrant) */) { attente.push(t); if (attente.length > 4) attente.shift(); attendre(); return; }   // 18/12 (l'utilisateur) : jamais par-dessus un dialogue : il attend qu'il soit fermé
   el.textContent = t;
   el.style.top = r && r.height ? Math.round(r.bottom + 6) + 'px' : '';
   el.style.display = 'block'; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
@@ -39,7 +39,7 @@ function attendre() {
   if (attenteT) return;
   attenteT = setInterval(() => {
     const f = fenetre(), r = f ? f.getBoundingClientRect() : null;
-    if (dlgOuvert() || (r && r.height && r.bottom + 44 > innerHeight)) return;
+    if (dlgOuvert() || (r && r.height)   /* 24/12 : fenêtre ouverte → le message attend sa fermeture (plus de placement sous la fenêtre : elle s'agrandit en s'ouvrant) */) return;
     if ($('#toast').style.display === 'block' && Date.now() - afficheT < 2200) return;
     clearInterval(attenteT); attenteT = null; const t = attente.shift(); if (t) toast(t);
   }, 300);

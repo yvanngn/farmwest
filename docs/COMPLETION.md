@@ -27,7 +27,7 @@ Le détail de chaque point est dans `docs/MANUEL.md`.
 - [ ] **Les lettres du Maire — n° 1** : Déployer la tente à côté de la cabane · Trouver la hache · Aller à la fête du Maire, ce soir au ranch
 - [ ] **Les lettres du Maire — n° 2** : Ramasser 20 bois · Discuter avec 3 habitants · Faire une première vente à l’étal
 - [ ] **Les lettres du Maire — n° 3** : Trouver la pioche contre la grange · Ramasser 10 pierres
-- [ ] **Les lettres du Maire — n° 4** : Répondre à une demande du panneau d’affichage
+- [ ] **Les lettres du Maire — n° 4** : Cueillir 5 baies sur la ferme
 - [ ] **Les lettres du Maire — n° 5** : Faire connaissance avec 6 habitants
 - [ ] **Les lettres du Maire — n° 6** : Réunir 40 bois et 15 pierres : Igor t’apporte le marteau · Retaper la cabane
 - [ ] **Les lettres du Maire — n° 7** : Rafistoler la grange (la pelle est dedans)

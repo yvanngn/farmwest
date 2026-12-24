@@ -692,3 +692,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 24/12 (décision de l'utilisateur) : recette du tissu au niveau 5 (PLANS_OFFERTS), plus au premier virevoltant ; les fibres se vendent en attendant.
 - 24/12 : outil de relecture des textes (tools/textes-base.mjs) ; Ackbar ne lance plus sa quête avant l'année 2 (le robot la lançait au jour 1).
 - 24/12 : textes corrigés (tutoiement du marché, ponctuation de Remy, Luna, la cabane) ; lettre du Maire « panneau » → cueillir 5 baies (stat baies) ; Lony ne se lance plus avant son arrivée ; XP du début gardée (le robot joueur est plus rapide qu'un joueur : la simulation donne bien le niveau 2 le 2e jour).
+- 24/12 : habitant qui a tout dit → une de ses phrases au hasard (plus de ✏️) ; messages qui attendent la fermeture d'une fenêtre ; cœurs, XP et messages cachés en CSS dès qu'une fenêtre s'ouvre (:has), plus de course avec le robot.

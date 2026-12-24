@@ -46,3 +46,8 @@ test('24/12 : lettre 3 du Maire = cueillir 5 baies (le panneau est fermé) ; Lon
   assert.equal(lonyTalk(g, { name: 'Lony' }), false);
   const src = readFileSync(new URL('../src/systems/week1.js', import.meta.url), 'utf8'); assert.ok(!src.includes("tot(S, 'demandes')"));
 });
+
+test('24/12 : plus de texte provisoire ✏️ renvoyé quand un habitant a tout dit', () => {
+  const src = readFileSync(new URL('../src/systems/social.js', import.meta.url), 'utf8');
+  assert.match(src, /neutres\.length\) return neutres/);
+});

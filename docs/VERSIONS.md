@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.249** — 2026-12-24 10:55 — Phrases au hasard quand un habitant a tout dit ; rien par-dessus une fenêtre
 - **0.6.248** — 2026-12-24 10:42 — Textes corrigés, lettre du Maire aux baies
 - **0.6.247** — 2026-12-24 10:26 — Relecture des textes ; Ackbar pas avant l'année 2
 - **0.6.246** — 2026-12-24 09:47 — Le tissu s'apprend au niveau 5

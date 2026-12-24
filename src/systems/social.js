@@ -90,7 +90,10 @@ export function nextLine(g, id) {
   if (n.jours && n.jours.length) { const j = r.jour || 0; if (j < n.jours.length) { r.jour = j + 1; return mark(n.jours[j]); } }
   const lines = ((!atWork(n) && n.chatAway) || n.chat || n.dialog || []).filter(fresh);
   if (lines.length) return mark(lines[g.rnd() * lines.length | 0]);
-  return fill(n.attente || ATTENTE, { nom: n.name });
+  /* 24/12 (décision de l'utilisateur) : quand il a tout dit, il reprend une de ses phrases de tous les jours au hasard (plus de texte provisoire) */
+  const neutres = [...(n.jours || []), ...((!atWork(n) && n.chatAway) || n.chat || n.dialog || [])].filter(t => typeof t === 'string' && t.trim() && !t.includes('✏️'));
+  if (neutres.length) return neutres[g.rnd() * neutres.length | 0];
+  const a = fill(n.attente || ATTENTE, { nom: n.name }); return a.includes('✏️') ? '…' : a;
 }
 
 export function talk(g, id) {

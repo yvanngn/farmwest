@@ -916,3 +916,5 @@ input.masque { -webkit-text-security: disc; text-security: disc; }
 #lookOpts .ongletsPerso { position: sticky; top: 0; z-index: 1; background: inherit; padding: 4px 0; }
 
 #xpFeed.attend, #hearts.attend { visibility: hidden }   /* 23/12 : jamais par-dessus une bulle ou une fenêtre (dom.js) */
+/* 24/12 (règle de l'utilisateur : rien par-dessus une fenêtre) : caché d'office dès qu'une fenêtre est ouverte, sans attendre le code (dom.js, dialog.js) */
+body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) :is(#hearts, #xpFeed, #toast), body:has(#ovNight.on) :is(#hearts, #xpFeed, #toast) { visibility: hidden !important }

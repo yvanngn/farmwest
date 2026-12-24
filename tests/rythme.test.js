@@ -29,7 +29,7 @@ test('18/12 : lettres du Maire — chacune le matin qui suit la réussite de la 
   S.tent = { x: 1, y: 1 }; S.tools = { axe: 1 }; S.quests = { fete: { attended: true } }; assert.equal(week1Rewards(g), 1);
   assert.equal(week1Tick(g), false, 'pas le jour même'); S.day = 5; assert.ok(week1Tick(g), 'le lendemain matin');
   assert.equal(WEEK1.length, 7); assert.deepEqual(CABANE_NEED, REPAIRS.house.need);
-  assert.ok(/vente/.test(WEEK1[1].goals.map(x => x.t).join()) && /pioche/.test(WEEK1[2].goals[0].t) && /panneau/.test(WEEK1[3].goals[0].t));
+  assert.ok(/vente/.test(WEEK1[1].goals.map(x => x.t).join()) && /pioche/.test(WEEK1[2].goals[0].t) && /baies/.test(WEEK1[3].goals[0].t));
   assert.ok(/6 habitants/.test(WEEK1[4].goals[0].t) && /marteau/.test(WEEK1[5].goals[0].t) && /grange/.test(WEEK1[6].goals[0].t));
   assert.ok(!WEEK1.some(L => L.goals.some(x => /Remy|chaudron/.test(x.t))), 'Remy et le chaudron sortent de la semaine');
 });
