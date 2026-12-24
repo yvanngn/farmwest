@@ -52,12 +52,12 @@ export function createBattleUI(g, audio) {
   // 26/11 (demande de l'utilisateur) : animations de coups. Le héros s'élance, un éclair de coup sur la cible, les dégâts
   // s'envolent ; quand l'ennemi frappe, le héros recule en rouge et l'écran tremble.
   let fx = [];
-  const FX_MS = 650, foeXY = i => [(6.6 + (i % 2) * 1.6) * 16 + 8, (3.3 + i * 0.95) * 16 + 10];
+  const FX_MS = 650, foeXY = i => window.__iso ? [[6.4, 7.9, 5.4][i % 3] * 16, [3.2, 2.5, 2.2][i % 3] * 16 - 6] : [(6.6 + (i % 2) * 1.6) * 16 + 8, (3.3 + i * 0.95) * 16 + 10];
   g.bus.on('battleFx', e => { fx.push({ ...e, t0: performance.now() }); if (fx.length > 8) fx.shift(); });
   function drawFx(now) {
     fx = fx.filter(e => now - e.t0 < FX_MS);
     for (const e of fx) {
-      const k = (now - e.t0) / FX_MS, [fx0, fy0] = e.kind === 'heroHit' ? foeXY(Math.max(0, e.foe)) : [32, 40];
+      const k = (now - e.t0) / FX_MS, [fx0, fy0] = e.kind === 'heroHit' ? foeXY(Math.max(0, e.foe)) : window.__iso ? [36, 50] : [32, 40];
       if (k < .45) {   // éclair de coup : étoile blanche puis jaune
         const r = 3 + k * 22, a = 1 - k / .45; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = e.kind === 'heroHit' ? (e.crit ? '#ffd640' : '#fff') : (e.parry ? '#8ac8ff' : '#ff5a4a'); ctx.lineWidth = 2;
         ctx.beginPath(); for (let j = 0; j < 6; j++) { const an = j * Math.PI / 3 + .3; ctx.moveTo(fx0 + Math.cos(an) * r * .35, fy0 + Math.sin(an) * r * .35); ctx.lineTo(fx0 + Math.cos(an) * r, fy0 + Math.sin(an) * r); } ctx.stroke();
@@ -76,20 +76,26 @@ export function createBattleUI(g, audio) {
     const B = g.battle; if (!B) return;
     const c = BG[B.scene] || ['#5a7a3a', '#7aa04a', '#6a9040'];
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (window.__iso) {   // ESSAI 24/12 : sol en losanges (vue isométrique)
+      ctx.fillStyle = c[0]; ctx.fillRect(0, 0, 320, 150);
+      for (let r = 0; r < 14; r++) for (let q = -2; q < 12; q++) { const x = q * 32 + (r % 2) * 16, y = 34 + r * 8; ctx.fillStyle = (q + r) % 2 ? c[1] : c[2]; ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 16, y); ctx.lineTo(x, y + 8); ctx.lineTo(x - 16, y); ctx.closePath(); ctx.fill(); }
+      const gr = ctx.createLinearGradient(0, 30, 0, 60); gr.addColorStop(0, c[0]); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 30, 320, 30);
+    } else {
     ctx.fillStyle = c[0]; ctx.fillRect(0, 0, 320, 60); ctx.fillStyle = c[1]; ctx.fillRect(0, 60, 320, 90);
-    for (let k = 0; k < 40; k++) { ctx.fillStyle = c[2]; ctx.fillRect((k * 53) % 320, 66 + (k * 29) % 80, 3, 2); }
+    for (let k = 0; k < 40; k++) { ctx.fillStyle = c[2]; ctx.fillRect((k * 53) % 320, 66 + (k * 29) % 80, 3, 2); } }
     const hk = fxOf('heroHit', now), fk = fxOf('foeHit', now), sk = fxOf('shake', now), shake = (fk != null && fk < .3 ? Math.sin(now / 18) * 2.5 * (1 - fk / .3) : 0) + (sk != null && sk < .4 ? Math.sin(now / 12) * 5 * (1 - sk / .4) : 0);   // 24/12 : gros coups et critiques secouent plus fort
     ctx.setTransform(2, 0, 0, 2, shake * 2, 0);   // personnages ×2 (l'écran tremble quand on est touché)
     const hb = B.over === 'lose' ? 4 : 0, lunge = hk != null ? Math.sin(Math.min(1, hk / .5) * Math.PI) * 22 : 0, recoil = fk != null ? -Math.sin(Math.min(1, fk / .4) * Math.PI) * 5 : 0;
-    drawChar(ctx, 26 + lunge + recoil, 36 + hb, g.S.look, 3, B.turn ? 0 : ((now / 200) | 0) % 4, now);
+    if (window.__iso) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(34 + lunge, 66, 9, 3, 0, 0, 7); ctx.fill(); }
+    drawChar(ctx, (window.__iso ? 28 : 26) + lunge + recoil, (window.__iso ? 44 : 36) + hb, g.S.look, 3, B.turn ? 0 : ((now / 200) | 0) % 4, now);
     { const fr = B.allies && B.allies.franck; if (fr && !fr.down && g.npcs.franck) drawChar(ctx, 8, 46, g.npcs.franck.look, 3, ((now / 230) | 0) % 4, now); }   // 19/12 : Franck, l'allié, avec sa planche, juste derrière le héros
     if (fk != null && fk < .35) { ctx.save(); ctx.globalAlpha = .35 * (1 - fk / .35); ctx.fillStyle = '#ff3a28'; ctx.beginPath(); ctx.ellipse(32, 44, 10, 14, 0, 0, 7); ctx.fill(); ctx.restore(); }   // halo rouge sur le héros
     const alive = B.foes; alive.forEach((f, i) => {
       if (f.hp <= 0) return;
-      const hitShake = f.hurt > .6 ? Math.sin(now / 25) * .12 : 0, serre = alive.length > 3, x = (serre ? 5 + i * 1.25 : 6.6 + (i % 2) * 1.6) + hitShake, y = serre ? 4.2 + (i % 2) * .4 : 3.3 + i * 0.95, hit = f.hurt > 0;
+      const hitShake = f.hurt > .6 ? Math.sin(now / 25) * .12 : 0, serre = alive.length > 3, x = (window.__iso ? [6.4, 7.9, 5.4][i % 3] + (i > 2 ? i * .4 : 0) : serre ? 5 + i * 1.25 : 6.6 + (i % 2) * 1.6) + hitShake, y = window.__iso ? [3.2, 2.5, 2.2][i % 3] + (i > 2 ? .6 : 0) : serre ? 4.2 + (i % 2) * .4 : 3.3 + i * 0.95, hit = f.hurt > 0;
       if (f.hurt > 0) f.hurt -= .05; if (f.anim > 0) f.anim -= .05;
       if (f.type === 'duel') { drawChar(ctx, (x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0)) * 16, y * 16 + 4, f.look || g.S.look, 2, ((now / 200) | 0) % 4, now); return; }   // 25/11 : duel
-      drawMob(ctx, { type: f.type, x: x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0), y, hit }, now);
+      drawMob(ctx, { type: f.type, x: x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0), y, hit, dir: 'left' }, now);   // 24/12 : face au héros
       if (f.prep || f.rage) { ctx.save(); ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.globalAlpha = f.prep ? .55 + .45 * Math.sin(now / 90) : .9; ctx.fillText(f.prep ? '⚠️' : '😡', x * 16 + 8, y * 16 - 14); ctx.restore(); }   // 24/12 : il prépare un coup spécial / il est enragé
     });
     drawFx(now);

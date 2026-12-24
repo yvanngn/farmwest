@@ -111,7 +111,7 @@ export function drawMob(c, e, now) {
   { const M = MOB_IMG[e.type], im = M && decor(M[0]);
     if (im) { const fw = im.naturalWidth / 4, fh = im.naturalHeight, w = M[1] * fw / fh, h = M[1], px = Math.round(e.x * T), py = Math.round(e.y * T), slime = e.type.includes('slime'), f = Math.floor(now / (slime ? 160 : 130) + e.x) % 4;
       c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(px - w / 3, py + 2, w * 2 / 3, 2);
-      c.save(); c.translate(px, 0); if (!slime && (e.vx > 0 || e.dir === 'right')) c.scale(-1, 1); if (e.hit > 0) c.filter = 'brightness(3)';
+      c.save(); c.translate(px, 0); if (!slime && (e.vx < 0 || e.dir === 'left')) c.scale(-1, 1);   /* 24/12 : les dessins regardent vers la droite (le sanglier reculait vers la gauche, et nous tournait le dos en combat) */ if (e.hit > 0) c.filter = 'brightness(3)';
       c.drawImage(im, f * fw, 0, fw, fh, -w / 2, py + 3 - h, w, h); c.restore(); return; } }
   const px = Math.round(e.x * T), py = Math.round(e.y * T), R = (a, b, w, h, col) => { c.fillStyle = col; c.fillRect(px + a, py + b, w, h); };
   if (e.type === 'marmotte') {   // lot 30b : la marmotte à grandes griffes (dressée, grosses griffes claires)
