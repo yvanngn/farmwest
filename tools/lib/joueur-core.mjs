@@ -201,7 +201,7 @@ function finirCombat(boss = 'histoire') {
     clock.t += 100; safe('combat', () => tickBattle(g, 0.1)); const B = g.battle; if (!B || !B.turn) continue;
     const hp = g.S.hp / (g.S.maxHp || 100), food = Object.keys(g.S.inv).find(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && (ITEMS[id].eat.h || ITEMS[id].eat.e >= 20));
     const mana = g.S.magie && g.S.magie.on ? g.S.magie.mana : 0;
-    const a = hp < (boss === 'histoire' ? 0.5 : 0.35) && food ? { act: 'item', item: food } : hp < 0.15 && boss !== 'histoire' ? { act: 'flee' } : mana >= 30 ? { act: 'sort', sort: 'feu', target: 0 } : { act: 'attack', target: 0 };
+    const a = B.foes.some(f => f.hp > 0 && f.prep) ? { act: 'defend' } : hp < (boss === 'histoire' ? 0.5 : 0.35) && food ?   /* 24/12 : coup spécial annoncé → garde */ { act: 'item', item: food } : hp < 0.15 && boss !== 'histoire' ? { act: 'flee' } : mana >= 30 ? { act: 'sort', sort: 'feu', target: 0 } : { act: 'attack', target: 0 };
     if (!safe('agir', () => heroAct(g, a))) safe('agir', () => heroAct(g, { act: 'attack', target: 0 }));
   }
   const how = g.battle && g.battle.over; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes: 1, hp: Math.round(g.S.hp), boss, hp0, mets0, foes0 });
@@ -302,7 +302,7 @@ const STRATS = [
         const hp = g.S.hp / (g.S.maxHp || 100), food = Object.keys(g.S.inv).find(id => g.S.inv[id] > 0 && ITEMS[id] && ITEMS[id].eat && (ITEMS[id].eat.h || ITEMS[id].eat.e >= 20));
         const vivants = B.foes.filter(f => f.hp > 0).length, cd = B.hero.cd || {};
         const boss = B.foes.some(f => f.hp > 0 && MOBS[f.type] && MOBS[f.type].boss), force = boss && inv('potion_force') && !(g.S.force && g.S.force.left > 0);
-        const a = force ? { act: 'item', item: 'potion_force' } : hp < 0.45 && food ? { act: 'item', item: food } : hp < 0.2 ? { act: 'flee' } : vivants >= 2 && !(cd.balayage > 0) && g.S.energy > 12 ? { act: 'tech', tech: 'balayage' } : !(cd.fort > 0) && g.S.energy > 10 ? { act: 'tech', tech: 'fort' } : { act: 'attack', target: 0 };   // 22/12 : manger plus tôt, techniques
+        const a = B.foes.some(f => f.hp > 0 && f.prep) ? { act: 'defend' } : force ? { act: 'item', item: 'potion_force' } : hp < 0.45 && food ? { act: 'item', item: food } : hp < 0.2 ? { act: 'flee' } : vivants >= 2 && !(cd.balayage > 0) && g.S.energy > 12 ? { act: 'tech', tech: 'balayage' } : !(cd.fort > 0) && g.S.energy > 10 ? { act: 'tech', tech: 'fort' } : { act: 'attack', target: 0 };   // 22/12 : manger plus tôt, techniques
         if (!safe('agir', () => heroAct(g, a))) safe('agir', () => heroAct(g, { act: 'attack', target: 0 }));
       }
       const how = g.battle && g.battle.over, foes = g.battle ? g.battle.foes.length : 0; safe('fin du combat', () => closeBattle(g)); (g.fights ||= []).push({ day: day(), how: how || 'stop', foes, hp: Math.round(g.S.hp) }); if (how === 'win') won++; if (how === 'lose') { g.lostDay = day(); break; }

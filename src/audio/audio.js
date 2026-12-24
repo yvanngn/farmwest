@@ -228,6 +228,7 @@ export function createAudio(g, storage) {
     collect: t => { blip(t, 'sine', hz(31), 0.4, 0.18); blip(t + 0.08, 'sine', hz(36), 0.5, 0.15); },
     hit: t => { burst(t, 0.12, 'highpass', 1200, 0.3); blip(t, 'sine', 220, 0.15, 0.4, 70); },
     hurt: t => blip(t, 'sawtooth', 320, 0.22, 0.15, 110),
+    roar: t => { blip(t, 'sawtooth', 140, 0.45, 0.2, 60); blip(t + 0.05, 'square', 90, 0.4, 0.12, 50); },   // 24/12 : cri du boss à mi-vie
     denied: t => { blip(t, 'square', 220, 0.08, 0.08); blip(t + 0.1, 'square', 165, 0.14, 0.08); },
     ui: t => blip(t, 'sine', 1200, 0.04, 0.08),
     splash: t => { burst(t, 0.18, 'lowpass', 900, 0.35); blip(t, 'sine', 420, 0.12, 0.1, 180); },   // 04/12 : le bouchon plonge

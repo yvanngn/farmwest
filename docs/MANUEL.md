@@ -103,6 +103,10 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 
 ## 16. Combat
 
+- **Coups spéciaux** : chaque ennemi a son coup (charge du sanglier, vol du bandit, venin de l'araignée, division du slime, étourdissement du squelette…), **annoncé un tour avant** (⚠️ sur son nom) : c'est le moment de se mettre en garde ou de poser le bouclier de terre.
+- **Effets** : poison 🟢 et saignement 🩸 font perdre des PV au début de chaque tour ; étourdi 💫, on perd son tour. Un bon repas (au moins 25 ❤️) ou une tisane soignent tout. Ce qu'un bandit vole se récupère à la victoire.
+- **Faiblesses** : certains ennemis craignent un sort (le feu pour les slimes, le vent pour les golems, la glace pour le dragon) et en encaissent d'autres (« Ça ne lui fait pas grand-chose… »).
+- **Boss** : à la moitié de ses PV, un boss pousse un cri et devient enragé 😡 (il frappe plus fort).
 - **Niveau de combat** (à part du niveau de la ferme, de 1 à 10) : il monte avec l'XP gagnée en combattant. Chaque niveau donne **+8 PV, +3 MP, +1 force et +1 défense**. L'arme ajoute sa force, l'armure sa défense. Le menu Équipement affiche le niveau de combat et les stats.
 - **Armures à forger** (patrons chez Igor) : fer (1 500 $, niveau 7), nickel (4 000 $, niveau 8), cobalt (7 000 $, niveau 9) ; plus elles protègent, plus leurs lingots sont rares.
 - On voit les monstres ; les **toucher** ouvre le combat (3 monstres au plus).

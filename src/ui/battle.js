@@ -65,7 +65,7 @@ export function createBattleUI(g, audio) {
         ctx.restore();
       }
       if (e.dmg) {   // le chiffre des dégâts s'envole
-        ctx.save(); ctx.globalAlpha = Math.min(1, 2.2 - 2 * k); ctx.font = `bold ${e.crit ? 11 : 9}px sans-serif`; ctx.textAlign = 'center';
+        ctx.save(); ctx.globalAlpha = Math.min(1, 2.2 - 2 * k); ctx.font = `bold ${e.crit || e.fort ? 12 : 9}px sans-serif`; ctx.textAlign = 'center';
         const tx = fx0 + 6, ty = fy0 - 10 - k * 14, txt = (e.parry ? '🛡️' : '') + '−' + e.dmg;
         ctx.lineWidth = 3; ctx.strokeStyle = '#2a1a10'; ctx.strokeText(txt, tx, ty); ctx.fillStyle = e.kind === 'heroHit' ? (e.crit ? '#ffd640' : '#fff') : '#ff6a5a'; ctx.fillText(txt, tx, ty); ctx.restore();
       }
@@ -78,7 +78,7 @@ export function createBattleUI(g, audio) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = c[0]; ctx.fillRect(0, 0, 320, 60); ctx.fillStyle = c[1]; ctx.fillRect(0, 60, 320, 90);
     for (let k = 0; k < 40; k++) { ctx.fillStyle = c[2]; ctx.fillRect((k * 53) % 320, 66 + (k * 29) % 80, 3, 2); }
-    const hk = fxOf('heroHit', now), fk = fxOf('foeHit', now), shake = fk != null && fk < .3 ? Math.sin(now / 18) * 2.5 * (1 - fk / .3) : 0;
+    const hk = fxOf('heroHit', now), fk = fxOf('foeHit', now), sk = fxOf('shake', now), shake = (fk != null && fk < .3 ? Math.sin(now / 18) * 2.5 * (1 - fk / .3) : 0) + (sk != null && sk < .4 ? Math.sin(now / 12) * 5 * (1 - sk / .4) : 0);   // 24/12 : gros coups et critiques secouent plus fort
     ctx.setTransform(2, 0, 0, 2, shake * 2, 0);   // personnages ×2 (l'écran tremble quand on est touché)
     const hb = B.over === 'lose' ? 4 : 0, lunge = hk != null ? Math.sin(Math.min(1, hk / .5) * Math.PI) * 22 : 0, recoil = fk != null ? -Math.sin(Math.min(1, fk / .4) * Math.PI) * 5 : 0;
     drawChar(ctx, 26 + lunge + recoil, 36 + hb, g.S.look, 3, B.turn ? 0 : ((now / 200) | 0) % 4, now);
@@ -90,15 +90,16 @@ export function createBattleUI(g, audio) {
       if (f.hurt > 0) f.hurt -= .05; if (f.anim > 0) f.anim -= .05;
       if (f.type === 'duel') { drawChar(ctx, (x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0)) * 16, y * 16 + 4, f.look || g.S.look, 2, ((now / 200) | 0) % 4, now); return; }   // 25/11 : duel
       drawMob(ctx, { type: f.type, x: x - (f.anim > 0 ? Math.sin(f.anim * Math.PI) * 1.4 : 0), y, hit }, now);
+      if (f.prep || f.rage) { ctx.save(); ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.globalAlpha = f.prep ? .55 + .45 * Math.sin(now / 90) : .9; ctx.fillText(f.prep ? '⚠️' : '😡', x * 16 + 8, y * 16 - 14); ctx.restore(); }   // 24/12 : il prépare un coup spécial / il est enragé
     });
     drawFx(now);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     // HUD
-    const S = g.S; $('#btName').textContent = S.name;
+    const S = g.S, Et = B.hero.etats || {}; $('#btName').textContent = S.name + (Et.poison ? ' 🟢' + Et.poison : '') + (Et.saigne ? ' 🩸' + Et.saigne : '') + (Et.etourdi ? ' 💫' : '');   // 24/12 : effets en cours
     $('#btHp').style.width = (100 * S.hp / S.maxHp) + '%'; $('#btHpT').textContent = `❤️ ${Math.round(S.hp)} / ${S.maxHp}`;
     $('#btEn').style.width = (100 * S.energy / S.maxE) + '%'; $('#btEnT').textContent = `⚡ ${Math.round(S.energy)}`;
     $('#btAtb').style.width = (100 * B.hero.atb) + '%'; $('#btAtb').parentElement.classList.toggle('pleine', B.turn);
-    $('#btFoes').innerHTML = B.foes.map(f => `<div class="bt-foe${f.hp <= 0 ? ' ko' : ''}"><span>${f.n}</span><div class="bt-bar vie"><i style="width:${100 * f.hp / f.max}%"></i></div><div class="bt-bar atb"><i style="width:${100 * Math.min(1, f.atb)}%"></i></div></div>`).join('');
+    $('#btFoes').innerHTML = B.foes.map(f => `<div class="bt-foe${f.hp <= 0 ? ' ko' : ''}"><span>${f.n}${f.prep ? ' ⚠️' : ''}${f.rage ? ' 😡' : ''}</span><div class="bt-bar vie"><i style="width:${100 * f.hp / f.max}%"></i></div><div class="bt-bar atb"><i style="width:${100 * Math.min(1, f.atb)}%"></i></div></div>`).join('');
     $('#btLog').innerHTML = B.log.map(t => `<div>${t}</div>`).join(''); $('#btLast').textContent = B.log.length ? B.log[B.log.length - 1] : '';
     const al = [...(B.remote && B.hostInfo ? [B.hostInfo] : []), ...Object.values(B.allies || {})];   // 30c : les autres héros du combat
     $('#btAllies').innerHTML = al.map(a => `<div class="bt-foe${a.down ? ' ko' : ''}"><span>🤝 ${a.name}</span><div class="bt-bar vie"><i style="width:${100 * a.hp / a.maxHp}%"></i></div><div class="bt-bar atb"><i style="width:${100 * Math.min(1, a.atb)}%"></i></div></div>`).join('');

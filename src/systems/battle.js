@@ -20,6 +20,8 @@ import { add } from './inventory.js';
 import { hasTool, toolTier } from './skills.js';
 import { gainPxp } from './level.js';
 import { gainCombat, bonusForce, bonusDef } from './combatlvl.js';   // 24/12 : niveau de combat
+import { SPECIAUX, FAIBLESSES, FAIBLE, RESISTE, POISON_PART, SAIGNE_PV, RAGE_MULT, COMBAT_TXT as CT } from '../data/combats.js';   // 24/12 : coups spéciaux, faiblesses, effets
+const tx = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
 import { toClinic } from './clinic.js';
 import { duelAct, closeDuel, duelTick } from './duel.js';
 
@@ -70,22 +72,62 @@ export function tickBattle(g, dt) {
     f.atb += dt * ATB_RATE * (MOBS[f.type].spd || 1);
     if (f.atb >= 1) { f.atb = 0; foeHit(g, f); if (B.over) return; }
   }
-  if (B.hero.atb >= 1) { B.turn = true; g.bus.emit('battle', 'turn'); }
+  if (B.hero.atb >= 1) { if (debutTour(g)) return; B.turn = true; g.bus.emit('battle', 'turn'); }
+}
+/* 24/12 : début du tour du héros : poison, saignement, étourdissement (true = tour perdu ou combat fini) */
+function debutTour(g) {
+  const B = g.battle, S = g.S, E = (B.hero.etats ||= {});
+  for (const [k, part] of [['poison', 0], ['saigne', 1]]) if (E[k] > 0) {
+    const dmg = part ? SAIGNE_PV : Math.max(1, Math.round((S.maxHp || 100) * POISON_PART)); E[k]--;
+    S.hp = Math.max(0, S.hp - dmg); g.bus.emit('battleFx', { kind: 'foeHit', foe: -1, dmg, etat: k }); say(B, tx(part ? CT.saigneTour : CT.poisonTour, { dmg }));
+    if (S.hp <= 0) { lose(g); return true; }
+  }
+  if (E.etourdi) { E.etourdi = false; B.hero.atb = 0; say(B, CT.etourdiTour); g.bus.emit('battle', 'hit'); return true; }
+  return false;
 }
 
-function foeHit(g, f) {
-  const B = g.battle, S = g.S, M = MOBS[f.type];
+export function foeHit(g, f) {   // (exportée pour les tests)
+  const B = g.battle, S = g.S, M = MOBS[f.type], SP = !B.duel && SPECIAUX[f.type];
+  if (SP) { f.tours = (f.tours || 0) + 1;
+    if (f.prep) { f.prep = false; special(g, f, SP); return; }
+    if (f.tours % SP.tous === 0) { f.prep = true; say(B, tx(CT.annonce[SP.effet] || CT.annonce.charge, { nom: f.n, coup: SP.n.toLowerCase() })); g.bus.emit('battleFx', { kind: 'annonce', foe: B.foes.indexOf(f) }); g.bus.emit('battle', 'hit'); return; }   // 3. on le voit venir : ce tour-ci il se prépare
+  }
   const al = Object.entries(B.allies || {}).filter(([, a]) => !a.down), n = al.length + 1, pick = n > 1 ? (g.rnd() * n | 0) : 0;
   if (pick > 0) {   // 30c : un allié est visé
     const [, a] = al[pick - 1], dmg = Math.max(1, Math.round((M.atk || 8) * roll(g) * (a.defend ? 0.5 : 1)));
     a.hp = Math.max(0, a.hp - dmg); f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: B.foes.indexOf(f), ally: true, dmg }); say(B, `${f.n} frappe ${a.name} : −${dmg} ❤️`); if (a.hp <= 0) { a.down = true; say(B, `💫 ${a.name} s’effondre…`); }
     g.bus.emit('battle', 'hit'); return;
   }
-  const dmg = Math.max(1, Math.round((M.atk || 8) * roll(g) * (B.hero.defend ? 0.5 : 1) * (B.hero.bouclier > 0 ? .5 : 1)) - equipDef(S) - bonusDef(S));   // 14/12 : armure (défense) et bouclier de terre
-  if (B.hero.bouclier > 0) B.hero.bouclier--;
+  const dmg = coupHero(g, f, 1);   // 14/12 : armure (défense) et bouclier de terre
   S.hp = Math.max(0, S.hp - dmg); f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: B.foes.indexOf(f), dmg, parry: !!B.hero.defend });   // 26/11 : animation
   say(B, `${f.n} frappe : −${dmg} ❤️${B.hero.defend ? ' (paré)' : ''}`);
   g.bus.emit('sfx', 'hurt'); g.bus.emit('battle', 'hit');
+  if (S.hp <= 0) lose(g);
+}
+
+// 24/12 : dégâts d'un coup d'ennemi sur le héros (garde, bouclier de terre, armure, niveau de combat, rage)
+function coupHero(g, f, mult) {
+  const B = g.battle, S = g.S, M = MOBS[f.type];
+  const dmg = Math.max(1, Math.round((M.atk || 8) * mult * (f.rage ? RAGE_MULT : 1) * roll(g) * (B.hero.defend ? 0.5 : 1) * (B.hero.bouclier > 0 ? .5 : 1)) - equipDef(S) - bonusDef(S));
+  if (B.hero.bouclier > 0) B.hero.bouclier--;
+  return dmg;
+}
+// 24/12 (1. et 4.) : le coup spécial d'un ennemi, annoncé le tour d'avant
+function special(g, f, SP) {
+  const B = g.battle, S = g.S, E = (B.hero.etats ||= {}), v = { nom: f.n, coup: SP.n }, fxHit = dmg => { f.anim = 1; g.bus.emit('battleFx', { kind: 'foeHit', foe: B.foes.indexOf(f), dmg, parry: !!B.hero.defend, fort: true }); g.bus.emit('sfx', 'hurt'); };
+  const frappe = m => { const dmg = coupHero(g, f, m); S.hp = Math.max(0, S.hp - dmg); fxHit(dmg); return dmg; };
+  if (SP.effet === 'charge') say(B, tx(CT.charge, { ...v, dmg: frappe(SP.mult || 2) }));
+  else if (SP.effet === 'vol') {
+    const id = Object.keys(S.inv).filter(k => S.inv[k] > 0 && ITEMS[k] && ITEMS[k].eat).sort((a, b) => ((ITEMS[b].eat.h || 0) - (ITEMS[a].eat.h || 0)))[0];
+    if (id) { add(g, id, -1); (f.vole ||= []).push(id); say(B, tx(CT.vol, { ...v, objet: ITEMS[id].n })); } else { frappe(1); say(B, tx(CT.volRien, v)); }
+  } else if (SP.effet === 'poison' || SP.effet === 'saigne') { frappe(SP.mult || 1); E[SP.effet] = Math.max(E[SP.effet] || 0, SP.tours || 3); say(B, tx(CT[SP.effet], { ...v, n: E[SP.effet] })); }
+  else if (SP.effet === 'etourdit') { frappe(1); if (!B.hero.defend) { E.etourdi = true; say(B, tx(CT.etourdit, v)); } else say(B, tx(CT.charge, { ...v, dmg: '…' }).replace('−… ❤️', '🛡️')); }
+  else if (SP.effet === 'divise') {
+    if (alive(B).length < MAX_FOES && (B.renforts || 0) < 2) { const t = f.type === 'roi_slime' ? 'slime_v' : f.type, M2 = MOBS[t]; B.renforts = (B.renforts || 0) + 1; B.foes.push({ type: t, n: M2.n, hp: Math.round(M2.hp * .6), max: M2.hp, atb: 0, renfort: true }); say(B, tx(CT.divise, v)); }
+    else { frappe(1); say(B, tx(CT.diviseRien, v)); }
+  } else if (SP.effet === 'soin') { const dmg = frappe(1), soin = Math.round(f.max * (SP.soin || .2)); f.hp = Math.min(f.max, f.hp + soin); say(B, tx(CT.soin, { ...v, soin })); }
+  else if (SP.effet === 'tous') { frappe(SP.mult || 1.5); for (const a of Object.values(B.allies || {})) if (!a.down) { const d = Math.max(1, Math.round((MOBS[f.type].atk || 8) * (SP.mult || 1.5) * roll(g) * (a.defend ? .5 : 1))); a.hp = Math.max(0, a.hp - d); if (a.hp <= 0) a.down = true; } say(B, tx(CT.tous, v)); }
+  g.bus.emit('battleFx', { kind: 'shake' }); g.bus.emit('battle', 'hit');
   if (S.hp <= 0) lose(g);
 }
 
@@ -112,11 +154,12 @@ export function heroAct(g, a) {
     if (manaDe(S) < P.cout) { say(B, fill(MAGIE_TEXTES.pasAssezMana, { cout: P.cout })); return false; }
     S.magie.mana -= P.cout;
     if (P.effet === 'bouclier') { B.hero.bouclier = 3; say(B, MAGIE_TEXTES.bouclier); }
-    else for (const f of P.all ? targets : [tgt]) { hitFoe(g, f, heroAtk(S) * P.mult, P.i); if (P.effet === 'lent') f.atb = Math.max(0, (f.atb || 0) - .6); }
+    else for (const f of P.all ? targets : [tgt]) { const W = FAIBLESSES[f.type] || {}, k = W.faible === a.sort ? FAIBLE : W.resiste === a.sort ? RESISTE : 1; hitFoe(g, f, heroAtk(S) * P.mult * k, P.i); if (k !== 1) say(B, k > 1 ? CT.faible : CT.resiste); if (P.effet === 'lent') f.atb = Math.max(0, (f.atb || 0) - .6); }
   } else if (a.act === 'item') {
     const it = ITEMS[a.item]; if (!it || !it.eat || !(S.inv[a.item] > 0)) return false;
     add(g, a.item, -1); S.energy = Math.min(S.maxE, S.energy + (it.eat.e || 0)); S.hp = Math.min(S.maxHp, S.hp + (it.eat.h || 0));
     say(B, `${it.n} : +${it.eat.h || 0} ❤️ +${it.eat.e || 0} ⚡`);
+    { const E = B.hero.etats || {}; if ((it.eat.h || 0) >= 25 || a.item === 'tisane') { if (E.poison || E.saigne || E.etourdi) say(B, CT.gueri); B.hero.etats = {}; } }   // 24/12 : un bon repas ou une tisane soigne poison et saignement
   } else if (a.act === 'defend') { B.hero.defend = true; say(B, '🛡️ Tu te mets en garde.'); }
   else if (a.act === 'flee') {
     if (g.rnd() < FLEE_P) { say(B, '💨 Tu prends la fuite !'); end(g, 'fled'); }
@@ -131,6 +174,8 @@ export function heroAct(g, a) {
 function hitFoe(g, f, base, icon) {
   const B = g.battle, crit = g.rnd() < CRIT_P, dmg = Math.max(1, Math.round(base * roll(g) * (crit ? CRIT_MULT : 1)));
   f.hp = Math.max(0, f.hp - dmg); f.hurt = 1; g.bus.emit('battleFx', { kind: 'heroHit', foe: B.foes.indexOf(f), dmg, crit, icon });   // 26/11 : animation
+  if (crit) g.bus.emit('battleFx', { kind: 'shake' });   // 24/12 (5.) : un critique secoue l'écran
+  if (MOBS[f.type] && MOBS[f.type].boss && !f.rage && f.hp > 0 && f.hp <= f.max / 2) { f.rage = true; say(B, tx(CT.rage, { nom: f.n })); g.bus.emit('battleFx', { kind: 'rage', foe: B.foes.indexOf(f) }); g.bus.emit('sfx', 'roar'); }   // 24/12 (5.) : le cri du boss à mi-vie
   say(B, `${icon} ${f.n} : −${dmg}${crit ? ' 💥 Critique !' : ''}${f.hp <= 0 ? ' — vaincu !' : ''}`);
   g.bus.emit('sfx', 'hit');
 }
@@ -140,7 +185,9 @@ function win(g) {
   const B = g.battle, S = g.S, got = [];
   let xp = 0;
   for (const f of B.foes) {
-    const M = MOBS[f.type]; xp += M.xp || 1;
+    const M = MOBS[f.type]; xp += f.renfort ? Math.ceil((M.xp || 1) / 2) : M.xp || 1;
+    for (const id of f.vole || []) { add(g, id, 1); got.push(ITEMS[id] ? ITEMS[id].n : id); }   // 24/12 : on reprend ce qu'il avait volé
+    if (f.renfort) continue;   // un renfort n'a pas de butin
     if (f.type === 'dragon') { ((S.quests ||= {}).magie ||= {}).dragon = true; g.bus.emit('toast', MAGIE_TEXTES.dragonVaincu); }   // 14/12
     if (M.drop) { add(g, M.drop, 1); got.push(ITEMS[M.drop] ? ITEMS[M.drop].n : M.drop); }
     for (const [id, p, n] of M.loot || []) if (g.rnd() < p) { add(g, id, n || 1); got.push(ITEMS[id] ? ITEMS[id].n : id); }
