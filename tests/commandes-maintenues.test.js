@@ -29,3 +29,10 @@ test('23/12 : graines de carotte au magasin au printemps sans la caravane (cheva
   assert.ok(isUnlocked({ caravan: { tokens: 0, unlocked: [] } }, 'carrot_seed'));
   assert.ok(seasonSeeds(0).includes('carrot_seed'));
 });
+
+test('24/12 : le tissu s\'apprend au niveau 5, plus au premier virevoltant', async () => {
+  const { PLANS_OFFERTS } = await import('../src/systems/level.js');
+  assert.equal(PLANS_OFFERTS.tissu_fibre, 5);
+  const src = readFileSync(new URL('../src/systems/riviere.js', import.meta.url), 'utf8');
+  assert.ok(!/recipes[^\n]*'tissu_fibre'\]/.test(src));
+});

@@ -64,7 +64,7 @@ test('17/12 : batée — seulement avec la malle, quelques éclats par jour prè
 });
 test('17/12 : virevoltant — il traverse, on l’attrape : des fibres (jamais de graines), et le patron du tissu', () => {
   const { g, S } = makeGame({ state: { scene: 'place', x: 10, y: 10, weather: 'sun', season: 0, inv: {}, recipes: [] } }); let r; for (let i = 0; i < 700 && r !== 'arrive'; i++) r = vireTick(g, .1); assert.equal(r, 'arrive');
-  g.vire.x = S.x; g.vire.y = S.y; assert.equal(vireTick(g, .05), 'attrape'); assert.ok(S.inv.fibre >= 1); assert.ok(S.recipes.includes('tissu_fibre')); assert.ok(!Object.keys(S.inv).some(k => /seed/.test(k))); assert.ok(ITEMS.fibre && HAND_RECIPES.tissu_fibre.out === 'tissu');
+  g.vire.x = S.x; g.vire.y = S.y; assert.equal(vireTick(g, .05), 'attrape'); assert.ok(S.inv.fibre >= 1); assert.ok(!(S.recipes || []).includes('tissu_fibre'), '24/12 : le tissu vient au niveau 5'); assert.ok(!Object.keys(S.inv).some(k => /seed/.test(k))); assert.ok(ITEMS.fibre && HAND_RECIPES.tissu_fibre.out === 'tissu');
   S.weather = 'rain'; g.vireT = 0; assert.equal(vireTick(g, 1), null); assert.ok(!g.vire);
 });
 

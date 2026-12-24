@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.246** — 2026-12-24 09:47 — Le tissu s'apprend au niveau 5
 - **0.6.245** — 2026-12-23 23:46 — Cœurs et XP jamais par-dessus une fenêtre
 - **0.6.244** — 2026-12-23 23:13 — Textes qui ne se superposent plus
 - **0.6.243** — 2026-12-23 12:38 — Graines de carotte au magasin au printemps

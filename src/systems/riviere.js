@@ -60,6 +60,6 @@ export function vireTick(g, dt) {
 }
 function attrape(g) {
   const S = g.S, [a, b] = VIRE.fibres, n = a + (g.rnd() * (b - a + 1) | 0); add(g, 'fibre', n); g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: fill(RIV_TXT.vire, { n }), x: S.x, y: S.y - 1 });
-  if (!(S.recipes || []).includes('tissu_fibre')) { S.recipes = [...(S.recipes || []), 'tissu_fibre']; g.bus.emit('toast', RIV_TXT.tresse); }
+  // 24/12 (décision de l'utilisateur) : la recette du tissu s'apprend au niveau 5 (PLANS_OFFERTS, level.js) ; au début, les fibres se vendent
   if (g.rnd() < VIRE.rare) { const id = OR_OBJETS[g.rnd() * OR_OBJETS.length | 0]; add(g, id, 1); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(RIV_TXT.vireRare, { n: ITEMS[id].n })); }
 }

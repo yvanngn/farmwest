@@ -28,7 +28,7 @@ export const ZONE_LEVEL = { foret: 3, wild: 5 };
 export const zoneOpen = (S, scene) => level(S) >= (ZONE_LEVEL[scene] || 0);
 export const recipeOpen = (S, r) => level(S) >= ((r && r.lvl) || 0);
 
-export const PLANS_OFFERTS = { lit: 2, chest: 3 };   // 07/12 (l'utilisateur) : le plan du lit au niveau 2, celui du coffre au niveau 3, en cadeau
+export const PLANS_OFFERTS = { lit: 2, chest: 3, tissu_fibre: 5 };   // 24/12 (l'utilisateur) : le tissu au niveau 5, avec le foulard   // 07/12 (l'utilisateur) : le plan du lit au niveau 2, celui du coffre au niveau 3, en cadeau
 export function gainPxp(g, n, why) {
   const S = g.S, before = level(S);
   if (!n) return before;
