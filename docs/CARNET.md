@@ -708,3 +708,8 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 
 ## 24/12 soir — Histoire de Jojo « L'étoile de Rose » (🆕)
 - 5 étapes (2/4/6/8/10 ❤️) : médaillon sur le sentier de la montagne, 5 coquelicots sur la tombe de Rose (cimetière, haut gauche), tir sur 5 bouteilles (mini-jeu `bouteilles`, +8 % de critiques), Lincoln (nouveau bandit, cache dans le dédale, 520 PV), étoile d'adjoint (tête). Code : `data/jojo.js`, `systems/jojo.js` (`roseTalk`, `jojoIci`, `jojoTick`). 💡 lieux et chiffres.
+
+## 24/12 soir — Passe sur le son
+- Sons appelés mais muets ajoutés : pickup, hammer, place (et « coins » → coin). Nouveaux : etape (carillon des étapes d'histoire/quêtes, à la place de la fanfare levelup gardée pour les vrais niveaux), tir, verre.
+- Anti-rafale central dans `play()` (denied 0,8 s, levelup 1,5 s…) : plus de sons parasites en gardant le bouton appuyé.
+- Musiques ajoutées : combat, montagne (montagne, mont_*), cimetière ; grottes → mine, route de la plage → mer, place/quartier/gare → ville. Test `tests/sons-passe.test.js` (tout son demandé existe).

@@ -8,5 +8,5 @@ export { GEMME_CHANCE };
 export function gemmeRare(g) {
   if (!GEMME_ZONES.includes(g.S.scene)) return null;
   const r = g.rnd(); if (r >= GEMME_CHANCE) { if (r < GEMME_CHANCE + FER_CHANCE) { add(g, 'iron_ore', 1); g.bus.emit('toast', GEMME_TXT.fer); return 'iron_ore'; } return null; }
-  const id = GEMMES[(g.rnd() * GEMMES.length) | 0]; add(g, id, 1); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(GEMME_TXT.trouve, { objet: ITEMS[id].n.toLowerCase() })); return id;
+  const id = GEMMES[(g.rnd() * GEMMES.length) | 0]; add(g, id, 1); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(GEMME_TXT.trouve, { objet: ITEMS[id].n.toLowerCase() })); return id;
 }

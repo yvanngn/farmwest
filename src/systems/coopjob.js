@@ -33,7 +33,7 @@ export function coopDeposit(g, x, y) {
   for (const k of ['wood', 'stone']) { const n = Math.min(S.inv[k] || 0, COOP_NEED[k] - J[k]); if (n > 0) { add(g, k, -n); J[k] += n; put += n; } }
   if (J.wood >= COOP_NEED.wood && J.stone >= COOP_NEED.stone) {
     J.done = true; S.built = { ...S.built, coop: { x: c.x0, y: c.y0 } };   // 27/11 : à la place du chantier gainPxp(g, XP.questMain, 'coop');
-    g.bus.emit('say', { name: 'Harry', color: '#c8884a', lines: COOP_DONE }); g.bus.emit('sfx', 'levelup'); g.bus.emit('built', 'coop'); g.bus.emit('inv');
+    g.bus.emit('say', { name: 'Harry', color: '#c8884a', lines: COOP_DONE }); g.bus.emit('sfx', 'etape'); g.bus.emit('built', 'coop'); g.bus.emit('inv');
     return 'coopDone';
   }
   g.bus.emit('sfx', put ? 'craft' : 'denied');

@@ -47,7 +47,7 @@ export function hitBigRock(g, enter) {
     if (g.rnd() < ROCK_ORE_P) { const v = VEINS[pickVein(g.rnd())]; scatter(g, v.ore, 1, cx, cy); txt += ' +1 ' + v.n.replace('Filon', 'minerai'); }
     g.bus.emit('pop', { t: txt, x: cx, y: cy });
   }
-  if (rockDone(S)) { gainPxp(g, XP.quest, 'bigrock'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.bigrock.enormeRocherEffondre); }
+  if (rockDone(S)) { gainPxp(g, XP.quest, 'bigrock'); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.bigrock.enormeRocherEffondre); }
   return 'hit';
 }
 
@@ -56,7 +56,7 @@ export function rockLetterTick(g) {
   const S = g.S, st = R(S);
   if (st.letter || level(S) < ROCK_LETTER_LEVEL) return false;
   st.letter = true;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.bigrock.courrierAttendDans);
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.bigrock.courrierAttendDans);
   return true;
 }
 export const ROCK_LETTER = [

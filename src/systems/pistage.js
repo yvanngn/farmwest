@@ -41,7 +41,7 @@ export function pisteAct(g, tx, ty) {
   const E = etatPiste(S), A = ANIMAUX[p.animal]; E.faits.push(p.id); E.carnet[p.animal] = (E.carnet[p.animal] || 0) + 1;
   add(g, A.trouve, 1); gainPxp(g, XP.small * 3, 'pistage'); g.bus.emit('sfx', 'pickup');
   g.bus.emit('toast', fill(T.trouve, { objet: ITEMS[A.trouve].n }));
-  if (bete(S, p)) { add(g, A.rare, 1); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(T.rare, { animal: A.n.toLowerCase(), objet: ITEMS[A.rare].n })); return 'pisteRare'; }
+  if (bete(S, p)) { add(g, A.rare, 1); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(T.rare, { animal: A.n.toLowerCase(), objet: ITEMS[A.rare].n })); return 'pisteRare'; }
   return 'piste';
 }
 // Chaque 0,25 s : courir près d'une bête la fait fuir ; un mot quand on arrive dans un lieu avec une piste

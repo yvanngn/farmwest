@@ -27,8 +27,8 @@ export function chevalEd(S, t) {
   return { scene: CE.scene, x: CE.x + Math.sin(t * .21) * CE.ax, y: CE.y + Math.sin(t * .13) * CE.ay, f: Math.cos(t * .21) < 0, moving: true };
 }
 const jeu = (g, titre, aide, geste, p, fond, fin) => g.bus.emit('minijeu', { jeu: 'coup', titre, coup: { id: 'ed_' + geste, g: geste, aide, fond, p }, npcs: g.npcs, scene: g.S.scene, hero: g.S.look, tr: t => genre(t, g.S), son: s => g.bus.emit('sfx', s), onFin: ok => { if (ok) fin(); } });
-export function finApproche(g) { const S = g.S, E = etat(S); if (E.ok.cheval || (S.inv.carrot || 0) < ED_CAROTTES) return false; prend(S, { carrot: ED_CAROTTES }); E.ok.cheval = 1; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', T.approche); g.bus.emit('inv'); return true; }
-export function finDressage(g) { const E = etat(g.S); if (E.ok.dressage) return false; E.ok.dressage = 1; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', T.dresse); return true; }
+export function finApproche(g) { const S = g.S, E = etat(S); if (E.ok.cheval || (S.inv.carrot || 0) < ED_CAROTTES) return false; prend(S, { carrot: ED_CAROTTES }); E.ok.cheval = 1; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', T.approche); g.bus.emit('inv'); return true; }
+export function finDressage(g) { const E = etat(g.S); if (E.ok.dressage) return false; E.ok.dressage = 1; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', T.dresse); return true; }
 // On arrive près du cheval : selon l'étape, on l'approche (carottes), on lui donne le remède, on le dresse.
 export function toucheCheval(g) {
   const S = g.S, E = etat(S);
@@ -38,7 +38,7 @@ export function toucheCheval(g) {
   }
   if (E.fait.cheval && E.vu.soin && !E.ok.soin) {
     if (!S.inv.remede_cheval) { g.bus.emit('toast', T.fautRemede); return 'remede?'; }
-    prend(S, { remede_cheval: 1 }); E.ok.soin = 1; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', T.remede); g.bus.emit('inv'); return 'soin';
+    prend(S, { remede_cheval: 1 }); E.ok.soin = 1; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', T.remede); g.bus.emit('inv'); return 'soin';
   }
   if (E.fait.soin && E.vu.dressage && !E.ok.dressage) { jeu(g, T.titreDressage, T.aideDressage, 'tenir', { obj: 'a:horse', s: 5 }, 'herbe', () => finDressage(g)); return 'dressage'; }
   return null;
@@ -80,7 +80,7 @@ export function edTick(g) {
 }
 
 /* ----- parler ----- */
-function donneCheval(g, say, e) { const S = g.S, E = etat(S); E.fait.confie = 1; donne(S, 'cheval'); S.monture = { on: false }; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); }
+function donneCheval(g, say, e) { const S = g.S, E = etat(S); E.fait.confie = 1; donne(S, 'cheval'); S.monture = { on: false }; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); g.bus.emit('inv'); }
 export function choixConfie(g, say, i) {
   const S = g.S, E = etat(S), e = ED_ETAPES.find(x => x.id === 'confie'); if (E.fait.confie) return false;
   if (i === 0) { if ((S.money || 0) < ED_PRIX) { g.bus.emit('toast', fill(T.pasAssez, { prix: ED_PRIX })); return false; } S.money -= ED_PRIX; donneCheval(g, say, e); return 'paye'; }
@@ -96,7 +96,7 @@ export function edTalk(g, say, coeurs) {
     say(E.vu.confie ? e.lignes.slice(-1) : e.lignes, { ...titre, choices: [fill(T.payer, { prix: ED_PRIX }), T.service, T.plusTard], onChoose: i => choixConfie(g, say, i) }); E.vu.confie = 1; return true;
   }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(e.lignes, titre); return true; }
-  if (E.ok[e.id]) { E.fait[e.id] = 1; say(e.fin, titre); g.bus.emit('sfx', 'levelup'); return true; }
+  if (E.ok[e.id]) { E.fait[e.id] = 1; say(e.fin, titre); g.bus.emit('sfx', 'etape'); return true; }
   return false;
 }
 // Hailey ou Myst préparent le remède (2 tisanes fleuries)

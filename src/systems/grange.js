@@ -27,7 +27,7 @@ export function takePickup(g, p) {
   if (hasTool(S, p.tool)) { g.bus.emit('toast', fill(MSG.grange.deja, { valeur: p.n })); return null; }   // jamais deux fois le même outil
   S.tools = { ...S.tools, [p.tool]: Math.max(1, S.tools[p.tool] || 0) };
   S.sel = p.tool;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.grange.trouve, { valeur: p.n, valeur2: p.i })); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.grange.trouve, { valeur: p.n, valeur2: p.i })); g.bus.emit('inv');
   return p.tool;
 }
 

@@ -34,6 +34,13 @@ const TRACKS = {
     mel: [24, 23, 24, null, 19, null, 16, null, 17, 16, 17, null, 21, null, 19, null, 24, null, 26, 24, 22, null, 19, null, 17, 19, 21, null, 24, null, null, null] },
   mine: { bpm: 70, steps: 32, roots: [-3, -5, -3, 0], inst: 'harmonica', minor: true,   // carrière, dédale, caverne : sourd et lent
     mel: [9, null, null, null, 12, null, 10, null, 9, null, null, null, 5, null, null, null, 9, null, 12, null, 14, null, 12, 10, 9, null, null, null, null, null, null, null] },
+  // 24/12 (passe sur le son) : combat, montagne, cimetière n'avaient pas de thème
+  combat: { bpm: 144, steps: 32, roots: [0, 0, -2, -4], inst: 'twang', gallop: true, minor: true,
+    mel: [12, null, 12, 15, null, 12, 17, null, 15, null, 12, null, 10, null, 12, null, 12, null, 12, 15, null, 17, 19, null, 17, null, 15, null, 12, null, null, null] },
+  montagne: { bpm: 90, steps: 32, roots: [0, 5, 0, -5], inst: 'harmonica',
+    mel: [7, null, null, 12, null, null, 14, null, 12, null, null, null, 9, null, 7, null, 5, null, null, 7, null, null, 9, null, 7, null, null, null, null, null, null, null] },
+  cimetiere: { bpm: 60, steps: 32, roots: [0, -1, -5, -4], inst: 'twang', minor: true,
+    mel: [12, null, null, null, 11, null, null, null, 7, null, null, null, null, null, null, null, 8, null, null, null, 7, null, null, null, 3, null, null, null, null, null, null, null] },
   foret: { bpm: 78, steps: 32, roots: [0, -3, 5, -2], inst: 'twang', minor: true,
     mel: [12, null, 15, null, 17, null, null, 15, 12, null, null, null, 10, null, 12, null, 15, null, 17, null, 19, null, 17, 15, 12, null, null, null, null, null, null, null] },
   mer: { bpm: 84, steps: 32, roots: [0, 5, -2, 5], inst: 'twang',   // plage et port : nonchalant
@@ -164,7 +171,7 @@ export function createAudio(g, storage) {
   }
   function tick() {
     if (!ac || ac.state !== 'running') return;
-    switchTrack(pickTrack(g.S, screen));
+    switchTrack(pickTrack(g.S, screen || (g.battle && !g.battle.over ? 'combat' : null)));   // 24/12 : musique de combat
     setAmbience(pickAmbience(g.S, screen));
     const tr = TRACKS[current], dt = 60 / tr.bpm / 2;
     while (nextT < ac.currentTime + 0.25) {
@@ -231,6 +238,13 @@ export function createAudio(g, storage) {
     roar: t => { blip(t, 'sawtooth', 140, 0.45, 0.2, 60); blip(t + 0.05, 'square', 90, 0.4, 0.12, 50); },   // 24/12 : cri du boss à mi-vie
     denied: t => { blip(t, 'square', 220, 0.08, 0.08); blip(t + 0.1, 'square', 165, 0.14, 0.08); },
     ui: t => blip(t, 'sine', 1200, 0.04, 0.08),
+    // 24/12 : sons appelés par le jeu mais absents (silence) ; « etape » : petit carillon des étapes d'histoire (la fanfare levelup est gardée pour les vrais niveaux)
+    pickup: t => { blip(t, 'sine', 660, 0.06, 0.14, 990); },
+    hammer: t => { burst(t, 0.08, 'bandpass', 1600, 0.45, 3); blip(t, 'square', 260, 0.06, 0.12, 180); },
+    place: t => { burst(t, 0.1, 'lowpass', 600, 0.35); blip(t, 'sine', 180, 0.08, 0.2, 120); },
+    etape: t => [0, 7, 12].forEach((s, k) => blip(t + k * 0.09, 'triangle', hz(24 + s), 0.25, 0.12)),
+    tir: t => { burst(t, 0.16, 'lowpass', 1400, 0.6); burst(t + 0.02, 0.3, 'lowpass', 300, 0.25); },
+    verre: t => { for (let k = 0; k < 4; k++) blip(t + k * 0.03, 'sine', 2400 + k * 700, 0.08, 0.07); burst(t, 0.15, 'highpass', 4000, 0.2); },
     splash: t => { burst(t, 0.18, 'lowpass', 900, 0.35); blip(t, 'sine', 420, 0.12, 0.1, 180); },   // 04/12 : le bouchon plonge
     save: t => [0, 4, 7, 12].forEach((s, k) => blip(t + k * 0.07, 'sine', hz(24 + s), 0.6, 0.12)),
     sleep: t => [12, 7, 4, 0].forEach((s, k) => blip(t + k * 0.18, 'sine', hz(12 + s), 0.9, 0.1)),
@@ -250,9 +264,12 @@ export function createAudio(g, storage) {
     day: t => [0, 4, 7, 11, 14].forEach((s, k) => blip(t + k * 0.09, 'triangle', hz(12 + s), 0.5, 0.1))
   };
 
+  const dernier = {}, ANTI_RAFALE = { denied: 0.8, levelup: 1.5, etape: 0.8, collect: 0.12, coin: 0.1, ui: 0.05, hurt: 0.25, door: 0.5, step: 0 };
   function play(name) {
     if (!ac || ac.state !== 'running' || !SFX[name] || effective(settings, 'sfx') === 0) return;
-    SFX[name](ac.currentTime + 0.01);
+    // 24/12 (passe sur le son) : pas de rafales parasites quand on garde le bouton appuyé ou que plusieurs systèmes jouent le même son
+    const t = ac.currentTime, ecart = ANTI_RAFALE[name] ?? 0.07; if (t - (dernier[name] || -9) < ecart) return; dernier[name] = t;
+    SFX[name](t + 0.01);
   }
 
   // Navigateur fermé, onglet caché ou page quittée : on coupe le son (sinon la musique continue).

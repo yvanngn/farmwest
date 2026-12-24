@@ -76,7 +76,7 @@ export function week1Rewards(g) {
     if (S.week1.done.includes(i) || !goalsOf(S, i).every(x => x.ok)) continue;
     S.week1.done.push(i); (S.week1.doneDay ||= {})[i] = dayNo(S); n++; const R = WEEK1[i].reward;
     S.money += R.money || 0; for (const [k, q] of Object.entries(R.items || {})) add(g, k, q);
-    gainPxp(g, 10, 'quest'); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.week1.jourReussiPetit, { valeur: i + 1, money: R.money })); g.bus.emit('inv');
+    gainPxp(g, 10, 'quest'); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.week1.jourReussiPetit, { valeur: i + 1, money: R.money })); g.bus.emit('inv');
   }
   return n;
 }

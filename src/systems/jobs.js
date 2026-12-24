@@ -10,6 +10,6 @@ export function gainJob(g, id, n = JOB_GAIN) {
   const J = (g.S.jobs ||= {}), s = (J[id] ||= { xp: 0 }), before = jobLevel(s.xp);
   s.xp += n;
   const after = jobLevel(s.xp);
-  if (after > before) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.jobs.niveau, { id: JOBS[id].i, id2: JOBS[id].n, after })); }
+  if (after > before) { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.jobs.niveau, { id: JOBS[id].i, id2: JOBS[id].n, after })); }
   return after;
 }

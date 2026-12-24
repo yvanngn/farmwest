@@ -117,7 +117,7 @@ function proposer(g, c, say) {
 }
 export function finirCoup(g, id, say) {
   const S = g.S, E = etat(S), c = COUP_PAR_ID[id]; if (!c || E.id !== id || E.fait) return false;
-  E.fait = true; bump(g, 'coups'); g.bus.emit('sfx', 'levelup');
+  E.fait = true; bump(g, 'coups'); g.bus.emit('sfx', 'etape');
   for (const q of c.qui === 'bynou' ? ['ed', 'suzie', 'jade'] : [c.qui]) { const r = S.social && S.social[q]; if (r) r.points = (r.points || 0) + (c.qui === 'bynou' ? Math.round(COUP_PTS / 3) : COUP_PTS); }
   const bague = !!c.p.bague && g.rnd() < BAGUE_CHANCE, n = g.npcs && g.npcs[c.qui]; if (bague) add(g, 'bague_perdue', 1);
   const fin = () => { g.bus.emit('toast', c.qui === 'bynou' ? COUPS_TXT.bynouFait : fill(COUPS_TXT.fait, { nom: n ? n.name : '' })); if (bague) g.bus.emit('toast', COUPS_TXT.bague); };

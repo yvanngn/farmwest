@@ -36,7 +36,7 @@ export function rollRelic(g) {
   if (!left.length) return null;
   const id = left[g.rnd() * left.length | 0];
   M.found.push(id); add(g, id, 1);
-  g.bus.emit('sfx', 'levelup');
+  g.bus.emit('sfx', 'etape');
   const L = LETTRES.find(l => l.id === id);   // 22/12 (l'utilisateur) : les bouteilles du Golden Richard se trouvent aussi dans les petits tas
   if (L) { g.bus.emit('toast', GOLDEN_TXT.bouteille); g.bus.emit('say', { name: L.de, color: '#e8d8a8', lines: [fill(GOLDEN_TXT.lettre, L), ...L.t] }); return id; }
   g.bus.emit('toast', fill(MSG.museum.objetVoleMusee, { id: RELICS[id].i, id2: RELICS[id].n }));
@@ -53,9 +53,9 @@ export function giveRelics(g) {
   if (!ids.length) { g.bus.emit('say', { name: 'Le musée', color: '#c9b28a', lines: level(S) < MUSEUM_LEVEL ? CURATOR : ["Pas de nouvel objet pour le musée. Continue de creuser les petits tas !"] }); return 'curator'; }
   const before = museumDone(S);
   for (const id of ids) { add(g, id, -1); M.given.push(id); }
-  if (!before && museumDone(S)) { g.bus.emit('toast', fill(MSG.museum.uneCollectionComplete, { MUSEUM_PILES })); g.bus.emit('sfx', 'levelup'); }
+  if (!before && museumDone(S)) { g.bus.emit('toast', fill(MSG.museum.uneCollectionComplete, { MUSEUM_PILES })); g.bus.emit('sfx', 'etape'); }
   recompensesVitrines(g);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.museum.merciRetrouveVitrine, { id: ids.map(id => RELICS[id].n).join(', ') })); g.bus.emit('museum'); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.museum.merciRetrouveVitrine, { id: ids.map(id => RELICS[id].n).join(', ') })); g.bus.emit('museum'); g.bus.emit('inv');
   return 'give';
 }
 // Vitrines (2 cases de large chacune) → collections 0 à 4.

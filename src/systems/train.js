@@ -18,18 +18,18 @@ export const resteTrain = S => { const q = trainQ(S), out = {}; for (const [k, n
 // Parler à Igor (une fois le train saboté) : true si la quête a parlé
 export function trainTalk(g, say, sabote) {
   const S = g.S; if (!sabote || trainRepare(S)) return false; const q = trainQ(S), titre = { title: T.titre };
-  if (!q.lance) { q.lance = true; apprend(S, ['lingot_cobalt', 'lingot_nickel', 'lingot_argent', 'lingot_fer']); say(T.lance, titre); g.bus.emit('sfx', 'levelup'); return true; }
+  if (!q.lance) { q.lance = true; apprend(S, ['lingot_cobalt', 'lingot_nickel', 'lingot_argent', 'lingot_fer']); say(T.lance, titre); g.bus.emit('sfx', 'etape'); return true; }
   const reste = resteTrain(S), donne = {};
   for (const [k, r] of Object.entries(reste)) { const a = k === 'money' ? (S.money || 0) : ((S.inv && S.inv[k]) || 0), n = Math.min(a, r); if (n > 0) { donne[k] = n; q.depose[k] = (q.depose[k] || 0) + n; if (k === 'money') S.money -= n; else add(g, k, -n); } }
-  if (!Object.keys(resteTrain(S)).length) { q.fini = true; say(T.fini, titre); g.bus.emit('toast', T.finToast); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return true; }
-  const lignes = []; if (Object.keys(donne).length) { lignes.push(fill(T.depot, { liste: liste(donne) })); g.bus.emit('sfx', 'coins'); g.bus.emit('inv'); } else lignes.push(T.rien);
+  if (!Object.keys(resteTrain(S)).length) { q.fini = true; say(T.fini, titre); g.bus.emit('toast', T.finToast); g.bus.emit('sfx', 'etape'); g.bus.emit('inv'); return true; }
+  const lignes = []; if (Object.keys(donne).length) { lignes.push(fill(T.depot, { liste: liste(donne) })); g.bus.emit('sfx', 'coin'); g.bus.emit('inv'); } else lignes.push(T.rien);
   lignes.push(fill(T.reste, { liste: liste(resteTrain(S)) })); say(lignes, titre); return true;
 }
 // Caillou cassé dans un dédale : parfois une pièce du train (une seule de chaque)
 export function pieceDedale(g) {
   const S = g.S, id = PIECES_DEDALE[S.scene], q = S.quests && S.quests.train; if (!id || !q || !q.lance || q.fini) return null;
   if ((q.depose[id] || 0) >= 1 || ((S.inv && S.inv[id]) || 0) >= 1 || g.rnd() >= PIECE_DEDALE_CHANCE) return null;
-  add(g, id, 1); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(T.pieceDedale, { objet: nom(id) })); return id;
+  add(g, id, 1); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(T.pieceDedale, { objet: nom(id) })); return id;
 }
 // Le Vieux Grizzly : il garde l'épave tant que la chaudière et le sifflet manquent ; un combat par jour au plus
 export const grizzlyLa = S => { const q = S.quests && S.quests.train; if (!q || !q.lance || q.fini) return false; const a = k => (q.depose[k] || 0) + ((S.inv && S.inv[k]) || 0); return (a('chaudiere') < 1 || a('sifflet_vapeur') < 1) && q.grizzly !== jourN(S); };

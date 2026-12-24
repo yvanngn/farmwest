@@ -30,7 +30,7 @@ export function merlinTalk(g, n) {
   if (reste.length) { say([fill(MERLIN_ATTENTE, { reste: reste.map(id => ITEMS[id].n).join(', ') })]); return 'attente'; }
   for (const id of Object.keys(COMPOS)) add(g, id, -1);
   S.magie = { on: true, mana: MANA.max + bonusMp(S), max: MANA.max + bonusMp(S), acc: 0 };   /* 24/12 : + niveau de combat */ q.potion = true;
-  g.bus.emit('sfx', 'levelup'); say(MERLIN_POTION); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); say(MERLIN_POTION); g.bus.emit('inv');
   return 'potion';
 }
 
@@ -38,6 +38,6 @@ export function merlinTalk(g, n) {
 export function porteMines(g) {
   const S = g.S;
   if (!aMagie(S)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MAGIE_TEXTES.porteScellee); return false; }
-  const q = merlinQ(S); if (!q.porte) { q.porte = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MAGIE_TEXTES.porteOuverte); }
+  const q = merlinQ(S); if (!q.porte) { q.porte = true; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MAGIE_TEXTES.porteOuverte); }
   return true;
 }

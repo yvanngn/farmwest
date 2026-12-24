@@ -38,11 +38,11 @@ export function suzieTalk(g, say, coeurs) {
   if (J && J.bynou >= 3 && !J.defendue) { J.defendue = 1; say(T.suzieDefend, { title: '🐈 Les moustaches de Bynou' }); return true; }
   if (J && J.vu.disputes && !J.fait.disputes && !J.parle) { J.parle = 1; say(T.suzieParle, { title: '💬 Jade est triste' }); return true; }
   if (J && J.vu.spectacle && !J.fait.spectacle && !(J.invites || []).includes('suzie') && (J.rep || 0) >= JADE_REPETITIONS) { (J.invites ||= []).push('suzie'); say(T.inviteSuzie, { title: '🎟️ Le spectacle' }); return true; }
-  if (J && J.combat === 'gagne' && !J.fait.fugue) { J.fait.fugue = 1; say(JADE_ETAPES[3].fin, { title: '💞 ' + JADE_ETAPES[3].titre }); g.bus.emit('sfx', 'levelup'); return true; }
+  if (J && J.combat === 'gagne' && !J.fait.fugue) { J.fait.fugue = 1; say(JADE_ETAPES[3].fin, { title: '💞 ' + JADE_ETAPES[3].titre }); g.bus.emit('sfx', 'etape'); return true; }
   const E = st(S, 'suzie'), e = etape(E, SUZIE_ETAPES, coeurs); if (!e) return false;
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre }); if (!e.fin) { E.fait[e.id] = 1; if (e.id === 'separation') E.separee = jour(S); } return true; }
   if (!suziePret(g, E, e)) return false;
-  E.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+  E.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true;
 }
 // Ed, pour l'invitation au spectacle de Jade
 export function edInviteTalk(g, say) {
@@ -62,7 +62,7 @@ export function jadeTalk(g, say, coeurs) {
     if ((E.invites || []).length < 2) return false;
   }
   if (e.id === 'fugue') return false;   // on la ramène en parlant à Suzie
-  E.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+  E.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true;
 }
 // pendant la fugue, Jade n'est plus à sa place
 export const jadeFuguee = S => !!(S.jade2 && S.jade2.vu.fugue && !S.jade2.fait.fugue);

@@ -16,7 +16,7 @@ const prend = (S, d) => { for (const [k, n] of Object.entries(d)) { S.inv[k] -= 
 function etape(g, say, coeurs, E, L, extraOk = () => true) {
   const S = g.S, e = L.find(x => coeurs >= x.h && !E.fait[x.id]); if (!e || !extraOk(e)) return null;
   const ok = !e.demande || (E.vu[e.id] && livre(g, E, e));   // 22/12 : en plusieurs fois
-  if (ok && (E.vu[e.id] || !e.demande)) { E.fait[e.id] = 1; say(fl(e.demande ? e.fin : e.lignes), { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return e.id; }
+  if (ok && (E.vu[e.id] || !e.demande)) { E.fait[e.id] = 1; say(fl(e.demande ? e.fin : e.lignes), { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return e.id; }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(fl(e.lignes), { title: '💞 ' + e.titre }); return e.id; }
   return null;
 }

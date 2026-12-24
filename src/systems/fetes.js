@@ -148,7 +148,7 @@ export function creuserTrou(g, tx, ty) {
   const S = g.S; if (feteEnCours(S) !== 'fleurs' || !dansFete(S, 'fleurs')) return null;
   const t = trousFleurs(S).find(o => o.sc === S.scene && o.x === tx && o.y === ty); if (!t) return null;
   const E = etat(S, 'fleurs'); E.trous ||= []; if (E.trous.includes(t.k)) return null; E.trous.push(t.k);
-  if (t.gros) { S.money += GROS_LOT.argent; for (const [id, n] of Object.entries(GROS_LOT.objets)) if (ITEMS[id]) add(g, id, n); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.fetes.trouGros); return 'gros'; }
+  if (t.gros) { S.money += GROS_LOT.argent; for (const [id, n] of Object.entries(GROS_LOT.objets)) if (ITEMS[id]) add(g, id, n); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.fetes.trouGros); return 'gros'; }
   if (t.petit) { const id = petitLot(g, g.rnd); g.bus.emit('sfx', 'collect'); g.bus.emit('toast', fill(MSG.fetes.trouPetit, { i: (ITEMS[id] && ITEMS[id].i) || '' })); return 'petit'; }
   g.bus.emit('toast', MSG.fetes.trouRien); return 'rien';
 }
@@ -167,10 +167,10 @@ export function fetesTalk(g, id, n, say) {
   if (f === 'noel' && P.includes(id)) {
     if (E.gagnes.includes(id)) { say([MSG.fetes.noelDejaBattu]); return true; }
     say([MSG.fetes.noelDefi], { choices: [...T.jeux.map(j => JEUX_NOEL[j]), 'Plus tard.'], onChoose: i => { const jeu = T.jeux[i]; if (!jeu) return;
-      g.bus.emit('minijeu', { jeu, titre: JEUX_NOEL[jeu], contre: n.name, onFin: gagne => { const r = noelResultat(g, id, gagne, P); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', r.pochette ? MSG.fetes.noelTous : MSG.fetes.noelGagne); g.bus.emit('inv'); } } }); } });
+      g.bus.emit('minijeu', { jeu, titre: JEUX_NOEL[jeu], contre: n.name, onFin: gagne => { const r = noelResultat(g, id, gagne, P); if (r) { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', r.pochette ? MSG.fetes.noelTous : MSG.fetes.noelGagne); g.bus.emit('inv'); } } }); } });
     return true;
   }
-  if (f === 'fleurs' && id === 'jade' && !E.jade) { E.jade = true; donnerPochette(g); g.bus.emit('sfx', 'levelup'); say(MSG.fetes.jadeTrouvee); g.bus.emit('inv'); return true; }
+  if (f === 'fleurs' && id === 'jade' && !E.jade) { E.jade = true; donnerPochette(g); g.bus.emit('sfx', 'etape'); say(MSG.fetes.jadeTrouvee); g.bus.emit('inv'); return true; }
   if (f === 'halloween' && T.costumes[id]) {
     const m = MONSTRES[T.costumes[id]];
     if (E.trouves.includes(id)) { say([MSG.fetes.hDeja], { name: m }); return true; }
@@ -178,13 +178,13 @@ export function fetesTalk(g, id, n, say) {
     const noms = P.map(h => (g.npcs[h] && g.npcs[h].name) || h);
     say([fill(MSG.fetes.hMonstre, { monstre: m })], { name: m, choices: noms, onChoose: i => { const r = halloweenDevine(g, id, P[i], T.costumes);
       if (r === 'grille') return; if (r === 'faux') { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.fetes.hFaux, { nom: noms[i] })); }
-      else if (r !== 'deja') { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.fetes.hJuste, { nom: n.name })); if (r === 'tous') g.bus.emit('toast', MSG.fetes.hTous); g.bus.emit('inv'); } } });
+      else if (r !== 'deja') { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.fetes.hJuste, { nom: n.name })); if (r === 'tous') g.bus.emit('toast', MSG.fetes.hTous); g.bus.emit('inv'); } } });
     return true;
   }
   if (f === 'plage' && id === 'chef') {
     const reste = T.concours.filter(c => !E.gagnes.includes(c)); if (!reste.length) { say([MSG.fetes.plageDeja]); return true; }
     say([MSG.fetes.plageQuel], { choices: [...reste.map(c => CONCOURS[c]), 'Plus tard.'], onChoose: i => { const c = reste[i]; if (!c) return;
-      g.bus.emit('minijeu', { jeu: c, titre: CONCOURS[c], contre: 'les autres concurrents', onFin: gagne => { if (plageResultat(g, c, gagne)) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.fetes.plageGagne); g.bus.emit('inv'); } } }); } });
+      g.bus.emit('minijeu', { jeu: c, titre: CONCOURS[c], contre: 'les autres concurrents', onFin: gagne => { if (plageResultat(g, c, gagne)) { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.fetes.plageGagne); g.bus.emit('inv'); } } }); } });
     return true;
   }
   return false;

@@ -74,7 +74,7 @@ export function feteTick(g) {
   if (S.scene === 'ranch' && !q.on && feteDue(S)) return startFete(g);
   if (q.on && S.scene !== 'ranch' && S.scene !== 'ranch_maison') return endFete(g);
   if (!q.on && feteDue(S) && !q.invited) {   // 18 h : l'invitation
-    q.invited = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.fete.nouvelleQuetePresenter);
+    q.invited = true; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.fete.nouvelleQuetePresenter);
     think(g, FETE.invite); return 'invite';
   }
   if (!q.on && q.invited && S.minute >= FETE_FORCE && !g.cutscene) return fetchHero(g);   // minuit (les minutes continuent après 24 h : 1440 = minuit)
@@ -91,7 +91,7 @@ export function startFete(g) {
   if (q.on) return 'on';
   if (S.scene === 'ranch' || S.scene === 'ranch_maison') q.attended = true;   // 24/11 : l'XP de la fête seulement si on y est vraiment allé
   q.on = true; q.invited = true; q.taken ||= 0; q.won ||= []; q.ate ||= 0; q.met ||= [];
-  g.bus.emit('sfx', 'levelup');
+  g.bus.emit('sfx', 'etape');
   sayManu(g, FETE.welcome.map(l => l.replace('{nom}', S.name || 'l’ami')));
   return 'start';
 }

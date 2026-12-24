@@ -13,7 +13,7 @@ function giveKnife(g, n) {
   const S = g.S, q = restoQ(S);
   q.knife = true;
   if (!hasTool(S, 'knife')) { S.tools = { ...S.tools, knife: 1 }; S.sel = 'knife'; }   // jamais deux fois le même outil
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.resto.recuCouteauFleurs); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.resto.recuCouteauFleurs); g.bus.emit('inv');
 }
 // Parler au cuistot : demande, rappel, ou remerciements + couteau. Renvoie true si la quête a parlé.
 export function cuistotTalk(g, n) {
@@ -22,7 +22,7 @@ export function cuistotTalk(g, n) {
   if (q.knife || (S.quests && S.quests.fete && S.quests.fete.done)) {   // 20/11 : quête « La cuisine du chef » : il offre le plan du chaudron (23/11 : dès le lendemain de la fête, pour cuisiner dès le jour 2)
     if ((S.recipes || []).includes('chaudron') || !n.chaudron) { if (!q.knife) return cuistotOven(g, n, q, say); return false; }
     S.recipes = [...(S.recipes || []), 'chaudron']; (S.quests ||= {}).cuisine = { plan: true };
-    say(n.chaudron, { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.resto.nouvelleRecetteChaudron); } }); return true;
+    say(n.chaudron, { onEnd: () => { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.resto.nouvelleRecetteChaudron); } }); return true;
   }
   return cuistotOven(g, n, q, say);
 }
@@ -53,6 +53,6 @@ export function harryTalk(g, n) {
   if ((S.recipes || []).includes('chest') || !isRepaired(S, 'house')) return false;
   S.recipes = [...(S.recipes || []), 'chest'];
   g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: n.chest });
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.resto.nouvelleRecetteCoffre);
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.resto.nouvelleRecetteCoffre);
   return true;
 }

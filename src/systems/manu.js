@@ -12,7 +12,7 @@ export function manuTalk(g, say, coeurs) {
   if (!pret(S, M, e)) { if (e.argent) { say([MANU_TXT.pasAssez.replace('{n}', e.argent)], { title: '💞 ' + e.titre }); return true; } return false; }
   if (e.demande) prend(S, e.demande); if (e.argent) S.money -= e.argent;
   M.fait[e.id] = 1; if (e.id === 'dettes') (S.franck ||= { fait: {}, vu: {} }).dettesEffacees = 1;
-  say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+  say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true;
 }
 // 5 cœurs : porter l'offre à Ed et à Michou (ils refusent)
 export function offreTalk(g, say, id) {
@@ -32,6 +32,6 @@ export function hammerEnclos(g) {
   if (!M.materiaux) { const avant = JSON.stringify(M.depot || {}); if (!livre(g, M, { id: 'enclos', demande: E.besoin })) { if (JSON.stringify(M.depot || {}) === avant) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MANU_TXT.manque); } return false; } M.materiaux = 1; }
   M.coups = (M.coups || 0) + 1; g.bus.emit('sfx', 'hit');
   if (M.coups < E.coups) return true;
-  M.enclos = 1; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MANU_TXT.fini); return true;
+  M.enclos = 1; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MANU_TXT.fini); return true;
 }
 export const clotureManu = (S, x, y) => enclosBati(S) && x >= E.x0 && x <= E.x1 && y >= E.y0 && y <= E.y1 && (x === E.x0 || x === E.x1 || y === E.y0 || (y === E.y1 && Math.abs(x - (E.x0 + E.x1) / 2) > 1));

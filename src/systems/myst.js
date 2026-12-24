@@ -23,7 +23,7 @@ export function mystTalk(g, say, coeurs) {
   if (!M.vu[e.id]) { M.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre }); if (!e.fin) M.fait[e.id] = 1; return true; }
   if (!pret(S, M, e)) return false;
   if (e.demande) for (const [k, n] of Object.entries(e.demande)) { S.inv[k] -= n; if (S.inv[k] <= 0) delete S.inv[k]; }
-  M.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+  M.fait[e.id] = 1; say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true;
 }
 export const mystAnimaux = S => !!(S.myst && S.myst.fait.adoption);
 

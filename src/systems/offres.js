@@ -39,7 +39,7 @@ export function offerTalk(g, npc, say) {
 export function acceptQuest(g, id) {
   const S = g.S; if (!OFFRES[id] || sideCount(S) >= LIVRE_MAX) return false;
   (S.qacc ||= {})[id] = 1;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(OFFRE_TXT.acceptee, { quete: QUESTS[id].n }));
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(OFFRE_TXT.acceptee, { quete: QUESTS[id].n }));
   return true;
 }
 export const canGiveBack = (S, id) => !!(OFFRES[id] && S.qacc && S.qacc[id]) && !finie(S, id);

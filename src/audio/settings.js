@@ -29,11 +29,14 @@ export function pickTrack(S, screen) {
   const z = String(S.scene || 'farm').split(/[:@]/)[0];
   if (z === 'ranch' && feteEnCours(S) === 'fleurs') return 'fete';   // 04/12 : le concert de la fête des fleurs
   if (z === 'bar') return 'saloon';   // 04/12 (I7) : le saloon a son piano, même la nuit
+  if (screen === 'combat') return 'combat';   // 24/12
   if (S.minute >= 1200 || S.minute < 360) return 'night';
-  if (MINE.has(z)) return 'mine';
-  if (z === 'plage' || z === 'port') return 'mer';
+  if (MINE.has(z) || /grotte|cave_/.test(z)) return 'mine';
+  if (z === 'cimetiere') return 'cimetiere';   // 24/12
+  if (z === 'montagne' || /^mont_/.test(z)) return 'montagne';   // 24/12
+  if (z === 'plage' || z === 'port' || z === 'route_plage') return 'mer';
   if (z === 'foret' || z === 'gforet') return 'foret';
-  if (z === 'town' || /^shop_/.test(z)) return 'ville';
+  if (z === 'town' || z === 'place' || z === 'quartier' || z === 'gare' || /^shop_/.test(z)) return 'ville';
   return ['printemps', 'ete', 'automne', 'winter'][S.season || 0] || 'day';   // 04/12 (I7) : un thème par saison
 }
 // Ambiances en boucle (bruitages).

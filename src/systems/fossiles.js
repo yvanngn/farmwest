@@ -34,7 +34,7 @@ export function finFouille(g, o, ok) {
   if (!ok) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', T.rate); return 'rate'; }
   gainPxp(g, XP.small * 4, 'fossile');
   const Q = squelette(S), reste = TREX.filter(id => !Q.includes(id));
-  if (reste.length && g.rnd() < PIECE_TREX) { const id = reste[(g.rnd() * reste.length) | 0]; Q.push(id); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(T.piece, { objet: ITEMS[id].n, n: Q.length, total: TREX.length }));
+  if (reste.length && g.rnd() < PIECE_TREX) { const id = reste[(g.rnd() * reste.length) | 0]; Q.push(id); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(T.piece, { objet: ITEMS[id].n, n: Q.length, total: TREX.length }));
     if (Q.length === TREX.length) { add(g, 'deco_trex', 1); g.bus.emit('toast', T.complet); } return id; }
   const [id] = PETITS_FOSSILES[(g.rnd() * PETITS_FOSSILES.length) | 0]; add(g, id, 1); g.bus.emit('sfx', 'getOre'); g.bus.emit('toast', fill(T.trouve, { objet: ITEMS[id].n })); return id;
 }

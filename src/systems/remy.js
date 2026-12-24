@@ -14,7 +14,7 @@ export function remyTalk(g, say, coeurs) {
   const ok = !e.demande || (E.vu[e.id] && livre(g, E, e));   // 22/12 : en plusieurs fois
   if (ok && (E.vu[e.id] || !e.demande)) {
     E.fait[e.id] = 1; if (e.cadeau) donne(S, e.cadeau);
-    say(e.demande ? e.fin : e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+    say(e.demande ? e.fin : e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true;
   }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; if (e.demande && e.demande.tissu && !(S.recipes || []).includes('tissu_fibre')) { S.recipes = [...(S.recipes || []), 'tissu_fibre']; g.bus.emit('toast', RIV_TXT.tresse); }   /* 24/12 (l'utilisateur) : la recette du tissu dès que Remy en demande */
     say(e.lignes, { title: '💞 ' + e.titre }); return true; }

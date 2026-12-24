@@ -24,7 +24,7 @@ export function feedAnimal(g, tx, ty) {
   const food = E.eats.find(id => has(S, id));
   if (!food) { g.bus.emit('toast', fill(MSG.zoo.aimerait, { E: E.i, E2: E.n, food: E.food })); return 'hungry'; }
   add(g, food, -1); Z.fed[E.id] = d; Z.love[E.id] = (Z.love[E.id] || 0) + 1;
-  gainPxp(g, XP.small, 'zoo'); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv');
+  gainPxp(g, XP.small, 'zoo'); g.bus.emit('sfx', 'etape'); g.bus.emit('inv');
   g.bus.emit('toast', fill(MSG.zoo.regale, { E: E.i, E2: E.n, id: Z.love[E.id] }));
   return 'feed';
 }

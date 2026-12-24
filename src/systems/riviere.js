@@ -33,7 +33,7 @@ export function finBatee(g, o, ok) {
   if (!ok) { g.bus.emit('toast', RIV_TXT.rien); return 0; }
   const [a, b] = OR_PAILLETTES, n = a + (g.rnd() * (b - a + 1) | 0); add(g, 'paillettes', n); gainPxp(g, XP.small, 'or');
   g.bus.emit('sfx', 'getOre'); g.bus.emit('toast', fill(RIV_TXT.gain, { n }));
-  if (g.rnd() < OR_PERDU) { const id = OR_OBJETS[g.rnd() * OR_OBJETS.length | 0]; add(g, id, 1); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(RIV_TXT.perdu, { n: ITEMS[id].n })); }
+  if (g.rnd() < OR_PERDU) { const id = OR_OBJETS[g.rnd() * OR_OBJETS.length | 0]; add(g, id, 1); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(RIV_TXT.perdu, { n: ITEMS[id].n })); }
   return n;
 }
 // Première fois qu'on a la batée : le héros dit où chercher (une fois).
@@ -61,5 +61,5 @@ export function vireTick(g, dt) {
 function attrape(g) {
   const S = g.S, [a, b] = VIRE.fibres, n = a + (g.rnd() * (b - a + 1) | 0); add(g, 'fibre', n); g.bus.emit('sfx', 'collect'); g.bus.emit('pop', { t: fill(RIV_TXT.vire, { n }), x: S.x, y: S.y - 1 });
   // 24/12 (décision de l'utilisateur) : la recette du tissu s'apprend au niveau 5 (PLANS_OFFERTS, level.js) ; au début, les fibres se vendent
-  if (g.rnd() < VIRE.rare) { const id = OR_OBJETS[g.rnd() * OR_OBJETS.length | 0]; add(g, id, 1); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(RIV_TXT.vireRare, { n: ITEMS[id].n })); }
+  if (g.rnd() < VIRE.rare) { const id = OR_OBJETS[g.rnd() * OR_OBJETS.length | 0]; add(g, id, 1); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(RIV_TXT.vireRare, { n: ITEMS[id].n })); }
 }

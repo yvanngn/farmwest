@@ -18,7 +18,7 @@ export function igorTick(g, busy) {
 export function igorDone(g) {
   const S = g.S; if (S.igorVisit === 'done') return;
   (S.tools ||= {}).hammer = 1; S.igorVisit = 'done';
-  g.bus.emit('toast', IGOR_VISIT.toast); g.bus.emit('sfx', 'levelup');
+  g.bus.emit('toast', IGOR_VISIT.toast); g.bus.emit('sfx', 'etape');
 }
 // Pendant qu'il parle, Igor se tient à côté du héros, tourné vers lui (après le placement normal des habitants).
 export function igorPlace(g, t) {

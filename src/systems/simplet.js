@@ -12,7 +12,7 @@ export function simpletTalk(g, say, coeurs) {
   if (!M.vu[e.id]) { M.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre, onEnd: e.flash ? () => classeDebut(g) : undefined });
     if (e.id === 'dedale' && M.descendu) M.fait[e.id] = 1; return true; }
   if (!pret(S, M, e)) return false;
-  M.fait[e.id] = 1; say(e.fin || e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+  M.fait[e.id] = 1; say(e.fin || e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true;
 }
 // Le flash-back de la classe : sépia, la salle de classe, puis la rêverie (mini-jeu façon Digger)
 export function classeDebut(g) {

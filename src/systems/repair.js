@@ -42,12 +42,12 @@ export function contribute(g, id) {
   g.bus.emit('sfx', 'pick'); g.bus.emit('pop', { t: moved.trim(), x: (R.x0 + R.x1) / 2, y: R.y1 });
   if (id === 'home' && Object.entries(needOf(S, id)).every(([k, v]) => (st[k] || 0) >= v)) {   // 27/11 (lot 8) : niveau suivant de la maison
     homeOf(S); levelUp(S);
-    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.repair.maisonPasseNiveau, { lvl: S.home.lvl })); g.bus.emit('homeLevel', S.home.lvl);
+    g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.repair.maisonPasseNiveau, { lvl: S.home.lvl })); g.bus.emit('homeLevel', S.home.lvl);
     return true;
   }
   if (isRepaired(S, id)) {
     if (id === 'house2') homeOf(S);
-    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', id === 'house' && isPlankPile(S) ? '✅ Les planches sont devenues une cabane !' : `✅ ${R.n} est réparée !`); g.bus.emit('repaired', id);
+    g.bus.emit('sfx', 'etape'); g.bus.emit('toast', id === 'house' && isPlankPile(S) ? '✅ Les planches sont devenues une cabane !' : `✅ ${R.n} est réparée !`); g.bus.emit('repaired', id);
     if (id === 'house') g.bus.emit('toast', MSG.repair.nouvellesQuetesAgrandir);
     if (id === 'house2') g.bus.emit('toast', MSG.repair.cabaneEstPlus);
   }
@@ -59,7 +59,7 @@ export function installBed(g) {
   const S = g.S;
   if (S.bed !== false || !(S.inv.bed > 0)) return false;
   add(g, 'bed', -1); S.bed = true;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.repair.tonLitEst);
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.repair.tonLitEst);
   return true;
 }
 
@@ -70,6 +70,6 @@ export function pickFieldTool(g, x, y) {
   if (!t || (S.tools && S.tools[t.tool])) return null;   // jamais deux fois le même outil
   S.tools = { ...S.tools, [t.tool]: Math.max(1, S.tools[t.tool] || 0) };
   S.sel = t.tool;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.repair.trouve, { valeur: t.n, valeur2: t.i })); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.repair.trouve, { valeur: t.n, valeur2: t.i })); g.bus.emit('inv');
   return t.tool;
 }

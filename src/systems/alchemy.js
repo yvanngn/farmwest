@@ -19,7 +19,7 @@ export function lunaTalk(g, n) {
   const S = g.S;
   if (!(S.mail && S.mail.lunaRead) || (S.recipes || []).includes('potion_vie')) return false;
   S.recipes = [...(S.recipes || []), 'potion_vie'];
-  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: LUNA_TEACH, onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.alchemy.nouvelleRecettePotion); } });
+  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: LUNA_TEACH, onEnd: () => { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.alchemy.nouvelleRecettePotion); } });
   return true;
 }
 // Boire une potion : un effet de plus dans S.buffs (cumulable).

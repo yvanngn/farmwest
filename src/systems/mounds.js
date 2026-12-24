@@ -80,7 +80,7 @@ export function digMound(g, x, y) {
   if (!useEnergy(g, 1)) return 'tired';
   const os = sc === 'farm' && osCache(S) === key(x, y);
   delete S.mounds[sc].at[key(x, y)];
-  if (os) { scatter(g, 'bone', 1, x, y); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mounds.chienSeraitRavi); g.bus.emit('pop', { t: '🦴', x, y }); delete S.quests.rouky.osTas; return 'bone'; }
+  if (os) { scatter(g, 'bone', 1, x, y); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mounds.chienSeraitRavi); g.bus.emit('pop', { t: '🦴', x, y }); delete S.quests.rouky.osTas; return 'bone'; }
   g.bus.emit('swing', 'shovel'); g.bus.emit('sfx', 'plant');
   const relic = rollRelic(g); if (relic) { g.bus.emit('pop', { t: '🏛️', x, y }); return relic; }   // niveau 8 : musée
   const pg = rollCoupure(g); if (pg >= 0) { g.bus.emit('pop', { t: '📰', x, y }); return 'page'; }   // 29/11 : le livre de la cabane
@@ -90,7 +90,7 @@ export function digMound(g, x, y) {
   const item = id === 'champignon' ? `${MUSHROOMS[S.season || 0][0].id}_s` : id;
   scatter(g, item, n, x, y); gainPxp(g, XP.small, 'dig');   // 27/11 (lot 2, [23]) : les objets sortent du trou en sautant, comme le bois et la pierre
   if (id === 'bone') g.bus.emit('toast', MSG.mounds.chienSeraitRavi);
-  if (id === 'pepite') { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mounds.unePepiteVend); }
+  if (id === 'pepite') { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mounds.unePepiteVend); }
   g.bus.emit('pop', { t: `+${n}`, x, y });
   return item;
 }

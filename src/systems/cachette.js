@@ -27,7 +27,7 @@ export function bookshelf(g, enter) {
   const S = g.S, c = C(S);
   if (!manuFriend(S)) { g.bus.emit('toast', CHEF.cachette.avant); return 'shelf'; }
   if (!c.told) { g.bus.emit('toast', CHEF.cachette.parler); return 'shelf'; }
-  if (!c.open) { c.open = true; c.chest = { ...CACHE_CHEST, items: { ...GOLD_LOOT }, color: 'or', title: 'Coffre en or', gold: true }; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', CHEF.cachette.ouverte); }
+  if (!c.open) { c.open = true; c.chest = { ...CACHE_CHEST, items: { ...GOLD_LOOT }, color: 'or', title: 'Coffre en or', gold: true }; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', CHEF.cachette.ouverte); }
   enter(g, CACHE_SCENE, CACHE_SPAWN);
   return 'cache';
 }

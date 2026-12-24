@@ -27,7 +27,7 @@ export function rollCoupure(g, p = GAZETTE_CHANCE) {
   return n;
 }
 function lire(g, n) {
-  const S = g.S, X = GAZETTE_X[n] || {}; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', `📰 ${GAZETTE_LINES.trouve} (${coupures(S).length}/${COUPURES})`);
+  const S = g.S, X = GAZETTE_X[n] || {}; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', `📰 ${GAZETTE_LINES.trouve} (${coupures(S).length}/${COUPURES})`);
   g.bus.emit('say', { name: 'La Gazette de Farmwest', color: '#c8a060', lines: [GAZETTE[n]] });
   if (X.k === 'avis' && avis(S, X.id)) g.bus.emit('toast', GAZETTE_LINES.avis);
   if (X.k === 'carte') g.bus.emit('toast', GAZETTE_LINES.carte);

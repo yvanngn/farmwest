@@ -29,7 +29,7 @@ export function pickTestSword(g, x, y) {
   const S = g.S;
   if (!testSwordHere(S) || x !== TEST_SWORD.x || y !== TEST_SWORD.y) return false;
   S.tools = { ...S.tools, sword: 1 };
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.wild.trouveUneEpee); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.wild.trouveUneEpee); g.bus.emit('inv');
   return true;
 }
 
@@ -41,7 +41,7 @@ export function jojoTalk(g, n) {
   const S = g.S;
   if (S.wildOpen || !(S.mail && S.mail.monstresRead)) return false;
   S.wildOpen = true; S.tools = { ...S.tools, sword: Math.max(1, (S.tools && S.tools.sword) || 0) };
-  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: JOJO_KEY, onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.wild.recuUneEpee); } });
+  g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines: JOJO_KEY, onEnd: () => { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.wild.recuUneEpee); } });
   g.bus.emit('inv');
   return true;
 }
@@ -54,7 +54,7 @@ export function openWild(g) {
   return false;
   S.wildOpen = true;
   S.tools = { ...S.tools, sword: Math.max(1, S.tools.sword || 0) };
-  g.bus.emit('sfx', 'levelup');
+  g.bus.emit('sfx', 'etape');
   const n = g.npcs && g.npcs.chef;
   g.bus.emit('say', { name: n ? n.name : 'Le Maire', color: n ? n.color : '#e8c26a', voice: 'voiceChef', lines: [
     'Les lampadaires brillent de nouveau, grâce à toi ! Tiens, voici la clé de la vieille grille, tout à l\'est de ta ferme.',
@@ -82,7 +82,7 @@ export function hitZRock(g, x, y) {
     const gem = g.rnd() < R.ore;   // tiré avant la dispersion (qui utilise aussi le hasard)
     scatter(g, 'stone', R.stone, x, y); gainXp(g, 'mining', 5 * R.stone);
     let txt = '+' + R.stone + '🪨';
-    if (gem) { const ore = ORES[g.rnd() * ORES.length | 0]; scatter(g, ore, 1, x, y); txt += ore === 'ruby' ? ' ♦️' : ' 💚'; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', ore === 'ruby' ? 'Un rubis !' : 'Une émeraude !'); }
+    if (gem) { const ore = ORES[g.rnd() * ORES.length | 0]; scatter(g, ore, 1, x, y); txt += ore === 'ruby' ? ' ♦️' : ' 💚'; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', ore === 'ruby' ? 'Un rubis !' : 'Une émeraude !'); }
     g.bus.emit('pop', { t: txt, x, y });
   }
   return true;
@@ -180,7 +180,7 @@ export function openCaveChest(g, x, y) {
   if (c.open) { g.bus.emit('toast', MSG.wild.coffreEstVide); return true; }
   const R = CHEST[S.wild.type], money = R.money[0] + (g.rnd() * (R.money[1] - R.money[0] + 1) | 0);
   c.open = true; S.money += money; for (let k = 0; k < R.ore; k++) add(g, ORES[g.rnd() * ORES.length | 0], 1);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.wild.tresorPierrePrecieuse, { money, ore: R.ore, ore2: R.ore > 1 ? 's' : '', ore3: R.ore > 1 ? 's' : '' })); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.wild.tresorPierrePrecieuse, { money, ore: R.ore, ore2: R.ore > 1 ? 's' : '', ore3: R.ore > 1 ? 's' : '' })); g.bus.emit('inv');
   return true;
 }
 

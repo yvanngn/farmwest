@@ -24,7 +24,7 @@ export function ackbarTalk(g, n) {
   const S = g.S, q = ackQ(S), say = lines => g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines });
   if (!ackLa(S)) return false;   // 24/12 : pas là avant l'année 2 (la quête ne peut pas se lancer plus tôt)
   if (!q.parle) { q.parle = true; say(T.rencontre); g.bus.emit('toast', T.queteLancee); return true; }
-  if (cabaneFinie(S) && !q.pistage) { q.pistage = true; say(T.fini); g.bus.emit('toast', T.pistageAppris); g.bus.emit('sfx', 'levelup'); return true; }
+  if (cabaneFinie(S) && !q.pistage) { q.pistage = true; say(T.fini); g.bus.emit('toast', T.pistageAppris); g.bus.emit('sfx', 'etape'); return true; }
   if (!cabaneFinie(S)) { say(T.attente); return true; }
   return false;
 }

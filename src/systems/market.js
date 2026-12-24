@@ -70,13 +70,13 @@ function contribute(g, o) {
     S.village.progress += o.qty;
     if (S.village.progress >= p.goal) {
       S.village.done.push(p.id); S.village.progress = 0; S.money += p.reward;
-      g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.market.chantierTermine, { valeur: p.n, reward: p.reward }));
+      g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.market.chantierTermine, { valeur: p.n, reward: p.reward }));
     }
   } else if (o.kind === 'fete' && !S.festival.done) {
     S.festival.pts += o.qty;
     if (S.festival.pts >= FESTIVAL_GOAL) {
       S.festival.done = true; S.money += FESTIVAL_REWARD;
-      g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.market.prete, { season: FESTIVALS[S.season], FESTIVAL_REWARD }));
+      g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.market.prete, { season: FESTIVALS[S.season], FESTIVAL_REWARD }));
     }
   } else if (o.kind === 'habitant' && S.social[o.npc]) {
     S.social[o.npc].points += 40;
@@ -91,7 +91,7 @@ export function unlock(g, id) {
   const u = UNLOCKS.find(x => x.id === id);
   if (!u || S.caravan.unlocked.includes(id) || S.caravan.tokens < u.cost) { g.bus.emit('sfx', 'denied'); return false; }
   S.caravan.tokens -= u.cost; S.caravan.unlocked.push(id);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.market.caravaneVousConfie, { u: u.n }));
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.market.caravaneVousConfie, { u: u.n }));
   return true;
 }
 

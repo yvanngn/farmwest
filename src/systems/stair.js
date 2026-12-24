@@ -51,7 +51,7 @@ export function hitStep(g, x, y) {
   g.bus.emit('swing', 'pick'); g.bus.emit('sfx', 'pick'); gainXp(g, 'mining', MINING_GAIN.hit);
   if (st.hits[i] >= STAIR_HITS) {
     g.bus.emit('pop', { t: `Marche ${stepsDone(S)}/${STAIR_STEPS}`, x: HAUT_STAIR_X[1] + .5, y });
-    g.bus.emit('sfx', 'levelup');
+    g.bus.emit('sfx', 'etape');
     if (stairDone(S) && !st.paid) { st.paid = true; gainPxp(g, STAIR_XP, 'escalier'); g.bus.emit('toast', fill(MSG.stair.escalierEstFini, { STAIR_XP })); }
   }
   return 'hit';

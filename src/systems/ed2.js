@@ -28,6 +28,6 @@ export function edBarTalk(g, say, coeurs) {
   if (e.id === 'bagarre' && !E.combat) { say([e.lignes[1]], { title: '💞 ' + e.titre, onEnd: () => bagarre(g) }); return true; }   // perdu ou fui : on recommence
   if (!pret(S, E, e)) { if (e.id === 'equilibre') { say([E.annonce ? T.annonceFaite : T.pasAnnonce], { title: '💞 ' + e.titre }); return true; } return false; }
   E.fait[e.id] = 1; if (e.id === 'rush') S.money = (S.money || 0) + 60;   // 💡 pourboires
-  say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true;
+  say(e.fin, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true;
 }
 export const edMiTemps = S => !!(S.ed2 && S.ed2.fait.equilibre);

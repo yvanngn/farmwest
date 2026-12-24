@@ -21,7 +21,7 @@ export function primeTalk(g, n) {
   const S = g.S, id = aLivrer(S); if (!id) return false; const H = HORS_LA_LOI[id];
   S.primes[id] = 'livre'; S.money += H.prime; const P = (S.prison ||= []); P.push(id);
   const lines = PRIMES_TXT.jojo.map(l => fill(l, { n: H.n, prime: H.prime })); if (P.length > CELLULES) lines.push(fill(PRIMES_TXT.transfert, { n: HORS_LA_LOI[P.shift()].n }));
-  g.bus.emit('sfx', 'coin'); g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, onEnd: () => g.bus.emit('sfx', 'levelup') });
+  g.bus.emit('sfx', 'coin'); g.bus.emit('say', { name: n.name, title: n.title, color: n.color, voice: n.voice, lines, onEnd: () => g.bus.emit('sfx', 'etape') });
   return true;
 }
 // Les quatre cellules de la prison (une moitié de chaque bloc) : où se tient chaque prisonnier.

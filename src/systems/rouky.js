@@ -25,7 +25,7 @@ export function giveBone(g) {
   if (!roukyMet(S) || hasRod(S) || !(S.inv.bone > 0)) return false;
   add(g, 'bone', -1);
   S.tools = { ...S.tools, rod: ROD_BASIC }; S.rodFound = true; S.sel = 'rod'; Q(S).bone = true;
-  g.bus.emit('sfx', 'levelup');
+  g.bus.emit('sfx', 'etape');
   if (n) g.bus.emit('say', { name: n.name, color: n.color, voice: n.voice, lines: n.rod });
   g.bus.emit('toast', MSG.rouky.recuUneCanne); g.bus.emit('inv');
   return true;
@@ -64,7 +64,7 @@ export function donnerPoissons(g, say) {
     ? [fill(MSG.rouky.merciPoissons, { liste: neufs.map(f => f.i + ' ' + f.n).join(', '), n: neufs.length })]
     : [MSG.rouky.rienDeNeuf];
   lignes.push(faits.length >= serie.length ? MSG.rouky.collectionFinie : fill(MSG.rouky.ouEnEst, { n: faits.length, total: serie.length }));
-  if (neufs.length) { g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); }
+  if (neufs.length) { g.bus.emit('sfx', 'etape'); g.bus.emit('inv'); }
   say(lignes);
   return neufs.length;
 }

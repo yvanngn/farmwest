@@ -147,7 +147,7 @@ export function hitNature(g, x, y) {
     if (o.t === 'vein') {
       const V = VEINS[o.v], n = VEIN_ORE[0] + (g.rnd() * (VEIN_ORE[1] - VEIN_ORE[0] + 1) | 0);
       scatter(g, V.ore, n, x, y); gainXp(g, 'mining', 15); txt += ` +${n} ${V.n.replace('Filon', 'minerai')}`;
-      if (o.v === 'gold') { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', "De l'or ! ✨"); }
+      if (o.v === 'gold') { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', "De l'or ! ✨"); }
     }
     g.bus.emit('pop', { t: txt, x, y });
   }
@@ -182,7 +182,7 @@ export function digTreasure(g, x, y) {
   S.money += m;
   const ore = VEINS[pickVein(0.5 + g.rnd() * 0.5)].ore; add(g, ore, 2);   // plutôt les minerais rares
   const fl = FLOWERS[S.season][2].id; add(g, fl, 1);
-  g.bus.emit('sfx', 'levelup');
+  g.bus.emit('sfx', 'etape');
   g.bus.emit('toast', fill(MSG.nature.tresorMineraiUne, { m }));
   g.bus.emit('pop', { t: '+' + m + '$', x, y });
   return { money: m, ore, flower: fl };

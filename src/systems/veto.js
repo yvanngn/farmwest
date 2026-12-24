@@ -24,7 +24,7 @@ export function mystVetoTalk(g, n, say) {
   const S = g.S, q = vetoQ(S);
   if (!vetoUnlocked(S) || q.told) return false;
   if (!q.asked) { q.asked = true; say(VETO_LINES.ask, { onEnd: () => g.bus.emit('toast', MSG.veto.nouvelleQueteCabinet) }); return true; }
-  if (q.built) { q.told = true; say(VETO_LINES.thanks, { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('questDone', 'veto'); } }); return true; }
+  if (q.built) { q.told = true; say(VETO_LINES.thanks, { onEnd: () => { g.bus.emit('sfx', 'etape'); g.bus.emit('questDone', 'veto'); } }); return true; }
   return false;   // pas encore construit : discussion normale (le rappel passe par la quête)
 }
 

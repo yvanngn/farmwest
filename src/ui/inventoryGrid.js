@@ -66,8 +66,8 @@ export function createInventoryGrid(g, audio) {
     audio.play('ui');
     if (a === 'hand') { g.S.sel = picked; g.bus.emit('inv'); close(); }
     else if (a === 'eat') { consume(g, picked); if (!g.S.inv[picked]) picked = null; render(); }
-    else if (a === 'gratter') { const gain = gratter(g, g.rnd); if (gain != null) { g.bus.emit('inv'); g.bus.emit('minijeu', { jeu: 'grattage', titre: '🎟️ Ticket à gratter', gain, onFin: () => { if (gain) g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', gain ? `🎟️ Gagné : ${gain} $ !` : '🎟️ Perdu… la prochaine fois !'); } }); } if (!g.S.inv[picked]) picked = null; }
-    else if (a === 'ouvrir') { const r = ouvrirPochette(g, g.rnd, picked); if (r) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.divers.pochette, { argent: r.argent, objets: r.objets.map(id => (ITEMS[id] && ITEMS[id].i) || '').join(' ') })); g.bus.emit('inv'); } if (!g.S.inv[picked]) picked = null; render(); }   // 04/12 : pochette surprise
+    else if (a === 'gratter') { const gain = gratter(g, g.rnd); if (gain != null) { g.bus.emit('inv'); g.bus.emit('minijeu', { jeu: 'grattage', titre: '🎟️ Ticket à gratter', gain, onFin: () => { if (gain) g.bus.emit('sfx', 'etape'); g.bus.emit('toast', gain ? `🎟️ Gagné : ${gain} $ !` : '🎟️ Perdu… la prochaine fois !'); } }); } if (!g.S.inv[picked]) picked = null; }
+    else if (a === 'ouvrir') { const r = ouvrirPochette(g, g.rnd, picked); if (r) { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.divers.pochette, { argent: r.argent, objets: r.objets.map(id => (ITEMS[id] && ITEMS[id].i) || '').join(' ') })); g.bus.emit('inv'); } if (!g.S.inv[picked]) picked = null; render(); }   // 04/12 : pochette surprise
     else if (a === 'tent') { if (deployTent(g)) close(); }
     else if (a === 'monter') { if (toggleMonture(g)) close(); }   // 19/12 : le cheval d'Ed
     else if (a === 'place') { g.S.sel = picked; g.bus.emit('inv'); g.bus.emit('toast', MSG.inventoryGrid.toucheUneCase); close(); }

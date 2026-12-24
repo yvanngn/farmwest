@@ -55,7 +55,7 @@ export function forge(g, id) {
   if (miss.length) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.forge.manque, { miss: miss.map(([k, n]) => `${n - (S.inv[k] || 0)} ${ITEMS[k] ? ITEMS[k].n.toLowerCase() : k}`).join(', ') })); return false; }
   for (const [k, n] of Object.entries(r.in)) add(g, k, -n);
   add(g, id, 1); forgeQ(S).made.push(id);
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.forge.forgeMenuEquipement, { id: ITEMS[id].n })); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.forge.forgeMenuEquipement, { id: ITEMS[id].n })); g.bus.emit('inv');
   return true;
 }
 // Bonus de dégâts de l'équipement porté (pantalon +3…).

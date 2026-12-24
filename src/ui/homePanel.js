@@ -16,7 +16,7 @@ export function createHomePanel(g) {
   }
   el.addEventListener('click', e => {
     const b = e.target.closest('button[data-k]'); if (!b) return;
-    if (chooseShape(g.S, b.dataset.k)) { applyHome(g.S); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.homePanel.nouvellePieceConstruite, { dataset: SHAPES[b.dataset.k].n.toLowerCase() })); }
+    if (chooseShape(g.S, b.dataset.k)) { applyHome(g.S); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.homePanel.nouvellePieceConstruite, { dataset: SHAPES[b.dataset.k].n.toLowerCase() })); }
     el.hidden = true;
   });
   g.bus.on('homeLevel', () => setTimeout(open, 400));

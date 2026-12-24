@@ -235,7 +235,7 @@ function goal(G, team) {
 // Côté jeu : payer la partie, encaisser la victoire.
 export function payArcade(g) { if (g.S.money < ARCADE_PRICE) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', fill(MSG.brawl.unePartieCoute, { ARCADE_PRICE })); return false; } g.S.money -= ARCADE_PRICE; return true; }
 export function arcadeEnd(g, G) { if (G.over === 'draw') { g.S.money += ARCADE_PRICE; g.bus.emit('toast', fill(MSG.brawl.matchNulRend, { ARCADE_PRICE })); return; }   // 27/11 : égalité possible
-  bump(g, G.over === 'win' ? 'ballWin' : 'ballLose'); if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.brawl.victoireFarmBall, { ARCADE_PRIZE })); } else g.bus.emit('toast', MSG.brawl.perduRetenteChance); }
+  bump(g, G.over === 'win' ? 'ballWin' : 'ballLose'); if (G.over === 'win') { g.S.money += ARCADE_PRIZE; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.brawl.victoireFarmBall, { ARCADE_PRIZE })); } else g.bus.emit('toast', MSG.brawl.perduRetenteChance); }
 
 // ---------------------------------------------------------------- 26/11 : à deux (logique pure)
 // L'état envoyé par l'hôte au 2e joueur (≤ 10 fois par seconde), arrondi pour rester léger.

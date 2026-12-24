@@ -91,22 +91,22 @@ export function openMailbox(g) {
     m.seedsRead = true;
     add(g, 'wheat_seed', SEED_GIFT);
     g.bus.emit('say', { name: 'Courrier', color: '#e6c34a', lines: [...SEED_MAIL, `📎 Pièce jointe : ${SEED_GIFT} graines de blé 🌱`, ...TUTO] });
-    g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale); g.bus.emit('inv');
+    g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale); g.bus.emit('inv');
     return 'seeds';
   }
   if (m.tisane && !m.tisaneRead) { m.tisaneRead = true; g.bus.emit('say', { name: 'Courrier', color: '#e6c34a', lines: TISANE_MAIL }); g.bus.emit('sfx', 'ui'); return 'tisane'; }
-  if (m.merlin && !m.merlinRead) { m.merlinRead = true; g.bus.emit('say', { name: 'Lettre de Merlin', color: '#8a6aaa', lines: MERLIN_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale); return 'merlin'; }   // 14/12
+  if (m.merlin && !m.merlinRead) { m.merlinRead = true; g.bus.emit('say', { name: 'Lettre de Merlin', color: '#8a6aaa', lines: MERLIN_MAIL }); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale); return 'merlin'; }   // 14/12
   if (m.rouky && !m.roukyRead) { m.roukyRead = true; g.bus.emit('say', { name: 'Lettre de Rouky', color: '#7aa6c8', lines: ROUKY_MAIL }); g.bus.emit('sfx', 'ui'); return 'rouky'; }
-  if (m.forge && !m.forgeRead && !(m.monstres && !m.monstresRead)) { m.forgeRead = true; g.bus.emit('say', { name: 'Lettre d’Igor', color: '#e0884a', lines: FORGE_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale2); return 'forge'; }
-  if (m.monstres && !m.monstresRead) { m.monstresRead = true; g.bus.emit('say', { name: 'Lettre du shérif', color: '#d8b04a', lines: MONSTRES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale3); return 'monstres'; }
-  if (m.zoo && !m.zooRead) { m.zooRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: ZOO_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.zooEstOuvert); return 'zoo'; }   // niveau 12
-  if (m.bottes && !m.bottesRead) { m.bottesRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: BOTTES_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.marchesPlusVite); return 'bottes'; }   // niveau 11
-  if (m.luna && !m.lunaRead) { m.lunaRead = true; g.bus.emit('say', { name: 'Lettre de Luna', color: '#c9a0ff', lines: LUNA_MAIL }); g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.mail.nouvelleQueteAlchimie); return 'luna'; }   // niveau 9
+  if (m.forge && !m.forgeRead && !(m.monstres && !m.monstresRead)) { m.forgeRead = true; g.bus.emit('say', { name: 'Lettre d’Igor', color: '#e0884a', lines: FORGE_MAIL }); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale2); return 'forge'; }
+  if (m.monstres && !m.monstresRead) { m.monstresRead = true; g.bus.emit('say', { name: 'Lettre du shérif', color: '#d8b04a', lines: MONSTRES_MAIL }); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mail.nouvelleQuetePrincipale3); return 'monstres'; }
+  if (m.zoo && !m.zooRead) { m.zooRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: ZOO_MAIL }); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mail.zooEstOuvert); return 'zoo'; }   // niveau 12
+  if (m.bottes && !m.bottesRead) { m.bottesRead = true; g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: BOTTES_MAIL }); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mail.marchesPlusVite); return 'bottes'; }   // niveau 11
+  if (m.luna && !m.lunaRead) { m.lunaRead = true; g.bus.emit('say', { name: 'Lettre de Luna', color: '#c9a0ff', lines: LUNA_MAIL }); g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.mail.nouvelleQueteAlchimie); return 'luna'; }   // niveau 9
   for (const L of Object.keys(LEVEL_GIFTS)) if (m['cadeau' + L] && !m['cadeau' + L + 'Read']) { m['cadeau' + L + 'Read'] = true; const G = LEVEL_GIFTS[L];   // 27/11 (soir) : cadeau du niveau
     for (const [k, q] of Object.entries(G.items)) add(g, k, q);
     if (G.maxE && (S.maxE || 100) < G.maxE) { S.energy = Math.min(G.maxE, (S.energy || 0) + G.maxE - (S.maxE || 100)); S.maxE = G.maxE; g.bus.emit('toast', fill(MSG.mail.energieMax, { maxE: G.maxE })); }   // 04/12 : niveau 5
     const pj = Object.entries(G.items).map(([k, q]) => q + ' × ' + (ITEMS[k] ? ITEMS[k].n : k)).join(', ');
-    g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: pj ? [...G.lines, '📎 Pièce jointe : ' + pj] : G.lines }); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); return 'cadeau'; }   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
+    g.bus.emit('say', { name: 'Lettre du Maire', color: '#e6c34a', lines: pj ? [...G.lines, '📎 Pièce jointe : ' + pj] : G.lines }); g.bus.emit('sfx', 'etape'); g.bus.emit('inv'); return 'cadeau'; }   const G = golgo(S), B = bigRock(S);   // lot 29 : d'abord le courrier pas encore lu
   if (B.letter && !B.read && !(G.letter && !G.read)) return readRockLetter(g);
   if (!G.letter && B.letter) return readRockLetter(g);
   return readLetter(g);

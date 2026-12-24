@@ -59,7 +59,7 @@ export function hitChariot(g, x, y) {
   C.step++; C.hp = CHARIOT_HP;
   const fini = C.step >= CHARIOT_STEPS.length; if (fini) S.chariots = S.chariots.filter(c => c !== C);
   scatter(g, st.part, 1, cx, cy); if (st.wood) scatter(g, 'wood', st.wood, cx, cy);
-  g.bus.emit('toast', MSG.chariots[st.id]); g.bus.emit('sfx', 'levelup');
+  g.bus.emit('toast', MSG.chariots[st.id]); g.bus.emit('sfx', 'etape');
   gainPxp(g, XP.small, 'chariot');
   if (fini) { bump(g, 'chariots'); rollCoupure(g, GAZETTE_CHARIOT); }
   if (fini && C.perdu) { scatter(g, C.perdu, 1, cx, cy); g.bus.emit('pop', { t: ITEMS[C.perdu].i, x: cx, y: cy }); g.bus.emit('toast', fill(MSG.perdu.trouve, { objet: ITEMS[C.perdu].n, nom: PERDUS[C.perdu].nom })); }
@@ -77,7 +77,7 @@ export function perduTalk(g, id, say) {
   const S = g.S, obj = Object.keys(PERDUS).find(k => PERDUS[k].to === id && (S.inv || {})[k] > 0); if (!obj) return false;
   add(g, obj, -1); (S.perdus ||= {})[obj] = 1;
   S.money = (S.money || 0) + PERDU_ARGENT;   // 18/12 (13 h 41) : 75 $, plus d'amitié
-  say([PERDUS[obj].merci], { onEnd: () => { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.perdu.rendu, { objet: ITEMS[obj].n, nom: PERDUS[obj].nom, argent: PERDU_ARGENT })); } });
+  say([PERDUS[obj].merci], { onEnd: () => { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.perdu.rendu, { objet: ITEMS[obj].n, nom: PERDUS[obj].nom, argent: PERDU_ARGENT })); } });
   g.bus.emit('inv'); return true;
 }
 
@@ -95,6 +95,6 @@ export function growSac(g) {
   const S = g.S; if (!canGrowSac(S)) { g.bus.emit('sfx', 'denied'); return false; }
   for (const p of sacCost(S)) add(g, p.id, -p.need);
   S.sacUp = sacPalier(S) + 1; S.invSlots = slots(S) + SAC_STEP;
-  g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.chariots.sacAgrandi, { n: S.invSlots })); g.bus.emit('inv');
+  g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.chariots.sacAgrandi, { n: S.invSlots })); g.bus.emit('inv');
   return true;
 }

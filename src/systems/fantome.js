@@ -62,7 +62,7 @@ export function parlerFantome(g) {
   if (q.mausolee) { say([L.habitant[(S.day || 1) % L.habitant.length]]); return 'fantome'; }
   if (!has(S, 'ghostbuster') && !q.parle) { g.bus.emit('say', { name: S.name, color: '#ffdf8a', lines: L.sourd }); q.sourd = true; return 'sourd'; }
   if (!q.parle) { q.parle = true; say(L.histoire); return 'histoire'; }
-  if (has(S, 'squelette') && !q.rendu) { add(g, 'squelette', -1); q.rendu = true; gainPxp(g, XP_FANTOME, 'fantôme'); g.bus.emit('sfx', 'levelup'); say(L.rendu); return 'rendu'; }
+  if (has(S, 'squelette') && !q.rendu) { add(g, 'squelette', -1); q.rendu = true; gainPxp(g, XP_FANTOME, 'fantôme'); g.bus.emit('sfx', 'etape'); say(L.rendu); return 'rendu'; }
   if (q.rendu) { q.veutRester = true; say(L.rester); return 'rester'; }
   say(L.attente); return 'attente';
 }
@@ -96,7 +96,7 @@ function batirMausolee(g) {
   if (manque.length) { g.bus.emit('toast', fill(MSG.fantome.mausoleeFantomeBois, { wood: part.wood, stone: part.stone, n, total: N })); return 'mausolee'; }
   for (const [k, v] of Object.entries(part)) add(g, k, -v);
   q.mausoleeEtapes = n; if (n < N) { g.bus.emit('sfx', 'hammer'); g.bus.emit('toast', fill(MSG.fantome.mausoleeEtape, { n, total: N })); return 'mausoleeEtape'; }
-  q.mausolee = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MSG.fantome.mausoleeEstBati); sceneFin(g, g.npcs); return 'mausoleeBati';
+  q.mausolee = true; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', MSG.fantome.mausoleeEstBati); sceneFin(g, g.npcs); return 'mausoleeBati';
 }
 // Dessin (émojis, en attendant des dessins) : panneau, tombes, fantôme, abri, chantier et mausolée
 export function decorsFantome(S, LAYOUT) {

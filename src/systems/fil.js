@@ -41,11 +41,11 @@ export function filTalk(g, id, say, prix = 1000, choix = ['Payer', 'Plus tard.']
       S.money -= prix; q.abriPaye = true; say(textes.ok); } });
     return true;
   }
-  if (k === 'preuve') { say(FIL.preuve_luna, { onEnd: () => { q.compris = true; g.bus.emit('sfx', 'levelup'); pense(g, FIL.compris); } }); return true; }
+  if (k === 'preuve') { say(FIL.preuve_luna, { onEnd: () => { q.compris = true; g.bus.emit('sfx', 'etape'); pense(g, FIL.compris); } }); return true; }
   (q.dit ||= {})[id] = 1; g.bus.emit('sfx', 'collect');
   if (k === 'temoin') { say(FIL['temoin_' + id], { onEnd: () => { if (ch3Fini(S) && !q.deux) { q.deux = true; pense(g, FIL.deuxAffaires); } } }); return true; }
   const n = nbIndices(S), fini = n >= BESOIN.enquete; if (fini) q.doute = true;
-  say(FIL['indice_' + id], { onEnd: () => { if (fini) { g.bus.emit('sfx', 'levelup'); pense(g, FIL.doute); } else g.bus.emit('toast', fill(FIL.piste, { n, max: BESOIN.enquete })); } });
+  say(FIL['indice_' + id], { onEnd: () => { if (fini) { g.bus.emit('sfx', 'etape'); pense(g, FIL.doute); } else g.bus.emit('toast', fill(FIL.piste, { n, max: BESOIN.enquete })); } });
   return true;
 }
 // ---------- La trappe et la cave ----------
@@ -78,7 +78,7 @@ export function sceneFin(g, npcs) {
   const S = g.S; ghostQ(S).finJour = dayNo(S);
   const suite = [['chef', FIL.fin_chef], ['rouky', FIL.fin_rouky], [null, FIL.fin_melodie], ['myst', FIL.fin_myst]];
   const joue = i => {
-    if (i >= suite.length) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', FIL.finToast); return; }
+    if (i >= suite.length) { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', FIL.finToast); return; }
     const [id, lines] = suite[i], n = id && npcs && npcs[id];
     g.bus.emit('say', { name: id ? (n ? n.name : '') : '👻 Mélody', color: n ? n.color : '#bfe8ff', voice: n && n.voice, lines: lines.map(l => l.replace('{prénom}', S.name || '')), onEnd: () => joue(i + 1) });
   };
@@ -110,9 +110,9 @@ export function journalTick(g) {
   const S = g.S, t = tracesIci(S).find(o => pres(S, o));
   if (t) { const q = ghostQ(S); (q.traces ||= {})[t.id] = 1; g.bus.emit('sfx', 'collect'); const n = nbTraces(S);
     pense(g, [t.t], () => { g.bus.emit('toast', fill(FIL.trace, { n, max: TRACES.length })); if (n >= TRACES.length) pense(g, FIL.rouky_piste); }); return t.id; }
-  if (lettreIci(S) && pres(S, LETTRE)) { ghostQ(S).pere = true; g.bus.emit('sfx', 'levelup'); pense(g, FIL.lettre); return 'lettre'; }
+  if (lettreIci(S) && pres(S, LETTRE)) { ghostQ(S).pere = true; g.bus.emit('sfx', 'etape'); pense(g, FIL.lettre); return 'lettre'; }
   const p = pagesIci(S).find(o => Math.hypot(o.x + .5 - S.x, o.y + .6 - S.y) < 1.2); if (!p) return null;
-  const q = ghostQ(S); (q.pages ||= {})[p.id] = 1; g.bus.emit('sfx', 'levelup');
+  const q = ghostQ(S); (q.pages ||= {})[p.id] = 1; g.bus.emit('sfx', 'etape');
   g.bus.emit('say', { name: JOURNAL_TXT.titre, color: '#e8d8b0', lines: ['« ' + p.t + ' »'], onEnd: () => g.bus.emit('toast', fill(JOURNAL_TXT.trouve, { n: pagesLues(S).length, max: JOURNAL.length })) }); return p.id;
 }
 const pagesDe = ch => JOURNAL.filter(p => p.ch === ch).map(p => ({ id: p.id, t: p.ou, done: S => pageLue(S, p.id) }));

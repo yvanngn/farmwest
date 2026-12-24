@@ -76,7 +76,7 @@ export function land(g, q = g.rnd()) {
   const when = { day: S.day, season: S.season, year: S.year, minute: S.minute, zone: F.zone };
   const e = (S.fishLog ||= {})[f.id] ||= { n: 0, best: 0, first: when };
   e.n++; e.last = when; const record = size > e.best; e.best = Math.max(e.best, size);
-  g.bus.emit('sfx', 'levelup');
+  g.bus.emit('sfx', 'etape');
   g.bus.emit('toast', fill(MSG.fishing.prise, { poisson: f.n, size, record: record && e.n > 1 ? MSG.fishing.record : '' }));
   return 'win';
 }

@@ -200,7 +200,7 @@ function win(g) {
   if (B.foes.some(f => MOBS[f.type] && MOBS[f.type].boss)) (S.gforet ||= {}).bossWon = (S.year - 1) * 120 + S.season * 30 + S.day;   // 27/11 (lot 9) : le boss revient dans 7 jours
   gainPxp(g, xp, 'battle'); gainCombat(g, xp); bump(g, 'monsters', B.foes.length);   // 27/11 : statistiques
   B.reward = { xp, got, types: B.foes.map(f => f.type) }; say(B, `🏆 Victoire ! +${xp} XP${got.length ? ' · ' + got.join(', ') : ''}`);
-  g.bus.emit('sfx', 'levelup'); end(g, 'win');
+  g.bus.emit('sfx', 'etape'); end(g, 'win');
 }
 function lose(g) {
   const B = g.battle; say(B, '💫 Tu t’effondres…'); end(g, 'lose');

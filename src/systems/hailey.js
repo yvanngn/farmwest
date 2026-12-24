@@ -11,13 +11,13 @@ let ecoute = false;
 export function haileyTalk(g, say, coeurs) {
   const S = g.S, E = st(S), e = HAILEY_ETAPES.find(x => coeurs >= x.h && !E.fait[x.id]); if (!e) return false;
   if (e.id === 'balade') {
-    if (E.combat === 'gagne') { E.fait.balade = 1; S.hp = S.maxHp || S.hp; say(e.apres, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true; }
+    if (E.combat === 'gagne') { E.fait.balade = 1; S.hp = S.maxHp || S.hp; say(e.apres, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true; }
     if (E.vu.balade) return false;
     E.vu.balade = 1; say(e.lignes, { title: '💞 ' + e.titre, onEnd: () => balade(g) }); return true;
   }
   const ok = !e.demande || (E.vu[e.id] && livre(g, E, e));   // 22/12 : en plusieurs fois
   if (ok && (E.vu[e.id] || !e.demande)) { E.fait[e.id] = 1; if (e.cadeau) S.inv[e.cadeau[0]] = (S.inv[e.cadeau[0]] || 0) + e.cadeau[1];
-    say(e.demande ? e.fin : e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); return true; }
+    say(e.demande ? e.fin : e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); return true; }
   if (!E.vu[e.id]) { E.vu[e.id] = 1; say(e.lignes, { title: '💞 ' + e.titre }); return true; }
   return false;
 }

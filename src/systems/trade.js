@@ -65,7 +65,7 @@ function tryFinish(g) {
   S.money -= T.mine.money;
   for (const [id, n] of Object.entries(T.theirs.items)) add(g, id, n);
   S.money += T.theirs.money;
-  T.done = true; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', tt('conclu', T.name));
+  T.done = true; g.bus.emit('sfx', 'etape'); g.bus.emit('toast', tt('conclu', T.name));
   g.trade = null; g.bus.emit('trade', 'close');
   return true;
 }

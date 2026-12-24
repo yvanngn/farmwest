@@ -65,6 +65,6 @@ export function etatSucces(S) {
 export function succesTick(g) {
   const S = g.S, T = (S.succes ||= {}), neufs = [];
   for (const s of SUCCES) { if (T[s.id]) continue; const [cur, but] = s.v(S); if (cur >= but) { T[s.id] = { day: S.day, season: S.season, year: S.year }; neufs.push(s); } }
-  for (const s of neufs) { g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', fill(MSG.succes.obtenu, { i: s.i, n: s.n })); }
+  for (const s of neufs) { g.bus.emit('sfx', 'etape'); g.bus.emit('toast', fill(MSG.succes.obtenu, { i: s.i, n: s.n })); }
   return neufs.map(s => s.id);
 }

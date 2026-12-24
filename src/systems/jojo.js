@@ -7,7 +7,7 @@ let ecoute = false;
 const etat = S => (S.jojo ||= { fait: {}, vu: {} });
 const donne = (S, [id, n]) => { S.inv[id] = (S.inv[id] || 0) + n; };
 export const etapeJojo = (S, coeurs) => JOJO_ETAPES.find(e => coeurs >= e.h && !etat(S).fait[e.id]) || null;
-const finir = (g, e, say) => { const S = g.S, E = etat(S); E.fait[e.id] = 1; if (e.cadeau) donne(S, e.cadeau); say(e.fin || e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'levelup'); g.bus.emit('inv'); };
+const finir = (g, e, say) => { const S = g.S, E = etat(S); E.fait[e.id] = 1; if (e.cadeau) donne(S, e.cadeau); say(e.fin || e.lignes, { title: '💞 ' + e.titre }); g.bus.emit('sfx', 'etape'); g.bus.emit('inv'); };
 // Parler à Jojo : true s'il a parlé de son histoire
 export function roseTalk(g, say, coeurs) {
   const S = g.S, E = etat(S), e = etapeJojo(S, coeurs); if (!e) return false;

@@ -69,7 +69,7 @@ export function onDuel(g, p) {
     send(g, { act: 'hp', to: p.from, hp: S.hp });
     if (S.hp <= 0) { log(B, '💫 Tu as perdu le duel !'); B.over = 'lose'; send(g, { act: 'ko', to: p.from }); g.bus.emit('battle', 'lose'); }
   } else if (p.act === 'hp') f.hp = Math.max(0, Math.min(f.max, +p.hp || 0));
-  else if (p.act === 'ko' || p.act === 'flee') { f.hp = p.act === 'ko' ? 0 : f.hp; log(B, p.act === 'ko' ? `🏆 Tu as gagné le duel contre ${f.n} !` : `🏳️ ${f.n} abandonne : tu gagnes !`); B.over = 'win'; g.bus.emit('sfx', 'levelup'); g.bus.emit('battle', 'win'); }
+  else if (p.act === 'ko' || p.act === 'flee') { f.hp = p.act === 'ko' ? 0 : f.hp; log(B, p.act === 'ko' ? `🏆 Tu as gagné le duel contre ${f.n} !` : `🏳️ ${f.n} abandonne : tu gagnes !`); B.over = 'win'; g.bus.emit('sfx', 'etape'); g.bus.emit('battle', 'win'); }
   return true;
 }
 // Fin du duel : les vrais PV reviennent.
