@@ -20,6 +20,7 @@ import { add } from './inventory.js';
 import { hasTool, toolTier } from './skills.js';
 import { gainPxp } from './level.js';
 import { gainCombat, bonusForce, bonusDef } from './combatlvl.js';   // 24/12 : niveau de combat
+import { PRECISION } from '../data/jojo.js';
 import { SPECIAUX, FAIBLESSES, FAIBLE, RESISTE, POISON_PART, SAIGNE_PV, RAGE_MULT, COMBAT_TXT as CT } from '../data/combats.js';   // 24/12 : coups spéciaux, faiblesses, effets
 const tx = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
 import { toClinic } from './clinic.js';
@@ -172,7 +173,7 @@ export function heroAct(g, a) {
 }
 
 function hitFoe(g, f, base, icon) {
-  const B = g.battle, crit = g.rnd() < CRIT_P, dmg = Math.max(1, Math.round(base * roll(g) * (crit ? CRIT_MULT : 1)));
+  const B = g.battle, crit = g.rnd() < CRIT_P + (g.S.jojo && g.S.jojo.fait && g.S.jojo.fait.tir ? PRECISION : 0),   /* 24/12 : les leçons de Jojo */ dmg = Math.max(1, Math.round(base * roll(g) * (crit ? CRIT_MULT : 1)));
   f.hp = Math.max(0, f.hp - dmg); f.hurt = 1; g.bus.emit('battleFx', { kind: 'heroHit', foe: B.foes.indexOf(f), dmg, crit, icon });   // 26/11 : animation
   if (crit) g.bus.emit('battleFx', { kind: 'shake' });   // 24/12 (5.) : un critique secoue l'écran
   if (MOBS[f.type] && MOBS[f.type].boss && !f.rage && f.hp > 0 && f.hp <= f.max / 2) { f.rage = true; say(B, tx(CT.rage, { nom: f.n })); g.bus.emit('battleFx', { kind: 'rage', foe: B.foes.indexOf(f) }); g.bus.emit('sfx', 'roar'); }   // 24/12 (5.) : le cri du boss à mi-vie

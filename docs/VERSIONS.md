@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.264** — 2026-12-24 23:32 — Histoire de Jojo : l'étoile de Rose
 - **0.6.263** — 2026-12-24 21:38 — Roue des émojis sans défis en solo
 - **0.6.262** — 2026-12-24 20:37 — Cadre du haut plus lisible
 - **0.6.261** — 2026-12-24 19:19 — Main gravée sur le bouton d'action

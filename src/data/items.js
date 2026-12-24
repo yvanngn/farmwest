@@ -231,6 +231,8 @@ Object.assign(ITEMS, {
   casque_fer: { n: 'Casque de fer', p: 250, i: '🪖', keep: true, equip: 'tete', def: 3 },
   armure_cuir: { n: 'Armure de cuir', p: 120, buy: 300, i: '🦺', keep: true, equip: 'corps', def: 2, f: 1 },
   armure_fer: { n: 'Armure de fer', p: 500, i: '🛡️', keep: true, equip: 'corps', def: 5, f: 1 },
+  medaillon_rose: { n: 'Médaillon de Rose', p: 0, i: '📿', keep: true, unique: true },   // 24/12 : histoire de Jojo 🆕
+  etoile_adjoint: { n: 'Étoile d’adjoint', p: 0, i: '⭐', keep: true, unique: true, equip: 'tete', def: 1, atk: 2 },   // 💡 se porte (slot tête)
   armure_nickel: { n: 'Armure de nickel', p: 1300, i: '🛡️', keep: true, equip: 'corps', def: 7, f: 1 },   // 24/12 (demande de l'utilisateur) : 2 armures entre le fer et les écailles 💡
   armure_cobalt: { n: 'Armure de cobalt', p: 2600, i: '🛡️', keep: true, equip: 'corps', def: 9, f: 1 },
   armure_ecailles: { n: 'Armure d’écailles de dragon', p: 2500, i: '🐉', keep: true, equip: 'corps', def: 10, f: 1 },

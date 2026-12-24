@@ -705,3 +705,6 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 24/12 : main gravée (SVG) sur le bouton d'action quand rien n'est en main ; les outils et objets gardent leurs icônes pixel art.
 - 24/12 : cadre du haut à gauche (#hud) plus grand (13-16 px) ; caché pendant une bulle ou une fenêtre (il passait dessous) ; #hud ajouté au garde-fou des superpositions.
 - 24/12 : (annulé : Noël en solo sans défis — malentendu) ; en solo, la roue des émojis n'a plus ⚔️ (duel) ni 🕹️ (Farm Ball) (emotes.js, roue()).
+
+## 24/12 soir — Histoire de Jojo « L'étoile de Rose » (🆕)
+- 5 étapes (2/4/6/8/10 ❤️) : médaillon sur le sentier de la montagne, 5 coquelicots sur la tombe de Rose (cimetière, haut gauche), tir sur 5 bouteilles (mini-jeu `bouteilles`, +8 % de critiques), Lincoln (nouveau bandit, cache dans le dédale, 520 PV), étoile d'adjoint (tête). Code : `data/jojo.js`, `systems/jojo.js` (`roseTalk`, `jojoIci`, `jojoTick`). 💡 lieux et chiffres.

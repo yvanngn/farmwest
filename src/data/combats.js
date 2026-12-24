@@ -23,6 +23,7 @@ export const SPECIAUX = {
   hl_balton: { tous: 3, effet: 'vol', n: 'Main leste' }, hl_balton2: { tous: 3, effet: 'vol', n: 'Main leste' },
   hl_balton3: { tous: 3, effet: 'charge', n: 'Coup de crosse', mult: 1.8 }, hl_balton4: { tous: 3, effet: 'charge', n: 'Coup de crosse', mult: 1.8 },
   hl_billy: { tous: 3, effet: 'etourdit', n: 'Coup de lasso' }, hl_rosa: { tous: 3, effet: 'tous', n: 'Rafale', mult: 1.2 },
+  lincoln: { tous: 3, effet: 'etourdit', n: 'Coup de crosse' },   // 24/12
   hl_vautour: { tous: 3, effet: 'saigne', n: 'Serres', tours: 3, mult: 1.3 }
 };
 // 2. faiblesses (dégâts × 1,6) et résistances (× 0,5) aux sorts

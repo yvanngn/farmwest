@@ -13,6 +13,7 @@ import { ROUTINES, ROUTINE_ED_MI, SALOON_SEATS, TRAVAIL_DEHORS } from '../data/r
 import { TASTES_PLUS } from '../data/tastes.js';
 import { HEART_SCENES } from '../data/heartscenes.js';
 import { remyTalk } from './remy.js';
+import { roseTalk } from './jojo.js';   // 24/12
 import { haileyTalk } from './hailey.js';
 import { manuTalk, offreTalk } from './manu.js';
 import { lunaTalk as lunaHistoire, franckTalk, telegrapheOk, telegrapheTalk } from './lunafranck.js';
@@ -108,6 +109,7 @@ export function talk(g, id) {
   if (id === 'franck' && franckTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Franck
   if ((id === 'ed' || id === 'michou') && offreTalk(g, say, id)) return true;   // 19/12 : les offres de rachat du Maire
   if (id === 'hailey' && haileyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : l'histoire de Hailey
+  if (id === 'jojo' && roseTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 24/12 : l'histoire de Jojo
   if (id === 'cuistot' && remyTalk(g, say, hearts(r))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 18/12 : l'histoire de Remy
   if (id === 'ed' && edInviteTalk(g, say)) return true;   // 20/12 : le spectacle de Jade (23/12 : avant l'histoire d'Ed, sinon une étape en cours empêchait de l'inviter)
   if ((id === 'igor' && (trainTalk(g, say, trainSabote(g.S)) || igorTalk(g, say, hearts(r)))) || (id === 'cocher' && edTalk(g, say, hearts(r))) || (id === 'ed' && edBarTalk(g, say, hearts(r)))) { if (!r.talked) { r.points += 20; r.talked = true; r.talks++; } return true; }   // 19/12 : histoires d'Igor et d'Ed

@@ -275,3 +275,4 @@ const bandit = ([ch, fo, ma], h = 1) => (R0, c, px, py, e, now) => { const f = k
   R(-6, -29 + b, 12, 11, '#14100e'); R(-5, -28 + b, 10, 9, f('#e8b890')); R(-4, -26 + b, 2, 2, '#1a1010'); R(2, -26 + b, 2, 2, '#1a1010'); R(-5, -23 + b, 10, 5, f(fo)); R(-2, -19 + b, 4, 3, f(fo));   // visage, foulard
   R(-11, -30 + b, 22, 3, '#14100e'); R(-10, -30 + b, 20, 2, f(ch)); R(-6, -37 + b, 12, 8, '#14100e'); R(-5, -36 + b, 10, 6, f(ch)); R(-5, -32 + b, 10, 1, f(fo)); };
 for (const [id, H] of Object.entries(HORS_LA_LOI)) (H.bande || [['', 1]]).forEach(([, h], i) => { NOUVEAUX['hl_' + id + (i ? i + 1 : '')] = bandit(H.look, h); });
+NOUVEAUX.lincoln = bandit(['#5a4a3a', '#c8c0b0', '#3a3a44'], 1.05);   // 24/12 : Lincoln, vieux cow-boy (chapeau brun, chemise grise, foulard sombre)
