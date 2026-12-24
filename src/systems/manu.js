@@ -1,3 +1,4 @@
+import { livre } from './histoire.js';   // 24/12
 // 19/12 : l'histoire de Manu, le Maire (data/manu.js). État : S.manu = { fait, vu, ed, michou }.
 import { MANU_ETAPES, MANU_TXT, ENCLOS_MANU as E } from '../data/manu.js';
 const st = S => (S.manu ||= { fait: {}, vu: {} });
@@ -27,9 +28,10 @@ export const enclosBati = S => !!(S.manu && S.manu.enclos);
 export const enclosAt = (S, tx, ty) => (S.scene === 'ranch') && enclosOuvert(S) && tx >= E.x0 && tx <= E.x1 && ty >= E.y0 && ty <= E.y1 && (tx === E.x0 || tx === E.x1 || ty === E.y0 || ty === E.y1);
 export function hammerEnclos(g) {
   const S = g.S, M = S.manu; if (!enclosOuvert(S)) return false;
-  if (!Object.entries(E.besoin).every(([k, n]) => (S.inv[k] || 0) >= n)) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MANU_TXT.manque); return false; }
+  /* 24/12 : le bois et les pierres se déposent en plusieurs fois (320 objets ne tiennent pas dans le sac), comme les grosses demandes des histoires */
+  if (!M.materiaux) { const avant = JSON.stringify(M.depot || {}); if (!livre(g, M, { id: 'enclos', demande: E.besoin })) { if (JSON.stringify(M.depot || {}) === avant) { g.bus.emit('sfx', 'denied'); g.bus.emit('toast', MANU_TXT.manque); } return false; } M.materiaux = 1; }
   M.coups = (M.coups || 0) + 1; g.bus.emit('sfx', 'hit');
   if (M.coups < E.coups) return true;
-  prend(S, E.besoin); M.enclos = 1; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MANU_TXT.fini); return true;
+  M.enclos = 1; g.bus.emit('sfx', 'levelup'); g.bus.emit('toast', MANU_TXT.fini); return true;
 }
 export const clotureManu = (S, x, y) => enclosBati(S) && x >= E.x0 && x <= E.x1 && y >= E.y0 && y <= E.y1 && (x === E.x0 || x === E.x1 || y === E.y0 || (y === E.y1 && Math.abs(x - (E.x0 + E.x1) / 2) > 1));

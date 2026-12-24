@@ -484,7 +484,7 @@ const STRATS = [
     }
     // le rendez-vous de Franck : le soir du jour dit, derrière la banque
     for (let k = 0; k < 7; k++) { g.S.minute = 1260; if (safe('', () => rdvIci({ ...g.S, scene: 'town' }))) { go('town'); const p = safe('', () => rdvSpot()); if (p) { g.S.x = p.x + .5; g.S.y = p.y + .6; ticks(); } break; } }
-    if (safe('', () => enclosOuvert(g.S)) && inv('wood') >= ENCLOS_MANU.besoin.wood && inv('stone') >= ENCLOS_MANU.besoin.stone && (g.S.tools || {}).hammer) { go('ranch'); g.S.sel = 'hammer'; for (let i = 0; i < ENCLOS_MANU.coups + 2 && enclosOuvert(g.S); i++) { safe('enclos', () => hammerEnclos(g)); pass(); } fait++; }
+    if (safe('', () => enclosOuvert(g.S)) && (g.S.tools || {}).hammer && (g.S.manu.materiaux || inv('wood') >= 40 || inv('stone') >= 20)) {   /* 24/12 : dépôts en plusieurs fois */ go('ranch'); g.S.sel = 'hammer'; for (let i = 0; i < ENCLOS_MANU.coups + 2 && enclosOuvert(g.S); i++) { safe('enclos', () => hammerEnclos(g)); pass(); } fait++; }
     if (safe('', () => afficheAnnonce(g))) fait++;
     g.S.minute = m0; go('farm'); if (!fait) return 'rien trouvé'; } },
   // 22/12 : acheter ce que les histoires demandent et qui se vend (fer à la forge, tissu chez le Troll), en gardant une réserve
@@ -530,7 +530,8 @@ function besoinHist(k) { let n = 0; for (const d of demandesHistoires()) n = Mat
 function coeursDe(id) { const r = (g.S.social || {})[id]; return r ? Math.min(10, Math.floor((r.points || 0) / 250)) : 0; }
 // 22/12 : objets gardés pour les quêtes en cours (jamais vendus pour faire de la place)
 g.questKeep = id => questKeep(id); g.demandesH = () => demandesHistoires();
-function questKeep(id) { if (demandesHistoires().some(d => d[id])) return true; if (id === 'carrot' && !(g.S.ed && g.S.ed.ok && g.S.ed.ok.cheval) && inv('carrot') <= 8) return true; if (['raiponce', 'viande_dodo', 'achillee', 'remede_cheval'].includes(id)) return true; if ((id === 'paquerette' || id === 'berry') && demandesHistoires().some(d => d.tisane)) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
+function questKeep(id) { if ((id === 'wood' || id === 'stone') && g.S.manu && g.S.manu.vu && g.S.manu.vu.ranch && !g.S.manu.enclos && !g.S.manu.materiaux) return true;   /* 24/12 (accord de l'utilisateur) : le bois et les pierres de l'enclos de Manu, gardés */
+  if (demandesHistoires().some(d => d[id])) return true; if (id === 'carrot' && !(g.S.ed && g.S.ed.ok && g.S.ed.ok.cheval) && inv('carrot') <= 8) return true; if (['raiponce', 'viande_dodo', 'achillee', 'remede_cheval'].includes(id)) return true; if ((id === 'paquerette' || id === 'berry') && demandesHistoires().some(d => d.tisane)) return true; return (chap('fil4') && !inv('ghostbuster') && ['iron_ore', 'ruby', 'emerald'].includes(id)) || (id === 'squelette' && !gq().rendu) || ['chaudiere', 'sifflet_vapeur', 'piston', 'bielles', 'roue_motrice', 'manometre'].includes(id); }
 // 22/12 : minerais manquants pour les quêtes en cours
 function oreWanted() { const out = []; if (chap('fil4') && !inv('ghostbuster') && inv('iron_ore') < 5) out.push('iron_ore'); for (const d of demandesHistoires()) for (const [k, n] of Object.entries(d)) if (/_ore$/.test(k) && inv(k) < n && !out.includes(k)) out.push(k); return out; }   // 22/12 : + minerais demandés par les histoires
 

@@ -71,3 +71,14 @@ test('24/12 : Remy demande du tissu → la recette du tissu est apprise', async 
   R.remyTalk(g, () => {}, 3);
   assert.ok(S.recipes.includes('tissu_fibre'));
 });
+
+test('24/12 : l\'enclos de Manu se remplit en plusieurs fois (bois et pierres déposés)', async () => {
+  const { makeGame } = await import('./helpers.js');
+  const { hammerEnclos } = await import('../src/systems/manu.js');
+  const { ENCLOS_MANU } = await import('../src/data/manu.js');
+  const { g, S } = makeGame(); S.manu = { fait: {}, vu: { ranch: 1 } }; S.inv.wood = 100; S.inv.stone = 60;
+  assert.equal(hammerEnclos(g), false); assert.equal(S.inv.wood || 0, 0); assert.equal(S.manu.depot.enclos.wood, 100);
+  S.inv.wood = 100; S.inv.stone = 60; hammerEnclos(g); assert.equal(S.manu.materiaux, 1);
+  for (let i = 0; i < ENCLOS_MANU.coups; i++) hammerEnclos(g);
+  assert.equal(S.manu.enclos, 1);
+});
