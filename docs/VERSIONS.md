@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.273** — 2026-12-25 00:52 — Ambiance : flaques, oiseaux, hibou, vagues
 - **0.6.272** — 2026-12-25 00:50 — Accessibilité (gaucher, voix, contrastes, sans pression) ; tutoriel guidé au doigt
 - **0.6.271** — 2026-12-25 00:45 — Routines des habitants variées selon le jour
 - **0.6.270** — 2026-12-25 00:32 — Carnet du jour, résumé de la journée, défis de la semaine, ❗ histoires, accueil du retour

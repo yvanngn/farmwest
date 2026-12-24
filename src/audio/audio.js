@@ -179,7 +179,15 @@ export function createAudio(g, storage) {
       step = (step + 1) % (tr.steps * FORM.length); nextT += dt;   // 19/11 : 6 phrases avant de boucler
     }
     if (ambience === 'crickets' && Math.random() < 0.18) cricket();
+    // 25/12 (ambiance) : de rares petits bruits selon la zone et l'heure (jamais de souffle continu : l'utilisateur trouvait le vent pénible)
+    { const z = String(g.S && g.S.scene || 'farm').split(/[:@]/)[0], m = (g.S && g.S.minute) || 600, sec = !(g.S && /rain|storm|snow/.test(g.S.weather || '')), dehors = !/^(shop_|house|maison|coop|barn|pigsty|bar|ed|myst|sara|luna|hailey|franck|remy|lilly|lony|clinique|musee_int|grange|wild|carriere|dedale|cave)/.test(z);
+      if (dehors && sec && Math.random() < 0.005) { if (m >= 360 && m < 1140) oiseau(); else if (m >= 1260 || m < 300) hibou(); }
+      if ((z === 'port' || z === 'plage' || z === 'route_plage') && Math.random() < 0.02) vague(); }
   }
+  function oiseau() { const t = ac.currentTime + Math.random() * .3, f = 2600 + Math.random() * 900, n = 2 + (Math.random() * 3 | 0);
+    for (let k = 0; k < n; k++) { const o = ac.createOscillator(), e = env(t + k * .11, 0.005, 0.03, 0.07, sfxBus); o.type = 'sine'; o.frequency.setValueAtTime(f, t + k * .11); o.frequency.exponentialRampToValueAtTime(f * 1.35, t + k * .11 + .06); o.connect(e); o.start(t + k * .11); o.stop(t + k * .11 + .1); } }
+  function hibou() { const t = ac.currentTime; for (const [d, f] of [[0, 390], [.45, 370], [.62, 380]]) { const o = ac.createOscillator(), e = env(t + d, 0.04, 0.05, 0.25, sfxBus); o.type = 'sine'; o.frequency.setValueAtTime(f, t + d); o.frequency.linearRampToValueAtTime(f * .9, t + d + .25); o.connect(e); o.start(t + d); o.stop(t + d + .35); } }
+  function vague() { burst(ac.currentTime, 1.6, 'lowpass', 500, 0.06); }
 
   /* ---------- Ambiances ---------- */
   let rainNode = null;

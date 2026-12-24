@@ -206,7 +206,7 @@ import { raoulHere } from '../systems/raoul.js';
 import { HORSES, horseAt } from '../systems/horses.js';
 import { netDropsIn, dropVisible } from '../systems/netdrops.js';
 import { ghostRect, canPlace } from '../systems/placement.js';
-import { freeToBuild, FOREST_BLOCK, GFORET_BLOCK } from '../world/map.js';
+import { freeToBuild, FOREST_BLOCK, GFORET_BLOCK, isSolid } from '../world/map.js';
 import { EMO_CATS, drawEmoCat } from './emocats.js';
 import { drawFurni, drawGhostF, drawHouseLevel } from './furniture.js';
 import { HOMES as HOMES_F, furniIn, ghostAt, canPlaceF, FURN } from '../systems/furniture.js';
@@ -567,6 +567,12 @@ let swing = null;
     const x1 = Math.min(SC.W - 1, ((cam.x + vw) / T | 0) + 2), y1 = Math.min(SC.H - 1, ((cam.y + vh) / T | 0) + 3);
     if (outside) drawWaterShimmer(ctx, x0, y0, x1, y1, now);
     else if (LAYOUTS[scene] && SC.outdoor) drawWaterShimmer(ctx, x0, y0, x1, y1, now, (x, y) => (LAYOUTS[scene][y] || '')[x] === 'w');   // lot 11d : rivière et mer animées
+    // 25/12 (ambiance) : flaques pendant la pluie et le matin qui suit, sur quelques cases libres (toujours les mêmes), qui ondulent
+    if ((outside || SC.outdoor) && (S.weather === 'rain' || S.weather === 'storm' || (S.pluieHier && (S.minute || 0) < 720))) {
+      const a = S.weather === 'rain' || S.weather === 'storm' ? .32 : .32 * Math.max(0, 1 - ((S.minute || 360) - 360) / 360);
+      if (a > .02) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const h = ((x * 73856093) ^ (y * 19349663)) >>> 0; if (h % 41 !== 0 || isSolid(S, x, y)) continue;
+        const px = x * T + 8, py = y * T + 10, w = 5 + h % 5; ctx.fillStyle = `rgba(120,150,190,${a.toFixed(2)})`; ctx.beginPath(); ctx.ellipse(px, py, w, w * .42, 0, 0, 7); ctx.fill();
+        if (S.weather === 'rain' || S.weather === 'storm') { const r = ((now / 600) + (h % 7) / 7) % 1; ctx.strokeStyle = `rgba(210,230,255,${(.5 * (1 - r)).toFixed(2)})`; ctx.lineWidth = .6; ctx.beginPath(); ctx.ellipse(px, py, r * w, r * w * .42, 0, 0, 7); ctx.stroke(); } } }
     const wall = g.now();
     if (outside) for (const k in S.tilled || {}) { const [x, y] = k.split(',').map(Number); if (x >= x0 && x <= x1 && y >= y0 && y <= y1) drawSoil(ctx, x, y); }
     if (outside) for (const k in S.plots) { const [x, y] = k.split(',').map(Number); if (x >= x0 && x <= x1 && y >= y0 && y <= y1) drawCrop(ctx, x, y, S.plots[k], wall); }

@@ -56,6 +56,7 @@ export function newDay(g, slept, tard) {
   syncForest(S); syncZones(S);   // 04/12 (I8, choix de l'utilisateur) : forêt et dédale profond chaque semaine, carrière chaque saison (avant la repousse)
   if (slept) { S.energy = S.maxE; S.hp = S.maxHp; bump(g, 'nights'); }   // (statistiques : nuits dormies, lit ou tente)   // 27/11 (lot 1, [21]) : une nuit de sommeil rend toute la vie et toute l'énergie
   else if (!tard) g.bus.emit('toast', MSG.time.nuitPasseeDehors);   // 21/12 : pas ce message si on s'est endormi dehors (le fondu explique)   // l'énergie reste comme elle était
+  S.pluieHier = S.weather === 'rain' || S.weather === 'storm';   // 25/12 : flaques le matin après la pluie
   S.weather = rollWeather(S.season, g.rnd()); forecastNewDay(g);   // 19/11 : la météo prévue sur le panneau de la place
   rollRainbow(g); chariotNewDay(g); if (slept) ghostNuit(S);   // 17/12
   animalsNewDay(S);
