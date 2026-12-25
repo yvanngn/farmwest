@@ -9,7 +9,9 @@ import { XP } from '../src/systems/level.js';
 test('lot 9 : on ne demande que ce que le joueur sait fabriquer (au niveau actuel)', () => {
   assert.deepEqual(craftables({ recipes: [], pxp: 0, inv: {} }), []);
   const lvl1 = craftables({ recipes: ['campfire', 'chaudron'], pxp: 30, inv: {} }).map(x => x.out);
-  for (const o of ['campfire', 'confiture_baies', 'confiture_mures', 'berry_cooked']) assert.ok(lvl1.includes(o), o);
+  assert.ok(lvl1.includes('campfire') && !lvl1.includes('confiture_baies'), '25/12 : au niveau 1, pas encore de cuisine');
+  const lvl5 = craftables({ recipes: ['campfire', 'chaudron'], pxp: 1e4, inv: {} }).map(x => x.out);
+  for (const o of ['campfire', 'confiture_baies', 'confiture_mures']) assert.ok(lvl5.includes(o), o);
   assert.ok(!lvl1.includes('bread') && !lvl1.includes('ragout'), 'pas de patron, pas de demande');
   assert.ok(!craftables({ recipes: ['campfire'], pxp: 0, inv: {} }).length, 'niveau 0 : rien encore');
   assert.ok(!craftables({ recipes: ['tisane'], pxp: 10, inv: {} }).some(x => x.out === 'tisane'), 'tisane : niveau 2 requis');
