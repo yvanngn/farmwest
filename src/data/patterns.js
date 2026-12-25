@@ -26,19 +26,19 @@ export const PATTERNS = {
 // Plats du chaudron : on remue à la louche (rester appuyé) jusqu'à ce que la jauge soit pleine.
 export const POT_RECIPES = {
   potion_vie: { out: 'potion_vie', q: 1, in: { paquerette: 3, wood: 2 }, job: 'alchimiste', lvl: 9 },   // 25/11 : appris auprès de Luna — 3 pâquerettes + 2 bois (validé)
-  confiture_baies: { out: 'confiture_baies', q: 1, in: { berry: 4 }, job: 'cuisinier', base: true, lvl: 1 },   // connue avec le chaudron (+45 ⚡)
-  confiture_mures: { out: 'confiture_mures', q: 1, in: { mure: 3 }, job: 'cuisinier', base: true, lvl: 2 },   // 💡 3 mûres   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
-  confiture_baies_sucree: { out: 'confiture_baies_sucree', q: 1, in: { berry: 4, sucre: 1 }, job: 'cuisinier', base: true, lvl: 4 },   // 24/11 : + 1 sucre   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
-  confiture_mures_sucree: { out: 'confiture_mures_sucree', q: 1, in: { mure: 3, sucre: 1 }, job: 'cuisinier', base: true, lvl: 4 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
-  pain: { out: 'bread', q: 2, in: { flour: 2 }, job: 'cuisinier', lvl: 5 },   // lot 8 : 💡 niveaux   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
-  ragout: { out: 'ragout', q: 1, in: { beef: 1, carrot: 1 }, job: 'cuisinier', lvl: 6 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
-  soupe_poisson: { out: 'soupe_poisson', q: 1, in: { fish: 1, berry: 2 }, job: 'cuisinier', lvl: 4 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
+  confiture_baies: { out: 'confiture_baies', q: 1, in: { berry: 4 }, job: 'cuisinier', base: true, lvl: 5 },   // connue avec le chaudron (+45 ⚡)   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  confiture_mures: { out: 'confiture_mures', q: 1, in: { mure: 3 }, job: 'cuisinier', base: true, lvl: 5 },   // 💡 3 mûres   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  confiture_baies_sucree: { out: 'confiture_baies_sucree', q: 1, in: { berry: 4, sucre: 1 }, job: 'cuisinier', base: true, lvl: 6 },   // 24/11 : + 1 sucre   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  confiture_mures_sucree: { out: 'confiture_mures_sucree', q: 1, in: { mure: 3, sucre: 1 }, job: 'cuisinier', base: true, lvl: 6 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  pain: { out: 'bread', q: 2, in: { flour: 2 }, job: 'cuisinier', lvl: 7 },   // lot 8 : 💡 niveaux   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  ragout: { out: 'ragout', q: 1, in: { beef: 1, carrot: 1 }, job: 'cuisinier', lvl: 7 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  soupe_poisson: { out: 'soupe_poisson', q: 1, in: { fish: 1, berry: 2 }, job: 'cuisinier', lvl: 6 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
   // 04/12 (demande de l'utilisateur) : son propre pain, et le pop-corn ; connus avec le chaudron. 💡 quantités
-  pain_ble: { out: 'pain_ble', q: 1, in: { wheat: 3 }, job: 'cuisinier', base: true, lvl: 5 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
-  pain_mais: { out: 'pain_mais', q: 1, in: { corn: 2 }, job: 'cuisinier', base: true, lvl: 3 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
-  popcorn: { out: 'popcorn', q: 1, in: { corn: 1 }, job: 'cuisinier', base: true, lvl: 3 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
+  pain_ble: { out: 'pain_ble', q: 1, in: { wheat: 3 }, job: 'cuisinier', base: true, lvl: 7 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  pain_mais: { out: 'pain_mais', q: 1, in: { corn: 2 }, job: 'cuisinier', base: true, lvl: 6 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  popcorn: { out: 'popcorn', q: 1, in: { corn: 1 }, job: 'cuisinier', base: true, lvl: 6 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
   // 04/12 : tout poisson se cuit (« fish » = n'importe quel poisson, voir pots.js)
-  poisson_grille: { out: 'poisson_grille', q: 1, in: { fish: 1 }, job: 'cuisinier', base: true, lvl: 4 }   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡
+  poisson_grille: { out: 'poisson_grille', q: 1, in: { fish: 1 }, job: 'cuisinier', base: true, lvl: 6 }   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
 };
 export const POT_STIR = 0.1;     // jauge gagnée par coup de louche (10 coups)
 export const MAX_POTS = 3;
