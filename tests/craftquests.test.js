@@ -18,7 +18,7 @@ test('lot 9 : on ne demande que ce que le joueur sait fabriquer (au niveau actue
 });
 
 test('lot 9 : une demande par habitant et par semaine ; livrée = argent, XP, amitié', () => {
-  const { g, S } = makeGame({ state: { recipes: ['campfire'], pxp: 100, day: 1 } });
+  const { g, S } = makeGame({ state: { recipes: ['campfire'], pxp: 100, day: 1, seen: { wood: 1, stone: 1 } } });   // 25/12 : il faut avoir déjà eu les ingrédients
   registerNPC(g, NPCS.luna);
   const q = craftRequest(g, 'luna'); assert.ok(q);
   S.day = 7; assert.equal(craftRequest(g, 'luna'), q, 'la même toute la semaine');

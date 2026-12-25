@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.281** — 2026-12-25 10:09 — Recettes ouvertes seulement une fois les ingrédients déjà eus
 - **0.6.280** — 2026-12-25 09:45 — Cuisine à partir du niveau 5
 - **0.6.279** — 2026-12-25 09:40 — Recettes étalées sur les niveaux ; bouton du sac en cuir foncé
 - **0.6.278** — 2026-12-25 09:00 — Boutons carte et menu en cuir foncé

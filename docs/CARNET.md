@@ -750,3 +750,4 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 25/12 : boutons carte et menu du coffret en cuir foncé surpiqué (choix de l'utilisateur, style 1).
 - 25/12 : recettes étalées (l'utilisateur : trop de recettes dès le niveau 1) : niv. 1 feu de camp, chaudron, confiture de baies (+ tissu par plan) ; 2 lit, tisane, confiture de mûres ; 3 pain de maïs, pop-corn, coffre, chapeau, bonnet ; 4 confitures sucrées, poisson grillé, soupe, bague ; 5 pains ; 6 ragoût 💡. Bouton du sac en cuir foncé.
 - 25/12 : cuisine au niveau 5 (l'utilisateur : « on est loin de pouvoir cuisiner ») : chaudron et confitures niv. 5, sucrées/maïs/pop-corn/poisson/soupe 6, pains et ragoût 7.
+- 25/12 : cohérence des recettes : une recette ne s'ouvre qu'au bon niveau ET une fois chaque ingrédient déjà eu (recipeOpen, S.seen ; « fish » = tout poisson). Constat (simu) : laine, sucre, farine, bœuf, poisson, mûres arrivaient bien après le niveau de leurs recettes.

@@ -101,3 +101,8 @@ test('04/12 : cadeaux des niveaux 5 (énergie max 120) et 6 (patron du sac en to
   levelMails(g, 6); for (let i = 0; i < 5 && !(S.mail.cadeau6Read); i++) openMailbox(g);
   assert.ok(S.inv.chariot_fer === 1 && S.inv.chariot_toile === 1 && S.inv.chariot_clous === 1, '17/12 : les pièces d’un chariot, pour agrandir le sac');
 });
+test('25/12 : une recette ne s’ouvre qu’une fois chaque ingrédient déjà eu', async () => {
+  const { recipeOpen } = await import('../src/systems/level.js'); const { HAND_RECIPES } = await import('../src/data/recipes.js');
+  const S = { pxp: 1e5, seen: {}, inv: {} }; assert.equal(recipeOpen(S, HAND_RECIPES.bonnet), false, 'jamais eu de laine');
+  S.seen.wool = 1; assert.equal(recipeOpen(S, HAND_RECIPES.bonnet), true);
+});

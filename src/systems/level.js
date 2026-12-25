@@ -1,3 +1,4 @@
+import { ITEMS } from '../data/items.js';
 import { QUETE_AMI, QUETE_PTS } from '../data/amitie.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 // Lot 8 : expérience (XP) et niveaux du joueur. Logique pure (pas de DOM) ; l'XP vit dans S.pxp.
@@ -26,7 +27,10 @@ export function xpBar(S) {
 export const UNLOCKS = { 5: ['La caverne sombre (une quête l’ouvrira)'] };
 export const ZONE_LEVEL = { foret: 3, wild: 5 };
 export const zoneOpen = (S, scene) => level(S) >= (ZONE_LEVEL[scene] || 0);
-export const recipeOpen = (S, r) => level(S) >= ((r && r.lvl) || 0);
+// 25/12 (l'utilisateur : « pas de choses qu'on ne peut pas faire trop rapidement ») : une recette ne s'ouvre qu'au bon niveau ET une fois
+// qu'on a déjà eu chacun de ses ingrédients (laine, sucre, farine, bœuf, poisson, mûres…) ; une vieille sauvegarde sans S.seen garde tout
+const dejaEu = (S, i) => S.seen[i] || (S.inv && S.inv[i] > 0) || (i === 'fish' && [...Object.keys(S.seen), ...Object.keys(S.inv || {})].some(k => ITEMS[k] && ITEMS[k].fishItem));   // « fish » = n'importe quel poisson
+export const recipeOpen = (S, r) => level(S) >= ((r && r.lvl) || 0) && (!S.seen || !r || !r.in || Object.keys(r.in).every(i => dejaEu(S, i)));
 
 export const PLANS_OFFERTS = { lit: 2, chest: 5, tissu_fibre: 5 };   // 25/12 (l'utilisateur) : le plan du coffre arrive surtout quand le sac est plein pour la première fois (inventory.js) ; au niveau 5 au plus tard   // 24/12 (l'utilisateur) : le tissu au niveau 5, avec le foulard   // 07/12 (l'utilisateur) : le plan du lit au niveau 2, celui du coffre au niveau 3, en cadeau
 export function gainPxp(g, n, why) {
