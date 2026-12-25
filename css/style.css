@@ -1067,3 +1067,7 @@ body:has(#dlg.on:not(.attend)) #coffret, body:has(.overlay.on:not(#ovTitle):not(
 #coffret #topbtns button { background: radial-gradient(circle at 40% 30%, #5a3218, #2e180a) !important; color: #e8c25a !important; border: 2px solid #1e0f06 !important;
   box-shadow: inset 0 0 0 3px #2e180a, inset 0 0 0 4.5px rgba(200, 154, 58, .55), 0 2px 3px rgba(0, 0, 0, .55) !important }
 #coffret #topbtns button .ico { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)) }
+/* 25/12 (l'utilisateur) : les boutons ronds à côté de l'action (sac, quêtes…) en cuir foncé surpiqué, comme la carte et le menu */
+#droite .rond, #droite button.rond, #bBag { background: radial-gradient(circle at 40% 30%, #5a3218, #2e180a) !important; color: #e8c25a !important; border: 2px solid #1e0f06 !important;
+  box-shadow: inset 0 0 0 3px #2e180a, inset 0 0 0 4.5px rgba(200, 154, 58, .55), 0 2px 3px rgba(0, 0, 0, .55) !important }
+#droite .rond .ico, #bBag .ico { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)) }
