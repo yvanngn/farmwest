@@ -1059,3 +1059,7 @@ body.anim-reduites #guideMain .doigt { animation: none }
 #coffret.voile { opacity: .3 }
 body:has(#dlg.on:not(.attend)) #coffret, body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) #coffret, body:has(#ovNight.on) #coffret { visibility: hidden }   /* rien ne se superpose (23/12) */
 #coffret #hud, #coffret #vitals { background: none !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important }
+/* 25/12 : la ligne d'objectif, dans le coffret (remplace le bouton ❗) */
+#coffret { grid-template-areas: "temps btns" "jauges argent" "obj obj" }
+#objectif { grid-area: obj; justify-self: stretch; max-width: clamp(180px, 46vmin, 260px); padding: 3px 6px; margin-top: 2px; border: 0; border-top: 1px dashed rgba(216,176,74,.55); border-radius: 0; background: none; color: #fff3d6; font: 600 clamp(10px, 2.6vmin, 12px)/1.25 var(--f-texte); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; pointer-events: auto }
+#bQuests { display: none !important }   /* 25/12 : remplacé par la ligne d'objectif du coffret */

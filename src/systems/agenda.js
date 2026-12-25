@@ -24,6 +24,8 @@ import { SUZIE_ETAPES, JADE_ETAPES } from '../data/famille.js';
 import { COBAYES_SEMAINE } from '../data/sara.js';
 import { defiSemaine } from './defis.js';
 import { etatSucces } from './succes.js';
+import { QUESTS, questVisible, questProgress } from './quests.js';
+import { WEEK1 } from './week1.js';
 export const completion = S => { const E = etatSucces(S), n = E.filter(s => s.ok).length; return { n, total: E.length, p: Math.round(100 * n / Math.max(1, E.length)) }; };
 // habitant → [clé dans S, étapes]
 export const HISTOIRES = { jojo: ['jojo', JOJO_ETAPES], harry: ['harry', HARRY_ETAPES], sara: ['sara', SARA_ETAPES], cuistot: ['remy', REMY_ETAPES], igor: ['igor', IGOR_ETAPES],
@@ -64,4 +66,11 @@ export function bilan(S, avant) {
 export function suiviHistoire(S, id) {
   const H = HISTOIRES[id]; if (!H) return null; const E = S[H[0]] || {}, faites = H[1].filter(e => E.fait && E.fait[e.id]).map(e => e.titre), suite = H[1].find(e => !(E.fait && E.fait[e.id]));
   return { faites, suite: suite ? { titre: (E.vu && E.vu[suite.id]) ? suite.titre : null, h: suite.h, enCours: !!(E.vu && E.vu[suite.id]) } : null };
+}
+// 25/12 : la ligne d'objectif (sous le coffret) : le but de la lettre du Maire en cours, sinon l'étape suivante de la 1re quête principale ouverte
+export function objectif(S) {
+  const w = S.week1 || {}, i = (w.read || 0) - 1;
+  if (i >= 0 && i < WEEK1.length && !(w.done || []).includes(i)) { const G = (WEEK1[i].goals || []).find(x => { try { return !x.done(S); } catch { return false; } }); if (G) return G.t; }
+  for (const id of Object.keys(QUESTS)) { const Q = QUESTS[id]; if (!Q.main || !questVisible(S, id)) continue; let p; try { p = questProgress(S, id); } catch { continue; } if (p.cur < Q.steps.length) return Q.steps[p.cur].t; }
+  return null;
 }

@@ -1,3 +1,4 @@
+import { SOUS_COLLECTIONS } from '../src/ui/menu.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeGame } from './helpers.js';
@@ -17,6 +18,6 @@ test('27/11 (lot 3, [8]) : statistiques — chaque compteur avance, tout est dan
   statsTick(g, 1000); S.money += 50; statsTick(g, 1000); S.money -= 30; statsTick(g, 1000);
   assert.equal(stats(S).earned, 50, 'gains vus par la boucle'); assert.equal(stats(S).spent, 30); assert.equal(stats(S).playMs, 3000);
   const L = statLines(S); assert.equal(L.length, 14); assert.ok(L.some(([k, v]) => /Nuits/.test(k) && v === 1));
-  assert.ok(tabShown(S, 'stats') && tilesOf(S, 'carnet').some(t => t[0] === 'stats'), 'menu → Carnet → 📊 Statistiques');
+  assert.ok(tabShown(S, 'stats') && SOUS_COLLECTIONS.some(t => t[0] === 'stats'), '25/12 : menu → Carnet → Collections → 📊 Statistiques');
 });
 

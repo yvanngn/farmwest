@@ -1,5 +1,7 @@
 import { createGuide } from './ui/guide.js';   // 25/12
 import { defisTick } from './systems/defis.js';   // 25/12
+// 25/12 : un message de gain simple (« +3 bois », « 💰 +40 $ », « 🪵 +2 ») : court, commence par un gain, sans phrase
+export const estGain = t => typeof t === 'string' && t.length <= 40 && /^(\S{1,3} )?\+\s?\d/.test(t) && !/[.!?…]$/.test(t.trim());
 import { agenda, releve, completion } from './systems/agenda.js';
 import { AGENDA_TXT } from './data/agenda.js';
 import { fill as fillTxt } from './data/messages.js';
@@ -256,7 +258,7 @@ if (typeof location !== 'undefined' && location.search.includes('debug')) window
 
 // Branchements bus → UI
 function wireBus() {
-  g.bus.on('toast', t => toast(genre(t, g.S)));
+  g.bus.on('toast', t => { const x = genre(t, g.S); if (estGain(x)) g.bus.emit('xpinfo', x); else toast(x); });   // 25/12 (l'utilisateur) : les gains (objets, argent) vont dans le fil du bas ; en haut, seulement l'important
   g.bus.on('flashback', on => { const c = document.querySelector('canvas'); if (c) c.style.filter = on ? 'sepia(.75) contrast(.92) brightness(1.04)' : ''; });   // 20/12 : le souvenir de Myst, en sépia
 // 04/12 (chantier 4, U4) : vibrations aux moments utiles (activées par défaut, coupables dans ⚙ Paramètres → Confort)
 { g.bus.on('sfx', n => { if (VIB_SONS[n]) vibrer(VIB_SONS[n]); }); g.bus.on('fishEnd', ok => { if (ok) vibrer('poisson'); }); g.bus.on('levelUp', () => vibrer('niveau')); }   // 23/11 : accord au genre du héros
@@ -516,7 +518,8 @@ $('#bRotF').onclick = () => { audio.play('ui'); rotatePlace(g.S); };   // 27/11 
 $('#bCancelF').onclick = () => { audio.play('ui'); cancelPlace(g.S); syncDots(); g.bus.emit('toast', '🪑 Meuble gardé dans le sac.'); };
 $('#bTill').onclick = () => { audio.play('ui'); g.tillMode = !g.tillMode; $('#bTill').classList.toggle('on', g.tillMode); document.body.classList.toggle('labour', g.tillMode); g.bus.emit('toast', g.tillMode ? '🟫 Mode labour : glisse le doigt sur l’herbe pour tracer tes carrés. Touche encore 🟫 pour arrêter.' : '🟫 Fin du labour.'); };   // 27/11 (lot 7, [17])
 $('#bMap').onclick = () => { audio.play('ui'); g.bus.emit('openMap'); };   // 03/12 (l'utilisateur) : la carte à côté du bouton des quêtes
-$('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests', true); };   // 01/12 : les quêtes ne sont que derrière le bouton ❗ (plus dans le menu) ; 26/11 : ouvrait Carnet → Quêtes   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
+$('#bQuests').onclick = () => { audio.play('ui'); menu.open('quests', true); };
+g.bus.on('objectif', () => { audio.play('ui'); menu.open('quests', true); });   // 25/12 : la ligne d'objectif ouvre les quêtes   // 01/12 : les quêtes ne sont que derrière le bouton ❗ (plus dans le menu) ; 26/11 : ouvrait Carnet → Quêtes   // 19/11 : les quêtes, à côté du bouton d'action   // seulement les recettes (le menu complet reste en haut)
 // Revenir au menu principal : on sauvegarde, puis on recharge le jeu sur l'écran titre (tout repart proprement, multijoueur compris).
 g.bus.on('toTitle', () => {
   if (!started) return;

@@ -18,3 +18,7 @@ test('défis de la semaine : trois, comptés depuis le lundi, payés une fois', 
   S.stats[d.k] = d.k === 'harvest' ? { x: d.but } : d.but; const g = { S, bus: { emit() {} } };
   assert.equal(defisTick(g), d.id); assert.equal(S.money, 100 + d.prix); assert.equal(defisTick(g), null);
 });
+test('25/12 : ligne d’objectif : le but de la lettre du Maire en cours', async () => {
+  const { objectif } = await import('../src/systems/agenda.js'); const { defaultState } = await import('../src/core/state.js');
+  const S = defaultState(); S.week1 = { v: 2, read: 1, done: [] }; assert.ok(typeof objectif(S) === 'string');
+});

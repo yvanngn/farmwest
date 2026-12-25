@@ -6,14 +6,14 @@ const ETAPES = [
   { id: 'bouger', sel: '#joyZone', geste: 'glisse', quand: S => (S.stats && S.stats.dist || 0) < 3, fait: S => (S.stats && S.stats.dist || 0) >= 3 },
   { id: 'action', sel: '#bAct', quand: (S, g) => !!g.previewTool, fait: S => !!(S.guide && S.guide.agi) },
   { id: 'sac', sel: '#bBag', quand: S => Object.keys(S.inv || {}).length >= 3, fait: S => !!(S.guide && S.guide.sac) },
-  { id: 'quetes', sel: '#bQuests', quand: S => S.day >= 2, fait: S => !!(S.guide && S.guide.quetes) },
+  { id: 'quetes', sel: '#objectif', quand: S => S.day >= 2, fait: S => !!(S.guide && S.guide.quetes) },
   { id: 'carte', sel: '#bMap', quand: S => S.day >= 3, fait: S => !!(S.guide && S.guide.carte) }
 ];
 export function createGuide(g) {
   if (typeof document === 'undefined') return;
   const main = document.createElement('div'); main.id = 'guideMain'; main.innerHTML = '<span class="doigt">👆</span><p></p>'; main.hidden = true; document.body.appendChild(main);
   const note = k => { const S = g.S; if (S) (S.guide ||= {})[k] = 1; };
-  for (const [id, k] of [['bAct', 'agi'], ['bBag', 'sac'], ['bQuests', 'quetes'], ['bMap', 'carte']]) document.getElementById(id)?.addEventListener('pointerdown', () => note(k));
+  for (const [id, k] of [['bAct', 'agi'], ['bBag', 'sac'], ['objectif', 'quetes'], ['bMap', 'carte']]) document.getElementById(id)?.addEventListener('pointerdown', () => note(k));
   addEventListener('keydown', e => { if (e.code === 'Space') note('agi'); });
   const ouvert = () => document.querySelector('.overlay.on, #dlg.on, #ovNight.on, #ovTitle.on') || document.body.classList.contains('intro');
   setInterval(() => {

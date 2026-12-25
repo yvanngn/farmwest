@@ -1,3 +1,6 @@
+import { agenda, completion, objectif } from '../systems/agenda.js';
+import { defis } from '../systems/defis.js';
+import { DEFI_TXT } from '../data/agenda.js';
 import { suiviHistoire } from '../systems/agenda.js';   // 25/12 : journal des histoires
 import { AGENDA_TXT as AGT } from '../data/agenda.js';
 import { combatLvl, bonusDef } from '../systems/combatlvl.js';   // 24/12
@@ -81,7 +84,7 @@ export function tabShown(S, k) {
   if (k === 'pages') return gazetteOn(S) || pagesLues(S).length > 0;
   if (k === 'musee') return levelOf(S.pxp || 0) >= 8 || !!(S.museum && (S.museum.found.length || S.museum.given.length));   // 05/12 : le musée ouvre au niveau 8   // 29/11 : le livre de la cabane
   if (k === 'forge') return levelOf(S.pxp || 0) >= 3;
-  if (k === 'aide' || k === 'carte' || k === 'reglages' || k === 'textes' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social') return true;
+  if (k === 'aide' || k === 'carte' || k === 'reglages' || k === 'textes' || k === 'quests' || k === 'histoire' || k === 'journal' || k === 'social' || k === 'jour' || k === 'collections') return true;
   if (k === 'joueurs') return !!(S.game && S.game.mode === 'multi');   // 26/11 : qui joue dans la partie
   return true;
 }
@@ -89,9 +92,10 @@ export function tabShown(S, k) {
 // (« Carnet ») : plus de menu dans le menu. Les écrans eux-mêmes (views) ne changent pas.
 export const GROUPS = [
   { id: 'sac', n: '🎽 Équipement', items: [['equip', '🎽', 'Équipement']] },   // 27/11 (nuit) : plus de « Sac » ici, il est dans le bouton 🎒
-  { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge'], ['metiers', '🧑‍🔧', 'Métiers']] },
-  { id: 'carnet', n: '📓 Carnet', items: [['journal', '📝', 'Activités'], ['social', '💞', 'Liens'], ['histoire', '📖', 'Histoire'], ['pages', '📄', 'Pages'], ['poissons', '🐟', 'Poissons'], ['stats', '📊', 'Statistiques'], ['collection', '🗃️', 'Collection'], ['musee', '🏛️', 'Musée'], ['succes', '🏆', 'Succès']] },   // 27/11 (lot 3) : statistiques
-  { id: 'partie', n: '⚙ Paramètres', items: [['joueurs', '👥', 'Joueurs'], ['aide', '❓', 'Aide'], ['textes', '✏️', 'Textes'], ['reglages', '⚙', 'Réglages']] }   // 04/12 (U5) : ❓ Aide = le manuel du joueur
+  { id: 'fab', n: '🛠️ Fabriquer', items: [['recettes', '📕', 'Grimoire'], ['forge', '🔨', 'Forge']] },
+  // 25/12 (l'utilisateur : « trop de menus, simplifier au max ») : le Carnet en 4 onglets ; tout ce qui se collectionne ou se relit est dans « Collections »
+  { id: 'carnet', n: '📓 Carnet', items: [['jour', '📋', 'Aujourd’hui'], ['quests', '❗', 'Quêtes'], ['social', '💞', 'Habitants'], ['collections', '🗃️', 'Collections']] },
+  { id: 'partie', n: '⚙ Paramètres', items: [['reglages', '⚙', 'Réglages'], ['aide', '❓', 'Aide'], ['metiers', '🧑‍🔧', 'Métiers'], ['joueurs', '👥', 'Joueurs'], ['textes', '✏️', 'Textes']] }   // 04/12 (U5) : ❓ Aide = le manuel du joueur
 ];
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
 export function grimoire(S) {
@@ -99,7 +103,8 @@ export function grimoire(S) {
   const known = (S.recipes || []).filter(id => (HAND_RECIPES[id] && id !== 'campfire') || POT_RECIPES[id]);   // 20/11 : plus de feu de camp
   return { jobOf, known, jobs: Object.keys(JOBS).filter(j => known.some(id => jobOf(id) === j)) };
 }
-export const groupOf = t => (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
+export const SOUS_COLLECTIONS = [['poissons', '🐟', 'Poissons'], ['musee', '🏛️', 'Musée'], ['collection', '🗃️', 'Objets'], ['succes', '🏆', 'Succès'], ['pages', '📄', 'Pages et gazette'], ['histoire', '📖', 'Histoire vécue'], ['journal', '📝', 'Activités'], ['stats', '📊', 'Statistiques']];   // 25/12
+export const groupOf = t => SOUS_COLLECTIONS.some(([k]) => k === t) ? 'carnet' : (GROUPS.find(G => G.items.some(([k]) => k === t)) || GROUPS[0]).id;
 export const tilesOf = (S, gid) => (GROUPS.find(G => G.id === gid) || GROUPS[0]).items.filter(([k]) => tabShown(S, k));
 const TITLES = { musee: '🏛️ Musée', succes: '🏆 Succès', collection: '🗃️ Collection', pages: '📰 Journal et gazette', social: '💞 Liens', trollShop: '🧌 Le troll des bois', stats: '📊 Statistiques', saloonShop: '🍹 Saloon Baloon', recettes: '📕 Grimoire', quests: '❗ Quêtes', poissons: '🐟 Carnet de pêche', market: '🏪 Marché', general: '🌱 Magasin général de Michou', carpenter: '🪚 Charpentier', workshop: '🛠️ Établi', animals: '🐾 Marchand d\'animaux', bakery: '🥖 Boulangerie', igorShop: '⚒️ Boutique d’Igor', butcher: '🥩 Boucherie', fishmonger: '🐟 Poissonnerie' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -159,6 +164,15 @@ export function createMenu(g, opts) {
       const E = etatSucces(S), n = E.filter(s => s.ok).length;
       return `<p class="info">${esc(mfill(MSGS.succes.info, { n, total: E.length }))}</p>` + Object.entries(FAMILLES).map(([f, titre]) => `<h3>${titre}</h3><div class="grid">` + E.filter(s => s.f === f).map(s =>
         card(`<div class="t">${s.ok ? s.i : '🔒'} <b>${esc(s.n)}</b>${s.ok ? ' ✔' : ''}</div><div><small>${esc(s.d)}</small></div>${s.ok ? '' : `<div class="xp"><span>${s.cur.toLocaleString('fr-FR')} / ${s.but.toLocaleString('fr-FR')}</span><div class="bar"><i style="width:${Math.round(100 * s.cur / s.but)}%;background:linear-gradient(90deg,#c99a3a,#ffdf8a)"></i></div></div>`}`)).join('') + '</div>').join('');
+    },
+    jour(S) {   // 25/12 : « Aujourd'hui » : le carnet du jour, la quête suivie, les défis de la semaine
+      const A = agenda(S, g.now()).filter(t => !t.startsWith('🎯')), D = defis(S), c = completion(S), q = objectif(S);
+      return (q ? `<p class="info">▶ <b>${esc(q)}</b></p>` : '') + `<h3>${esc(AGT.titre)}</h3><ul class="vie">${A.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`
+        + `<h3>${esc(DEFI_TXT.titre)}</h3><ul class="vie">${D.map(d => `<li>${d.fini ? '✔' : '🎯'} ${esc(d.t)} — ${d.fait} / ${d.but} (+${d.prix} $)</li>`).join('')}</ul>`
+        + `<p class="info">${esc(mfill(AGT.complet, c))}</p>`;
+    },
+    collections(S) {   // 25/12 : tout ce qui se collectionne ou se relit, en tuiles
+      return `<div class="m-tiles">${SOUS_COLLECTIONS.filter(([k]) => tabShown(S, k)).map(([k, i, n]) => `<button data-goto="${k}" class="m-tile"><big>${i}</big>${n}</button>`).join('')}</div>`;
     },
     stats(S) {   // 27/11 (lot 3, [8], demande de l'utilisateur) : statistiques
       const FI = Object.fromEntries(FISH.map(f => [f.id, f])), rn = id => (ITEMS[id] ? ITEMS[id].i + ' ' + ITEMS[id].n : id);
@@ -385,6 +399,7 @@ export function createMenu(g, opts) {
     render();
   }
   $('#tabBody').addEventListener('click', e => {
+    { const b = e.target.closest('[data-goto]'); if (b) { audio.play('ui'); go(b.dataset.goto); return; } }   // 25/12 : tuiles de « Collections »
     for (const k in handlers) { const v = e.target.dataset[k]; if (v != null) { handlers[k](v); render(); return; } }
   });
   const close = () => $('#ovBag').classList.remove('on');

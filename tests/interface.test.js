@@ -1,20 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GROUPS, groupOf, tilesOf, tabShown } from '../src/ui/menu.js';
+import { GROUPS, groupOf, tilesOf, tabShown, SOUS_COLLECTIONS } from '../src/ui/menu.js';
 import { dots, initDots, seeQuests, seeMenu } from '../src/systems/uidots.js';
 
 // 26/11 (refonte validée par l'utilisateur) : un menu en 4 rubriques ; 3 boutons à l'écran ; pastilles.
 test('26/11 : menu en 4 rubriques — rien de perdu (tous les anciens onglets et le journal y sont)', () => {
-  const all = GROUPS.flatMap(G => G.items.map(i => i[0]));
+  const all = [...GROUPS.flatMap(G => G.items.map(i => i[0])), ...SOUS_COLLECTIONS.map(i => i[0])];   // 25/12 : Carnet en 4 onglets, le reste dans « Collections »
   // 27/11 (nuit, demande de l'utilisateur) : « Sac » quitte le menu (il est dans le bouton 🎒)
   assert.ok(!all.includes('sac'));
-  assert.ok(!all.includes('quests'), '01/12 : les quêtes ne sont plus dans le menu (bouton ❗ seulement)');
+  assert.ok(all.includes('quests'), '25/12 : les quêtes sont dans le Carnet (le bouton ❗ devient la ligne d’objectif)');
   for (const k of ['equip', 'recettes', 'forge', 'metiers', 'journal', 'social', 'histoire', 'poissons', 'joueurs', 'textes', 'reglages']) assert.ok(all.includes(k), k);
   assert.equal(new Set(all).size, all.length, 'pas de doublon'); assert.deepEqual(GROUPS.map(G => G.id), ['sac', 'fab', 'carnet', 'partie']);
   assert.equal(groupOf('histoire'), 'carnet'); assert.equal(groupOf('forge'), 'fab');
   const S = { game: { mode: 'solo' }, pxp: 0, inv: {}, tools: {} };
-  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['aide', 'textes', 'reglages'], 'solo : pas de Joueurs (04/12 : ❓ Aide, le manuel du joueur)');
+  assert.deepEqual(tilesOf(S, 'partie').map(t => t[0]), ['reglages', 'aide', 'metiers', 'textes'], 'solo : pas de Joueurs (25/12 : Métiers rangés ici)');
   assert.ok(!tabShown(S, 'poissons') && tabShown({ ...S, tools: { rod: 1 } }, 'poissons'));
 });
 test('26/11 : à l’écran ☰, ❗ et 🎒, recettes dans le menu (03/12 : la carte en haut, à côté du menu)', () => {

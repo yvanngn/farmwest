@@ -1,3 +1,4 @@
+import { objectif } from '../systems/agenda.js';   // 25/12
 import { weekdayName } from '../systems/time.js';
 // HUD compact (nom, argent, heure, météo, énergie, vie) + icône du bouton d'action.
 // Rafraîchi 4×/s maximum (pas à chaque frame).
@@ -31,7 +32,10 @@ export function createHud(g, controls) {
   // l'heure et la météo, la date courte, la carte et le menu, l'argent, la vie, l'XP et l'énergie. Le haut à gauche reste libre.
   { const C = document.createElement('div'); C.id = 'coffret'; C.className = 'box'; document.body.appendChild(C);
     const hud = $('#hud'), btn = $('#topbtns'), argent = hud && hud.querySelector('.ligne');
-    if (hud && btn) { hud.classList.remove('box'); vit.classList.remove('box'); C.append(hud, btn, vit); if (argent) { argent.id = 'cArgent'; C.append(argent); } } }
+    if (hud && btn) { hud.classList.remove('box'); vit.classList.remove('box'); C.append(hud, btn, vit); if (argent) { argent.id = 'cArgent'; C.append(argent); } }
+    const O = document.createElement('button'); O.id = 'objectif'; O.hidden = true; C.append(O); O.onclick = () => g.bus.emit('objectif');   // 25/12 : la ligne d'objectif (remplace le bouton ❗) ; la toucher ouvre les quêtes
+  }
+
   return {
     show() { ['#hud', '#topbtns', '#controls', '#vitals', '#coffret'].forEach(s => { const e = $(s); if (e) e.style.display = ''; }); },
     update() {
@@ -42,6 +46,7 @@ export function createHud(g, controls) {
       $('#hName').textContent = S.name; $('#hMoney').textContent = S.money;
       const where = { house: ' · 🏠', coop: ' · 🐔', pigsty: ' · 🐷', barn: ' · 🐑', luna: ' · 🏡', franck: ' · 🏚️', grange: ' · 🕳️', wild: ' · 🕳️ Caverne (salle ' + (((S.wild && S.wild.n) || 0) + 1) + ')', gforet: ' · 🌳', foret: ' · 🌲', town: ' · 🏙️', quartier: ' · 🏘️', montagne: ' · 🏔️', plage: ' · 🎣', parc: ' · 🎡' }[S.scene] || '';
       $('#hTime').innerHTML = `<b>${fmtTime(S.minute)}</b> ${WEATHER_LABELS[S.weather].split(' ')[0]}<br><small>${weekdayName(S).slice(0, 3)} ${S.day} ${SAISON_ICONE[S.season] || ''}${where.replace(/^ · /, ' ')}</small>`;   // 25/12 : date courte (le coffret)
+      { const o = objectif(S), O = $('#objectif'); if (O) { O.hidden = !o; if (o && O.dataset.t !== o) { O.dataset.t = o; O.textContent = '▶ ' + o; } } }   // 25/12
       $('#hTime').title = `${weekdayName(S)} ${S.day} · ${SEASONS[S.season]}, an ${S.year || 1}`;
       { const b = xpBar(S); $('#hLvl').textContent = 'Niv. ' + b.level; $('#hXp').style.width = Math.round(b.p * 100) + '%'; $('#hXpRow').title = b.need ? `Expérience : ${b.cur} / ${b.need} vers le niveau ${b.level + 1}` : 'Niveau maximum';
         $('#vLvl').textContent = b.level; $('#vXp').style.width = Math.round(b.p * 100) + '%'; $('#vXpRow').title = $('#hXpRow').title; }   // lot 8 : barre d'XP fine + niveau
