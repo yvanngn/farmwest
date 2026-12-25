@@ -1041,3 +1041,21 @@ body.contraste button.on, body.contraste button:focus-visible { outline: 3px das
 @keyframes guideTape { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(10px) scale(.92) } }
 @keyframes guideGlisse { 0% { transform: translate(0, 0) } 50% { transform: translate(40px, -20px) } 100% { transform: translate(0, 0) } }
 body.anim-reduites #guideMain .doigt { animation: none }
+/* 25/12 (choix de l'utilisateur) : « le coffret » : tout le haut de l'écran en un seul panneau de cuir, en haut à droite */
+#coffret { position: fixed; top: calc(var(--sa-t) + var(--pad)); right: calc(var(--sa-r) + var(--pad)); z-index: 20; display: grid;
+  grid-template-columns: auto auto; grid-template-areas: "temps btns" "jauges argent"; align-items: center; gap: 4px 10px;
+  padding: 6px 8px 7px 10px; font-size: clamp(11px, 2.8vmin, 13px); transition: opacity .25s }
+#coffret #hud { grid-area: temps; position: static; width: auto; max-width: none; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; outline: 0; animation: none; font-size: inherit; line-height: 1.15 }
+#coffret #hud::before, #coffret #hud::after, #coffret #vitals::before, #coffret #vitals::after { display: none }
+#coffret #hud .lbl, #coffret #hEnBar, #coffret #hXpRow, #coffret #hHpRow, #coffret #saveDot, #coffret #hName { display: none !important }
+#coffret #hTime { margin: 0; color: var(--creme, #f4e4c0); white-space: nowrap }
+#coffret #hTime b { font-size: 1.35em; color: #fff3d6; font-variant-numeric: tabular-nums }
+#coffret #hTime small { font-size: .9em; opacity: .85 }
+#coffret #topbtns { grid-area: btns; position: static; flex-direction: row; gap: 6px; justify-self: end }
+#coffret #topbtns button { width: clamp(36px, 9.5vmin, 46px); height: clamp(36px, 9.5vmin, 46px) }
+#coffret #vitals { grid-area: jauges; position: static; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; outline: 0; min-width: clamp(90px, 22vmin, 120px); gap: 3px }
+#coffret #vitals .v-row { font-size: 10px }
+#coffret #cArgent { grid-area: argent; justify-self: end; align-self: end; font-weight: 700; color: #ffd86a; white-space: nowrap; font-size: 1.15em }
+#coffret.voile { opacity: .3 }
+body:has(#dlg.on:not(.attend)) #coffret, body:has(.overlay.on:not(#ovTitle):not(#ovWheel)) #coffret, body:has(#ovNight.on) #coffret { visibility: hidden }   /* rien ne se superpose (23/12) */
+#coffret #hud, #coffret #vitals { background: none !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important }

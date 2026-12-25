@@ -740,3 +740,6 @@ Fait : sol de la ferme (v0.1.5) ; **7a** palette Far West et sols (centre-ville 
 - 25/12 : accessibilité (confort.js : gaucher, voix, contraste ; S.zen sans pression en solo) ; tutoriel guidé au doigt (ui/guide.js, S.guide, #guideMain ajouté à SEL).
 - 25/12 : ambiance : flaques pendant la pluie et le matin suivant (S.pluieHier, renderer), petits bruits rares (oiseaux le jour, hibou la nuit, vagues au port et à la plage ; audio.js).
 - 25/12 : habitants plus vivants sans nouveaux dessins : petite bulle d'activité au-dessus d'un habitant arrêté (💤, 🍺, outil du métier, 💬…), quelques secondes sur douze (renderer : activite, drawActivite).
+- 25/12 : **interface « coffret »** (choix de l'utilisateur, proposition 1) : #hud, #topbtns, #vitals et l'argent rangés dans #coffret en haut à droite (hud.js, style.css) ; date courte (SAISON_ICONE), date complète en info-bulle ; #coffret remplace #hud dans SEL (superpositions).
+- 25/12 : **règle de l'utilisateur** : jamais tous les habitants qui se déplacent en même temps (fin de fête…) : si 4 habitants ou plus commencent à glisser dans la même image, chacun est posé directement à sa place (main.js).
+- 25/12 : bilan qualité : écrans 0 défaut (4 tailles), tutoriel OK ; simulation massive (30 × 120 j) : ~76 jours sur 120 sans nouveauté, plus longue série ~21 jours (à proposer à l'utilisateur).

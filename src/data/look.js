@@ -22,6 +22,7 @@ export const HAIR_NAMES = ['Court', 'Long', 'Épis', 'Chignon', 'Queue', 'Couett
 export const BODY_NAMES = { h: 'Homme', f: 'Femme' };
 export const BOTTOM_NAMES = { pant: 'Pantalon', skirt: 'Jupe', robe: 'Robe de saloon' };
 export const SEASONS = ['Printemps', 'Été', 'Automne', 'Hiver'];
+export const SAISON_ICONE = ['🌸', '☀️', '🍂', '❄️'];   // 25/12 : interface « coffret » (date courte)
 export const WEATHER_LABELS = { sun: '☀️ Soleil', cloud: '⛅ Nuageux', rain: '🌧️ Pluie', storm: '⛈️ Orage', snow: '❄️ Neige', drought: '🏜️ Sécheresse' };
 
 // 26/11 (demande de l'utilisateur) : couleurs de peau et d'yeux proposées au joueur.
