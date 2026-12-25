@@ -1063,3 +1063,7 @@ body:has(#dlg.on:not(.attend)) #coffret, body:has(.overlay.on:not(#ovTitle):not(
 #coffret { grid-template-areas: "temps btns" "jauges argent" "obj obj" }
 #objectif { grid-area: obj; justify-self: stretch; max-width: clamp(180px, 46vmin, 260px); padding: 3px 6px; margin-top: 2px; border: 0; border-top: 1px dashed rgba(216,176,74,.55); border-radius: 0; background: none; color: #fff3d6; font: 600 clamp(10px, 2.6vmin, 12px)/1.25 var(--f-texte); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; pointer-events: auto }
 #bQuests { display: none !important }   /* 25/12 : remplacé par la ligne d'objectif du coffret */
+/* 25/12 (choix de l'utilisateur, style 1 « cuir foncé surpiqué ») : boutons carte et menu du coffret */
+#coffret #topbtns button { background: radial-gradient(circle at 40% 30%, #5a3218, #2e180a) !important; color: #e8c25a !important; border: 2px solid #1e0f06 !important;
+  box-shadow: inset 0 0 0 3px #2e180a, inset 0 0 0 4.5px rgba(200, 154, 58, .55), 0 2px 3px rgba(0, 0, 0, .55) !important }
+#coffret #topbtns button .ico { filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .6)) }
