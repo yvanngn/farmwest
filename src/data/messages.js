@@ -396,6 +396,7 @@ export const MSG = {
     faucilleCher: '💰 La faucille coûte 200 $.',
     lettreHailey: '📬 Un courrier de Hailey t’attend dans la boîte aux lettres.',
     lettreRouky: '📬 Un os ! Un courrier t’attend dans la boîte aux lettres.',
+    lettreRoukyNiveau: '📬 Rouky t’a écrit : un courrier t’attend dans la boîte aux lettres.',
     lettreRemy: '📬 Un courrier du Maire t’attend dans la boîte aux lettres.',
     lettreChamp: '📬 La cabane est retapée ! Un courrier t’attend dans la boîte aux lettres.',
     recuFaucille: '🔪 Tu as la faucille !',

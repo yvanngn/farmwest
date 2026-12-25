@@ -42,3 +42,11 @@ test('14/12 : l’os de Rox est caché dans un tas de la ferme, seulement pendan
   S.mounds.farm.at = {}; const k2 = osCache(S); assert.ok(k2); assert.equal(Object.keys(S.mounds.farm.at).length, OS_TAS_EN_PLUS);
   S.inv.bone = 1; assert.equal(osCache(S), null);
 });
+
+import { debutTick as _dt } from '../src/systems/debut.js';
+import { defaultState as _ds } from '../src/core/state.js';
+test('25/12 : la lettre de Rouky arrive au niveau 4 même sans os (canne à pêche atteignable)', () => {
+  const S = _ds(); S.pxp = 1e5; S.week1 = { ...(S.week1 || {}), v: 2 }; const g = { S, bus: { emit() {} }, now: () => 0, rnd: () => .5 };
+  try { _dt(g); } catch { /* autres lettres */ }
+  assert.ok(S.mail && S.mail.rouky);
+});

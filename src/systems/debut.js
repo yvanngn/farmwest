@@ -7,6 +7,7 @@ import { debut2, dayNo, W, WEEK1 } from './week1.js';
 import { isRepaired } from './repair.js';
 import { isRipe } from './farming.js';
 import { stats } from './stats.js';
+import { level } from './level.js';
 import { DEBUT_TXT } from '../data/debut.js';
 import { MSG } from '../data/messages.js';
 
@@ -31,6 +32,7 @@ export function debutTick(g) {
   if (d.pickDay != null && j > d.pickDay && !d.pickSaid && !(S.tools && S.tools.pick)) { d.pickSaid = true; g.bus.emit('toast', MSG.debut.piocheGrange); }
   if (!m.seeds && isRepaired(S, 'house')) post('seeds', 'lettreChamp');
   if (!m.rouky && !(S.tools && S.tools.rod) && (S.inv && S.inv.bone > 0)) post('rouky', 'lettreRouky');
+  else if (!m.rouky && !(S.tools && S.tools.rod) && level(S) >= 4) post('rouky', 'lettreRoukyNiveau');   // 25/12 : l'os n'existe plus avant la quête (14/12) : la lettre de Rouky arrive au niveau 4, sinon la canne à pêche était introuvable
   if (!d.faucilleSaid && !(S.tools && S.tools.sickle) && Object.values(S.plots || {}).some(p => p && isRipe(p, g.now()))) { d.faucilleSaid = true; g.bus.emit('toast', MSG.debut.igorFaucille); n++; }
   const i = etapeEnCours(S);
   if (i >= 0 && !(d.hailey || []).includes(i) && (!m.hailey || m.haileyRead) && j - lastProgress(S) >= NUDGE_DAYS) { d.hailey = [...(d.hailey || []), i]; d.haileyStep = i; m.haileyRead = false; post('hailey', 'lettreHailey'); }

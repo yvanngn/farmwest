@@ -42,7 +42,7 @@ const out = { date: new Date().toISOString(), N, DAYS, profils: {} };
 const L = [`# Simulations massives — ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}`, '',
   `\`node tools/simu-massive.mjs ${N} ${DAYS}\` : **${res.length} parties** (${PROFILS.length} profils × ${N}), ${DAYS} jours chacune, jouées par le robot avec les vrais systèmes du jeu (${secs} s).`,
   'Chiffres : médiane (10 % – 90 % des parties). Une journée de jeu ≈ 15 min réelles. **Rien n\'a été changé dans le jeu.**', '',
-  '> Le robot ne joue pas encore tout le jeu (forge, Golgolas, monstres, pêche, animaux : voir `tools/lib/joueur-core.mjs`). Un « creux » peut donc venir du robot autant que du jeu : chaque constat est à lire avec cette limite.', ''];
+  '> Le robot ne joue pas encore tout le jeu : pas de pêche dans les parties neuves (la lettre de Rouky exige d’avoir l’os, que la quête seule fait apparaître : `debut.js` / `mounds.js`), chez Merlin seul le Roi des slimes est régulièrement battu (ni Golem ni Reine araignée), pas de virevoltants (fibre) ni de batée, ni mini-jeux et activités annexes (saloon, train, parc, zoo, école, pistage, grattage, duels, meubles, chevaux) : voir `tools/lib/joueur-core.mjs`. Un « creux » peut donc venir du robot autant que du jeu : chaque constat est à lire avec cette limite.', ''];
 const errs = res.filter(r => r.err || r.crashes); if (errs.length) L.push(`⚠️ ${errs.length} parties avec plantage ou erreur (exemple : ${(errs[0].err || JSON.stringify(errs[0].crash1)).slice(0, 200)})`, '');
 
 L.push('## Niveaux : jour où on l\'atteint', '', '| Profil | ' + Array.from({ length: 10 }, (_, i) => 'niv ' + (i + 1)).join(' | ') + ' | niveau au jour ' + DAYS + ' |', '|---|' + '---|'.repeat(11));
@@ -68,7 +68,7 @@ for (const p of PROFILS) {
 
 L.push('', '## Combats, animaux, musée (au jour ' + DAYS + ')', '', '| Profil | Combats | Gagnés | Perdus | Fuites | Ennemis par combat | Monstres battus | Poulailler bâti | Poules | Objets donnés au musée |', '|---|---|---|---|---|---|---|---|---|---|');
 for (const p of PROFILS) { const R = by[p], F = R.flatMap(r => r.fights || []), n = h => F.filter(f => f.how === h).length;
-  L.push(`| ${p} | ${F.length} | ${n('win')} | ${n('lose')} | ${n('fled')} | ${F.length ? (F.reduce((a, f) => a + f.foes, 0) / F.length).toFixed(1) : '—'} | ${fmt3(R.map(r => r.monsters))} | ${Math.round(100 * R.filter(r => r.coop).length / Math.max(1, R.length))} % | ${fmt3(R.map(r => r.animals))} | ${fmt3(R.map(r => r.museum))} |`); }
+  L.push(`| ${p} | ${F.length} | ${n('win')} | ${n('lose')} | ${n('fled')} | ${F.length ? (F.reduce((a, f) => a + (f.foes || 1), 0) / F.length).toFixed(1) : '—'} | ${fmt3(R.map(r => r.monsters))} | ${Math.round(100 * R.filter(r => r.coop).length / Math.max(1, R.length))} % | ${fmt3(R.map(r => r.animals))} | ${fmt3(R.map(r => r.museum))} |`); }
 L.push('', '## Économie : rentabilité de chaque activité (profil moyen, sur ' + DAYS + ' jours, médiane des parties)', '', 'Gain = argent encaissé + valeur des objets obtenus (au prix du jeu). Les ventes de l\'étal sont payées la nuit (ligne « nuit »).', '', '| Activité | Gain / jour | dont argent | Énergie / jour | $ par ⚡ | $ par heure de jeu |', '|---|---|---|---|---|---|');
 { const R = by.moyen || by[PROFILS[0]], names = [...new Set(R.flatMap(r => Object.keys(r.econ || {})))], rows = [];
   for (const nm of names) { const E = R.map(r => (r.econ || {})[nm] || { money: 0, value: 0, energy: 0, min: 0 }), d = R[0] ? R[0].days.length : DAYS;
