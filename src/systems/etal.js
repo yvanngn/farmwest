@@ -32,7 +32,7 @@ const toward = (from, to) => Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ?
 export function etalTick(g) {
   const S = g.S, q = ((S.quests ||= {}).etal ||= {});
   if (S.scene !== 'place' || g.etalScene) return null;
-  if (!q.met) { startEtalScene(g); return 'scene'; }   // 24/11 (demande de l'utilisateur) : la scène part dès qu'on arrive sur la place
+  if (!q.met) { if (dayNo(S) < ETAL_DEBUT && !((S.week1 && S.week1.read) >= 2)) return null; startEtalScene(g); return 'scene'; }   // 25/12 (l'utilisateur) : l'étal de Hailey plus au premier jour : quand la 2e lettre du Maire en parle (ou au jour 3)   // 24/11 (demande de l'utilisateur) : la scène part dès qu'on arrive sur la place
   if (q.met && !q.fin && S.stand && S.stand.log && S.stand.log.length) { q.fin = true; return 'fin'; }   // 26/11 (l'utilisateur) : plus de message de Suzie en revenant après la 1re vente
   return null;
 }
@@ -40,6 +40,7 @@ export function etalTick(g) {
 // La scène : g.etalScene = { step, jam, buyer: {x, y, dir, walking} | null, suzieDir, wait }. Le héros est bloqué (g.cutscene).
 // 07/12 (soir, l'utilisateur) : un ❓ au-dessus de Hailey, elle nous accueille, pose ses pots, nous donne un bois (sac plein :
 // un objet de notre sac), explique la vente et ouvre l'étal ; une fois l'étal refermé, fondu au noir et elle n'est plus là.
+export const ETAL_DEBUT = 3;
 export function startEtalScene(g) {
   g.cutscene = true; g.player && (g.player.target = null, g.player.walkFrame = 0);
   g.etalScene = { step: 'appel', ask: true, jam: 0, buyer: null, suzieDir: toward(SUZIE_STAND, g.S), wait: false, t: 0, hx: SUZIE_STAND.x, hy: SUZIE_STAND.y, walking: false };

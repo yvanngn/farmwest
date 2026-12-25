@@ -12,9 +12,10 @@ const night = S => S.minute >= GHOST.from;
 export const ghostVisible = () => false;   // 04/12 : le fantôme n'apparaît plus sur la ferme : il erre au cimetière (fantome.js)
 
 // 17/12 : on dort souvent avant 22 h : les pleurs s'entendent alors dans le sommeil, et on y repense au matin (sinon l'histoire bloquerait).
-export function ghostNuit(S) { const q = ghostQ(S), hier = dayNo(S) - 1; if (!q.n3 && (q.n2 || q.n1 || 0) < hier) q.ratee = hier; }
+export function ghostNuit(S) { const q = ghostQ(S), hier = dayNo(S) - 1; if (hier < FIL_DEBUT && !q.n1) return; if (!q.n3 && (q.n2 || q.n1 || 0) < hier) q.ratee = hier; }
+export const FIL_DEBUT = 8;   // 25/12 (l'utilisateur) : les pleurs du cimetière (début du fil) à partir du jour 8
 export function ghostTick(g) {
-  const S = g.S, q = ghostQ(S), d = dayNo(S);
+  const S = g.S, q = ghostQ(S), d = dayNo(S); if (d < FIL_DEBUT && !q.n1) return null;
   if (q.ratee && !night(S)) {
     const k = !q.n1 ? 'n1' : !q.n2 ? 'n2' : 'n3', j = q.ratee; delete q.ratee; if (q.n3) return null;
     q[k] = j; think(g, [FIL.reveil, ...(k === 'n3' ? MSG.fantome.n3 : GHOST_LINES[k])]); return k;

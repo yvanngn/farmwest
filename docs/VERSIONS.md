@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.276** — 2026-12-25 01:56 — Début de partie plus léger : étal, cimetière, gemmes et coffre étalés
 - **0.6.275** — 2026-12-25 01:38 — Lettre de Rouky au niveau 4 (canne à pêche atteignable) ; robot plus complet
 - **0.6.274** — 2026-12-25 01:05 — Interface coffret en haut à droite ; plus de déplacements de tous les habitants en même temps
 - **0.6.273** — 2026-12-25 00:52 — Ambiance : flaques, oiseaux, hibou, vagues

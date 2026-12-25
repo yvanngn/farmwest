@@ -36,7 +36,9 @@ export function add(g, id, n = 1) {
   const S = g.S;
   if (n > 0) {
     const k = Math.min(n, room(S, id));
-    if (k <= 0) { dropItem(g, id, n); g.bus.emit('toast', MSG.inventory.sacPleinPose); g.bus.emit('sfx', 'denied'); return 0; }
+    if (k <= 0) { dropItem(g, id, n); g.bus.emit('toast', MSG.inventory.sacPleinPose); g.bus.emit('sfx', 'denied');
+      if (!(S.recipes ||= []).includes('chest')) { S.recipes.push('chest'); g.bus.emit('toast', MSG.inventory.planCoffre); }   // 25/12 (l'utilisateur) : le plan du coffre au premier sac plein
+      return 0; }
     (S.seen ||= {})[id] = 1;   // 01/12 : collection (objets déjà trouvés)
     const fresh = !(S.inv[id] > 0); if (id === 'wood' || id === 'stone') bump(g, id, k);   // 27/11 : statistiques (bois et pierre ramassés)
     S.inv[id] = (S.inv[id] || 0) + k;

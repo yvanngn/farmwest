@@ -11,6 +11,7 @@ export const MSG = {
     publiee: 'Annonce publiée 🏷️',
     argent: "Pas assez d'argent",
     sacPlein: 'Sac plein 🎒',
+    planCoffre: '📦 Ton sac déborde ! Tu as appris à fabriquer un coffre pour ranger tes affaires.',
     dejaVendue: 'Annonce déjà vendue',
     achete: 'Acheté à {nom} 🤝',
     placeSac: 'Libère une place dans le sac',

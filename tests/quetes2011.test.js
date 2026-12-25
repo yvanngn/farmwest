@@ -9,7 +9,7 @@ import { cuistotTalk } from '../src/systems/resto.js';
 import { CUISTOT } from '../src/data/npcs.js';
 
 test('20/11 : Suzie, à l’étal, apprend à vendre et donne un bois', () => {
-  const { g, S, clock } = makeGame({ state: { scene: 'place', x: SUZIE_STAND.x - 1, y: SUZIE_STAND.y, inv: {} } });
+  const { g, S, clock } = makeGame({ state: { scene: 'place', day: 3, x: SUZIE_STAND.x - 1, y: SUZIE_STAND.y, inv: {} } });
   const said = []; g.bus.on('say', d => said.push(d));
   assert.equal(questVisible(S, 'etal'), false);
   // 22/11 : la scène se bloque, Suzie vend un pot à Hailey en commentant, puis nous voit et explique (on lit chaque bulle)
@@ -72,7 +72,7 @@ test('étal : ❓ et accueil de Hailey, étal ouvert jusqu’à sa fermeture, pu
 
 test('24/11 : la scène de l’étal part dès qu’on arrive sur la place, Suzie de dos face à l’étal', async () => {
   const { SUZIE_IDLE_DIR } = await import('../src/systems/etal.js');
-  const { g } = makeGame({ state: { scene: 'place', x: 12.5, y: 1, inv: {} } });   // on vient de descendre de la ferme, loin de l'étal
+  const { g } = makeGame({ state: { scene: 'place', day: 3, x: 12.5, y: 1, inv: {} } });   // on vient de descendre de la ferme, loin de l'étal
   assert.equal(etalTick(g), 'scene');
   assert.equal(g.etalScene.suzieDir, 2, '07/12 (soir) : tournée vers nous (à sa gauche) pour nous appeler'); assert.equal(g.etalScene.ask, true, '❓ au-dessus d’elle'); assert.equal(SUZIE_IDLE_DIR, 1);
 });

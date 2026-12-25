@@ -14,7 +14,7 @@ test('sac limité : 10 objets max par case', () => {
   assert.equal(add(g, 'wood', 5), 5);
   assert.equal(add(g, 'stone', 1), 1);
   assert.equal(add(g, 'egg', 1), 0);
-  assert.match(toasts().at(-1), /Sac plein/);
+  assert.ok(toasts().some(t => /Sac plein/.test(t)));
   assert.equal(add(g, 'wood', 6), 5, 'la case de bois se remplit jusqu’à 10');
   assert.equal(S.inv.wood, 10);
   assert.equal(canAdd(S, 'egg'), false);

@@ -125,7 +125,7 @@ Quand un autre joueur est tout près, un bouton **😊** apparaît à gauche des
 - **Ferme** : 72 × 54 cases, de l'herbe partout. Aucun enclos imposé : on **place** soi-même les bâtiments, **achetés chez Harry en argent** : **chenil 1 000 $ et poulailler 1 500 $ (dès le niveau 3)**, porcherie 2 500 $ (niveau 4), grange d'élevage 3 500 $ (niveau 5) ; un cadre vert ou rouge montre où il se pose.
 - **Cabane** : retaper (40 bois + 15 pierres), puis **agrandir** (80 bois + 30 pierres). Ensuite la **maison grandit** au marteau devant elle, niveau par niveau (💡 bois 60 + 30 × niveau, pierres 25 + 15 × niveau) : chaque niveau ajoute une pièce dont on choisit la forme (carrée, en L, en T, couloir). Étage au niveau 5, cave au niveau 10 ; dehors, la maison change aussi (paillasson et jardinière, lanterne, lucarne de l'étage, deuxième cheminée, trappe de la cave).
 - **Meubles** : ils se **fabriquent à l'établi** (bois, pierres, paille) — tabouret, caisse, plante (niveau 1), table, chaise (2), armoire, étagère, tapis de paille (3), lanterne, cheminée (4). Dans le sac : « 🪑 Poser », puis face à l'endroit voulu : ✋ pose (cadre vert = possible), ↻ tourne, ✕ annule. ✋ sur un meuble posé le reprend. Un meuble peut aller sur un tapis. Chez un voisin, on voit ses pièces et ses meubles.
-- **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), 80 bois + 20 pierres.
+- **Lit** : plan chez Harry (80 $), 50 bois + 10 pierres. **Coffre** : plan chez Harry (60 $), ou offert la première fois que ton sac déborde ; 80 bois + 20 pierres.
 - **Grange** : rafistoler (**60 bois + 30 pierres**) ; on y trouve la pelle.
 - **Champ** : **une fois la cabane retapée**, un **courrier** apporte **20 graines de blé**. Avec la pelle, on active le **mode labour 🟫** et on glisse sur l'herbe pour bêcher (1 ⚡ par carré), puis on choisit les graines et on glisse pour semer.
   - **Blé** : pousse en 1 jour ; 2 blés et 3 pailles par carré ; la faucille récolte tout le champ d'un coup.
@@ -243,7 +243,7 @@ Le matin (10 h-12 h) et l'après-midi (15 h-17 h), Jade court après Bynou devan
 - Sa cabane finie, il t'apprend le **pistage** : chaque jour, **3 pistes** 🐾 dans la nature (grande forêt, montagne, routes, plage…). Suis-les jusqu'au ✨ : une trouvaille (bois de cerf, plume d'aigle, mue de serpent…). Parfois la bête est encore là : **approche en marchant**, sans courir, et elle te laisse une trouvaille rare. Aucun animal n'est blessé.
 
 ## 33 ter. Fossiles et bouteilles à la mer
-- **Gemmes et fer** : en cassant les cailloux de la carrière et des dédales, on trouve parfois du **fer** et très rarement un **rubis** ou une **émeraude**. Le minerai de fer s'achète aussi à la forge (45 $).
+- **Gemmes et fer** : en cassant les cailloux de la carrière et des dédales, on trouve parfois du **fer** et très rarement un **rubis** ou une **émeraude** (après la première semaine). Le minerai de fer s'achète aussi à la forge (45 $).
 - **Mausolée de Mélody** : il se bâtit en **4 étapes** de 50 bois et 75 pierres.
 - **Grosses demandes des habitants** (clinique de Hailey, maison de Luna, fer d'Igor…) : en lui parlant, tu déposes ce que tu as sur toi ; le reste peut attendre.
 - **Fossiles** : chaque jour, **2 sites de fouille** 🦴 (carrière, montagne, routes, sentier). Touche-les, puis brosse **doucement** : trop vite, l'os se fend. On y trouve des petits fossiles à vendre, et les 10 pièces du **squelette de T-rex** (il ne fait plus partie du musée) : complet, une copie se pose sur ta ferme.
@@ -290,7 +290,7 @@ Chaque année, une fête à la fin de chaque saison (le Maire explique la règle
 - **Halloween** : un seul essai par monstre.
 
 ## 41. Le sentier du nord et le cimetière
-Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimetière** (à droite, voir le panneau). La nuit, une femme transparente y erre et pleure : c'est le fil rouge de l'histoire (voir « Quêtes »). Pour lui parler, il faut un **Ghostbuster** : Igor le fabrique dès le niveau 6 (5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude), une fois le village interrogé. Le reste est à découvrir.
+Au nord de la ferme, un sentier mène à la carrière (tout droit) et au **cimetière** (à droite, voir le panneau). À partir du 8e jour, la nuit, une femme transparente y erre et pleure : c'est le fil rouge de l'histoire (voir « Quêtes »). Pour lui parler, il faut un **Ghostbuster** : Igor le fabrique dès le niveau 6 (5 minerais de fer, 30 pierres, 1 rubis, 1 émeraude), une fois le village interrogé. Le reste est à découvrir.
 
 ## 42. L'année 2
 Au début de la deuxième année, un nouveau venu arrive à Farmwest…

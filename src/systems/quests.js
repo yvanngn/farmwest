@@ -230,7 +230,7 @@ export const QUESTS = {
   coffre: {
     n: 'Un coffre pour ranger', i: '📦',
     steps: [
-      { id: 'plan', t: 'Recevoir le plan du coffre (cadeau du niveau 3)', done: S => (S.recipes || []).includes('chest') },
+      { id: 'plan', t: 'Recevoir le plan du coffre (quand ton sac déborde)', done: S => (S.recipes || []).includes('chest') },
       { id: 'fabriquer', t: 'Fabriquer un coffre', done: S => (S.chests || []).length > 0 || (S.inv?.chest || 0) > 0 }
     ]
   },

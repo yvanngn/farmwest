@@ -756,7 +756,7 @@
 528. *(« Un vrai lit » : étape)* Fabriquer le lit
 529. *(« Un vrai lit » : étape)* L'installer dans la cabane
 530. *(secondaire « Un coffre pour ranger » : titre)* Un coffre pour ranger
-531. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (cadeau du niveau 3) 🆕
+531. *(« Un coffre pour ranger » : étape)* Recevoir le plan du coffre (quand ton sac déborde) 🆕
 532. *(« Un coffre pour ranger » : étape)* Fabriquer un coffre
 533. *(secondaire « Le cabinet vétérinaire de Myst » : titre)* Le cabinet vétérinaire de Myst
 534. *(« Le cabinet vétérinaire de Myst » : étape)* Devenir très ami avec Myst (10 cœurs) 🆕

@@ -7,16 +7,16 @@ import { questVisible, questProgress } from '../src/systems/quests.js';
 import { GHOST } from '../src/data/npcs.js';
 
 test('04/12 : hululements les premières nuits, puis le gémissement mène au cimetière (plus de fantôme sur la ferme)', () => {
-  const { g, S } = makeGame({ state: { scene: 'farm', day: 1, minute: 1000, x: 5.5, y: 5.5 } });
+  const { g, S } = makeGame({ state: { scene: 'farm', day: 8, minute: 1000, x: 5.5, y: 5.5 } });
   assert.equal(ghostTick(g), null, 'pas avant la nuit');
   S.minute = GHOST.from; assert.equal(ghostTick(g), 'n1'); assert.equal(ghostTick(g), null, 'une fois par nuit');
-  S.day = 2; assert.equal(ghostTick(g), 'n2');
-  S.day = 3; assert.equal(ghostTick(g), 'n3'); assert.ok(!ghostVisible(S), 'il est au cimetière, pas sur la ferme');
+  S.day = 9; assert.equal(ghostTick(g), 'n2');
+  S.day = 10; assert.equal(ghostTick(g), 'n3'); assert.ok(!ghostVisible(S), 'il est au cimetière, pas sur la ferme');
 });
 test('17/12 : couché(e) avant 22 h, on entend quand même les pleurs (racontés au matin)', () => {
-  const { g, S } = makeGame({ state: { scene: 'farm', day: 2, minute: 400 } });
-  for (const [d, k] of [[2, 'n1'], [3, 'n2'], [4, 'n3']]) { S.day = d; ghostNuit(S); assert.equal(ghostTick(g), k); assert.equal(ghostTick(g), null); }
-  S.day = 5; ghostNuit(S); assert.equal(ghostTick(g), null, 'plus rien ensuite'); assert.ok(nuitEntendue(S));
+  const { g, S } = makeGame({ state: { scene: 'farm', day: 9, minute: 400 } });
+  for (const [d, k] of [[9, 'n1'], [10, 'n2'], [11, 'n3']]) { S.day = d; ghostNuit(S); assert.equal(ghostTick(g), k); assert.equal(ghostTick(g), null); }
+  S.day = 12; ghostNuit(S); assert.equal(ghostTick(g), null, 'plus rien ensuite'); assert.ok(nuitEntendue(S));
 });
 // 17/12 (histoire de l'utilisateur) : le fil rouge, 10 chapitres au rythme du joueur (18/12)
 test('18/12 : Mélody — les 10 chapitres se suivent, un seul ouvert à la fois, jusqu’à la fin', async () => {
