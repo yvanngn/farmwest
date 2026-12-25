@@ -118,7 +118,10 @@ export function createMenu(g, opts) {
   const shopGrid = (S, id) => '<div class="grid">' + [...SHOPS[id].sells, ...(SHOPS[id].seasonal ? seasonSeeds(S.season || 0) : [])].filter(k => isUnlocked(S, k) && agriOk(S, ITEMS[k])).map(k => {   // 27/11 : + graines de saison
     const x = it(k);
     return card(`<div class="t">${iconHTML(k)} <b>${x.n}</b></div><div>${x.buy} $${x.eat ? ' · se mange' : ''}</div><div class="row" style="margin:0"><button data-buy="${k}" ${S.money >= x.buy ? '' : 'disabled'}>Acheter</button><button data-buy5="${k}" ${S.money >= x.buy * 5 ? '' : 'disabled'}>×5</button></div>`); }).join('') + '</div>';
-  const patternGrid = (S, shop) => { const ps = Object.entries(PATTERNS).filter(([, p]) => p.shop === shop && p.recipe !== 'chaudron');   // 20/11 : le chaudron vient de Remy
+  // 25/12 (l'utilisateur : rien qu'on ne puisse pas encore faire) : un patron n'est en vente qu'une fois ses ingrédients déjà eus, sauf ceux que la boutique vend elle-même
+  const patronUtile = (S, shop, p) => { const r = p.pot ? POT_RECIPES[p.recipe] : HAND_RECIPES[p.recipe], vend = (SHOPS[shop] && SHOPS[shop].sells) || [];
+    return !S.seen || !r || Object.keys(r.in || {}).every(i => S.seen[i] || (S.inv && S.inv[i] > 0) || vend.includes(i) || (i === 'fish' && Object.keys(S.seen).some(k => ITEMS[k] && ITEMS[k].fishItem))); };
+  const patternGrid = (S, shop) => { const ps = Object.entries(PATTERNS).filter(([, p]) => p.shop === shop && p.recipe !== 'chaudron' && (hasPattern(S, Object.keys(PATTERNS).find(k => PATTERNS[k] === p)) || patronUtile(S, shop, p)));   // 20/11 : le chaudron vient de Remy
     if (!ps.length) return '';
     return '<h3>📜 Patrons</h3><div class="grid">' + ps.map(([id, p]) => { const r = p.pot ? POT_RECIPES[p.recipe] : HAND_RECIPES[p.recipe], o = it(r.out), own = hasPattern(S, id);
       return card(`<div class="t">📜 <b>${p.n}</b></div><div>${o.i} ${o.n} : ${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}`).join(' ')}</div><div>${p.price} $ · ${JOBS[p.job].i} ${JOBS[p.job].n}${p.pot ? ' · chaudron 🍲' : ''}</div>${own ? '<small>✅ Déjà appris</small>' : p.soon ? '<button disabled>⏳ Bientôt</button>' : p.lvl && level(S) < p.lvl ? `<button disabled>🔒 Niveau ${p.lvl}</button>` : `<button data-pattern="${id}" ${S.money >= p.price ? '' : 'disabled'}>Acheter le patron</button>`}`); }).join('') + '</div>'; };
