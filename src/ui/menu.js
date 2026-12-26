@@ -100,7 +100,8 @@ export const GROUPS = [
 // 27/11 (lot 3, [32]) : recettes connues rangées par métier (un marque-page par métier qui a au moins une recette).
 export function grimoire(S) {
   const jobOf = id => POT_RECIPES[id] && !HAND_RECIPES[id] ? 'cuisinier' : (HAND_RECIPES[id].job || 'cuisinier');
-  const known = (S.recipes || []).filter(id => (HAND_RECIPES[id] && id !== 'campfire') || POT_RECIPES[id]);   // 20/11 : plus de feu de camp
+  const known = [...(S.recipes || []).filter(id => (HAND_RECIPES[id] && id !== 'campfire') || POT_RECIPES[id]),   // 20/11 : plus de feu de camp
+    ...Object.keys(HAND_RECIPES).filter(id => HAND_RECIPES[id].libre && !(S.recipes || []).includes(id) && (recipeOpen(S, HAND_RECIPES[id]) || (HAND_RECIPES[id].unique && S[HAND_RECIPES[id].unique])))];   // 26/12 : recettes sans plan, dès qu'elles s'ouvrent
   return { jobOf, known, jobs: Object.keys(JOBS).filter(j => known.some(id => jobOf(id) === j)) };
 }
 export const SOUS_COLLECTIONS = [['poissons', '🐟', 'Poissons'], ['musee', '🏛️', 'Musée'], ['collection', '🗃️', 'Objets'], ['succes', '🏆', 'Succès'], ['pages', '📄', 'Pages et gazette'], ['histoire', '📖', 'Histoire vécue'], ['journal', '📝', 'Activités'], ['stats', '📊', 'Statistiques']];   // 25/12
@@ -190,7 +191,7 @@ export function createMenu(g, opts) {
       if (!jobs.includes(recCat)) { recCat = jobs[0]; recPage = 0; }
       const list = known.filter(id => jobOf(id) === recCat), PER = 4, pages = Math.max(1, Math.ceil(list.length / PER)); recPage = Math.min(recPage, pages - 1);
       const entry = id => { const pot = !!POT_RECIPES[id] && !HAND_RECIPES[id], r = pot ? POT_RECIPES[id] : HAND_RECIPES[id];
-        const btn = pot ? '<small>🍲 au chaudron</small>' : recipeOpen(S, r) ? `<button data-hcraft="${id}" ${canCraftHand(S, id) ? '' : 'disabled'}>Fabriquer</button>` : `<button disabled>🔒 Niveau ${r.lvl}</button>`;
+        const btn = pot ? '<small>🍲 au chaudron</small>' : r.unique && S[r.unique] ? `<small>${esc(MSGS.inventory.dejaPorte)}</small>` : recipeOpen(S, r) ? `<button data-hcraft="${id}" ${canCraftHand(S, id) ? '' : 'disabled'}>Fabriquer</button>` : `<button disabled>🔒 Niveau ${r.lvl}</button>`;
         return `<div class="g-rec"><div class="t">${iconHTML(r.out)} <b>${it(r.out).n}</b> ×${r.q}</div><div>${Object.entries(r.in).map(([k, n]) => `${iconHTML(k)}${n}${pot ? '' : ` <small>(${S.inv[k] || 0})</small>`}`).join(pot ? ' + ' : ' ')}</div>${btn}</div>`; };
       const shown = list.slice(recPage * PER, recPage * PER + PER), half = Math.ceil(shown.length / 2);
       const marks = '<div class="g-marks">' + jobs.map(j => `<button data-rcat="${j}" class="g-mark${j === recCat ? ' on' : ''}" title="${JOBS[j].n}">${JOBS[j].i}<span>${JOBS[j].n}</span></button>`).join('') + '</div>';
