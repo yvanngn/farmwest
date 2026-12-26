@@ -106,3 +106,9 @@ test('25/12 : une recette ne s’ouvre qu’une fois chaque ingrédient déjà e
   const S = { pxp: 1e5, seen: {}, inv: {} }; assert.equal(recipeOpen(S, HAND_RECIPES.bonnet), false, 'jamais eu de laine');
   S.seen.wool = 1; assert.equal(recipeOpen(S, HAND_RECIPES.bonnet), true);
 });
+test('26/12 : le sac en cuir fin donne 2 cases une seule fois', async () => {
+  const { add, slots } = await import('../src/systems/inventory.js'); const { recipeOpen } = await import('../src/systems/level.js'); const { HAND_RECIPES } = await import('../src/data/recipes.js');
+  const S = { inv: {}, pxp: 1e5, seen: { cuir_fin: 1, tissu: 1 }, invSlots: 10 }, g = { S, bus: { emit() {} } };
+  assert.ok(recipeOpen(S, HAND_RECIPES.sac_cuir)); add(g, 'sac_cuir', 1); assert.equal(slots(S), 12); add(g, 'sac_cuir', 1); assert.equal(slots(S), 12);
+  assert.ok(!recipeOpen(S, HAND_RECIPES.sac_cuir), 'la recette disparaît');
+});

@@ -32,6 +32,7 @@ export const IGOR_TXT = {
 export const IGOR_FORGE_RECETTES = {
   lingot_fer: { in: { iron_ore: 5 } },
   lingot_or: { in: { gold_ore: 5 } },
+  lanterne_fer: { in: { lingot_fer: 1, tissu: 1 } },   // 26/12 (validé par l'utilisateur) 💡
   // 22/12 (demande de l'utilisateur) : 3 armes chères (patrons à la forge) 💡
   sabre_cuivre: { in: { copper_ore: 40, zinc_ore: 20, wood: 30 } },
   epee_cobalt: { in: { lingot_cobalt: 6, lingot_fer: 6, wood: 30 } },

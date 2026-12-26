@@ -11,7 +11,7 @@ import { LAYOUTS, SCENES } from '../world/scenes.js';
 import { MSG, fill } from '../data/messages.js';   // 04/12 : textes du registre (modifiables dans l'éditeur)
 
 const dayNo = S => (S.year - 1) * 120 + S.season * 30 + S.day;
-export const knows = (S, id) => (S.recipes || []).includes(id);
+export const knows = (S, id) => (S.recipes || []).includes(id) || !!(HAND_RECIPES[id] && HAND_RECIPES[id].libre);   // 26/12 : recettes sans plan (elles s'ouvrent au niveau, avec les ingrédients)
 export const canCraftHand = (S, id) => knows(S, id) && recipeOpen(S, HAND_RECIPES[id]) && Object.entries(HAND_RECIPES[id].in).every(([k, n]) => has(S, k, n));
 
 export function craftHand(g, id) {

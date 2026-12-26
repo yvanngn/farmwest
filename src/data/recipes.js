@@ -11,6 +11,10 @@ export const HAND_RECIPES = {
   bonnet: { out: 'bonnet', q: 1, in: { wool: 2 }, cat: 'couture', job: 'couturier', lvl: 3 },
   // 04/12 (décision de l'utilisateur) : métier de tisseur 💡 ingrédients
   chapeau_paille: { out: 'chapeau_paille', q: 1, in: { straw: 12 }, cat: 'couture', job: 'couturier', lvl: 3 },
+  // 26/12 (validé par l'utilisateur) : recettes de milieu de partie 💡 niveaux
+  salade: { out: 'salade', q: 1, libre: true, in: { laitue: 2, tomate: 1 }, cat: 'feu', job: 'cuisinier', lvl: 3 },
+  ceinture_cuir: { out: 'ceinture_cuir', q: 1, libre: true, in: { cuir_sanglier: 3 }, cat: 'couture', job: 'couturier', lvl: 6 },
+  sac_cuir: { out: 'sac_cuir', q: 1, libre: true, in: { cuir_fin: 4, tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 7, unique: 'sacCuir' },   // une seule fois : +2 cases
   foulard: { out: 'foulard', q: 1, in: { tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 5 },
   tissu_fibre: { out: 'tissu', q: 1, in: { fibre: 6 }, cat: 'couture', job: 'couturier', lvl: 1 },   // 17/12 : appris avec le premier virevoltant
   gilet_laine: { out: 'gilet_laine', q: 1, in: { wool: 4, tissu: 2 }, cat: 'couture', job: 'couturier', lvl: 7 },

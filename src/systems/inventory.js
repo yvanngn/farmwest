@@ -33,6 +33,7 @@ export const canAdd = (S, id, n = 1) => room(S, id) >= n;
 
 // Renvoie la quantité réellement ajoutée (peut être partielle si le sac est plein).
 export function add(g, id, n = 1) {
+  if (id === 'sac_cuir' && n > 0) { const S = g.S; if (!S.sacCuir) { S.sacCuir = 1; S.invSlots = slots(S) + 2; g.bus.emit('toast', MSG.inventory.sacCuir); g.bus.emit('inv'); } return n; }   // 26/12 : le sac en cuir fin : +2 cases, une seule fois (l'utilisateur : pas d'inventaire infini)
   const S = g.S;
   if (n > 0) {
     const k = Math.min(n, room(S, id));

@@ -2,6 +2,7 @@
 
 Semver horodaté (heure de Paris). Patch automatique à chaque publication ; mineure et majeure sur décision de l'utilisateur.
 
+- **0.6.283** — 2026-12-26 14:37 — 13 recettes de milieu de partie, prix revus, sac en cuir fin
 - **0.6.282** — 2026-12-25 18:22 — Patrons en vente seulement quand leurs ingrédients sont accessibles
 - **0.6.281** — 2026-12-25 10:09 — Recettes ouvertes seulement une fois les ingrédients déjà eus
 - **0.6.280** — 2026-12-25 09:45 — Cuisine à partir du niveau 5

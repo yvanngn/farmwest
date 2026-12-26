@@ -16,10 +16,10 @@ export const ITEMS = {
   hay: { n: 'Foin', p: 1, i: '🟨', buy: 40, keep: true },   // cher exprès : mieux vaut le cultiver (graines 4 $ → 3 foins)
   wool: { n: 'Laine', p: 120, i: '🧶' },
   rabbit_wool: { n: 'Laine de lapin', p: 90, i: '🤍' },
-  bread: { n: 'Pain', p: 20, i: '🍞', buy: 40, eat: { e: 32 } },
+  bread: { n: 'Pain', p: 30, i: '🍞', buy: 40, eat: { e: 32 } },
   pain_ble: { n: 'Pain de blé', p: 26, i: '🍞', eat: { e: 38, h: 4 } },   // 04/12 : fait soi-même au chaudron (3 blés)
-  pain_mais: { n: 'Pain de maïs', p: 40, i: '🫓', eat: { e: 44, h: 6 } },   // 04/12 : 2 maïs
-  poisson_grille: { n: 'Poisson grillé', p: 40, i: '🍢', eat: { e: 40, h: 25 } },   // 04/12 : n'importe quel poisson, au chaudron
+  pain_mais: { n: 'Pain de maïs', p: 55, i: '🫓', eat: { e: 44, h: 6 } },   // 04/12 : 2 maïs
+  poisson_grille: { n: 'Poisson grillé', p: 65, i: '🍢', eat: { e: 40, h: 25 } },   // 04/12 : n'importe quel poisson, au chaudron
   popcorn: { n: 'Pop-corn', p: 30, i: '🍿', eat: { e: 26 } },   // 04/12 : 1 maïs, au chaudron
   // 04/12 (patch 0.7, fêtes de l'année) : la pochette surprise (s'ouvre dans le sac : 100 $ et 4 objets) et les bonbons d'Halloween
   ghostbuster: { n: 'Ghostbuster', p: 0, i: '📡', unique: true },   // 04/12 : fabriqué par Igor (quête du fantôme)
@@ -56,11 +56,11 @@ export const ITEMS = {
   bague_cuivre: { n: 'Bague de cuivre', p: 90, i: '💍' },
   potion_vie: { n: 'Potion de vie', p: 90, i: '🧪', eat: { e: 5, h: 10 }, potion: true },   // 25/11 : niveau 9 (Luna) — 💡 prix
   tisane: { n: 'Tisane fleurie', p: 30, i: '🍵', eat: { e: 15, h: 10 } },
-  bonnet: { n: 'Bonnet de laine', p: 300, i: '🧢', cloth: true },   // 04/12 : 300 $ (2 laines valent 240 $) 💡
+  bonnet: { n: 'Bonnet de laine', p: 420, i: '🧢', cloth: true },   // 04/12 : 300 $ (2 laines valent 240 $) 💡
   // 04/12 (décision de l'utilisateur) : vêtements du tisseur, à vendre (on ne les porte pas) 💡 prix
   chapeau_paille: { n: 'Chapeau de paille', p: 30, i: '👒', cloth: true },
   foulard: { n: 'Foulard', p: 60, i: '🧣', cloth: true },
-  gilet_laine: { n: 'Gilet de laine', p: 700, i: '🦺', cloth: true },
+  gilet_laine: { n: 'Gilet de laine', p: 950, i: '🦺', cloth: true },
   // 17/12 : virevoltants et batée (data/riviere.js) 💡 prix
   fibre: { n: 'Fibre sèche', p: 4, i: '🌾' },
   paillettes: { n: 'Paillettes d’or', p: 25, i: '✨' },
@@ -130,7 +130,7 @@ export const ITEMS = {
   bielles: { n: 'Bielles', p: 0, i: '⚙️' }, roue_motrice: { n: 'Roue motrice', p: 0, i: '☸️' }, manometre: { n: 'Manomètre', p: 0, i: '⏱️' },
   // 22/12 : petits fossiles (fouilles) 💡 prix
   ammonite: { n: 'Ammonite', p: 60, i: '🐚' }, trilobite: { n: 'Trilobite', p: 70, i: '🪲' }, dent_requin: { n: 'Dent de requin fossile', p: 80, i: '🦷' }, feuille_fossile: { n: 'Feuille fossile', p: 45, i: '🍂' }, oeuf_fossile: { n: 'Œuf de dinosaure fossile', p: 150, i: '🥚' },
-  tissu: { n: 'Tissu', p: 15, i: '🧵', buy: 40 },   // 27/11 (lot 9) : vendu par le troll 💡   // 25/11 : butin rare des monstres (forge d'Igor)
+  tissu: { n: 'Tissu', p: 35, i: '🧵', buy: 40 },   // 27/11 (lot 9) : vendu par le troll 💡   // 25/11 : butin rare des monstres (forge d'Igor)
   pantalon_force: { n: 'Pantalon de forgeron', p: 120, i: '👖', keep: true, equip: 'jambes', atk: 3 },   // 25/11 : forgé chez Igor, +3 dégâts          // lot 30b : composant rare (fabrications à venir) 💡 prix
   viande_marmotte: { n: 'Viande de marmotte', p: 12, i: '🥩' },          // lot 30b : pour la cuisine (recettes à venir) 💡 prix
   fence: { n: 'Clôture', p: 4, i: '🚧' },
@@ -236,6 +236,20 @@ Object.assign(ITEMS, {
   carnet_fordson: { n: 'Carnet des Fordson', p: 0, i: '📒', keep: true, unique: true },   // 25/12 : histoire de Harry 🆕
   figurine_lilly: { n: 'Figurine sculptée', p: 0, i: '🪆', keep: true, unique: true },
   rabot_fordson: { n: 'Rabot des Fordson', p: 0, i: '🪚', keep: true, unique: true },   // 💡 souvenir
+  // 26/12 (validé par l'utilisateur) : recettes de milieu de partie 🆕 (noms, prix 💡)
+  salade: { n: 'Salade du jardin', p: 55, i: '🥗', eat: { e: 30, h: 8 } },
+  omelette: { n: 'Omelette', p: 80, i: '🍳', eat: { e: 45, h: 10 } },
+  puree: { n: 'Purée', p: 50, i: '🥣', eat: { e: 40, h: 6 } },
+  carottes_roties: { n: 'Carottes rôties', p: 60, i: '🥕', eat: { e: 38, h: 8 } },
+  soupe_citrouille: { n: 'Soupe de citrouille', p: 65, i: '🎃', eat: { e: 45, h: 10 } },
+  poelee_girolles: { n: 'Poêlée de girolles', p: 90, i: '🍄', eat: { e: 45, h: 12 } },
+  omelette_cepes: { n: 'Omelette aux cèpes', p: 140, i: '🍳', eat: { e: 60, h: 15 } },
+  gratin: { n: 'Gratin', p: 95, i: '🧀', eat: { e: 55, h: 12 } },
+  tourte: { n: 'Tourte du chasseur', p: 180, i: '🥧', eat: { e: 70, h: 20 } },
+  fricassee_morilles: { n: 'Fricassée de morilles', p: 300, i: '🍲', eat: { e: 75, h: 25 } },
+  ceinture_cuir: { n: 'Ceinture de cuir', p: 110, i: '🪢', cloth: true },
+  sac_cuir: { n: 'Sac en cuir fin', p: 0, i: '🎒', keep: true },   // +2 cases, une seule fois (inventory.js)
+  lanterne_fer: { n: 'Lanterne de fer', p: 320, i: '🏮' },
   medaillon_rose: { n: 'Médaillon de Rose', p: 0, i: '📿', keep: true, unique: true },   // 24/12 : histoire de Jojo 🆕
   etoile_adjoint: { n: 'Étoile d’adjoint', p: 0, i: '⭐', keep: true, unique: true, equip: 'tete', def: 1, atk: 2 },   // 💡 se porte (slot tête)
   armure_nickel: { n: 'Armure de nickel', p: 1300, i: '🛡️', keep: true, equip: 'corps', def: 7, f: 1 },   // 24/12 (demande de l'utilisateur) : 2 armures entre le fer et les écailles 💡

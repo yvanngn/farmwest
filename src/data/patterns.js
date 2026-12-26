@@ -32,6 +32,15 @@ export const POT_RECIPES = {
   confiture_mures_sucree: { out: 'confiture_mures_sucree', q: 1, in: { mure: 3, sucre: 1 }, job: 'cuisinier', base: true, lvl: 6 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
   pain: { out: 'bread', q: 2, in: { flour: 2 }, job: 'cuisinier', lvl: 7 },   // lot 8 : 💡 niveaux   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
   ragout: { out: 'ragout', q: 1, in: { beef: 1, carrot: 1 }, job: 'cuisinier', lvl: 7 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
+  omelette: { out: 'omelette', q: 1, base: true, in: { egg: 2 }, job: 'cuisinier', lvl: 4 },   // 26/12 (validé par l'utilisateur) 💡
+  puree: { out: 'puree', q: 1, base: true, in: { pomme_de_terre: 3 }, job: 'cuisinier', lvl: 4 },
+  carottes_roties: { out: 'carottes_roties', q: 1, base: true, in: { carrot: 3 }, job: 'cuisinier', lvl: 4 },
+  soupe_citrouille: { out: 'soupe_citrouille', q: 1, base: true, in: { citrouille: 1, carrot: 1 }, job: 'cuisinier', lvl: 5 },
+  poelee_girolles: { out: 'poelee_girolles', q: 1, base: true, in: { girolle_m: 2 }, job: 'cuisinier', lvl: 5 },
+  omelette_cepes: { out: 'omelette_cepes', q: 1, base: true, in: { egg: 2, cepe_m: 1 }, job: 'cuisinier', lvl: 6 },
+  gratin: { out: 'gratin', q: 1, base: true, in: { pomme_de_terre: 3, egg: 1 }, job: 'cuisinier', lvl: 6 },
+  tourte: { out: 'tourte', q: 1, base: true, in: { beef: 1, pomme_de_terre: 2, carrot: 1 }, job: 'cuisinier', lvl: 7 },
+  fricassee_morilles: { out: 'fricassee_morilles', q: 1, base: true, in: { morille_m: 2, egg: 1 }, job: 'cuisinier', lvl: 8 },
   soupe_poisson: { out: 'soupe_poisson', q: 1, in: { fish: 1, berry: 2 }, job: 'cuisinier', lvl: 6 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
   // 04/12 (demande de l'utilisateur) : son propre pain, et le pop-corn ; connus avec le chaudron. 💡 quantités
   pain_ble: { out: 'pain_ble', q: 1, in: { wheat: 3 }, job: 'cuisinier', base: true, lvl: 7 },   // 25/12 (l'utilisateur : trop de recettes dès le début) : niveau étalé 💡   // 25/12 (l'utilisateur) : on cuisine vers le niveau 5 (chaudron), pas avant
